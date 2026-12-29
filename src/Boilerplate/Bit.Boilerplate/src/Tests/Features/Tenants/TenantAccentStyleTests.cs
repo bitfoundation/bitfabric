@@ -19,7 +19,7 @@ public class TenantAccentStyleTests
         Assert.IsNull(TenantAccentStyle.Build(accentColor));
     }
 
-    /// <summary>Whichever color an admin picks, light, dark or grey, the text on it and it as text stay readable in the design systems that make their own shades of it.</summary>
+    /// <summary>Whichever color an admin picks, light, dark or grey, the text on it and it as text stay readable in every design system.</summary>
     [TestMethod, TestCategory("FastTest")]
     [DataRow("#ffffff")]
     [DataRow("#000000")]
@@ -35,8 +35,20 @@ public class TenantAccentStyleTests
         {
             foreach (var isDark in new[] { false, true })
             {
-                var theme = isDark ? BitThemeFactory.CreateDarkTheme(accentColor) : BitThemeFactory.CreateLightTheme(accentColor);
+                var preset = designSystem.ThemePresets.FirstOrDefault(preset => preset.Name == (isDark ? AppThemePresets.Dark : AppThemePresets.Light));
+                var page = preset?.BackgroundPrimary ?? AppThemePresets.Background(isDark);
+
+                var theme = TenantAccentStyle.CreateTheme(accentColor, page, isDark);
+                AssertReads(theme.Color.Primary.Main!, page);
+                AssertReads(theme.Color.Primary.Main!, preset?.BackgroundSecondary ?? page);
+                AssertReads(theme.Color.Primary.Text!, theme.Color.Primary.Main!);
+
                 var variables = designSystem.CreateAccentVariables(theme, accentColor, isDark);
+
+                foreach (var fill in variables.Where(variable => variable.Key.StartsWith("--bit-clr-pri-dark")))
+                {
+                    AssertReads("#FFFFFF", fill.Value);
+                }
 
                 if (variables.TryGetValue("--glass-tint", out var tint))
                 {

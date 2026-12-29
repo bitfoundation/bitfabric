@@ -18,12 +18,18 @@ public static class Fluent2DesignSystem
     /// <summary>The tokens of Fluent's blue brand ramp that its styles read past the primary color, in shades of a tenant's color.</summary>
     public static Dictionary<string, string> CreateAccentVariables(BitTheme theme, string accentColor, bool isDark) => new()
     {
-        ["--colorBrandBackground"] = "var(--bit-clr-pri)",
+        // In dark, a fill is one of the dark shades, and its label is white whatever the color.
+        ["--bit-clr-pri-dark"] = UnderWhite(theme.Color.Primary.Dark!),
+        ["--bit-clr-pri-dark-hover"] = UnderWhite(theme.Color.Primary.DarkHover!),
+        ["--bit-clr-pri-dark-active"] = UnderWhite(theme.Color.Primary.DarkActive!),
+        ["--colorBrandBackground"] = isDark ? "var(--bit-clr-pri-dark)" : "var(--bit-clr-pri)",
         ["--colorBrandBackground2"] = "color-mix(in srgb, var(--bit-clr-pri) 10%, transparent)",
         ["--colorBrandBackgroundInvertedSelected"] = "color-mix(in srgb, var(--bit-clr-pri) 20%, #FFFFFF)",
         ["--colorBrandForeground1"] = "color-mix(in srgb, var(--bit-clr-pri) 55%, var(--bit-clr-fg-pri))",
         ["--colorBrandStroke2Contrast"] = isDark ? "color-mix(in srgb, var(--bit-clr-pri) 40%, #000000)" : "color-mix(in srgb, var(--bit-clr-pri) 30%, #FFFFFF)"
     };
+
+    private static string UnderWhite(string fill) => TenantAccentStyle.MixUntil(fill, "#000000", color => BitThemeColorContrast.GetContrastRatio("#FFFFFF", color) >= 4.5);
 
     //#endif
     public static IEnumerable<IBitComponentParams> CreateParameters()
