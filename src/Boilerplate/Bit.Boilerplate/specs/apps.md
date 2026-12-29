@@ -10,7 +10,7 @@ The app runs in the browser and as native apps on Android, iOS, macOS and Window
 - **Online or offline.** The user's picture in the header shows whether the app reaches its server, as its own requests find out; back online, what couldn't load, such as the user's profile, loads without a reload.
 - **Networks that let no WebSocket through.** A page on Blazor Server turns interactive there too, over SignalR's long polling.
 <!--#if (signalR == true)-->
-- **The app's own SignalR connection falls back to long polling as well**, on the web and in the native apps, so messages from the server and the AI chat reach the user on such a network.
+- **The app's own SignalR connection falls back to long polling as well**, on the web and in the native apps, so messages from the server and the AI chat reach the user on such a network. When its first try fails, it is started again once the app is back online.
   - Acceptance: with every WebSocket refused, the connection opens, follows a sign-in and a sign-out, and comes back after an outage.
 <!--#endif-->
 - **The native apps** install on Android 8.0, iOS 15 and Mac Catalyst 17 and later. Links outside the app, like the terms, open in the in-app browser on Android and iOS and in the user's browser on Windows and macOS. The Android app checks the phone's Android System WebView, and below version 85 asks the user to update it through Google Play, without blocking them.
