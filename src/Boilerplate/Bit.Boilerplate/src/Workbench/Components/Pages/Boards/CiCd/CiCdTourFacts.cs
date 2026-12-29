@@ -153,7 +153,7 @@ public static class CiCdTourFacts
             */
             //#endif
             //#endif
-            new GuideText("Users see no downtime: each new container starts next to the running one, and the old ones stop only once every new one is healthy, so all the apps change together or none does."),
+            new GuideText("Users see no downtime: each new container starts next to the running one with no visitor reaching it. Once every new one is healthy, they take over together and the old ones stop, so all the apps change at once or none does, to a newer version or an older one."),
             new GuideCode(CiCdFacts.Swap),
             new GuideList(
                 "Healthy is Docker's health check of the container, its `/alive`. A new container gets ten minutes to reach it.",
@@ -171,7 +171,7 @@ public static class CiCdTourFacts
     public static readonly GuideStop Downtime = new("downtime", "Zero downtime", BitIconName.DatabaseSync, "Zero downtime: two versions on one database",
         "A deployment never takes the app down, so for a while the old version and the new one share the database.",
         [
-            new GuideText("No deployment stops the app to update it, so users never see it down, whatever the hour. The price is that the old version keeps running on the database the new version changes: it serves while the migrations run, then next to the new version until every new container is healthy, and for good when a new container fails after it started. So each migration has to keep the version before it working."),
+            new GuideText("No deployment stops the app to update it, so users never see it down, whatever the hour. The price is that the old version keeps running on the database the new version changes: it serves while the migrations run and until every new container is healthy, and for good when a new container fails after it started. So each migration has to keep the version before it working."),
             new GuideVisual(CiCdVisuals.Required),
             new GuideText("A new required column is the change that breaks this most often. The old version doesn't know the column, so every row it saves leaves it out:"),
             new GuideList(
@@ -199,7 +199,7 @@ public static class CiCdTourFacts
             new GuideTable(["When", "The database"],
             [
                 ["a deployment fails before any new container starts", "the deployment runs the `Down` of the migrations it applied, so a migration's `Down` has to really undo it"],
-                ["it fails once a new container has started", "stays ahead: it may have taken requests, so the old version runs on the newer database, and undoing the migrations is left to a person"],
+                ["it fails once a new container has started", "stays ahead: its background jobs may have saved something, so the old version runs on the newer database, and undoing the migrations is left to a person"],
                 ["you deploy an earlier version to Production to roll back", "keeps the newer version's migrations and what was saved since, so publishing the newer version again finds it there"],
                 ["you deploy an earlier commit to Test", "once it is up, the deployment runs the `Down` of the migrations that commit doesn't have, with the image that was running"]
             ]),
