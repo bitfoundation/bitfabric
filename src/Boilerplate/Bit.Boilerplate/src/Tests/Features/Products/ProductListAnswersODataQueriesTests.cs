@@ -19,7 +19,8 @@ public class ProductListAnswersODataQueriesTests
     /// <c>contains</c> and ordering translate their own way; and a malformed query is the caller's 400, never a 500 or a
     /// filter silently ignored. The values queried for come from the catalogue itself, so it holds for any catalogue.
     /// </summary>
-    [TestMethod]
+    // DoNotParallelize: other tests add products to this store meanwhile, in the same database.
+    [TestMethod, DoNotParallelize]
     public async Task ProductListAnswersODataQueries()
     {
         await using var server = new AppTestServer();
