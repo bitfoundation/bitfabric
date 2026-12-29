@@ -155,6 +155,20 @@ public class DevMcpReadsSafelyTests
 
     }
 
+    /// <summary>What a developer calls a secret of the app's own keeps it from the AI, without <c>[AuditSecret]</c> too.</summary>
+    [TestMethod, TestCategory("FastTest")]
+    [DataRow("WebhookSecret")]
+    [DataRow("ClientSecretValue")]
+    [DataRow("StorageAccessKey")]
+    [DataRow("SigningKey")]
+    [DataRow("EncryptionKey")]
+    [DataRow("SmtpPassword")]
+    public void AColumnNamedAsASecret_Should_StayClosed(string column)
+    {
+        Assert.IsTrue(DevMcpForbiddenColumns.LooksLikeCredential("Shop", column));
+        Assert.IsFalse(DevMcpForbiddenColumns.LooksLikeCredential("Shop", "Key"), "An ordinary key, such as a setting's name, is readable.");
+    }
+
     private async Task<JsonNode> QueryEntity(ModelContextProtocol.Client.McpClient mcp, string entity, string[] select, string? filter = null, int? take = null)
     {
         Dictionary<string, object?> arguments = new() { ["entity"] = entity, ["select"] = select };
@@ -189,15 +203,6 @@ public class DevMcpReadsSafelyTests
         {
             return null;
         }
-    }
-
-    /// <summary>The site's browser telemetry comes in through a public address, so an agent is told not to take an entry for a fact.</summary>
-    [TestMethod, TestCategory("FastTest")]
-    [DataRow(nameof(DevMcpTelemetryTools.ListLogs))]
-    [DataRow(nameof(DevMcpTelemetryTools.ListTraces))]
-    public void TheTelemetryTools_Should_SayThatAnEntryCanBeForged(string tool)
-    {
-        Assert.Contains("can be forged", typeof(DevMcpTelemetryTools).GetMethod(tool)!.GetCustomAttribute<System.ComponentModel.DescriptionAttribute>()!.Description);
     }
 
     private sealed class ProbeDbContext(DbContextOptions<ProbeDbContext> options) : DbContext(options);

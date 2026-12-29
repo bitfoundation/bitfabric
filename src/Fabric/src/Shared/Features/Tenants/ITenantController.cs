@@ -35,4 +35,16 @@ public interface ITenantController : IAppController
     /// </summary>
     [HttpPost]
     Task InviteUser(InviteUserToTenantRequestDto request, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Returns the current tenant's invitations that aren't accepted, those of people who left it included.
+    /// </summary>
+    [HttpGet]
+    Task<List<TenantInvitationDto>> GetInvitations(CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Takes an invitation to the current tenant back, as long as it isn't accepted.
+    /// </summary>
+    [HttpDelete("{userId}")]
+    Task TakeInvitationBack(Guid userId, CancellationToken cancellationToken);
 }

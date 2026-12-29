@@ -162,7 +162,8 @@ public static class ResponseCachingTourFacts
     public static readonly GuideStop Purge = new("purge", "Purging", BitIconName.Tag, "Purging: one tag per path",
         "When data changes, purge the paths that show it: both shared layers drop every copy kept under that path's tag.",
         [
-            new GuideText("Data that changes leaves the pages and apis showing it stale until their lifetime ends, unless you purge them. `ResponseCacheService` purges the two layers the server can reach. For an entity of your own, add a method to it that purges every path whose body shows the entity, its page, its api, the lists it appears in, and call it after `SaveChangesAsync`."),
+            new GuideText("Data that changes leaves the pages and apis showing it stale until their lifetime ends, unless you purge them. `ResponseCacheService` purges the two layers the server can reach. For an entity of your own, purge every path whose body shows it: its page, its api, the lists it appears in."),
+            new GuideText("What a change makes stale is a row in the database, saved with the change, and one job purges all of them: at once when somebody is waiting for the change, and every 5 minutes for the rest."),
             //#if (cloudflare != true)
             //#if (IsInsideProjectTemplate == true)
             /*
@@ -173,6 +174,10 @@ public static class ResponseCachingTourFacts
             //#endif
             //#endif
             new GuideCode(ResponseCachingFacts.Purge),
+            new GuideCode(ResponseCachingFacts.PurgeBatch),
+            new GuideList(
+                "A purge that fails never fails the change, and it isn't lost: its rows stay until every cache confirms, and the next run takes them.",
+                "`PurgeCacheTags` is for a change that is already saved. To save both together, call `dbContext.PurgeOnceSaved` before your own `SaveChangesAsync`, then `PurgeNow` when the change can't wait 5 minutes."),
             new GuideText("Each cached copy is tagged with its bare path: no culture, no query string. The output cache keeps it in the entry's tags; the edge gets it in a `Cache-Tag` header, which Cloudflare reads and strips before the response reaches the visitor. One page is many copies, and they all share one tag:"),
             new GuideVisual(ResponseCachingVisuals.Tags),
             new GuideCode(ResponseCachingFacts.CacheTag),
@@ -184,9 +189,8 @@ public static class ResponseCachingTourFacts
             new GuideCode(ResponseCachingFacts.AttachmentGet),
             new GuideCode(ResponseCachingFacts.AttachmentPurge),
             //#if (module == "Admin" || module == "Sales")
-            new GuideText("Products change all day, each new rating included, and a purge for every change would pass the CDN's limit of requests. So their purge is saved with the change and sent in batches: a product has one tag for its page, its data and its reviews, and a job purges the tags of all that changed every 5 minutes, 100 to a request. A new price or name clears every product's page, since each shows other products too; a rating clears only its own product's page and the lists."),
+            new GuideText("Products change all day, each new rating included, and a purge for every change would pass the CDN's limit of requests. So they wait for the job's next run, which purges the tags of all that changed in 5 minutes together, 100 to a request. A product has one tag for its page, its data and its reviews. A new price or name clears every product's page, since each shows other products too; a rating clears only its own product's page and the lists."),
             new GuideCode(ResponseCachingFacts.ProductTags),
-            new GuideCode(ResponseCachingFacts.PurgeBatch),
             //#endif
             //#if (module == "Admin")
             new GuideText("Invalidate cache on the product's form is the way past the wait:"),
@@ -207,9 +211,8 @@ public static class ResponseCachingTourFacts
                 ["Api calls per purge", "one per batch of domain and path", "one per zone, up to 100 tags each"]
             ]),
             new GuideText("That last row matters on the Free plan, whose purge limit is 5 requests per minute per account."),
-            new GuideCode(ResponseCachingFacts.CloudflareEnqueue),
+            new GuideCode(ResponseCachingFacts.CloudflarePurge),
             new GuideList(
-                "The Cloudflare purge is a Hangfire job: a failed purge doesn't fail a save that already happened, and it retries 5 times over about 45 minutes, outlasting the rate limit.",
                 "It runs only once `Cloudflare:ApiToken` and `ZoneIds` are set. One zone covers all of its hostnames: list several only for domains in different Cloudflare zones.",
                 "It reads Cloudflare's `success` flag, not only the status code: a purge that quietly did nothing would leave the page stale until it expires.",
                 "The `cloudflare` health check purges a tag nothing carries, proving the token may purge; `/health` reports it Degraded until the token and zone are set."),

@@ -166,6 +166,12 @@ public class SideMenuUITests : AppViewPageTest
             await WaitForViews();
         }
 
+        // Each page is one step in the browser's history.
+        await Page.GoBackAsync();
+        await Expect(PageTitle).ToHaveTextAsync(WorkbenchStrings.AppHomeTitle);
+        await Expect(TitleInTheHeader).ToHaveTextAsync(WorkbenchStrings.AppHomeTitle);
+        await WaitForViews();
+
         //#if (module == "Admin")
         await OpenSideMenu();
         await Press(SideMenuGroup(AppStrings.AdminPanel));

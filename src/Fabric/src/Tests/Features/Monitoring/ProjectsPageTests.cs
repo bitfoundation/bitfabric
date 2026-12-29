@@ -15,7 +15,7 @@ namespace Bit.Fabric.Tests.Features.Monitoring;
 /// memory: an agency's many cards, only the ones that need it, a search by name or address, and Reconnect on the cards that
 /// can't be read.
 /// </summary>
-[TestClass, TestCategory("UITest")]
+[TestClass]
 public class ProjectsPageTests
 {
     [TestMethod]

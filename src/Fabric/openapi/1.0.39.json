@@ -157,6 +157,61 @@
         ]
       }
     },
+    "/api/v1/Tenant/GetInvitations": {
+      "get": {
+        "tags": [
+          "Tenant"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TenantInvitationDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/api/v1/Tenant/TakeInvitationBack/{userId}": {
+      "delete": {
+        "tags": [
+          "Tenant"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/api/v1/TenantManagement/Get": {
       "get": {
         "tags": [
@@ -13896,6 +13951,26 @@
             "format": "int64"
           }
         }
+      },
+      "TenantInvitationDto": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "displayName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "hasLeft": {
+            "type": "boolean",
+            "description": "They were in the tenant and left it, which keeps their invitation (See `UserController.LeaveTenant`)."
+          }
+        },
+        "description": "Someone who isn't in the tenant and may enter it by themselves."
       },
       "TenantMembershipStatus": {
         "type": "integer"

@@ -271,12 +271,10 @@ public partial class PageTests
     [TestMethod]
     public async Task TheSkipLink_Should_TakeTheFocusPastTheNavigation()
     {
-        await using var landing = await new LandingTestServer().Start();
-
         using var playwright = await Microsoft.Playwright.Playwright.CreateAsync();
         await using var chromium = await playwright.Chromium.LaunchAsync();
         var page = await chromium.NewPageAsync();
-        await page.GotoAsync(new Uri(landing.Address, $"fr-FR{LandingSites.All[0].Path}").ToString());
+        await page.GotoAsync(new Uri(server.Address, $"fr-FR{LandingSites.All[0].Path}").ToString());
         // Shows once the page runs
         await page.Locator(".lp-consent").WaitForAsync();
 

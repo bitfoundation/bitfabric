@@ -1,5 +1,7 @@
 using Bit.Fabric.Client.Core.Components;
+using Bit.Fabric.Client.Core.Components.Pages.Identity.Components;
 using Bit.Fabric.Client.Core.Components.Pages.Identity.SignIn;
+using Bit.Fabric.Client.Core.Components.Pages.Identity.SignUp;
 using Bit.Fabric.Shared.Features.Identity.Dtos;
 using Bit.Fabric.Tests.Features.Diagnostics;
 using Bunit;
@@ -7,7 +9,10 @@ using Microsoft.AspNetCore.Components.Authorization;
 
 namespace Bit.Fabric.Tests.Features.Identity;
 
-/// <summary>Enter in the sign-in form does what its main button does, once, however many times it is pressed while the server answers.</summary>
+/// <summary>
+/// Enter in the sign-in form does what its main button does, once, however many times it is pressed while the server
+/// answers. When a step fails, the form comes back with what was typed in it.
+/// </summary>
 [TestClass, TestCategory("FastTest")]
 public class SignInFormSubmitsTests
 {
@@ -87,6 +92,146 @@ public class SignInFormSubmitsTests
         var page = ctx.Render<CascadingAuthenticationState>(parameters => parameters.AddChildContent<SignInPanel>());
 
         Assert.HasCount(signUp ? 1 : 0, page.FindAll($"a[href='{PageUrls.Terms}']"));
+    }
+
+    /// <summary>The mailed link opens a page of its own, on which she picks nothing.</summary>
+    [TestMethod]
+    public async Task TheMailedLink_Should_FollowTheRememberMeOfTheFormThatAskedForIt()
+    {
+        List<bool> remembered = [];
+        A.CallTo(() => identityController.SignIn(A<SignInRequestDto>._, A<CancellationToken>._))
+            .Invokes((SignInRequestDto request, CancellationToken _) => remembered.Add(request.RememberMe)).Returns(new SignInResponseDto { RequiresTwoFactor = true });
+
+        await using var ctx = CreateContext(signUp: true);
+        await SubmitEmail(ctx, rememberMe: false);
+        await ctx.DisposeComponentsAsync();
+
+        ctx.Services.GetRequiredService<NavigationManager>().NavigateTo($"{PageUrls.SignIn}?email=sara@example.com&otp=the-links-long-token");
+        ctx.Render<CascadingAuthenticationState>(parameters => parameters.AddChildContent<SignInPanel>());
+
+        Assert.AreSequenceEqual([false], remembered);
+    }
+
+    [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public async Task AnotherAddress_Should_BeAStepBackFromACode(bool atTheTwoFactorCode)
+    {
+        A.CallTo(() => identityController.SignIn(A<SignInRequestDto>._, A<CancellationToken>._)).Returns(new SignInResponseDto { RequiresTwoFactor = true });
+
+        await using var ctx = CreateContext(signUp: true);
+        var page = await SubmitEmail(ctx);
+
+        if (atTheTwoFactorCode)
+        {
+            await TypeCode(page);
+            Assert.HasCount(1, page.FindComponents<TfaPanel>());
+        }
+
+        await page.FindAll("a, button").Single(element => element.TextContent.Trim() == AppStrings.UseAnotherEmailOrPhone).ClickAsync(new());
+
+        AssertFormHolds(page, "sara@example.com");
+    }
+
+    /// <summary>The second step sends the first step's code again, which lasts two minutes.</summary>
+    [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public async Task ACodeThatRanOutAtTheSecondStep_Should_ReturnToTheForm(bool whileAskingForTheSecondCode)
+    {
+        A.CallTo(() => identityController.SignIn(A<SignInRequestDto>._, A<CancellationToken>._))
+            .ReturnsLazily((SignInRequestDto request, CancellationToken _) => request.TwoFactorCode is null ? new SignInResponseDto { RequiresTwoFactor = true } : throw new BadRequestException(nameof(AppStrings.ExpiredToken)));
+        A.CallTo(() => identityController.SendTwoFactorToken(A<SignInRequestDto>._, A<CancellationToken>._)).Throws(() => new BadRequestException(nameof(AppStrings.ExpiredToken)));
+
+        await using var ctx = CreateContext(signUp: true);
+        var page = await SubmitEmail(ctx);
+        await TypeCode(page);
+
+        var secondStep = page.FindComponent<TfaPanel>().Instance;
+        secondStep.Model.TwoFactorCode = "654321";
+        await page.InvokeAsync(() => whileAskingForTheSecondCode ? secondStep.OnSendTfaToken.InvokeAsync() : secondStep.OnTokenProvided.InvokeAsync());
+
+        AssertFormHolds(page, "sara@example.com");
+    }
+
+    /// <summary>Only the app's own refusal, which says how long to wait, means a code is on its way.</summary>
+    [TestMethod]
+    [DataRow(true)]
+    [DataRow(false)]
+    public async Task TheCodeBox_Should_OpenOnlyWhenACodeWasSent(bool aCodeWasSentBefore)
+    {
+        TooManyRequestsException refusal = new("Too many requests");
+        if (aCodeWasSentBefore)
+        {
+            refusal.Data["TryAgainIn"] = TimeSpan.FromMinutes(1);
+        }
+        A.CallTo(() => identityController.SendOtp(A<IdentityRequestDto>._, A<string?>._, A<CancellationToken>._)).Throws(refusal);
+
+        await using var ctx = CreateContext(signUp: true);
+        var page = await SubmitEmail(ctx);
+
+        Assert.HasCount(aCodeWasSentBefore ? 1 : 0, page.FindComponents<OtpPanel>());
+    }
+
+    [TestMethod]
+    public async Task AProvidersError_Should_LeaveTheFormAsItIs()
+    {
+        await using var ctx = CreateContext(signUp: true);
+        ctx.Services.GetRequiredService<NavigationManager>().NavigateTo($"{PageUrls.SignIn}?return-url={PageUrls.Settings}");
+        var page = ctx.Render<CascadingAuthenticationState>(parameters => parameters.AddChildContent<SignInPanel>());
+        await page.Find($"input[placeholder='{AppStrings.EmailPlaceholder}']").ChangeAsync(new() { Value = "sara@example.com" });
+
+        var oneTap = page.FindComponent<OneTapSignInButton>();
+        await page.InvokeAsync(() => oneTap.Instance.OnSignInPage.InvokeAsync($"{PageUrls.SignIn}?error={nameof(AppStrings.BadRequestException)}"));
+
+        AssertFormHolds(page, "sara@example.com");
+        Assert.AreEqual(PageUrls.Settings, oneTap.Instance.ReturnUrl);
+    }
+
+    /// <summary>A sign-up the server was too busy for made no account, so there is no code to confirm it with.</summary>
+    [TestMethod]
+    public async Task ASignUpThatWasNotTaken_Should_StayOnItsPage()
+    {
+        A.CallTo(() => identityController.SignUp(A<SignUpRequestDto>._, A<CancellationToken>._)).Throws(() => new TooManyRequestsException("Too many requests"));
+
+        await using var ctx = CreateContext(signUp: true);
+        var navigationManager = ctx.Services.GetRequiredService<NavigationManager>();
+        navigationManager.NavigateTo(PageUrls.SignUp);
+        var page = ctx.Render<CascadingAuthenticationState>(parameters => parameters.AddChildContent<SignUpPage>());
+
+        await page.Find($"input[placeholder='{AppStrings.EmailPlaceholder}']").ChangeAsync(new() { Value = "sara@example.com" });
+        await page.Find("input[type='password']").ChangeAsync(new() { Value = "P@ssw0rdP@ssw0rd" });
+        await page.Find("form").SubmitAsync();
+
+        A.CallTo(() => identityController.SignUp(A<SignUpRequestDto>._, A<CancellationToken>._)).MustHaveHappenedOnceExactly();
+        Assert.AreEqual(PageUrls.SignUp, new Uri(navigationManager.Uri).AbsolutePath);
+    }
+
+    private static async Task<IRenderedComponent<CascadingAuthenticationState>> SubmitEmail(BunitContext ctx, bool rememberMe = true)
+    {
+        var page = ctx.Render<CascadingAuthenticationState>(parameters => parameters.AddChildContent<SignInPanel>());
+
+        if (rememberMe is false)
+        {
+            await page.Find("input[type='checkbox']").ClickAsync(new());
+        }
+
+        await page.Find($"input[placeholder='{AppStrings.EmailPlaceholder}']").ChangeAsync(new() { Value = "sara@example.com" });
+        await page.Find("form").SubmitAsync();
+
+        return page;
+    }
+
+    private static async Task TypeCode(IRenderedComponent<CascadingAuthenticationState> page)
+    {
+        var codeBox = page.FindComponent<OtpPanel>().Instance;
+        codeBox.Model.Otp = "123456";
+        await page.InvokeAsync(() => codeBox.OnSignIn.InvokeAsync(codeBox.Model.Otp));
+    }
+
+    private static void AssertFormHolds(IRenderedComponent<CascadingAuthenticationState> page, string email)
+    {
+        Assert.AreEqual(email, page.Find($"input[placeholder='{AppStrings.EmailPlaceholder}']").GetAttribute("value"));
     }
 
     private BunitContext CreateContext(bool signUp)

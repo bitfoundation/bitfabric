@@ -2,7 +2,7 @@
 # Chromium, behind a guard that keeps Chrome on the public internet (src/guard.ts). The Node image is pinned by version
 # and digest and Lighthouse by package-lock.json; Chromium is Debian's current build when the image is built, so each
 # deployment gets its security fixes, and the service reports its version on /health.
-FROM node:26.15.0-trixie-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818
+FROM node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e
 
 # tini as PID 1 reaps what a killed Chrome leaves behind; the fonts draw the scripts customers' pages use, Persian and
 # Arabic among them, so the contrast and layout checks measure real text.

@@ -1,6 +1,7 @@
 using System.Reflection;
 using Bit.Fabric.Server.Api.Features.AppSettings;
 using Bit.Fabric.Server.Api.Features.Attachments;
+using Bit.Fabric.Server.Api.Features.Caching;
 using Bit.Fabric.Server.Api.Features.Identity.OAuth.Models;
 using Bit.Fabric.Server.Api.Features.Licensing.Models;
 using Bit.Fabric.Server.Api.Features.Monitoring.Models;
@@ -49,6 +50,8 @@ public partial class AppDbContext
     public DbSet<DataProtectionKey> DataProtectionKeys { get; set; } = default!;
 
     public DbSet<AppSetting> AppSettings { get; set; } = default!;
+
+    public DbSet<PendingCachePurge> PendingCachePurges { get; set; } = default!;
 
     /// <summary>The teams' projects (See Project).</summary>
     public DbSet<Project> Projects { get; set; } = default!;
@@ -250,7 +253,8 @@ public partial class AppDbContext
         where TEntity : class, ITenantAware
     {
         // Referencing CurrentTenantId (an AppDbContext's instance property) makes EF Core evaluate the filter per context instance.
-        modelBuilder.Entity<TEntity>().HasQueryFilter(x => x.TenantId == CurrentTenantId);
+        // Named, as EF Core keeps one unnamed filter: an entity's own one has to be named too, or the app doesn't start.
+        modelBuilder.Entity<TEntity>().HasQueryFilter("Tenant", x => x.TenantId == CurrentTenantId);
 
         modelBuilder.Entity<TEntity>()
             .HasOne(x => x.Tenant)

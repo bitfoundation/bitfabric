@@ -364,4 +364,25 @@
   <data name="TenantAccentColorHint" xml:space="preserve">
     <value>Die Farbe der Schaltflächen, der Links und des Ausgewählten. Wer selbst eine Akzentfarbe gewählt hat, behält sie.</value>
   </data>
+  <data name="TenantOpenInvitations" xml:space="preserve">
+    <value>Offene Einladungen</value>
+  </data>
+  <data name="TakeInvitationBack" xml:space="preserve">
+    <value>Zurückziehen</value>
+  </data>
+  <data name="TenantLeftAndCanComeBack" xml:space="preserve">
+    <value>Ist ausgetreten und kann zurückkehren</value>
+  </data>
+  <data name="TenantInvitationCouldNotBeFound" xml:space="preserve">
+    <value>Diese Einladung ist nicht mehr offen.</value>
+  </data>
+  <data name="ChangeTenantAddress" xml:space="preserve">
+    <value>Adresse ändern</value>
+  </data>
+  <data name="TenantNameChangeMessage" xml:space="preserve">
+    <value>Der Name {0} öffnet diesen Mandanten nicht mehr, sobald Sie speichern. Bereits verschickte Links damit funktionieren nicht mehr, und ein anderer Mandant kann ihn übernehmen.</value>
+  </data>
+  <data name="TenantDomainChangeMessage" xml:space="preserve">
+    <value>{0} öffnet diesen Mandanten nicht mehr, sobald Sie speichern. Eine neue Domain öffnet ihn erst, wenn sie bestätigt ist.</value>
+  </data>
 </root>

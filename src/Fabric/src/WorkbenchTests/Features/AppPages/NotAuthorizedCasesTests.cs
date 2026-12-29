@@ -12,7 +12,7 @@ namespace Bit.Fabric.WorkbenchTests.Features.AppPages;
 /// The not-authorized page's own entry: each case its switch picks says what the page still needs, and doing it right there
 /// opens the page it kept back.
 /// </summary>
-[TestClass, TestCategory("UITest")]
+[TestClass, TestCategory("UnitTest")]
 public class NotAuthorizedCasesTests
 {
     private static readonly TimeSpan timeout = TimeSpan.FromSeconds(10);

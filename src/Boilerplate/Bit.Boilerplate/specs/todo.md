@@ -18,6 +18,9 @@ It is also the sample of working offline: the list and its photos live on the de
   - It is Todo, at `/todo`.
 <!--#endif-->
   - Acceptance: a title the server refuses doesn't stay on screen; the old one comes back.
+<!--#if (offlineDb != true)-->
+  - Acceptance: an item changed meanwhile in another tab or on another device isn't replaced by an older copy; the page shows the newer one and says so, and a title being typed stays in its field.
+<!--#endif-->
 - **The user's own data**: the export of personal data includes the items, and deleting the account deletes them (`profile-and-privacy.md`).
 <!--#if (offlineDb == true)-->
 - **It works offline.** Every add, edit and delete is saved on the device first, in the browser's own storage on the web and in the app's own files in the native apps, then synced in the background. The list looks and works the same with and without a connection, survives a restart without one, and shows a change from another device as it arrives.

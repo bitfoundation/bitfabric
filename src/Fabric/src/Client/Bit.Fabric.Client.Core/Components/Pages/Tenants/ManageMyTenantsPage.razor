@@ -45,7 +45,7 @@
                 <AuthorizeView Policy="@AppFeatures.Management.Tenant_Invite">
 
                     @* 2. Invite a user to the current tenant. *@
-                    <BitAccordionListOption Key="invite"
+                    <BitAccordionListOption Key="@InviteSection"
                                             IsDisabled="currentTenant is null"
                                             Title="@(currentTenant is null
                                                        ? Localizer[nameof(AppStrings.Invite)]
@@ -71,6 +71,11 @@
                                 </BitStack>
                             </BitStack>
                         </EditForm>
+                        @if (expandedSection is InviteSection)
+                        {
+                            <br />
+                            <TenantInvitations @ref="invitationsRef" />
+                        }
                     </BitAccordionListOption>
 
                 </AuthorizeView>

@@ -9,7 +9,7 @@ namespace Boilerplate.WorkbenchTests.Features.Boards;
 /// picks in the board's file and wakes the wait of the agent whose task the board names, its words follow the board's
 /// language, and only the user the agent works for sees it. Each test submits a board of its own, so its file is its own.
 /// </summary>
-[TestClass, TestCategory("UITest")]
+[TestClass, TestCategory("IntegrationTest")]
 public class BoardSubmitTests
 {
     public Microsoft.VisualStudio.TestTools.UnitTesting.TestContext TestContext { get; set; } = default!;

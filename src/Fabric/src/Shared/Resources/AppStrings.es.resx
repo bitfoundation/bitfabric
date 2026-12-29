@@ -147,7 +147,7 @@
     <value>Ha ocurrido un error desconocido al iniciar sesión con una cuenta externa</value>
   </data>
   <data name="UpdateConcurrencyException" xml:space="preserve">
-    <value>El registro fue modificado por otro usuario después de que obtuvo los datos originales. La operación fue cancelada.</value>
+    <value>Esto se modificó en otro lugar después de que lo abrió, así que su cambio no se guardó.</value>
   </data>
   <data name="ResourceNotFoundException" xml:space="preserve">
     <value>Recurso no encontrado</value>
@@ -277,6 +277,9 @@
   </data>
   <data name="SomethingWentWrong" xml:space="preserve">
     <value>¡Ups, algo salió mal...</value>
+  </data>
+  <data name="GettingPageReady" xml:space="preserve">
+    <value>Preparando la página...</value>
   </data>
   <data name="BackToHome" xml:space="preserve">
     <value>Volver al inicio</value>

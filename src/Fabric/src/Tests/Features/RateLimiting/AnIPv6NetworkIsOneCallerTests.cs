@@ -6,7 +6,7 @@ namespace Bit.Fabric.Tests.Features.RateLimiting;
 [TestClass]
 public class AnIPv6NetworkIsOneCallerTests
 {
-    [TestMethod]
+    [TestMethod, TestCategory("FastTest")]
     [DataRow("2001:db8:0:1::1", "2001:db8:0:1:ffff:ffff:ffff:ffff", true)]
     [DataRow("2001:db8:0:1::1", "2001:db8:0:2::1", false)]
     [DataRow("203.0.113.7", "203.0.113.8", false)]

@@ -60,14 +60,14 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
     /// </summary>
     private async Task KickOutTenantUsers(Guid tenantId, CancellationToken cancellationToken)
     {
-        var userSessions = await DbContext.UserSessions.Where(us => us.TenantId == tenantId && us.SignalRConnectionId != null)
-                                                       .Select(us => new { us.Id, us.SignalRConnectionId })
-                                                       .ToListAsync(cancellationToken);
+        var userSessionIds = await DbContext.UserSessions.Where(us => us.TenantId == tenantId)
+                                                         .Select(us => us.Id)
+                                                         .ToListAsync(cancellationToken);
 
         await DbContext.UserSessions.Where(us => us.TenantId == tenantId).ExecuteDeleteAsync(cancellationToken);
 
         // Check out AppHub's comments for more info.
-        await appHubContext.Clients.PublishSessionRevoked(userSessions.Select(us => (us.Id, us.SignalRConnectionId!)), cancellationToken);
+        await appHubContext.Clients.PublishSessionRevoked(userSessionIds, cancellationToken);
     }
 
     private async Task Validate(Tenant tenant, CancellationToken cancellationToken)

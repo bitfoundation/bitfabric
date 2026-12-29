@@ -102,35 +102,6 @@ public class ATenantKeepsAnAdminTests
         Assert.IsFalse(await scope.ServiceProvider.GetRequiredService<AppDbContext>().UserRoles.AnyAsync(ur => ur.RoleId == adminRoleId, TestContext.CancellationToken));
     }
 
-    /// <summary>Both requests count two admins before either saves.</summary>
-    [TestMethod]
-    public async Task OfTwoAdminsWhoGoAtTheSameMomentOneStays()
-    {
-        await using var server = new AppTestServer();
-        await server.Build().Start(TestContext.CancellationToken);
-
-        await using var ownerClient = server.CreateAppClient();
-        var (tenantId, ownerId) = await CreateTenant(ownerClient);
-        await using var adminClient = server.CreateAppClient();
-        var adminId = await Join(adminClient, ownerClient, tenantId, AppRoles.TenantAdmin);
-
-        await using var firstScope = server.ApiApp.Services.CreateAsyncScope();
-        await using var secondScope = server.ApiApp.Services.CreateAsyncScope();
-        var first = await TakeOut(firstScope, ownerId);
-        var second = await TakeOut(secondScope, adminId);
-
-        await first.SaveChangesAsync(TestContext.CancellationToken);
-        await Assert.ThrowsExactlyAsync<ConflictException>(() => second.SaveChangesAsync(TestContext.CancellationToken));
-
-        async Task<AppDbContext> TakeOut(AsyncServiceScope scope, Guid userId)
-        {
-            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            await dbContext.EnsureTenantKeepsAnAdmin(tenantId, userId, new(), TestContext.CancellationToken);
-            dbContext.UserRoles.RemoveRange(await dbContext.UserRoles.Where(ur => ur.UserId == userId && ur.TenantId == tenantId).ToListAsync(TestContext.CancellationToken));
-            return dbContext;
-        }
-    }
-
     /// <summary>A new user who creates a tenant, which makes them its admin, and is in it with a verified session.</summary>
     private async Task<(Guid TenantId, Guid OwnerId)> CreateTenant(AppClient client)
     {

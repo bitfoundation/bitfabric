@@ -247,8 +247,17 @@
   <data name="AiChatPanelImageSignInMessage" xml:space="preserve">
     <value>Log ind for at sende et billede sammen med din besked.</value>
   </data>
+  <data name="AiChatPanelAiAssistant" xml:space="preserve">
+    <value>AI-assistent</value>
+  </data>
+  <data name="AiChatAnswerCutOff" xml:space="preserve">
+    <value>Svaret blev for langt og stopper her. Bed om resten.</value>
+  </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
     <value>Hej{0}! Jeg er {1}. Hvad kan jeg hjælpe dig med?</value>
+  </data>
+  <data name="AiChatNoModelAnswer" xml:space="preserve">
+    <value>Assistenten er ikke sat op endnu, så den kan ikke svare på spørgsmål. Det kan den, når dens AI-nøgle er tilføjet.</value>
   </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>Åbn siden til nulstilling af adgangskode, og fortæl mig, hvordan den virker</value>

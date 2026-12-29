@@ -32,4 +32,17 @@ public partial class AppAccentColorSwitcher
         TenantProfile?.AccentColor is { } tenantColor ? $"--bit-acs-ntr:{tenantColor}" :
         //#endif
         null;
+
+    /// <summary>The library's own names are English.</summary>
+    private string? ColorName(BitAccentColorItem color) => color.Name switch
+    {
+        "Default" => Localizer[nameof(AppStrings.AccentColorDefault)],
+        "Blue" => Localizer[nameof(AppStrings.AccentColorBlue)],
+        "Purple" => Localizer[nameof(AppStrings.AccentColorPurple)],
+        "Green" => Localizer[nameof(AppStrings.AccentColorGreen)],
+        "Orange" => Localizer[nameof(AppStrings.AccentColorOrange)],
+        "Teal" => Localizer[nameof(AppStrings.AccentColorTeal)],
+        "Rose" => Localizer[nameof(AppStrings.AccentColorRose)],
+        _ => null
+    };
 }

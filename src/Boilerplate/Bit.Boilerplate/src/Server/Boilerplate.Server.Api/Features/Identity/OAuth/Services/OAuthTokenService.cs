@@ -85,8 +85,7 @@ public partial class OAuthTokenService(AppDbContext dbContext,
             StartedOn = timeProvider.GetUtcNow().ToUnixTimeSeconds(),
             IP = HttpContext.Connection.RemoteIpAddress?.ToString(),
             //#if (cloudflare == true)
-            // Same source CreateUserSession uses, so a grant reads like every other row in the sessions list.
-            Address = $"{HttpContext.Request.Headers["cf-ipcountry"]}, {HttpContext.Request.Headers["cf-ipcity"]}",
+            Address = HttpContext.Request.GetVisitorLocation(),
             //#endif
             //#if (multitenant == true)
             TenantId = stored.TenantId,

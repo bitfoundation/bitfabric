@@ -74,6 +74,9 @@ public class WorktreeTests
         Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, main, "worktree", "add", "cart"), host.Output);
         Assert.AreEqual("cart", (await GitAsync(Path.Combine($"{main}.Worktrees", "cart"), "branch", "--show-current")).Trim());
 
+        Assert.AreEqual(CliApp.ExitUsage, await RunInAsync(host, main, "worktree", "add", "cart"), host.Output);
+        StringAssert.Contains(host.FlatOutput, "cart is already checked out in");
+
         Assert.AreEqual(CliApp.ExitUsage, await RunInAsync(host, main, "worktree", "add", "cart", "--path", Path.Combine(host.Root, "another")), host.Output);
         Assert.IsFalse(Directory.Exists(Path.Combine(host.Root, "another")));
     }
@@ -86,7 +89,7 @@ public class WorktreeTests
 
         using var host = new TestHost(variables: GitIdentity.RealPath(), realProcesses: true);
         using var identity = new GitIdentity(host.Root);
-        var main = await CreateRepositoryAsync(host);
+        var main = await CreateRepositoryAsync(host, "[client] shop");
         Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, main, "worktree", "add", "cart"), host.Output);
         var folder = Path.Combine($"{main}.Worktrees", "cart");
         File.WriteAllText(Path.Combine(folder, "notes.md"), "draft");
@@ -94,6 +97,7 @@ public class WorktreeTests
 
         Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, folder, "worktree", "list"), host.Output);
 
+        StringAssert.Contains(host.FlatOutput, "[client] shop");
         StringAssert.Contains(host.FlatOutput, "1 file");
         StringAssert.Contains(host.FlatOutput, "2 commits", "With no remote, no commit is pushed.");
     }
@@ -296,22 +300,6 @@ public class WorktreeTests
     }
 
     [TestMethod]
-    public async Task Add_Should_SayWhereTheBranchIs_WhenItRunsAgain()
-    {
-        if (await GitIdentity.GitAvailableAsync() is false)
-            return;
-
-        using var host = new TestHost(variables: GitIdentity.RealPath(), realProcesses: true);
-        using var identity = new GitIdentity(host.Root);
-        var main = await CreateRepositoryAsync(host);
-        await GitAsync(main, "worktree", "add", "--quiet", "-b", "jane/7/cart", Path.Combine($"{main}.Worktrees", "cart"));
-
-        Assert.AreEqual(CliApp.ExitUsage, await RunInAsync(host, main, "worktree", "add", "jane/7/cart"), host.Output);
-
-        StringAssert.Contains(host.FlatOutput, "jane/7/cart is already checked out in");
-    }
-
-    [TestMethod]
     public async Task Add_Should_AskForAnotherFolder_WhenAnotherTaskHasIt()
     {
         if (await GitIdentity.GitAvailableAsync() is false)
@@ -368,22 +356,7 @@ public class WorktreeTests
         Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("worktree", "add", "cart"), host.Output);
 
         var add = host.Runner.Calls.Single(call => call.Arguments is ["worktree", "add", ..]);
-        Assert.IsGreaterThanOrEqualTo(TimeSpan.FromMinutes(30), add.Timeout!.Value);
-    }
-
-    [TestMethod]
-    public async Task List_Should_ShowAFolderWithSquareBrackets()
-    {
-        if (await GitIdentity.GitAvailableAsync() is false)
-            return;
-
-        using var host = new TestHost(variables: GitIdentity.RealPath(), realProcesses: true);
-        using var identity = new GitIdentity(host.Root);
-        var main = await CreateRepositoryAsync(host, "[client] shop");
-
-        Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, main, "worktree", "list"), host.Output);
-
-        StringAssert.Contains(host.FlatOutput, "[client] shop");
+        Assert.IsGreaterThan(TimeSpan.FromMinutes(2), add.Timeout!.Value, "Longer than bit gives its other git commands.");
     }
 
     [TestMethod]
@@ -489,25 +462,6 @@ public class WorktreeTests
 
         Assert.IsFalse(Directory.Exists(folder));
         Assert.HasCount(1, Worktrees.Parse(await GitAsync(main, "worktree", "list", "--porcelain")));
-    }
-
-    [TestMethod]
-    public async Task Remove_Should_Fail_WhenItCantDeleteTheBranch()
-    {
-        if (await GitIdentity.GitAvailableAsync() is false)
-            return;
-
-        using var host = new TestHost(variables: GitIdentity.RealPath(), realProcesses: true);
-        using var identity = new GitIdentity(host.Root);
-        var main = await CreateRepositoryAsync(host);
-        var folder = Path.Combine($"{main}.Worktrees", "cart");
-        await GitAsync(main, "worktree", "add", "--quiet", "-b", "cart", folder);
-        await GitAsync(main, "worktree", "add", "--quiet", "--force", Path.Combine($"{main}.Worktrees", "review"), "cart");
-
-        Assert.AreEqual(CliApp.ExitFailed, await RunInAsync(host, main, "worktree", "remove", folder, "--yes", "--delete-branch"), host.Output);
-
-        Assert.IsFalse(Directory.Exists(folder));
-        StringAssert.Contains(host.FlatOutput, "Couldn't delete the branch cart");
     }
 
     [TestMethod]

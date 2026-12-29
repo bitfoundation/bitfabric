@@ -203,7 +203,7 @@ public static class ApiODataFacts
     //#if (multitenant == true)
     public static readonly GuideExcerpt TenantQueryFilter = new("src/Server/Boilerplate.Server.Api/Infrastructure/Data/AppDbContext.cs", """
         // Referencing CurrentTenantId (an AppDbContext's instance property) makes EF Core evaluate the filter per context instance.
-        modelBuilder.Entity<TEntity>().HasQueryFilter(x => x.TenantId == CurrentTenantId);
+        modelBuilder.Entity<TEntity>().HasQueryFilter("Tenant", x => x.TenantId == CurrentTenantId);
         """, [2]);
     //#endif
 

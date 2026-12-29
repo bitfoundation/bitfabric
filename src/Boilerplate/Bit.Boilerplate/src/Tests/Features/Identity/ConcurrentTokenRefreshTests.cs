@@ -89,6 +89,22 @@ public class ConcurrentTokenRefreshTests
             Assert.IsNull(await client.AuthManager.RefreshToken(requestedBy: "after").WaitAsync(timeout, cancellationToken));
         }
 
+        // A refresh the server did, whose answer got lost on the network, is sent once more while the server still takes its token.
+        answerRefresh = null;
+        await using (var client = server.CreateAppClient())
+        {
+            await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
+
+            answerRefresh = async (real, request) =>
+            {
+                answerRefresh = null;
+                await real.Refresh(request, cancellationToken);
+                throw new TransientException("The answer got lost.");
+            };
+
+            Assert.IsNotNull(await client.AuthManager.RefreshToken(requestedBy: nameof(ConcurrentTokenRefresh)).WaitAsync(timeout, cancellationToken), "The refresh wasn't sent again.");
+        }
+
         // A refresh answered after she signed out doesn't sign her back in.
         await using (var client = await ClientWithARefreshToken(server))
         {

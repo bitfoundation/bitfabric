@@ -7,7 +7,7 @@ using Boilerplate.Workbench.Components.Progress;
 namespace Boilerplate.WorkbenchTests.Features.Progress;
 
 /// <summary>A task's page, rendered in memory against the review of a running Workbench.</summary>
-[TestClass, TestCategory("UITest")]
+[TestClass, TestCategory("IntegrationTest")]
 public class ProgressPageTests
 {
     private const string SecretField = ".ask-secret textarea";

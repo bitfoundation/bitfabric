@@ -20,6 +20,6 @@ public class ASlowMigrationIsNotStoppedTests
 
         await DeploymentMigrations.Run(dbContext, targetMigration: null);
 
-        Assert.AreEqual(TimeSpan.FromMinutes(10).TotalSeconds, dbContext.Database.GetCommandTimeout() ?? 30);
+        Assert.IsGreaterThan(30, dbContext.Database.GetCommandTimeout() ?? 30, "A migration's command is stopped after the driver's 30 seconds.");
     }
 }

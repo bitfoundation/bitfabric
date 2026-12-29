@@ -23,9 +23,12 @@ public static class IClientProxyExtensions
 
     extension(IHubClients clients)
     {
-        public async Task PublishSessionRevoked(IEnumerable<(Guid UserSessionId, string SignalRConnectionId)> userSessions, CancellationToken cancellationToken)
+        /// <summary>
+        /// Every open tab or app of these sessions signs out at once.
+        /// </summary>
+        public async Task PublishSessionRevoked(IEnumerable<Guid> userSessionIds, CancellationToken cancellationToken)
         {
-            await Task.WhenAll(userSessions.Select(us => clients.Client(us.SignalRConnectionId).Publish(SharedAppMessages.SESSION_REVOKED, us.UserSessionId, cancellationToken)));
+            await Task.WhenAll(userSessionIds.Select(id => clients.Group(AppHub.SessionGroupName(id)).Publish(SharedAppMessages.SESSION_REVOKED, id, cancellationToken)));
         }
     }
 }

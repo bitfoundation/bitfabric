@@ -1,15 +1,20 @@
 //+:cnd:noEmit
 using System.Linq.Expressions;
 using System.Collections.Concurrent;
+using Bunit;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http.Connections;
+using Microsoft.AspNetCore.SignalR.Client;
+using Boilerplate.Client.Core.Components;
 
 namespace Boilerplate.Tests.Features.SignalR;
 
 [TestClass]
 public class AppHubConnectionTests
 {
-    public TestContext TestContext { get; set; } = default!;
+    public Microsoft.VisualStudio.TestTools.UnitTesting.TestContext TestContext { get; set; } = default!;
 
     /// <summary>
     /// A sign-in while the connection is reconnecting asks it to start (See AppClientCoordinator), and HubConnection starts
@@ -155,6 +160,74 @@ public class AppHubConnectionTests
                     await Task.Delay(200, cancellationToken);
                 }
             }
+        }
+    }
+
+    /// <summary>The browser sends the cookie for a WebSocket a page of another sub-domain opens too, so without the token the connection is nobody's.</summary>
+    [TestMethod]
+    public async Task TheCookieAlone_Should_OpenNobodysConnection()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
+        var accessToken = await client.Services.GetRequiredService<IAuthTokenProvider>().GetAccessToken();
+
+        await using var hubConnection = new HubConnectionBuilder()
+            .WithUrl(new Uri(server.ApiAppAddress, "app-hub"), options =>
+            {
+                options.Transports = HttpTransportType.WebSockets;
+                options.Headers["Cookie"] = $"access_token={accessToken}";
+            })
+            .Build();
+        await hubConnection.StartAsync(cancellationToken);
+
+        var report = string.Join(Environment.NewLine, await hubConnection.InvokeAsync<string[]>(SharedAppMessages.GetDiagnosticReport, cancellationToken));
+
+        Assert.Contains("IsAuthenticated: false", report, "The hub signed the connection in by its cookie.");
+    }
+
+    /// <summary>
+    /// The app starts the connection once, a few seconds in. When that try meets an outage, the connection is started again
+    /// as soon as the app reaches its server.
+    /// </summary>
+    [TestMethod]
+    public async Task AFirstStartThatFails_Should_BeTriedAgainOnceTheAppIsBackOnline()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+        var outage = new HubOutage();
+        outage.Begin();
+
+        await using var server = new AppTestServer();
+        await server.Build(configureTestServices: services => services.AddSingleton<IStartupFilter>(outage)).Start(cancellationToken);
+
+        await using var ctx = server.CreateBunitContext();
+        ctx.JSInterop.Setup<Bit.Butil.UserAgentProperties>().SetResult(new()); // The app doesn't start without it.
+        var hubConnection = ctx.Services.GetRequiredService<AppHubConnection>();
+
+        var failed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        ctx.Services.GetRequiredService<PubSubService>().Subscribe(ClientAppMessages.IS_ONLINE_CHANGED, async isOnline =>
+        {
+            if (isOnline is false)
+            {
+                failed.TrySetResult();
+            }
+        });
+
+        ctx.Render<AppClientCoordinator>(parameters => parameters.AddCascadingValue(Task.FromResult(new AuthenticationState(IAuthTokenProvider.Anonymous()))));
+
+        await failed.Task.WaitAsync(TimeSpan.FromSeconds(30), cancellationToken);
+        outage.End();
+
+        await ctx.Services.GetRequiredService<SavedAppSettingsService>().Refresh(cancellationToken); // Any call to the server
+
+        for (var start = Stopwatch.GetTimestamp(); hubConnection.IsConnected is false;)
+        {
+            Assert.IsLessThan(30, Stopwatch.GetElapsedTime(start).TotalSeconds, "The app is online, and its connection wasn't started again.");
+            await Task.Delay(100, cancellationToken);
         }
     }
 

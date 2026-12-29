@@ -7,7 +7,7 @@ using Bunit;
 
 namespace Bit.Fabric.Tests.Features.Monitoring;
 
-[TestClass, TestCategory("UITest")]
+[TestClass]
 public class ProjectHistoryTabTests
 {
     /// <summary>

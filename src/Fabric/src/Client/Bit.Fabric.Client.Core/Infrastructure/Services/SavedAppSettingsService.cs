@@ -11,6 +11,9 @@ public partial class SavedAppSettingsService
 {
     public const string StorageKey = "AppSettings";
 
+    /// <summary>When <see cref="Refresh"/> last stored them, so a start page a service worker kept since before doesn't bring its older ones back.</summary>
+    public const string FetchedOnStorageKey = "AppSettingsFetchedOn";
+
     [AutoInject] private IStorageService storageService = default!;
     [AutoInject] private IAppSettingsController appSettingsController = default!;
     [AutoInject] private ILogger<SavedAppSettingsService> logger = default!;
@@ -41,6 +44,7 @@ public partial class SavedAppSettingsService
             var values = await appSettingsController.GetClientValues(cancellationToken);
 
             await storageService.SetItem(StorageKey, JsonSerializer.Serialize(values, AppJsonContext.Default.DictionaryStringString));
+            await storageService.SetItem(FetchedOnStorageKey, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds().ToString(CultureInfo.InvariantCulture));
         }
         catch (Exception exp) when (exp is not OperationCanceledException)
         {

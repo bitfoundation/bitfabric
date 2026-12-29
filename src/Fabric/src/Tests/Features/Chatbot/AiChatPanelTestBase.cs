@@ -41,7 +41,7 @@ public abstract class AiChatPanelTestBase : AppPageTest
         }
     }
 
-    private Task<bool> IsKeptOnTheDevice(string text)
+    protected Task<bool> IsKeptOnTheDevice(string text)
     {
         return Page.EvaluateAsync<bool>("""
             async text => {

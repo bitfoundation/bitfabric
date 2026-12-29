@@ -182,6 +182,11 @@ public static partial class Program
                                                                    Cron.Weekly(DayOfWeek.Monday, 7));
         scheduled.Add(ProjectScansEmailJobRunner.RecurringJobId);
 
+        recurringJobManager.AddOrUpdate<Features.Caching.CachePurgeJobRunner>(Features.Caching.CachePurgeJobRunner.RecurringJobId,
+                                                                             runner => runner.PurgePending(CancellationToken.None),
+                                                                             Features.Caching.CachePurgeJobRunner.Every5Minutes);
+        scheduled.Add(Features.Caching.CachePurgeJobRunner.RecurringJobId);
+
         app.RemoveUnscheduledRecurringJobs(scheduled);
 
         return app;

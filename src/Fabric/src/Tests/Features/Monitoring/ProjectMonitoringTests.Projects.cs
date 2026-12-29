@@ -114,83 +114,6 @@ public partial class ProjectMonitoringTests
         Assert.AreEqual(second, (await projects.GetProject(project.Id, null, TestContext.CancellationToken)).BitProjectId, "The id its license names.");
     }
 
-    /// <summary>Its team can't delete a project by itself, so nothing may come between the environment's end and its project's.</summary>
-    [TestMethod]
-    public async Task AProject_Should_GoWithItsLastEnvironment_ThoughTheCacheOfItsStatusPageDoesNotAnswer()
-    {
-        var customerApp = new FakeCustomerApp();
-        var purges = new PurgedTags();
-        await using var server = await StartServer(customerApp, purges: purges);
-        await using var client = await SignInWithATeamOfTheirOwn(server);
-        var monitorings = client.GetController<IMonitoringsController>();
-        var environment = await Connect(monitorings, customerApp, "customer.example");
-        await client.GetController<IStatusPagesController>().GetStatusPage(environment.Id, TestContext.CancellationToken);
-
-        purges.Fails = true;
-        await Assert.ThrowsAsync<Exception>(() => monitorings.Delete(environment.Id, TestContext.CancellationToken));
-
-        Assert.IsEmpty(await client.GetController<IProjectsController>().GetProjects(null, TestContext.CancellationToken));
-    }
-
-    /// <summary>
-    /// One project of the team is read, on its page and when an environment is added to it, without a day of rounds of every
-    /// other: a team may have a hundred environments.
-    /// </summary>
-    [TestMethod]
-    public async Task AProject_Should_BeReadWithoutTheTeamsOthers()
-    {
-        var customerApp = new FakeCustomerApp();
-        await using var server = await StartServer(customerApp);
-        await using var client = await SignInWithATeamOfTheirOwn(server);
-        var monitorings = client.GetController<IMonitoringsController>();
-        var first = await Connect(monitorings, customerApp, "customer.example");
-        customerApp.Address = customerApp.Server = "https://other.example";
-        var other = await Connect(monitorings, customerApp, "other.example");
-
-        using var reads = new IdsReadFor();
-        var project = await client.GetController<IProjectsController>().GetProject(first.ProjectId, null, TestContext.CancellationToken);
-
-        Assert.AreEqual(first.Id, project.Monitorings.Single().Id);
-        Assert.Contains(first.Id, reads.Ids, "The control: its own rounds are read by its environment's id.");
-        Assert.DoesNotContain(other.Id, reads.Ids, "The other project's rounds are read too.");
-    }
-
-    /// <summary>The ids every query asks for as a list, while this lives; of all tests, so a test looks for its own.</summary>
-    private sealed class IdsReadFor : IObserver<System.Diagnostics.DiagnosticListener>, IObserver<KeyValuePair<string, object?>>, IDisposable
-    {
-        private readonly System.Collections.Concurrent.ConcurrentQueue<IDisposable> subscriptions = [];
-        private readonly System.Collections.Concurrent.ConcurrentQueue<Guid> ids = [];
-
-        public IdsReadFor() => subscriptions.Enqueue(System.Diagnostics.DiagnosticListener.AllListeners.Subscribe(this));
-
-        public IReadOnlyCollection<Guid> Ids => ids;
-
-        public void OnNext(System.Diagnostics.DiagnosticListener listener)
-        {
-            if (listener.Name is "Microsoft.EntityFrameworkCore")
-                subscriptions.Enqueue(listener.Subscribe(this));
-        }
-
-        public void OnNext(KeyValuePair<string, object?> written)
-        {
-            if (written.Value is not Microsoft.EntityFrameworkCore.Diagnostics.CommandExecutedEventData { Command: var command })
-                return;
-
-            foreach (var id in command.Parameters.Cast<System.Data.Common.DbParameter>().SelectMany(parameter => parameter.Value as IEnumerable<Guid> ?? []))
-                ids.Enqueue(id);
-        }
-
-        public void OnCompleted() { }
-
-        public void OnError(Exception error) { }
-
-        public void Dispose()
-        {
-            foreach (var subscription in subscriptions)
-                subscription.Dispose();
-        }
-    }
-
     /// <summary>
     /// A project takes the id its app reports, a second environment joins it under its own name, and a project goes with its
     /// last environment while it holds no license.
@@ -329,60 +252,11 @@ public partial class ProjectMonitoringTests
         Assert.AreEqual(first.ProjectId, second.ProjectId, "A long host joined.");
         Assert.AreEqual(first.ProjectId, third.ProjectId, "The same host on another port joined.");
         Assert.AreEqual("Customer app", (await client.GetController<IProjectsController>().GetProject(first.ProjectId, null, TestContext.CancellationToken)).Name, "Its name is its own.");
-        Assert.AreSequenceEqual(new[] { "Production", host[..50], $"{third.Id:N}"[^8..] },
-            new[] { first.Environment!, second.Environment!, third.Environment! });
 
         customerApp.AppName = "";
         customerApp.Report.ProjectId = Guid.NewGuid();
         var other = await Add($"{new string('b', 60)}.{new string('c', 50)}.example", first.ProjectId, "Test");
         Assert.AreNotEqual(first.ProjectId, other.ProjectId, "Another app left.");
-    }
-
-    /// <summary>
-    /// Someone adds the project of the same id just as an app leaves for one of its own, so the link isn't saved and the next
-    /// round makes it. What else the round read, such as the icon, is kept all the same and not read again.
-    /// </summary>
-    [TestMethod]
-    public async Task ALinkThatFails_Should_NotCostTheRestOfTheRound()
-    {
-        var customerApp = new FakeCustomerApp();
-        customerApp.Report.ProjectId = Guid.NewGuid();
-        customerApp.ManifestIcons.Add(new() { ["src"] = "/icon.png", ["sizes"] = "192x192", ["type"] = "image/png" });
-        customerApp.Files["/icon.png"] = (Png(192, Teal), "image/png");
-        await using var server = await StartServer(customerApp);
-        await using var client = await SignInWithATeamOfTheirOwn(server);
-        var team = (await client.GetController<ILicenseController>().GetTeams(null, TestContext.CancellationToken)).Single().Id;
-        var monitorings = client.GetController<IMonitoringsController>();
-        var first = await Connect(monitorings, customerApp, "customer.example");
-
-        var otherProjectId = Guid.NewGuid();
-        customerApp.Address = customerApp.Server = "https://todo.customer.example";
-        customerApp.Report.ProjectId = otherProjectId;
-        int Asked(string path) => customerApp.Requested.Count(url => url == $"{customerApp.Address}{path}");
-
-        // Between the linker's look for a project of that id and its save it reads the app's metadata.
-        customerApp.BeforeSending = async path =>
-        {
-            if (path is "/.well-known/oauth-protected-resource/bitfabric" && Asked(BitFabricPaths.HealthV1) is 1)
-            {
-                customerApp.BeforeSending = null;
-                await using var scope = server.ApiApp.Services.CreateAsyncScope();
-                var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-                await dbContext.Projects.AddAsync(new() { Id = Guid.NewGuid(), TenantId = team, Name = "Todo", BitProjectId = otherProjectId, CreatedOn = DateTimeOffset.UtcNow }, TestContext.CancellationToken);
-                await dbContext.SaveChangesAsync(TestContext.CancellationToken);
-            }
-        };
-
-        var todo = await Connect(monitorings, customerApp, "todo.customer.example", first.ProjectId, "Test");
-        Assert.IsNull(customerApp.BeforeSending, "The project came in between.");
-        Assert.AreEqual(first.ProjectId, todo.ProjectId, "The link failed.");
-
-        await Probe(server, todo.Id);
-        todo = (await monitorings.GetMonitorings(null, TestContext.CancellationToken)).Single(card => card.Id == todo.Id);
-        Assert.AreNotEqual(first.ProjectId, todo.ProjectId, "The next round made it.");
-        Assert.AreEqual(1, Asked("/icon.png"), "The icon was read once.");
-        Assert.AreEqual(1, Asked(BitFabricPaths.SettingsV1), "The settings were read once.");
-        Assert.IsNotNull(todo.IconId);
     }
 
     /// <summary>

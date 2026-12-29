@@ -147,7 +147,7 @@
     <value>बाहरी अकाउंट से साइन इन करते समय अज्ञात त्रुटि हुई है</value>
   </data>
   <data name="UpdateConcurrencyException" xml:space="preserve">
-    <value>रिकॉर्ड को मूल डेटा प्राप्त करने के बाद किसी अन्य उपयोगकर्ता द्वारा संशोधित किया गया था। क्रिया रद्द कर दी गई।</value>
+    <value>आपके इसे खोलने के बाद इसे कहीं और बदला गया, इसलिए आपका बदलाव सहेजा नहीं गया।</value>
   </data>
   <data name="ResourceNotFoundException" xml:space="preserve">
     <value>संसाधन नहीं मिला</value>
@@ -277,6 +277,9 @@
   </data>
   <data name="SomethingWentWrong" xml:space="preserve">
     <value>ओह, कुछ गलत हो गया...</value>
+  </data>
+  <data name="GettingPageReady" xml:space="preserve">
+    <value>पेज तैयार हो रहा है...</value>
   </data>
   <data name="BackToHome" xml:space="preserve">
     <value>होम पर वापस जाएँ</value>

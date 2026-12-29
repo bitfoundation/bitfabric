@@ -3,7 +3,7 @@ namespace Boilerplate.Server.Api.Features.Identity.Services;
 
 public partial class UserClaimsService
 {
-    private Dictionary<Guid, Claim[]> _cachedClaims = [];
+    private Dictionary<string, Claim[]> _cachedClaims = [];
 
     [AutoInject]
     private AppDbContext dbContext = default!;
@@ -56,13 +56,17 @@ public partial class UserClaimsService
     /// </summary>
     public async Task<Claim[]> GetClaims(Guid userId, CancellationToken cancellationToken)
     {
-        if (_cachedClaims.TryGetValue(userId, out var cachedClaims))
-            return cachedClaims;
-
+        var key = userId.ToString();
         //#if (multitenant == true)
         Guid tenantId = httpContextAccessor.HttpContext!.Items.ContainsKey(AppClaimTypes.TENANT_ID) ?
             (Guid)httpContextAccessor.HttpContext!.Items[AppClaimTypes.TENANT_ID]! : Guid.Empty;
+        key += $"_{tenantId}";
+        //#endif
 
+        if (_cachedClaims.TryGetValue(key, out var cachedClaims))
+            return cachedClaims;
+
+        //#if (multitenant == true)
         var userClaimsQuery = dbContext.UserClaims.Where(uc => uc.UserId == userId)
             .Where(uc => uc.TenantId == null || uc.TenantId == tenantId)
             .Select(uc => new { ClaimType = uc.ClaimType!, ClaimValue = uc.ClaimValue! });
@@ -93,8 +97,6 @@ public partial class UserClaimsService
         var impliedQuotas = AppQuotas.GetRoleImpliedQuotas(role => claims.Any(c => c.Type == ClaimTypes.Role && c.Value == role), settings)
             .Select(implied => new Claim(implied.Quota.ClaimType, implied.Value.ToString(CultureInfo.InvariantCulture)));
 
-        _cachedClaims.Add(userId, [.. claims, .. impliedQuotas]);
-
-        return _cachedClaims[userId];
+        return _cachedClaims[key] = [.. claims, .. impliedQuotas];
     }
 }

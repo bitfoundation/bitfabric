@@ -76,6 +76,7 @@ public partial class AppClientCoordinator : AppComponentBase
 
             if (AppPlatform.IsBlazorHybrid is false)
             {
+                await JSRuntime.InvokeVoidAsync("App.prefetchNextVisit");
                 var userAgentData = await userAgent.Extract();
                 TelemetryContext.Platform = string.Join(' ', [userAgentData.Manufacturer, userAgentData.OsName, userAgentData.Name, "browser"]);
                 await cultureService.PersistCurrentCulture();
@@ -444,7 +445,21 @@ public partial class AppClientCoordinator : AppComponentBase
         hubConnection.Closed += HubConnectionStateChange;
         hubConnection.Reconnected += HubConnectionConnected;
         hubConnection.Reconnecting += HubConnectionStateChange;
+
+        // WithAutomaticReconnect only brings back a connection that was open once.
+        unsubscribes.Add(PubSubService.Subscribe(ClientAppMessages.IS_ONLINE_CHANGED, async payload =>
+        {
+            var isBackOnline = isOnline is false && payload is true;
+            isOnline = payload as bool?;
+
+            if (isBackOnline && hubConnection.IsConnected is false)
+            {
+                await EnsureSignalRStarted();
+            }
+        }));
     }
+
+    private bool? isOnline;
 
     private async Task EnsureSignalRStarted()
     {

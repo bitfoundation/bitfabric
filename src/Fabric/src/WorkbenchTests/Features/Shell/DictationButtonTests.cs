@@ -4,7 +4,7 @@ using Bunit;
 namespace Bit.Fabric.WorkbenchTests.Features.Shell;
 
 /// <summary>The microphone beside a field, with the browser's speech recognition played by the test.</summary>
-[TestClass, TestCategory("UITest")]
+[TestClass, TestCategory("UnitTest")]
 public class DictationButtonTests
 {
     [TestMethod]

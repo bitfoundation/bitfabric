@@ -8,7 +8,7 @@ namespace Boilerplate.WorkbenchTests.Features.Boards;
 /// A picture on a board, rendered in memory: a click shows it large over the page in its frame's viewer, with the viewer's
 /// buttons in the board's language, and nothing opens it in a new tab.
 /// </summary>
-[TestClass, TestCategory("UITest")]
+[TestClass, TestCategory("UnitTest")]
 public class BoardImageTests
 {
     [TestMethod]

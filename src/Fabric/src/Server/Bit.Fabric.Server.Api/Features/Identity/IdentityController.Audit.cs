@@ -62,7 +62,7 @@ public partial class IdentityController
     private async Task SendNewSignInAlert(User user, AuditEntry row, CancellationToken cancellationToken)
     {
         var sessionsLink = new Uri(HttpContext.Request.GetWebAppUrl(), $"{PageUrls.Settings}/{PageUrls.SettingsSections.Sessions}");
-        var device = row.Device ?? "?";
+        var device = Request.GetKnownDevice() ?? "?";
         var ip = row.Ip ?? "?";
         var message = emailLocalizer[nameof(ApiStrings.NewSignInShortText), device, ip, sessionsLink.ToString()].ToString();
 

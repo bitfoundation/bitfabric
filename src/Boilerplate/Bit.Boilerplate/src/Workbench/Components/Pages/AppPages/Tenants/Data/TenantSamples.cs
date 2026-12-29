@@ -27,6 +27,13 @@ public static class TenantSamples
         _ => All(titleOf)
     };
 
+    /// <summary>One who hasn't answered and one who left, who may both enter the tenant.</summary>
+    public static List<TenantInvitationDto> Invitations() =>
+    [
+        new() { UserId = new(6, 0, 0, new byte[8]), DisplayName = "lena@example.com" },
+        new() { UserId = new(7, 0, 0, new byte[8]), DisplayName = "Omar Haddad", HasLeft = true }
+    ];
+
     public static List<TenantDto> All(Func<string, string> titleOf) =>
     [
         new()

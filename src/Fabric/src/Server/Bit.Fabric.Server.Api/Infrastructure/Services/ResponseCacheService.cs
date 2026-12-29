@@ -1,6 +1,6 @@
 using Bit.Fabric.Server.Api.Features.Attachments;
+using Bit.Fabric.Server.Api.Features.Caching;
 using Bit.Fabric.Server.Shared.Infrastructure.Services;
-using Hangfire.Server;
 using Microsoft.AspNetCore.OutputCaching;
 
 namespace Bit.Fabric.Server.Api.Infrastructure.Services;
@@ -18,9 +18,13 @@ namespace Bit.Fabric.Server.Api.Infrastructure.Services;
 /// </summary>
 public partial class ResponseCacheService
 {
+    /// <summary>The most tags Cloudflare takes in one purge request, on every plan.</summary>
+    public const int MaxTagsPerRequest = 100;
+
     // Required by AddHttpClient<ResponseCacheService> even when no CDN is configured: the typed client factory only
     // knows how to build this service through a constructor that takes an HttpClient.
     [AutoInject] private HttpClient httpClient = default!;
+    [AutoInject] private AppDbContext dbContext = default!;
     [AutoInject] private IOutputCacheStore outputCacheStore = default!;
     [AutoInject] private ServerApiSettings serverApiSettings = default!;
     [AutoInject] private JsonSerializerOptions jsonSerializerOptions = default!;
@@ -36,26 +40,47 @@ public partial class ResponseCacheService
     /// <summary>
     /// For responses tagged by an <see cref="AppResponseCacheAttribute.CacheTagTemplate"/>. Both the output cache
     /// entry and the CDN edge entry are stored under the tag (See <see cref="AppResponseCachePolicy"/>).
+    /// Call it once the change is saved, or save the tags with it (See <see cref="PendingCachePurgeExtensions.PurgeOnceSaved"/>).
     /// </summary>
     public async Task PurgeCacheTags(params string[] cacheTags)
     {
-        var tags = cacheTags.Distinct().ToArray();
+        await dbContext.PurgeOnceSaved(cacheTags, default);
+        await dbContext.SaveChangesAsync();
+        await PurgeNow(cacheTags);
+    }
 
-        foreach (var tag in tags)
+    /// <summary>Clears this app's own cache and starts a run of <see cref="CachePurgeJobRunner"/> for the CDN's.</summary>
+    public async Task PurgeNow(string[] cacheTags)
+    {
+        try
         {
-            await outputCacheStore.EvictByTagAsync(tag, default);
+            await EvictFromOutputCache(cacheTags, default);
+
+            backgroundJobClient.Enqueue<CachePurgeJobRunner>(runner => runner.PurgePending(CancellationToken.None));
         }
-        if (serverApiSettings.Cloudflare?.Configured is true)
+        catch (Exception exp)
         {
-            // A failed purge must not fail a change that is already saved; the job retries it instead.
-            backgroundJobClient.Enqueue<ResponseCacheService>(x => x.PurgeCloudflareCache(tags));
+            // The change and its tags are saved, so the job's next run does it.
+            serverExceptionHandler.Handle(exp, new() { { "Tags", string.Join(", ", cacheTags) } });
         }
     }
 
-    /// <summary>Every cached response of the app, on every tenant's host.</summary>
-    public async Task PurgeAllResponses()
+    /// <summary>For <see cref="CachePurgeJobRunner"/>, which keeps what is left to purge: throws unless every cache confirmed.</summary>
+    public async Task PurgeAndWait(string[] cacheTags, CancellationToken cancellationToken)
     {
-        await PurgeCacheTags(AppResponseCachePolicy.AllResponsesCacheTag);
+        await EvictFromOutputCache(cacheTags, cancellationToken);
+        if (serverApiSettings.Cloudflare?.Configured is true)
+        {
+            await PurgeCloudflareTags(cacheTags, cancellationToken);
+        }
+    }
+
+    private async Task EvictFromOutputCache(string[] tags, CancellationToken cancellationToken)
+    {
+        foreach (var tag in tags)
+        {
+            await outputCacheStore.EvictByTagAsync(tag, cancellationToken);
+        }
     }
 
     /// <summary>
@@ -70,35 +95,12 @@ public partial class ResponseCacheService
         await PurgeCacheTags([.. attachmentIds.Select(attachmentId => AttachmentCacheTagTemplate.Replace("{attachmentId}", attachmentId.ToString()).ToLowerInvariant())]);
     }
 
-
     /// <summary>
     /// Purges the edge cache by cache-tag, the way the output cache is purged. <see cref="AppResponseCachePolicy"/>
     /// stamps every edge cacheable response with a <c>Cache-Tag</c> header carrying the same tag, so one call here
     /// invalidates the page under every query string it was cached with and on every hostname of the zone - neither of
     /// which a purge by URL could do, since the edge keeps a separate entry per full URL.
     /// Purge by tag is available on all Cloudflare plans, including the free one.
-    /// </summary>
-    [AutomaticRetry(Attempts = 5, DelaysInSeconds = [15, 60, 180, 600, 1800] /*Outlasts Cloudflare's purge rate limit; a purge hours later is pointless.*/)]
-    public async Task PurgeCloudflareCache(string[] tags,
-        PerformContext context = null!,
-        CancellationToken cancellationToken = default)
-    {
-        try
-        {
-            await PurgeCloudflareTags(tags, cancellationToken);
-        }
-        catch (Exception exp)
-        {
-            serverExceptionHandler.Handle(exp, new()
-            {
-                { "Tags", string.Join(", ", tags) },
-                { "JobId", context.BackgroundJob.Id }
-            });
-            throw; // To retry the job
-        }
-    }
-
-    /// <summary>
     /// Throws unless every zone confirms the purge. Also used by <see cref="CloudflareHealthCheck"/>.
     /// </summary>
     public virtual async Task PurgeCloudflareTags(string[] tags, CancellationToken cancellationToken)
@@ -107,8 +109,7 @@ public partial class ResponseCacheService
 
         foreach (var zoneId in serverApiSettings.Cloudflare.ZoneIds)
         {
-            // Cloudflare accepts at most 100 tags per purge call.
-            foreach (var tagsChunk in tags.Chunk(100))
+            foreach (var tagsChunk in tags.Chunk(MaxTagsPerRequest))
             {
                 using var request = new HttpRequestMessage(HttpMethod.Post, $"{zoneId}/purge_cache");
                 request.Headers.Add("Authorization", $"Bearer {apiToken}");

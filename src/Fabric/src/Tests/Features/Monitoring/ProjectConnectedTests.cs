@@ -12,7 +12,7 @@ namespace Bit.Fabric.Tests.Features.Monitoring;
 /// The last step of adding a project, rendered in memory: each location's first check as it arrives, the next steps, and
 /// the project the app is in.
 /// </summary>
-[TestClass, TestCategory("UITest")]
+[TestClass]
 public class ProjectConnectedTests
 {
     [TestMethod]
@@ -21,7 +21,7 @@ public class ProjectConnectedTests
         var monitoringId = Guid.NewGuid();
         var now = DateTimeOffset.UtcNow;
         ProjectNetworkReadingDto eastern = new() { Location = "enam", Colo = "IAD", At = now, ResponseMs = 96 };
-        ProjectNetworkReadingDto oceania = new() { Location = "oc", Colo = "SYD", At = now, ResponseMs = 131 };
+        ProjectNetworkReadingDto oceania = new() { Location = "oc", Colo = "SYD", At = now };
 
         MonitoringDetailsDto Details(params ProjectNetworkReadingDto[] readings) => new()
         {
@@ -74,34 +74,8 @@ public class ProjectConnectedTests
         current = Details(eastern, oceania);
 
         cut.WaitForAssertion(() => Assert.Contains("The first checks from every location are in.", cut.Markup), TimeSpan.FromSeconds(20));
-        Assert.Contains("131 ms, data center SYD", cut.Markup);
+        Assert.Contains("no answer, data center SYD", cut.Markup);
         Assert.DoesNotContain("checking…", cut.Markup);
-    }
-
-    /// <summary>A location whose check got no answer has its reading too, so what stands above the locations says only that they are all in.</summary>
-    [TestMethod]
-    public async Task ALocationWithoutAnAnswer_Should_NotBeSaidToHaveAnswered()
-    {
-        var monitoringId = Guid.NewGuid();
-        var now = DateTimeOffset.UtcNow;
-        var controller = A.Fake<IMonitoringsController>();
-        A.CallTo(() => controller.GetMonitoring(monitoringId, A<CancellationToken>._)).Returns(new MonitoringDetailsDto
-        {
-            Monitoring = new() { Id = monitoringId, ProjectId = monitoringId, Name = "Customer app", Address = "https://customer.example", Locations = ["enam", "oc"], ConnectionStatus = ProjectConnectionStatus.Connected, Health = ProjectHealth.Operational },
-            CheckedAt = now,
-            HomePageMs = 212,
-            NetworkReadings = [new() { Location = "enam", Colo = "IAD", At = now, ResponseMs = 96 }, new() { Location = "oc", Colo = "SYD", At = now }]
-        });
-
-        await using var server = new AppTestServer();
-        await server.Build(configureTestWebAppServices: services => services.Replace(ServiceDescriptor.Singleton(controller))).Start(TestContext.CancellationToken);
-        await using var ctx = server.CreateBunitContext();
-
-        var cut = ctx.Render<ProjectConnected>(parameters => parameters.Add(p => p.MonitoringId, monitoringId));
-
-        cut.WaitForAssertion(() => Assert.Contains("no answer, data center SYD", cut.Markup));
-        Assert.Contains("The first checks from every location are in.", cut.Markup);
-        Assert.DoesNotContain("has answered", cut.Markup);
     }
 
     /// <summary>
@@ -166,9 +140,9 @@ public class ProjectConnectedTests
         var cut = ctx.Render<ProjectConnected>(parameters => parameters.Add(p => p.MonitoringId, monitoringId));
         cut.WaitForAssertion(() => Assert.HasCount(2, cut.FindComponents<BitRingLoading>()));
 
-        async Task Pass(TimeSpan span)
+        async Task PassUntil(Func<bool> isSeen)
         {
-            for (var end = time.GetUtcNow() + span; time.GetUtcNow() < end;)
+            for (var tries = 0; isSeen() is false && tries < 400; tries++)
             {
                 time.Advance(TimeSpan.FromSeconds(5));
                 await Task.Delay(50, TestContext.CancellationToken);
@@ -176,12 +150,12 @@ public class ProjectConnectedTests
         }
 
         // The second look fails, the third has Eastern North America's answer.
-        await Pass(TimeSpan.FromSeconds(15));
-        cut.WaitForAssertion(() => Assert.Contains("96 ms, data center IAD", cut.Markup), TimeSpan.FromSeconds(20));
+        await PassUntil(() => cut.Markup.Contains("96 ms, data center IAD"));
+        Assert.Contains("96 ms, data center IAD", cut.Markup);
         Assert.HasCount(1, cut.FindComponents<BitRingLoading>(), "Oceania is still looked for.");
 
-        await Pass(TimeSpan.FromMinutes(3));
-        cut.WaitForAssertion(() => Assert.IsEmpty(cut.FindComponents<BitRingLoading>(), "It stopped looking for Oceania."));
+        await PassUntil(() => cut.FindComponents<BitRingLoading>().Count is 0);
+        Assert.IsEmpty(cut.FindComponents<BitRingLoading>(), "It stopped looking for Oceania.");
         Assert.Contains("Not checked yet", cut.Markup);
         Assert.DoesNotContain("The first checks are running", cut.Markup);
     }

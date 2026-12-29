@@ -232,8 +232,14 @@
   <data name="AiChatPanelImageSignInMessage" xml:space="preserve">
     <value>Sign in to send a picture along with your message.</value>
   </data>
+  <data name="AiChatAnswerCutOff" xml:space="preserve">
+    <value>The answer got too long and stops here. Ask for the rest.</value>
+  </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
     <value>Greetings{0}! I'm here to make your app experience awesome! Got a question or need a hand?</value>
+  </data>
+  <data name="AiChatNoModelAnswer" xml:space="preserve">
+    <value>This assistant isn't set up yet, so it can't answer questions. It will once its AI key is added.</value>
   </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>What features does an app made with bit Fabric come with?</value>

@@ -680,6 +680,12 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
   <data name="OtpResendMessage" xml:space="preserve">
     <value>Geen code ontvangen?</value>
   </data>
+  <data name="UseAnotherEmailOrPhone" xml:space="preserve">
+    <value>Een ander e-mailadres of telefoonnummer gebruiken</value>
+  </data>
+  <data name="SignInTookTooLong" xml:space="preserve">
+    <value>Inloggen duurde te lang. Begin opnieuw.</value>
+  </data>
   <data name="Resend" xml:space="preserve">
     <value>Opnieuw verzenden</value>
   </data>

@@ -1,5 +1,7 @@
 using System.Text.RegularExpressions;
+using Bit.Fabric.Server.Api.Features.Caching;
 using Bit.Fabric.Server.Shared;
+using Bit.Fabric.Server.Shared.Infrastructure.Services;
 using Bit.Fabric.Shared.Features.AppSettings;
 using Bit.Fabric.Shared.Features.AppSettings.Dtos;
 
@@ -90,9 +92,7 @@ public partial class AppSettingsController : AppControllerBase, IAppSettingsCont
 
         row.Value = request.Value;
 
-        await DbContext.SaveChangesAsync(cancellationToken);
-
-        await Applied(request, cancellationToken);
+        await SaveAndApply(request, cancellationToken);
 
         return new()
         {
@@ -119,9 +119,7 @@ public partial class AppSettingsController : AppControllerBase, IAppSettingsCont
 
         DbContext.AppSettings.Remove(row);
 
-        await DbContext.SaveChangesAsync(cancellationToken);
-
-        await Applied(request, cancellationToken);
+        await SaveAndApply(request, cancellationToken);
     }
 
     [HttpGet, AllowAnonymous]
@@ -171,16 +169,21 @@ public partial class AppSettingsController : AppControllerBase, IAppSettingsCont
     /// A whole app's value may show in any cached page or answer, so all of them are purged, and again once every server
     /// and Server.Web have loaded it, since one that hadn't yet may have cached the old value meanwhile.
     /// </summary>
-    private async Task Applied(AppSettingRowDto request, CancellationToken cancellationToken)
+    private async Task SaveAndApply(AppSettingRowDto request, CancellationToken cancellationToken)
     {
+        string[] tags = request.IsTenantValue ? [] : [AppResponseCachePolicy.AllResponsesCacheTag];
+
+        await DbContext.PurgeOnceSaved(tags, cancellationToken);
+        await DbContext.SaveChangesAsync(cancellationToken);
+
         await store.Reload(cancellationToken);
 
         if (request.IsTenantValue)
             return;
 
-        await responseCacheService.PurgeAllResponses();
+        await responseCacheService.PurgeNow(tags);
 
-        backgroundJobClient.Schedule<ResponseCacheService>(service => service.PurgeAllResponses(), 2 * AppSettingsRefresher.Interval + TimeSpan.FromMinutes(1));
+        backgroundJobClient.Schedule<ResponseCacheService>(service => service.PurgeCacheTags(tags), 2 * AppSettingsRefresher.Interval + TimeSpan.FromMinutes(1));
     }
 
     private bool CanChangeWholeApp() => User.HasFeature(AppFeatures.Management.Tenant_Manage_Global);

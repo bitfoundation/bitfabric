@@ -77,6 +77,11 @@ public partial class WebServerPrerenderStateService : IPrerenderStateService, IA
             persistentComponentState!.PersistAsJson(item.Key, JsonSerializer.SerializeToElement(item.Value.Value, item.Value.TypeInfo));
         }
 
+        if (values.IsEmpty is false && serverWebSettings.WebAppRender.ServiceWorkerMode is ServiceWorkerMode.FullOffline)
+        {
+            persistentComponentState!.PersistAsJson(WebClientPrerenderStateService.PageTimeKey, DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+        }
+
         values.Clear();
     }
 

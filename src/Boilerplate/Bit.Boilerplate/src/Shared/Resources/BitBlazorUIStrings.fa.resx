@@ -678,4 +678,28 @@
     <value>خروج از تمام‌صفحه</value>
   </data>
   <!--#endif-->
+  <data name="AccentColorApply" xml:space="preserve">
+    <value>استفاده از رنگ {0}</value>
+  </data>
+  <data name="AccentColorDefault" xml:space="preserve">
+    <value>پیش‌فرض</value>
+  </data>
+  <data name="AccentColorBlue" xml:space="preserve">
+    <value>آبی</value>
+  </data>
+  <data name="AccentColorPurple" xml:space="preserve">
+    <value>بنفش</value>
+  </data>
+  <data name="AccentColorGreen" xml:space="preserve">
+    <value>سبز</value>
+  </data>
+  <data name="AccentColorOrange" xml:space="preserve">
+    <value>نارنجی</value>
+  </data>
+  <data name="AccentColorTeal" xml:space="preserve">
+    <value>سبزآبی</value>
+  </data>
+  <data name="AccentColorRose" xml:space="preserve">
+    <value>صورتی</value>
+  </data>
 </root>

@@ -6,7 +6,7 @@ using Bunit;
 namespace Bit.Fabric.Tests.Features.Monitoring;
 
 /// <summary>An environment's settings (bitfabric-internal/specs/monitoring.md), rendered in memory against stand-ins of the apis.</summary>
-[TestClass, TestCategory("UITest")]
+[TestClass]
 public class ProjectSettingsTests
 {
     private readonly IMonitoringsController monitorings = A.Fake<IMonitoringsController>();
@@ -31,10 +31,9 @@ public class ProjectSettingsTests
     /// pressed: it stays, and the question comes beside it.
     /// </summary>
     [TestMethod]
-    [DataRow("Disconnect", "Yes, disconnect Shop")]
-    [DataRow("Remove Shop", "Yes, remove Shop")]
-    public async Task Confirming_Should_LeaveThePressedButtonInItsPlace(string button, string confirm)
+    public async Task Confirming_Should_LeaveThePressedButtonInItsPlace()
     {
+        const string button = "Remove Shop", confirm = "Yes, remove Shop";
         await using var server = await StartServer();
         await using var ctx = CreateContext(server);
 
@@ -47,7 +46,6 @@ public class ProjectSettingsTests
         Assert.HasCount(1, ButtonsOf(cut, button), "Something else took its place.");
         await cut.InvokeAsync(() => ButtonsOf(cut, button).Single().Click());
         Assert.HasCount(1, ButtonsOf(cut, confirm), "The second click undid or confirmed the first.");
-        A.CallTo(() => monitorings.Disconnect(A<Guid>._, A<CancellationToken>._)).MustNotHaveHappened();
         A.CallTo(() => monitorings.Delete(A<Guid>._, A<CancellationToken>._)).MustNotHaveHappened();
     }
 

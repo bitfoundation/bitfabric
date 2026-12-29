@@ -25,6 +25,10 @@ public partial class ProjectMonitoringTests
         Assert.AreEqual("Customer app status", MetaOf(head, "og:title"));
         Assert.Contains("Customer app", MetaOf(head, "og:description")!);
         Assert.Contains("<title>Customer app status</title>", head);
+
+        var home = await HeadOf(server, "/en-US/");
+        Assert.AreEqual("bit Fabric", MetaOf(home, "og:title"));
+        Assert.Contains("<title>bit Fabric</title>", home);
     }
 
     [TestMethod]
@@ -52,17 +56,6 @@ public partial class ProjectMonitoringTests
         Assert.AreEqual("Customer app", MetaOf(head, "og:site_name"));
         Assert.IsNull(MetaOf(head, "og:image"), "bit Fabric's card is on a page that names bit Fabric nowhere.");
         Assert.AreEqual("summary", MetaOf(head, "twitter:card"));
-    }
-
-    [TestMethod]
-    public async Task TheAppsAddress_Should_SayWhatItIsWhereItIsShared()
-    {
-        await using var server = await StartServer(new FakeCustomerApp(), configure: configuration => configuration["WebAppRender:PrerenderEnabled"] = "true");
-
-        var head = await HeadOf(server, "/en-US/");
-
-        Assert.AreEqual("bit Fabric", MetaOf(head, "og:title"));
-        Assert.Contains("<title>bit Fabric</title>", head);
     }
 
     /// <summary>The head as the first part of the answer brings it, which is all a chat app reads.</summary>

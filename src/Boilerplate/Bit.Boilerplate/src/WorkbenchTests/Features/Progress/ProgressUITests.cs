@@ -163,7 +163,7 @@ public class ProgressUITests : ProgressPageTest
     [TestMethod]
     public async Task ASecret_Should_BePastedHereGoWhereTheQuestionSaysAndNeverShowAgain()
     {
-        const string secret = "cf_ui_secret_93d1";
+        const string secret = "-----BEGIN PRIVATE KEY-----\nbm90IGEga2V5\n-----END PRIVATE KEY-----";
 
         // A step of the user's and the question that takes its result often share an id; both wait side by side.
         var (id, _) = await Agent.Create("Claude Code", new(null, "Deploy to Test", null, null,
@@ -174,6 +174,7 @@ public class ProgressUITests : ProgressPageTest
 
         var cursor = (await Agent.GetTask(id!, CancellationToken.None))!.NewestEvent;
 
+        await Context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"]);
         await OpenProgress($"progress/{id}");
 
         var token = Ask("token");
@@ -185,7 +186,9 @@ public class ProgressUITests : ProgressPageTest
         await Expect(store).ToBeDisabledAsync();
         await Expect(token.Locator(".dictation")).ToHaveCountAsync(0);
 
-        await field.FillAsync(secret);
+        await Page.EvaluateAsync("text => navigator.clipboard.writeText(text)", secret);
+        await field.ClickAsync();
+        await Page.Keyboard.PressAsync("ControlOrMeta+V");
         await Press(store);
 
         await Expect(token).ToHaveCountAsync(0);
@@ -195,7 +198,7 @@ public class ProgressUITests : ProgressPageTest
 
         Assert.AreEqual((WorkbenchProgressEntryKind.Answer, "token", ""), (stored!.Value.Events[0].Kind, stored.Value.Events[0].RefId, stored.Value.Events[0].Text));
         Assert.AreEqual(secret, await File.ReadAllTextAsync(WorkbenchSecrets.FilePath(id!, "token")));
-        Assert.DoesNotContain(secret, await Page.ContentAsync());
+        Assert.DoesNotContain("bm90IGEga2V5", await Page.ContentAsync());
     }
 
     [TestMethod]

@@ -1,3 +1,4 @@
+using Bit.Fabric.Client.Core.Components.Layout.AiChat;
 
 namespace Bit.Fabric.Client.Core.Infrastructure.Services;
 
@@ -17,6 +18,7 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
     [AutoInject] private IAuthorizationService authorizationService = default!;
     [AutoInject] private ElevatedAccessService elevatedAccessService = default!;
     [AutoInject] private AccountPinCipher pinCipher = default!;
+    [AutoInject] private IndexedDb indexedDb = default!;
 
     public void OnInit()
     {
@@ -121,6 +123,11 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
         await NotifyActiveAccountChanged(softRestartOnSwitch);
     }
 
+    /// <summary>The sign-in page's choice, kept on the device so the link it emails, which opens a page of its own, follows it too.</summary>
+    public async Task<bool> GetRememberMe() => await storageService.GetItem("remember_me") is not "false";
+
+    public async Task SetRememberMe(bool rememberMe) => await storageService.SetItem("remember_me", rememberMe ? null : "false");
+
     public Task SignOut(CancellationToken cancellationToken) => SignOut(activateNextAccount: true, cancellationToken);
 
     private async Task SignOut(bool activateNextAccount, CancellationToken cancellationToken)
@@ -216,13 +223,25 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
                     if (string.IsNullOrWhiteSpace(refreshToken))
                         throw new UnauthorizedException(localizer[nameof(AppStrings.YouNeedToSignIn)]);
 
-                    var refreshTokenResponse = await identityController.Refresh(new()
+                    RefreshTokenRequestDto request = new()
                     {
                         RefreshToken = refreshToken,
                         ElevatedAccessToken = elevatedAccessToken,
                         WebAuthnClientResponse = webAuthnClientResponse,
                         RequestedTenantId = requestedTenantId,
-                    }, default);
+                    };
+
+                    TokenResponseDto refreshTokenResponse;
+                    try
+                    {
+                        refreshTokenResponse = await identityController.Refresh(request, default);
+                    }
+                    catch (TransientException) when (hasRequestOfItsOwn is false)
+                    {
+                        // The server may have done it and only its answer got lost: for ten seconds it takes the same token again.
+                        await Task.Delay(TimeSpan.FromSeconds(2));
+                        refreshTokenResponse = await identityController.Refresh(request, default);
+                    }
 
                     // A sign-out or another sign-in happened meanwhile: storing this answer would bring the old session back.
                     if (await StoreRefreshedTokens(refreshToken, refreshTokenResponse) is false)
@@ -377,6 +396,8 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
             activeAccountProfile = nextUserSession;
         }
 
+        await EraseAiChatConversation();
+
         await NotifyActiveAccountChanged(softRestartOnSwitch: nextUserSession is not null);
 
         // Until the cookie ends, a reload is pre-rendered for whoever just left (See UserController.UpdateSession).
@@ -390,6 +411,22 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
             {
                 authLogger.LogWarning(exp, "Failed to delete the access token cookie.");
             }
+        }
+    }
+
+    /// <summary>The conversation the AI chat keeps on this device goes with the account that wrote it, even when the chat isn't open.</summary>
+    private async Task EraseAiChatConversation()
+    {
+        try
+        {
+            if (await indexedDb.IsSupported())
+            {
+                await indexedDb.DeleteDatabase(AppAiChat.HistoryDatabase);
+            }
+        }
+        catch (Exception exp)
+        {
+            exceptionHandler.Handle(exp, displayKind: ExceptionDisplayKind.None); // Signing out goes on
         }
     }
 

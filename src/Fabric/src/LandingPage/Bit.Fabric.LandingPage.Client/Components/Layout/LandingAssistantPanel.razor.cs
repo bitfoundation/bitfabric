@@ -129,16 +129,8 @@ public partial class LandingAssistantPanel
         }
     }
 
-    // One download however many times it's asked for, and one that failed or broke off is tried again the next time
-    private Task<bool> Load()
-    {
-        if (loading is null || (loading.IsCompleted && loading is not { IsCompletedSuccessfully: true, Result: true }))
-        {
-            loading = LoadAssemblies();
-        }
-
-        return loading;
-    }
+    // The runtime keeps a download that failed, so only the page loaded anew can try again
+    private Task<bool> Load() => loading ??= LoadAssemblies();
 
     private async Task<bool> LoadAssemblies()
     {
@@ -153,7 +145,7 @@ public partial class LandingAssistantPanel
         }
         catch (Exception exp)
         {
-            // Offline, or a deployment the page outlived: the panel says it couldn't open, and the retry tries again
+            // Offline, or a deployment the page outlived: the panel says so, and its button loads the page anew
             logger.LogWarning(exp, "The assistant's assemblies could not be loaded.");
             return false;
         }

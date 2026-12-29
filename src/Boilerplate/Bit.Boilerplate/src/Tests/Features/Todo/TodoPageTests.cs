@@ -39,6 +39,23 @@ public class TodoPageTests
         Assert.HasCount(1, page.FindAll(".todo-item"));
     }
 
+    /// <summary>A phone's keyboard adds a space after a suggested word.</summary>
+    [TestMethod, TestCategory("FastTest")]
+    public async Task ASearchThatEndsWithASpace_Should_FindTheItem()
+    {
+        var todoItemController = A.Fake<ITodoItemController>();
+        A.CallTo(() => todoItemController.Get(A<CancellationToken>._)).Returns([new() { Id = "1", Title = "Buy milk", UpdatedAt = DateTimeOffset.UtcNow }, new() { Id = "2", Title = "Call the bank", UpdatedAt = DateTimeOffset.UtcNow }]);
+
+        await using var ctx = AppFeaturesPanelTests.CreateContext(_ => { }, services => services.AddSingleton(todoItemController));
+
+        var page = ctx.Render<CascadingAuthenticationState>(parameters => parameters.AddChildContent<TodoPage>());
+        page.WaitForAssertion(() => Assert.HasCount(2, page.FindAll(".todo-item")));
+
+        await page.Find($"input[placeholder='{AppStrings.TodoSearchPlaceholder}']").InputAsync(new() { Value = "milk " });
+
+        page.WaitForAssertion(() => Assert.Contains("Buy milk", Assert.ContainsSingle(page.FindAll(".todo-item")).TextContent));
+    }
+
     [TestMethod, TestCategory("FastTest")]
     public async Task ATickThatCouldntBeSaved_Should_BeTakenBack()
     {
@@ -79,5 +96,57 @@ public class TodoPageTests
 
         A.CallTo(() => todoItemController.Create(A<TodoItemDto>._, A<CancellationToken>._)).MustHaveHappenedOnceExactly();
         Assert.AreEqual("Call the bank", NewTodo().GetAttribute("value"));
+    }
+
+    /// <summary>The item was renamed on another device after this page loaded: the list shows that name, and the title typed here stays in its field.</summary>
+    [TestMethod, TestCategory("FastTest")]
+    public async Task ARenameThatMeetsANewerOne_Should_ShowItAndKeepWhatWasTyped()
+    {
+        var todoItemController = A.Fake<ITodoItemController>();
+        A.CallTo(() => todoItemController.Get(A<CancellationToken>._)).ReturnsNextFromSequence(
+            [new() { Id = "1", Title = "Buy milk", Version = 1, UpdatedAt = DateTimeOffset.UtcNow }],
+            [new() { Id = "1", Title = "Buy oat milk", Version = 2, UpdatedAt = DateTimeOffset.UtcNow }]);
+        A.CallTo(() => todoItemController.Update(A<TodoItemDto>._, A<CancellationToken>._)).ThrowsAsync(new ConflictException(nameof(AppStrings.UpdateConcurrencyException)));
+
+        await using var ctx = AppFeaturesPanelTests.CreateContext(_ => { }, services => services.AddSingleton(todoItemController));
+
+        var page = ctx.Render<CascadingAuthenticationState>(parameters => parameters.AddChildContent<TodoPage>());
+
+        await page.WaitForElement($".todo-item button[title='{AppStrings.Edit}']").ClickAsync(new());
+        await page.Find(".todo-item input").InputAsync(new() { Value = "Buy two milks" });
+        await page.Find($".todo-item button[title='{AppStrings.Save}']").ClickAsync(new());
+
+        page.WaitForAssertion(() => Assert.AreEqual("Buy two milks", page.Find(".todo-item input").GetAttribute("value")));
+
+        await page.Find($".todo-item button[title='{AppStrings.Cancel}']").ClickAsync(new());
+
+        Assert.Contains("Buy oat milk", page.Find(".todo-item").TextContent);
+    }
+
+    [TestMethod, TestCategory("FastTest")]
+    public async Task LeavingThePage_Should_NotTakeBackAChange()
+    {
+        TaskCompletionSource<TodoItemDto> saving = new();
+        CancellationToken sentWith = default;
+
+        var todoItemController = A.Fake<ITodoItemController>();
+        A.CallTo(() => todoItemController.Get(A<CancellationToken>._)).Returns([new() { Id = "1", Title = "Buy milk", UpdatedAt = DateTimeOffset.UtcNow }]);
+        A.CallTo(() => todoItemController.Update(A<TodoItemDto>._, A<CancellationToken>._))
+            .Invokes((TodoItemDto _, CancellationToken cancellationToken) => sentWith = cancellationToken)
+            .Returns(saving.Task);
+
+        await using var ctx = AppFeaturesPanelTests.CreateContext(_ => { }, services => services.AddSingleton(todoItemController));
+
+        var page = ctx.Render<CascadingAuthenticationState>(parameters => parameters.AddChildContent<TodoPage>());
+
+        var ticking = page.WaitForElement(".todo-item input[type=checkbox]").ClickAsync(new());
+        A.CallTo(() => todoItemController.Update(A<TodoItemDto>._, A<CancellationToken>._)).MustHaveHappenedOnceExactly();
+
+        await ctx.DisposeComponentsAsync();
+
+        Assert.IsFalse(sentWith.IsCancellationRequested);
+
+        saving.SetResult(new() { Id = "1", Title = "Buy milk", IsDone = true, UpdatedAt = DateTimeOffset.UtcNow });
+        await ticking;
     }
 }

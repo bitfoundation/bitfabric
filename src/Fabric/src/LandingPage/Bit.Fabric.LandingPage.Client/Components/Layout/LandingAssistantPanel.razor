@@ -20,6 +20,7 @@
                   OnDismiss="WrapHandled(HandleOnDismissPanel)"
                   ModeFull="isSmallScreen is true"
                   Modeless="isSmallScreen is false"
+                  CloseOnBack="isSmallScreen is true"
                   Classes="@(new() { Container = $"panel-cnt{(isMaximized ? " maximized" : null)}", Body = "panel-body" })">
             <Header>
                 <BitStack Horizontal Alignment="BitAlignment.Center" Gap="0.5rem">
@@ -64,7 +65,7 @@
                     {
                         <BitStack Alignment="BitAlignment.Center" Class="load-failed" role="alert">
                             <BitText Color="BitColor.SecondaryForeground" Align="BitTextAlign.Center">@Localizer[nameof(LandingStrings.AiChatPanelNotOpened)]</BitText>
-                            <BitButton Variant="BitVariant.Outline" OnClick="WrapHandled(EnsureLoaded)">@Localizer[nameof(LandingStrings.AiChatRetry)]</BitButton>
+                            <BitButton Variant="BitVariant.Outline" OnClick="@(() => NavigationManager.Refresh(forceReload: true))">@Localizer[nameof(LandingStrings.AiChatRetry)]</BitButton>
                         </BitStack>
                     }
                 </div>

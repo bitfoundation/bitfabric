@@ -35,7 +35,7 @@ public partial class CiCdVisualView
     private static string ServingLabel(CiCdServing serving) => serving switch
     {
         CiCdServing.Old => "the old version",
-        CiCdServing.Both => "old and new",
+        CiCdServing.OldThenNew => "the old version, then the new",
         _ => "the new version"
     };
     //#endif
