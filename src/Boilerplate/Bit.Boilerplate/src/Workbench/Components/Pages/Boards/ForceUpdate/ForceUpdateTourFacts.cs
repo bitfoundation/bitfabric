@@ -158,9 +158,9 @@ public static class ForceUpdateTourFacts
             new GuideText("The Android, iOS and macOS apps can't replace themselves: they open the app's page in its store, and the user installs the update there."),
             new GuideCode(ForceUpdateFacts.MauiUpdate),
             //#if (module == "Sales")
-            new GuideText("The same `ForceUpdate()` runs from the in-app dev tools. Apps also update without being forced: the Windows and Linux apps check for a release each time they start, and the web app looks for one when the user comes back after more than two minutes away."),
+            new GuideText("The same `ForceUpdate()` runs from the in-app dev tools. Apps also update without being forced: the Windows and Linux apps check for a release each time they start, and the web app applies one it has downloaded when the user comes back after more than two minutes away, unless something is typed on the page."),
             //#else
-            new GuideText("The same `ForceUpdate()` runs when the user clicks the app's version at the foot of the nav panel, and from the in-app dev tools. Apps also update without being forced: the Windows and Linux apps check for a release each time they start, and the web app looks for one when the user comes back after more than two minutes away."),
+            new GuideText("The same `ForceUpdate()` runs when the user clicks the app's version at the foot of the nav panel, and from the in-app dev tools. Apps also update without being forced: the Windows and Linux apps check for a release each time they start, and the web app applies one it has downloaded when the user comes back after more than two minutes away, unless something is typed on the page."),
             new GuideCode(ForceUpdateFacts.VersionButton)
             //#endif
         ],
