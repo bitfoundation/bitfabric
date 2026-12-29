@@ -1,4 +1,7 @@
 //+:cnd:noEmit
+//#if (multitenant == true)
+using Boilerplate.Server.Api.Features.Tenants;
+//#endif
 
 namespace Boilerplate.Server.Api.Features.Identity;
 
@@ -251,6 +254,8 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
     private async Task RemoveUserFromCurrentTenant(Guid userId, CancellationToken cancellationToken)
     {
         var tenantId = User.GetTenantId();
+
+        await DbContext.EnsureTenantKeepsAnAdmin(tenantId!.Value, userId, User, cancellationToken);
 
         //#if (signalR == true)
         var userSessionsInTenant = await DbContext.UserSessions

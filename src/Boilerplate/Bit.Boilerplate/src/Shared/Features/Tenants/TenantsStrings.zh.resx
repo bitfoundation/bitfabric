@@ -154,6 +154,9 @@
   <data name="UserInvitedSuccessfullyMessage" xml:space="preserve">
     <value>已成功邀请该用户。</value>
   </data>
+  <data name="TenantNeedsAnAdminErrorMessage" xml:space="preserve">
+    <value>请先指定另一位管理员，因为必须始终至少有一位有效的管理员。</value>
+  </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
     <value>该用户已是此租户的成员。</value>
   </data>

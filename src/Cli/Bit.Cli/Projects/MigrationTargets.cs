@@ -191,7 +191,7 @@ public sealed partial class MigrationTargets(ProjectContext project, Func<string
 
             files.AddRange(inside.Where(f => f.EndsWith(".cs", StringComparison.OrdinalIgnoreCase) || f.EndsWith(".csproj", StringComparison.OrdinalIgnoreCase)));
 
-            foreach (var child in children.Where(c => Path.GetFileName(c) is var name && name.StartsWith('.') is false && skippedFolders.Contains(name, StringComparer.OrdinalIgnoreCase) is false))
+            foreach (var child in children.Where(c => Path.GetFileName(c) is var name && name.StartsWith('.') is false && skippedFolders.Contains(name, StringComparer.OrdinalIgnoreCase) is false && ProjectContext.IsWorkingTree(c) is false))
             {
                 pending.Push(child);
             }

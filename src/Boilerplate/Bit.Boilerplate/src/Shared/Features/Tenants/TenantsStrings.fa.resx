@@ -154,6 +154,9 @@
   <data name="UserInvitedSuccessfullyMessage" xml:space="preserve">
     <value>کاربر با موفقیت دعوت شد.</value>
   </data>
+  <data name="TenantNeedsAnAdminErrorMessage" xml:space="preserve">
+    <value>ابتدا مدیر دیگری تعیین کنید، چون همیشه باید دست‌کم یک مدیر فعال وجود داشته باشد.</value>
+  </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
     <value>این کاربر در حال حاضر عضو مستأجر است.</value>
   </data>

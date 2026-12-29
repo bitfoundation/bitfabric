@@ -32,8 +32,9 @@ domain and the services of section 5. Then go through the steps with them.
   as the Android app, run that part alone on `main`, whose workflows build the tag's code, so a fix to a workflow needs
   no new tag: `gh workflow run cd-production.yml --ref main -f version=v1.2.3 -f parts=android`. A Production environment
   whose deployment rules let only tags use it has to let `main` too.
-- **The same files are tested once.** A CD skips its tests when a run of the last 7 days passed them on exactly the same
-  files, on Test or in an earlier try of the release (`ci.yml`), so a second try costs only the part that failed.
+- **The same files are tested once.** A CD skips its tests when a run of the last 90 days passed them on exactly the same
+  files, on Test or in an earlier try of the release (`ci.yml`), so a second try costs only the part that failed, and
+  going back to an older version only its build and deployment.
 - **Test deploys a tag too.** To try a commit there, you push the tag `test-<its short id>` on it by hand (`git tag
   test-$(git rev-parse --short HEAD) && git push origin test-$(git rev-parse --short HEAD)`), and the Test CD deploys
   it, refusing a tag that doesn't name its commit. So each version on Test shows the commit it came from, in its tag,
@@ -329,6 +330,10 @@ there, and the setting or secret that carries it. Every environment gets its own
 <!--#if (database == "PostgreSQL" || database == "SqlServer" || database == "MySql")-->
 - **Database**: a container of the Compose project, next to the app, with a volume and a password of its own. A
   managed database instead takes an app host change: the database becomes a connection string rather than a container.
+<!--#if (database == "SqlServer")-->
+  It runs the free Express edition, which holds a database of up to 50 GB and uses 4 cores and 1,410 MB of memory for its
+  data cache. An app that outgrows it needs an edition the user buys: `MSSQL_PID` in the app host's `AddSqlServer` names it.
+<!--#endif-->
 <!--#elif (database == "Sqlite")-->
 - **Database**: the Sqlite file lives in a volume of the app's container, so it survives a redeploy.
 <!--#endif-->
@@ -524,7 +529,8 @@ downtime: a new container starts next to the running one, and the old ones stop 
 old version keeps serving while the migrations run, so a migration has to leave the database working for it, and a
 column is dropped one release after the code stops using it. A deployment that fails before any new container starts
 runs the Down of the migrations it applied, so a migration's Down has to really undo it. Once one has started it may
-have taken requests, so a failure from then on leaves the database ahead and undoing it to a person. What is left:
+have taken requests, so a failure from then on leaves the database ahead and undoing it to a person. Whenever the old
+version stays, the database's container, Redis' and the others go back to what it was deployed with. What is left:
 
 - Check that the workflows still do this, since a team may have changed them since the project was created, and that
   the Test CD runs on a `test-<commit>` tag, and the Production CD on a `v<Version>` tag of `main`.
@@ -706,8 +712,9 @@ have taken requests, so a failure from then on leaves the database ahead and und
   request, merge it and push the tag of that version on `main`, which deploys it. A merge into `main` deploys nothing.
 - Hand back a short list: what runs where, the public addresses, how to open the dashboards, where each secret lives,
   what is backed up, and how to roll back (run the Production CD by hand on the last good tag, `gh workflow run
-  cd-production.yml --ref v1.2.2`, and Test's on an older `test-` tag; the Down of the migrations that commit doesn't have
-  runs once it is up).
+  cd-production.yml --ref v1.2.2`, and Test's on an older `test-` tag). Production keeps the newer version's migrations
+  and what was saved since, and a migration leaves only the version before it working, so go back one version. Test runs
+  their Down once the older commit is up.
 - After the first deployment to Production, unless the database already has a backup kept off its machine, tell the
   user plainly that nothing backs it up yet, so a lost disk or a bad migration can lose every record, and offer to set
   backups up with them before real users arrive.

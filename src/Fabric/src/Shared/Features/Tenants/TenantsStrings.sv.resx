@@ -151,6 +151,9 @@
   <data name="UserInvitedSuccessfullyMessage" xml:space="preserve">
     <value>Användaren har bjudits in.</value>
   </data>
+  <data name="TenantNeedsAnAdminErrorMessage" xml:space="preserve">
+    <value>Utse först en annan administratör, eftersom det alltid måste finnas minst en aktiv administratör.</value>
+  </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
     <value>Den här användaren är redan medlem i teamet.</value>
   </data>

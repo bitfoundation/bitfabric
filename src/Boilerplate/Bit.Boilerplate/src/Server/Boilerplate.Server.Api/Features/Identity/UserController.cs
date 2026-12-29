@@ -704,6 +704,8 @@ public partial class UserController : AppControllerBase, IUserController
         if (membership.DisabledOn is not null)
             throw new BadRequestException(Localizer[nameof(AppStrings.UserDisabledInTenant), membership.Tenant!.Title ?? membership.Tenant.Name!]);
 
+        await DbContext.EnsureTenantKeepsAnAdmin(tenantId, userId, User, cancellationToken);
+
         var isDecliningAPendingInvitation = membership.AcceptedOn is null;
 
         // The tenant claim gets read from the user session during token refresh (See IdentityController.Refresh),
@@ -725,6 +727,10 @@ public partial class UserController : AppControllerBase, IUserController
             {
                 membership.AcceptedOn = null;
             }
+
+            // Whoever comes back is an ordinary member, since the tenant's admins can't see or change what someone who left still holds.
+            DbContext.UserRoles.RemoveRange(await DbContext.UserRoles.Where(ur => ur.UserId == userId && ur.TenantId == tenantId && ur.Role!.Name != AppRoles.Members).ToListAsync(cancellationToken));
+            DbContext.UserClaims.RemoveRange(await DbContext.UserClaims.Where(uc => uc.UserId == userId && uc.TenantId == tenantId).ToListAsync(cancellationToken));
 
             await DbContext.SaveChangesAsync(acceptAllChangesOnSuccess: false, cancellationToken);
 

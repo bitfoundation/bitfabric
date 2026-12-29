@@ -946,6 +946,7 @@
                         "src/Server/Boilerplate.Server.Api/Features/Todo/TodoMapper.cs",
                         "src/Server/Boilerplate.Server.Api/Features/Todo/TodoItemController.cs",
                         "src/Tests/Features/Todo/TodoPageTests.cs",
+                        "src/Tests/Features/Todo/ATodoItemStaysItsOwnersTests.cs",
                         "src/Tests/Features/ServerWeb/SlowDeviceStaysOnBlazorServerTests.cs",
                         "src/Tests/Features/Layout/ACircuitThatCantStartReloadsOnWebAssemblyTests.cs"
                     ]
@@ -1187,7 +1188,8 @@
                 {
                     "condition": "(database != SqlServer)",
                     "exclude": [
-                        "src/Server/Boilerplate.Server.Api/Infrastructure/Data/Configurations/SqlServerPrimaryKeySequentialGuidDefaultValueConvention.cs"
+                        "src/Server/Boilerplate.Server.Api/Infrastructure/Data/Configurations/SqlServerPrimaryKeySequentialGuidDefaultValueConvention.cs",
+                        "src/Tests/Features/AppHost/PublishedSqlServerRunsExpressTests.cs"
                     ]
                 },
                 {

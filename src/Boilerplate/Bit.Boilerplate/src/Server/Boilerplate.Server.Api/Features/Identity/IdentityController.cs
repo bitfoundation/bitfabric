@@ -11,7 +11,7 @@ using Boilerplate.Server.Api.Features.Tenants;
 namespace Boilerplate.Server.Api.Features.Identity;
 
 [ApiVersion(1)]
-[ApiController, AllowAnonymous]
+[ApiController, AllowAnonymous, RequestSizeLimit(16 * 1024)]
 [Route("api/v{v:apiVersion}/[controller]/[action]")]
 public partial class IdentityController : AppControllerBase, IIdentityController
 {
@@ -102,8 +102,13 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     {
         request.PhoneNumber = phoneService.NormalizePhoneNumber(request.PhoneNumber);
 
-        var user = await userManager.FindUser(request)
-                    ?? await CreateUser(request, request.Password); // Check out SignInModalService for more details
+        var user = await userManager.FindUser(request);
+
+        // No code was ever sent for an account that doesn't exist, such as a deleted one whose sign-in link is opened later.
+        if (user is null && string.IsNullOrWhiteSpace(request.Otp) is false)
+            throw new BadRequestException(nameof(AppStrings.ExpiredToken));
+
+        user ??= await CreateUser(request, request.Password); // Check out SignInModalService for more details
 
         await SignIn(request, user, cancellationToken);
     }

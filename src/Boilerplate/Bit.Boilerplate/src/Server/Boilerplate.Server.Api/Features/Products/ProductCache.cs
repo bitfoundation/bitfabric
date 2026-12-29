@@ -13,9 +13,11 @@ public static class ProductCache
     /// The tags of everything that shows these products: one for each, and those of the pages and apis that list products.
     /// A tag names no host, so one purge clears every tenant's copy.
     /// </summary>
-    public static string[] CreateTags(params int[] shortIds) =>
+    /// <param name="isRating">Ratings come at any rate, so one leaves the pages of the other products as they are.</param>
+    public static string[] CreateTags(int[] shortIds, bool isRating = false) =>
     [
         .. catalogPaths.Select(AppResponseCachePolicy.CreateCacheTag),
+        .. isRating ? Array.Empty<string>() : [ProductDto.OtherProductsCacheTag],
         .. shortIds.Select(shortId => ProductDto.CacheTagTemplate.Replace("{id}", shortId.ToString(CultureInfo.InvariantCulture)).ToLowerInvariant())
     ];
 
@@ -23,8 +25,8 @@ public static class ProductCache
     /// Leaves the purge to <see cref="CachePurgeJobRunner"/>, in the same save as the change, so neither happens without the
     /// other. A product that is only being created needs no id, since nothing shows it by its own address yet.
     /// </summary>
-    public static async Task PurgeProductCacheOnceSaved(this AppDbContext dbContext, int[] shortIds, CancellationToken cancellationToken)
+    public static async Task PurgeProductCacheOnceSaved(this AppDbContext dbContext, int[] shortIds, CancellationToken cancellationToken, bool isRating = false)
     {
-        await dbContext.PendingCachePurges.AddRangeAsync(CreateTags(shortIds).Select(tag => new PendingCachePurge { Tag = tag }), cancellationToken);
+        await dbContext.PendingCachePurges.AddRangeAsync(CreateTags(shortIds, isRating).Select(tag => new PendingCachePurge { Tag = tag }), cancellationToken);
     }
 }

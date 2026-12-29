@@ -11,7 +11,7 @@ public static class CleanCommand
     {
         var pathArgument = new Argument<string?>("path") { Description = "The folder to clean, any folder. Default: the current folder.", Arity = ArgumentArity.ZeroOrOne };
 
-        var command = new Command("clean", "Delete what can be made again in any folder: the build outputs, downloaded packages and caches git ignores (bin, obj, node_modules, dist, target, the generated css/js and the rest) and the empty folders. Your own files stay.")
+        var command = new Command("clean", "Delete what can be made again in any folder: the build outputs, downloaded packages and caches git ignores (bin, obj, node_modules, dist, target, the generated css/js and the rest) and the empty folders. What git doesn't ignore stays. On Windows, the apps that run from the folder are stopped.")
         {
             pathArgument
         };
@@ -28,7 +28,7 @@ public static class CleanCommand
 
             var name = ProjectContext.FindProjectName(folder);
 
-            if (name is null && RemoveCommand.KeptFolder(cli, folder, RealPath.Of(folder)) is { } kept)
+            if (RemoveCommand.KeptFolder(cli, folder, RealPath.Of(folder), isProject: name is not null) is { } kept)
             {
                 return cli.UsageError("unsafe-folder", $"{folder} {kept}, so bit clean won't clean it.");
             }
@@ -46,21 +46,27 @@ public static class CleanCommand
     /// <param name="whenLeft">What it means to the command that some build outputs couldn't be deleted.</param>
     public static async Task<StepResult> CleanAsync(CliServices cli, StepRunner steps, string folder, CancellationToken cancellationToken, StepStatus whenLeft = StepStatus.Failed)
     {
-        var stoppedBuilds = await ProjectProcesses.StopAsync(cli, steps, folder, "the folder's files", cancellationToken);
-
         var found = ProjectCleaner.Find(folder);
         var (outputs, submodules, gitSaid) = await ProjectCleaner.ChooseAsync(cli, folder, found, cancellationToken);
 
         if (gitSaid is not null && outputs.Count < found.Count)
         {
-            steps.Add("clean-files-left", StepResult.Warning("Left what may be your own files", "git can't tell them from build outputs here"));
+            var isInRepository = ProjectCleaner.IsInRepository(folder);
+            const string why = "git can't tell them from build outputs here";
+            var left = isInRepository ? StepResult.Failed("Deleted nothing, since some may be your own files", why) with { Status = whenLeft } : StepResult.Warning("Left what may be your own files", why);
+
+            steps.Add(isInRepository ? "clean" : "clean-files-left", left);
             cli.Console.StepHint(gitSaid);
+
+            if (isInRepository)
+                return left;
         }
 
+        var stoppedBuilds = outputs.Count == 0 ? new HashSet<int>() : await ProjectProcesses.StopAsync(cli, steps, folder, "the folder's files", cancellationToken, keptTrees: ProjectContext.WorkingTreesUnder(folder));
         var deletion = new BuildOutputDeletion([], [], 0);
         var holders = FreedFiles.None;
 
-        var result = await steps.RunAsync("clean", "Deleting the build outputs", (progress, _) =>
+        var result = await steps.RunAsync("clean", "Deleting the build outputs", (progress, token) => Task.Run(async () =>
         {
             deletion = ProjectCleaner.Delete(outputs);
 
@@ -77,13 +83,18 @@ public static class CleanCommand
                 }
             }
 
-            var emptyFolders = submodules is null ? 0 : ProjectCleaner.DeleteEmptyFolders(folder, submodules);
+            foreach (var failure in deletion.Failures)
+            {
+                cli.Log.Write($"clean: {failure.Path}: {failure.Reason}");
+            }
+
+            var emptyFolders = submodules is null ? 0 : await ProjectCleaner.DeleteEmptyFoldersAsync(cli, folder, submodules, token);
             var done = deletion.Deleted.Count == 0 && emptyFolders == 0 ? null : $"{ProjectCleaner.Size(deletion.Bytes)}: {ProjectCleaner.Describe(deletion.Deleted, emptyFolders)}";
 
-            return Task.FromResult(deletion.Failures.Count == 0
+            return deletion.Failures.Count == 0
                 ? StepResult.Succeeded(done is null ? "Found no build outputs to delete" : "Deleted the build outputs", done)
-                : StepResult.Failed("Couldn't delete some build outputs", done is null ? null : $"deleted {done}", RemoveCommand.Advice(cli, deletion.Failures, holders.Holders, "bit clean")) with { Status = whenLeft });
-        }, cancellationToken);
+                : StepResult.Failed("Couldn't delete some build outputs", done is null ? null : $"deleted {done}", RemoveCommand.Advice(cli, deletion.Failures, holders.Holders, "bit clean")) with { Status = whenLeft };
+        }, token), cancellationToken);
 
         if (result.Status is not StepStatus.Succeeded)
         {
@@ -97,6 +108,11 @@ public static class CleanCommand
             if (result.FollowUp is not null)
             {
                 cli.Console.Out.MarkupLine($"    {Markup.Escape(result.FollowUp)}");
+            }
+
+            if (cli.Log.FilePath is { } logPath)
+            {
+                cli.Console.Out.MarkupLine($"    [grey]Why each one is left is in the log:[/] {Markup.Escape(logPath)}");
             }
         }
 

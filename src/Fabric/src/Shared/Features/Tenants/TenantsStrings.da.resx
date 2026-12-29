@@ -151,6 +151,9 @@
   <data name="UserInvitedSuccessfullyMessage" xml:space="preserve">
     <value>Brugeren er blevet inviteret.</value>
   </data>
+  <data name="TenantNeedsAnAdminErrorMessage" xml:space="preserve">
+    <value>Udpeg først en anden administrator, da der altid skal være mindst én aktiv administrator.</value>
+  </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
     <value>Denne bruger er allerede medlem af teamet.</value>
   </data>

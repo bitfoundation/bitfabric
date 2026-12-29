@@ -25,35 +25,24 @@ public static class GlassDesignSystem
     {
         const string black = "#000000", white = "#FFFFFF", darkCard = "#1C1C1E";
 
-        var fill = MixUntil(accentColor, black, color => BitThemeColorContrast.GetContrastRatio(white, color) >= 4.5);
+        var fill = TenantAccentStyle.MixUntil(accentColor, black, color => BitThemeColorContrast.GetContrastRatio(white, color) >= 4.5);
 
         if (isDark)
         {
             // Too dark a fill would sink into the card.
-            fill = MixUntil(fill, white, color => BitThemeColorContrast.GetContrastRatio(color, darkCard) >= 3);
+            fill = TenantAccentStyle.MixUntil(fill, white, color => BitThemeColorContrast.GetContrastRatio(color, darkCard) >= 3);
         }
 
         var (toward, nearestSurface, page) = isDark ? (white, "#4B4B4F", darkCard) : (black, "#CECED4", "#F2F2F7");
-        var tint = MixUntil(isDark ? theme.Color.Primary.Main! : accentColor, toward, color => BitThemeColorContrast.GetContrastRatio(color, nearestSurface) >= 4.5);
-        var tintedSurface = Mix(tint, page, 34);
+        var tint = TenantAccentStyle.MixUntil(isDark ? theme.Color.Primary.Main! : accentColor, toward, color => BitThemeColorContrast.GetContrastRatio(color, nearestSurface) >= 4.5);
+        var tintedSurface = TenantAccentStyle.Mix(tint, page, 34);
 
         return new()
         {
             ["--glass-tint"] = tint,
-            ["--glass-tint-on-tint"] = MixUntil(tint, toward, color => BitThemeColorContrast.GetContrastRatio(color, tintedSurface) >= 4.5),
+            ["--glass-tint-on-tint"] = TenantAccentStyle.MixUntil(tint, toward, color => BitThemeColorContrast.GetContrastRatio(color, tintedSurface) >= 4.5),
             ["--glass-tint-fill"] = fill
         };
-    }
-
-    private static string MixUntil(string color, string toward, Func<string, bool> isEnough)
-        => Enumerable.Range(0, 101).Select(percent => Mix(toward, color, percent)).FirstOrDefault(isEnough, toward);
-
-    /// <summary><paramref name="percent"/> of the first color in the second one, as Sass's color.mix.</summary>
-    private static string Mix(string color, string other, int percent)
-    {
-        byte[] a = Convert.FromHexString(color.AsSpan(1)), b = Convert.FromHexString(other.AsSpan(1));
-
-        return $"#{Convert.ToHexString([.. a.Zip(b, (x, y) => (byte)Math.Round((x * percent + y * (100 - percent)) / 100d))])}";
     }
 
     //#endif

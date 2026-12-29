@@ -7,6 +7,9 @@ public partial class ProductDto
     /// <summary>What the cached pages and api answers about one product are tagged by, so one purge clears them all.</summary>
     public const string CacheTagTemplate = "Product-{id}";
 
+    /// <summary>The tag of what shows other products beside one: every product's page, and the api answers behind those rows.</summary>
+    public const string OtherProductsCacheTag = "other-products";
+
     public Guid Id { get; set; }
 
     /// <summary>

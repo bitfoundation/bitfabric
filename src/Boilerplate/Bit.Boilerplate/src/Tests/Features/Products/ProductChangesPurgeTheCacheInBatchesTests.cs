@@ -108,7 +108,6 @@ public class ProductChangesPurgeTheCacheInBatchesTests
         await server.Build().Start(cancellationToken);
 
         var product = await AddProduct(server);
-        var expected = ProductCache.CreateTags(product.ShortId).Order(StringComparer.Ordinal).ToArray();
         await RunJob(server);
 
         //#if (module == "Admin")
@@ -139,12 +138,12 @@ public class ProductChangesPurgeTheCacheInBatchesTests
 
         await using var shopper = server.CreateAppClient();
         await shopper.GetController<IProductViewController>().Rate(product.ShortId, new() { Stars = 4, VisitorId = Guid.NewGuid() }, cancellationToken);
-        await AssertPurgedByTheNextRun("A rating");
+        await AssertPurgedByTheNextRun("A rating", isRating: true);
         //#endif
 
-        async Task AssertPurgedByTheNextRun(string change)
+        async Task AssertPurgedByTheNextRun(string change, bool isRating = false)
         {
-            Assert.AreSequenceEqual(expected, (await PendingTags(server)).Order(StringComparer.Ordinal), $"{change} doesn't purge the product and what lists it.");
+            Assert.AreSequenceEqual(ProductCache.CreateTags([product.ShortId], isRating).Order(StringComparer.Ordinal), (await PendingTags(server)).Order(StringComparer.Ordinal), $"{change} doesn't purge the product and what lists it.");
 
             await RunJob(server);
 
@@ -152,7 +151,79 @@ public class ProductChangesPurgeTheCacheInBatchesTests
         }
     }
 
-    private async Task<Product> AddProduct(AppTestServer server)
+    //#if (module == "Sales")
+    /// <summary>
+    /// A product's page shows the others of its category, and the shared caches keep it for a day. A new price of one of them
+    /// is on it after the next run, while a rating clears only the rated product's own page.
+    /// </summary>
+    [TestMethod]
+    public async Task ANewPriceReachesTheOtherProductsPages()
+    {
+        var keepsPages = true;
+        //#if (api == "Standalone" && redis != true)
+        //#if (IsInsideProjectTemplate)
+        /*
+        //#endif
+        keepsPages = false; // Server.Web would keep them in its own memory, where Server.Api can't purge them.
+        //#if (IsInsideProjectTemplate)
+        */
+        //#endif
+        //#endif
+
+        await using var server = new AppTestServer();
+        await server.Build(configureTestConfiguration: configuration =>
+        {
+            configuration["WebAppRender:PrerenderEnabled"] = "true";
+            configuration["ResponseCaching:EnableOutputCaching"] = keepsPages.ToString();
+        }).Start(TestContext.CancellationToken);
+
+        // Of this run alone, since the page also shows any products of the database.
+        var oldPrice = Random.Shared.Next(1_000_000, 2_000_000);
+        var newPrice = oldPrice + 1_000_000;
+        var changed = await AddProduct(server, oldPrice);
+        var other = await AddProduct(server, categoryId: changed.CategoryId);
+        await RunJob(server);
+
+        using var visitor = new HttpClient { BaseAddress = server.WebAppAddress };
+
+        await Visit(changed);
+        await Visit(other);
+        Assert.Contains(Shown(oldPrice), (await Visit(other)).Html, "The page doesn't show the other product of its category.");
+
+        await using (var shopper = server.CreateAppClient())
+        {
+            await shopper.GetController<IProductViewController>().Rate(changed.ShortId, new() { Stars = 4, VisitorId = Guid.NewGuid() }, TestContext.CancellationToken);
+        }
+        await RunJob(server);
+
+        Assert.IsFalse((await Visit(changed)).FromCache, "A rated product's own page isn't cleared.");
+        Assert.AreEqual(keepsPages, (await Visit(other)).FromCache, "A rating clears the pages of the other products.");
+
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            (await dbContext.Products.IgnoreQueryFilters().SingleAsync(product => product.Id == changed.Id, TestContext.CancellationToken)).Price = newPrice;
+            await dbContext.PurgeProductCacheOnceSaved([changed.ShortId], TestContext.CancellationToken);
+            await dbContext.SaveChangesAsync(TestContext.CancellationToken);
+        }
+        await RunJob(server);
+
+        Assert.Contains(Shown(newPrice), (await Visit(changed)).Html, "The product's own page shows the old price.");
+        Assert.Contains(Shown(newPrice), (await Visit(other)).Html, "The page of the product beside it shows the old price.");
+
+        static string Shown(int price) => price.ToString("N0", CultureInfo.InvariantCulture);
+
+        async Task<(string Html, bool FromCache)> Visit(Product product)
+        {
+            using var response = await visitor.GetAsync($"{(CultureInfoManager.InvariantGlobalization ? "" : "/en-US")}{PageUrls.Product}/{product.ShortId}", TestContext.CancellationToken);
+            response.EnsureSuccessStatusCode();
+
+            return (await response.Content.ReadAsStringAsync(TestContext.CancellationToken), response.Headers.Age is not null);
+        }
+    }
+    //#endif
+
+    private async Task<Product> AddProduct(AppTestServer server, decimal price = 20, Guid? categoryId = null)
     {
         await using var scope = server.ApiApp.Services.CreateAsyncScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
@@ -169,9 +240,10 @@ public class ProductChangesPurgeTheCacheInBatchesTests
         {
             ShortId = Random.Shared.Next(1_000_000, int.MaxValue),
             Name = $"Cached {Guid.NewGuid():N}"[..20],
-            Price = 20,
+            Price = price,
             IsPublished = true,
-            Category = category,
+            CategoryId = categoryId ?? default,
+            Category = categoryId is null ? category : null,
             //#if (multitenant == true)
             TenantId = TenantConfiguration.FallbackTenantId
             //#endif

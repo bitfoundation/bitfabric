@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.RateLimiting;
 namespace Bit.Fabric.Server.Api.Features.Identity;
 
 [ApiVersion(1)]
-[ApiController, AllowAnonymous]
+[ApiController, AllowAnonymous, RequestSizeLimit(16 * 1024)]
 [Route("api/v{v:apiVersion}/[controller]/[action]")]
 public partial class IdentityController : AppControllerBase, IIdentityController
 {
@@ -88,7 +88,13 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     {
         request.PhoneNumber = phoneService.NormalizePhoneNumber(request.PhoneNumber);
 
-        var user = await userManager.FindUser(request) ?? await CreateAtSignIn(request, request.Password);
+        var user = await userManager.FindUser(request);
+
+        // No code was ever sent for an account that doesn't exist, such as a deleted one whose sign-in link is opened later.
+        if (user is null && string.IsNullOrWhiteSpace(request.Otp) is false)
+            throw new BadRequestException(nameof(AppStrings.ExpiredToken));
+
+        user ??= await CreateAtSignIn(request, request.Password);
 
         await SignIn(request, user, cancellationToken);
     }

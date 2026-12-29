@@ -2,7 +2,7 @@
 @attribute [Route(PageUrls.Product + "/{Id:int}")]
 @attribute [Route("{culture?}" + PageUrls.Product + "/{Id:int}")]
 @using Boilerplate.Shared.Features.Products
-@attribute [AppResponseCache(SharedMaxAge = 3600 * 24, MaxAge = 60 * 5, CacheTagTemplate = ProductDto.CacheTagTemplate)]
+@attribute [AppResponseCache(SharedMaxAge = 3600 * 24, MaxAge = 60 * 5, CacheTagTemplate = ProductDto.CacheTagTemplate, SharedCacheTag = ProductDto.OtherProductsCacheTag)]
 @inherits AppPageBase
 
 <AppPageData ShowGoBackButton="true"

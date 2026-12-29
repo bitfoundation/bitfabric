@@ -7,8 +7,8 @@ name: Boilerplate CI
 # only once it passes. Start it by hand (`gh workflow run ci.yml --ref <branch>`) only when there's no other way. Before a
 # pull request, run the change's own tests and `dotnet format whitespace --folder . --verify-no-changes`.
 # A CD doesn't test the same files twice, either: a run that passes keeps an artifact named after git's id of all the
-# files (tests-passed-<id>) for 7 days, and a CD whose commit has that id skips the steps below. So a second try of a
-# release, or a version Test already ran, costs a minute here. A run by hand always tests.
+# files (tests-passed-<id>) for 90 days, and a CD whose commit has that id skips the steps below. So a second try of a
+# release, going back to an older one, or a version Test already ran, costs a minute here. A run by hand always tests.
 on:
   workflow_dispatch:
   workflow_call:
@@ -118,4 +118,4 @@ jobs:
         name: tests-passed-${{ steps.passed.outputs.files }}
         path: ${{ runner.temp }}/tests-passed
         overwrite: true
-        retention-days: 7
+        retention-days: 90
