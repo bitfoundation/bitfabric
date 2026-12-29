@@ -162,6 +162,10 @@ public partial class AppResponseCachePolicy(IHostEnvironment env, ServerSharedSe
                        ?? CreateCacheTag(new Uri(context.HttpContext.Request.GetUri().GetUrlWithoutCulture()).AbsolutePath);
 
         List<string> cacheTags = [cacheTag, AllResponsesCacheTag];
+        if (responseCacheAtt.SharedCacheTag is not null)
+        {
+            cacheTags.Add(responseCacheAtt.SharedCacheTag);
+        }
         //#if (multitenant == true)
         if (responseCacheAtt.TenantAgnostic is false)
         {

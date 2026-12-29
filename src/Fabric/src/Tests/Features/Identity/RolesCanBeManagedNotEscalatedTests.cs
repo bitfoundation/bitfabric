@@ -42,6 +42,12 @@ public class RolesCanBeManagedNotEscalatedTests
         await roles.DeleteClaims(limitedRoleId, [PrivilegedDevices("2")], cancellationToken);
         Assert.IsEmpty(await ReadClaimValues(server, limitedRoleId, AppClaimTypes.MAX_PRIVILEGED_SESSIONS));
 
+        // A name that is taken is refused with a sentence that names it.
+        var takenName = $"ops-{Guid.NewGuid():N}";
+        await roles.Create(new() { Id = Guid.CreateVersion7(), Name = takenName }, cancellationToken);
+        var refusal = await Assert.ThrowsExactlyAsync<ResourceValidationException>(() => roles.Create(new() { Id = Guid.CreateVersion7(), Name = takenName }, cancellationToken));
+        Assert.Contains(takenName, refusal.Message, "The admin isn't told what was refused.");
+
         // Changing one of a role's features leaves its others in place.
         var featuresRoleId = await CreateRole(roles, AppFeatures.Management.Audit_View, AppFeatures.Management.PersonalData_Export);
         await roles.UpdateClaims(featuresRoleId, [Feature(AppFeatures.Management.Audit_View)], cancellationToken);

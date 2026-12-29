@@ -88,7 +88,9 @@ public partial class AppProblemDetails
 
         if (exceptionType == typeof(ResourceValidationException))
         {
-            exp = new ResourceValidationException(title, problemDetails.Payload);
+            var reasons = string.Join(" ", problemDetails.Payload?.Details.SelectMany(detail => detail.Errors).Select(error => error.Message) ?? []);
+
+            exp = new ResourceValidationException(string.IsNullOrWhiteSpace(reasons) ? title : reasons, problemDetails.Payload);
         }
         else
         {

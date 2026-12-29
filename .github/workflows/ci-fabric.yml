@@ -5,7 +5,7 @@ name: ci-fabric
 # One run per pull request: a newer push replaces the run it outdates. A build reads this workflow's result for its
 # commit instead of running the tests again, or for another commit with the same files, as the squashed one on main is
 # when nothing else was merged meanwhile: a run that passes keeps an artifact named after git's id of all the files
-# (tests-passed-<id>) for 7 days.
+# (tests-passed-<id>) for 90 days.
 on:
   pull_request:
     paths:
@@ -120,4 +120,4 @@ jobs:
         name: tests-passed-${{ steps.files.outputs.id }}
         path: ${{ runner.temp }}/tests-passed
         overwrite: true
-        retention-days: 7
+        retention-days: 90

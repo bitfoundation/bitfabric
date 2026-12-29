@@ -1,5 +1,7 @@
 //+:cnd:noEmit
+using Microsoft.AspNetCore.RateLimiting;
 using Boilerplate.Server.Shared;
+using Boilerplate.Server.Api.Infrastructure.RequestPipeline;
 using Boilerplate.Shared.Features.Tenants;
 using Boilerplate.Shared.Features.Tenants.Dtos;
 //#if (signalR == true)
@@ -184,7 +186,7 @@ public partial class TenantController : AppControllerBase, ITenantController
         return tenant.Map();
     }
 
-    [HttpPost]
+    [HttpPost, EnableRateLimiting(RateLimitOptionsExtensions.IDENTITY)]
     [Authorize(Policy = AppFeatures.Management.Tenant_Invite), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task InviteUser(InviteUserToTenantRequestDto request, CancellationToken cancellationToken)
     {

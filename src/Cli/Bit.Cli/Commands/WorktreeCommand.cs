@@ -48,11 +48,11 @@ public static class WorktreeCommand
 
             var folder = Path.TrimEndingDirectorySeparator(parseResult.GetValue(pathOption) is { Length: > 0 } path ? Path.GetFullPath(path, cli.Environment.CurrentDirectory) : worktrees.DefaultFolder(branch));
 
-            if (Directory.Exists(folder) && Directory.EnumerateFileSystemEntries(folder).Any())
-                return cli.UsageError("folder-not-empty", $"{folder} is already there. Pick another folder with --path, or remove that one with bit worktree remove.");
-
             if ((await worktrees.ListAsync(cancellationToken)).FirstOrDefault(w => w.Branch == branch) is { } taken)
                 return cli.UsageError("branch-checked-out", $"{branch} is already checked out in {taken.Folder}. Work there, or remove it with bit worktree remove {taken.Name}.");
+
+            if (Directory.Exists(folder) && Directory.EnumerateFileSystemEntries(folder).Any())
+                return cli.UsageError("folder-not-empty", $"{folder} is already there. Pick another folder with --path.");
 
             cli.Console.Out.MarkupLine($"Adding a worktree for [bold]{Markup.Escape(branch)}[/] [grey]in {Markup.Escape(folder)}[/]");
 
@@ -109,22 +109,21 @@ public static class WorktreeCommand
 
             var all = await worktrees.ListAsync(cancellationToken);
             var states = await Task.WhenAll(all.Select(w => worktrees.StateAsync(w, cancellationToken)));
-            var pullRequests = await worktrees.PullRequestsAsync(cancellationToken);
+            var pullRequests = await Task.WhenAll(all.Select(w => w.Branch is { } branch ? worktrees.PullRequestAsync(branch, cancellationToken) : Task.FromResult<string?>(null)));
 
             var table = new Table().Border(TableBorder.Simple).AddColumns("Folder", "Branch", "Not committed", "Not pushed", "Pull request");
 
-            foreach (var (worktree, (changed, notPushed)) in all.Zip(states))
+            foreach (var (worktree, (changed, notPushed), pullRequest) in all.Zip(states, pullRequests))
             {
-                var name = worktree.IsMain ? $"{worktree.Folder} [grey](main)[/]" : Markup.Escape(worktree.Name);
+                var name = worktree.IsMain ? $"{Markup.Escape(worktree.Folder)} [grey](main)[/]" : Markup.Escape(worktree.Name);
                 var branch = worktree.Branch ?? (worktree.Head is { Length: >= 7 } head ? $"detached at {head[..7]}" : "detached");
-                var pr = worktree.Branch is not null && pullRequests.TryGetValue(worktree.Branch, out var found) ? $"#{found.Number} {found.State}" : "";
 
                 table.AddRow(
                     name + (worktree.FolderIsGone ? " [yellow](folder gone)[/]" : "") + (worktree.IsLocked ? " [grey](locked)[/]" : ""),
                     Markup.Escape(branch),
                     changed is { } c ? (c == 0 ? "[grey]-[/]" : Plural(c, "file")) : "[grey]?[/]",
                     notPushed is { } n ? (n == 0 ? "[grey]-[/]" : Plural(n, "commit")) : "[grey]?[/]",
-                    Markup.Escape(pr));
+                    Markup.Escape(pullRequest ?? ""));
             }
 
             cli.Console.Out.Write(table);
@@ -159,31 +158,61 @@ public static class WorktreeCommand
 
             var all = await worktrees.ListAsync(cancellationToken);
 
+            if (name.Length == 0)
+                return cli.UsageError("worktree-missing", "Name the worktree to remove by its branch or folder.");
+
             if (Worktrees.Find(all, name, cli.Environment.CurrentDirectory) is not { } worktree)
             {
                 var others = all.Where(w => w.IsMain is false).Select(w => w.Branch is null ? w.Name : $"{w.Name} ({w.Branch})").ToList();
                 return cli.UsageError("worktree-missing", others.Count == 0
                     ? $"{worktrees.MainFolder} has no worktree but its main working tree."
-                    : $"No worktree is {name}. Its worktrees: {string.Join(", ", others)}.");
+                    : $"{(all.Any(w => string.Equals(w.Name, name, StringComparison.OrdinalIgnoreCase)) ? "More than one" : "No")} worktree is {name}. Name one by its branch or folder: {string.Join(", ", others)}.");
             }
 
             if (worktree.IsMain)
-                return cli.UsageError("main-worktree", $"{worktree.Folder} is the repository's main working tree, which bit worktree remove keeps. bit remove deletes a folder, that one included.");
+                return cli.UsageError("main-worktree", $"{worktree.Folder} is the repository's main working tree, which bit worktree remove keeps.");
 
             var exitCode = CliApp.ExitOk;
+            var yes = parseResult.GetValue(yesOption);
+            var deletedBranch = parseResult.GetValue(deleteBranchOption) ? worktree.Branch : null;
 
             if (worktree.FolderIsGone)
             {
+                if (deletedBranch is not null && await worktrees.CountAsync([$"refs/heads/{deletedBranch}", "--not", "--remotes"], cancellationToken) is > 0 and var lost)
+                {
+                    var loss = $"{Plural(lost, "commit")} of the branch {deletedBranch} {(lost == 1 ? "isn't" : "aren't")} pushed.";
+
+                    if (yes)
+                    {
+                        cli.Console.Warn(loss);
+                    }
+                    else if (cli.IsInteractive is false || cli.Prompter.CanPrompt is false)
+                    {
+                        return cli.UsageError("needs-yes", $"{loss} Pass --yes to delete it.");
+                    }
+                    else if (cli.Prompter.Confirm($"{loss}\nDelete the branch?", false) is false)
+                    {
+                        cli.Console.Dim("Nothing was changed.");
+                        return CliApp.ExitOk;
+                    }
+                }
+
                 var forgotten = await worktrees.ForgetAsync(worktree, cancellationToken);
-                cli.Console.Step(forgotten.Succeeded ? StepStatus.Succeeded : StepStatus.Failed, forgotten.Succeeded ? "Removed it from the repository's worktrees" : "Couldn't remove it from the repository's worktrees", forgotten.Succeeded ? "its folder was already gone" : DiagnosticCodes.FirstErrorLine(forgotten.Output));
-                exitCode = forgotten.Succeeded ? CliApp.ExitOk : CliApp.ExitFailed;
+                cli.Console.Step(forgotten.Succeeded ? StepStatus.Succeeded : StepStatus.Failed, forgotten.Succeeded ? "Removed it from the repository's worktrees" : "Couldn't remove it from the repository's worktrees", forgotten.Succeeded ? "its folder was already gone" : null);
+
+                if (forgotten.Succeeded is false)
+                {
+                    cli.Console.StepHint(DiagnosticCodes.FirstErrorLine(forgotten.Output) ?? "git didn't say why");
+                    return CliApp.ExitFailed;
+                }
             }
             else
             {
-                exitCode = await RemoveCommand.RemoveAsync(cli, worktree.Folder, parseResult.GetValue(yesOption), "bit worktree remove", cancellationToken);
+                exitCode = await RemoveCommand.RemoveAsync(cli, worktree.Folder, yes, "bit worktree remove", cancellationToken, deletedBranch);
             }
 
-            if (exitCode != CliApp.ExitOk)
+            // Its files are still there after the answer No
+            if (exitCode != CliApp.ExitOk || (Directory.Exists(worktree.Folder) && FolderRemover.HasFiles(worktree.Folder)))
                 return exitCode;
 
             if ((await worktrees.ListAsync(cancellationToken)).Any(w => string.Equals(w.Folder, worktree.Folder, StringComparison.OrdinalIgnoreCase)))
@@ -197,10 +226,21 @@ public static class WorktreeCommand
                 }
             }
 
-            if (parseResult.GetValue(deleteBranchOption) && worktree.Branch is { } branch)
+            if (deletedBranch is not null)
             {
-                var deleted = await worktrees.DeleteBranchAsync(branch, cancellationToken);
-                cli.Console.Step(deleted.Succeeded ? StepStatus.Succeeded : StepStatus.Warning, deleted.Succeeded ? $"Deleted the branch {branch}" : $"Couldn't delete the branch {branch}", deleted.Succeeded ? null : DiagnosticCodes.FirstErrorLine(deleted.Output));
+                var deleted = await worktrees.DeleteBranchAsync(deletedBranch, cancellationToken);
+                exitCode = deleted.Succeeded ? CliApp.ExitOk : CliApp.ExitFailed;
+                cli.Console.Step(deleted.Succeeded ? StepStatus.Succeeded : StepStatus.Failed, deleted.Succeeded ? $"Deleted the branch {deletedBranch}" : $"Couldn't delete the branch {deletedBranch}",
+                    deleted.Succeeded ? null : DiagnosticCodes.FirstErrorLine(deleted.Output));
+
+                if (deleted.Succeeded && worktree.Head is { Length: >= 7 } head)
+                {
+                    cli.Console.StepHint($"git branch {deletedBranch} {head[..7]} brings it back");
+                }
+            }
+            else if (parseResult.GetValue(deleteBranchOption))
+            {
+                cli.Console.Dim("There was no branch to delete: its HEAD was detached.");
             }
             else if (worktree.Branch is { } kept)
             {
@@ -214,7 +254,7 @@ public static class WorktreeCommand
                 await UpdateMainAsync(steps, worktrees, cancellationToken);
             }
 
-            return CliApp.ExitOk;
+            return exitCode;
         });
 
         return command;
@@ -247,7 +287,7 @@ public static class WorktreeCommand
             if (current != branch)
                 return StepResult.Skipped("Left the main working tree as it is", current is null ? "its HEAD is detached" : $"it is on {current}, not {branch}");
 
-            var behind = await worktrees.CountAsync($"HEAD..{upstream}", token);
+            var behind = await worktrees.CountAsync([$"HEAD..{upstream}"], token);
 
             if (behind is 0)
                 return StepResult.Succeeded("The main working tree is up to date", $"on {upstream}");

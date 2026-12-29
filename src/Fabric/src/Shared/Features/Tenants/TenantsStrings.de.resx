@@ -145,6 +145,9 @@
   <data name="UserInvitedSuccessfullyMessage" xml:space="preserve">
     <value>Der Benutzer wurde erfolgreich eingeladen.</value>
   </data>
+  <data name="TenantNeedsAnAdminErrorMessage" xml:space="preserve">
+    <value>Ernennen Sie zuerst einen weiteren Admin, denn es muss immer mindestens einen aktiven Admin geben.</value>
+  </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
     <value>Dieser Benutzer ist bereits Mitglied des Teams.</value>
   </data>

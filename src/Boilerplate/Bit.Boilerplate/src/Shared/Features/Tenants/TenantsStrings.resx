@@ -148,6 +148,9 @@
   <data name="UserInvitedSuccessfullyMessage" xml:space="preserve">
     <value>The user has been invited successfully.</value>
   </data>
+  <data name="TenantNeedsAnAdminErrorMessage" xml:space="preserve">
+    <value>Appoint another admin first, as there must always be at least one active admin.</value>
+  </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
     <value>This user is already a member of the tenant.</value>
   </data>

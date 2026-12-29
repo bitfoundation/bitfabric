@@ -148,6 +148,9 @@
   <data name="UserInvitedSuccessfullyMessage" xml:space="preserve">
     <value>De gebruiker is succesvol uitgenodigd.</value>
   </data>
+  <data name="TenantNeedsAnAdminErrorMessage" xml:space="preserve">
+    <value>Wijs eerst een andere beheerder aan, want er moet altijd minstens één actieve beheerder zijn.</value>
+  </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
     <value>Deze gebruiker is al lid van de tenant.</value>
   </data>

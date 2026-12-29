@@ -19,8 +19,34 @@ public static partial class TenantAccentStyle
 
         const string root = $":root:root:not([{BitAccentColorNames.Attribute}])";
 
-        return new($"<style>{root}:not([bit-theme$=dark]){{{Declarations(BitThemeFactory.CreateLightTheme(accentColor), accentColor, isDark: false)}}}"
-            + $"{root}[bit-theme$=dark]{{{Declarations(BitThemeFactory.CreateDarkTheme(accentColor), accentColor, isDark: true)}}}</style>");
+        return new($"<style>{root}:not([bit-theme$=dark]){{{Declarations(accentColor, isDark: false)}}}"
+            + $"{root}[bit-theme$=dark]{{{Declarations(accentColor, isDark: true)}}}</style>");
+    }
+
+    /// <summary>
+    /// The theme bit BlazorUI derives from the color, moved toward black in light and toward white in dark until
+    /// text in it reads on the page with enough to spare for 4.5:1 on its cards, which dark themes set further apart.
+    /// </summary>
+    public static BitTheme CreateTheme(string accentColor, string background, bool isDark)
+    {
+        var main = isDark ? BitThemeFactory.CreateDarkTheme(accentColor).Color.Primary.Main! : accentColor;
+        main = MixUntil(main, isDark ? "#FFFFFF" : "#000000", color => BitThemeColorContrast.GetContrastRatio(color, background) >= (isDark ? 5.6 : 5));
+
+        BitTheme theme = new();
+        BitThemeColorDerivation.FillColorRoleFromMain(theme.Color.Primary, main, isDark ? BitThemeColorScheme.Dark : BitThemeColorScheme.Light);
+
+        return theme;
+    }
+
+    public static string MixUntil(string color, string toward, Func<string, bool> isEnough)
+        => Enumerable.Range(0, 101).Select(percent => Mix(toward, color, percent)).FirstOrDefault(isEnough, toward);
+
+    /// <summary><paramref name="percent"/> of the first color in the second one, as Sass's color.mix.</summary>
+    public static string Mix(string color, string other, int percent)
+    {
+        byte[] a = Convert.FromHexString(color.AsSpan(1)), b = Convert.FromHexString(other.AsSpan(1));
+
+        return $"#{Convert.ToHexString([.. a.Zip(b, (x, y) => (byte)Math.Round((x * percent + y * (100 - percent)) / 100d))])}";
     }
 
     /// <summary>
@@ -44,8 +70,9 @@ public static partial class TenantAccentStyle
         return color.GetHue() is > 195 and < 240 && color.GetSaturation() > 0.3f;
     }
 
-    private static string Declarations(BitTheme theme, string accentColor, bool isDark)
+    private static string Declarations(string accentColor, bool isDark)
     {
+        var theme = CreateTheme(accentColor, AppThemePresets.Background(isDark), isDark);
         var variables = BitThemeUtilities.ToCssVariables(theme).Concat(AppDesignSystems.Current.CreateAccentVariables(theme, accentColor, isDark));
 
         return string.Join(';', variables.Select(variable => $"{variable.Key}:{variable.Value}"));

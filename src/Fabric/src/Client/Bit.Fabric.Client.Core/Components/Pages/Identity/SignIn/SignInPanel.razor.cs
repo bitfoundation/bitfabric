@@ -245,9 +245,7 @@ public partial class SignInPanel
         catch (KnownException e)
         {
             // To disable the sign-in button until a specific time after a user lockout, use the value of `e.TryGetExtensionDataValue<TimeSpan>("TryAgainIn", out var tryAgainIn)`.
-            SnackBarService.Error(e is ResourceValidationException re
-                ? string.Join(" ", re.Payload.Details.SelectMany(d => d.Errors).Select(error => error.Message))
-                : e.Message);
+            SnackBarService.Error(e.Message);
         }
         finally
         {
@@ -370,6 +368,7 @@ public partial class SignInPanel
         catch (TooManyRequestsException e)
         {
             isOtpSent = true;
+            isNewUser |= e.Key is nameof(AppStrings.WaitForEmailTokenRequestResendDelay) or nameof(AppStrings.WaitForPhoneNumberTokenRequestResendDelay); // The code already sent confirms the account.
             SnackBarService.Error(e.Message);
         }
         catch (BadRequestException e) when (e.Key == nameof(AppStrings.UserIsNotConfirmed))
