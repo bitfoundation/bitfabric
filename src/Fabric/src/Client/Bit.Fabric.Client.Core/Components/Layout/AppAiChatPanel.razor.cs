@@ -18,6 +18,7 @@ public partial class AppAiChatPanel
 
     [AutoInject] private LazyAssemblyLoader lazyAssemblyLoader = default!;
     [AutoInject] private SignInModalService signInModalService = default!;
+    [AutoInject] private IndexedDb indexedDb = default!;
 
     private bool isOpen;
 
@@ -34,6 +35,7 @@ public partial class AppAiChatPanel
     private Task<bool>? loading;
     private IAppAiChat? chat;
     private AppAiChatStatus status = new();
+    private Guid? lastUserId;
 
     /// <summary>
     /// The panel is widened to the whole viewport, for a long answer or a wide code block. It outlives a close and a
@@ -49,6 +51,21 @@ public partial class AppAiChatPanel
         NavigationManager.LocationChanged += NavigationManager_LocationChanged;
 
         return base.OnInitAsync();
+    }
+
+    protected override async Task OnParamsSetAsync()
+    {
+        await base.OnParamsSetAsync();
+
+        var user = (await AuthenticationStateTask).User;
+        var previousUserId = lastUserId;
+        lastUserId = user.IsAuthenticated() ? user.GetUserId() : null;
+
+        // An open chat erases the previous user's conversation itself (See AppAiChat.SyncHistoryOwner)
+        if (chat is null && previousUserId is not null && previousUserId != lastUserId && await indexedDb.IsSupported())
+        {
+            await indexedDb.DeleteDatabase(AppAiChat.HistoryDatabase);
+        }
     }
 
     private async Task Open()
@@ -86,16 +103,8 @@ public partial class AppAiChatPanel
         }
     }
 
-    // One download however many times it's asked for, and one that failed or broke off is tried again the next time
-    private Task<bool> Load()
-    {
-        if (loading is null || (loading.IsCompleted && loading is not { IsCompletedSuccessfully: true, Result: true }))
-        {
-            loading = LoadAssemblies();
-        }
-
-        return loading;
-    }
+    // The runtime keeps a download that failed, so only the page loaded anew can try again
+    private Task<bool> Load() => loading ??= LoadAssemblies();
 
     private async Task<bool> LoadAssemblies()
     {
@@ -108,9 +117,9 @@ public partial class AppAiChatPanel
 
             return true;
         }
-        catch (Exception exp) when (exp is JSException or TaskCanceledException or HttpRequestException or InvalidOperationException)
+        catch (Exception exp)
         {
-            // Offline, or a deployment the page outlived: the panel says it couldn't open, and the retry tries again
+            // Offline, or a deployment the page outlived: the panel says so, and its button loads the page anew
             ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
             return false;
         }

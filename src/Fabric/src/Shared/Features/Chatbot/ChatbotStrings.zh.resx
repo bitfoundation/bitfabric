@@ -232,6 +232,9 @@
   <data name="AiChatPanelImageSignInMessage" xml:space="preserve">
     <value>登录后即可在消息中附带图片。</value>
   </data>
+  <data name="AiChatAnswerCutOff" xml:space="preserve">
+    <value>回答过长，到此为止。你可以让它继续。</value>
+  </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
     <value>您好{0}！我是来让您的应用体验更棒的！有问题或需要帮助吗？</value>
   </data>

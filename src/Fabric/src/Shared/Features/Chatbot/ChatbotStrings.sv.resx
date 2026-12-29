@@ -232,6 +232,9 @@
   <data name="AiChatPanelImageSignInMessage" xml:space="preserve">
     <value>Logga in för att skicka en bild tillsammans med ditt meddelande.</value>
   </data>
+  <data name="AiChatAnswerCutOff" xml:space="preserve">
+    <value>Svaret blev för långt och slutar här. Be om resten.</value>
+  </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
     <value>Hej{0}! Jag är här för att göra din app-upplevelse fantastisk! Har du en fråga eller behöver du hjälp?</value>
   </data>

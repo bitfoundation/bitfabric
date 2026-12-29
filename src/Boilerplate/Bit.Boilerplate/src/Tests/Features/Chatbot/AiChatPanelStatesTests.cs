@@ -1,0 +1,94 @@
+using Microsoft.Extensions.AI;
+
+namespace Boilerplate.Tests.Features.Chatbot;
+
+/// <summary>What the panel keeps, forgets and says when things don't go to their end.</summary>
+[TestClass, TestCategory("UITest"), Retry(2)]
+public class AiChatPanelStatesTests : AiChatPanelTestBase
+{
+    private const string Question = "How do I change my email?";
+
+    /// <summary>
+    /// A reload while the answer is still being written keeps the question. Signing out erases the conversation from the
+    /// device, though the panel wasn't opened since the reload, and also when another account of the device takes over.
+    /// </summary>
+    [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public async Task TheQuestion_Should_BeKeptBeforeItsAnswer_AndErasedBySigningOut(bool anotherAccountTakesOver)
+    {
+        var chatClient = new TestChatClient { StreamingChunks = _ => ["Open", " the settings."], PauseAfterFirstChunk = new() };
+        await using var server = await StartServer(chatClient);
+
+        if (anotherAccountTakesOver)
+        {
+            await (await TestUser.Create(server, TestContext.CancellationToken)).SignIn(Page, server);
+        }
+
+        var user = await TestUser.Create(server, TestContext.CancellationToken);
+        await user.SignIn(Page, server);
+
+        var panel = await OpenChatPanel();
+        await SendChatMessage(panel, Question, chatClient);
+        await WaitUntilKeptOnTheDevice(Question);
+
+        await Page.ReloadAsync(new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+        Assert.IsTrue(await IsKeptOnTheDevice(Question));
+
+        await AppMenuUtils.ClickItem(Page, AppStrings.SignOut);
+        await Page.GetByRole(AriaRole.Alertdialog, new() { Name = AppStrings.SignOut }).GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true }).ClickAsync();
+
+        await WaitUntilErasedFromTheDevice();
+    }
+
+    /// <summary>In WebAssembly the chat's own files are downloaded as the panel opens.</summary>
+    [TestMethod]
+    public async Task APanelWhoseFilesDidNotArrive_Should_SaySo_AndOpenOnTheNextTry()
+    {
+        await using var server = await StartServer(new TestChatClient(), nameof(BlazorWebAppMode.BlazorWebAssembly));
+
+        var chatFiles = new Regex(@"Bit\.BlazorUI\.AI\.[^/]*$");
+        await Page.RouteAsync(chatFiles, route => route.AbortAsync());
+
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.SignIn).ToString());
+        await Page.WaitForBlazorInteractive();
+        await Page.Locator(".open-panel-button").ClickAsync();
+
+        var panel = Page.Locator(".panel-cnt");
+        await Expect(panel.GetByText(AppStrings.LoadFailed)).ToBeVisibleAsync();
+
+        await Page.UnrouteAsync(chatFiles);
+        // The button loads the page anew: the runtime keeps a download that failed.
+        await Page.RunAndWaitForNavigationAsync(() => panel.GetByRole(AriaRole.Button, new() { Name = AppStrings.TryAgain }).ClickAsync());
+
+        await OpenChatPanel();
+    }
+
+    private async Task<AppTestServer> StartServer(TestChatClient chatClient, string blazorMode = nameof(BlazorWebAppMode.BlazorServer))
+    {
+        var server = new AppTestServer(Context);
+
+        await server.Build(
+            configureTestServices: services => services.Replace(ServiceDescriptor.Singleton<IChatClient>(chatClient)),
+            configureTestConfiguration: configuration =>
+            {
+                configuration["WebAppRender:BlazorMode"] = blazorMode;
+                configuration["AI:OpenAI:ChatApiKey"] = "fake-key-never-used-by-these-tests";
+            }).Start(TestContext.CancellationToken);
+
+        return server;
+    }
+
+    private async Task WaitUntilErasedFromTheDevice()
+    {
+        var deadline = DateTimeOffset.UtcNow + TimeSpan.FromSeconds(20);
+
+        while (await IsKeptOnTheDevice(Question))
+        {
+            Assert.IsLessThan(deadline, DateTimeOffset.UtcNow, "The conversation is still on the device after signing out.");
+
+            await Task.Delay(TimeSpan.FromMilliseconds(100), TestContext.CancellationToken);
+        }
+    }
+}

@@ -1,3 +1,4 @@
+using Bit.Fabric.Client.Core.Components.Layout.AiChat;
 
 namespace Bit.Fabric.Client.Core.Infrastructure.Services;
 
@@ -17,6 +18,7 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
     [AutoInject] private IAuthorizationService authorizationService = default!;
     [AutoInject] private ElevatedAccessService elevatedAccessService = default!;
     [AutoInject] private AccountPinCipher pinCipher = default!;
+    [AutoInject] private IndexedDb indexedDb = default!;
 
     public void OnInit()
     {
@@ -370,6 +372,19 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
             await WriteActiveTokens(nextUserSession.AccessToken, nextUserSession.RefreshToken, persistent);
 
             activeAccountProfile = nextUserSession;
+
+            // The next account's pages are built anew, so its AppAiChatPanel can't tell that the user changed
+            try
+            {
+                if (await indexedDb.IsSupported())
+                {
+                    await indexedDb.DeleteDatabase(AppAiChat.HistoryDatabase);
+                }
+            }
+            catch (Exception exp)
+            {
+                exceptionHandler.Handle(exp, displayKind: ExceptionDisplayKind.None); // Signing out goes on
+            }
         }
 
         await NotifyActiveAccountChanged(softRestartOnSwitch: nextUserSession is not null);

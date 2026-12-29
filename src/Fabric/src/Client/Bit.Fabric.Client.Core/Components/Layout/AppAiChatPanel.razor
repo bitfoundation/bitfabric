@@ -63,10 +63,7 @@
                     }
                     else if (hasFailed)
                     {
-                        <BitStack Alignment="BitAlignment.Center" Class="load-failed">
-                            <BitText Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.AiChatPanelVoiceCallAssistantFailed)]</BitText>
-                            <BitButton Variant="BitVariant.Outline" OnClick="WrapHandled(EnsureLoaded)">@Localizer[nameof(AppStrings.AiChatRetry)]</BitButton>
-                        </BitStack>
+                        <LoadFailedMessage OnRetry="@(() => NavigationManager.Refresh(forceReload: true))" Style="margin-block:auto" />
                     }
                 </div>
             </Body>
