@@ -235,6 +235,9 @@
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
     <value>Hej{0}! Jag är här för att göra din app-upplevelse fantastisk! Har du en fråga eller behöver du hjälp?</value>
   </data>
+  <data name="AiChatNoModelAnswer" xml:space="preserve">
+    <value>Den här assistenten är inte konfigurerad än, så den kan inte svara på frågor. Det kan den när dess AI-nyckel har lagts till.</value>
+  </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>Vilka funktioner har en app som är gjord med bit Fabric?</value>
   </data>

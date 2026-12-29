@@ -235,6 +235,9 @@
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
     <value>Hallo{0}! Ich bin hier, um Ihr App-Erlebnis fantastisch zu machen! Haben Sie eine Frage oder brauchen Sie Hilfe?</value>
   </data>
+  <data name="AiChatNoModelAnswer" xml:space="preserve">
+    <value>Dieser Assistent ist noch nicht eingerichtet und kann daher keine Fragen beantworten. Er antwortet, sobald sein KI-Schlüssel hinterlegt ist.</value>
+  </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>Welche Funktionen bringt eine mit bit Fabric erstellte App mit?</value>
   </data>

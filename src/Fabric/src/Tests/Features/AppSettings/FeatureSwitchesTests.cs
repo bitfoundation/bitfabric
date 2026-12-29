@@ -95,11 +95,7 @@ public class FeatureSwitchesTests
         var cancellationToken = TestContext.CancellationToken;
 
         await using var server = new AppTestServer();
-        await server.Build(configureTestConfiguration: configuration =>
-        {
-            configuration["AI:OpenAI:ChatApiKey"] = "fake-key-never-used-by-these-tests";
-            configuration[aiChat] = nameof(FeatureAccess.SignedIn);
-        }).Start(cancellationToken);
+        await server.Build(configureTestConfiguration: configuration => configuration[aiChat] = nameof(FeatureAccess.SignedIn)).Start(cancellationToken);
 
         await using var client = server.CreateAppClient();
         var (email, _) = await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
@@ -146,11 +142,7 @@ public class FeatureSwitchesTests
         var cancellationToken = TestContext.CancellationToken;
 
         await using var server = new AppTestServer();
-        await server.Build(configureTestConfiguration: configuration =>
-        {
-            configuration["AI:OpenAI:ChatApiKey"] = "fake-key-never-used-by-these-tests";
-            configuration[switchKey] = nameof(FeatureAccess.Off);
-        }).Start(cancellationToken);
+        await server.Build(configureTestConfiguration: configuration => configuration[switchKey] = nameof(FeatureAccess.Off)).Start(cancellationToken);
 
         await using var client = server.CreateAppClient();
         await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
@@ -179,11 +171,7 @@ public class FeatureSwitchesTests
 
         await using var server = new AppTestServer();
         await server.Build(configureTestApiAppServices: services => ReplaceTheProvider(services, realtime),
-                           configureTestConfiguration: configuration =>
-                           {
-                               configuration["AI:OpenAI:ChatApiKey"] = "fake-key-never-used-by-these-tests";
-                               configuration[switchKey] = nameof(FeatureAccess.SignedIn);
-                           }).Start(cancellationToken);
+                           configureTestConfiguration: configuration => configuration[switchKey] = nameof(FeatureAccess.SignedIn)).Start(cancellationToken);
 
         await using var client = server.CreateAppClient();
         var jsonOptions = client.Services.GetRequiredService<JsonSerializerOptions>();
@@ -310,11 +298,7 @@ public class FeatureSwitchesTests
 
         await using var server = new AppTestServer();
         await server.Build(configureTestApiAppServices: services => ReplaceTheProvider(services, realtime),
-                           configureTestConfiguration: configuration =>
-                           {
-                               configuration["AI:OpenAI:ChatApiKey"] = "fake-key-never-used-by-these-tests";
-                               configuration[switchKey] = nameof(FeatureAccess.Off);
-                           }).Start(cancellationToken);
+                           configureTestConfiguration: configuration => configuration[switchKey] = nameof(FeatureAccess.Off)).Start(cancellationToken);
 
         await using var client = server.CreateAppClient();
         await TestAccountUtils.CreateAndSignIn(client, cancellationToken);

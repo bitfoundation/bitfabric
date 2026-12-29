@@ -97,11 +97,7 @@ public class HumanFollowUpTests
             services.Replace(ServiceDescriptor.Singleton<Hangfire.IBackgroundJobClient>(serviceProvider => new EmailsHeldBack((Hangfire.IBackgroundJobClient)(jobClient.ImplementationInstance
                 ?? jobClient.ImplementationFactory?.Invoke(serviceProvider)
                 ?? ActivatorUtilities.CreateInstance(serviceProvider, jobClient.ImplementationType!)), emails)));
-        }, configureTestConfiguration: configuration =>
-        {
-            configuration["AI:OpenAI:ChatApiKey"] = "fake-key-never-used-by-these-tests";
-            configure?.Invoke(configuration);
-        }).Start(TestContext.CancellationToken);
+        }, configureTestConfiguration: configure).Start(TestContext.CancellationToken);
 
         return server;
     }

@@ -32,7 +32,7 @@ public partial class ReadAloudAndDictationTests : AppPageTest
             speechToText.ReplaceIn(services);
             services.RemoveAll<ITextToSpeechClient>();
             services.AddSingleton<ITextToSpeechClient>(textToSpeech);
-        }, configureTestConfiguration: configuration => configuration["AI:OpenAI:ChatApiKey"] = "fake-key-never-used-by-these-tests").Start(cancellationToken);
+        }).Start(cancellationToken);
 
         var signer = server.ApiApp.Services.GetRequiredService<ChatbotAnswerSigner>();
         using var httpClient = server.CreateRawHttpClient();

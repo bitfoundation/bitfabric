@@ -60,11 +60,7 @@ public partial class AppShellUITests : AppPageTest
     private async Task StartWithTheLandingPageAt(AppTestServer server, string landing)
     {
         server.BrowserAppConfiguration["LandingPageUrl"] = landing;
-        await server.Build(configureTestConfiguration: configuration =>
-        {
-            configuration["LandingPageUrl"] = landing;
-            configuration["AI:OpenAI:ChatApiKey"] = "fake-key-never-used-by-these-tests";
-        }).Start(TestContext.CancellationToken);
+        await server.Build(configureTestConfiguration: configuration => configuration["LandingPageUrl"] = landing).Start(TestContext.CancellationToken);
     }
 
     /// <summary>
@@ -183,7 +179,7 @@ public partial class AppShellUITests : AppPageTest
     public async Task TheAiChatPanel_Should_GreetASignedInUserByName_AfterAReload()
     {
         await using var server = new AppTestServer(Context);
-        await server.Build(configureTestConfiguration: configuration => configuration["AI:OpenAI:ChatApiKey"] = "fake-key-never-used-by-these-tests").Start(TestContext.CancellationToken);
+        await server.Build().Start(TestContext.CancellationToken);
 
         await SignInPanelUtils.SignIn(Page, server, TestData.DefaultTestEmail, TestData.DefaultTestPassword, TestData.DefaultTestFullName);
 

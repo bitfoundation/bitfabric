@@ -250,6 +250,9 @@
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
     <value>Hej{0}! Jeg er {1}. Hvad kan jeg hjælpe dig med?</value>
   </data>
+  <data name="AiChatNoModelAnswer" xml:space="preserve">
+    <value>Assistenten er ikke sat op endnu, så den kan ikke svare på spørgsmål. Det kan den, når dens AI-nøgle er tilføjet.</value>
+  </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>Åbn siden til nulstilling af adgangskode, og fortæl mig, hvordan den virker</value>
   </data>

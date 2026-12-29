@@ -250,6 +250,9 @@
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
     <value>Hi{0}! I'm {1}. What can I help you with?</value>
   </data>
+  <data name="AiChatNoModelAnswer" xml:space="preserve">
+    <value>This assistant isn't set up yet, so it can't answer questions. It will once its AI key is added.</value>
+  </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>Open reset password page and tell me how it works</value>
   </data>

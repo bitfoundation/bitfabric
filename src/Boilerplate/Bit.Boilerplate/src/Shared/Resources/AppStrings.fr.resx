@@ -1580,7 +1580,7 @@
     <value>Chat IA</value>
   </data>
   <data name="AppSettingAiChatDescription" xml:space="preserve">
-    <value>Qui peut discuter avec l’IA. Le fournisseur d’IA facture chaque réponse : réserver le chat aux utilisateurs connectés, ou le désactiver, réduit ce coût aussitôt. Il reste désactivé tant que la clé du fournisseur d’IA n’est pas définie.</value>
+    <value>Qui peut discuter avec l’IA. Le fournisseur d’IA facture chaque réponse : réserver le chat aux utilisateurs connectés, ou le désactiver, réduit ce coût aussitôt.</value>
   </data>
   <data name="AppSettingAssistantName" xml:space="preserve">
     <value>Nom de l'assistant</value>

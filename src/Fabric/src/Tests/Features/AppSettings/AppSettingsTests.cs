@@ -120,7 +120,7 @@ public class AppSettingsTests
         var cancellationToken = TestContext.CancellationToken;
 
         await using var server = new AppTestServer();
-        await server.Build(configureTestConfiguration: configuration => configuration["AI:OpenAI:ChatApiKey"] = "fake-key-never-used-by-these-tests").Start(cancellationToken);
+        await server.Build().Start(cancellationToken);
 
         await using var adminClient = server.CreateAppClient();
         var (adminEmail, _) = await TestAccountUtils.CreateAndSignIn(adminClient, cancellationToken);

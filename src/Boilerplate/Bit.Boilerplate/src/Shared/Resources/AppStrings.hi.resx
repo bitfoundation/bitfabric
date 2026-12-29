@@ -1580,7 +1580,7 @@
     <value>AI चैट</value>
   </data>
   <data name="AppSettingAiChatDescription" xml:space="preserve">
-    <value>कौन AI से चैट कर सकता है। AI प्रदाता हर जवाब का शुल्क लेता है, इसलिए चैट को साइन इन किए हुए उपयोगकर्ताओं तक सीमित करने या बंद करने से यह खर्च तुरंत घटता है। जब तक AI प्रदाता की कुंजी सेट नहीं होती, चैट बंद रहती है।</value>
+    <value>कौन AI से चैट कर सकता है। AI प्रदाता हर जवाब का शुल्क लेता है, इसलिए चैट को साइन इन किए हुए उपयोगकर्ताओं तक सीमित करने या बंद करने से यह खर्च तुरंत घटता है।</value>
   </data>
   <data name="AppSettingAssistantName" xml:space="preserve">
     <value>सहायक का नाम</value>

@@ -15,16 +15,14 @@ public partial class AppSettingsStore
 {
     [AutoInject] private IDbContextFactory<AppDbContext> dbContextFactory = default!;
     [AutoInject] private AppSettingsConfigurationProvider configurationProvider = default!;
-    //#if (multitenant == true || signalR == true)
-    [AutoInject] private IConfiguration configuration = default!;
-    //#endif
     //#if (multitenant == true)
+    [AutoInject] private IConfiguration configuration = default!;
     [AutoInject] private IOptionsMonitor<ServerApiSettings> settingsMonitor = default!;
     //#endif
 
     private readonly SemaphoreSlim reloadLock = new(1, 1);
 
-    /// <summary>The whole app's values, every key included, as saved but for a chat with no key: the clients and Server.Web pick theirs from them.</summary>
+    /// <summary>The whole app's values, every key included, as saved: the clients and Server.Web pick theirs from them.</summary>
     public IReadOnlyDictionary<string, string?> WholeAppValues { get; private set; } = new Dictionary<string, string?>();
 
     //#if (multitenant == true)
@@ -59,14 +57,6 @@ public partial class AppSettingsStore
             {
                 wholeAppValues[row.Key!] = row.Value;
             }
-
-            //#if (signalR == true)
-            // Without its key the chat can't answer, so it's off everywhere, whatever is saved
-            if (string.IsNullOrWhiteSpace(configuration["AI:OpenAI:ChatApiKey"]))
-            {
-                wholeAppValues[$"{nameof(FeatureSwitches)}:{nameof(FeatureSwitches.AiChat)}"] = nameof(FeatureAccess.Off);
-            }
-            //#endif
 
             WholeAppValues = wholeAppValues;
 

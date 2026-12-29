@@ -1356,7 +1356,7 @@
     <value>AI-chat</value>
   </data>
   <data name="AppSettingAiChatDescription" xml:space="preserve">
-    <value>Hvem der kan chatte med AI'en. AI-udbyderen tager betaling for hvert svar, så hvis chatten kun er for brugere, der er logget ind, eller slås fra, falder den udgift med det samme. Den er slået fra, indtil AI-udbyderens nøgle er angivet.</value>
+    <value>Hvem der kan chatte med AI'en. AI-udbyderen tager betaling for hvert svar, så hvis chatten kun er for brugere, der er logget ind, eller slås fra, falder den udgift med det samme.</value>
   </data>
   <data name="AppSettingAiChatImages" xml:space="preserve">
     <value>Billeder i AI-chatten</value>

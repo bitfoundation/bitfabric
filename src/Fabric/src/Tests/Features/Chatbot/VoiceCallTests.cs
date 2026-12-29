@@ -25,8 +25,7 @@ public class VoiceCallTests
         var realtime = new TestRealtimeCallClient();
 
         await using var server = new AppTestServer();
-        await server.Build(configureTestApiAppServices: services => ReplaceTheProvider(services, realtime),
-                           configureTestConfiguration: configuration => configuration["AI:OpenAI:ChatApiKey"] = "fake-key-never-used-by-these-tests").Start(cancellationToken);
+        await server.Build(configureTestApiAppServices: services => ReplaceTheProvider(services, realtime)).Start(cancellationToken);
 
         await using var client = server.CreateAppClient();
 
@@ -126,8 +125,7 @@ public class VoiceCallTests
         var realtime = new TestRealtimeCallClient();
 
         await using var server = new AppTestServer();
-        await server.Build(configureTestApiAppServices: services => ReplaceTheProvider(services, realtime),
-                           configureTestConfiguration: configuration => configuration["AI:OpenAI:ChatApiKey"] = "fake-key-never-used-by-these-tests").Start(cancellationToken);
+        await server.Build(configureTestApiAppServices: services => ReplaceTheProvider(services, realtime)).Start(cancellationToken);
 
         // With her password, which confirms nothing: a mailed code would.
         var user = await TestUser.Create(server, cancellationToken);
@@ -182,8 +180,7 @@ public class VoiceCallTests
         var realtime = new TestRealtimeCallClient();
 
         await using var server = new AppTestServer();
-        await server.Build(configureTestApiAppServices: services => ReplaceTheProvider(services, realtime),
-                           configureTestConfiguration: configuration => configuration["AI:OpenAI:ChatApiKey"] = "fake-key-never-used-by-these-tests").Start(cancellationToken);
+        await server.Build(configureTestApiAppServices: services => ReplaceTheProvider(services, realtime)).Start(cancellationToken);
 
         await using var client = server.CreateAppClient();
         await using var tab = await ConnectVisitorTab(client, cancellationToken);

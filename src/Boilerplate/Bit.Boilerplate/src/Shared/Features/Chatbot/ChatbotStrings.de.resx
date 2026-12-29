@@ -250,6 +250,9 @@
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
     <value>Hallo{0}! Ich bin {1}. Wobei kann ich Ihnen helfen?</value>
   </data>
+  <data name="AiChatNoModelAnswer" xml:space="preserve">
+    <value>Dieser Assistent ist noch nicht eingerichtet und kann daher keine Fragen beantworten. Er antwortet, sobald sein KI-Schlüssel hinterlegt ist.</value>
+  </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>Öffnen Sie die Passwort-Reset-Seite und erklären Sie mir, wie sie funktioniert</value>
   </data>

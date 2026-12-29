@@ -380,9 +380,6 @@ there, and the setting or secret that carries it. Every environment gets its own
   whose default, `http://localhost:7000`, is a local server a deployment doesn't have.
 <!--#endif-->
 <!--#if (signalR == true)-->
-  Without `ChatApiKey` the AI chat stays off, whatever its switch says.
-<!--#endif-->
-<!--#if (signalR == true)-->
 - **Speech**: dictation needs a speech-to-text model, read-aloud a text-to-speech model, and the voice call a Realtime
   model. OpenAI provides all three, so one OpenAI account covers them as well as the chat, each with its own key.
 <!--#endif-->
