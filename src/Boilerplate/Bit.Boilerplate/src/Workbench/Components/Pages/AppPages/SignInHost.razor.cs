@@ -8,6 +8,15 @@ public partial class SignInHost
 {
     public const string PageKey = "sign-in";
 
+    /// <summary>Where the page opens.</summary>
+    public const string StepSwitch = "step";
+    public const string FormStep = "form";
+    public const string EmailCodeStep = "code-email";
+    public const string PhoneCodeStep = "code-phone";
+
+    /// <summary>The one-time code in the view's address that opens the code box, as the server answers it with an account still to confirm.</summary>
+    public const string StepCode = "step";
+
     /// <summary>How the server answers a password or a request for a code.</summary>
     public const string AnswerSwitch = "answer";
     public const string WrongPassword = "wrong-password";
@@ -43,6 +52,11 @@ public partial class SignInHost
 
     private string key = default!;
     private string surface = default!;
+    private bool isAtStep;
+
+    [SupplyParameterFromQuery(Name = "email")] private string? Email { get; set; }
+    [SupplyParameterFromQuery(Name = "phoneNumber")] private string? PhoneNumber { get; set; }
+    [SupplyParameterFromQuery(Name = "otp")] private string? Otp { get; set; }
 
     /// <summary>What one of the sign-in page's switches picks in a view's scenario: its default on another page.</summary>
     public static string Pick(WorkbenchScenario scenario, string switchKey)
@@ -61,6 +75,9 @@ public partial class SignInHost
     {
         base.OnParametersSet();
 
+        var step = Pick(Scenario, StepSwitch);
+        OpenStep(step);
+
         var oneTapCase = Pick(Scenario, OneTapSwitch);
         var providers = Pick(Scenario, ProvidersSwitch);
         var passkey = Pick(Scenario, PasskeySwitch);
@@ -73,7 +90,23 @@ public partial class SignInHost
         settings.GoogleClientId = oneTapCase is GoogleWeb ? WorkbenchOneTapSignIn.PlaceholderGoogleClientId : null;
 
         // A new page for each pick: the button reads all of this once, as it starts.
-        key = $"{oneTapCase} {providers} {passkey} {surface}";
+        key = $"{step} {oneTapCase} {providers} {passkey} {surface}";
+    }
+
+    /// <summary>Puts what opens the step into the view's address, where the app's panel reads it as it starts, so the page waits for it.</summary>
+    private void OpenStep(string step)
+    {
+        var otp = step is FormStep ? null : StepCode;
+        var email = step is EmailCodeStep ? WorkbenchDemoUsers.All[0].Email : null;
+        var phoneNumber = step is PhoneCodeStep ? "+12025550123" : null;
+
+        // The first form keeps the address a link to this page carries.
+        isAtStep = Otp == otp && (step is FormStep || (Email == email && PhoneNumber == phoneNumber));
+
+        if (isAtStep is false)
+        {
+            NavigationManager.NavigateTo(NavigationManager.GetUriWithQueryParameters(new Dictionary<string, object?> { ["email"] = email, ["phoneNumber"] = phoneNumber, ["otp"] = otp }), replace: true);
+        }
     }
 
     // The dialog opens the way SignInModalService opens it, in the layout's modal container, over the page.
@@ -81,7 +114,7 @@ public partial class SignInHost
     {
         await base.OnAfterRenderAsync(firstRender);
 
-        if (shownKey == key)
+        if (shownKey == key || isAtStep is false)
             return;
 
         shownKey = key;

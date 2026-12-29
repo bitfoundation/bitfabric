@@ -108,6 +108,9 @@ public sealed class WorkbenchIdentityController(WorkbenchScenarioState scenarioS
 
         return await Save(() =>
         {
+            if (request.Otp is SignInHost.StepCode)
+                throw new BadRequestException(localizer[nameof(AppStrings.UserIsNotConfirmed)]);
+
             RefuseAsPicked();
             return new SignInResponseDto { RequiresTwoFactor = true };
         }, cancellationToken);
