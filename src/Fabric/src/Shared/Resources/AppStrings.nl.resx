@@ -147,7 +147,7 @@
     <value>Onbekende fout is opgetreden bij het aanmelden met een extern account</value>
   </data>
   <data name="UpdateConcurrencyException" xml:space="preserve">
-    <value>Het record is gewijzigd door een andere gebruiker nadat u de oorspronkelijke gegevens hebt ontvangen. De bewerking is geannuleerd.</value>
+    <value>Dit is ergens anders gewijzigd nadat u het opende, dus uw wijziging is niet opgeslagen.</value>
   </data>
   <data name="ResourceNotFoundException" xml:space="preserve">
     <value>Bron niet gevonden</value>
