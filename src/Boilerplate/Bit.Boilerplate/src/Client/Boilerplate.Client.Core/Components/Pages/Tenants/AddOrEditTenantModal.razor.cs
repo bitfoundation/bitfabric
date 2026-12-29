@@ -82,11 +82,4 @@ public partial class AddOrEditTenantModal
 
         await OnSave.InvokeAsync(verified);
     }
-
-    private void OnNavigation(LocationChangingContext args)
-    {
-        args.PreventNavigation();
-        if (isChanged) return;
-        isOpen = false;
-    }
 }

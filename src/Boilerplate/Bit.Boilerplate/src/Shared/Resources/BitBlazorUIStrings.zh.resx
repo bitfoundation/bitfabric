@@ -678,4 +678,28 @@
     <value>退出全屏</value>
   </data>
   <!--#endif-->
+  <data name="AccentColorApply" xml:space="preserve">
+    <value>应用{0}强调色</value>
+  </data>
+  <data name="AccentColorDefault" xml:space="preserve">
+    <value>默认</value>
+  </data>
+  <data name="AccentColorBlue" xml:space="preserve">
+    <value>蓝色</value>
+  </data>
+  <data name="AccentColorPurple" xml:space="preserve">
+    <value>紫色</value>
+  </data>
+  <data name="AccentColorGreen" xml:space="preserve">
+    <value>绿色</value>
+  </data>
+  <data name="AccentColorOrange" xml:space="preserve">
+    <value>橙色</value>
+  </data>
+  <data name="AccentColorTeal" xml:space="preserve">
+    <value>青色</value>
+  </data>
+  <data name="AccentColorRose" xml:space="preserve">
+    <value>玫瑰色</value>
+  </data>
 </root>

@@ -131,6 +131,16 @@ public partial class SignInPanel
         await InvokeAsync(StateHasChanged);
     }
 
+    /// <summary>What SignInModal does as the user goes back: its dialog, not the router, hears of it (See HideTfaAndOtpPanels).</summary>
+    public bool GoBack()
+    {
+        if (isOtpSent is false && requiresTwoFactor is false) return false;
+
+        CloseTfaAndOtpPanels();
+        StateHasChanged();
+        return true;
+    }
+
     private void CloseTfaAndOtpPanels()
     {
         webAuthnAssertion = null;

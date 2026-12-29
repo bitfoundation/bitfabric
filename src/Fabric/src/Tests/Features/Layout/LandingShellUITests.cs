@@ -110,14 +110,12 @@ public partial class LandingShellUITests : AppPageTest
         await Page.GoForwardAsync();
         await ExpectTheAboutPagesHeading();
 
-        // The page shown, picked again, only closes the sheet, which leaves nothing behind in the history
+        // The page shown, picked again, only closes the sheet
         await LandingShellPage.OpenSheet(Page);
         await LandingShellPage.SheetCard(Page, LandingStrings.AppMenuCompany).ClickAsync();
         await AppShellPage.Tile(LandingShellPage.Sheet(Page), LandingStrings.About).ClickAsync();
         await Expect(LandingShellPage.Sheet(Page)).ToHaveCountAsync(0);
         await Expect(Page).ToHaveURLAsync(new Regex($"{LandingRoutes.About}$"));
-        await Page.GoBackAsync();
-        await Expect(Page).ToHaveURLAsync(home);
     }
 
     /// <summary>

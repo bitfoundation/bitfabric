@@ -9,13 +9,6 @@ namespace Bit.Fabric.LandingPage.Client.Components.Layout.Header;
 /// </summary>
 public partial class LandingTopBar
 {
-    /// <summary>
-    /// The history entry the sheet adds when it opens, and another when a section in it opens, both on the page's own
-    /// address, so the device's back button walks back through the sheet the way it came: from a section to the cards, then
-    /// out of the sheet.
-    /// </summary>
-    private const string SheetState = "app-top-bar-sheet";
-
     /// <summary>The sections' buttons: quiet text, and menus that open as the pointer reaches them.</summary>
     private static readonly IBitComponentParams[] sectionDefaults =
     [
@@ -26,12 +19,6 @@ public partial class LandingTopBar
     private string? openSection;
     private bool isSheetOpen;
     private LandingMenuSection? sheetSection;
-    /// <summary>How many history entries the sheet has added: one while it shows the cards, two in a section.</summary>
-    private int sheetEntries;
-    /// <summary>A page picked in the sheet, opened once the sheet's entries are gone from the history.</summary>
-    private string? pendingAddress;
-    private string? pendingState;
-    private IDisposable? locationChangingRegistration;
     private string currentPath = "/";
     private string currentPathAndQuery = "/";
 
@@ -40,8 +27,6 @@ public partial class LandingTopBar
     /// the page is first painted.
     /// </summary>
     private bool sectionsDeferred;
-
-    [AutoInject] private History history = default!;
 
     [Parameter] public LandingMenuSection[] Sections { get; set; } = [];
 
@@ -94,70 +79,21 @@ public partial class LandingTopBar
     {
         isSheetOpen = true;
         sheetSection = null;
-        sheetEntries = 1;
-        WatchNavigation();
-        NavigationManager.NavigateTo(NavigationManager.Uri, new NavigationOptions { HistoryEntryState = SheetState });
     }
 
-    private void OpenSheetSection(LandingMenuSection section)
-    {
-        sheetSection = section;
-        sheetEntries = 2;
-        NavigationManager.NavigateTo(NavigationManager.Uri, new NavigationOptions { HistoryEntryState = $"{SheetState}/{section.Key}" });
-    }
+    private void OpenSheetSection(LandingMenuSection section) => sheetSection = section;
 
-    /// <summary>The sheet's own back button does what the device's does.</summary>
-    private async Task SheetBack() => await history.Go(-1);
+    private void SheetBack() => sheetSection = null;
 
-    /// <summary>The sheet dismissed itself (its close button, a tap beside it, a swipe or Escape): its entries leave the history too.</summary>
-    private async Task OnSheetToggled(bool isOpen)
+    /// <summary>The device's back button leaves the sheet one level at a time: from a section to the cards, then out of it.</summary>
+    private void OnSheetDismissing(BitPanelDismissArgs args)
     {
-        if (isOpen || sheetEntries is 0)
+        if (args.Reason is not BitPanelDismissReason.Back || sheetSection is null)
             return;
 
-        isSheetOpen = false;
-        await history.Go(-sheetEntries);
+        args.Cancel = true;
+        SheetBack();
     }
-
-    /// <summary>
-    /// A page picked while the sheet has entries in the history waits until they are gone, so going back from that page
-    /// returns to the page the sheet was opened on rather than into the sheet. The sheet's own steps and the device's back
-    /// and forth stay on the page, while a link to the page shown, such as its own card, only closes the sheet.
-    /// </summary>
-    private async ValueTask OnLocationChanging(LocationChangingContext context)
-    {
-        if (sheetEntries is 0)
-            return;
-
-        var thisPage = IsThisPage(context.TargetLocation);
-        if (thisPage && context.IsNavigationIntercepted is false)
-            return;
-
-        context.PreventNavigation();
-        pendingAddress = thisPage ? null : context.TargetLocation;
-        pendingState = context.HistoryEntryState;
-        await history.Go(-sheetEntries);
-    }
-
-    /// <summary>
-    /// Only while the sheet has entries in the history does a navigation wait for OnLocationChanging: a handler slows every
-    /// navigation down, and Blazor drops a back that comes while it asks about the one before.
-    /// </summary>
-    private void WatchNavigation()
-    {
-        if (sheetEntries > 0)
-        {
-            locationChangingRegistration ??= NavigationManager.RegisterLocationChangingHandler(OnLocationChanging);
-        }
-        else
-        {
-            locationChangingRegistration?.Dispose();
-            locationChangingRegistration = null;
-        }
-    }
-
-    private bool IsThisPage(string address) => string.Equals(NavigationManager.ToAbsoluteUri(address).GetLeftPart(UriPartial.Query),
-        new Uri(NavigationManager.Uri).GetLeftPart(UriPartial.Query), StringComparison.OrdinalIgnoreCase);
 
     private void SetCurrentAddress()
     {
@@ -167,45 +103,12 @@ public partial class LandingTopBar
         currentPath = path.Length > 1 ? path.TrimEnd('/') : path;
     }
 
-    /// <summary>
-    /// Going back or forth through the sheet's entries shows the level each one stands for; any other address closes the
-    /// menus and the sheet, and marks the section of the page shown.
-    /// </summary>
+    /// <summary>Another address closes the menus and the sheet, and marks the section of the page shown.</summary>
     private void NavigationManager_LocationChanged(object? sender, LocationChangedEventArgs e)
     {
         SetCurrentAddress();
         openSection = null;
-
-        if (e.HistoryEntryState?.StartsWith(SheetState, StringComparison.Ordinal) is true)
-        {
-            var key = e.HistoryEntryState.Length > SheetState.Length ? e.HistoryEntryState[(SheetState.Length + 1)..] : null;
-            sheetSection = key is null ? null : Sections.FirstOrDefault(section => section.Key == key);
-            sheetEntries = sheetSection is null ? 1 : 2;
-            isSheetOpen = true;
-            WatchNavigation();
-        }
-        else
-        {
-            sheetSection = null;
-            sheetEntries = 0;
-            isSheetOpen = false;
-            WatchNavigation();
-
-            if (pendingAddress is not null)
-            {
-                var (address, state) = (pendingAddress, pendingState);
-                pendingAddress = null;
-
-                // Once Blazor is done with this back: it records where a back landed only after its listeners return, so an
-                // entry added from here would be numbered after the sheet's, and the next back would go nowhere.
-                _ = InvokeAsync(WrapHandled(async () =>
-                {
-                    await Task.Yield();
-
-                    NavigationManager.NavigateTo(address, new NavigationOptions { HistoryEntryState = state });
-                }));
-            }
-        }
+        isSheetOpen = false;
 
         StateHasChanged();
     }
@@ -213,7 +116,6 @@ public partial class LandingTopBar
     protected override async ValueTask DisposeAsync(bool disposing)
     {
         NavigationManager.LocationChanged -= NavigationManager_LocationChanged;
-        locationChangingRegistration?.Dispose();
 
         await base.DisposeAsync(disposing);
     }

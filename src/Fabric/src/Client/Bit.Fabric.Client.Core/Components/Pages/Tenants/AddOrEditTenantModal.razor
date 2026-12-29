@@ -1,14 +1,9 @@
 @inherits AppPageBase
 
-@if (isOpen)
-{
-    <NavigationLock OnBeforeInternalNavigation="OnNavigation" />
-}
-
 <BitModal @bind-IsOpen="isOpen"
           Width="min(32rem, 100% - 2rem)"
-          Alert="false" TitleAriaId="tenant-modal-title"
-          Blocking="isChanged" NoDismissOnEscape="isChanged"
+          TitleAriaId="tenant-modal-title"
+          CanClose="() => Task.FromResult(isChanged is false)"
           Draggable DragElementSelector=".header-stack"
           Classes="@(new() { Root = "modal", Overlay = "modal-overlay" })">
     <section>

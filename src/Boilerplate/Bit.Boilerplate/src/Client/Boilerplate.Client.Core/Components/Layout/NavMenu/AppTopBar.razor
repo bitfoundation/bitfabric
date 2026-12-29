@@ -79,8 +79,8 @@
 </header>
 
 <BitPanel Class="sheet-panel"
-          IsOpen="isSheetOpen"
-          IsOpenChanged="WrapHandled<bool>(OnSheetToggled)"
+          @bind-IsOpen="isSheetOpen"
+          OnDismissing="WrapHandled<BitPanelDismissArgs>(OnSheetDismissing)"
           ModeFull
           ShowCloseButton
           Placement="BitPlacement.Bottom"
