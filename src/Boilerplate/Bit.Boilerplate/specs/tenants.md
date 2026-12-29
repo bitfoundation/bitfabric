@@ -47,7 +47,7 @@ Several companies or stores share one app and one database, each seeing only its
   - Acceptance: a tenant admin deleting, disabling or revoking the sessions of a user outside their tenant gets not found, whether that user is a global admin or not.
 - **A global admin** (`Tenant_Manage_Global`) sees every active tenant and switches into any of them without joining; no invitation is offered to them. The Manage all tenants page (`/manage-all-tenants`, elevated access) lists every tenant, adds one and edits any one's name, title, domain and Active state.
   - Acceptance: a global admin's tenant list offers every tenant to switch into and none to accept.
-- **Deactivating a tenant** ends every session signed into it, each out at its next refresh, within 5 minutes (`sessions.md`), stops its sub-domain and domain from serving it, and keeps anyone from signing or switching into it: choosing it in a list opened before says it couldn't be found, and the session stays in its tenant. The seeded tenant `willow` can't be deactivated.
+- **Deactivating a tenant** ends every session signed into it, each out at its next refresh, within 5 minutes (`sessions.md`), stops its sub-domain and domain from serving it, and keeps anyone from signing or switching into it. The seeded tenant `willow` can't be deactivated.
 <!--#if (signalR == true)-->
   - A session that is online signs out at once.
 <!--#endif-->
@@ -82,6 +82,7 @@ Several companies or stores share one app and one database, each seeing only its
 
 - **A sign-in goes back to the tenant used last** (2026-12-25, the founder's call, bitfoundation/bitfabric#1147). Someone who works in their second tenant would otherwise start in the first at every sign-in and find pages missing.
 - **A signed-in user's tenant comes from their token, not from the address.** The server issues the claim, so it can be trusted; the host picks a tenant only for a request without one. A signed-in user without a tenant falls through to the host's, so tenant data requires `TENANT_SELECTED`.
+- **A switch that can't be made leaves the session where it is.** A tenant closed or left after its list was opened is refused as not found, since nothing is wrong with the session itself.
 - **Switching drops the session's privileged status**, to be earned again in the new tenant. A tenant's group may have a higher cap, so carrying the status over would let it lift the cap in every tenant.
 - **Leaving keeps the membership; declining deletes it.** A tenant admin can't remove a pending invitation, so without that, anyone who can invite could pin a tenant card with text of their choosing in a stranger's list for good.
 - **A disabled member can't leave** (2026-12-23, follows from the founder's call in `users-and-groups.md`). Leaving would take them off the Users page that enables them, and accepting the invitation it leaves behind, or a new one, would let them back in by themselves.
