@@ -25,7 +25,9 @@ public class APageSaysWhetherItsAppHasStartedTests : AppPageTest
 
         arrival.SetResult();
         await Page.WaitForBlazorInteractive();
-        await Expect(Page.GetByText(AppStrings.GettingPageReady)).ToHaveCountAsync(0);
+        await Expect(Page.GetByText(AppStrings.GettingPageReady)).ToBeHiddenAsync();
+        // Blazor adds what comes at the page's end before this element, and throws when it is gone.
+        await Expect(Page.Locator("#app-starting")).ToBeAttachedAsync();
     }
 
     [TestMethod]
@@ -45,7 +47,7 @@ public class APageSaysWhetherItsAppHasStartedTests : AppPageTest
         await Page.UnrouteAllAsync();
         await card.GetByRole(AriaRole.Button).ClickAsync();
         await Page.WaitForBlazorInteractive();
-        await Expect(card).ToHaveCountAsync(0);
+        await Expect(card).ToBeHiddenAsync();
     }
 
     private async Task<AppTestServer> StartServer(string blazorMode)

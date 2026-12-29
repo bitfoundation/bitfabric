@@ -1,6 +1,6 @@
 @* What a visitor reads until the app behind a page answers, and with a Reload instead when it can't start: the page the
    server drew looks ready long before that. Rendered statically by the host page ahead of its scripts, so it hears of one
-   that doesn't arrive. App.ts takes it away once the app runs. *@
+   that doesn't arrive. App.ts hides it once the app runs. *@
 <div id="app-starting" class="app-starting" role="status" data-nosnippet>
     <BitText Typography="BitTypography.Subtitle2" Element="span" Class="when-starting">@localizer[nameof(AppStrings.GettingPageReady)]</BitText>
     <BitText Typography="BitTypography.Subtitle2" Element="span" Class="when-failed">@localizer[nameof(AppStrings.SomethingWentWrong)]</BitText>

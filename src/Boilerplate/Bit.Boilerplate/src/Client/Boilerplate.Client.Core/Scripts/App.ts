@@ -9,7 +9,8 @@ export class App {
 
     public static registerJsBridge(dotnetObj: DotNetObject, hasAndroidAppWebOtp: boolean, hasAndroidAppPhoneNumberHint: boolean) {
         App.jsBridgeObj = dotnetObj;
-        document.getElementById('app-starting')?.remove(); // The page answers now (See AppStartIndicator.razor).
+        // The page answers now. Hidden, not removed: Blazor adds what comes at the page's end before this element (See AppStartIndicator.razor).
+        document.getElementById('app-starting')?.style.setProperty('display', 'none');
 
         if (hasAndroidAppWebOtp) {
             AndroidAppWebOtp.provide(dotnetObj);
