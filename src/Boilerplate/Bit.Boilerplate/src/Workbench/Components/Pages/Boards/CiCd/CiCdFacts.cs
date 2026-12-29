@@ -144,7 +144,7 @@ public static class CiCdFacts
         new(BitIconName.Database, "Migrate the database", "a one-shot migrations container, while the old version still serves", CiCdServing.Old),
         new(BitIconName.Play, "Start everything but the apps", "the database and the other services the Compose project has", CiCdServing.Old),
         new(BitIconName.Sync, "Replace the apps", "each new container starts beside the old one; the old ones stop once every new one is healthy", CiCdServing.Both),
-        new(BitIconName.Undo, "Undo what this version lacks", "deploying an older commit: the Down of the migrations it doesn't have, with the image that was running", CiCdServing.New),
+        new(BitIconName.Undo, "Undo what this version lacks", "on Test, deploying an older commit: the Down of the migrations it doesn't have, with the image that was running", CiCdServing.New),
         new(BitIconName.Broom, "Remove old images", "older than 72 hours; the running ones stay", CiCdServing.New),
         new(BitIconName.Globe, "Check the public addresses", "once the swap is done, each address's /alive must answer within five minutes; /health is reported", CiCdServing.New),
         //#if (cloudflare == true)

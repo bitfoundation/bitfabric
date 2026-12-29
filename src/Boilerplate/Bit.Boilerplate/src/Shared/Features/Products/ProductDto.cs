@@ -7,6 +7,9 @@ public partial class ProductDto
     /// <summary>What the cached pages and api answers about one product are tagged by, so one purge clears them all.</summary>
     public const string CacheTagTemplate = "Product-{id}";
 
+    /// <summary>The tag of what shows other products beside one: every product's page, and the api answers behind those rows.</summary>
+    public const string OtherProductsCacheTag = "other-products";
+
     public Guid Id { get; set; }
 
     /// <summary>
@@ -19,6 +22,13 @@ public partial class ProductDto
     [MaxLength(64, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
     [Display(Name = nameof(AppStrings.Name))]
     public string? Name { get; set; }
+
+    /// <summary>Only for the server's <c>$filter</c>, as <see cref="CategorySearchText"/> is: the column of the same name, or the same text where no database fills it.</summary>
+    [JsonIgnore]
+    public string? SearchText { get => field ?? Name?.ToSearchText(); set; }
+
+    [JsonIgnore]
+    public string? CategorySearchText { get => field ?? CategoryName?.ToSearchText(); set; }
 
     /// <summary>The product in a sentence, which the store shows under its name.</summary>
     [MaxLength(160, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]

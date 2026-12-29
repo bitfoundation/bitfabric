@@ -1,3 +1,4 @@
+using Bit.Fabric.Server.Api.Features.Tenants;
 
 namespace Bit.Fabric.Server.Api.Features.Identity;
 
@@ -213,6 +214,8 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
     private async Task RemoveUserFromCurrentTenant(Guid userId, CancellationToken cancellationToken)
     {
         var tenantId = User.GetTenantId();
+
+        await DbContext.EnsureTenantKeepsAnAdmin(tenantId!.Value, userId, User, cancellationToken);
 
         var userSessionsInTenant = await DbContext.UserSessions
             .Where(us => us.UserId == userId && us.TenantId == tenantId && us.SignalRConnectionId != null)

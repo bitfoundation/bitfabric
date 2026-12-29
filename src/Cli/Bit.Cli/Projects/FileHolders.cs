@@ -14,10 +14,12 @@ public static class FileHolders
 
     /// <summary>
     /// Finds the apps that hold the files. Windows is slow to answer for many files, so it's asked about a few at a time until the
-    /// deadline: first the ones that are surely in use, and never the ones the account has no rights to delete.
+    /// deadline, or for 5 seconds: first the ones that are surely in use, and never the ones the account has no rights to delete.
     /// </summary>
     public static IReadOnlyList<int> Find(IEnumerable<string> files, Deadline? deadline = null)
     {
+        deadline ??= Deadline.After(TimeSpan.FromSeconds(5));
+
         var paths = files.SelectMany(Expand).Distinct(StringComparer.OrdinalIgnoreCase).Take(MaxFiles)
             .Select(path => (Path: path, Cause: DeleteProbe.Check(path)))
             .Where(file => file.Cause is not FailureCause.NoRights)
@@ -28,7 +30,7 @@ public static class FileHolders
 
         foreach (var some in paths.Chunk(FilesAtOnce))
         {
-            if (deadline?.IsOver is true)
+            if (deadline.IsOver)
                 break;
 
             ids.UnionWith(HoldersOf(some));

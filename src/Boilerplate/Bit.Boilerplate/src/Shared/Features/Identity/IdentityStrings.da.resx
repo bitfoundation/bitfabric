@@ -233,6 +233,12 @@ Enheder ud over det logger ind med færre funktioner.</value>
   <data name="OtherSessions" xml:space="preserve">
     <value>Andre sessioner</value>
   </data>
+  <data name="SignOutOfOtherDevices" xml:space="preserve">
+    <value>Log ud på alle andre enheder</value>
+  </data>
+  <data name="SignOutOfOtherDevicesConfirmMessage" xml:space="preserve">
+    <value>Du bliver logget ud på alle dine andre enheder. Denne enhed forbliver logget ind, og godkendte applikationer bevares.</value>
+  </data>
   <data name="RemoveSessionSuccessMessage" xml:space="preserve">
     <value>Sessionen er fjernet</value>
   </data>

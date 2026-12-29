@@ -120,6 +120,10 @@ public class SignUpOwnershipTests
 
             var confirmation = await server.WaitForCapturedEmail(signsInOnThePage, e => e.Kind is CapturedEmailKind.EmailToken, cancellationToken);
             cut.WaitForAssertion(() => cut.Find(".bit-otp-inp"), timeout: TimeSpan.FromSeconds(30));
+
+            // Resend, though too soon for another code, leaves her password alone.
+            await cut.FindAll("a, button").Single(element => element.TextContent.Trim() == AppStrings.Resend).ClickAsync(new());
+
             await BitOtpInputUtils.FillOtpInputs(cut, confirmation.Token!);
 
             var authenticationStateProvider = ctx.Services.GetRequiredService<AuthenticationStateProvider>();

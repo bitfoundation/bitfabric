@@ -233,6 +233,12 @@
   <data name="OtherSessions" xml:space="preserve">
     <value>سایر نشست‌ها</value>
   </data>
+  <data name="SignOutOfOtherDevices" xml:space="preserve">
+    <value>خروج از همه دستگاه‌های دیگر</value>
+  </data>
+  <data name="SignOutOfOtherDevicesConfirmMessage" xml:space="preserve">
+    <value>همه دستگاه‌های دیگر از حساب شما خارج می‌شوند. در این دستگاه وارد حساب می‌مانید و برنامه‌های مجاز شده حذف نمی‌شوند.</value>
+  </data>
   <data name="RemoveSessionSuccessMessage" xml:space="preserve">
     <value>حذف نشست با موفقیت انجام شد</value>
   </data>

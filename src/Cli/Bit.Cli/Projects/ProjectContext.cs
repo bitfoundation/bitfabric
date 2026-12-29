@@ -50,7 +50,7 @@ public sealed partial class ProjectContext
 
     public string ClientCoreDirectory => Parts.ClientCore ?? Path.GetDirectoryName(FullProjectPath(FindClientProject(Directory, Name, $"src/Client/{Name}.Client.Core/{Name}.Client.Core.csproj", ".Core.csproj")))!;
 
-    public string AppHostProject => Part(Parts.AppHost, $"src/Server/{Name}.Server.AppHost/{Name}.Server.AppHost.csproj", ".Server.AppHost.csproj");
+    public string AppHostProject => Part(Parts.AppHost, $"src/Server/{Name}.Server.AppHost/{Name}.Server.AppHost.csproj", ".AppHost.csproj");
 
     public string AppHostDirectory => Path.GetDirectoryName(AppHostProject)!;
 
@@ -215,6 +215,38 @@ public sealed partial class ProjectContext
 
     /// <summary>Whether a folder is a git working tree of its own, a repository's or a worktree's, such as one an AI tool keeps in <c>.claude/worktrees</c>.</summary>
     public static bool IsWorkingTree(string folder) => Path.Exists(Path.Combine(folder, ".git"));
+
+    /// <summary>The working trees inside <paramref name="folder"/>, looking neither into build output, node_modules nor a folder link.</summary>
+    public static IEnumerable<string> WorkingTreesUnder(string folder)
+    {
+        var pending = new Stack<string>([folder]);
+
+        while (pending.TryPop(out var current))
+        {
+            List<DirectoryInfo> children;
+
+            try
+            {
+                children = [.. new DirectoryInfo(current).EnumerateDirectories().Where(child => child.Attributes.HasFlag(FileAttributes.ReparsePoint) is false && child.Name is not ".git" && skippedFolders.Contains(child.Name, StringComparer.OrdinalIgnoreCase) is false)];
+            }
+            catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
+            {
+                continue;
+            }
+
+            foreach (var child in children)
+            {
+                if (IsWorkingTree(child.FullName))
+                {
+                    yield return child.FullName;
+                }
+                else
+                {
+                    pending.Push(child.FullName);
+                }
+            }
+        }
+    }
 
     /// <summary>The files under <paramref name="folder"/> that match <paramref name="pattern"/>, but those of build output, node_modules and working trees inside it.</summary>
     public static IEnumerable<string> FilesUnder(string folder, string pattern)

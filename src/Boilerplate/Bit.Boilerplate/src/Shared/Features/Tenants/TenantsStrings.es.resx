@@ -139,6 +139,12 @@
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
     <value>¿Estás seguro de que quieres abandonar el inquilino {0}?</value>
   </data>
+  <data name="DeactivateTenant" xml:space="preserve">
+    <value>Desactivar</value>
+  </data>
+  <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
+    <value>¿Seguro que quieres desactivar {0}? Se cerrará ahora la sesión de todas las personas que lo usan y nadie podrá abrirlo hasta que vuelva a estar activo.</value>
+  </data>
   <data name="InviteUserToTenant" xml:space="preserve">
     <value>Invitar usuario a {0}</value>
   </data>
@@ -147,6 +153,9 @@
   </data>
   <data name="UserInvitedSuccessfullyMessage" xml:space="preserve">
     <value>El usuario ha sido invitado correctamente.</value>
+  </data>
+  <data name="TenantNeedsAnAdminErrorMessage" xml:space="preserve">
+    <value>Nombra primero a otro administrador, porque siempre debe haber al menos uno activo.</value>
   </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
     <value>Este usuario ya es miembro del inquilino.</value>

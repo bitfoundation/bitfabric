@@ -20,7 +20,7 @@ public class DevMcpReadsSafelyTests
     /// <summary>
     /// What an AI agent reads of the production database through /dev-mcp never holds a credential, however it names or
     /// reaches for one; its queries can't build huge values or run long; it reads every tenant's rows; and its reads work
-    /// on the databases that retry on failure, which a SQLite run never shows.
+    /// on the databases that retry on failure, where a slow one ends once rather than being tried again.
     /// </summary>
     [TestMethod]
     public async Task DevMcpReadsSafely()
@@ -48,6 +48,18 @@ public class DevMcpReadsSafelyTests
 
             Assert.AreEqual("read", read,
                 "A transaction opened around the strategy rather than inside it fails every Dev MCP read on SQL Server, PostgreSQL and MySQL.");
+
+            // ---- A read that takes too long ends once, and says so ----
+            var runs = 0;
+            var tooSlow = await Assert.ThrowsExactlyAsync<TimeoutException>(() => DevMcpReadOnly.ReadAsync(probe, async token =>
+            {
+                runs++;
+                await Task.Delay(Timeout.Infinite, token);
+                return "read";
+            }, cancellationToken).WaitAsync(TimeSpan.FromSeconds(40), cancellationToken));
+
+            Assert.Contains("longer than 15 seconds", tooSlow.Message, "The agent has to learn that its read was too slow.");
+            Assert.AreEqual(1, runs, "A slow read tried again keeps the database busy for an answer that never comes.");
         }
 
         await using var server = new AppTestServer();
@@ -78,7 +90,13 @@ public class DevMcpReadsSafelyTests
             StringComparison.OrdinalIgnoreCase, "A query has to name the columns it reads.");
 
         // ---- A credential column is refused whichever way it is reached for ----
-        foreach (var (entity, key, column) in new[] { ("User", "Id", "PasswordHash"), ("User", "Id", "SecurityStamp"), ("User", "Id", "ConcurrencyStamp"), ("UserLogin", "UserId", "ProviderKey") })
+        foreach (var (entity, key, column) in new[] { ("User", "Id", "PasswordHash"), ("User", "Id", "SecurityStamp"), ("User", "Id", "ConcurrencyStamp"), ("UserLogin", "UserId", "ProviderKey"),
+            //#if (notification == true)
+            // Marked [AuditSecret], as no name tells what they are.
+            ("PushNotificationSubscription", "Id", "DeviceId"), ("PushNotificationSubscription", "Id", "PushChannel"), ("PushNotificationSubscription", "Id", "P256dh"),
+            ("PushNotificationSubscription", "Id", "Auth"), ("PushNotificationSubscription", "Id", "Endpoint"),
+            //#endif
+        })
         {
             AssertRefused(await DevMcpTestUtils.CallText(mcp, "QueryEntity", new() { ["entity"] = entity, ["select"] = new[] { key, column } }, cancellationToken), $"selecting {entity}.{column}");
         }
@@ -209,6 +227,6 @@ public class DevMcpReadsSafelyTests
     private sealed class RetryingExecutionStrategy(ExecutionStrategyDependencies dependencies)
         : ExecutionStrategy(dependencies, maxRetryCount: 1, maxRetryDelay: TimeSpan.FromMilliseconds(1))
     {
-        protected override bool ShouldRetryOn(Exception exception) => false;
+        protected override bool ShouldRetryOn(Exception exception) => true;
     }
 }

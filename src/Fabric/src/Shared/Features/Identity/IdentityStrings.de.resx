@@ -233,6 +233,12 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
   <data name="OtherSessions" xml:space="preserve">
     <value>Andere Sitzungen</value>
   </data>
+  <data name="SignOutOfOtherDevices" xml:space="preserve">
+    <value>Von allen anderen Geräten abmelden</value>
+  </data>
+  <data name="SignOutOfOtherDevicesConfirmMessage" xml:space="preserve">
+    <value>Alle Ihre anderen Geräte werden abgemeldet. Dieses Gerät bleibt angemeldet, und autorisierte Anwendungen bleiben erhalten.</value>
+  </data>
   <data name="RemoveSessionSuccessMessage" xml:space="preserve">
     <value>Sitzung erfolgreich entfernt</value>
   </data>

@@ -233,6 +233,12 @@ Any device past {0} signs in with fewer features.</value>
   <data name="OtherSessions" xml:space="preserve">
     <value>Other sessions</value>
   </data>
+  <data name="SignOutOfOtherDevices" xml:space="preserve">
+    <value>Sign out of all other devices</value>
+  </data>
+  <data name="SignOutOfOtherDevicesConfirmMessage" xml:space="preserve">
+    <value>All your other devices will be signed out. This device stays signed in, and authorized applications are kept.</value>
+  </data>
   <data name="RemoveSessionSuccessMessage" xml:space="preserve">
     <value>Session removed successfully</value>
   </data>

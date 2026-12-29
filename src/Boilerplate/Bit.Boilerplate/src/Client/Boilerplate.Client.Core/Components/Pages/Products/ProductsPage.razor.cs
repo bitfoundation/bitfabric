@@ -49,7 +49,7 @@ public partial class ProductsPage
 
             var filter = string.Join(" and ", req.Filters
                 .Where(f => string.IsNullOrWhiteSpace(f.Value?.ToString()) is false)
-                .Select(f => $"contains(tolower({f.ColumnId}),'{f.Value!.ToString()!.ToLower().Replace("'", "''")}')"));
+                .Select(f => $"contains({(f.ColumnId is nameof(ProductDto.CategoryName) ? nameof(ProductDto.CategorySearchText) : nameof(ProductDto.SearchText))},'{f.Value!.ToString()!.ToSearchText().Replace("'", "''")}')"));
             if (string.IsNullOrWhiteSpace(filter) is false)
             {
                 query.Filter = filter;

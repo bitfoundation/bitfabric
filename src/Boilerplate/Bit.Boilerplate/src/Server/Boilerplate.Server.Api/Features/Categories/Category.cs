@@ -16,6 +16,10 @@ public partial class Category
     [Required, MaxLength(64)]
     public string? Name { get; set; }
 
+    /// <summary>What the lists of categories and products are searched by (See <see cref="StringExtensions.ToSearchText"/>). EF Core saves it with the row.</summary>
+    [NotAudited]
+    public string SearchText { get => (Name ?? string.Empty).ToSearchText(); private set { } }
+
     [MaxLength(16)]
     public string? Color { get; set; }
 

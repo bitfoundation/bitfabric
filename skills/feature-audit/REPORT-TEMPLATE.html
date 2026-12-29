@@ -361,7 +361,10 @@ const CATALOG = [{"id":"platforms","name":"Platforms & devices","items":[{"id":"
     if (!g) { g = { id: r.group || "other", name: r.group || "Other", items: [] }; groups.push(g); }
     g.items.push({ id, name: r.name, weight: Math.min(5, Math.max(1, Number(r.weight) || 1)), what: r.what || "", group: g.id });
   }
-  const byWeight = (a, b) => b.weight - a.weight;
+  // Between equal weights, what protects people and their data comes first.
+  const FIRST = ["security", "data", "access", "privacy"];
+  const place = i => FIRST.includes(i.group) ? FIRST.indexOf(i.group) : FIRST.length;
+  const byWeight = (a, b) => b.weight - a.weight || place(a) - place(b);
   for (const g of groups) {
     for (const i of g.items) {
       const r = results[i.id] || {};
@@ -454,7 +457,7 @@ const CATALOG = [{"id":"platforms","name":"Platforms & devices","items":[{"id":"
       </div>
       <label class="search">${ic("search", 18)}<input id="q1" type="search" placeholder="Search ${all.length} features" aria-label="Search features" autocomplete="off" spellcheck="false"></label>
     </div>
-    <p class="privacy">${ic("lock", 16)}${EMPTY ? "Your own AI reads your project on your own computer. Nothing about the review is logged by or sent to bit Fabric, unless you ask for the fit check it offers at the end." : "Read on your own computer by your own AI. Nothing about this review is logged by or sent to bit Fabric, unless you ask for the fit check it offers."}</p>
+    <p class="privacy">${ic("lock", 16)}${EMPTY ? "Your own AI reads your project, on your AI provider's terms. Nothing about the review is logged by or sent to bit Fabric, unless you ask for the fit check it offers at the end." : "Read by your own AI, on your AI provider's terms. Nothing about this review is logged by or sent to bit Fabric, unless you ask for the fit check it offers."}</p>
   </section>
 
   <div class="sec"><div><h2>By group</h2><p>Each feature counts by its weight, 1 to 5. What you check yourself doesn't count.</p></div></div>
@@ -493,7 +496,7 @@ const CATALOG = [{"id":"platforms","name":"Platforms & devices","items":[{"id":"
     <div class="actions"><a class="btn btn-p" href="https://bitfabric.co/new" target="_blank" rel="noopener">Start free, no sign-up${ic("arrow", 18)}</a><a class="btn btn-s" href="https://bitfabric.co" target="_blank" rel="noopener">Learn more at bitfabric.co</a></div>
   </section>
 
-  <p class="foot">${ic("shield", 15)}Made with the Feature Audit skill.</p>`;
+  <p class="foot">${ic("shield", 15)}Made with bit Fabric's Feature Audit skill.</p>`;
 
   const app = $("#app");
   app.classList.toggle("empty", EMPTY);

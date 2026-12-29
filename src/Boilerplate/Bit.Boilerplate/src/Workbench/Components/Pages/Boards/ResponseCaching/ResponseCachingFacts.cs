@@ -157,9 +157,11 @@ public static class ResponseCachingFacts
 
             public string? CacheTagTemplate { get; set; }
 
+            public string? SharedCacheTag { get; set; }
+
             public bool UserAgnostic { get; set; }
         }
-        """, [4, 6, 8, 10, 12]);
+        """, [4, 6, 8, 10, 12, 14]);
 
     public static readonly GuideExcerpt HomePage = new(HomePageFile, """
         @attribute [Route(PageUrls.Home)]
@@ -483,15 +485,16 @@ public static class ResponseCachingFacts
     public const string CachePurgeJobFile = "src/Server/Boilerplate.Server.Api/Features/Products/CachePurgeJobRunner.cs";
 
     public static readonly GuideExcerpt ProductTags = new(ProductCacheFile, """
-        // On ProductPage and ProductViewController: CacheTagTemplate = ProductDto.CacheTagTemplate, "Product-{id}"
+        // On ProductPage and ProductViewController: CacheTagTemplate = ProductDto.CacheTagTemplate, "Product-{id}",
+        // and SharedCacheTag = ProductDto.OtherProductsCacheTag where it shows other products
 
         private static readonly string[] catalogPaths = ["/api/v1/ProductView/Get", "/api/v1/ProductView/GetCategories", "/products.xml", "/"];
 
-        public static async Task PurgeProductCacheOnceSaved(this AppDbContext dbContext, int[] shortIds, CancellationToken cancellationToken)
+        public static async Task PurgeProductCacheOnceSaved(this AppDbContext dbContext, int[] shortIds, CancellationToken cancellationToken, bool isRating = false)
         {
-            await dbContext.PendingCachePurges.AddRangeAsync(CreateTags(shortIds).Select(tag => new PendingCachePurge { Tag = tag }), cancellationToken);
+            await dbContext.PendingCachePurges.AddRangeAsync(CreateTags(shortIds, isRating).Select(tag => new PendingCachePurge { Tag = tag }), cancellationToken);
         }
-        """, [1, 3, 7]);
+        """, [1, 4, 8]);
 
     public static readonly GuideExcerpt PurgeBatch = new(CachePurgeJobFile, """
         [AutomaticRetry(Attempts = 0) /*The next run takes over the rows a refused request leaves.*/]
@@ -532,7 +535,7 @@ public static class ResponseCachingFacts
         public async Task InvalidateCache(Guid id, CancellationToken cancellationToken)
         {
             // ... read its short id
-            await responseCacheService.PurgeCacheTags(ProductCache.CreateTags(shortId));
+            await responseCacheService.PurgeCacheTags(ProductCache.CreateTags([shortId]));
         }
         """, [5, 7, 16]);
     //#endif

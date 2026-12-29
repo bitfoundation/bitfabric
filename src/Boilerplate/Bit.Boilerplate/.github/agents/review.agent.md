@@ -80,7 +80,7 @@ A deliberately global entity is the one exception the **scaffold-entity** skill 
 <!--#endif-->
 
 ### Migrations
-- [ ] A migration leaves the database working for the previous server version, which keeps serving while a deployment applies it: nothing that version still uses is dropped or renamed, a new required column has a default or a backfill, and its Down really undoes it
+- [ ] A migration leaves the database working for the previous server version, which keeps serving while a deployment applies it and runs on it again when Production goes back a version, as no Down runs there: nothing that version still uses is dropped or renamed, a new required column has a default or a backfill, and its Down really undoes it
 
 ### Security
 When a change touches sign-in, permissions, user input, uploaded files or data that belongs to someone else, look for the safeguard in the code around it as well (the controller and its base class, the query, what the server registers) and raise a finding when you cannot find one, even without a proven exploit:

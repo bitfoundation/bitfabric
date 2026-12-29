@@ -1,3 +1,5 @@
+using Bit.Fabric.Shared.Features.Tenants;
+
 namespace Bit.Fabric.Tests.Features.RateLimiting;
 
 /// <summary>
@@ -51,6 +53,45 @@ public class CredentialEndpointsAreThrottledTests
             using var health = await httpClient.GetAsync("health", cancellationToken);
             Assert.AreNotEqual(HttpStatusCode.TooManyRequests, health.StatusCode, $"/health was throttled on request {i + 1}.");
         }
+    }
+
+    /// <summary>What anyone may send without signing in ends up in emails, their jobs and the database, so none of it is large.</summary>
+    [TestMethod]
+    [DataRow("Identity/SendOtp", "returnUrl")]
+    [DataRow("PushNotification/Subscribe", "pushChannel")]
+    [DataRow("PublicStatus/Follow", "endpoint")]
+    public async Task ALargeAnonymousRequestIsRefused(string endpoint, string field)
+    {
+        await using var server = new AppTestServer();
+        await server.Build().Start(TestContext.CancellationToken);
+
+        using var httpClient = server.CreateRawHttpClient();
+        using var response = await httpClient.PostAsJsonAsync($"api/v1/{endpoint}", new Dictionary<string, string> { [field] = new('a', 17 * 1024) }, TestContext.CancellationToken);
+
+        Assert.AreEqual(HttpStatusCode.RequestEntityTooLarge, response.StatusCode);
+    }
+
+    /// <summary>Each invitation is an email or a text the app pays for, and anyone can create a tenant to send them from.</summary>
+    [TestMethod]
+    public async Task InvitingIsThrottled()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var (email, _) = await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
+        await TestAccountUtils.Elevate(client, email, cancellationToken);
+        var tenantController = client.GetController<ITenantController>();
+        var tenant = await tenantController.Create(new() { Name = $"t{Guid.NewGuid():N}" }, cancellationToken);
+        Assert.IsTrue(await client.AuthManager.SwitchTenant(tenant.Id, cancellationToken));
+
+        // Someone who is in the tenant already: answered without sending anything.
+        var served = await SendBurst(() => tenantController.InviteUser(new() { Email = email }, cancellationToken));
+
+        Assert.Contains(true, served, "Every invitation was refused.");
+        Assert.Contains(false, served, $"None of {BurstSize} invitations was refused.");
     }
 
     /// <summary>Makes the call <see cref="BurstSize"/> times at once, and returns for each whether it got past the limit.</summary>

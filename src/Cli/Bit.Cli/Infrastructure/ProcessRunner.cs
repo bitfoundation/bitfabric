@@ -113,6 +113,7 @@ public interface IProcessRunner
 
 public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IProcessRunner
 {
+    /// <summary>What's kept of a longer output's start, and again of its end, where a command writes its result and its errors.</summary>
     private const int MaxCapturedCharacters = 512 * 1024;
 
     public string? FindExecutable(string name)
@@ -177,12 +178,14 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
         startInfo.RedirectStandardInput = spec.Interactive is false;
         startInfo.StandardOutputEncoding = spec.Interactive ? null : Encoding.UTF8;
         startInfo.StandardErrorEncoding = spec.Interactive ? null : Encoding.UTF8;
+        startInfo.StandardInputEncoding = spec.Interactive ? null : new UTF8Encoding(false);
         startInfo.CreateNoWindow = spec.Interactive is false;
 
         PrepareStart(startInfo, spec);
 
         using var process = new Process { StartInfo = startInfo };
         var output = new StringBuilder();
+        var outputEnd = new StringBuilder();
         var outputLock = new object();
 
         void OnData(string? line, bool isError)
@@ -192,9 +195,11 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
 
             lock (outputLock)
             {
-                if (output.Length < MaxCapturedCharacters)
+                (output.Length < MaxCapturedCharacters ? output : outputEnd).AppendLine(line);
+
+                if (outputEnd.Length > 2 * MaxCapturedCharacters)
                 {
-                    output.AppendLine(line);
+                    outputEnd.Remove(0, outputEnd.Length - MaxCapturedCharacters);
                 }
             }
 
@@ -260,7 +265,7 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
                 throw;
 
             log.Write($"  timed out after {stopwatch.Elapsed}");
-            return new ProcessResult { ExitCode = -1, Output = output.ToString(), Duration = stopwatch.Elapsed, TimedOut = true };
+            return new ProcessResult { ExitCode = -1, Output = $"{output}{outputEnd}", Duration = stopwatch.Elapsed, TimedOut = true };
         }
 
         if (spec.Quiet is false)
@@ -270,7 +275,7 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
 
         lock (outputLock)
         {
-            return new ProcessResult { ExitCode = process.ExitCode, Output = output.ToString(), Duration = stopwatch.Elapsed };
+            return new ProcessResult { ExitCode = process.ExitCode, Output = $"{output}{outputEnd}", Duration = stopwatch.Elapsed };
         }
     }
 

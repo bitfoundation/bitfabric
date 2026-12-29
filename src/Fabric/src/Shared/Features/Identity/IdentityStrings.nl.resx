@@ -233,6 +233,12 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
   <data name="OtherSessions" xml:space="preserve">
     <value>Andere sessies</value>
   </data>
+  <data name="SignOutOfOtherDevices" xml:space="preserve">
+    <value>Afmelden op alle andere apparaten</value>
+  </data>
+  <data name="SignOutOfOtherDevicesConfirmMessage" xml:space="preserve">
+    <value>Al je andere apparaten worden afgemeld. Dit apparaat blijft aangemeld en geautoriseerde applicaties blijven behouden.</value>
+  </data>
   <data name="RemoveSessionSuccessMessage" xml:space="preserve">
     <value>Sessie succesvol verwijderd</value>
   </data>

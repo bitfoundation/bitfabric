@@ -14,7 +14,10 @@ public partial class SiteContent(IHttpClientFactory httpClientFactory, IFusionCa
 
     /// <summary>Every page of the site the web app at <paramref name="webAppUrl"/> serves, one after another; null when it can't be read.</summary>
     public Task<string?> All(Uri webAppUrl, CancellationToken cancellationToken)
-        => Read(new Uri(Site(webAppUrl), "/llms-full.txt"), cancellationToken);
+        => Read(EveryPage(webAppUrl), cancellationToken);
+
+    /// <summary>Where every page of the site is one text, for an AI to read itself.</summary>
+    public Uri EveryPage(Uri webAppUrl) => new(Site(webAppUrl), "/llms-full.txt");
 
     /// <summary>One page, by its address without a culture, such as <c>/features</c>; null when there is none.</summary>
     public Task<string?> Page(Uri webAppUrl, string page, CancellationToken cancellationToken)

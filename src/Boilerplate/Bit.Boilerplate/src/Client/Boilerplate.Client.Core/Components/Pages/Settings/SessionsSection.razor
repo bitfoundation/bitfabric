@@ -59,7 +59,12 @@
 
             @if (otherSessions.Any())
             {
-                <BitText>@Localizer[nameof(AppStrings.OtherSessions)]</BitText>
+                <BitStack Horizontal Wrap AutoHeight HorizontalAlign="BitAlignment.SpaceBetween" VerticalAlign="BitAlignment.Center">
+                    <BitText>@Localizer[nameof(AppStrings.OtherSessions)]</BitText>
+                    <BitButton Color="BitColor.Error" Variant="BitVariant.Outline" OnClick="() => isRevokeOthersDialogOpen = true">
+                        @Localizer[nameof(AppStrings.SignOutOfOtherDevices)]
+                    </BitButton>
+                </BitStack>
                 <BitStack AutoHeight role="list" aria-label="@Localizer[nameof(AppStrings.OtherSessions)]">
                     @foreach (var session in otherSessions)
                     {
@@ -152,6 +157,14 @@
         </BitStack>
     </BitPullToRefresh>
 </section>
+
+<BitDialog OnOk="WrapHandled(RevokeOtherSessions)"
+           @bind-IsOpen="isRevokeOthersDialogOpen"
+           OkText="@Localizer[nameof(AppStrings.SignOut)]"
+           CancelText="@Localizer[nameof(AppStrings.Cancel)]"
+           Classes="@(new() { OkButton = "app-danger-button" })"
+           Title="@Localizer[nameof(AppStrings.SignOutOfOtherDevices)]"
+           Message="@Localizer[nameof(AppStrings.SignOutOfOtherDevicesConfirmMessage)]" />
 
 <BitDialog OnOk="WrapHandled(RevokeApplication)"
            @bind-IsOpen="isRevokeApplicationDialogOpen"

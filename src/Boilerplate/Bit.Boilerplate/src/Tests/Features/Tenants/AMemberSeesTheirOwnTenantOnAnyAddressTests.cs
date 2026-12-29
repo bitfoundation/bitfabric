@@ -6,8 +6,6 @@ namespace Boilerplate.Tests.Features.Tenants;
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class AMemberSeesTheirOwnTenantOnAnyAddressTests : AppPageTest
 {
-    private const string summitsColor = "#c2541d";
-
     private const string primaryColor = "getComputedStyle(document.documentElement).getPropertyValue('--bit-clr-pri').trim().toLowerCase()";
 
     /// <summary>
@@ -27,6 +25,7 @@ public class AMemberSeesTheirOwnTenantOnAnyAddressTests : AppPageTest
         }).Start(TestContext.CancellationToken);
 
         var summit = new Uri($"http://summit.dev.localhost:{server.WebAppAddress.Port}/");
+        var summitsColor = TenantAccentStyle.CreateTheme("#c2541d", AppThemePresets.LightBackground, isDark: false).Color.Primary.Main!.ToLowerInvariant();
         var diagnosticPage = new Uri(summit, PageUrls.Diagnostic).ToString();
 
         // ---- A visitor ----

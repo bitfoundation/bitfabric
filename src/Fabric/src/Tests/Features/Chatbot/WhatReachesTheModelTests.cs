@@ -5,7 +5,9 @@ using Bit.Fabric.Server.Api.Features.Chatbot;
 using Bit.Fabric.Server.Api.Infrastructure.SignalR;
 using Bit.Fabric.Shared.Features.Attachments;
 using Bit.Fabric.Shared.Features.Chatbot;
+using Bit.Fabric.Shared.Features.Identity.Dtos;
 using FluentStorage.Storage;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.AI;
 using static Bit.Fabric.Tests.Features.Chatbot.TestAiChatPanel;
 
@@ -176,6 +178,48 @@ public class WhatReachesTheModelTests
 
         // ---- Outside Development the picture goes as a link the provider fetches, and the link opens the picture ----
         await AssertOutsideDevelopmentThePictureGoesAsALinkThatOpens();
+    }
+
+    /// <summary>
+    /// Whoever signs in from the chat or a voice call is greeted by name: the model is told that they signed in and their
+    /// full name, and nothing else of their profile.
+    /// </summary>
+    [TestMethod]
+    public async Task SigningInFromTheChatTellsTheModelOnlyTheName()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        var chatClient = new TestChatClient
+        {
+            StreamingUpdates = (_, conversation) => conversation[^1].Role == ChatRole.User
+                ? [new ChatResponseUpdate(ChatRole.Assistant, (IList<AIContent>)[new FunctionCallContent("sign-in", AiChatProtocol.Tools.ShowSignInModal, new Dictionary<string, object?>())]) { FinishReason = ChatFinishReason.ToolCalls }]
+                : [new ChatResponseUpdate(ChatRole.Assistant, "Welcome!")]
+        };
+
+        // The device, which shows the form and hands the access token back.
+        var device = A.Fake<ISingleClientProxy>();
+        var hubContext = A.Fake<IHubContext<AppHub>>();
+        A.CallTo(() => hubContext.Clients.Client(ConnectionId)).Returns(device);
+
+        await using var server = BuildServerWith(chatClient, services => services.Replace(ServiceDescriptor.Singleton(hubContext)));
+        await server.Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var (email, userId) = await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
+        await client.GetController<IUserController>().Update(new() { FullName = "Sara Ahmadi", Gender = Gender.Female, BirthDate = new DateTimeOffset(1990, 5, 20, 0, 0, 0, TimeSpan.Zero) }, cancellationToken);
+
+        var accessToken = await client.Services.GetRequiredService<IStorageService>().GetItem("access_token");
+        A.CallTo(() => device.InvokeCoreAsync<string>(SharedAppMessages.SHOW_SIGN_IN_MODAL, A<object?[]>._, A<CancellationToken>._)).Returns(accessToken!);
+
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var httpContext = SetCurrentHttpContext(scope.ServiceProvider, server.WebAppAddress);
+
+        await using var panel = new TestAiChatPanel(scope.ServiceProvider, httpContext.User);
+        await panel.Ask("sign me in", cancellationToken: cancellationToken);
+
+        var told = chatClient.ReceivedConversations[^1].SelectMany(message => message.Contents).OfType<FunctionResultContent>().Single().Result?.ToString();
+
+        Assert.AreEqual("The user signed in. Their full name: Sara Ahmadi", told);
     }
 
     /// <summary>

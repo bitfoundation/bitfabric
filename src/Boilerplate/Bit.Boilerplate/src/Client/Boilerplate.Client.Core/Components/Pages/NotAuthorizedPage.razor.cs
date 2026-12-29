@@ -206,11 +206,7 @@ public partial class NotAuthorizedPage
 
     private async Task SwitchTenant(TenantDto tenant)
     {
-        if (await AuthManager.SwitchTenant(tenant.Id, CurrentCancellationToken))
-        {
-            // As in AppMenu: the refused page renders again, now with a tenant.
-            PubSubService.Publish(ClientAppMessages.SOFT_RESTART);
-        }
+        await AuthManager.SwitchTenant(tenant.Id, CurrentCancellationToken);
     }
     //#endif
 

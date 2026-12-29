@@ -80,6 +80,16 @@ public sealed class WorkbenchUserController(WorkbenchScenarioState scenarioState
             account.RemoveSession(id);
         }, cancellationToken);
 
+    public Task RevokeOtherSessions(CancellationToken cancellationToken)
+        => Save(() =>
+        {
+            foreach (var session in account.Sessions.Where(session => session.OAuthClientId is null && session.Id != WorkbenchClaims.CurrentSessionId))
+            {
+                access.RemoveDevice(session.Id);
+                account.RemoveSession(session.Id);
+            }
+        }, cancellationToken);
+
     /// <summary>The account is gone: the app signs the device out next, which here signs the view out.</summary>
     public Task Delete(CancellationToken cancellationToken) => Save(() => { }, cancellationToken);
 

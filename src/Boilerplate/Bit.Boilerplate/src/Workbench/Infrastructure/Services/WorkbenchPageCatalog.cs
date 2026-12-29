@@ -391,6 +391,12 @@ public static class WorkbenchPageCatalog
             AppPageType = typeof(SignInPage),
             Switches =
             [
+                new(SignInHost.StepSwitch, nameof(WorkbenchStrings.SignInSwitchStep),
+                [
+                    new(SignInHost.FormStep, nameof(WorkbenchStrings.SignInStepForm)),
+                    new(SignInHost.EmailCodeStep, nameof(WorkbenchStrings.SignInStepEmailCode)),
+                    new(SignInHost.PhoneCodeStep, nameof(WorkbenchStrings.SignInStepPhoneCode))
+                ]),
                 new(SignInHost.AnswerSwitch, nameof(WorkbenchStrings.SignInSwitchAnswer),
                 [
                     new("two-step", nameof(WorkbenchStrings.SignInAnswerTwoStep)),

@@ -55,6 +55,10 @@ public class ADisabledUserIsKeptOutTests
         var refused = await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => identity.Refresh(new() { RefreshToken = refreshToken }, cancellationToken));
         Assert.AreEqual(AppStrings.UserDisabled, refused.Message);
 
+        var otherToken = await otherDevice.Services.GetRequiredService<IStorageService>().GetItem("access_token");
+        Assert.AreEqual(AppStrings.UserDisabled, await SignalR.SignedOutDevicesLeaveTheHubTests.MessageOnceRevoked(otherDevice,
+            IAuthTokenProvider.ParseAccessToken(otherToken, validateExpiry: false).GetSessionId(), cancellationToken), "The open app didn't say why it signed out.");
+
         // ---- A wrong password gets the answer it got before, so trying one tells a stranger nothing about the account ----
         Assert.AreEqual(wrongPasswordWhileEnabled, await AnswerToAWrongPassword());
 

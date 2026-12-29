@@ -79,6 +79,7 @@ public class MigrationTests
         StringAssert.Contains(host.FlatOutput, "Build failed. Use dotnet build to see the errors.");
         StringAssert.Contains(host.FlatOutput, "dotnet dnx dotnet-ef@10.0.14 -- migrations add AddTodoTags --output-dir Infrastructure/Data/Migrations --context AppDbContext --verbose");
         Assert.IsFalse(host.Output.Contains("--prefix-output", StringComparison.Ordinal), host.Output);
+        Assert.DoesNotContain("&&", host.Output, "Windows PowerShell can't read it.");
     }
 
     [TestMethod]
@@ -97,9 +98,11 @@ public class MigrationTests
 
         Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, project, "migration", "add", "AddProductRating"), host.Output);
 
-        var format = host.Runner.Calls.Single(c => c.Arguments.FirstOrDefault() is "format");
-        Assert.AreEqual(ServerApi(project), format.WorkingDirectory);
-        CollectionAssert.AreEqual(new[] { "format", "Contoso.Server.Api.csproj", "--no-restore", "--include", "Infrastructure/Data/Migrations/20261029000000_AddProductRating.Designer.cs", "Infrastructure/Data/Migrations/20261029000000_AddProductRating.cs" }, format.Arguments.ToArray());
+        var formats = host.Runner.Calls.Where(c => c.Arguments.FirstOrDefault() is "format").ToList();
+        Assert.HasCount(2, formats);
+        Assert.IsTrue(formats.All(format => format.WorkingDirectory == ServerApi(project)));
+        CollectionAssert.AreEqual(new[] { "format", "whitespace", "--folder", ".", "--include", "Infrastructure/Data/Migrations/20261029000000_AddProductRating.Designer.cs", "Infrastructure/Data/Migrations/20261029000000_AddProductRating.cs" }, formats[0].Arguments.ToArray());
+        CollectionAssert.AreEqual(new[] { "format", "style", "Contoso.Server.Api.csproj", "--no-restore", "--include", "Infrastructure/Data/Migrations/20261029000000_AddProductRating.Designer.cs", "Infrastructure/Data/Migrations/20261029000000_AddProductRating.cs" }, formats[1].Arguments.ToArray());
     }
 
     [TestMethod]
@@ -114,11 +117,11 @@ public class MigrationTests
             File.WriteAllText(Path.Combine(migrations, "20261029000000_AddProductRating.cs"), "");
             return new ProcessResult { ExitCode = 0 };
         });
-        host.Runner.On("dotnet", "format", 1, "Could not find a MSBuild project file");
+        host.Runner.On("dotnet", "format style", 1, "Could not find a MSBuild project file");
 
         Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, project, "migration", "add", "AddProductRating"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "dotnet format Contoso.Server.Api.csproj --no-restore --include Infrastructure/Data/Migrations/20261029000000_AddProductRating.cs");
+        StringAssert.Contains(host.FlatOutput, "dotnet format style Contoso.Server.Api.csproj --no-restore --include Infrastructure/Data/Migrations/20261029000000_AddProductRating.cs");
         Assert.IsTrue(File.Exists(Path.Combine(migrations, "20261029000000_AddProductRating.cs")));
     }
 
@@ -212,12 +215,12 @@ public class MigrationTests
 
         Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, project, "migration", "add", "AddTodoTags"), host.Output);
 
-        Assert.HasCount(2, host.Runner.Calls);
-        var (add, format) = (host.Runner.Calls[0], host.Runner.Calls[1]);
+        Assert.HasCount(3, host.Runner.Calls);
+        var (add, format) = (host.Runner.Calls[0], host.Runner.Calls[2]);
         Assert.AreEqual(Path.Combine(project, "src", "Contoso.Host"), add.WorkingDirectory);
         CollectionAssert.AreEqual(Ef("migrations", "add", "AddTodoTags", "--output-dir", "Store/History", "--context", "AppDbContext", "--project", "../Server/Contoso.Data/Contoso.Data.csproj"), add.Arguments.ToArray());
         Assert.AreEqual(data, format.WorkingDirectory);
-        CollectionAssert.AreEqual(new[] { "format", "Contoso.Data.csproj", "--no-restore", "--include", "Store/History/20261029000000_AddTodoTags.cs" }, format.Arguments.ToArray());
+        CollectionAssert.AreEqual(new[] { "format", "style", "Contoso.Data.csproj", "--no-restore", "--include", "Store/History/20261029000000_AddTodoTags.cs" }, format.Arguments.ToArray());
     }
 
     [TestMethod]
@@ -311,6 +314,25 @@ public class MigrationTests
 
         Assert.AreEqual(CliApp.ExitUsage, await RunInAsync(host, host.WorkingDirectory, "migration", "add", "Initial"));
         Assert.IsEmpty(host.Runner.Calls);
+    }
+
+    [TestMethod]
+    public async Task AWorktreeInsideTheProject_Should_KeepItsOwnDatabaseContext()
+    {
+        using var host = new TestHost();
+        var project = CreateProject(host);
+        var data = Path.Combine(ServerApi(project), "Infrastructure", "Data", "AppDbContext.cs");
+        Write(Path.Combine(ServerApi(project), "Persistence", "AppDbContext.cs"), File.ReadAllText(data));
+        File.Delete(data);
+        var cart = Path.Combine(project, "agents", "cart");
+        Write(Path.Combine(cart, ".git"), "gitdir: ../../.git/worktrees/cart");
+        Write(Path.Combine(cart, "src", "Server", "Contoso.Server.Api", "Contoso.Server.Api.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk.Web\" />");
+        Write(Path.Combine(cart, "src", "Server", "Contoso.Server.Api", "Persistence", "AppDbContext.cs"), "public partial class AppDbContext : DbContext;");
+
+        Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, project, "migration", "add", "AddProductRating"), host.Output);
+
+        Assert.AreEqual(ServerApi(project), host.Runner.Calls.Last().WorkingDirectory);
+        Assert.IsFalse(host.Runner.Calls.Any(call => call.WorkingDirectory!.StartsWith(cart, StringComparison.OrdinalIgnoreCase)), host.Output);
     }
 
     private static string[] Ef(params string[] arguments) => ["dnx", "dotnet-ef@10.0.14", "--", .. arguments, .. diagnostics];

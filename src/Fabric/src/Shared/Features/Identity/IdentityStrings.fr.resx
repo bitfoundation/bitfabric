@@ -233,6 +233,12 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
   <data name="OtherSessions" xml:space="preserve">
     <value>Autres sessions</value>
   </data>
+  <data name="SignOutOfOtherDevices" xml:space="preserve">
+    <value>Se déconnecter de tous les autres appareils</value>
+  </data>
+  <data name="SignOutOfOtherDevicesConfirmMessage" xml:space="preserve">
+    <value>Tous vos autres appareils seront déconnectés. Cet appareil reste connecté et les applications autorisées sont conservées.</value>
+  </data>
   <data name="RemoveSessionSuccessMessage" xml:space="preserve">
     <value>Session supprimée avec succès</value>
   </data>

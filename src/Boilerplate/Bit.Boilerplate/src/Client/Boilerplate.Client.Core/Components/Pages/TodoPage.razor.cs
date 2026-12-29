@@ -134,11 +134,23 @@ public partial class TodoPage
     {
         if (string.IsNullOrWhiteSpace(newTodoTitle)) return;
 
-        var addedTodoItem = await todoItemController.Create(new()
+        var title = newTodoTitle;
+        newTodoTitle = ""; // Before the request, so a second Enter adds nothing and what is typed next stays.
+
+        TodoItemDto addedTodoItem;
+        try
         {
-            Id = Guid.CreateVersion7().ToString(),
-            Title = newTodoTitle
-        }, CurrentCancellationToken);
+            addedTodoItem = await todoItemController.Create(new()
+            {
+                Id = Guid.CreateVersion7().ToString(),
+                Title = title
+            }, CurrentCancellationToken);
+        }
+        catch
+        {
+            if (string.IsNullOrWhiteSpace(newTodoTitle)) newTodoTitle = title;
+            throw;
+        }
 
         // A load that ended meanwhile already brought it.
         if (allTodoItems.Exists(t => t.Id == addedTodoItem.Id) is false)
@@ -148,7 +160,6 @@ public partial class TodoPage
 
         FilterViewTodoItems();
 
-        newTodoTitle = "";
         await newTodoInput.FocusAsync();
     }
 
@@ -195,6 +206,19 @@ public partial class TodoPage
         finally
         {
             isLoading = false;
+        }
+    }
+
+    private async Task ToggleTodoItem(TodoItemDto todoItem)
+    {
+        try
+        {
+            await UpdateTodoItem(todoItem);
+        }
+        catch
+        {
+            todoItem.IsDone = !todoItem.IsDone; // The checkbox changed it before it was saved.
+            throw;
         }
     }
 

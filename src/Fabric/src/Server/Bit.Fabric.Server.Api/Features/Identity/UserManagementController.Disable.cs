@@ -104,6 +104,8 @@ public partial class UserManagementController
         if (await FindCurrentTenantMembership(user.Id, cancellationToken) is not { DisabledOn: null } membership)
             return;
 
+        await DbContext.EnsureTenantKeepsAnAdmin(membership.TenantId, user.Id, User, cancellationToken);
+
         membership.DisabledOn = TimeProvider.GetUtcNow();
 
         var userSessions = await DbContext.RemoveSessions(DbContext.UserSessions.Where(us => us.UserId == user.Id && us.TenantId == membership.TenantId), cancellationToken);

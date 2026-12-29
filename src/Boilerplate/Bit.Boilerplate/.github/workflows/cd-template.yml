@@ -692,6 +692,10 @@ jobs:
             docker stop --time 30 "${old[@]}" > /dev/null
             docker rm "${old[@]}" > /dev/null
           fi
+          # What "Put back what ran before" below returns to.
+          deploy_dir="$(dirname "$COMPOSE_FILE")"
+          mkdir -p "$deploy_dir/running"
+          find "$deploy_dir" -maxdepth 1 -type f -exec cp -t "$deploy_dir/running" {} +
           #if (cloudflare != true)
           docker compose exec -T reverse-proxy caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
           #endif
@@ -712,9 +716,23 @@ jobs:
             echo "::warning::Migrations of this version that come before $UNDO_TO stay applied, since going back to it undoes only those after it: $UNDO_KEEPS. The running version works on them, but undo them by hand if they get in the way."
           fi
 
+      # "Migrate the database" and "Start everything but the apps" replace the database, Redis and the like when their image or
+      # settings changed. The version still running gets back the ones it was deployed with, on the same volumes.
+      - name: Put back what ran before
+        if: failure() && steps.apps.outputs.replaced != 'true'
+        run: |
+          deploy_dir="$(dirname "${COMPOSE_FILE:-}")"
+          if [[ -d "$deploy_dir/running" ]]; then
+            cp -a "$deploy_dir/running/." "$deploy_dir/"
+            mapfile -t others < <(docker compose config --services | grep -vxE 'serverapi|serverweb|landingpage|migrations|container-volume-init')
+            docker compose up --detach --wait --wait-timeout 300 --no-deps "${others[@]}"
+          fi
+
       # After the swap, because the version just stopped needed them, and this version works on that database meanwhile.
+      # For Test, whose branches differ in their migrations. A Down deletes what was saved since, so in Production the older
+      # version stays on the newer database, and publishing the newer one again finds everything there.
       - name: Undo the migrations this version doesn't have
-        if: steps.migrate.outputs.rollback_image != ''
+        if: steps.migrate.outputs.rollback_image != '' && inputs.ENV_NAME != 'Production'
         env:
           ROLLBACK_TO: ${{ steps.migrate.outputs.rollback_to }}
           ROLLBACK_IMAGE: ${{ steps.migrate.outputs.rollback_image }}
