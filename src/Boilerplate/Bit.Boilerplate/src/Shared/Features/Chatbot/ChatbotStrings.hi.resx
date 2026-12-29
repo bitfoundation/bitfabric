@@ -247,6 +247,12 @@
   <data name="AiChatPanelImageSignInMessage" xml:space="preserve">
     <value>अपने संदेश के साथ छवि भेजने के लिए साइन इन करें।</value>
   </data>
+  <data name="AiChatPanelAiAssistant" xml:space="preserve">
+    <value>AI सहायक</value>
+  </data>
+  <data name="AiChatAnswerCutOff" xml:space="preserve">
+    <value>उत्तर बहुत लंबा हो गया और यहीं रुक गया। बाकी हिस्सा पूछें।</value>
+  </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
     <value>नमस्ते{0}! मैं {1} हूँ। आपको किस चीज़ में मदद चाहिए?</value>
   </data>

@@ -74,6 +74,10 @@ public partial class AuthManager
 
         activeAccountProfile = userSession;
 
+        //#if (signalR == true)
+        await EraseAiChatConversation();
+        //#endif
+
         await NotifyActiveAccountChanged(softRestartOnSwitch: true);
 
         return true;
