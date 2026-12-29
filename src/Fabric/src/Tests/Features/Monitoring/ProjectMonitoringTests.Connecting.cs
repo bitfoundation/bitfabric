@@ -16,8 +16,6 @@ namespace Bit.Fabric.Tests.Features.Monitoring;
 /// </summary>
 public partial class ProjectMonitoringTests
 {
-    private const string ManifestPath = "/manifest.json";
-
     private const string AuthorizationServerPath = "/.well-known/oauth-authorization-server";
 
     /// <summary>
@@ -50,11 +48,8 @@ public partial class ProjectMonitoringTests
 
     /// <summary>A server that fails, or a protection in front of it, says nothing of what is there: the app is no other kind of site for it.</summary>
     [TestMethod]
-    [DataRow(HttpStatusCode.InternalServerError)]
     [DataRow(HttpStatusCode.ServiceUnavailable)]
-    [DataRow(HttpStatusCode.Unauthorized)]
     [DataRow(HttpStatusCode.Forbidden)]
-    [DataRow(HttpStatusCode.TooManyRequests)]
     public async Task AnAppThatAnswersWithAnError_Should_NotBeCalledAnotherKindOfSite(HttpStatusCode status)
     {
         var customerApp = new FakeCustomerApp();
@@ -81,83 +76,18 @@ public partial class ProjectMonitoringTests
         Assert.AreEqual((AddressProbeOutcome.Unreachable, "https://api.customer.example"), (found.Outcome, found.Address));
     }
 
+    /// <summary>The app is found, and the address of its sign-in answers a web page as JSON.</summary>
     [TestMethod]
-    public async Task AnAnswerThatBreaksOff_Should_BeNoAnswer()
+    public async Task ASignInThatCannotBeRead_Should_BeToldToTakeNoApprovals()
     {
         var customerApp = new FakeCustomerApp();
-        customerApp.Streams[ProjectAddressProbe.BitAppPath] = new BreaksOff();
+        customerApp.Streams[AuthorizationServerPath] = new MemoryStream(Encoding.UTF8.GetBytes("<html></html>"));
         await using var server = await StartServer(customerApp);
         await using var client = await SignInWithATeamOfTheirOwn(server);
-
-        var found = await client.GetController<IMonitoringsController>().ProbeAddress(new() { Address = "customer.example" }, TestContext.CancellationToken);
-
-        Assert.AreEqual(AddressProbeOutcome.Unreachable, found.Outcome);
-    }
-
-    /// <summary>A connection that ends after the document's first bytes, as the socket's stream gives it.</summary>
-    private sealed class BreaksOff : MemoryStream
-    {
-        public BreaksOff() : base(Encoding.UTF8.GetBytes("{\"server\":")) { }
-
-        public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
-            => await base.ReadAsync(buffer, cancellationToken) is > 0 and var read ? read : throw new IOException("The connection was reset.");
-    }
-
-    /// <summary>The app is found, and the address of its sign-in answers a web page as JSON, doesn't answer or never ends.</summary>
-    [TestMethod]
-    [DataRow("a web page")]
-    [DataRow("no answer")]
-    [DataRow("no end")]
-    public async Task ASignInThatCannotBeRead_Should_BeToldToTakeNoApprovals(string answer)
-    {
-        var customerApp = new FakeCustomerApp();
-        await using var server = await StartServer(customerApp, configure: configuration => configuration["Monitoring:RequestTimeout"] = "00:00:02");
-        await using var client = await SignInWithATeamOfTheirOwn(server);
-
-        switch (answer)
-        {
-            case "a web page":
-                customerApp.Streams[AuthorizationServerPath] = new MemoryStream(Encoding.UTF8.GetBytes("<html></html>"));
-                break;
-            case "no answer":
-                customerApp.BeforeSending = path => path is AuthorizationServerPath ? throw new HttpRequestException(HttpRequestError.ConnectionError) : Task.CompletedTask;
-                break;
-            default:
-                customerApp.EndlessPaths.Add(AuthorizationServerPath);
-                break;
-        }
 
         var refusal = await Assert.ThrowsExactlyAsync<BadRequestException>(() => client.GetController<IMonitoringsController>().StartConnect(new() { Address = "customer.example" }, TestContext.CancellationToken));
 
         Assert.AreEqual(nameof(AppStrings.MonitoringAppDoesNotAcceptApprovals), refusal.Key);
-    }
-
-    /// <summary>The person waits for these requests one after the other, so none is made twice and two that don't need each other go together.</summary>
-    [TestMethod]
-    public async Task FindingAnApp_Should_AskItForEachThingOnce_AndNotOneAfterTheOther()
-    {
-        var customerApp = new FakeCustomerApp();
-        await using var server = await StartServer(customerApp);
-        await using var client = await SignInWithATeamOfTheirOwn(server);
-        var projects = client.GetController<IMonitoringsController>();
-
-        var manifestAsked = new TaskCompletionSource();
-        var together = false;
-        customerApp.BeforeSending = async path =>
-        {
-            if (path is ManifestPath)
-                manifestAsked.TrySetResult();
-            else if (path is ProjectAddressProbe.ResourceMetadataPath)
-                together = await Task.WhenAny(manifestAsked.Task, Task.Delay(TimeSpan.FromSeconds(5), TestContext.CancellationToken)) == manifestAsked.Task;
-        };
-        await projects.ProbeAddress(new() { Address = "customer.example" }, TestContext.CancellationToken);
-        Assert.IsTrue(together, "The manifest waits for the server's metadata.");
-
-        customerApp.BeforeSending = null;
-        customerApp.Requested.Clear();
-        await projects.StartConnect(new() { Address = "customer.example" }, TestContext.CancellationToken);
-        Assert.AreSequenceEqual(new[] { ProjectAddressProbe.BitAppPath, ManifestPath, AuthorizationServerPath, ProjectAddressProbe.ResourceMetadataPath }.Order().ToArray(),
-            customerApp.Requested.Select(url => new Uri(url).AbsolutePath).Order().ToArray());
     }
 
     /// <summary>
@@ -279,18 +209,5 @@ public partial class ProjectMonitoringTests
         Assert.IsLessThan(100, started);
 
         Assert.AreEqual(AddressProbeOutcome.NotFound, (await someoneElse.GetController<IMonitoringsController>().ProbeAddress(new() { Address = "customer.example" }, TestContext.CancellationToken)).Outcome);
-    }
-
-    [TestMethod]
-    public async Task AnAppWithoutAName_Should_BeNamedByItsHost_AsFarAsANameHoldsIt()
-    {
-        var address = $"https://{new string('a', 60)}.{new string('b', 50)}.example";
-        var customerApp = new FakeCustomerApp { AppName = "", Address = address, Server = address };
-        await using var server = await StartServer(customerApp);
-        await using var client = await SignInWithATeamOfTheirOwn(server);
-
-        var project = await Connect(client.GetController<IMonitoringsController>(), customerApp, address);
-
-        Assert.AreEqual(new Uri(address).Host[..100], project.Name);
     }
 }

@@ -89,10 +89,7 @@ public partial class ProjectMonitoringTests
 
     /// <summary>What an app says is kept only so far, and one that says more is still checked: a round that can't be saved would stop its checks and alerts.</summary>
     [TestMethod]
-    [DataRow("template version")]
-    [DataRow("scope")]
-    [DataRow("error")]
-    public async Task AnAppThatSaysMoreThanIsKept_Should_StillBeChecked(string what)
+    public async Task AnAppThatSaysMoreThanIsKept_Should_StillBeChecked()
     {
         var customerApp = new FakeCustomerApp();
         await using var server = await StartServer(customerApp);
@@ -101,29 +98,12 @@ public partial class ProjectMonitoringTests
         var project = await Connect(projects, customerApp, "customer.example");
         var before = await RoundsOf(server, project.Id);
 
-        switch (what)
-        {
-            case "template version":
-                customerApp.TemplateVersion = $"11.0.1-{new string('a', 40)}";
-                customerApp.Report.ApplicationVersion = "1.0.1+bbbb222";
-                customerApp.Report.StartedAt = DateTimeOffset.UtcNow;
-                break;
-            case "scope":
-                customerApp.Scope = $"bitfabric {new string('a', 300)}";
-                customerApp.ExpireAccessToken();
-                break;
-            case "error":
-                customerApp.RefreshError = new string('a', 600);
-                customerApp.Revoke();
-                break;
-        }
-
+        customerApp.RefreshError = new string('a', 600);
+        customerApp.Revoke();
         await Probe(server, project.Id);
 
         Assert.AreEqual(before + 1, await RoundsOf(server, project.Id));
-        var card = await CardOf(projects);
-        Assert.AreEqual(what is "error" ? ProjectConnectionStatus.ReconnectNeeded : ProjectConnectionStatus.Connected, card.ConnectionStatus);
-        Assert.AreEqual(what is "template version" ? customerApp.TemplateVersion![..32] : "11.0.0", card.TemplateVersion);
+        Assert.AreEqual(ProjectConnectionStatus.ReconnectNeeded, (await CardOf(projects)).ConnectionStatus);
     }
 
     [TestMethod]

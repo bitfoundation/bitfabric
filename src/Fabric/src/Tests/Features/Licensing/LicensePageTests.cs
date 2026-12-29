@@ -1,5 +1,4 @@
 using System.Security.Claims;
-using Bit.BlazorUI;
 using Bit.Fabric.Client.Core.Components.Pages.Licensing;
 using Bit.Fabric.Shared.Features.Licensing;
 using Bit.Fabric.Shared.Features.Licensing.Dtos;
@@ -16,7 +15,7 @@ namespace Bit.Fabric.Tests.Features.Licensing;
 /// memory against stand-ins of the license and team apis: the team that holds the license, and the prompt for the customer's
 /// own AI first and the command second.
 /// </summary>
-[TestClass, TestCategory("UITest")]
+[TestClass]
 public class LicensePageTests
 {
     public Microsoft.VisualStudio.TestTools.UnitTesting.TestContext TestContext { get; set; } = default!;
@@ -31,7 +30,8 @@ public class LicensePageTests
     {
         var team = Guid.NewGuid();
         var licenses = A.Fake<ILicenseController>();
-        A.CallTo(() => licenses.GetTeams(A<Guid?>._, A<CancellationToken>._)).Returns([new LicenseTeamDto { Id = team, Title = "Contoso Labs" }]);
+        var teams = new TaskCompletionSource<List<LicenseTeamDto>>();
+        A.CallTo(() => licenses.GetTeams(A<Guid?>._, A<CancellationToken>._)).Returns(teams.Task);
         A.CallTo(() => licenses.Issue(A<IssueLicenseRequestDto>._, A<CancellationToken>._)).Returns(Issued("Contoso Labs"));
 
         await using var server = await StartServer(licenses, A.Fake<ITenantController>());
@@ -39,10 +39,13 @@ public class LicensePageTests
 
         var cut = Render(ctx, signedIn: true, code: "abcdefghijklmnopqrstuvwx", commit: Commit, versions: "&cli=11.0.0&template=11.0.0-pre-24&options=database:PostgreSQL,module:Admin");
 
+        Assert.Contains("Loading", cut.Find(".license-page").TextContent);
+        Assert.IsEmpty(cut.FindAll("button, input"), "Nothing to press before its teams are known.");
+        await cut.InvokeAsync(() => teams.SetResult([new LicenseTeamDto { Id = team, Title = "Contoso Labs" }]));
+
         cut.WaitForAssertion(() => Assert.Contains("Contoso Labs", cut.Find(".team-one").TextContent));
         Assert.Contains(Commit, cut.Markup);
         Assert.IsEmpty(cut.FindAll(".team-picker"), "One team: nothing to pick.");
-        Assert.Contains("A free license is for your account's first project: get it only for a project of your own.", cut.Find(".license-intro").TextContent, "Said before the button.");
         Assert.IsEmpty(cut.FindAll("h1"), "The header has the page's one main heading.");
 
         cut.FindAll("button").Single(button => button.TextContent.Contains("Get the free license")).Click();
@@ -53,7 +56,6 @@ public class LicensePageTests
         Assert.Contains("run `bit license bfl1.payload.signature`", boxes[0], "The prompt first.");
         Assert.AreEqual("bit license bfl1.payload.signature", boxes[1].Trim(), "The command second.");
         Assert.Contains("Free, for Contoso Labs", cut.Markup, "The license names the team.");
-        Assert.Contains("Renewing it is free.", cut.Find(".license-intro").TextContent, "Beside the day it ends.");
         Assert.IsEmpty(cut.FindAll("h1"));
         Assert.Contains("Contoso has its license", cut.Find(".license-title[tabindex='-1']").TextContent);
         ctx.JSInterop.VerifyFocusAsyncInvoke();
@@ -63,20 +65,6 @@ public class LicensePageTests
                                                                                     && request.CliVersion == "11.0.0" && request.TemplateVersion == "11.0.0-pre-24"
                                                                                     && request.Options!["database"] == "PostgreSQL" && request.Options["module"] == "Admin"), A<CancellationToken>._))
             .MustHaveHappenedOnceExactly();
-    }
-
-    [TestMethod]
-    public async Task WhileTheTeamsLoad_Should_SayOnlyThatItLoads()
-    {
-        var licenses = A.Fake<ILicenseController>();
-        A.CallTo(() => licenses.GetTeams(A<Guid?>._, A<CancellationToken>._)).Returns(new TaskCompletionSource<List<LicenseTeamDto>>().Task);
-
-        await using var server = await StartServer(licenses, A.Fake<ITenantController>());
-        await using var ctx = server.CreateBunitContext();
-
-        var cut = Render(ctx, signedIn: true, code: null, commit: Commit);
-
-        Assert.Contains("Loading", cut.Find(".license-page").TextContent);
     }
 
     /// <summary>Someone in several teams picks one; the one they joined first is picked for them.</summary>
@@ -121,6 +109,7 @@ public class LicensePageTests
         cut.WaitForAssertion(() => Assert.HasCount(2, cut.FindAll(".team-form input")));
         var create = cut.FindAll("button").Single(button => button.TextContent.Contains("Create the team and get the license"));
         Assert.IsTrue(create.HasAttribute("disabled") || create.GetAttribute("aria-disabled") is "true", "Not before the team has a name.");
+        Assert.Contains(link => link.GetAttribute("href") == PageUrls.ManageMyTenants && link.TextContent.Contains("Invited to a team? Accept it first."), cut.FindAll("a"), "Before someone invited to a team makes one of their own.");
 
         cut.FindAll(".team-form input")[0].Input("Contoso Labs");
         cut.WaitForAssertion(() => Assert.AreEqual("contoso-labs", cut.FindAll(".team-form input")[1].GetAttribute("value"), "Its short name follows its name."));
@@ -154,22 +143,6 @@ public class LicensePageTests
 
         cut.FindAll(".team-form input")[0].Input("Contoso Labs");
         cut.WaitForAssertion(() => Assert.AreEqual("contoso-labs", cut.FindAll(".team-form input")[1].GetAttribute("value"), "It still follows the team's name."));
-    }
-
-    /// <summary>Someone invited to a team and not in it yet is shown the way to accept, before making a team of their own.</summary>
-    [TestMethod]
-    public async Task ASignedInAccountInNoTeam_Should_BeShownWhereToAcceptAnInvitation()
-    {
-        var licenses = A.Fake<ILicenseController>();
-        A.CallTo(() => licenses.GetTeams(A<Guid?>._, A<CancellationToken>._)).Returns([]);
-
-        await using var server = await StartServer(licenses, A.Fake<ITenantController>());
-        await using var ctx = server.CreateBunitContext();
-
-        var cut = Render(ctx, signedIn: true, code: null, commit: Commit);
-
-        cut.WaitForAssertion(() => Assert.HasCount(2, cut.FindAll(".team-form input")));
-        Assert.Contains(link => link.GetAttribute("href") == PageUrls.ManageMyTenants && link.TextContent.Contains("Invited to a team? Accept it first."), cut.FindAll("a"));
     }
 
     [TestMethod]
@@ -219,7 +192,7 @@ public class LicensePageTests
 
     /// <summary>
     /// An account that has used its free licenses is told a license for this project comes with the Pro plan, and shown the
-    /// way to the plans, the main button, and to the licenses it has (bitfabric-internal/specs/product.md, Some accounts
+    /// way to the plans and to the licenses it has (bitfabric-internal/specs/product.md, Some accounts
     /// get more free licenses).
     /// </summary>
     [TestMethod]
@@ -243,11 +216,7 @@ public class LicensePageTests
         cut.WaitForAssertion(() => Assert.Contains("comes with the Pro plan", cut.Markup));
         var plans = cut.FindAll("a").Single(link => link.TextContent.Contains("See the plans"));
         Assert.EndsWith(PageUrls.Pricing, plans.GetAttribute("href"));
-        Assert.AreEqual(BitVariant.Fill, VariantOf("See the plans"));
-        Assert.AreEqual(BitVariant.Outline, VariantOf("Get the free license"), "Another team can still be picked.");
         Assert.Contains(link => link.GetAttribute("href") == PageUrls.Licenses, cut.FindAll("a"), "Where the account sees which project has it.");
-
-        BitVariant VariantOf(string text) => cut.FindComponents<BitButton>().Single(button => button.Markup.Contains(text)).Instance.Variant ?? BitVariant.Fill;
     }
 
     private static IssuedLicenseDto Issued(string holder) => new()

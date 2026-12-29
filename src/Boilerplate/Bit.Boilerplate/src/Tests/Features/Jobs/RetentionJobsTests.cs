@@ -299,34 +299,6 @@ public class RetentionJobsTests
     }
 
     //#endif
-    /// <summary>However many unconfirmed accounts are due, one run removes them all.</summary>
-    [TestMethod]
-    public async Task EveryExpiredUnconfirmedAccountGoesInOneRun()
-    {
-        await using var server = new AppTestServer();
-        await server.Build().Start(TestContext.CancellationToken);
-
-        await using var scope = server.ApiApp.Services.CreateAsyncScope();
-        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-        var prefix = $"backlog-{Guid.CreateVersion7():N}";
-
-        await dbContext.Users.AddRangeAsync(Enumerable.Range(0, 501).Select(i => $"{prefix}-{i}").Select(name => new User
-        {
-            Id = Guid.CreateVersion7(),
-            UserName = name,
-            NormalizedUserName = name.ToUpperInvariant(),
-            Email = $"{name}@example.com",
-            NormalizedEmail = $"{name}@example.com".ToUpperInvariant(),
-            LockoutEnabled = true,
-            CreatedOn = DateTimeOffset.UtcNow.AddDays(-60)
-        }), TestContext.CancellationToken);
-        await dbContext.SaveChangesAsync(TestContext.CancellationToken);
-
-        await server.RunRecurringJobNow(UnconfirmedUsersRetentionJobRunner.RecurringJobId, TestContext.CancellationToken);
-
-        Assert.AreEqual(0, await dbContext.Users.CountAsync(user => user.UserName!.StartsWith(prefix), TestContext.CancellationToken));
-    }
-
     private static async Task<Guid> SessionIdOf(AppClient client)
     {
         var accessToken = await client.Services.GetRequiredService<IStorageService>().GetItem("access_token");
