@@ -155,6 +155,78 @@ public class OneTimeCodeSignInTests
         }
     }
 
+    /// <summary>An address with no account gets one without a password, so stricter password rules don't keep it out.</summary>
+    [TestMethod]
+    public async Task ANewAddress_Should_GetAnAccount_UnderStrictPasswordRules()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build(configureTestConfiguration: configuration =>
+        {
+            configuration["Identity:Password:RequiredLength"] = "40";
+            configuration["Identity:Password:RequireUppercase"] = "true";
+            configuration["Identity:Password:RequireNonAlphanumeric"] = "true";
+        }).Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var identityController = client.GetController<IIdentityController>();
+
+        var (email, _) = await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
+        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => identityController.SignIn(new() { Email = email, Password = "anything" }, cancellationToken));
+
+        var weakEmail = MagicLinkSignInUtils.NewTestEmail();
+        await Assert.ThrowsExactlyAsync<ResourceValidationException>(() => identityController.SignIn(new() { Email = weakEmail, Password = "anything" }, cancellationToken));
+    }
+
+    /// <summary>A sign-in link opened after its account was deleted doesn't bring the account back.</summary>
+    [TestMethod]
+    public async Task ACodeForAnUnknownAddress_Should_MakeNoAccount()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var email = MagicLinkSignInUtils.NewTestEmail();
+
+        var refused = await Assert.ThrowsExactlyAsync<BadRequestException>(() => client.GetController<IIdentityController>().SignIn(new() { Email = email, Otp = "123456" }, cancellationToken));
+        Assert.AreEqual(AppStrings.ExpiredToken, refused.Message);
+
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        Assert.IsFalse(await scope.ServiceProvider.GetRequiredService<AppDbContext>().Users.AnyAsync(user => user.Email == email, cancellationToken));
+    }
+
+    /// <summary>A six-digit code is safe only because five wrong ones lock the account, for the right one too.</summary>
+    [TestMethod]
+    public async Task FiveWrongCodes_Should_LockTheAccount()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var identityController = client.GetController<IIdentityController>();
+        var (email, _) = await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
+
+        await identityController.SendOtp(new() { Email = email }, null, cancellationToken);
+        var code = await server.WaitForCapturedEmail(email, e => e.Kind is CapturedEmailKind.Otp, cancellationToken);
+        var wrongCode = code.Token is "000000" ? "111111" : "000000";
+
+        for (var i = 1; i < 5; i++)
+        {
+            await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => identityController.SignIn(new() { Email = email, Otp = wrongCode }, cancellationToken));
+        }
+
+        foreach (var otp in (string[])[wrongCode, code.Token!])
+        {
+            var refused = await Assert.ThrowsExactlyAsync<BadRequestException>(() => identityController.SignIn(new() { Email = email, Otp = otp }, cancellationToken));
+            Assert.IsTrue(refused.TryGetExtensionDataValue<TimeSpan>("TryAgainIn", out var tryAgainIn) && tryAgainIn > TimeSpan.Zero, "The refusal doesn't say how long to wait.");
+        }
+    }
+
     /// <summary>
     /// The email has six digits to type and a link with a token of its own. Whichever is used first uses up the other, and
     /// the link works in another browser than the one that asked for it.
