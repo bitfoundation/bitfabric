@@ -15,6 +15,7 @@ public partial class TenantAddressSettings
     private bool isSaving;
     private TenantDto editing = new();
     private AppDataAnnotationsValidator validatorRef = default!;
+    private TenantAddressChangeDialog addressChangeDialogRef = default!;
 
     protected override async Task OnInitAsync()
     {
@@ -26,6 +27,8 @@ public partial class TenantAddressSettings
     private async Task Save()
     {
         if (isSaving) return;
+
+        if (await addressChangeDialogRef.Confirm(Tenant, editing) is false) return;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 

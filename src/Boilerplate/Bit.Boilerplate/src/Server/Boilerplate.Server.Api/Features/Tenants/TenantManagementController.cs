@@ -1,5 +1,4 @@
 //+:cnd:noEmit
-using Boilerplate.Server.Shared;
 using Boilerplate.Shared.Features.Tenants;
 using Boilerplate.Shared.Features.Tenants.Dtos;
 using ZiggyCreatures.Caching.Fusion;
@@ -20,7 +19,6 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
     [AutoInject] private IHubContext<AppHub> appHubContext = default!;
     //#endif
     [AutoInject] private IFusionCache fusionCache = default!;
-    [AutoInject] private ServerSharedSettings serverSharedSettings = default!;
     [AutoInject] private TenantDomains tenantDomains = default!;
     [AutoInject] private ResponseCacheService responseCacheService = default!;
 
@@ -99,8 +97,6 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
         //#endif
     }
 
-    private string? ConfiguredWebAppHost => Uri.TryCreate(AppSettings.WebAppUrl, UriKind.Absolute, out var webAppUrl) ? webAppUrl.Host : null;
-
     private async Task Validate(Tenant tenant, CancellationToken cancellationToken)
     {
         // The custom domain is matched against the request host (case-insensitive), so it's stored as a lowercase host; a blank one becomes null.
@@ -110,7 +106,7 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
         var entry = DbContext.Entry(tenant);
 
         if ((entry.State is EntityState.Added || entry.Property(t => t.Name).IsModified)
-            && ReservedTenantNames.IsReserved(tenant.Name, [Request.GetBaseUrl().Host, Request.GetWebAppUrl().Host, ConfiguredWebAppHost, .. serverSharedSettings.TrustedOrigins.Select(ServerSharedSettings.GetTrustedOriginHost)]))
+            && ReservedTenantNames.IsReserved(tenant.Name, tenantDomains.GetAppHosts(Request)))
             throw new ResourceValidationException((nameof(TenantDto.Name), [Localizer[nameof(AppStrings.ReservedTenantName), tenant.Name!]]));
 
         if ((entry.State is EntityState.Added || entry.Property(t => t.Name).IsModified)
@@ -119,7 +115,7 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
 
         if (tenant.Domain is not null
             && (entry.State is EntityState.Added || entry.Property(t => t.Domain).IsModified)
-            && ReservedTenantNames.IsReservedDomain(tenant.Domain, [Request.GetBaseUrl().Host, Request.GetWebAppUrl().Host, ConfiguredWebAppHost, .. serverSharedSettings.TrustedOrigins.Select(ServerSharedSettings.GetTrustedOriginHost)]))
+            && ReservedTenantNames.IsReservedDomain(tenant.Domain, tenantDomains.GetAppHosts(Request)))
             throw new ResourceValidationException((nameof(TenantDto.Domain), [Localizer[nameof(AppStrings.ReservedTenantDomain), tenant.Domain]]));
 
         if (tenant.Domain is not null
