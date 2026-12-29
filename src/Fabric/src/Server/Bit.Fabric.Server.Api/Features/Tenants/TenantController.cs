@@ -152,7 +152,6 @@ public partial class TenantController : AppControllerBase, ITenantController
 
         if (user is null)
         {
-            // Creates the user with a random password. The user can reset it later.
             user = await userManager.CreateUser(new IdentityRequestDto { Email = request.Email, PhoneNumber = request.PhoneNumber });
             GrowthMetrics.AccountCreated(GrowthMetrics.ViaInvitation);
         }

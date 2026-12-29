@@ -59,11 +59,6 @@ public static partial class UserManagerExtensions
 
         public async Task<User> CreateUserWithMembersRole(User userToAdd, string? password = null)
         {
-            if (string.IsNullOrEmpty(password))
-            {
-                password = Guid.CreateVersion7().ToString("N"); // Users can reset their password later.
-            }
-
             if (string.IsNullOrWhiteSpace(userToAdd.UserName))
             {
                 userToAdd.UserName = Guid.CreateVersion7().ToString("N"); // An email can hold characters a user name can't, or be someone else's user name.
@@ -71,7 +66,10 @@ public static partial class UserManagerExtensions
 
             userToAdd.CreatedOn = userManager.ServiceProvider.GetRequiredService<TimeProvider>().GetUtcNow();
 
-            var result = await userManager.CreateAsync(userToAdd, password);
+            // Without a password the rules of App settings have nothing to check; the owner can set one with Forgot password.
+            var result = string.IsNullOrEmpty(password)
+                ? await userManager.CreateAsync(userToAdd)
+                : await userManager.CreateAsync(userToAdd, password);
 
             if (result.Succeeded is false)
                 throw new ResourceValidationException(result.Errors.Select(e => new LocalizedString(e.Code, e.Description)).ToArray());

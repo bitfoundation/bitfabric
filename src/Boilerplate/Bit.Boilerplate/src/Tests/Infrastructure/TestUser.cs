@@ -48,13 +48,7 @@ public sealed record TestUser(Guid Id, string Email, string Password)
         var user = await userManager.FindByEmailAsync(email)
             ?? throw new InvalidOperationException($"{email} was confirmed, yet there is no such user.");
 
-        // The account was created with a random password, as every account a sign-in creates is.
-        var result = await userManager.RemovePasswordAsync(user);
-
-        if (result.Succeeded)
-        {
-            result = await userManager.AddPasswordAsync(user, password);
-        }
+        var result = await userManager.AddPasswordAsync(user, password);
 
         if (result.Succeeded is false)
             throw new InvalidOperationException($"Setting {email}'s password failed: {string.Join(", ", result.Errors.Select(error => error.Description))}");
