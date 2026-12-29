@@ -8,6 +8,7 @@ public partial class TfaPanel
 
     [Parameter] public EventCallback OnSendTfaToken { get; set; }
     [Parameter] public EventCallback OnTokenProvided { get; set; }
+    [Parameter] public EventCallback OnStartOver { get; set; }
 
     /// <summary>The number the last code was texted to, when the page knows it: after a password with a phone number.</summary>
     [Parameter] public string? CodeSentToPhoneNumber { get; set; }

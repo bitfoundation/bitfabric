@@ -93,7 +93,7 @@ public partial class ConfirmPage
                 Token = emailModel.Token
             }, CurrentCancellationToken);
 
-            await AuthManager.CompleteSignIn(signInResponse, true);
+            await AuthManager.CompleteSignIn(signInResponse, await AuthManager.GetRememberMe());
 
             NavigationManager.NavigateTo(GetSafeReturnUrl(), replace: true);
 
@@ -123,7 +123,7 @@ public partial class ConfirmPage
                 PhoneNumber = phoneModel.PhoneNumber
             }, CurrentCancellationToken);
 
-            await AuthManager.CompleteSignIn(signInResponse, true);
+            await AuthManager.CompleteSignIn(signInResponse, await AuthManager.GetRememberMe());
 
             NavigationManager.NavigateTo(GetSafeReturnUrl(), replace: true);
 
