@@ -37,6 +37,9 @@ Who may do what in the app, and how much of it they get. Admins find the app's u
   - Each tenant's `t-admin` holds every feature but the `System` ones and managing every tenant.
 <!--#endif-->
   - `members` holds the features that are neither `System` nor `Management` ones, and everyone who signs up joins it.
+<!--#if (multitenant == true)-->
+    A tenant copies them into its own `members` group when it is created, where its admin can take one away. The migration that adds a new one also inserts it for the `members` group of every tenant that exists.
+<!--#endif-->
   - The admin groups also hold every quota at its highest, implied by their name like their features: `-1` where the quota allows it, else the most it takes. A quota only a feature's holders set goes only to an admin group that holds that feature.
 <!--#if (multitenant == true)-->
     So a tenant's admin gets the app's default of each quota above, like anyone else.

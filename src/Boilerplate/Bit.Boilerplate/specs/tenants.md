@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Several companies or stores share one app and one database, each seeing only its own data. The app calls each of them a tenant, in its pages and in the code. A user can belong to several tenants, signs into one at a time and switches between them. Anyone signed in creates a tenant and invites people to it; global admins manage every tenant. A new kind of data that belongs to a tenant implements `ITenantAware`, which keeps its rows to the current tenant, and its pages and endpoints require a selected tenant (`AuthPolicies.TENANT_SELECTED`).
+Several companies or stores share one app and one database, each seeing only its own data. The app calls each of them a tenant, in its pages and in the code. A user can belong to several tenants, signs into one at a time and switches between them. Anyone signed in creates a tenant and invites people to it; global admins manage every tenant. A new kind of data that belongs to a tenant implements `ITenantAware`, which keeps its rows to the current tenant; the app doesn't start with an entity that has a required `TenantId` without it, unless `AppDbContext` lists it as read across tenants. Its pages and endpoints require a selected tenant (`AuthPolicies.TENANT_SELECTED`).
 
 ## Requirements
 

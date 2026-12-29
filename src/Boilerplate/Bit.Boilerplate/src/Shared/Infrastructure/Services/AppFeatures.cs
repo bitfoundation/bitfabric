@@ -175,6 +175,12 @@ public class AppFeatures
     }
 
     private static (string Name, string Value, Type Group)[]? membersFeatures;
+    //#if (multitenant == true)
+    /// <summary>
+    /// A tenant gets these as rows of its members group when it is created. So the migration of a new one also inserts its
+    /// row for the members group of every tenant that already exists; the seed reaches only the tenants the app came with.
+    /// </summary>
+    //#endif
     public static (string Name, string Value, Type Group)[] GetMembersFeatures()
     {
         return membersFeatures ??= [.. GetGlobalAdminFeatures().Where(f => f.Group != typeof(System) && f.Group != typeof(Management))];
