@@ -37,7 +37,7 @@ public class SupportRequestsTests
 
         var email = $"{Guid.NewGuid():N}@contoso.test";
         var code = await Send(visitor, email: email);
-        var phoneCode = await Send(visitor, phoneNumber: "+31612345678");
+        var phoneCode = await Send(visitor, phoneNumber: "+31687654321");
 
         Assert.MatchesRegex("^[A-HJKMNP-Z][A-HJKMNP-Z2-9]{2}-[A-HJKMNP-Z2-9]{3}$", code);
         Assert.AreNotEqual(code, phoneCode);

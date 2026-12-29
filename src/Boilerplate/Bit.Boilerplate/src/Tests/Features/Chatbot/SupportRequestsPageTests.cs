@@ -55,7 +55,7 @@ public class SupportRequestsPageTests : AppPageTest
 
         async Task<string> SendRequest()
         {
-            using var sent = await visitor.PostAsJsonAsync("api/v1/Chatbot/RequestHumanFollowUp", new HumanFollowUpRequestDto { ConversationSummary = "The export fails.", PhoneNumber = "+31612345678" }, cancellationToken);
+            using var sent = await visitor.PostAsJsonAsync("api/v1/Chatbot/RequestHumanFollowUp", new HumanFollowUpRequestDto { ConversationSummary = "The export fails.", PhoneNumber = "+31687654321" }, cancellationToken);
             return (await sent.EnsureSuccessStatusCode().Content.ReadFromJsonAsync<HumanFollowUpResponseDto>(cancellationToken))!.Code!;
         }
     }

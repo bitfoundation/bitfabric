@@ -21,7 +21,7 @@ public static class SupportRequestSamples
         {
             Id = new(2, 0, 0, [0, 0, 0, 0, 0, 0, 0, 5]),
             Code = "KT7-9WQ",
-            PhoneNumber = "+31612345678",
+            PhoneNumber = "+31687654321",
             Summary = localizer[nameof(WorkbenchStrings.SupportRequestSampleAccount)],
             CreatedOn = DateTimeOffset.UtcNow.AddHours(-20)
         },
