@@ -173,7 +173,7 @@ public static class LandingTourFacts
             new GuideText("Cacheable: the pages set no cookies, the antiforgery check included (`LandingAntiforgery`), so a CDN can cache them."),
             new GuideTable(["Response", "Cache-Control", "Why"],
             [
-                ["a static file whose URL carries `?v=`", "`public`, 7 days", "its URL changes with its content"],
+                ["a static file whose URL carries its content's `?v=`", "`public`, 7 days", "its URL changes with its content"],
                 ["a page, to a visitor", "the browser asks every visit; a CDN keeps it 10 minutes", "fresh for the visitor, cheap for the server"],
                 ["a page, to a crawler or a benchmark", "`private`", "it has no scripts, so no CDN may hand it to a visitor"],
                 ["`/<sample>/download`", "`private, no-store`", "where it sends depends on the device"],

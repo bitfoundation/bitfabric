@@ -1,4 +1,6 @@
 //+:cnd:noEmit
+using System.Buffers.Text;
+using System.Security.Cryptography;
 //#if (module == "Sales")
 using Boilerplate.Client.Core.Components.Pages.Home;
 //#if (multitenant == true)
@@ -75,6 +77,8 @@ public class PublicPagesReachTheEdgeCacheTests
                 Assert.IsNotNull(asset.Headers.CacheControl, "A versioned asset has no Cache-Control.");
                 Assert.IsTrue(asset.Headers.CacheControl.NoTransform, $"A CDN may re-encode a versioned asset, and serve its own, larger copy: {asset.Headers.CacheControl}");
             }
+
+            await AssertAFileIsKeptOnlyAsItsOwnVersion(visitor, "_framework/bit.blazor.web.es2019.js");
         }
 
         if (CultureInfoManager.InvariantGlobalization is false)
@@ -136,6 +140,23 @@ public class PublicPagesReachTheEdgeCacheTests
     }
 
     //#endif
+    /// <summary>
+    /// While a deployment's old and new servers both answer, a page of one can ask the other for a file. Kept for a week
+    /// under the other version's address, that file would outlive the deployment.
+    /// </summary>
+    private async Task AssertAFileIsKeptOnlyAsItsOwnVersion(HttpClient visitor, string file)
+    {
+        using var content = await GetAsBrowser(visitor, file);
+        var version = Base64Url.EncodeToString(SHA256.HashData(await content.Content.ReadAsByteArrayAsync(TestContext.CancellationToken)));
+
+        using var own = await GetAsBrowser(visitor, $"{file}?v=sha256-{version}");
+        Assert.AreEqual(TimeSpan.FromDays(7), own.Headers.CacheControl!.MaxAge);
+
+        using var other = await GetAsBrowser(visitor, $"{file}?v=sha256-{new string('A', version.Length)}");
+        Assert.AreEqual(HttpStatusCode.OK, other.StatusCode);
+        Assert.IsTrue(other.Headers.CacheControl is { NoCache: true, MaxAge: null }, other.Headers.CacheControl?.ToString());
+    }
+
     private async Task<HttpResponseMessage> GetAsBrowser(HttpClient httpClient, string path)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, path);

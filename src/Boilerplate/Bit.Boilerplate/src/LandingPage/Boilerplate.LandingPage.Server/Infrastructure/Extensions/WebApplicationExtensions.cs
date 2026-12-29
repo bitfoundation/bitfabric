@@ -1,4 +1,7 @@
 //+:cnd:noEmit
+using System.Buffers.Text;
+using System.Collections.Concurrent;
+using System.Security.Cryptography;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Http.Extensions;
@@ -181,8 +184,11 @@ public static class WebApplicationExtensions
 
             // [mirror] static file cache headers - keep in sync with:
             // - src/Server/Boilerplate.Server.Web/Program.Middlewares.cs
+            var fileVersions = new ConcurrentDictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             app.Use(async (context, next) =>
             {
+                var path = context.Request.Path; // As asked for, before UsePrecompressedStaticFiles moves it to the .br file.
+
                 context.Response.OnStarting(() =>
                 {
                     var headers = context.Response.GetTypedHeaders();
@@ -191,9 +197,18 @@ public static class WebApplicationExtensions
                     {
                         headers.CacheControl = new() { NoCache = true };
                     }
-                    else if (context.Request.Query.ContainsKey("v") && env.WebRootFileProvider.GetFileInfo(context.Request.Path).Exists)
+                    else if (context.Request.Query.TryGetValue("v", out var version) && env.WebRootFileProvider.GetFileInfo(path) is { Exists: true } file)
                     {
-                        headers.CacheControl = new() { Public = true, NoTransform = true, MaxAge = TimeSpan.FromDays(7) };
+                        var fileVersion = fileVersions.GetOrAdd($"{file.PhysicalPath}|{file.LastModified.UtcTicks}", _ =>
+                        {
+                            using var content = file.CreateReadStream();
+                            return $"sha256-{Base64Url.EncodeToString(SHA256.HashData(content))}";
+                        });
+
+                        // While a deployment's old and new servers both answer, one can be asked for the other's version of a file.
+                        headers.CacheControl = version.ToString().StartsWith("sha256-", StringComparison.Ordinal) && version != fileVersion
+                            ? new() { NoCache = true, NoTransform = true }
+                            : new() { Public = true, NoTransform = true, MaxAge = TimeSpan.FromDays(7) };
                     }
                     else if (context.Response.ContentType?.StartsWith("text/html", StringComparison.OrdinalIgnoreCase) is true
                         && (context.Request.IsLightHouseRequest() || context.Request.IsCrawlerClient()))

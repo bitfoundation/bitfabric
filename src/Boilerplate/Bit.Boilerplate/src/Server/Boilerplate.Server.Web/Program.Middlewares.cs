@@ -1,6 +1,9 @@
 //+:cnd:noEmit
+using System.Buffers.Text;
+using System.Collections.Concurrent;
 using System.Net;
 using System.Runtime.Loader;
+using System.Security.Cryptography;
 using Microsoft.Extensions.Options;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http.Extensions;
@@ -84,8 +87,11 @@ public static partial class Program
 
             // [mirror] static file cache headers - keep in sync with:
             // - src/LandingPage/Boilerplate.LandingPage.Server/Infrastructure/Extensions/WebApplicationExtensions.cs (UseLandingStaticFiles)
+            var fileVersions = new ConcurrentDictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             app.Use(async (context, next) =>
             {
+                var path = context.Request.Path; // As asked for, before UsePrecompressedStaticFiles moves it to the .br file.
+
                 context.Response.OnStarting(async () =>
                 {
                     if (env.IsDevelopment())
@@ -97,15 +103,19 @@ public static partial class Program
                     else
                     {
                         // Caching static files on the Browser and CDN's edge servers.
-                        if (context.Request.Query.Any(q => string.Equals(q.Key, "v", StringComparison.InvariantCultureIgnoreCase))
-                            && env.WebRootFileProvider.GetFileInfo(context.Request.Path).Exists)
+                        if (context.Request.Query.TryGetValue("v", out var version)
+                            && env.WebRootFileProvider.GetFileInfo(path) is { Exists: true } file)
                         {
-                            context.Response.GetTypedHeaders().CacheControl = new()
+                            var fileVersion = fileVersions.GetOrAdd($"{file.PhysicalPath}|{file.LastModified.UtcTicks}", _ =>
                             {
-                                Public = true,
-                                NoTransform = true,
-                                MaxAge = TimeSpan.FromDays(7)
-                            };
+                                using var content = file.CreateReadStream();
+                                return $"sha256-{Base64Url.EncodeToString(SHA256.HashData(content))}";
+                            });
+
+                            // While a deployment's old and new servers both answer, one can be asked for the other's version of a file.
+                            context.Response.GetTypedHeaders().CacheControl = version.ToString().StartsWith("sha256-", StringComparison.Ordinal) && version != fileVersion
+                                ? new() { NoCache = true, NoTransform = true }
+                                : new() { Public = true, NoTransform = true, MaxAge = TimeSpan.FromDays(7) };
                         }
                     }
                 });

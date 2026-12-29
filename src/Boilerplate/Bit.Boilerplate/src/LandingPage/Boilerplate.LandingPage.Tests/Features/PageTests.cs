@@ -1,5 +1,7 @@
 //+:cnd:noEmit
+using System.Buffers.Text;
 using System.Reflection;
+using System.Security.Cryptography;
 using System.Xml.Linq;
 using Microsoft.AspNetCore.Components;
 using Boilerplate.LandingPage.Client.Infrastructure.Services;
@@ -325,6 +327,22 @@ public partial class PageTests
 
         Assert.MatchesRegex(scriptTagWithSource, html);
         Assert.Contains("Blazor.start", html);
+    }
+
+    [TestMethod]
+    public async Task AFile_Should_BeKeptOnlyAsItsOwnVersion()
+    {
+        await using var production = await new LandingTestServer().Start(environment: "Production");
+        using var productionClient = production.CreateClient();
+
+        const string file = "/_framework/bit.blazor.web.es2019.js";
+        var version = Base64Url.EncodeToString(SHA256.HashData(await productionClient.GetByteArrayAsync(file)));
+
+        using var own = await GetAs(productionClient, browser, $"{file}?v=sha256-{version}");
+        using var other = await GetAs(productionClient, browser, $"{file}?v=sha256-{new string('A', version.Length)}");
+
+        Assert.AreEqual(TimeSpan.FromDays(7), own.Headers.CacheControl!.MaxAge);
+        Assert.IsTrue(other.Headers.CacheControl is { NoCache: true, MaxAge: null }, other.Headers.CacheControl?.ToString());
     }
 
     [TestMethod]
