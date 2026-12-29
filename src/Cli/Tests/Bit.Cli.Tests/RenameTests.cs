@@ -362,7 +362,9 @@ public class RenameTests
         using var host = new TestHost(variables: GitIdentity.RealPath(), realProcesses: true);
         using var identity = new GitIdentity(host.Root);
         var folder = await CreateRepositoryAsync(host);
-        var blocker = Directory.CreateDirectory(Path.Combine(folder, "src", "Server", "Old.Shop.Server.Api")).FullName;
+        var blocker = Path.Combine(folder, "src", "Server", "Old.Shop.Server.Api");
+        // A worktree's folder, which rename doesn't rename, whatever order the file system lists the folders in
+        Write(Path.Combine(blocker, ".git"), "gitdir: elsewhere");
 
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("rename", "Old.Shop", folder), host.Output);
 
@@ -373,7 +375,7 @@ public class RenameTests
 
         if (Directory.Exists(blocker))
         {
-            Directory.Delete(blocker);
+            Directory.Delete(blocker, recursive: true);
         }
 
         Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("rename", "Old.Shop", folder), host.Output);
