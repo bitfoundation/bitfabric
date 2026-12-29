@@ -28,6 +28,6 @@ public interface IAuditable
 [AttributeUsage(AttributeTargets.Property)]
 public sealed class NotAuditedAttribute : Attribute;
 
-/// <summary>A key, a token or a password: the log records that it changed, never its value.</summary>
+/// <summary>A key, a token or a password: the log records that it changed, never its value, and Dev MCP never reads it.</summary>
 [AttributeUsage(AttributeTargets.Property)]
 public sealed class AuditSecretAttribute : Attribute;
