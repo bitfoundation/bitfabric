@@ -49,43 +49,6 @@
     width: 100%;
 }
 
-// One line of what a shopper can count on, between the featured products and the rest.
-.promises {
-    margin: 0;
-    padding: 1.25rem 0;
-    width: 100%;
-    display: grid;
-    gap: 1rem 2rem;
-    list-style: none;
-    border-block: 1px solid $bit-color-border-tertiary;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-
-    @include lt-md {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
-
-.promise {
-    gap: 0.875rem;
-    display: flex;
-    align-items: center;
-}
-
-::deep .promise-icon {
-    flex: none;
-    font-size: 1.5rem;
-}
-
-.promise-text {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-
-    ::deep h3 {
-        margin: 0;
-    }
-}
-
 ::deep .made-with {
     gap: 1.5rem;
     display: flex;

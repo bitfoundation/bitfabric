@@ -370,9 +370,6 @@
   <data name="AskAssistantAboutProduct" xml:space="preserve">
     <value>Fråga {0} om det</value>
   </data>
-  <data name="StorePromiseAssistantText" xml:space="preserve">
-    <value>{0}, vår AI-assistent, svarar på dina frågor, dygnet runt.</value>
-  </data>
   <data name="AssistantCouldNotAnswer" xml:space="preserve">
     <value>{0} kunde inte svara. Försök igen.</value>
   </data>

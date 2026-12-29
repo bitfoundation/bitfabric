@@ -370,9 +370,6 @@
   <data name="AskAssistantAboutProduct" xml:space="preserve">
     <value>向 {0} 咨询这件商品</value>
   </data>
-  <data name="StorePromiseAssistantText" xml:space="preserve">
-    <value>我们的 AI 助手 {0} 全天候解答你的问题。</value>
-  </data>
   <data name="AssistantCouldNotAnswer" xml:space="preserve">
     <value>{0} 未能回答。请重试。</value>
   </data>

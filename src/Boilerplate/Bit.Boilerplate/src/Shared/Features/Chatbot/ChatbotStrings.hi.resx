@@ -370,9 +370,6 @@
   <data name="AskAssistantAboutProduct" xml:space="preserve">
     <value>इसके बारे में {0} से पूछें</value>
   </data>
-  <data name="StorePromiseAssistantText" xml:space="preserve">
-    <value>{0}, हमारा AI सहायक, दिन-रात आपके सवालों के जवाब देता है।</value>
-  </data>
   <data name="AssistantCouldNotAnswer" xml:space="preserve">
     <value>{0} से जवाब नहीं मिला। फिर से प्रयास करें।</value>
   </data>

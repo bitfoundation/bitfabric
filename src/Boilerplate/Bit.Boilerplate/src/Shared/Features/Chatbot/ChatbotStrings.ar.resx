@@ -370,9 +370,6 @@
   <data name="AskAssistantAboutProduct" xml:space="preserve">
     <value>اسأل {0} عنه</value>
   </data>
-  <data name="StorePromiseAssistantText" xml:space="preserve">
-    <value>{0}، مساعدنا بالذكاء الاصطناعي، يجيب عن أسئلتك ليلًا ونهارًا.</value>
-  </data>
   <data name="AssistantCouldNotAnswer" xml:space="preserve">
     <value>تعذّر على {0} الرد. حاول مرة أخرى.</value>
   </data>

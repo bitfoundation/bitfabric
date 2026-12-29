@@ -370,9 +370,6 @@
   <data name="AskAssistantAboutProduct" xml:space="preserve">
     <value>Vraag {0} hierover</value>
   </data>
-  <data name="StorePromiseAssistantText" xml:space="preserve">
-    <value>{0}, onze AI-assistent, beantwoordt uw vragen, dag en nacht.</value>
-  </data>
   <data name="AssistantCouldNotAnswer" xml:space="preserve">
     <value>{0} kon niet antwoorden. Probeer het opnieuw.</value>
   </data>

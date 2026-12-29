@@ -1,5 +1,5 @@
 //+:cnd:noEmit
-//#if (multitenant == true && signalR == true)
+//#if (multitenant == true && signalR == true && (database == "PostgreSQL" || database == "SqlServer"))
 using Boilerplate.Shared.Features.Tenants.Dtos;
 //#endif
 
@@ -10,18 +10,8 @@ public partial class StoreHome
 {
     [CascadingParameter] public BitDir? CurrentDir { get; set; }
 
-    //#if (signalR == true)
-    //#if (multitenant == true)
+    //#if (multitenant == true && signalR == true && (database == "PostgreSQL" || database == "SqlServer"))
     [CascadingParameter] public TenantProfileDto? TenantProfile { get; set; }
-
-    //#endif
-    [AutoInject] private ClientCoreSettings settings = default!;
-
-    private string AssistantName =>
-        //#if (multitenant == true)
-        TenantProfile?.AssistantName ??
-        //#endif
-        settings.AssistantName;
 
     //#endif
     /// <summary>Read as text, so an address with a broken id opens the whole store rather than failing.</summary>
@@ -44,26 +34,6 @@ public partial class StoreHome
     private string? AppliedSearchText => string.IsNullOrWhiteSpace(SearchInUrl) ? null : SearchInUrl.Trim();
 
     private ProductsSort Sort => Enum.TryParse<ProductsSort>(SortInUrl, ignoreCase: true, out var sort) && Enum.IsDefined(sort) ? sort : ProductsSort.Newest;
-
-    private (string IconName, string Title, string Text)[] Promises =>
-    [
-        (BitIconName.DeliveryTruck, Localizer[nameof(AppStrings.StorePromiseDelivery)], Localizer[nameof(AppStrings.StorePromiseDeliveryText)]),
-        (BitIconName.ReturnToSession, Localizer[nameof(AppStrings.StorePromiseReturns)], Localizer[nameof(AppStrings.StorePromiseReturnsText)]),
-        (BitIconName.Headset, Localizer[nameof(AppStrings.StorePromiseSupport)], SupportPromise)
-    ];
-
-    private string SupportPromise =>
-        //#if (signalR == true)
-        Localizer[nameof(AppStrings.StorePromiseAssistantText), AssistantName];
-    //#else
-    //#if (IsInsideProjectTemplate == true)
-    /*
-    //#endif
-    Localizer[nameof(AppStrings.StorePromiseSupportText)];
-    //#if (IsInsideProjectTemplate == true)
-    */
-    //#endif
-    //#endif
 
     private (string Title, string Text, string? Href)[] BitFabricPoints =>
     [

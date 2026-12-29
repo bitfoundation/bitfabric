@@ -1698,31 +1698,6 @@
   <data name="StoreShopNow" xml:space="preserve">
     <value>立即选购</value>
   </data>
-  <data name="StorePromisesLabel" xml:space="preserve">
-    <value>为什么选择我们</value>
-  </data>
-  <data name="StorePromiseDelivery" xml:space="preserve">
-    <value>免费送货</value>
-  </data>
-  <data name="StorePromiseDeliveryText" xml:space="preserve">
-    <value>3 到 5 个工作日送货上门。</value>
-  </data>
-  <data name="StorePromiseReturns" xml:space="preserve">
-    <value>轻松退货</value>
-  </data>
-  <data name="StorePromiseReturnsText" xml:space="preserve">
-    <value>改变主意了？30 天内可退回。</value>
-  </data>
-  <data name="StorePromiseSupport" xml:space="preserve">
-    <value>随时帮助</value>
-  </data>
-  <data name="StorePromiseSupportText" xml:space="preserve">
-    <!--#if (signalR == true) -->
-    <value>我们的 AI 助手全天候解答你的问题。</value>
-    <!--#else -->
-    <value>我们的团队会在一天内解答你的问题。</value>
-    <!--#endif -->
-  </data>
   <!--#if (signalR == true) -->
   <!--#endif -->
   <!--#endif -->

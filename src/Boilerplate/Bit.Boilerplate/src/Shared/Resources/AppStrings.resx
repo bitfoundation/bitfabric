@@ -1698,31 +1698,6 @@
   <data name="StoreShopNow" xml:space="preserve">
     <value>Shop now</value>
   </data>
-  <data name="StorePromisesLabel" xml:space="preserve">
-    <value>Why shop with us</value>
-  </data>
-  <data name="StorePromiseDelivery" xml:space="preserve">
-    <value>Free delivery</value>
-  </data>
-  <data name="StorePromiseDeliveryText" xml:space="preserve">
-    <value>To your door in 3 to 5 business days.</value>
-  </data>
-  <data name="StorePromiseReturns" xml:space="preserve">
-    <value>Easy returns</value>
-  </data>
-  <data name="StorePromiseReturnsText" xml:space="preserve">
-    <value>Changed your mind? Send it back within 30 days.</value>
-  </data>
-  <data name="StorePromiseSupport" xml:space="preserve">
-    <value>Help any time</value>
-  </data>
-  <data name="StorePromiseSupportText" xml:space="preserve">
-    <!--#if (signalR == true) -->
-    <value>Our AI assistant answers your questions, day and night.</value>
-    <!--#else -->
-    <value>Our team answers your questions within a day.</value>
-    <!--#endif -->
-  </data>
   <!--#if (signalR == true) -->
   <!--#endif -->
   <!--#endif -->

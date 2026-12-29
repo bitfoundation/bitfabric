@@ -1698,31 +1698,6 @@
   <data name="StoreShopNow" xml:space="preserve">
     <value>Comprar ahora</value>
   </data>
-  <data name="StorePromisesLabel" xml:space="preserve">
-    <value>Por qué comprar con nosotros</value>
-  </data>
-  <data name="StorePromiseDelivery" xml:space="preserve">
-    <value>Envío gratis</value>
-  </data>
-  <data name="StorePromiseDeliveryText" xml:space="preserve">
-    <value>En tu puerta en 3 a 5 días hábiles.</value>
-  </data>
-  <data name="StorePromiseReturns" xml:space="preserve">
-    <value>Devoluciones fáciles</value>
-  </data>
-  <data name="StorePromiseReturnsText" xml:space="preserve">
-    <value>¿Cambiaste de opinión? Devuélvelo en un plazo de 30 días.</value>
-  </data>
-  <data name="StorePromiseSupport" xml:space="preserve">
-    <value>Ayuda en cualquier momento</value>
-  </data>
-  <data name="StorePromiseSupportText" xml:space="preserve">
-    <!--#if (signalR == true) -->
-    <value>Nuestro asistente de IA responde a tus preguntas, de día y de noche.</value>
-    <!--#else -->
-    <value>Nuestro equipo responde a tus preguntas en un día.</value>
-    <!--#endif -->
-  </data>
   <!--#if (signalR == true) -->
   <!--#endif -->
   <!--#endif -->

@@ -1698,31 +1698,6 @@
   <data name="StoreShopNow" xml:space="preserve">
     <value>همین حالا خرید کنید</value>
   </data>
-  <data name="StorePromisesLabel" xml:space="preserve">
-    <value>چرا از ما خرید کنید</value>
-  </data>
-  <data name="StorePromiseDelivery" xml:space="preserve">
-    <value>ارسال رایگان</value>
-  </data>
-  <data name="StorePromiseDeliveryText" xml:space="preserve">
-    <value>تحویل درِ خانه در ۳ تا ۵ روز کاری.</value>
-  </data>
-  <data name="StorePromiseReturns" xml:space="preserve">
-    <value>مرجوعی آسان</value>
-  </data>
-  <data name="StorePromiseReturnsText" xml:space="preserve">
-    <value>نظرتان عوض شد؟ تا ۳۰ روز آن را پس بفرستید.</value>
-  </data>
-  <data name="StorePromiseSupport" xml:space="preserve">
-    <value>کمک در هر زمان</value>
-  </data>
-  <data name="StorePromiseSupportText" xml:space="preserve">
-    <!--#if (signalR == true) -->
-    <value>دستیار AI ما شبانه‌روز به پرسش‌هایتان پاسخ می‌دهد.</value>
-    <!--#else -->
-    <value>تیم ما ظرف یک روز به پرسش‌هایتان پاسخ می‌دهد.</value>
-    <!--#endif -->
-  </data>
   <!--#if (signalR == true) -->
   <!--#endif -->
   <!--#endif -->

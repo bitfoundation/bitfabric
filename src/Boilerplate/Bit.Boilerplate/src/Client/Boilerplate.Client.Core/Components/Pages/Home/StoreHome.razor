@@ -1,7 +1,7 @@
 @*+:cnd:noEmit*@
 @inherits AppComponentBase
 
-@* The store's front: what it sells with the featured products beside it, what a shopper can count on, then every product. *@
+@* The store's front: what it sells with the featured products beside it, then every product. *@
 <div class="store">
     <div class="hero">
         <div class="hero-text">
@@ -27,19 +27,6 @@
         </div>
         <FeaturedProducts />
     </div>
-
-    <ul class="promises" aria-label="@Localizer[nameof(AppStrings.StorePromisesLabel)]">
-        @foreach (var (iconName, title, text) in Promises)
-        {
-            <li class="promise">
-                <BitIcon IconName="@iconName" Color="BitColor.Primary" Class="promise-icon" />
-                <span class="promise-text">
-                    <BitText Typography="BitTypography.Subtitle2" Element="h3">@title</BitText>
-                    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@text</BitText>
-                </span>
-            </li>
-        }
-    </ul>
 
     <ProductsSection @ref="productsSection"
                      CategoryId="CategoryId"
