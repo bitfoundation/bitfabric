@@ -265,4 +265,16 @@
   <data name="TenantSaved" xml:space="preserve">
     <value>Gemt.</value>
   </data>
+  <data name="TenantOpenInvitations" xml:space="preserve">
+    <value>Åbne invitationer</value>
+  </data>
+  <data name="TakeInvitationBack" xml:space="preserve">
+    <value>Træk tilbage</value>
+  </data>
+  <data name="TenantLeftAndCanComeBack" xml:space="preserve">
+    <value>Har forladt og kan vende tilbage</value>
+  </data>
+  <data name="TenantInvitationCouldNotBeFound" xml:space="preserve">
+    <value>Invitationen er ikke længere åben.</value>
+  </data>
 </root>

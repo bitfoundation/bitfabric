@@ -364,4 +364,25 @@
   <data name="TenantAccentColorHint" xml:space="preserve">
     <value>用于按钮、链接和选中的内容。自己选过强调色的用户会保留自己的颜色。</value>
   </data>
+  <data name="TenantOpenInvitations" xml:space="preserve">
+    <value>未接受的邀请</value>
+  </data>
+  <data name="TakeInvitationBack" xml:space="preserve">
+    <value>撤回</value>
+  </data>
+  <data name="TenantLeftAndCanComeBack" xml:space="preserve">
+    <value>已离开，可以返回</value>
+  </data>
+  <data name="TenantInvitationCouldNotBeFound" xml:space="preserve">
+    <value>此邀请已失效。</value>
+  </data>
+  <data name="ChangeTenantAddress" xml:space="preserve">
+    <value>更改地址</value>
+  </data>
+  <data name="TenantNameChangeMessage" xml:space="preserve">
+    <value>保存后，名称 {0} 将立即不再打开此租户。已发出的相关链接会失效，其他租户也可以使用该名称。</value>
+  </data>
+  <data name="TenantDomainChangeMessage" xml:space="preserve">
+    <value>保存后，{0} 将立即不再打开此租户。新域名只有在验证后才能打开它。</value>
+  </data>
 </root>
