@@ -1,8 +1,9 @@
+//+:cnd:noEmit
 namespace Boilerplate.Tests.Features.Layout;
 
 /// <summary>
-/// What a page's head asks the browser to connect to ahead of time happens on every page, before a visitor has agreed to
-/// anything, so another company's server isn't among it.
+/// A page's head asks the browser to connect ahead only to servers that page needs: the app's own, and on sign-up
+/// reCAPTCHA's.
 /// </summary>
 [TestClass]
 public partial class APageConnectsAheadOnlyToItsServerTests
@@ -10,17 +11,24 @@ public partial class APageConnectsAheadOnlyToItsServerTests
     public TestContext TestContext { get; set; } = default!;
 
     [TestMethod]
-    public async Task APage_Should_ConnectAheadOnlyToItsServer()
+    public async Task APage_Should_ConnectAheadOnlyToTheServersItNeeds()
     {
         await using var server = new AppTestServer();
-        await server.Build().Start(TestContext.CancellationToken);
+        await server.Build(configureTestConfiguration: configuration => configuration["WebAppRender:PrerenderEnabled"] = "true").Start(TestContext.CancellationToken);
 
         using var visitor = new HttpClient { BaseAddress = server.WebAppAddress };
-        var html = await visitor.GetStringAsync(PageUrls.Home, TestContext.CancellationToken);
 
-        var hosts = ConnectsAhead().Matches(html).Select(link => new Uri(server.WebAppAddress, link.Groups["href"].Value).Host).Distinct().ToArray();
+        Assert.AreEqual(server.WebAppAddress.Host, await HostsOf(PageUrls.Home));
+        //#if (captcha == "reCaptcha")
+        Assert.AreEqual($"{server.WebAppAddress.Host}, www.google.com, www.gstatic.com", await HostsOf(PageUrls.SignUp));
+        //#endif
 
-        Assert.AreEqual(server.WebAppAddress.Host, string.Join(", ", hosts));
+        async Task<string> HostsOf(string pageUrl)
+        {
+            var html = await visitor.GetStringAsync(pageUrl, TestContext.CancellationToken);
+
+            return string.Join(", ", ConnectsAhead().Matches(html).Select(link => new Uri(server.WebAppAddress, link.Groups["href"].Value).Host).Distinct());
+        }
     }
 
     [GeneratedRegex("""<link[^>]*rel="(?:preconnect|dns-prefetch)"[^>]*href="(?<href>[^"]+)"|<link[^>]*href="(?<href>[^"]+)"[^>]*rel="(?:preconnect|dns-prefetch)""", RegexOptions.IgnoreCase)]

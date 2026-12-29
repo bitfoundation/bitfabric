@@ -4,7 +4,17 @@
 @inherits AppPageBase
 
 <AppPageData Title="@Localizer[nameof(AppStrings.SignUp)]"
-             PageTitle="@Localizer[nameof(AppStrings.SignUpPageTitle)]" />
+             PageTitle="@Localizer[nameof(AppStrings.SignUpPageTitle)]">
+    @*#if (captcha == "reCaptcha")*@
+    <Head>
+        @if (FeatureSwitches.SignUp)
+        {
+            <link rel="preconnect" href="https://www.google.com" />
+            <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+        }
+    </Head>
+    @*#endif*@
+</AppPageData>
 
 <section class="identity-form">
     <BitStack HorizontalAlign="BitAlignment.Center">
