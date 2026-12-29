@@ -21,11 +21,12 @@
     &:not(.failed) ::deep .when-failed {
         display: none;
     }
+}
 
-    // Blazor's own card, for a circuit that can't start, comes up in the same corner.
-    &:has(~ #blazor-error-ui[style*="block"]) {
-        display: none;
-    }
+// Blazor's own card, for a circuit that can't start, comes up in the same corner. A :has with [style] in it would
+// make Chromium restyle the whole page for every inline style that changes.
+#blazor-error-ui[style*="block"] ~ .app-starting {
+    display: none;
 }
 
 @keyframes app-starting {
