@@ -4,17 +4,23 @@ public class PushNotificationSubscription
 {
     public int Id { get; set; }
 
-    [Required]
+    /// <summary>The device's own credential (See <see cref="PushNotificationService.Subscribe"/>).</summary>
+    [Required, AuditSecret]
     public string? DeviceId { get; set; }
 
     [Required, AllowedValues("apns", "fcmV1", "browser")]
     public string? Platform { get; set; }
 
-    [Required]
+    [Required, AuditSecret]
     public string? PushChannel { get; set; }
 
+    [AuditSecret]
     public string? P256dh { get; set; }
+
+    [AuditSecret]
     public string? Auth { get; set; }
+
+    [AuditSecret]
     public string? Endpoint { get; set; }
 
     public Guid? UserSessionId { get; set; }

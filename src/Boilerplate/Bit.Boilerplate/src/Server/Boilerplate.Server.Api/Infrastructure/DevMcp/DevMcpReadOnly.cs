@@ -6,8 +6,8 @@ namespace Boilerplate.Server.Api.Infrastructure.DevMcp;
 public static class DevMcpReadOnly
 {
     /// <summary>
-    /// Runs <paramref name="read"/> against the database inside a transaction that is never committed, with the Dev
-    /// MCP's command timeout.
+    /// Runs <paramref name="read"/> against the database inside a transaction that is never committed, and stops it
+    /// after the Dev MCP's time limit.
     /// </summary>
     /// <remarks>
     /// The transaction is opened inside the execution strategy rather than around it: every provider but SQLite
@@ -16,8 +16,9 @@ public static class DevMcpReadOnly
     /// </remarks>
     public static async Task<T> ReadAsync<T>(DbContext db, Func<CancellationToken, Task<T>> read, CancellationToken cancellationToken)
     {
-        var previousTimeout = db.Database.GetCommandTimeout();
-        db.Database.SetCommandTimeout(DevMcpLimits.CommandTimeoutSeconds);
+        // Not a command timeout, which the strategy takes for a passing failure and runs the slow read again.
+        using var limit = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        limit.CancelAfter(TimeSpan.FromSeconds(DevMcpLimits.CommandTimeoutSeconds));
 
         try
         {
@@ -52,11 +53,11 @@ public static class DevMcpReadOnly
                     // pool until the request scope ends.
                     await db.Database.CloseConnectionAsync();
                 }
-            }, cancellationToken);
+            }, limit.Token);
         }
-        finally
+        catch (Exception exception) when (limit.IsCancellationRequested && cancellationToken.IsCancellationRequested is false)
         {
-            db.Database.SetCommandTimeout(previousTimeout);
+            throw new TimeoutException($"The read took longer than {DevMcpLimits.CommandTimeoutSeconds} seconds and was stopped. Narrow the filter or use an indexed column.", exception);
         }
     }
 
