@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using Bit.Fabric.Server.Api.Features.Identity;
 using Bit.Fabric.Shared.Features.Chatbot;
 using Bit.Fabric.Shared.Features.Diagnostic;
 using Microsoft.Agents.AI;
@@ -142,7 +141,7 @@ public partial class AppChatbot
     }
 
     [Description(@"Displays the sign-in modal to the user and waits for either successful sign-in or cancellation")]
-    public async Task<UserDto?> ShowSignInModal(CancellationToken cancellationToken = default)
+    private async Task<string?> ShowSignInModal(CancellationToken cancellationToken = default)
     {
         await using var scope = serviceProvider.CreateAsyncScope();
 
@@ -154,12 +153,15 @@ public partial class AppChatbot
 
             var bearerTokenProtector = bearerTokenOptions.Get(IdentityConstants.BearerScheme).BearerTokenProtector;
             var accessTokenTicket = bearerTokenProtector.Unprotect(accessToken);
-            var user = accessTokenTicket!.Principal;
+            var userId = accessTokenTicket!.Principal.GetUserId();
 
-            return await scope.ServiceProvider.GetRequiredService<AppDbContext>()
-                .Users
-                .Project()
-                .FirstOrDefaultAsync(u => u.Id == user.GetUserId());
+            // Not DisplayName, which is the email or the phone number of a user without a name.
+            var fullName = await scope.ServiceProvider.GetRequiredService<AppDbContext>().Users
+                .Where(u => u.Id == userId)
+                .Select(u => u.FullName)
+                .FirstOrDefaultAsync(cancellationToken);
+
+            return $"The user signed in. Their full name: {fullName ?? "not given"}";
         }
         catch (Exception exp)
         {
