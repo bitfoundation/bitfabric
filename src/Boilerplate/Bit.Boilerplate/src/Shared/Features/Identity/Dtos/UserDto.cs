@@ -24,6 +24,10 @@ public partial class UserDto : IValidatableObject
     [Display(Name = nameof(AppStrings.FullName))]
     public string? FullName { get; set; }
 
+    /// <summary>Only for the server's <c>$filter</c>: the column of the same name, or the same text where no database fills it.</summary>
+    [JsonIgnore]
+    public string? SearchText { get => field ?? $"{FullName}\n{UserName}\n{Email}\n{PhoneNumber}".ToSearchText(); set; }
+
     [Display(Name = nameof(AppStrings.Gender))]
     public Gender? Gender { get; set; }
 

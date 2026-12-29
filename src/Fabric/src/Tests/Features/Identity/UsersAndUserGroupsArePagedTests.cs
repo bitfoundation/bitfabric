@@ -48,6 +48,22 @@ public class UsersAndUserGroupsArePagedTests
         Assert.AreEqual(1, found.TotalCount);
         Assert.AreEqual(searchedId, found.Items.Single().Id);
 
+        // ---- However the name is typed: without its accents and half-space, and with the other keyboard's yeh and kaf ----
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            (await dbContext.Users.SingleAsync(user => user.Id == searchedId, cancellationToken)).FullName = "José Işık علي ملك\u200Cزاده";
+            await dbContext.SaveChangesAsync(cancellationToken);
+        }
+
+        foreach (var typed in (string[])["jose", "JOSÉ IŞIK", "isik", "علی", "ملکزاده", "ملك\u200Cزاده"])
+        {
+            var matches = await userManagement.WithQuery(UserDto.ListQuery(typed, 0, 30)).GetUsers(cancellationToken);
+            Assert.Contains(searchedId, matches.Items.Select(user => user.Id), $"\"{typed}\" doesn't find the user.");
+        }
+
+        Assert.AreEqual(0, (await userManagement.WithQuery(UserDto.ListQuery($"nobody {Guid.NewGuid():N}", 0, 30)).GetUsers(cancellationToken)).TotalCount);
+
         var seenOn = found.Items.Single().LastSeenOn;
         Assert.IsNotNull(seenOn, "A signed-in user wasn't seen.");
         Assert.IsLessThan(TimeSpan.FromMinutes(5), DateTimeOffset.UtcNow - DateTimeOffset.FromUnixTimeSeconds(seenOn.Value));
