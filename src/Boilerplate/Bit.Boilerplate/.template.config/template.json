@@ -1080,7 +1080,9 @@
                     "exclude": [
                         "src/Server/Boilerplate.Server.Api/Infrastructure/Services/CloudflarePurgeResponse.cs",
                         "src/Server/Boilerplate.Server.Api/Infrastructure/HealthChecks/CloudflareHealthCheck.cs",
-                        "src/Tests/Features/Identity/ASessionShowsWhereItIsTests.cs"
+                        "src/Tests/Features/Identity/ASessionShowsWhereItIsTests.cs",
+                        "src/Tests/Infrastructure/Services/FakeCloudflare.cs",
+                        "src/Tests/Features/Caching/ARefusedPurgeIsSentAgainTests.cs"
                     ]
                 },
                 {

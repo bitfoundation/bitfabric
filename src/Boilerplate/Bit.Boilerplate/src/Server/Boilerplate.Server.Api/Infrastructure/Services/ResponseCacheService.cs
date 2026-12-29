@@ -1,9 +1,10 @@
 //+:cnd:noEmit
-using Hangfire.Server;
 using Microsoft.AspNetCore.OutputCaching;
 //#if (multitenant == true)
 using Boilerplate.Server.Api.Features.Tenants;
+using Boilerplate.Server.Api.Features.Identity.Services;
 //#endif
+using Boilerplate.Server.Api.Features.Caching;
 using Boilerplate.Server.Api.Features.Attachments;
 using Boilerplate.Server.Shared.Infrastructure.Services;
 
@@ -28,13 +29,17 @@ public partial class ResponseCacheService
     // Required by AddHttpClient<ResponseCacheService> even when no CDN is configured: the typed client factory only
     // knows how to build this service through a constructor that takes an HttpClient.
     [AutoInject] private HttpClient httpClient = default!;
+    [AutoInject] private AppDbContext dbContext = default!;
+    //#if (multitenant == true)
+    [AutoInject] private IFusionCache fusionCache = default!;
+    //#endif
     [AutoInject] private IOutputCacheStore outputCacheStore = default!;
     //#if (cloudflare == true)
     [AutoInject] private ServerApiSettings serverApiSettings = default!;
     [AutoInject] private JsonSerializerOptions jsonSerializerOptions = default!;
+    //#endif
     [AutoInject] private IBackgroundJobClientV2 backgroundJobClient = default!;
     [AutoInject] private ApiServerExceptionHandler serverExceptionHandler = default!;
-    //#endif
 
     /// <summary>For responses tagged by their path, which is the default.</summary>
     public async Task PurgeCache(params string[] relativePaths)
@@ -45,26 +50,33 @@ public partial class ResponseCacheService
     /// <summary>
     /// For responses tagged by an <see cref="AppResponseCacheAttribute.CacheTagTemplate"/>. Both the output cache
     /// entry and the CDN edge entry are stored under the tag (See <see cref="AppResponseCachePolicy"/>).
+    /// Call it once the change is saved, or save the tags with it (See <see cref="PendingCachePurgeExtensions.PurgeOnceSaved"/>).
     /// </summary>
     public async Task PurgeCacheTags(params string[] cacheTags)
     {
-        var tags = cacheTags.Distinct().ToArray();
-
-        await EvictFromOutputCache(tags, default);
-        //#if (cloudflare == true)
-        if (serverApiSettings.Cloudflare?.Configured is true)
-        {
-            // A failed purge must not fail a change that is already saved; the job retries it instead.
-            backgroundJobClient.Enqueue<ResponseCacheService>(x => x.PurgeCloudflareCache(tags));
-        }
-        //#endif
+        await dbContext.PurgeOnceSaved(cacheTags, default);
+        await dbContext.SaveChangesAsync();
+        await PurgeNow(cacheTags);
     }
 
-    //#if (module == "Sales" || module == "Admin")
-    /// <summary>
-    /// <see cref="PurgeCacheTags"/> for a caller that keeps what is left to purge: it throws unless the CDN confirmed.
-    /// </summary>
-    public async Task PurgeCacheTagsAndWait(string[] cacheTags, CancellationToken cancellationToken)
+    /// <summary>Clears this app's own cache and starts a run of <see cref="CachePurgeJobRunner"/> for the CDN's.</summary>
+    public async Task PurgeNow(string[] cacheTags)
+    {
+        try
+        {
+            await EvictFromOutputCache(cacheTags, default);
+
+            backgroundJobClient.Enqueue<CachePurgeJobRunner>(runner => runner.PurgePending(CancellationToken.None));
+        }
+        catch (Exception exp)
+        {
+            // The change and its tags are saved, so the job's next run does it.
+            serverExceptionHandler.Handle(exp, new() { { "Tags", string.Join(", ", cacheTags) } });
+        }
+    }
+
+    /// <summary>For <see cref="CachePurgeJobRunner"/>, which keeps what is left to purge: throws unless every cache confirmed.</summary>
+    public async Task PurgeAndWait(string[] cacheTags, CancellationToken cancellationToken)
     {
         await EvictFromOutputCache(cacheTags, cancellationToken);
         //#if (cloudflare == true)
@@ -75,7 +87,6 @@ public partial class ResponseCacheService
         //#endif
     }
 
-    //#endif
     private async Task EvictFromOutputCache(string[] tags, CancellationToken cancellationToken)
     {
         foreach (var tag in tags)
@@ -84,38 +95,42 @@ public partial class ResponseCacheService
         }
     }
 
-    /// <summary>Every cached response of the app, on every tenant's host.</summary>
-    public async Task PurgeAllResponses()
+    //#if (multitenant == true)
+    /// <inheritdoc cref="SaveAndPurgeTenant(Tenant, string?, string?, CancellationToken)"/>
+    public Task SaveAndPurgeTenant(Tenant tenant, CancellationToken cancellationToken) => SaveAndPurgeTenant(tenant, tenant.Name, tenant.Domain, cancellationToken);
+
+    /// <summary>Saves a change to the tenant, then clears the tenants' lookup and every cached page of it.</summary>
+    /// <param name="previousName">The name it had before the change, whose sub-domain showed it.</param>
+    /// <param name="previousDomain">The domain it had before the change.</param>
+    public async Task SaveAndPurgeTenant(Tenant tenant, string? previousName, string? previousDomain, CancellationToken cancellationToken)
     {
-        await PurgeCacheTags(AppResponseCachePolicy.AllResponsesCacheTag);
+        var tags = CreateTenantCacheTags(tenant.Id, [previousName, tenant.Name], [previousDomain, tenant.Domain]);
+
+        await dbContext.PurgeOnceSaved(tags, cancellationToken);
+        await dbContext.SaveChangesAsync(cancellationToken);
+
+        await fusionCache.RemoveAsync(TenantProvider.TENANTS_CACHE_KEY);
+        await PurgeNow(tags);
     }
 
-    //#if (multitenant == true)
     /// <summary>
-    /// Every cached page of one tenant, after something they all show or follow changed: its logo, its accent color, one of
-    /// its settings, or the name or the domain that brings visitors to it.
+    /// The tags of every cached page of one tenant, for a change to something they all show or follow: its logo, its accent
+    /// color, one of its settings, or the name or the domain that brings visitors to it.
     /// </summary>
-    public Task PurgeTenantResponses(Tenant tenant) => PurgeTenantResponses(tenant.Id, [tenant.Name], [tenant.Domain]);
-
-    /// <inheritdoc cref="PurgeTenantResponses(Tenant)"/>
-    /// <param name="names">Its name, and the one it had before a change.</param>
-    /// <param name="domains">Its domain, and the one it had before a change.</param>
-    public async Task PurgeTenantResponses(Guid tenantId, string?[] names, string?[] domains)
+    public static string[] CreateTenantCacheTags(Guid tenantId, string?[] names, string?[] domains)
     {
+        // The fallback tenant's visitors come by any host that is no other tenant's (See TenantProvider).
         if (tenantId == TenantConfiguration.FallbackTenantId)
-        {
-            // Its visitors come by any host that is no other tenant's (See TenantProvider).
-            await PurgeAllResponses();
-            return;
-        }
+            return [AppResponseCachePolicy.AllResponsesCacheTag];
 
         // The profile goes first, so a page rendered meanwhile can't show the old one.
-        await PurgeCacheTags([
+        return
+        [
             AppResponseCachePolicy.CreateCacheTag("/api/v1/Tenant/GetProfile"),
             AppResponseCachePolicy.CreateTenantCacheTag(tenantId),
             .. names.OfType<string>().Select(AppResponseCachePolicy.CreateSubDomainCacheTag),
             .. domains.OfType<string>().Select(AppResponseCachePolicy.CreateHostCacheTag)
-        ]);
+        ];
     }
 
     //#endif
@@ -138,28 +153,6 @@ public partial class ResponseCacheService
     /// invalidates the page under every query string it was cached with and on every hostname of the zone - neither of
     /// which a purge by URL could do, since the edge keeps a separate entry per full URL.
     /// Purge by tag is available on all Cloudflare plans, including the free one.
-    /// </summary>
-    [AutomaticRetry(Attempts = 5, DelaysInSeconds = [15, 60, 180, 600, 1800] /*Outlasts Cloudflare's purge rate limit; a purge hours later is pointless.*/)]
-    public async Task PurgeCloudflareCache(string[] tags,
-        PerformContext context = null!,
-        CancellationToken cancellationToken = default)
-    {
-        try
-        {
-            await PurgeCloudflareTags(tags, cancellationToken);
-        }
-        catch (Exception exp)
-        {
-            serverExceptionHandler.Handle(exp, new()
-            {
-                { "Tags", string.Join(", ", tags) },
-                { "JobId", context.BackgroundJob.Id }
-            });
-            throw; // To retry the job
-        }
-    }
-
-    /// <summary>
     /// Throws unless every zone confirms the purge. Also used by <see cref="CloudflareHealthCheck"/>.
     /// </summary>
     public virtual async Task PurgeCloudflareTags(string[] tags, CancellationToken cancellationToken)

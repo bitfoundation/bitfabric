@@ -170,9 +170,7 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
         var previousLogoId = tenant.LogoId;
 
         tenant.LogoId = logoId;
-        await DbContext.SaveChangesAsync(cancellationToken);
-
-        await responseCacheService.PurgeTenantResponses(tenant);
+        await responseCacheService.SaveAndPurgeTenant(tenant, cancellationToken);
 
         // Last, so no page that still names it is served without it.
         if (previousLogoId is not null)

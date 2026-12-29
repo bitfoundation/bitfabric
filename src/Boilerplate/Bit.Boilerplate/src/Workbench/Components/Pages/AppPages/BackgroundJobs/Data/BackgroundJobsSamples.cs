@@ -79,13 +79,11 @@ public sealed class BackgroundJobsSamples
         Attempts: 0,
         Failure: ("System.Security.Cryptography.CryptographicException", "The key {0b6c2f4e-8a1d-4f3b-9c7e-5d2a1b0e3f48} was not found in the key ring. For more information go to https://aka.ms/aspnet/dataprotectionwarning"));
 
-    //#if (cloudflare == true)
-    private static readonly Kind CachePurge = new("ResponseCacheService", "Infrastructure/Services", "PurgeCloudflareCache", 380, CachePurgeArgs,
-        Attempts: 5, Delays: [15, 60, 180, 600, 1800],
+    private static readonly Kind CachePurge = new("CachePurgeJobRunner", "Features/Caching", "PurgePending", 380, (_, _, _) => RecurringArgs,
+        Attempts: 0,
         Failure: ("System.InvalidOperationException", """Cloudflare cache purge of zone '023e105f4ecef8ad9ca31a8372d0c353' failed with 403: {"success":false,"errors":[{"code":10000,"message":"Authentication error"}],"messages":[],"result":null}"""));
-    //#endif
 
-    private static readonly Kind PurgeAll = new("ResponseCacheService", "Infrastructure/Services", "PurgeAllResponses", 60, (_, _, _) => []);
+    private static readonly Kind PurgeAll = new("ResponseCacheService", "Infrastructure/Services", "PurgeCacheTags", 60, (_, _, _) => ["[\n  \"all-responses\"\n]"]);
 
     /// <summary>The jobs left failed once their retries run out; the first is what a bad hour fails.</summary>
     private static readonly Kind[] FailingKinds =
@@ -115,9 +113,7 @@ public sealed class BackgroundJobsSamples
         //#if (offlineDb == true)
         ("OfflineSyncRetentionJobRunner", new("OfflineSyncRetentionJobRunner", "Features/OfflineSync", "EnforceRetention", 240, (_, _, _) => RecurringArgs), "0 0 * * *"),
         //#endif
-        //#if (module == "Sales" || module == "Admin")
-        ("CachePurgeJobRunner", new("CachePurgeJobRunner", "Features/Products", "PurgePending", 60, (_, _, _) => RecurringArgs), "*/5 * * * *"),
-        //#endif
+        ("CachePurgeJobRunner", CachePurge, "*/5 * * * *"),
     ];
 
     /// <summary>What people do, one in so many minutes at the busiest hour.</summary>
@@ -382,14 +378,12 @@ public sealed class BackgroundJobsSamples
             }
         }
 
-        //#if (cloudflare == true)
-        // A profile picture changed, so its cached copies are purged on the CDN too.
+        // A profile picture changed, so its cached copies are purged at once.
         if (Happens(minute, Events.Length, 75, minuteStart.Hour))
         {
             var seed = SeedOf(minute, Events.Length);
             yield return (minuteStart.AddSeconds(seed % 60).AddMilliseconds(LatencyMs + CachePurge.TookMs), CachePurge, Topic.SignInCode, seed);
         }
-        //#endif
     }
 
     /// <summary>What one action sends, as IdentityController sends it: an email, a text when the phone number is confirmed, and a push.</summary>
@@ -743,13 +737,4 @@ public sealed class BackgroundJobsSamples
 
         return [seed % 2 is 0 ? "1" : "0", PhoneOf(seed), protectedCode, $"\"{at.AddMinutes(2).ToString("yyyy-MM-dd'T'HH:mm:ss.FFFFFFFzzz", CultureInfo.InvariantCulture)}\"", "<CancellationToken>"];
     }
-
-    //#if (cloudflare == true)
-    private static string[] CachePurgeArgs(Topic topic, int seed, DateTimeOffset at)
-    {
-        var attachmentId = new Guid((uint)Mix(seed), (ushort)(seed % 65_536), 0x4c2d, 0x9e, 0x13, 0x5f, 0x60, 0x7a, 0x8b, 0x9c, (byte)(seed % 256));
-
-        return [$"[\n  \"attachment-{attachmentId:D}\"\n]", "null", "<CancellationToken>"];
-    }
-    //#endif
 }

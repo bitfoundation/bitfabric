@@ -66,6 +66,37 @@ public class SavedSettingsReachTheAppTests : AppPageTest
         await Page.WaitForFunctionAsync("() => Object.values(localStorage).some(value => value.includes('\"Slow\"'))");
     }
 
+    /// <summary>
+    /// A service worker may keep the page that starts the app, with the values of the day it was rendered. The app stores
+    /// those it fetches as it runs, and at its next start the kept page doesn't put the old ones back.
+    /// </summary>
+    [TestMethod]
+    public async Task AKeptStartPageDoesntBringOldValuesBack()
+    {
+        await using var server = new AppTestServer(Context);
+        await server.Build(configureTestConfiguration: configuration => configuration["WebAppRender:BlazorMode"] = nameof(BlazorWebAppMode.BlazorWebAssembly)).Start(TestContext.CancellationToken);
+
+        var startPage = new Uri(server.WebAppAddress, PageUrls.Terms).ToString();
+        using var visitor = new HttpClient();
+        var keptPage = await visitor.GetStringAsync(startPage, TestContext.CancellationToken);
+        await Page.RouteAsync(url => url == startPage, route => route.FulfillAsync(new() { ContentType = "text/html", Body = keptPage }));
+
+        const string savedSince = $$"""{"{{BirthDateAndGender}}":"False"}""";
+        const string storedValues = $"localStorage.getItem('{SavedAppSettingsService.StorageKey}')";
+        const string askingForValues = $"**/{nameof(IAppSettingsController.GetClientValues)}*";
+
+        await Page.RouteAsync(askingForValues, route => route.FulfillAsync(new() { ContentType = "application/json", Headers = [new("Access-Control-Allow-Origin", "*")], Body = savedSince }));
+
+        await Page.GotoAsync(startPage);
+        await Page.WaitForFunctionAsync($"() => {storedValues} === '{savedSince}'");
+
+        await Page.UnrouteAsync(askingForValues);
+        await Page.RouteAsync(askingForValues, route => route.AbortAsync());
+        await Page.ReloadAsync();
+
+        Assert.AreEqual(savedSince, await Page.EvaluateAsync<string>(storedValues), "The kept page put the values of the day it was rendered back.");
+    }
+
     /// <summary>Loads the profile as the app's next start and waits until the app runs it, then gives the gender field.</summary>
     private async Task<ILocator> StartOnTheProfile(AppTestServer server)
     {

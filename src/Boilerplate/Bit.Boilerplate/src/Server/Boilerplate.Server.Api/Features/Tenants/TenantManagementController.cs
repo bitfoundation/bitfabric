@@ -1,7 +1,6 @@
 //+:cnd:noEmit
 using Boilerplate.Shared.Features.Tenants;
 using Boilerplate.Shared.Features.Tenants.Dtos;
-using ZiggyCreatures.Caching.Fusion;
 
 namespace Boilerplate.Server.Api.Features.Tenants;
 
@@ -18,7 +17,6 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
     //#if (signalR == true)
     [AutoInject] private IHubContext<AppHub> appHubContext = default!;
     //#endif
-    [AutoInject] private IFusionCache fusionCache = default!;
     [AutoInject] private TenantDomains tenantDomains = default!;
     [AutoInject] private ResponseCacheService responseCacheService = default!;
 
@@ -52,11 +50,7 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
 
         await Validate(entityToUpdate, cancellationToken);
 
-        await DbContext.SaveChangesAsync(cancellationToken);
-
-        await fusionCache.RemoveAsync(TenantProvider.TENANTS_CACHE_KEY, token: cancellationToken);
-
-        await responseCacheService.PurgeTenantResponses(entityToUpdate.Id, [previousName, entityToUpdate.Name], [previousDomain, entityToUpdate.Domain]);
+        await responseCacheService.SaveAndPurgeTenant(entityToUpdate, previousName, previousDomain, cancellationToken);
 
         if (entityToUpdate.IsActive is false)
         {

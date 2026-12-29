@@ -246,7 +246,7 @@ public partial class _20261116101143_Initial : Migration
             columns: table => new
             {
                 Id = table.Column<Guid>(type: "TEXT", nullable: false),
-                Tag = table.Column<string>(type: "TEXT", maxLength: 256, nullable: false),
+                Tag = table.Column<string>(type: "TEXT", maxLength: 512, nullable: false),
                 RunId = table.Column<Guid>(type: "TEXT", nullable: true)
             },
             constraints: table =>

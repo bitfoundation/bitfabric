@@ -1,4 +1,4 @@
-namespace Boilerplate.Server.Api.Features.Products;
+namespace Boilerplate.Server.Api.Features.Caching;
 
 public class PendingCachePurgeConfiguration : IEntityTypeConfiguration<PendingCachePurge>
 {

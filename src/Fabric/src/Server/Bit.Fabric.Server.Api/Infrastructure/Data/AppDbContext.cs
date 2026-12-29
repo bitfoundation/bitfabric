@@ -1,6 +1,7 @@
 using System.Reflection;
 using Bit.Fabric.Server.Api.Features.AppSettings;
 using Bit.Fabric.Server.Api.Features.Attachments;
+using Bit.Fabric.Server.Api.Features.Caching;
 using Bit.Fabric.Server.Api.Features.Identity.OAuth.Models;
 using Bit.Fabric.Server.Api.Features.Licensing.Models;
 using Bit.Fabric.Server.Api.Features.Monitoring.Models;
@@ -49,6 +50,8 @@ public partial class AppDbContext
     public DbSet<DataProtectionKey> DataProtectionKeys { get; set; } = default!;
 
     public DbSet<AppSetting> AppSettings { get; set; } = default!;
+
+    public DbSet<PendingCachePurge> PendingCachePurges { get; set; } = default!;
 
     /// <summary>The teams' projects (See Project).</summary>
     public DbSet<Project> Projects { get; set; } = default!;

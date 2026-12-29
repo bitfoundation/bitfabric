@@ -181,12 +181,10 @@ public static partial class Program
         scheduled.Add(OfflineSyncRetentionJobRunner.RecurringJobId);
         //#endif
 
-        //#if (module == "Sales" || module == "Admin")
-        recurringJobManager.AddOrUpdate<Features.Products.CachePurgeJobRunner>(Features.Products.CachePurgeJobRunner.RecurringJobId,
-                                                                              runner => runner.PurgePending(CancellationToken.None),
-                                                                              Features.Products.CachePurgeJobRunner.Every5Minutes);
-        scheduled.Add(Features.Products.CachePurgeJobRunner.RecurringJobId);
-        //#endif
+        recurringJobManager.AddOrUpdate<Features.Caching.CachePurgeJobRunner>(Features.Caching.CachePurgeJobRunner.RecurringJobId,
+                                                                             runner => runner.PurgePending(CancellationToken.None),
+                                                                             Features.Caching.CachePurgeJobRunner.Every5Minutes);
+        scheduled.Add(Features.Caching.CachePurgeJobRunner.RecurringJobId);
 
         app.RemoveUnscheduledRecurringJobs(scheduled);
 

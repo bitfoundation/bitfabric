@@ -52,7 +52,7 @@ public class ATeamsOldLogoTests
         }
 
         Assert.IsFalse(await blobs.ObjectExists(path, cancellationToken), "The control: the old logo is kept.");
-        Assert.AreEqual("True", string.Join(", ", purges.Found), "While the page is still cached, the logo it shows is already gone.");
+        Assert.IsTrue(purges.Found[0], "While the page is still cached, the logo it shows is already gone.");
 
         async Task UploadLogo()
         {

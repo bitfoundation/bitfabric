@@ -124,9 +124,7 @@ public static partial class Program
         services.AddScoped<UserSessionsRetentionJobRunner>();
         services.AddScoped<Features.Audit.AuditEntriesRetentionJobRunner>();
         services.AddScoped<UnconfirmedUsersRetentionJobRunner>();
-        //#if (module == "Sales" || module == "Admin")
-        services.AddScoped<Features.Products.CachePurgeJobRunner>();
-        //#endif
+        services.AddScoped<Features.Caching.CachePurgeJobRunner>();
         services.AddScoped<ServerDiagnosticService>();
 
         services.AddPersonalDataServices();
