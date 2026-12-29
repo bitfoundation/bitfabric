@@ -2,14 +2,15 @@ using Bunit;
 using Boilerplate.Shared.Features.Todo;
 using Boilerplate.Client.Core.Components.Pages;
 using Boilerplate.Tests.Features.Diagnostics;
+using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.Authorization;
 
 namespace Boilerplate.Tests.Features.Todo;
 
-/// <summary>An item the user adds while the list still loads can come back from both requests, and is in the list once.</summary>
 [TestClass]
 public class TodoPageTests
 {
+    /// <summary>An item the user adds while the list still loads can come back from both requests, and is in the list once.</summary>
     [TestMethod, TestCategory("FastTest")]
     public async Task AnItemAddedWhileTheListLoads_Should_BeInTheListOnce()
     {
@@ -36,5 +37,47 @@ public class TodoPageTests
         await adding;
 
         Assert.HasCount(1, page.FindAll(".todo-item"));
+    }
+
+    [TestMethod, TestCategory("FastTest")]
+    public async Task ATickThatCouldntBeSaved_Should_BeTakenBack()
+    {
+        var todoItemController = A.Fake<ITodoItemController>();
+        A.CallTo(() => todoItemController.Get(A<CancellationToken>._)).Returns([new() { Id = "1", Title = "Buy milk", UpdatedAt = DateTimeOffset.UtcNow }]);
+        A.CallTo(() => todoItemController.Update(A<TodoItemDto>._, A<CancellationToken>._)).ThrowsAsync(new TransientException("offline"));
+
+        await using var ctx = AppFeaturesPanelTests.CreateContext(_ => { }, services => services.AddSingleton(todoItemController));
+
+        var page = ctx.Render<CascadingAuthenticationState>(parameters => parameters.AddChildContent<TodoPage>());
+
+        await page.WaitForElement(".todo-item input[type=checkbox]").ClickAsync(new());
+
+        A.CallTo(() => todoItemController.Update(A<TodoItemDto>._, A<CancellationToken>._)).MustHaveHappenedOnceExactly();
+        page.WaitForAssertion(() => Assert.DoesNotContain("line-through", page.Markup));
+    }
+
+    [TestMethod, TestCategory("FastTest")]
+    public async Task ASecondEnter_Should_NotAddTheItemAgain()
+    {
+        TaskCompletionSource<TodoItemDto> creation = new();
+
+        var todoItemController = A.Fake<ITodoItemController>();
+        A.CallTo(() => todoItemController.Create(A<TodoItemDto>._, A<CancellationToken>._)).Returns(creation.Task);
+
+        await using var ctx = AppFeaturesPanelTests.CreateContext(_ => { }, services => services.AddSingleton(todoItemController));
+
+        var page = ctx.Render<CascadingAuthenticationState>(parameters => parameters.AddChildContent<TodoPage>());
+        AngleSharp.Dom.IElement NewTodo() => page.Find($"input[placeholder='{AppStrings.TodoAddPlaceholder}']");
+
+        await NewTodo().InputAsync(new() { Value = "Buy milk" });
+        var adding = NewTodo().KeyDownAsync(new KeyboardEventArgs { Key = "Enter" });
+        var again = NewTodo().KeyDownAsync(new KeyboardEventArgs { Key = "Enter" });
+        await NewTodo().InputAsync(new() { Value = "Call the bank" });
+
+        await page.InvokeAsync(() => creation.SetResult(new() { Id = "1", Title = "Buy milk", UpdatedAt = DateTimeOffset.UtcNow }));
+        await Task.WhenAll(adding, again);
+
+        A.CallTo(() => todoItemController.Create(A<TodoItemDto>._, A<CancellationToken>._)).MustHaveHappenedOnceExactly();
+        Assert.AreEqual("Call the bank", NewTodo().GetAttribute("value"));
     }
 }
