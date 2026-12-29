@@ -56,6 +56,9 @@ public partial class TestsAssemblyInitializer
 
     private static async Task Start()
     {
+        // The tests' servers start at once and block threads as they do, more than the pool of a small CI runner begins with.
+        ThreadPool.SetMinThreads(100, 100);
+
         //#if (aspire == true)
         await RunAspireHost(CancellationToken.None);
         //#endif
