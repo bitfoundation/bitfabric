@@ -1365,6 +1365,18 @@ Mere i [dine indstillinger](/settings).</value>
     <data name="SignInSwitchOneTap" xml:space="preserve">
         <value>Knap med ét tryk</value>
     </data>
+    <data name="SignInSwitchStep" xml:space="preserve">
+        <value>Trin</value>
+    </data>
+    <data name="SignInStepForm" xml:space="preserve">
+        <value>Første formular</value>
+    </data>
+    <data name="SignInStepEmailCode" xml:space="preserve">
+        <value>Kode på e-mail</value>
+    </data>
+    <data name="SignInStepPhoneCode" xml:space="preserve">
+        <value>Kode på sms</value>
+    </data>
     <data name="SignInSwitchAnswer" xml:space="preserve">
         <value>Serveren svarer</value>
     </data>
