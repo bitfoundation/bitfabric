@@ -9,7 +9,7 @@ namespace Boilerplate.WorkbenchTests.Features.Boards;
 /// with a tooltip that says its time in the viewer's time zone, and each card on the section's own board shows its version
 /// and when it last changed.
 /// </summary>
-[TestClass, TestCategory("UITest")]
+[TestClass, TestCategory("UnitTest")]
 public class BoardVersionsTests
 {
     private static IRenderedComponent<CascadingValue<WorkbenchBoard>> Render(BunitContext ctx, WorkbenchBoard board, string language)

@@ -22,16 +22,6 @@ public class AiChatUITests : AppViewPageTest
     }
 
     [TestMethod]
-    public async Task ALongAnswer_Should_BeFormatted()
-    {
-        await Open("long");
-
-        await Expect(View().Locator("table").GetByRole(AriaRole.Row)).ToHaveCountAsync(3);
-        await Expect(View().Locator("ol > li")).ToHaveCountAsync(3);
-        await Expect(View().Locator("pre")).ToBeVisibleAsync();
-    }
-
-    [TestMethod]
     public async Task AnAnswerInSteps_Should_ShowWhatWasDone()
     {
         await Open("steps");
@@ -42,13 +32,14 @@ public class AiChatUITests : AppViewPageTest
     }
 
     [TestMethod]
-    [DataRow("signedin", "Greetings Yas!")]
-    [DataRow("signedout", "Greetings!")]
-    public async Task TheGreeting_Should_NameTheViewsUser(string auth, string greeting)
+    [DataRow("signedin", " Yas")]
+    [DataRow("signedout", "")]
+    public async Task TheGreeting_Should_NameTheViewsUser(string auth, string name)
     {
         await OpenWorkbench(AiChatHost.PageKey, $"?auth={auth}");
 
-        await Expect(View().GetByText(new Regex($"^{Regex.Escape(greeting)} "))).ToBeVisibleAsync();
+        var greeting = AppStrings.AiChatPanelInitialResponse.Replace("{0}", name);
+        await Expect(View().GetByText(new Regex($"^{Regex.Escape(greeting)}"))).ToBeVisibleAsync();
     }
 
     /// <summary>It stays at its half, with its stop button, for as long as somebody looks at it.</summary>

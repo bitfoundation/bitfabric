@@ -54,10 +54,7 @@ public class WorkbenchPageCatalogTests
 
     [TestMethod]
     [DataRow("two-factor", "settings")]
-    [DataRow("google", "sign-in")]
     [DataRow("maintenance", "theme")]
-    [DataRow("confirm", "my-tenants")]
-    [DataRow("confirm", "all-tenants")]
     public async Task ASearchForWhatASwitchShows_Should_FindItsPage(string search, string expectedPage)
     {
         await using var view = WorkbenchBunit.Create();

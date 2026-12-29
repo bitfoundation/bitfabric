@@ -8,7 +8,7 @@ namespace Boilerplate.WorkbenchTests.Features.Shell;
 /// The Review tab, rendered in memory against a real review session. Each test reviews a page key of its own, so the
 /// comments it lists are only its own.
 /// </summary>
-[TestClass, TestCategory("UITest")]
+[TestClass, TestCategory("UnitTest")]
 public class ReviewPanelTests
 {
     private static readonly WorkbenchReviewAnchor anchor = new("main .card button", "BitButton", "Save", 0.5, 0.5);
@@ -143,7 +143,7 @@ public class ReviewPanelTests
         Assert.AreEqual("Make it blue", cut.Find($"textarea[aria-label='{WorkbenchStrings.NewComment}']").GetAttribute("value"));
     }
 
-    [TestMethod]
+    [TestMethod, DoNotParallelize]
     public async Task AReplyWrittenWhileTheInviteWasTakenBack_Should_BeKeptAndSaySo()
     {
         await using var ctx = WorkbenchBunit.Create(isLocal: false, isInvited: true);

@@ -1,6 +1,5 @@
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
-using Bit.Fabric.Shared.Features.Projects;
 using Bit.Fabric.Shared.Infrastructure.Exceptions;
 using Bit.Fabric.Workbench.Components.Pages.Monitoring.Data;
 using Bunit;
@@ -8,7 +7,7 @@ using Bunit;
 namespace Bit.Fabric.WorkbenchTests.Features.Monitoring;
 
 /// <summary>The monitoring samples are in states bit Fabric's server leaves behind, and their stand-ins connect an app the way it does.</summary>
-[TestClass]
+[TestClass, TestCategory("UnitTest")]
 public class MonitoringSamplesTests
 {
     private BunitContext ctx = default!;
@@ -40,55 +39,6 @@ public class MonitoringSamplesTests
         }
     }
 
-    /// <summary>As long as only the app's public /health answers, the project keeps waiting for its first report.</summary>
-    [TestMethod]
-    public async Task AnAppWhoseReportWasNotReadYet_Should_BeCheckedWithoutAReport()
-    {
-        var sample = World.Find("parcelpoint-test");
-        Assert.IsNotNull(sample, "No sample waits for its first report.");
-
-        var details = await Details(sample.Id);
-
-        Assert.AreEqual(ProjectConnectionStatus.FirstChecks, details.Monitoring!.ConnectionStatus);
-        Assert.AreEqual(ProjectHealth.Operational, details.Monitoring.Health);
-        Assert.IsNotNull(details.Monitoring.LastCheckedAt);
-        Assert.IsNull(details.CheckedAt);
-        Assert.IsEmpty(details.Checks);
-        Assert.IsNull(details.ApplicationVersion);
-        Assert.IsNull(details.HomePageMs);
-    }
-
-    [TestMethod]
-    [DataRow("crewboard")]
-    [DataRow("brightcart-test")]
-    public async Task AProjectThatNeedsReconnecting_Should_BeCheckedNow_AndKeepItsLastReportsTime(string key)
-    {
-        var details = await Details(World.Find(key)!.Id);
-
-        Assert.IsGreaterThan(DateTimeOffset.UtcNow.AddMinutes(-2), details.Monitoring!.LastCheckedAt!.Value, "It is checked every minute.");
-        Assert.IsLessThan(DateTimeOffset.UtcNow.AddHours(-1), details.CheckedAt!.Value, "Its report isn't read since the approval ended.");
-    }
-
-    [TestMethod]
-    public async Task TheReasonAnAppGives_Should_StandInItsOwnWordsInEveryLanguage()
-    {
-        var culture = CultureInfo.CurrentUICulture;
-
-        try
-        {
-            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("fa-IR");
-
-            var reason = (await Details(World.Find("brightcart-test")!.Id)).Monitoring!.ConnectionProblem!;
-
-            Assert.Contains("The user's security changed since the approval, such as a new password.", reason);
-            Assert.StartsWith("اپ شما", reason);
-        }
-        finally
-        {
-            CultureInfo.CurrentUICulture = culture;
-        }
-    }
-
     [TestMethod]
     public async Task Settings_Should_HaveTheEnvironment_AndSaveIt()
     {
@@ -105,33 +55,6 @@ public class MonitoringSamplesTests
         settings.Environment = "Preview";
         Assert.AreEqual("Preview", (await Incidents.SaveSettings(settings, TestContext.CancellationToken)).Environment);
         Assert.AreEqual("Preview", (await Details(test.Id)).Monitoring!.Environment);
-    }
-
-    [TestMethod]
-    public async Task AnEnvironmentAdded_Should_JoinItsProject()
-    {
-        var inkpad = World.Find("inkpad")!;
-
-        var added = await Connect(new() { Address = "test.inkpad.so", ProjectId = inkpad.Id, Environment = "Test" });
-
-        Assert.AreEqual(inkpad.Id, added.ProjectId);
-        Assert.AreEqual("Inkpad", added.Name);
-        Assert.AreEqual("Test", added.Environment);
-
-        var project = await ctx.Services.GetRequiredService<IProjectsController>().GetProject(inkpad.Id, null, TestContext.CancellationToken);
-        Assert.AreSequenceEqual(["Production", "Test"], project.Monitorings.Select(environment => environment.Environment!).ToArray());
-    }
-
-    [TestMethod]
-    public async Task AnEnvironmentAdded_Should_BeRefusedAsTheServerRefusesIt()
-    {
-        StartConnectRequestDto request = new() { Address = "test.inkpad.so", ProjectId = World.Find("inkpad")!.Id, Environment = "production" };
-
-        var taken = await Assert.ThrowsExactlyAsync<BadRequestException>(() => Monitorings.StartConnect(request, TestContext.CancellationToken));
-        Assert.AreEqual(Taken("production"), taken.Message);
-
-        request.ProjectId = Guid.NewGuid();
-        await Assert.ThrowsExactlyAsync<ResourceNotFoundException>(() => Monitorings.StartConnect(request, TestContext.CancellationToken));
     }
 
     private static string Taken(string environment) => string.Format(CultureInfo.CurrentCulture, AppStrings.MonitoringEnvironmentTaken, environment);

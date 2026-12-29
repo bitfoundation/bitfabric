@@ -53,6 +53,8 @@ public class ConsentTests
         async Task AssertFollowed(bool followed, string answer)
         {
             await Flush();
+            if (followed is false)
+                await page.WaitForTimeoutAsync(3_000);
             sent.Clear();
 
             foreach (var path in new[] { "/terms", "/privacy" })
@@ -62,18 +64,27 @@ public class ConsentTests
             }
 
             await Flush();
+            if (followed is false)
+                await page.WaitForTimeoutAsync(3_000);
+
+            for (var i = 0; followed && i < 60 && (Sent("browser.page_view") && Sent("browser.user_interaction")) is false; i++)
+            {
+                await page.WaitForTimeoutAsync(500);
+                await Flush();
+            }
 
             var ids = await page.EvaluateAsync<string[]>("() => [['bit-belemetry-pseudo-id', localStorage], ['bit-belemetry-session', sessionStorage]].filter(([key, storage]) => storage.getItem(key) !== null).map(([key]) => key)");
-            Assert.AreEqual(followed, sent.Any(body => body.Contains("browser.page_view", StringComparison.Ordinal)), $"{answer}: page views");
-            Assert.AreEqual(followed, sent.Any(body => body.Contains("browser.user_interaction", StringComparison.Ordinal)), $"{answer}: clicks");
+            Assert.AreEqual(followed, Sent("browser.page_view"), $"{answer}: page views");
+            Assert.AreEqual(followed, Sent("browser.user_interaction"), $"{answer}: clicks");
             Assert.AreEqual(followed, ids.Length > 0, $"{answer}: ids in the browser: {string.Join(", ", ids)}");
         }
+
+        bool Sent(string name) => sent.Any(body => body.Contains(name, StringComparison.Ordinal));
 
         // The page's script keeps what it sends for a few seconds otherwise
         async Task Flush()
         {
             await page.EvaluateAsync("() => window.BitBelemetry?.flush?.()");
-            await page.WaitForTimeoutAsync(3_000);
         }
     }
 }
