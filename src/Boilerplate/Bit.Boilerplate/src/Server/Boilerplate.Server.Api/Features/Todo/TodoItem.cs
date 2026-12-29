@@ -9,6 +9,7 @@ public partial class TodoItem
     public string? Title { get; set; }
     public bool IsDone { get; set; }
     public DateTimeOffset? UpdatedAt { get; set; }
+    public long Version { get; set; }
 
     //#if (offlineDb == true)
     public List<TodoItemPhoto> Photos { get; set; } = [];

@@ -509,6 +509,7 @@ public partial class _20261116101143_Initial : Migration
                 Title = table.Column<string>(type: "TEXT", nullable: false),
                 IsDone = table.Column<bool>(type: "INTEGER", nullable: false),
                 UpdatedAt = table.Column<long>(type: "INTEGER", nullable: true),
+                Version = table.Column<long>(type: "INTEGER", nullable: false),
                 UserId = table.Column<Guid>(type: "TEXT", nullable: false)
             },
             constraints: table =>

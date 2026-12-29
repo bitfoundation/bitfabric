@@ -32,6 +32,29 @@ public class ATodoItemStaysItsOwnersTests
         Assert.AreEqual("Mine", (await ownersItems.Get(item.Id!, cancellationToken)).Title);
     }
 
+    /// <summary>A copy of the item opened before another tab or device changed it is refused, so the newer change stays.</summary>
+    [TestMethod]
+    public async Task AnOlderCopy_Should_NotReplaceANewerChange()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var items = await SignInWithTodos(server, client, cancellationToken);
+
+        var opened = await items.Create(new() { Id = Guid.CreateVersion7().ToString(), Title = "Call the bank" }, cancellationToken);
+
+        var renamed = await items.Update(new() { Id = opened.Id, Title = "Call the bank at 9", Version = opened.Version }, cancellationToken);
+        await Assert.ThrowsExactlyAsync<ConflictException>(() => items.Update(new() { Id = opened.Id, Title = "Call the bank", IsDone = true, Version = opened.Version }, cancellationToken));
+
+        Assert.AreEqual("Call the bank at 9", (await items.Get(opened.Id!, cancellationToken)).Title);
+
+        var done = await items.Update(new() { Id = opened.Id, Title = renamed.Title, IsDone = true, Version = renamed.Version }, cancellationToken);
+        Assert.IsTrue(done.IsDone);
+    }
+
     private static async Task<ITodoItemController> SignInWithTodos(AppTestServer server, AppClient client, CancellationToken cancellationToken)
     {
         var user = await TestUser.Create(server, cancellationToken);
