@@ -30,9 +30,6 @@ public static class BlazorModesTourFacts
                 "`theme-color` colors the browser's bar and an installed app's title bar, in light and dark; `bit-theme-color-meta` keeps it on the live background as the theme or the accent color changes.",
                 "The icon, the Apple touch icon and `manifest.json` make the app installable (stop 4).",
                 "bit BlazorUI's stylesheets, then the theme's own where it has one, then the app's `app.css`.",
-                //#if (captcha == "reCaptcha")
-                "`preconnect` to `www.google.com` and `www.gstatic.com` opens reCAPTCHA's connections before it's needed.",
-                //#endif
                 //#if (signalR == true)
                 "bit BlazorUI AI's stylesheet and script, for the AI chat.",
                 //#endif
