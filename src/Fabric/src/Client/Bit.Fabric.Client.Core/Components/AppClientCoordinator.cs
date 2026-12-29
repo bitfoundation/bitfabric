@@ -76,6 +76,7 @@ public partial class AppClientCoordinator : AppComponentBase
 
             if (AppPlatform.IsBlazorHybrid is false)
             {
+                await JSRuntime.InvokeVoidAsync("App.prefetchNextVisit");
                 var userAgentData = await userAgent.Extract();
                 TelemetryContext.Platform = string.Join(' ', [userAgentData.Manufacturer, userAgentData.OsName, userAgentData.Name, "browser"]);
                 await cultureService.PersistCurrentCulture();

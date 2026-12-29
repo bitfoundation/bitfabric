@@ -9,7 +9,7 @@ namespace Boilerplate.Tests.Features.ServerWeb;
 
 /// <summary>
 /// Blazor Auto runs a first visit on a circuit and downloads the WebAssembly app meanwhile, all but the files only starting
-/// WebAssembly fetches. The page prefetches those (See App.razor) under the ?v= the service worker asks for them with, its
+/// WebAssembly fetches. Once it works, the page prefetches those (See App.razor) under the ?v= the service worker asks for them with, its
 /// content hash, so the next visit, on WebAssembly, finds every file of the runtime in the browser's cache. The server runs
 /// as Production, whose cache headers let the browser keep them: Firefox cancels a prefetch of Development's no-cache files.
 /// </summary>
@@ -46,7 +46,9 @@ public class AutoFirstVisitFetchesTheRuntimeTheNextVisitNeedsTests : AppPageTest
                 circuits.Add(visit);
         };
 
-        await Page.GotoAsync(url.ToString());
+        var html = await (await Page.GotoAsync(url.ToString()))!.TextAsync();
+        Assert.DoesNotContain("rel=\"prefetch\"", Regex.Replace(html, "<template.*?</template>", "", RegexOptions.Singleline), "The links stand idle in a template until the page's buttons work.");
+        await Page.WaitForFunctionAsync("() => document.querySelector('link[rel=prefetch]') !== null");
         var prefetched = await Page.EvaluateAsync<string[]>("() => [...document.querySelectorAll('link[rel=prefetch]')].map(l => l.getAttribute('href'))");
         Assert.IsNotEmpty(prefetched, "The page prefetches the files only starting WebAssembly fetches.");
         // Blazor keeps the hash of the WebAssembly app it downloaded under keys starting with blazor-resource-hash, which tell the next visit to start WebAssembly.
