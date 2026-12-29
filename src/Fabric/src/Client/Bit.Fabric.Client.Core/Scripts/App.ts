@@ -8,6 +8,7 @@ export class App {
 
     public static registerJsBridge(dotnetObj: DotNetObject, hasAndroidAppWebOtp: boolean, hasAndroidAppPhoneNumberHint: boolean) {
         App.jsBridgeObj = dotnetObj;
+        document.getElementById('app-starting')?.remove(); // The page answers now (See AppStartIndicator.razor).
 
         if (hasAndroidAppWebOtp) {
             AndroidAppWebOtp.provide(dotnetObj);

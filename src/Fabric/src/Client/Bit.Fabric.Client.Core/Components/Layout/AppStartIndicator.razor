@@ -1,0 +1,22 @@
+@* What a visitor reads until the app behind a page answers, and with a Reload instead when it can't start: the page the
+   server drew looks ready long before that. Rendered statically by the host page ahead of its scripts, so it hears of one
+   that doesn't arrive. App.ts takes it away once the app runs. *@
+<div id="app-starting" class="app-starting" role="status" data-nosnippet>
+    <BitText Typography="BitTypography.Subtitle2" Element="span" Class="when-starting">@localizer[nameof(AppStrings.GettingPageReady)]</BitText>
+    <BitText Typography="BitTypography.Subtitle2" Element="span" Class="when-failed">@localizer[nameof(AppStrings.SomethingWentWrong)]</BitText>
+    <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" Class="when-failed">@localizer[nameof(AppStrings.ReconnectReload)]</BitButton>
+</div>
+<script>
+    // [mirror] keep in sync with: src/Client/Bit.Fabric.Client.Web/wwwroot/index.html
+    {
+        const card = document.getElementById('app-starting');
+        // One of the page's own scripts, or a file of .NET, didn't arrive.
+        const listen = e => {
+            const isOwnScript = e.target.tagName === 'SCRIPT' && e.target.src.startsWith(document.baseURI);
+            if (isOwnScript || e.reason?.stack?.includes('/_framework/')) card.classList.add('failed');
+        };
+        addEventListener('error', listen, true);
+        addEventListener('unhandledrejection', listen);
+        card.querySelector('button').onclick = () => location.reload();
+    }
+</script>
