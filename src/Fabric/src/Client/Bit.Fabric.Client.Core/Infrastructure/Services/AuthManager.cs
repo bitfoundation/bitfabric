@@ -103,7 +103,7 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
         await StoreTokens(response, rememberMe);
     }
 
-    public async Task StoreTokens(TokenResponseDto response, bool? rememberMe = null)
+    public async Task StoreTokens(TokenResponseDto response, bool? rememberMe = null, bool softRestartOnSwitch = false)
     {
         // A response without an access token means the sign-in did not complete - typically a two-factor challenge.
         // ConfirmEmail / ConfirmPhone can answer with one: register with both an e-mail and a phone, confirm one of
@@ -118,7 +118,7 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
 
         await WriteActiveTokens(response.AccessToken, response.RefreshToken, rememberMe is true);
 
-        await NotifyActiveAccountChanged(softRestartOnSwitch: false);
+        await NotifyActiveAccountChanged(softRestartOnSwitch);
     }
 
     public Task SignOut(CancellationToken cancellationToken) => SignOut(activateNextAccount: true, cancellationToken);

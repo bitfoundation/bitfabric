@@ -230,12 +230,7 @@ public partial class AppMenu
         CloseMenu(); // A switch that fails leaves the menu closed rather than sitting on the tenant panel behind the error.
 
         // Switching calls the refresh token api that stores the new tenant id in the token's claims (See IdentityController.Refresh).
-        if (await AuthManager.SwitchTenant(newTenantId, CurrentCancellationToken))
-        {
-            // Rebuilds everything the previous tenant's data reached: the current page, the tenant shown on
-            // this menu's button, this menu itself.
-            PubSubService.Publish(ClientAppMessages.SOFT_RESTART);
-        }
+        await AuthManager.SwitchTenant(newTenantId, CurrentCancellationToken);
     }
 
     private async Task ToggleTheme()
