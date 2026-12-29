@@ -100,7 +100,7 @@ public class DeviceAccountsApiTests
             Assert.IsFalse(await authManager.HasPin(), "The PIN belongs to the account that set it.");
             Assert.DoesNotContain(refreshToken!, await StoredSessions(storage));
             //#if (notification == true)
-            Assert.Contains(sessionId, await authManager.GetDeviceSessionIds(), "Pushes for the account behind the PIN must still reach this device.");
+            Assert.DoesNotContain(sessionId, await authManager.GetDeviceSessionIds(), "A code pushed for the account behind the PIN would open it on this device.");
             //#endif
 
             Assert.IsFalse(await authManager.SwitchAccount(userId));
@@ -118,6 +118,9 @@ public class DeviceAccountsApiTests
             Assert.AreEqual(sessionId, (await CurrentUser(device)).GetSessionId());
             Assert.AreEqual(userId, (await device.GetController<IUserController>().GetCurrentUser(cancellationToken)).Id);
             Assert.IsTrue(await authManager.HasPin());
+            //#if (notification == true)
+            Assert.Contains(sessionId, await authManager.GetDeviceSessionIds());
+            //#endif
 
             // Locking leaves no account active, the session alive, and the tokens out of storage's reach.
             await authManager.Lock();
@@ -152,6 +155,19 @@ public class DeviceAccountsApiTests
             Assert.IsFalse(await authManager.SwitchAccount(userId, WrongPin));
             Assert.IsEmpty(await OtherAccountIds(device));
             Assert.IsFalse(await authManager.SwitchAccount(userId, Pin));
+        }
+
+        // A renewal that starts just as she locks her account doesn't open the other one on the device.
+        await using (var device = server.CreateAppClient())
+        {
+            await TestAccountUtils.CreateAndSignIn(device, cancellationToken);
+            await TestAccountUtils.CreateAndAddAccount(device, cancellationToken);
+            await device.AuthManager.SetPin(Pin);
+            await device.AuthManager.Lock();
+
+            Assert.IsNull(await device.AuthManager.RefreshToken(requestedBy: nameof(DeviceAccounts)));
+            Assert.IsFalse((await CurrentUser(device)).IsAuthenticated());
+            Assert.HasCount(2, await OtherAccountIds(device));
         }
     }
 

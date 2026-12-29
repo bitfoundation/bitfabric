@@ -159,6 +159,13 @@ public partial class UserController : AppControllerBase, IUserController
         Response.Cookies.Append("access_token", accessToken, cookieOptions);
     }
 
+    /// <summary>For a browser nobody is signed in to any more, such as after a lock. The session goes on.</summary>
+    [HttpPost, AllowAnonymous]
+    public async Task DeleteAccessTokenCookie(CancellationToken cancellationToken)
+    {
+        Response.Cookies.Delete("access_token", BuildAccessTokenCookieOptions());
+    }
+
     [HttpPut]
     public async Task<UserDto> Update(EditUserRequestDto userDto, CancellationToken cancellationToken)
     {

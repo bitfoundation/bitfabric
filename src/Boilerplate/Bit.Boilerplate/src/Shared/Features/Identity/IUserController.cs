@@ -23,6 +23,9 @@ public interface IUserController : IAppController
     [HttpPost]
     Task UpdateSession(UpdateUserSessionRequestDto request, CancellationToken cancellationToken);
 
+    [HttpPost]
+    Task DeleteAccessTokenCookie(CancellationToken cancellationToken);
+
     [HttpPut]
     Task<UserDto> Update(EditUserRequestDto userDto, CancellationToken cancellationToken);
 

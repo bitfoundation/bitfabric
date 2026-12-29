@@ -36,7 +36,7 @@ public partial class AuthManager
     //#if (notification == true)
     public async Task<Guid[]> GetDeviceSessionIds()
     {
-        var sessionIds = (await GetOtherUserSessions()).Select(userSession => userSession.SessionId).Append(GetSessionId(await tokenProvider.GetAccessToken()));
+        var sessionIds = (await GetOtherUserSessions()).Where(userSession => userSession.HasPin is false).Select(userSession => userSession.SessionId).Append(GetSessionId(await tokenProvider.GetAccessToken()));
 
         return [.. sessionIds.OfType<Guid>()];
     }

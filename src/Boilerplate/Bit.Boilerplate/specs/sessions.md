@@ -71,7 +71,7 @@ Where a user is signed in, and how much each of those places may do. Every sign-
   - Acceptance: online and allowed to notify, a trusted phone gets the code a laptop asks for, and the answer says so; the session kept from before two-factor, opened with a mailed code, never gets it; muted or offline, the phone isn't named.
 <!--#endif-->
 - **Two-factor sessions** (`TFA_ENABLED`) are the ones that signed in with the second factor, and stay so across refreshes; turning two-factor on doesn't make the current session one. Paired with a feature, it keeps a long-held capability, like an OAuth grant to `/dev-mcp`, from users without two-factor (`connected-apps.md`); giving that grant takes elevated access too.
-- **Pages render on the server for the signed-in user** from a cookie that script on the page can't read. Signing out removes it, so the next person at the computer gets no pages rendered for the previous one.
+- **Pages render on the server for the signed-in user** from a cookie that script on the page can't read. Signing out, locking the account with a PIN (`sign-in.md`) and ending the session from another device remove it, so the next person at the computer gets no pages rendered for the previous one.
 - **Sessions not used** within `Identity:RefreshTokenExpiration` are deleted by a daily job; an app's OAuth grant follows `OAuth:RefreshTokenExpiration` instead (`connected-apps.md`).
 
 ## Decisions
