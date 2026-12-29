@@ -68,7 +68,7 @@ public static class ErrorHandlingTourFacts
             new GuideList(
                 "`type` is the exception's class, in full, and `key` its resx key. An unknown exception comes back as `UnknownException`, which is unknown on the client too, its `title` the generic line, or the whole exception in Development.",
                 "`traceId` is ASP.NET Core's id for the request (`HttpContext.TraceIdentifier`), not an OpenTelemetry trace id. It's the same as `Request-Id`, and it's what finds the server's log entry for this error.",
-                "A `ResourceValidationException` adds `payload`, the messages for each field.",
+                "A `ResourceValidationException` adds `payload`, the messages for each field. On the client they are its `Message` too, so a page that has no form shows them as it shows any other error.",
                 "Extra members, here `TryAgainIn`, come from `WithExtensionData` (next stop). They sit at the top level, not in an `extensions` object: a client in another language reads `body.traceId`, not `body.extensions.traceId`."),
             new GuideText("On the client, `ExceptionDelegatingHandler` reads that body and throws the same exception type again, with the translated message, the `Key`, and the extra members and the request's id in its `Data`. The client's log entry for it carries that `RequestId` too, which ties it to the server's. So the client catches what the server threw:"),
             new GuideCode(ErrorHandlingFacts.CatchByType),

@@ -141,6 +141,22 @@ public class ApiErrorsReachTheUserReadableTests
         Assert.AreEqual(nameof(ResourceValidationException), ((ResourceValidationException)validationOnTheClient).Key,
             "The key reads like the localized title, so code that checks it works in English only.");
 
+        validationOnTheClient = new AppProblemDetails
+        {
+            Type = typeof(ResourceValidationException).FullName,
+            Key = nameof(ResourceValidationException),
+            Title = "Request data is not valid",
+            Status = 400,
+            Payload = new()
+            {
+                Details = [new() { Errors = [new() { Message = "Passwords must be at least 12 characters." }, new() { Message = "Passwords must have a digit." }] }]
+            }
+        };
+
+        Assert.AreEqual("Passwords must be at least 12 characters. Passwords must have a digit.", validationOnTheClient.Message,
+            "The user reads the general title, not what to correct.");
+        Assert.AreEqual(nameof(ResourceValidationException), ((ResourceValidationException)validationOnTheClient).Key);
+
         // The handler reports the error with the caller's own data; a key it also sets must not make the handler itself throw
         // and replace the user's error with an unrelated one.
         ITelemetryContext telemetryContext = new AppTelemetryContext { PageUrl = "https://localhost/products", UserId = Guid.CreateVersion7() };
