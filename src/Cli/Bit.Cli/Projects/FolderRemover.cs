@@ -19,8 +19,8 @@ public static class FolderRemover
         return (deletion.Failures, deletion.OnlyEmptyFoldersLeft);
     }
 
-    /// <summary>Deletes the folder, and stops where it got to once the deadline is over.</summary>
-    public static FolderDeletion Delete(string folder, Deadline? deadline)
+    /// <summary>Deletes the folder, and stops where it got to once the deadline is over or it's canceled.</summary>
+    public static FolderDeletion Delete(string folder, Deadline? deadline, CancellationToken cancellationToken = default)
     {
         var failures = new List<PathFailure>();
         var root = new DirectoryInfo(folder);
@@ -33,7 +33,7 @@ public static class FolderRemover
         }
         else
         {
-            DeleteTree(root, failures, deadline, ref unfinished, ref bytes);
+            DeleteTree(root, failures, deadline, ref unfinished, ref bytes, cancellationToken);
         }
 
         if (Directory.Exists(folder) is false)
@@ -45,7 +45,7 @@ public static class FolderRemover
         return HasFiles(folder) || failures.Any(failure => failure.Cause is FailureCause.NoRights) ? new(failures, false, false) { Bytes = bytes } : new([], true, false) { Bytes = bytes };
     }
 
-    private static void DeleteTree(DirectoryInfo folder, List<PathFailure> failures, Deadline? deadline, ref bool unfinished, ref long bytes)
+    private static void DeleteTree(DirectoryInfo folder, List<PathFailure> failures, Deadline? deadline, ref bool unfinished, ref long bytes, CancellationToken cancellationToken)
     {
         var before = failures.Count;
         List<FileSystemInfo> entries;
@@ -63,6 +63,8 @@ public static class FolderRemover
 
         foreach (var entry in entries)
         {
+            cancellationToken.ThrowIfCancellationRequested();
+
             if (unfinished || deadline?.IsOver is true)
             {
                 unfinished = true;
@@ -71,7 +73,7 @@ public static class FolderRemover
 
             if (entry is DirectoryInfo directory && directory.Attributes.HasFlag(FileAttributes.ReparsePoint) is false)
             {
-                DeleteTree(directory, failures, deadline, ref unfinished, ref bytes);
+                DeleteTree(directory, failures, deadline, ref unfinished, ref bytes, cancellationToken);
             }
             else
             {
@@ -142,7 +144,8 @@ public static class FolderRemover
         }
     }
 
-    private static bool HasFiles(string folder)
+    /// <summary>Whether a file is left in the folder, or may be, where the account can't look.</summary>
+    public static bool HasFiles(string folder)
     {
         try
         {

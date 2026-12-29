@@ -10,6 +10,10 @@ public partial class CategoryDto
     [MaxLength(64, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
     public string? Name { get; set; }
 
+    /// <summary>Only for the server's <c>$filter</c>: the column of the same name, or the same text where no database fills it.</summary>
+    [JsonIgnore]
+    public string? SearchText { get => field ?? Name?.ToSearchText(); set; }
+
     [Display(Name = nameof(AppStrings.Color))]
     [MaxLength(16, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
     public string? Color { get; set; } = "#FFFFFF";

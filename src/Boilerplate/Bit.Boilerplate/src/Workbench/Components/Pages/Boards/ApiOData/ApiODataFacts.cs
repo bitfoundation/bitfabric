@@ -349,7 +349,7 @@ public static class ApiODataFacts
 
             var filter = string.Join(" and ", req.Filters
                 .Where(f => string.IsNullOrWhiteSpace(f.Value?.ToString()) is false)
-                .Select(f => $"contains(tolower({f.ColumnId}),'{f.Value!.ToString()!.ToLower().Replace("'", "''")}')"));
+                .Select(f => $"contains({(f.ColumnId is nameof(ProductDto.CategoryName) ? nameof(ProductDto.CategorySearchText) : nameof(ProductDto.SearchText))},'{f.Value!.ToString()!.ToSearchText().Replace("'", "''")}')"));
             if (string.IsNullOrWhiteSpace(filter) is false)
             {
                 query.Filter = filter;
@@ -674,14 +674,12 @@ public static class ApiODataFacts
 
             if (string.IsNullOrWhiteSpace(search) is false)
             {
-                var text = search.Trim().ToLowerInvariant().Replace("'", "''");
-                query.Filter = string.Join(" or ", new[] { nameof(UserDto.FullName), nameof(UserDto.Email), nameof(UserDto.PhoneNumber), nameof(UserDto.UserName) }
-                                                       .Select(field => $"contains(tolower({field}),'{text}')"));
+                query.Filter = $"contains({nameof(UserDto.SearchText)},'{search.Trim().ToSearchText().Replace("'", "''")}')";
             }
 
             return query.ToString()!;
         }
-        """, [5, 6, 7, 13]);
+        """, [5, 6, 7, 12]);
 
     public static readonly GuidePart[] ClientParts =
     [
@@ -689,7 +687,7 @@ public static class ApiODataFacts
         new GuideCode(ClientQuery),
         new GuideList(
             "`StartIndex` and `Count` become `$skip` and `$top`; `Id` last in `$orderby` keeps users who tie on the name in one order.",
-            "The search text becomes one `$filter` that looks for it in each field, joined with `or`, so the server searches every user, not only the ones shown.",
+            "The search text becomes one `$filter` on `SearchText`, which holds the user's names, email and phone number without accents or capitals, so the server searches every user, not only the ones shown.",
             "The answer is a `PagedResponse`: its `Items` fill the rows and its `TotalCount` sizes the whole list, so the End key reaches the last user without loading the ones between.")
     ];
     //#endif

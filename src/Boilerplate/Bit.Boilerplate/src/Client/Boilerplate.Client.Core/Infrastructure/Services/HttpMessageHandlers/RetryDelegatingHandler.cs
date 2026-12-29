@@ -41,6 +41,10 @@ public partial class RetryDelegatingHandler(HttpMessageHandler handler)
                 if (exp is KnownException and not TransientException)
                     throw;
 
+                // It timed out (See ExceptionDelegatingHandler), and HttpClient's own limit leaves no time for another try.
+                if (exp is TransientException { InnerException: null })
+                    throw;
+
                 // Captured rather than stored, because `throw lastExp` at the end would reset the stack trace to that
                 // line - discarding where the failure actually came from, on the one path whose whole purpose is to
                 // report an unrecoverable network failure. The retry loop is disabled in Development, so the mangled

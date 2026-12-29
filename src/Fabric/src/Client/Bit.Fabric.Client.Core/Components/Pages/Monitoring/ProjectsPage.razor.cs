@@ -107,11 +107,7 @@ public partial class ProjectsPage
         {
             var team = await tenantController.Create(new() { Name = TeamSlug(teamName), Title = teamName.Trim() }, CurrentCancellationToken);
 
-            if (await AuthManager.SwitchTenant(team.Id, CurrentCancellationToken))
-            {
-                // A soft restart, so everything tenant-scoped is rebuilt in the new team, this page included.
-                PubSubService.Publish(ClientAppMessages.SOFT_RESTART);
-            }
+            await AuthManager.SwitchTenant(team.Id, CurrentCancellationToken);
         }
         finally
         {

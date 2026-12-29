@@ -55,7 +55,7 @@ public partial class ProductController : AppControllerBase, IProductController
         /*
         //#endif
         return await DbContext.Products
-            .Where(p => EF.Functions.Like(p.Name!, $"%{searchQuery}%"))
+            .Where(p => p.SearchText.Contains(searchQuery.ToSearchText()))
             .Project()
             .ToPagedResponse(odataQuery, cancellationToken);
         //#if (IsInsideProjectTemplate == true)
@@ -204,7 +204,7 @@ public partial class ProductController : AppControllerBase, IProductController
 
         review.Status = status;
 
-        await DbContext.PurgeProductCacheOnceSaved([review.Product.ShortId], cancellationToken);
+        await DbContext.PurgeProductCacheOnceSaved([review.Product.ShortId], cancellationToken, isRating: true);
 
         await DbContext.SaveChangesAsync(cancellationToken);
 
@@ -221,7 +221,7 @@ public partial class ProductController : AppControllerBase, IProductController
         var shortId = await DbContext.Products.Where(p => p.Id == id).Select(p => (int?)p.ShortId).FirstOrDefaultAsync(cancellationToken)
             ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.ProductCouldNotBeFound)]);
 
-        await responseCacheService.PurgeCacheTags(ProductCache.CreateTags(shortId));
+        await responseCacheService.PurgeCacheTags(ProductCache.CreateTags([shortId]));
     }
 
     /// <summary>

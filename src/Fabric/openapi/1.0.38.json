@@ -4234,6 +4234,24 @@
         ]
       }
     },
+    "/api/v1/User/RevokeOtherSessions": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "summary": "The user's own button in Settings, and every change that renews their security stamp, after which this session ends at\r\nits next refresh. An app connected over OAuth keeps its own rules.",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/api/v1/User/UpdateSession": {
       "post": {
         "tags": [
@@ -12770,7 +12788,7 @@
               "null",
               "string"
             ],
-            "description": "The id of the tenant the user is trying to switch into.\r\nIf it has a value and the user has such an active tenant, then that id will be stored as the string AppClaimTypes.TENANT_ID claim,\r\notherwise the user gets kicked out. When it's null, the tenant id of the passed refresh token remains unchanged.",
+            "description": "The id of the tenant the user is trying to switch into.\r\nIf it has a value and the user has such an active tenant, then that id will be stored as the string AppClaimTypes.TENANT_ID claim,\r\notherwise the switch is refused and the session stays as it is. When it's null, the tenant id of the passed refresh token remains unchanged.",
             "format": "uuid"
           }
         }

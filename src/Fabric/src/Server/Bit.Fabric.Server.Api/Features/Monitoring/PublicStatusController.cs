@@ -21,7 +21,7 @@ namespace Bit.Fabric.Server.Api.Features.Monitoring;
 /// is wrong.
 /// </summary>
 [ApiVersion(1)]
-[ApiController, Route("api/v{v:apiVersion}/[controller]/[action]"), AllowAnonymous, EnableCors(CorsPolicy)]
+[ApiController, Route("api/v{v:apiVersion}/[controller]/[action]"), AllowAnonymous, EnableCors(CorsPolicy), RequestSizeLimit(16 * 1024)]
 public partial class PublicStatusController : AppControllerBase, IPublicStatusController
 {
     public const string CorsPolicy = "PublicStatus";

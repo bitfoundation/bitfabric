@@ -1,6 +1,7 @@
 //+:cnd:noEmit
 using System.Text.Json.Nodes;
 using Boilerplate.Server.Api.Features.Products;
+using Boilerplate.Shared.Features.Products;
 //#if (multitenant == true)
 using Boilerplate.Server.Api.Features.Tenants;
 //#endif
@@ -18,7 +19,8 @@ public class ProductListAnswersODataQueriesTests
     /// <c>contains</c> and ordering translate their own way; and a malformed query is the caller's 400, never a 500 or a
     /// filter silently ignored. The values queried for come from the catalogue itself, so it holds for any catalogue.
     /// </summary>
-    [TestMethod]
+    // DoNotParallelize: other tests add products to this store meanwhile, in the same database.
+    [TestMethod, DoNotParallelize]
     public async Task ProductListAnswersODataQueries()
     {
         await using var server = new AppTestServer();
@@ -71,6 +73,47 @@ public class ProductListAnswersODataQueriesTests
         using var httpClient = server.CreateRawHttpClient();
         using var malformed = await httpClient.GetAsync($"api/v1/ProductView/Get?$filter=NoSuchProperty eq 1&v={Guid.NewGuid():N}", TestContext.CancellationToken);
         Assert.AreEqual(HttpStatusCode.BadRequest, malformed.StatusCode, "A filter on a property that doesn't exist isn't refused as the caller's mistake.");
+    }
+
+    /// <summary>What the shop's search box asks finds a product by its name or its category's, however they are typed.</summary>
+    [TestMethod]
+    public async Task AProduct_Should_BeFound_HoweverItIsTyped()
+    {
+        await using var server = new AppTestServer();
+        await server.Build().Start(TestContext.CancellationToken);
+
+        var shortId = Random.Shared.Next(1_000_000, int.MaxValue);
+        var uniqueWord = $"{Guid.NewGuid():N}";
+
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+            await dbContext.Products.AddAsync(new()
+            {
+                ShortId = shortId,
+                Name = $"Café صندلي {uniqueWord}",
+                Price = 1,
+                Category = new()
+                {
+                    Name = $"Déco كتاب {uniqueWord}",
+                    //#if (multitenant == true)
+                    TenantId = TenantConfiguration.FallbackTenantId
+                    //#endif
+                },
+                //#if (multitenant == true)
+                TenantId = TenantConfiguration.FallbackTenantId
+                //#endif
+            }, TestContext.CancellationToken);
+            await dbContext.SaveChangesAsync(TestContext.CancellationToken);
+        }
+
+        foreach (var (field, typed) in new[] { (nameof(ProductDto.SearchText), "CAFE صندلی"), (nameof(ProductDto.CategorySearchText), "deco کتاب") })
+        {
+            var answered = await Query(server, $"$filter=contains({field},'{Literal($"{typed} {uniqueWord}".ToSearchText())}')");
+            Assert.AreEqual(shortId, ValueOf(Assert.ContainsSingle(answered), "shortId")!.GetValue<int>());
+            Assert.IsNull(ValueOf(answered[0], field), "The answer carries what only the filter needs.");
+        }
     }
 
     /// <summary>A query key of its own, so the answer is OData's rather than one a cache kept for the same url.</summary>

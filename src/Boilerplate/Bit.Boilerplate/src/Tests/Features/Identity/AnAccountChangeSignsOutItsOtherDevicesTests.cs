@@ -19,7 +19,8 @@ public enum AccountChange { NewPassword, PasswordReset, NewEmail, NewPhoneNumber
 /// <summary>
 /// A new password ends the account's other sessions at once: they leave its list, the apps open in them sign out, and later
 /// codes go to the devices still signed in. The same goes for a reset, a new email or phone number and each change of
-/// two-factor. The device the change is made on goes out at its next refresh.
+/// two-factor. The device the change is made on goes out at its next refresh. Signing out of all other devices in Settings
+/// ends the same sessions, and this device stays signed in.
 /// </summary>
 [TestClass]
 public class AnAccountChangeSignsOutItsOtherDevicesTests
@@ -115,6 +116,34 @@ public class AnAccountChangeSignsOutItsOtherDevicesTests
 
         await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => Refresh(ownDevice));
         Assert.IsEmpty(await SessionsOf(server, userId));
+    }
+
+    [TestMethod]
+    public async Task SigningOutOfAllOtherDevices_Should_KeepThisOne()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        await using var ownDevice = server.CreateAppClient();
+        var (email, userId) = await TestAccountUtils.CreateAndSignIn(ownDevice, cancellationToken);
+        await TestAccountUtils.SetPassword(server, userId, cancellationToken);
+
+        await using var firstDevice = server.CreateAppClient();
+        await using var secondDevice = server.CreateAppClient();
+        await firstDevice.AuthManager.SignIn(new() { Email = email, Password = TestAccountUtils.Password }, cancellationToken);
+        await secondDevice.AuthManager.SignIn(new() { Email = email, Password = TestAccountUtils.Password }, cancellationToken);
+
+        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => firstDevice.GetController<IUserController>().RevokeOtherSessions(cancellationToken), "A password alone signed the other devices out.");
+        Assert.HasCount(3, await SessionsOf(server, userId));
+
+        await ownDevice.GetController<IUserController>().RevokeOtherSessions(cancellationToken);
+
+        Assert.AreSequenceEqual(new[] { await SessionIdOf(ownDevice) }, await SessionsOf(server, userId));
+        Assert.AreEqual(userId, await WhoEndedASessionOf(server, userId));
+        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => Refresh(firstDevice));
+        Assert.IsNotNull((await Refresh(ownDevice)).AccessToken);
     }
 
     /// <summary>Returns the account's email after the change.</summary>

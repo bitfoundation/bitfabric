@@ -43,7 +43,6 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
         var entityToUpdate = await DbContext.Tenants.FindAsync([dto.Id], cancellationToken)
             ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.TenantCouldNotBeFound)]);
 
-        var wasActive = entityToUpdate.IsActive;
         var (previousName, previousDomain) = (entityToUpdate.Name, entityToUpdate.Domain);
 
         dto.Patch(entityToUpdate);
@@ -61,9 +60,9 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
 
         await responseCacheService.PurgeTenantResponses(entityToUpdate.Id, [previousName, entityToUpdate.Name], [previousDomain, entityToUpdate.Domain]);
 
-        if (wasActive && entityToUpdate.IsActive is false)
+        if (entityToUpdate.IsActive is false)
         {
-            await KickOutTenantUsers(entityToUpdate.Id, cancellationToken);
+            await KickOutTenantUsers(entityToUpdate.Id, CancellationToken.None); // The tenant is already saved as inactive.
         }
 
         return entityToUpdate.Map();

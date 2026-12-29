@@ -67,14 +67,23 @@ public class SignedOutDevicesLeaveTheHubTests
 
             pubSubService.Publish(SharedAppMessages.SESSION_REVOKED, JsonSerializer.SerializeToElement(sessionId));
 
-            var deadline = DateTimeOffset.UtcNow + TimeSpan.FromSeconds(15);
+            await WaitUntilSignedOut(storageService, cancellationToken);
+        }
 
-            while (await storageService.GetItem("refresh_token") is not null)
+        // ---- The device of a session that ended says so ----
+        await using (var client = server.CreateAppClient())
+        {
+            await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
+
+            var sessionId = IAuthTokenProvider.ParseAccessToken(await AccessToken(client), validateExpiry: false).GetSessionId();
+
+            await using (var scope = server.ApiApp.Services.CreateAsyncScope())
             {
-                Assert.IsLessThan(deadline, DateTimeOffset.UtcNow, "The revocation of this very session didn't sign it out.");
-
-                await Task.Delay(TimeSpan.FromMilliseconds(50), cancellationToken);
+                await scope.ServiceProvider.GetRequiredService<AppDbContext>().UserSessions.Where(session => session.Id == sessionId).ExecuteDeleteAsync(cancellationToken);
             }
+
+            Assert.AreEqual(AppStrings.SessionNoLongerValidMessage, await MessageOnceRevoked(client, sessionId, cancellationToken));
+            await WaitUntilSignedOut(client.Services.GetRequiredService<IStorageService>(), cancellationToken); // The message comes first.
         }
 
         // ---- A signed-out device's token connects to the hub no more, nor does an open connection switch to it ----
@@ -114,6 +123,44 @@ public class SignedOutDevicesLeaveTheHubTests
         await closed.Task.WaitAsync(TimeSpan.FromSeconds(30), cancellationToken);
 
         Assert.AreEqual(HubConnectionState.Disconnected, anonymousConnection.State, "An open connection switched to a signed-out session's token.");
+    }
+
+    private static async Task WaitUntilSignedOut(IStorageService storageService, CancellationToken cancellationToken)
+    {
+        var deadline = DateTimeOffset.UtcNow + TimeSpan.FromSeconds(15);
+
+        while (await storageService.GetItem("refresh_token") is not null)
+        {
+            Assert.IsLessThan(deadline, DateTimeOffset.UtcNow, "The revocation of this very session didn't sign it out.");
+
+            await Task.Delay(TimeSpan.FromMilliseconds(50), cancellationToken);
+        }
+    }
+
+    /// <summary>What the app on <paramref name="client"/> shows once it hears that its session ended.</summary>
+    internal static async Task<string> MessageOnceRevoked(AppClient client, Guid sessionId, CancellationToken cancellationToken)
+    {
+        var pubSubService = client.Services.GetRequiredService<PubSubService>();
+        var shown = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        Func<object?, Task> onSnack = payload =>
+        {
+            shown.TrySetResult((((string Title, string Body, Bit.BlazorUI.BitColor Color))payload!).Body);
+            return Task.CompletedTask;
+        };
+        var unsubscribe = pubSubService.Subscribe(ClientAppMessages.SHOW_SNACK, onSnack);
+
+        try
+        {
+            pubSubService.Publish(SharedAppMessages.SESSION_REVOKED, JsonSerializer.SerializeToElement(sessionId));
+
+            return await shown.Task.WaitAsync(TimeSpan.FromSeconds(15), cancellationToken);
+        }
+        finally
+        {
+            unsubscribe();
+            GC.KeepAlive(onSnack);
+        }
     }
 
     private static async Task<string> AccessToken(AppClient client)

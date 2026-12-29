@@ -36,12 +36,23 @@ public static class DbCommand
             if (Read(cli, parseResult, projectOptions, out var project, out var database) is { } error)
                 return error;
 
+            var migrations = new ProjectMigrations(cli, project);
+
+            if (database.ServerResource is null && database.SqliteFiles.Count == 0)
+            {
+                if (database.HasAppHost)
+                    return cli.UsageError("database-missing", $"bit found no database in the AppHost: none of {project.Relative(project.AppHostDirectory)}'s code adds SQL Server, PostgreSQL, MySQL or SQLite.");
+
+                if (migrations.Find() is { Target: null } lookup)
+                    return cli.UsageError(lookup.Code, lookup.Problem);
+            }
+
             var what = database.Describe();
 
             if (parseResult.GetValue(yesOption) is false)
             {
                 if (cli.IsInteractive is false || cli.Prompter.CanPrompt is false)
-                    return cli.UsageError("needs-yes", $"Resetting {project.Name}'s development database deletes its data. Pass --yes to reset it.");
+                    return cli.UsageError("needs-yes", $"Resetting {project.Name}'s development database deletes {what}, with all its data. Pass --yes to reset it.");
 
                 if (cli.Prompter.Confirm($"Delete {what}, with all its data?", false) is false)
                 {
@@ -51,46 +62,32 @@ public static class DbCommand
             }
 
             cli.Console.Out.MarkupLine($"Resetting [bold]{Markup.Escape(project.Name)}[/]'s development database [grey]in {Markup.Escape(project.Directory)}[/]");
+            cli.Console.Dim($"It deletes {what}.");
 
             var steps = new StepRunner(cli);
 
-            if (database.HasAppHost)
+            if (database.HasAppHost && await database.AppHostRunsAsync(cancellationToken))
             {
-                if (await database.AppHostRunsAsync(cancellationToken))
-                {
-                    var stopped = await steps.RunAsync("db-stop", "Stopping the app", (_, token) => database.StopAppHostAsync(token), cancellationToken);
+                var stopped = await steps.RunAsync("db-stop", "Stopping the app", (_, token) => database.StopAppHostAsync(token), cancellationToken);
 
-                    if (stopped.Status is StepStatus.Failed)
-                        return Finish(cli, steps, false);
-                }
-
-                if (database.ServerResource is { } resource)
-                {
-                    await steps.RunAsync("db-reset", $"Deleting the {resource} container and its data", (_, token) => database.ResetContainerAsync(resource, token), cancellationToken);
-                }
-                else if (database.SqliteFiles is { Count: > 0 } files)
-                {
-                    await steps.RunAsync("db-reset", "Deleting the SQLite file", (_, _) => Task.FromResult(database.ResetSqlite(files)), cancellationToken);
-                }
-                else
-                {
-                    steps.Add("db-reset", StepResult.Failed("Found no database in the AppHost", $"none of {project.Relative(project.AppHostDirectory)}'s code adds SQL Server, PostgreSQL, MySQL or SQLite"));
-                }
-            }
-            else
-            {
-                var migrations = new ProjectMigrations(cli, project);
-
-                if (migrations.Find().Target is not { } target)
-                    return cli.UsageError(migrations.Find().Code, migrations.Find().Problem);
-
-                if (await migrations.RestoreAsync(steps, target, cancellationToken))
-                {
-                    await steps.RunAsync("db-reset", "Dropping the database", (progress, token) => migrations.DropAsync(progress, token), cancellationToken);
-                }
+                if (stopped.Status is StepStatus.Failed)
+                    return Finish(cli, steps);
             }
 
-            return Finish(cli, steps, true);
+            if (database.ServerResource is { } resource)
+            {
+                await steps.RunAsync("db-reset", $"Deleting the {resource} container and its data", (_, token) => database.ResetContainerAsync(resource, token), cancellationToken);
+            }
+            else if (database.SqliteFiles is { Count: > 0 } files)
+            {
+                await steps.RunAsync("db-reset", "Deleting the SQLite file", (_, _) => Task.FromResult(database.ResetSqlite(files)), cancellationToken);
+            }
+            else if (await migrations.RestoreAsync(steps, migrations.Find().Target!, cancellationToken))
+            {
+                await steps.RunAsync("db-reset", "Dropping the database", (progress, token) => migrations.DropAsync(progress, token), cancellationToken);
+            }
+
+            return Finish(cli, steps);
         });
 
         return command;
@@ -116,7 +113,8 @@ public static class DbCommand
 
             if (database.HasAppHost is false || database.DbGateResource is not { } dbGate)
             {
-                var connectionString = database.SettingsConnectionString();
+                // The settings' path is the app's own, which starts in its folder
+                var connectionString = database.SqliteFiles is [var file, ..] ? $"Data Source={file}" : database.SettingsConnectionString();
                 cli.Console.Out.MarkupLine($"[bold]{Markup.Escape(project.Name)}[/] runs no DbGate. Open its database in any database tool:");
                 cli.Console.Out.WriteLine(connectionString ?? $"the connection string in {project.Relative(project.ServerApiDirectory)}/appsettings.Development.json");
                 return CliApp.ExitOk;
@@ -144,7 +142,7 @@ public static class DbCommand
                 }
             }
 
-            return steps.AnyFailed ? CliApp.ExitFailed : CliApp.ExitOk;
+            return Finish(cli, steps);
         });
 
         return command;
@@ -176,12 +174,12 @@ public static class DbCommand
         return null;
     }
 
-    private static int Finish(CliServices cli, StepRunner steps, bool reset)
+    private static int Finish(CliServices cli, StepRunner steps)
     {
-        cli.Console.Out.WriteLine();
-
         if (steps.AnyFailed)
         {
+            cli.Console.Out.WriteLine();
+
             foreach (var report in steps.Reports.Where(r => r.Result is { Status: StepStatus.Failed, FollowUp: not null }))
             {
                 cli.Console.Out.MarkupLine($"    {Markup.Escape(report.Result.FollowUp!)}");
@@ -190,8 +188,9 @@ public static class DbCommand
             return CliApp.ExitFailed;
         }
 
-        if (reset)
+        if (steps.Reports.Any(r => r is { Id: "db-reset", Result.Status: StepStatus.Succeeded }))
         {
+            cli.Console.Out.WriteLine();
             cli.Console.Out.MarkupLine("  [green bold]The database is reset[/]");
             cli.Console.Out.MarkupLine("    [grey]The app's next start creates it, applies the migrations and seeds it: bit run.[/]");
         }

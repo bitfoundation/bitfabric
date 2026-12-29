@@ -41,7 +41,7 @@ public partial class CategoriesPage
 
             var filter = string.Join(" and ", req.Filters
                 .Where(f => string.IsNullOrWhiteSpace(f.Value?.ToString()) is false)
-                .Select(f => $"contains(tolower({f.ColumnId}),'{f.Value!.ToString()!.ToLower().Replace("'", "''")}')"));
+                .Select(f => $"contains({nameof(CategoryDto.SearchText)},'{f.Value!.ToString()!.ToSearchText().Replace("'", "''")}')"));
             if (string.IsNullOrWhiteSpace(filter) is false)
             {
                 query.Filter = filter;

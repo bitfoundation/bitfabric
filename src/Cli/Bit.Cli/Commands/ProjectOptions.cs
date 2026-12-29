@@ -15,7 +15,7 @@ public sealed class ProjectOptions
 
     public Option<string[]> ServerWeb { get; } = new("--server-web") { Description = "Server.Web's .csproj, the server the app opens at. Repeat it for a project with more than one. Default: src/Server/<name>.Server.Web, or the *.Server.Web.csproj the project's .slnx lists.", HelpName = "csproj" };
 
-    public Option<string?> AppHost { get; } = new("--apphost") { Description = "The Aspire AppHost's .csproj. Default: src/Server/<name>.Server.AppHost, or the *.Server.AppHost.csproj the project's .slnx lists.", HelpName = "csproj" };
+    public Option<string?> AppHost { get; } = new("--apphost") { Description = "The Aspire AppHost's .csproj. Default: src/Server/<name>.Server.AppHost, or the *.AppHost.csproj the project's .slnx lists.", HelpName = "csproj" };
 
     public Option<string?> ClientCore { get; } = new("--client-core") { Description = "Client.Core's folder, whose package.json names the project's Node.js version. Default: src/Client/<name>.Client.Core, or the folder of the *.Core.csproj the project's .slnx lists under src/Client.", HelpName = "folder" };
 

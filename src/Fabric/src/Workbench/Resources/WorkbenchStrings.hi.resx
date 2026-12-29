@@ -812,6 +812,18 @@
     <data name="SignInSwitchOneTap" xml:space="preserve">
         <value>वन-टैप बटन</value>
     </data>
+    <data name="SignInSwitchStep" xml:space="preserve">
+        <value>चरण</value>
+    </data>
+    <data name="SignInStepForm" xml:space="preserve">
+        <value>पहला फ़ॉर्म</value>
+    </data>
+    <data name="SignInStepEmailCode" xml:space="preserve">
+        <value>ईमेल से मिला कोड</value>
+    </data>
+    <data name="SignInStepPhoneCode" xml:space="preserve">
+        <value>SMS से मिला कोड</value>
+    </data>
     <data name="SignInSwitchAnswer" xml:space="preserve">
         <value>सर्वर का उत्तर</value>
     </data>

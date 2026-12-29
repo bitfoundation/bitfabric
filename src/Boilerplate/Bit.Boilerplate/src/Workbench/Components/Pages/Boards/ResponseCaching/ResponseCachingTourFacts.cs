@@ -184,7 +184,7 @@ public static class ResponseCachingTourFacts
             new GuideCode(ResponseCachingFacts.AttachmentGet),
             new GuideCode(ResponseCachingFacts.AttachmentPurge),
             //#if (module == "Admin" || module == "Sales")
-            new GuideText("Products change all day, each new rating included, and a purge for every change would pass the CDN's limit of requests. So their purge is saved with the change and sent in batches: a product has one tag for its page, its data and its reviews, and a job purges the tags of all that changed every 5 minutes, 100 to a request."),
+            new GuideText("Products change all day, each new rating included, and a purge for every change would pass the CDN's limit of requests. So their purge is saved with the change and sent in batches: a product has one tag for its page, its data and its reviews, and a job purges the tags of all that changed every 5 minutes, 100 to a request. A new price or name clears every product's page, since each shows other products too; a rating clears only its own product's page and the lists."),
             new GuideCode(ResponseCachingFacts.ProductTags),
             new GuideCode(ResponseCachingFacts.PurgeBatch),
             //#endif

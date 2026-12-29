@@ -10,6 +10,7 @@ using Bit.Fabric.Server.Api.Features.PushNotification;
 using Bit.Fabric.Shared.Features.Attachments;
 using Bit.Fabric.Shared.Features.Audit;
 using Bit.Fabric.Shared.Features.PushNotification;
+using Bit.Fabric.Shared.Features.Tenants;
 using FluentStorage.Storage;
 
 namespace Bit.Fabric.Tests.Features.Jobs;
@@ -213,6 +214,42 @@ public class RetentionJobsTests
 
             await dbContext.Attachments.Where(attachment => attachment.Id == freshImageId).ExecuteDeleteAsync(CancellationToken.None);
             await scope.ServiceProvider.GetRequiredService<IStore>().DeleteObject(freshImagePath, CancellationToken.None);
+        }
+    }
+
+    /// <summary>
+    /// An invitation makes an account for an address that has none, which nobody confirms before its owner opens the message:
+    /// someone invited on a Friday finds the invitation on Monday. One nobody answers goes too, with its address.
+    /// </summary>
+    [TestMethod]
+    public async Task AnInvitation_Should_WaitForItsOwner()
+    {
+        await using var server = new AppTestServer();
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await using var adminClient = server.CreateAppClient();
+        var (adminEmail, _) = await TestAccountUtils.CreateAndSignIn(adminClient, TestContext.CancellationToken);
+        await TestAccountUtils.Elevate(adminClient, adminEmail, TestContext.CancellationToken);
+        var tenants = adminClient.GetController<ITenantController>();
+        var tenant = await tenants.Create(new() { Name = $"t{Guid.NewGuid():N}" }, TestContext.CancellationToken);
+        Assert.IsTrue(await adminClient.AuthManager.SwitchTenant(tenant.Id, TestContext.CancellationToken));
+
+        var email = MagicLinkSignInUtils.NewTestEmail();
+        await tenants.InviteUser(new() { Email = email }, TestContext.CancellationToken);
+        var invitedId = await TestAccountUtils.ReadUserId(server, email, TestContext.CancellationToken);
+
+        Assert.IsTrue(await IsStillInvitedAfter(TimeSpan.FromDays(3)), "The invitation is deleted before its owner opens the message.");
+        Assert.IsFalse(await IsStillInvitedAfter(TimeSpan.FromDays(31)), "The address of someone who never answered is kept.");
+
+        async Task<bool> IsStillInvitedAfter(TimeSpan age)
+        {
+            await using var scope = server.ApiApp.Services.CreateAsyncScope();
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            await dbContext.Users.Where(user => user.Id == invitedId).ExecuteUpdateAsync(setters => setters.SetProperty(user => user.CreatedOn, DateTimeOffset.UtcNow - age), TestContext.CancellationToken);
+
+            await server.RunRecurringJobNow(UnconfirmedUsersRetentionJobRunner.RecurringJobId, TestContext.CancellationToken);
+
+            return await dbContext.TenantMemberships.IgnoreQueryFilters().AnyAsync(tm => tm.UserId == invitedId, TestContext.CancellationToken);
         }
     }
 

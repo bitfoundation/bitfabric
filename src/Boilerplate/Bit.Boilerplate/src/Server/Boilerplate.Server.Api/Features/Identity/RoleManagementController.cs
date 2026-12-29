@@ -1,4 +1,7 @@
 //+:cnd:noEmit
+//#if (multitenant == true)
+using Boilerplate.Server.Api.Features.Tenants;
+//#endif
 //#if (notification == true)
 using Boilerplate.Server.Api.Features.PushNotification;
 //#endif
@@ -329,6 +332,9 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
                     throw new BadRequestException(Localizer[nameof(AppStrings.UserCantUnassignAllGlobalAdminsErrorMessage)]);
             }
 
+            if (role.Name == AppRoles.TenantAdmin)
+                await DbContext.EnsureTenantKeepsAnAdmin(role.TenantId!.Value, user.Id, User, cancellationToken);
+
             DbContext.UserRoles.Remove(userRole);
         }
         else
@@ -377,7 +383,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     {
         var role = await GetRoleById(roleId, cancellationToken);
 
-        // Emptying any other role - including members and t-admin - is a legitimate bulk operation. g-admin is not: this
+        // Emptying any other role - including members - is a legitimate bulk operation. g-admin is not: this
         // deletes every assignment at once, so it always removes the LAST global admin, which is exactly what
         // ToggleUserRole refuses to do one row at a time. Afterwards nobody can grant g-admin back either, because
         // doing so itself requires being a global admin - so the deployment is locked out with no in-app way back.
@@ -388,6 +394,11 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
 
             throw new BadRequestException(Localizer[nameof(AppStrings.UserCantUnassignAllGlobalAdminsErrorMessage)]);
         }
+
+        //#if (multitenant == true)
+        if (role.Name == AppRoles.TenantAdmin && User.IsInRole(AppRoles.GlobalAdmin) is false)
+            throw new BadRequestException(Localizer[nameof(AppStrings.TenantNeedsAnAdminErrorMessage)]);
+        //#endif
 
         // With their users, so each member's row names them without a query of its own.
         DbContext.UserRoles.RemoveRange(await DbContext.UserRoles.Where(ur => ur.RoleId == role.Id).Include(ur => ur.User).ToListAsync(cancellationToken));

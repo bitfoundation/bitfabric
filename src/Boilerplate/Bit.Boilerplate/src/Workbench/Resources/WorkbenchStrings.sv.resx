@@ -1365,6 +1365,18 @@ Mer i [dina inställningar](/settings).</value>
     <data name="SignInSwitchOneTap" xml:space="preserve">
         <value>Knapp med ett tryck</value>
     </data>
+    <data name="SignInSwitchStep" xml:space="preserve">
+        <value>Steg</value>
+    </data>
+    <data name="SignInStepForm" xml:space="preserve">
+        <value>Första formuläret</value>
+    </data>
+    <data name="SignInStepEmailCode" xml:space="preserve">
+        <value>Kod via e-post</value>
+    </data>
+    <data name="SignInStepPhoneCode" xml:space="preserve">
+        <value>Kod via sms</value>
+    </data>
     <data name="SignInSwitchAnswer" xml:space="preserve">
         <value>Servern svarar</value>
     </data>

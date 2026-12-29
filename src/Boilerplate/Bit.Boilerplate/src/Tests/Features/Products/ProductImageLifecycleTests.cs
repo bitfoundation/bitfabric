@@ -55,7 +55,7 @@ public class ProductImageLifecycleTests
 
             // What a shopper holds, and the tags a CDN stored it under. Anonymous: a member's answers are kept off the edge.
             using var visitor = server.CreateRawHttpClient();
-            var productTag = ProductCache.CreateTags(product.ShortId)[^1];
+            var productTag = ProductCache.CreateTags([product.ShortId])[^1];
             var sideTag = await CacheTag(visitor, ImageUrl(side));
 
             var formBeforeTheChange = await products.Get(product.Id, cancellationToken);

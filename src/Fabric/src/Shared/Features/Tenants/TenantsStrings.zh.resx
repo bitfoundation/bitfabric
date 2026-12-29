@@ -139,11 +139,20 @@
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
     <value>您确定要离开 {0} 团队吗？</value>
   </data>
+  <data name="DeactivateTenant" xml:space="preserve">
+    <value>停用</value>
+  </data>
+  <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
+    <value>确定要停用 {0} 吗？其中的所有人会立即退出登录，重新启用之前任何人都无法打开它。</value>
+  </data>
   <data name="InviteUserToTenant" xml:space="preserve">
     <value>邀请用户加入 {0}</value>
   </data>
   <data name="UserInvitedSuccessfullyMessage" xml:space="preserve">
     <value>已成功邀请该用户。</value>
+  </data>
+  <data name="TenantNeedsAnAdminErrorMessage" xml:space="preserve">
+    <value>请先指定另一位管理员，因为必须始终至少有一位有效的管理员。</value>
   </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
     <value>该用户已是此团队的成员。</value>

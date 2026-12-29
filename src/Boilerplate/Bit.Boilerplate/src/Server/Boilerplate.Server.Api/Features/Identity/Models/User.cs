@@ -16,6 +16,9 @@ public partial class User : IdentityUser<Guid>
     public string? DisplayName => FullName ?? DisplayUserName;
     public string? DisplayUserName => Email ?? PhoneNumber ?? UserName;
 
+    /// <summary>What the lists of users are searched by (See <see cref="StringExtensions.ToSearchText"/>). EF Core saves it with the row.</summary>
+    public string SearchText { get => $"{FullName}\n{UserName}\n{Email}\n{PhoneNumber}".ToSearchText(); private set { } }
+
     [PersonalData]
     public Gender? Gender { get; set; }
 

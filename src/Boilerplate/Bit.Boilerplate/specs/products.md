@@ -93,6 +93,7 @@ The product catalog: categories and the products in them. A project has one of t
 - **A change reaches the store's cached pages within 5 minutes, in one batch.** A job purges what changed since its last run, every product with a new rating, review or detail, in as few requests to the CDN as it takes, instead of one for each save: ratings come at any rate, and the CDN limits the requests. Invalidate cache on the product shows its change at once.
   - What is to be purged is saved with the change itself, so no change is lost between the two, and a request the CDN refuses is sent again by the next run.
   - A category's new name reaches the pages of its products the same way.
+  - A product's page shows other products too, so any change but a rating or a review clears every product's page. The stars beside other products may be a day old.
 - **A category with products can't be deleted, by the api and by the database**, so a delete that races a new product still can't take products along.
 - **What the store typed keeps its digits.** A product's or category's name and a product's description show the digits they were typed in, in every language, so a Ridge 45 pack stays 45 on a Persian page, while prices, counts and dates take the language's own digits. They carry the `app-latin-digits` class wherever they are shown.
 <!--#if (module == "Admin")-->

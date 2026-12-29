@@ -11,6 +11,9 @@ public sealed partial class ProjectMigrations(CliServices cli, ProjectContext pr
 
     private static readonly string[] diagnostics = ["--verbose", "--no-color", "--prefix-output"];
 
+    /// <summary>EF Core's tools take the settings of the environment the shell names, which can be another one's.</summary>
+    private static readonly Dictionary<string, string?> development = new() { ["ASPNETCORE_ENVIRONMENT"] = "Development", ["DOTNET_ENVIRONMENT"] = "Development" };
+
     public string Tool => (project.PackageVersion("Microsoft.EntityFrameworkCore.Design") ?? project.PackageVersion("Microsoft.EntityFrameworkCore")) is { } version ? $"dotnet-ef@{version}" : "dotnet-ef";
 
     private MigrationTargets? targets;
@@ -47,12 +50,16 @@ public sealed partial class ProjectMigrations(CliServices cli, ProjectContext pr
             FileName = "dotnet",
             Arguments = ["dnx", Tool, "--", .. arguments],
             WorkingDirectory = directory,
+            Environment = development,
             OnOutputLine = progress,
             Timeout = TimeSpan.FromMinutes(30)
         }, cancellationToken);
     }
 
-    public string FollowUp(string directory, IReadOnlyList<string> arguments) => $"cd {ProcessSpec.Quote(directory)} && dotnet {string.Join(' ', new[] { "dnx", Tool, "--" }.Concat(arguments).Select(ProcessSpec.Quote))}";
+    public string FollowUp(string directory, IReadOnlyList<string> arguments) => FollowUpIn(directory, ["dnx", Tool, "--", .. arguments]);
+
+    /// <summary>Two lines, since not every shell can join them the same way.</summary>
+    private static string FollowUpIn(string directory, IEnumerable<string> arguments) => $"cd {ProcessSpec.Quote(directory)}\n    dotnet {string.Join(' ', arguments.Select(ProcessSpec.Quote))}";
 
     public string Attempt(string directory, IReadOnlyList<string> arguments)
         => $"bit was running EF Core's command-line tool, {Tool.Replace("@", " ", StringComparison.Ordinal)}, in {directory}: dotnet {string.Join(' ', new[] { "dnx", Tool, "--" }.Concat(arguments).Select(ProcessSpec.Quote))}";
@@ -83,20 +90,25 @@ public sealed partial class ProjectMigrations(CliServices cli, ProjectContext pr
         if (added.Count == 0)
             return StepResult.Skipped("Skipped dotnet format", "the migration added no files");
 
-        string[] arguments = ["format", Path.GetFileName(target.ProjectFile), "--no-restore", "--include", .. added];
-        var result = await cli.Runner.RunAsync(new ProcessSpec { FileName = "dotnet", Arguments = arguments, WorkingDirectory = directory, OnOutputLine = progress, Timeout = TimeSpan.FromMinutes(15) }, cancellationToken);
-        var followUp = $"cd {ProcessSpec.Quote(directory)} && dotnet {string.Join(' ', arguments.Select(ProcessSpec.Quote))}";
+        // The two parts a generated file needs: a whole dotnet format runs every analyzer of the project too
+        string[][] formats = [["format", "whitespace", "--folder", ".", "--include", .. added], ["format", "style", Path.GetFileName(target.ProjectFile), "--no-restore", "--include", .. added]];
 
-        return result.Succeeded
-            ? StepResult.Succeeded("Formatted the migration", string.Join(", ", added.Select(Path.GetFileName)))
-            : StepResult.FromProcess(result, "", "Couldn't format the migration", followUp) with { Status = StepStatus.Warning };
+        foreach (var arguments in formats)
+        {
+            var result = await cli.Runner.RunAsync(new ProcessSpec { FileName = "dotnet", Arguments = arguments, WorkingDirectory = directory, OnOutputLine = progress, Timeout = TimeSpan.FromMinutes(15) }, cancellationToken);
+
+            if (result.Succeeded is false)
+                return StepResult.FromProcess(result, "", "Couldn't format the migration", FollowUpIn(directory, arguments)) with { Status = StepStatus.Warning };
+        }
+
+        return StepResult.Succeeded("Formatted the migration", string.Join(", ", added.Select(Path.GetFileName)));
     }
 
     public Task<StepResult> AddAsync(string name, Action<string> progress, CancellationToken cancellationToken)
     {
         var target = Target();
         string[] arguments = ["migrations", "add", name, "--output-dir", target.MigrationsFolder, .. Arguments(target)];
-        return StepAsync(target.StartupDirectory, arguments, [], $"Added the {name} migration", $"Couldn't add the {name} migration", Where(), progress, cancellationToken);
+        return StepAsync(target.StartupDirectory, arguments, $"Added the {name} migration", $"Couldn't add the {name} migration", Where(), progress, cancellationToken);
     }
 
     public async Task<StepResult> RemoveAsync(Action<string> progress, CancellationToken cancellationToken)
@@ -106,22 +118,26 @@ public sealed partial class ProjectMigrations(CliServices cli, ProjectContext pr
         var result = await RunAsync(target.StartupDirectory, [.. arguments, .. diagnostics], progress, cancellationToken);
         var removed = RemovedMigrationRegex().Match(result.Output) is { Success: true } match ? match.Groups["name"].Value : Where();
 
-        return Step(result, target.StartupDirectory, arguments, arguments, "Removed the last migration", "Couldn't remove the last migration", removed);
+        return Step(result, target.StartupDirectory, arguments, "Removed the last migration", "Couldn't remove the last migration", removed);
     }
 
     public Task<StepResult> BundleAsync(string runtime, Action<string> progress, CancellationToken cancellationToken)
     {
         var target = Target();
         string[] arguments = ["migrations", "bundle", "--configuration", "Release", "--self-contained", "--target-runtime", runtime, "--output", BundleFile(runtime), "--force", .. Arguments(target)];
-        return StepAsync(target.StartupDirectory, arguments, [], "Built the migrations bundle", "Couldn't build the migrations bundle", $"for {runtime}", progress, cancellationToken);
+        return StepAsync(target.StartupDirectory, arguments, "Built the migrations bundle", "Couldn't build the migrations bundle", $"for {runtime}", progress, cancellationToken);
     }
 
     /// <summary>Drops the server's database where its development settings point, for a project the AppHost doesn't run (bit db reset).</summary>
-    public Task<StepResult> DropAsync(Action<string> progress, CancellationToken cancellationToken)
+    public async Task<StepResult> DropAsync(Action<string> progress, CancellationToken cancellationToken)
     {
         var target = Target();
         string[] arguments = ["database", "drop", "--force", .. Arguments(target)];
-        return StepAsync(target.StartupDirectory, arguments, [], "Dropped the database", "Couldn't drop the database", Where(), progress, cancellationToken);
+        var result = await RunAsync(target.StartupDirectory, [.. arguments, .. diagnostics], progress, cancellationToken);
+
+        return result.Succeeded && result.Output.Contains("did not exist, no action was taken", StringComparison.Ordinal)
+            ? StepResult.Skipped("Nothing to reset", "EF Core found no such database")
+            : Step(result, target.StartupDirectory, arguments, "Dropped the database", "Couldn't drop the database", Where());
     }
 
     public string BundlePath(string runtime) => Path.GetRelativePath(project.Directory, Path.Combine(Target().StartupDirectory, BundleFile(runtime)));
@@ -143,18 +159,17 @@ public sealed partial class ProjectMigrations(CliServices cli, ProjectContext pr
         return $"{project.Database ?? "the"} database, {shortName}";
     }
 
-    private async Task<StepResult> StepAsync(string directory, string[] arguments, string[] runOnly, string succeeded, string failed, string detail, Action<string> progress, CancellationToken cancellationToken)
+    private async Task<StepResult> StepAsync(string directory, string[] arguments, string succeeded, string failed, string detail, Action<string> progress, CancellationToken cancellationToken)
     {
-        var result = await RunAsync(directory, [.. arguments, .. runOnly, .. diagnostics], progress, cancellationToken);
-        return Step(result, directory, arguments, [.. arguments, .. runOnly], succeeded, failed, detail);
+        return Step(await RunAsync(directory, [.. arguments, .. diagnostics], progress, cancellationToken), directory, arguments, succeeded, failed, detail);
     }
 
-    private StepResult Step(ProcessResult result, string directory, string[] arguments, string[] ran, string succeeded, string failed, string detail)
+    private StepResult Step(ProcessResult result, string directory, string[] arguments, string succeeded, string failed, string detail)
     {
         var step = StepResult.FromProcess(result, succeeded, failed, FollowUp(directory, [.. arguments, "--verbose"]), detail);
 
         if (step.Status is StepStatus.Failed)
-            return step with { Hint = Errors(result.Output) ?? step.Hint, Attempt = Attempt(directory, ran) };
+            return step with { Hint = Errors(result.Output) ?? step.Hint, Attempt = Attempt(directory, arguments) };
 
         return Warnings(result.Output) is { } warnings ? StepResult.Warning(succeeded, detail, hint: warnings) : step;
     }

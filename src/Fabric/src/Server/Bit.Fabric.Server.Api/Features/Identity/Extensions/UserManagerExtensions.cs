@@ -40,8 +40,7 @@ public static partial class UserManagerExtensions
         public async Task<User> CreateUser(IdentityRequestDto request, string? password = null)
         {
             // Auto-provisioning needs an identifier the confirmation can be delivered to. A userName-only request
-            // would otherwise commit a row that can never be confirmed or contacted, while permanently taking that
-            // user name - which also blocks the later auto-create for whoever owns that email or phone number.
+            // would otherwise commit a row that can never be confirmed or contacted, while permanently taking that user name.
             if (string.IsNullOrWhiteSpace(request.Email) && string.IsNullOrWhiteSpace(request.PhoneNumber))
                 throw new ResourceNotFoundException(nameof(AppStrings.UserNotFound));
 
@@ -59,19 +58,17 @@ public static partial class UserManagerExtensions
 
         public async Task<User> CreateUser(User userToAdd, string? password = null)
         {
-            if (string.IsNullOrEmpty(password))
-            {
-                password = Guid.CreateVersion7().ToString("N"); // Users can reset their password later.
-            }
-
             if (string.IsNullOrWhiteSpace(userToAdd.UserName))
             {
-                userToAdd.UserName = userToAdd.Email ?? userToAdd.PhoneNumber ?? Guid.CreateVersion7().ToString("N");
+                userToAdd.UserName = Guid.CreateVersion7().ToString("N"); // An email can hold characters a user name can't, or be someone else's user name.
             }
 
             userToAdd.CreatedOn = userManager.ServiceProvider.GetRequiredService<TimeProvider>().GetUtcNow();
 
-            var result = await userManager.CreateAsync(userToAdd, password);
+            // Without a password the rules of App settings have nothing to check; the owner can set one with Forgot password.
+            var result = string.IsNullOrEmpty(password)
+                ? await userManager.CreateAsync(userToAdd)
+                : await userManager.CreateAsync(userToAdd, password);
 
             if (result.Succeeded is false)
                 throw new ResourceValidationException(result.Errors.Select(e => new LocalizedString(e.Code, e.Description)).ToArray());

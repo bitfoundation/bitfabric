@@ -139,11 +139,20 @@
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
     <value>क्या आप वाकई {0} टीम छोड़ना चाहते हैं?</value>
   </data>
+  <data name="DeactivateTenant" xml:space="preserve">
+    <value>निष्क्रिय करें</value>
+  </data>
+  <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
+    <value>क्या आप वाकई {0} को निष्क्रिय करना चाहते हैं? इसमें मौजूद सभी लोग अभी साइन आउट हो जाएंगे, और इसके फिर से सक्रिय होने तक कोई इसे नहीं खोल पाएगा।</value>
+  </data>
   <data name="InviteUserToTenant" xml:space="preserve">
     <value>{0} में उपयोगकर्ता को आमंत्रित करें</value>
   </data>
   <data name="UserInvitedSuccessfullyMessage" xml:space="preserve">
     <value>उपयोगकर्ता को सफलतापूर्वक आमंत्रित किया गया है।</value>
+  </data>
+  <data name="TenantNeedsAnAdminErrorMessage" xml:space="preserve">
+    <value>पहले किसी और को एडमिन बनाएँ, क्योंकि हमेशा कम से कम एक सक्रिय एडमिन होना चाहिए।</value>
   </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
     <value>यह उपयोगकर्ता पहले से ही टीम का सदस्य है।</value>

@@ -291,6 +291,20 @@ public class ProjectStepTests
     }
 
     [TestMethod]
+    public void TheMigrationsOfAnotherProject_Should_CountAsTheProjects()
+    {
+        using var host = new TestHost();
+        var project = CreateFakeProject(host, "Contoso", new TemplateSelection(TemplateManifest.Embedded));
+        var data = Directory.CreateDirectory(Path.Combine(project.Directory, "src", "Server", "Contoso.Server.Data", "Migrations")).Parent!.FullName;
+        File.WriteAllText(project.ServerApiProject, """<Project Sdk="Microsoft.NET.Sdk.Web"><ItemGroup><ProjectReference Include="..\Contoso.Server.Data\Contoso.Server.Data.csproj" /></ItemGroup></Project>""");
+        File.WriteAllText(Path.Combine(data, "Contoso.Server.Data.csproj"), """<Project Sdk="Microsoft.NET.Sdk" />""");
+        File.WriteAllText(Path.Combine(data, "AppDbContext.cs"), "public partial class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options);");
+        File.WriteAllText(Path.Combine(data, "Migrations", "20260101000000_Initial.cs"), "");
+
+        Assert.IsFalse(new ProjectSteps(host.Services, project).LacksInitialMigration);
+    }
+
+    [TestMethod]
     public async Task TheMigration_Should_UseTheEfToolVersionOfTheProject()
     {
         using var host = new TestHost();

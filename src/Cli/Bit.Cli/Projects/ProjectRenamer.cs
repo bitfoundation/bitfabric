@@ -6,9 +6,10 @@ public sealed class ProjectRenamer
 {
     private const int BinaryProbeLength = 8192;
 
-    private static readonly HashSet<string> skippedFolders = new(StringComparer.OrdinalIgnoreCase) { ".git", "bin", "obj", "node_modules", ".vs" };
+    /// <summary>A bigger file isn't source, such as a database's backup.</summary>
+    private const long MaxTextLength = 64 * 1024 * 1024;
 
-    private static readonly HashSet<string> buildFolders = new(StringComparer.OrdinalIgnoreCase) { "bin", "obj", ".vs" };
+    private static readonly HashSet<string> skippedFolders = new(StringComparer.OrdinalIgnoreCase) { ".git", "bin", "obj", "node_modules", ".vs" };
 
     private static readonly HashSet<string> binaryExtensions = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -83,26 +84,8 @@ public sealed class ProjectRenamer
         return builder is null ? text : builder.Append(text, copied, text.Length - copied).ToString();
     }
 
-    public static (int Deleted, IReadOnlyList<PathFailure> Failures) DeleteBuildFolders(string root)
-    {
-        var deleted = 0;
-        var failures = new List<PathFailure>();
-
-        foreach (var folder in BuildFolders(new DirectoryInfo(root)).ToList())
-        {
-            try
-            {
-                DeleteFolder(folder);
-                deleted++;
-            }
-            catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
-            {
-                failures.Add(new PathFailure(folder.FullName, exp.Message));
-            }
-        }
-
-        return (deleted, failures);
-    }
+    /// <summary>Whether it's one of the build folders that hold the old name.</summary>
+    public static bool IsBuildFolder(BuildOutput output) => output.IsFolder && Path.GetFileName(output.Path).ToLowerInvariant() is "bin" or "obj" or ".vs";
 
     public (int Changed, IReadOnlyList<PathFailure> Failures) ReplaceInFiles(string root)
     {
@@ -111,7 +94,7 @@ public sealed class ProjectRenamer
 
         foreach (var file in Entries(new DirectoryInfo(root)).OfType<FileInfo>().ToList())
         {
-            if (file.Attributes.HasFlag(FileAttributes.ReparsePoint) || IsBinary(file.Name))
+            if (file.Attributes.HasFlag(FileAttributes.ReparsePoint) || IsBinary(file.Name) || file.Length > MaxTextLength)
                 continue;
 
             try
@@ -287,11 +270,12 @@ public sealed class ProjectRenamer
             : 0;
     }
 
+    /// <summary>The files and folders to rename, but those of a worktree or repository inside the project and what the account can't read.</summary>
     private static IEnumerable<FileSystemInfo> Entries(DirectoryInfo folder)
     {
-        foreach (var entry in folder.EnumerateFileSystemInfos())
+        foreach (var entry in folder.EnumerateFileSystemInfos("*", new EnumerationOptions { IgnoreInaccessible = true, AttributesToSkip = 0 }))
         {
-            if (skippedFolders.Contains(entry.Name))
+            if (skippedFolders.Contains(entry.Name) || (entry is DirectoryInfo && ProjectContext.IsWorkingTree(entry.FullName)))
                 continue;
 
             yield return entry;
@@ -303,43 +287,6 @@ public sealed class ProjectRenamer
                     yield return nested;
                 }
             }
-        }
-    }
-
-    private static IEnumerable<DirectoryInfo> BuildFolders(DirectoryInfo folder)
-    {
-        foreach (var directory in folder.EnumerateDirectories())
-        {
-            if (directory.Attributes.HasFlag(FileAttributes.ReparsePoint) || directory.Name.Equals(".git", StringComparison.OrdinalIgnoreCase) || directory.Name.Equals("node_modules", StringComparison.OrdinalIgnoreCase))
-                continue;
-
-            if (buildFolders.Contains(directory.Name))
-            {
-                yield return directory;
-                continue;
-            }
-
-            foreach (var nested in BuildFolders(directory))
-            {
-                yield return nested;
-            }
-        }
-    }
-
-    private static void DeleteFolder(DirectoryInfo folder)
-    {
-        try
-        {
-            folder.Delete(recursive: true);
-        }
-        catch (UnauthorizedAccessException)
-        {
-            foreach (var file in folder.EnumerateFiles("*", SearchOption.AllDirectories))
-            {
-                file.Attributes = FileAttributes.Normal;
-            }
-
-            folder.Delete(recursive: true);
         }
     }
 

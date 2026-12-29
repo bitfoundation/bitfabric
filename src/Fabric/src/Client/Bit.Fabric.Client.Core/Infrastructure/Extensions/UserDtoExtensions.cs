@@ -16,9 +16,7 @@ public static class UserDtoExtensions
 
             if (string.IsNullOrWhiteSpace(search) is false)
             {
-                var text = search.Trim().ToLowerInvariant().Replace("'", "''");
-                query.Filter = string.Join(" or ", new[] { nameof(UserDto.FullName), nameof(UserDto.Email), nameof(UserDto.PhoneNumber), nameof(UserDto.UserName) }
-                                                       .Select(field => $"contains(tolower({field}),'{text}')"));
+                query.Filter = $"contains({nameof(UserDto.SearchText)},'{search.Trim().ToSearchText().Replace("'", "''")}')";
             }
 
             return query.ToString()!;

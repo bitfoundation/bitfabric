@@ -27,14 +27,15 @@ public static class ProjectProcesses
 
     public static Task<IReadOnlySet<int>> StopAsync(CliServices cli, StepRunner steps, string folder, CancellationToken cancellationToken)
     {
-        return StopAsync(cli, steps, folder, "the project's files", cancellationToken);
+        return StopAsync(cli, steps, folder, "the project's files", cancellationToken, keptTrees: ProjectContext.WorkingTreesUnder(folder));
     }
 
     /// <summary>
-    /// Stops the apps that run from the folder, on Windows, where they keep its files in use. With a deadline, the search for them
+    /// Stops the apps that run from the folder, on Windows, where they keep its files in use, but not those of the
+    /// <paramref name="keptTrees"/>, the working trees inside it whose files stay. With a deadline, the search for them
     /// and the wait for them to exit end with it; an app the search didn't get to is found later by the files it holds.
     /// </summary>
-    public static async Task<IReadOnlySet<int>> StopAsync(CliServices cli, StepRunner steps, string folder, string files, CancellationToken cancellationToken, Deadline? deadline = null)
+    public static async Task<IReadOnlySet<int>> StopAsync(CliServices cli, StepRunner steps, string folder, string files, CancellationToken cancellationToken, Deadline? deadline = null, IEnumerable<string>? keptTrees = null)
     {
         var stoppedBuilds = new HashSet<int>();
 
@@ -43,7 +44,7 @@ public static class ProjectProcesses
 
         var root = Path.GetFullPath(folder);
         var findings = new Findings();
-        var search = Task.Run(() => Find(root, deadline, findings), cancellationToken);
+        var search = Task.Run(() => Find(root, [.. keptTrees ?? []], deadline, findings), cancellationToken);
 
         // A process whose modules take long to read can't be cut short, so bit stops waiting for the search at the deadline
         await cli.Console.RunWithStatusAsync($"Looking for apps that use {files}", async _ => await Task.WhenAny(search, Task.Delay(deadline?.Left ?? Timeout.InfiniteTimeSpan, cancellationToken)));
@@ -93,7 +94,7 @@ public static class ProjectProcesses
 
     /// <summary>
     /// Stops every app that still holds one of the files or is in the folder, build process or not, for bit remove once its time
-    /// to wait is up. It never stops bit itself, the terminal it runs in or an app <see cref="SparedApps"/> spares.
+    /// to wait is up. It never stops bit itself or the terminal it runs in, nor an app <see cref="SparedApps"/> spares while it is only in the folder.
     /// </summary>
     public static FreedFiles ForceFree(CliServices cli, string folder, IEnumerable<string> paths, Deadline? deadline = null)
     {
@@ -277,7 +278,7 @@ public static class ProjectProcesses
     /// The processes that run from the folder. Reading every process's modules takes seconds, so they're read in parallel, and
     /// no more of them once the deadline is over.
     /// </summary>
-    private static void Find(string folder, Deadline? deadline, Findings findings)
+    private static void Find(string folder, string[] keptTrees, Deadline? deadline, Findings findings)
     {
         var ancestors = Ancestors();
 
@@ -290,7 +291,7 @@ public static class ProjectProcesses
                 return;
             }
 
-            if (process.Id != Environment.ProcessId && ancestors.Contains(process.Id) is false && TryGetName(process) is { } name && (UsesFolder(process, folder) || RunsTheProject(process.Id, name, folder)))
+            if (process.Id != Environment.ProcessId && ancestors.Contains(process.Id) is false && TryGetName(process) is { } name && RunsFrom(process, name, folder) && keptTrees.Any(tree => RunsFrom(process, name, tree)) is false)
             {
                 findings.Add((process, name, process.Id));
             }
@@ -332,19 +333,20 @@ public static class ProjectProcesses
         }
     }
 
-    private static bool RunsTheProject(int id, string name, string folder)
+    private static bool RunsFrom(Process process, string name, string folder)
     {
-        return OperatingSystem.IsWindows() && projectHosts.Contains(name) && FolderHolders.Runs(id, folder);
+        return UsesFolder(process, name, folder) || (OperatingSystem.IsWindows() && projectHosts.Contains(name) && FolderHolders.Runs(process.Id, folder));
     }
 
-    private static bool UsesFolder(Process process, string folder)
+    private static bool UsesFolder(Process process, string name, string folder)
     {
         try
         {
             if (process.MainModule?.FileName is { } main && IsUnder(main, folder))
                 return true;
 
-            return process.Modules.Cast<ProcessModule>().Any(module => module.FileName is { } file && IsUnder(file, folder));
+            // An editor that loaded one of the project's libraries has other work open
+            return SparedApps.IsSparedInFolder(name) is false && process.Modules.Cast<ProcessModule>().Any(module => module.FileName is { } file && IsUnder(file, folder));
         }
         catch (Exception exp) when (exp is Win32Exception or InvalidOperationException or NotSupportedException or UnauthorizedAccessException or IOException)
         {
