@@ -1041,6 +1041,7 @@
                     "condition": "(multitenant != true)",
                     "exclude": [
                         "src/Tests/Features/Tenants/**",
+                        "src/Tests/Features/Data/AnEntityOfATenantIsMarkedTests.cs",
                         "src/Tests/Features/Data/StaleEditIsRefusedTests.cs"
                     ]
                 },

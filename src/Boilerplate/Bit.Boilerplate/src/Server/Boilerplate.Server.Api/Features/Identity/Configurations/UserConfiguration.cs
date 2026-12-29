@@ -1,6 +1,9 @@
 //+:cnd:noEmit
 using System.Buffers.Binary;
 using System.Security.Cryptography;
+//#if (database == "MySql")
+using MySql.EntityFrameworkCore.Extensions;
+//#endif
 
 namespace Boilerplate.Server.Api.Features.Identity.Configurations;
 
@@ -43,6 +46,23 @@ public partial class UserConfiguration : IEntityTypeConfiguration<User>
             .WithOne(ul => ul.User)
             .HasForeignKey(ul => ul.UserId);
 
+        //#if (IsInsideProjectTemplate == true)
+        /*
+        //#endif
+        //#if (database == "MySql")
+        // MySQL takes é for e by default, and an address that only looks like someone's would find their account.
+        builder.Property(user => user.NormalizedEmail).ForMySQLHasCollation("utf8mb4_bin");
+        builder.Property(user => user.NormalizedUserName).ForMySQLHasCollation("utf8mb4_bin");
+
+        //#elif (database == "SqlServer")
+        // SQL Server takes ß for ss by default, and an address that only looks like someone's would find their account.
+        builder.Property(user => user.NormalizedEmail).UseCollation("Latin1_General_100_BIN2");
+        builder.Property(user => user.NormalizedUserName).UseCollation("Latin1_General_100_BIN2");
+
+        //#endif
+        //#if (IsInsideProjectTemplate == true)
+        */
+        //#endif
         const string userName = "test";
         const string email = "test@bitfabric.co";
 
