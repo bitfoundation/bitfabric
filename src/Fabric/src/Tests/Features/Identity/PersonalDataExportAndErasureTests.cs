@@ -24,7 +24,7 @@ public class PersonalDataExportAndErasureTests
         var cancellationToken = TestContext.CancellationToken;
 
         await using var server = new AppTestServer();
-        await server.Build().Start(cancellationToken);
+        await server.Build(configureTestConfiguration: configuration => configuration["AI:OpenAI:ChatApiKey"] = "fake-key-never-used-by-these-tests").Start(cancellationToken);
 
         await using var client = server.CreateAppClient();
         var (email, userId) = await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
