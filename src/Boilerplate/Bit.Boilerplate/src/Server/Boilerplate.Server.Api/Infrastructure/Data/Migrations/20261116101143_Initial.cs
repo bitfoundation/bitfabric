@@ -1066,10 +1066,10 @@ public partial class _20261116101143_Initial : Migration
             columns: new[] { "Id", "ClaimType", "ClaimValue", "RoleId" },
             values: new object[,]
             {
-                { -9, "features", "3.2", new Guid("5ff71674-a1d5-4f97-abb7-d87d6b47d5ea") },
-                { -8, "mx-t", "-1", new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9") },
-                { -7, "mx-v-c", "10", new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9") },
-                { -6, "mx-p-s", "5", new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9") }
+                { -2090495275, "features", "3.2", new Guid("5ff71674-a1d5-4f97-abb7-d87d6b47d5ea") },
+                { -256950147, "mx-t", "-1", new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9") },
+                { -200764586, "mx-v-c", "10", new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9") },
+                { -102410710, "mx-p-s", "5", new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9") }
             });
 
         migrationBuilder.InsertData(
@@ -1183,16 +1183,16 @@ public partial class _20261116101143_Initial : Migration
             columns: new[] { "Id", "ClaimType", "ClaimValue", "RoleId" },
             values: new object[,]
             {
-                { -14, "features", "4.0", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9") },
-                { -13, "features", "3.3", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9") },
-                { -12, "features", "3.2", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9") },
-                { -11, "features", "3.1", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9") },
-                { -10, "features", "3.0", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9") },
-                { -5, "features", "4.0", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8") },
-                { -4, "features", "3.3", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8") },
-                { -3, "features", "3.2", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8") },
-                { -2, "features", "3.1", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8") },
-                { -1, "features", "3.0", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8") }
+                { -2015339100, "features", "3.1", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8") },
+                { -1899034957, "features", "3.3", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9") },
+                { -1778464150, "features", "3.0", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8") },
+                { -1436897786, "features", "4.0", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8") },
+                { -1265410091, "features", "3.2", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9") },
+                { -1195065313, "features", "3.3", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8") },
+                { -859471538, "features", "4.0", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9") },
+                { -400691465, "features", "3.2", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8") },
+                { -289085816, "features", "3.0", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9") },
+                { -164301158, "features", "3.1", new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9") }
             });
 
         migrationBuilder.InsertData(
