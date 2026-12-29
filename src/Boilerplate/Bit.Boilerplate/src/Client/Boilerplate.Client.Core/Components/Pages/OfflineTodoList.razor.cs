@@ -175,7 +175,7 @@ public partial class OfflineTodoList
 
     private void SearchTodoItems(string text)
     {
-        searchText = text;
+        searchText = text.Trim();
 
         FilterViewTodoItems();
     }

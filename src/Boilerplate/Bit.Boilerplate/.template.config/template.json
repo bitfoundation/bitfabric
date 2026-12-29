@@ -1042,6 +1042,7 @@
                     "exclude": [
                         "src/Tests/Features/Tenants/**",
                         "src/Tests/Features/Data/AnEntityOfATenantIsMarkedTests.cs",
+                        "src/Tests/Features/Data/AnEntityOfATenantKeepsItsOwnFilterTests.cs",
                         "src/Tests/Features/Data/StaleEditIsRefusedTests.cs"
                     ]
                 },
