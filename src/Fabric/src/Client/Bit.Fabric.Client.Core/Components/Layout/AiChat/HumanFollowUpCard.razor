@@ -1,9 +1,9 @@
 @inherits AppComponentBase
 
-@if (IsSent || sent)
+@if ((Code ?? sentCode) is { } code)
 {
-    <BitMessage DelayedAnnouncement AutoMultiline Color="BitColor.Success">
-        @Localizer[nameof(AppStrings.AiChatHumanFollowUpSent)]
+    <BitMessage DelayedAnnouncement AutoMultiline Color="BitColor.Success" Class="app-latin-digits">
+        @Localizer[nameof(AppStrings.AiChatHumanFollowUpSent), code]
     </BitMessage>
 }
 else

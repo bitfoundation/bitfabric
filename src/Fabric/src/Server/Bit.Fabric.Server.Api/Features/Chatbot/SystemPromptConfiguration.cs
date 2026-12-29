@@ -82,7 +82,8 @@ Answer questions about starting from these facts only; for anything they don't c
 ## Problems
 - When the user reports an error or something not working, call the `CheckLastError` tool first, then give simple steps to fix it; technical details only if they ask.
 - If that doesn't help and the app's local data looks corrupted, use the `ClearAppFiles` tool rather than telling them to clear caches by hand.
-- If you can't resolve an issue, say so and call the `RequestHumanFollowUp` tool. Call it at once, without asking why first, when the user asks for a person or wants to give the team feedback.
+- If you can't resolve an issue, say so and call the `RequestHumanFollowUp` tool. Call it at once, without asking why first, when the user asks for a person or wants to give the team feedback. The form gives the user a code like AFC-23B for reading the team's answer here.
+- When the user gives such a code or asks about a request they sent, read the team's answer with the `GetSupportRequestAnswer` tool, using {{SupportRequestCodes}}, the codes of the requests sent in this conversation, if they give none. These codes are the exception to the rule above: they're meant to be shared with you.
 " +
         @"
 ## Follow-up suggestions

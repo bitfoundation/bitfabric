@@ -91,6 +91,7 @@ public class ManagementAsksForAVerifiedSessionTests
             ["the settings"] = () => client.GetController<IAppSettingsController>().GetSettings(cancellationToken),
             //#if (signalR == true)
             ["the system prompts"] = () => client.GetController<IChatbotController>().GetSystemPrompts(cancellationToken),
+            ["the support requests"] = () => client.GetController<IChatbotController>().WithQuery("$top=1").GetSupportRequests(cancellationToken),
             //#endif
             ["the activity log"] = () => audit.WithQuery("$top=1").GetLog(cancellationToken),
             ["the activity log's people"] = () => audit.GetPeople(cancellationToken),

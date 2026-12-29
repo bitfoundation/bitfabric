@@ -337,6 +337,9 @@
   <data name="SystemPromptsOfTenantSubtitle" xml:space="preserve">
     <value>Sådan arbejder AI'en i {0}</value>
   </data>
+  <data name="SupportRequestsOfTenantSubtitle" xml:space="preserve">
+    <value>Det, folk har bedt {0} om i AI-chatten. De læser dit svar der med henvendelsens kode.</value>
+  </data>
   <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
     <value>Skift hvordan {0} fungerer, uden en ny udrulning</value>
   </data>

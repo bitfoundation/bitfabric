@@ -717,6 +717,18 @@
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>این یک پاسخ نمونه است. در اپ، پاسخ از مدل AI سرور می‌آید، که می‌تواند صفحه‌ها را هم باز کند و تم یا زبان را عوض کند.</value>
     </data>
+    <data name="SupportRequestSampleInvoice" xml:space="preserve">
+        <value>برای یک سفارش دو بار پول داده و می‌خواهد یکی از پرداخت‌ها برگردد. اپ فقط یک فاکتور نشان می‌دهد.</value>
+    </data>
+    <data name="SupportRequestSampleDelivery" xml:space="preserve">
+        <value>می‌پرسد آیا سفارشی که پولش داده شده می‌تواند به نشانی دیگری فرستاده شود.</value>
+    </data>
+    <data name="SupportRequestSampleAccount" xml:space="preserve">
+        <value>به ایمیل قدیمی‌اش دسترسی ندارد و می‌خواهد با ایمیل تازه وارد شود.</value>
+    </data>
+    <data name="SupportRequestSampleAnswer" xml:space="preserve">
+        <value>بله، تا وقتی بسته از پیش ما نرفته باشد. **نشانی تازه** را بفرستید تا همین امروز عوضش کنیم.</value>
+    </data>
     <data name="AiChatAskPerson" xml:space="preserve">
         <value>می‌خواهم با یک آدم حرف بزنم</value>
     </data>

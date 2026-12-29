@@ -21,13 +21,15 @@ public class HumanFollowUpTests
         await using var server = await StartServer(emails);
         await using var client = server.CreateAppClient();
 
-        await client.GetController<IChatbotController>().RequestHumanFollowUp(new()
+        var code = (await client.GetController<IChatbotController>().RequestHumanFollowUp(new()
         {
             ConversationSummary = "The export <script>alert(1)</script> fails.",
             Email = "jane@contoso.test"
-        }, TestContext.CancellationToken);
+        }, TestContext.CancellationToken)).Code!;
 
         var email = emails.Single();
+        Assert.Contains(code, email.Body);
+        Assert.Contains(PageUrls.SupportRequests, email.Body, "The team isn't told where to answer.");
         Assert.Contains("jane@contoso.test", email.Body);
         Assert.Contains("The export &lt;script&gt;alert(1)&lt;/script&gt; fails.", email.Body);
         Assert.DoesNotContain("<script>", email.Body, "Nothing the person or the model wrote renders.");

@@ -4,6 +4,9 @@ using System.IO.Compression;
 using System.Text.Json.Nodes;
 using Boilerplate.Server.Api.Features.PersonalData;
 using Boilerplate.Server.Api.Features.Identity.OAuth.Models;
+//#if (signalR == true)
+using Boilerplate.Shared.Features.Chatbot;
+//#endif
 //#if (notification == true)
 using Boilerplate.Shared.Features.PushNotification;
 //#endif
@@ -107,6 +110,8 @@ public class PersonalDataExportAndErasureTests
         }
 
         //#if (signalR == true)
+        var supportRequestCode = (await client.GetController<IChatbotController>().RequestHumanFollowUp(new() { ConversationSummary = "Asked by the export test." }, cancellationToken)).Code;
+
         // No column records who sent a picture to the chatbot, so it is outside her stores: the export names it as the
         // exception, and only the retention job deletes it.
         Guid aiChatImageId;
@@ -179,6 +184,13 @@ public class PersonalDataExportAndErasureTests
         Assert.AreEqual("Written by the export test.", productReviews["reviews"]!.AsArray().Single()!["text"]!.GetValue<string>());
         //#endif
 
+        //#if (signalR == true)
+        // What she asked a person for in the AI chat.
+        var supportRequest = sections["supportRequests"]!["data"]!.AsArray().Single()!;
+        Assert.AreEqual(supportRequestCode, supportRequest["code"]!.GetValue<string>());
+        Assert.AreEqual("Asked by the export test.", supportRequest["summary"]!.GetValue<string>());
+        //#endif
+
         // Nothing she signs in with leaves in the export.
         foreach (var credential in (string[])["passwordHash", "securityStamp", "concurrencyStamp", "p256dh", authenticatorKey.Replace(" ", "")])
         {
@@ -231,6 +243,7 @@ public class PersonalDataExportAndErasureTests
             //#endif
 
             //#if (signalR == true)
+            Assert.IsFalse(await dbContext.SupportRequests.IgnoreQueryFilters().AnyAsync(request => request.UserId == userId, cancellationToken), "Her support request survived the deletion.");
             Assert.IsTrue(await dbContext.Attachments.IgnoreQueryFilters().AnyAsync(attachment => attachment.Id == aiChatImageId, cancellationToken), "The chatbot picture, which nothing ties to her, was deleted with her.");
             //#endif
         }

@@ -158,7 +158,55 @@
     <value>Angemeldet als</value>
   </data>
   <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>Ihre Anfrage wurde erfolgreich gesendet. Ein Mitarbeiter meldet sich innerhalb von zwei Arbeitstagen bei Ihnen.</value>
+    <value>Gesendet. Ihr Code ist {0}. Unser Team antwortet innerhalb von zwei Arbeitstagen: Geben Sie den Code hier im Chat ein, um die Antwort zu lesen. Wenn wir Ihre E-Mail-Adresse haben, schreiben wir Ihnen, sobald sie da ist.</value>
+  </data>
+  <data name="SupportRequestsTitle" xml:space="preserve">
+    <value>Supportanfragen</value>
+  </data>
+  <data name="SupportRequestsSubtitle" xml:space="preserve">
+    <value>Was Menschen im KI-Chat von Ihrem Team erbeten haben. Dort lesen sie Ihre Antwort mit dem Code der Anfrage.</value>
+  </data>
+  <data name="FeatureSupportRequestsManage" xml:space="preserve">
+    <value>Supportanfragen beantworten</value>
+  </data>
+  <data name="FeatureSupportRequestsManageDescription" xml:space="preserve">
+    <value>Sehen, worum Menschen im KI-Chat eine Person gebeten haben, ihnen antworten und ihre Anfragen löschen.</value>
+  </data>
+  <data name="SupportRequestCode" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="SupportRequestAnswered" xml:space="preserve">
+    <value>Beantwortet</value>
+  </data>
+  <data name="SupportRequestNotAnswered" xml:space="preserve">
+    <value>Nicht beantwortet</value>
+  </data>
+  <data name="SupportRequestAnswer" xml:space="preserve">
+    <value>Antwort</value>
+  </data>
+  <data name="SupportRequestSendAnswer" xml:space="preserve">
+    <value>Antwort senden</value>
+  </data>
+  <data name="SupportRequestAnswerSent" xml:space="preserve">
+    <value>Ihre Antwort auf {0} wurde gesendet.</value>
+  </data>
+  <data name="SupportRequestWillEmail" xml:space="preserve">
+    <value>Wir teilen per E-Mail mit, dass die Antwort da ist. Die Antwort selbst steht nicht in der E-Mail: Sie wird im Chat mit dem Code gelesen.</value>
+  </data>
+  <data name="SupportRequestNoEmail" xml:space="preserve">
+    <value>Es wurde keine E-Mail-Adresse angegeben, daher können wir nicht mitteilen, dass die Antwort da ist. Sie wird gelesen, wenn im Chat mit dem Code danach gefragt wird.</value>
+  </data>
+  <data name="SupportRequestsEmpty" xml:space="preserve">
+    <value>Noch keine Anfragen</value>
+  </data>
+  <data name="SupportRequestsEmptyDescription" xml:space="preserve">
+    <value>Wenn der KI-Chat jemandem nicht helfen kann und um eine Person gebeten wird, erscheint die Anfrage hier.</value>
+  </data>
+  <data name="DeleteSupportRequest" xml:space="preserve">
+    <value>Anfrage löschen</value>
+  </data>
+  <data name="AreYouSureWannaDeleteSupportRequest" xml:space="preserve">
+    <value>Anfrage {0} und ihre Antwort löschen? Der Code öffnet danach nichts mehr.</value>
   </data>
   <data name="AiChatApprovalWhatHappens" xml:space="preserve">
     <value>Was passiert</value>

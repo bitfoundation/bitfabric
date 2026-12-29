@@ -1,0 +1,41 @@
+@import '../../../Styles/abstracts/_bit-css-variables.scss';
+
+.panel-header {
+    gap: 0.75rem;
+    display: flex;
+    align-items: center;
+}
+
+.details {
+    gap: 1rem;
+    display: flex;
+    padding-bottom: 1rem;
+    flex-direction: column;
+
+    ::deep .request-summary {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    ::deep .answer-editor {
+        --bit-MarkdownEditor-height: 18rem;
+    }
+}
+
+.facts {
+    margin: 0;
+    display: grid;
+    gap: 0.375rem 0.5rem;
+    grid-template-columns: min(9rem, 45%) 1fr;
+    font-size: $bit-typography-body2-font-size;
+
+    dt {
+        color: $bit-color-foreground-secondary;
+    }
+
+    dd {
+        margin: 0;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}

@@ -1341,6 +1341,36 @@ More in [your settings](/settings).</value>
     <data name="AppSystemPromptsDescription" xml:space="preserve">
         <value>The app's own System prompts page, with the prompts its AI chat and product images use.</value>
     </data>
+    <data name="AppSupportRequestsTitle" xml:space="preserve">
+        <value>Support requests</value>
+    </data>
+    <data name="AppSupportRequestsDescription" xml:space="preserve">
+        <value>The app's own page where a team answers the people its AI chat couldn't help.</value>
+    </data>
+    <data name="SupportRequestsOpen" xml:space="preserve">
+        <value>Open request</value>
+    </data>
+    <data name="SupportRequestsOpenWaiting" xml:space="preserve">
+        <value>Not answered</value>
+    </data>
+    <data name="SupportRequestsOpenAnswered" xml:space="preserve">
+        <value>Answered</value>
+    </data>
+    <data name="SupportRequestsOpenPhone" xml:space="preserve">
+        <value>Phone only</value>
+    </data>
+    <data name="SupportRequestSampleInvoice" xml:space="preserve">
+        <value>They paid twice for the same order and want one of the payments back. The app shows one invoice.</value>
+    </data>
+    <data name="SupportRequestSampleDelivery" xml:space="preserve">
+        <value>They ask whether an order can go to another address after it was paid.</value>
+    </data>
+    <data name="SupportRequestSampleAccount" xml:space="preserve">
+        <value>They lost access to their old email address and want to sign in with a new one.</value>
+    </data>
+    <data name="SupportRequestSampleAnswer" xml:space="preserve">
+        <value>Yes, until the parcel leaves us. Send us the **new address** and we'll change it today.</value>
+    </data>
     <data name="AppAllTenantsTitle" xml:space="preserve">
         <value>All tenants</value>
     </data>

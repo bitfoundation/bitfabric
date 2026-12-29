@@ -1,5 +1,8 @@
 //+:cnd:noEmit
 using Boilerplate.Server.Api.Features.Audit;
+//#if (signalR == true)
+using Boilerplate.Server.Api.Features.Chatbot;
+//#endif
 using Boilerplate.Server.Api.Features.Identity.Models;
 using Boilerplate.Server.Api.Features.Identity.OAuth.Models;
 using Boilerplate.Server.Api.Features.PersonalData;
@@ -52,6 +55,9 @@ public class EveryTableAboutAPersonIsInTheirExportTests
         //#endif
         //#if (offlineDb == true)
         [typeof(SyncedFile)] = "syncedFiles",
+        //#endif
+        //#if (signalR == true)
+        [typeof(SupportRequest)] = "supportRequests",
         //#endif
     };
 

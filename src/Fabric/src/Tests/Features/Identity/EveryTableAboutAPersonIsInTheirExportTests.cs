@@ -1,4 +1,5 @@
 using Bit.Fabric.Server.Api.Features.Audit;
+using Bit.Fabric.Server.Api.Features.Chatbot;
 using Bit.Fabric.Server.Api.Features.Identity.Models;
 using Bit.Fabric.Server.Api.Features.Identity.OAuth.Models;
 using Bit.Fabric.Server.Api.Features.Licensing.Models;
@@ -28,6 +29,7 @@ public class EveryTableAboutAPersonIsInTheirExportTests
         [typeof(PushNotificationSubscription)] = "pushSubscriptions",
         [typeof(TenantMembership)] = "tenants",
         [typeof(IssuedLicense)] = "licenses",
+        [typeof(SupportRequest)] = "supportRequests",
     };
 
     private const string TeamsOwn = "It is the team's own record of its project, which only notes which member it was.";

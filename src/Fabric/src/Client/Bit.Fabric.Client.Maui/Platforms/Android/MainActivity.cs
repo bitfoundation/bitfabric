@@ -21,7 +21,7 @@ namespace Bit.Fabric.Client.Maui.Platforms.Android;
                             PageUrls.SignUp, PageUrls.NotAuthorized, PageUrls.NotFound, PageUrls.About,
                             PageUrls.Roles, PageUrls.Users, PageUrls.OAuthClients, PageUrls.OAuthConsent, PageUrls.BackgroundJobs,
                             PageUrls.ManageMyTenants, PageUrls.ManageAllTenants,
-                            PageUrls.SystemPrompts,
+                            PageUrls.SystemPrompts, PageUrls.SupportRequests,
                             ],
                         AutoVerify = true,
                         Categories = [Intent.CategoryDefault, Intent.CategoryBrowsable])]

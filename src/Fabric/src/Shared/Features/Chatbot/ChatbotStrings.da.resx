@@ -158,7 +158,55 @@
     <value>Logget ind som</value>
   </data>
   <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>Din anmodning er sendt. En medarbejder vender tilbage til dig inden for to arbejdsdage.</value>
+    <value>Sendt. Din kode er {0}. Vores team svarer inden for to arbejdsdage: skriv koden her i chatten for at læse svaret. Har vi din e-mail, skriver vi til dig, når det er klar.</value>
+  </data>
+  <data name="SupportRequestsTitle" xml:space="preserve">
+    <value>Supporthenvendelser</value>
+  </data>
+  <data name="SupportRequestsSubtitle" xml:space="preserve">
+    <value>Det, folk har bedt dit team om i AI-chatten. De læser dit svar der med henvendelsens kode.</value>
+  </data>
+  <data name="FeatureSupportRequestsManage" xml:space="preserve">
+    <value>Besvare supporthenvendelser</value>
+  </data>
+  <data name="FeatureSupportRequestsManageDescription" xml:space="preserve">
+    <value>Se, hvad folk har bedt et menneske om i AI-chatten, svar dem, og slet deres henvendelser.</value>
+  </data>
+  <data name="SupportRequestCode" xml:space="preserve">
+    <value>Kode</value>
+  </data>
+  <data name="SupportRequestAnswered" xml:space="preserve">
+    <value>Besvaret</value>
+  </data>
+  <data name="SupportRequestNotAnswered" xml:space="preserve">
+    <value>Ikke besvaret</value>
+  </data>
+  <data name="SupportRequestAnswer" xml:space="preserve">
+    <value>Svar</value>
+  </data>
+  <data name="SupportRequestSendAnswer" xml:space="preserve">
+    <value>Send svar</value>
+  </data>
+  <data name="SupportRequestAnswerSent" xml:space="preserve">
+    <value>Dit svar på {0} er sendt.</value>
+  </data>
+  <data name="SupportRequestWillEmail" xml:space="preserve">
+    <value>Vi sender en e-mail om, at svaret er klar. Selve svaret står ikke i e-mailen: det læses i chatten med koden.</value>
+  </data>
+  <data name="SupportRequestNoEmail" xml:space="preserve">
+    <value>Der er ingen e-mail, så vi kan ikke sige til, når svaret er klar. Det læses, når der spørges i chatten med koden.</value>
+  </data>
+  <data name="SupportRequestsEmpty" xml:space="preserve">
+    <value>Ingen henvendelser endnu</value>
+  </data>
+  <data name="SupportRequestsEmptyDescription" xml:space="preserve">
+    <value>Når AI-chatten ikke kan hjælpe nogen, og de beder om et menneske, vises henvendelsen her.</value>
+  </data>
+  <data name="DeleteSupportRequest" xml:space="preserve">
+    <value>Slet henvendelsen</value>
+  </data>
+  <data name="AreYouSureWannaDeleteSupportRequest" xml:space="preserve">
+    <value>Vil du slette henvendelsen {0} og svaret? Koden åbner ikke noget derefter.</value>
   </data>
   <data name="AiChatApprovalWhatHappens" xml:space="preserve">
     <value>Hvad sker der</value>

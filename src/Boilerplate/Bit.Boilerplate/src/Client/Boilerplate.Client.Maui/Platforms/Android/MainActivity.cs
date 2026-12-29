@@ -39,6 +39,7 @@ namespace Boilerplate.Client.Maui.Platforms.Android;
                             //#endif
                             //#if (signalR == true)
                             PageUrls.SystemPrompts,
+                            PageUrls.SupportRequests,
                             //#endif
                             ],
                         AutoVerify = true,

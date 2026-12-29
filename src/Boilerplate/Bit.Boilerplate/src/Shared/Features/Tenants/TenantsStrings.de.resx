@@ -337,6 +337,9 @@
   <data name="SystemPromptsOfTenantSubtitle" xml:space="preserve">
     <value>So arbeitet die KI in {0}</value>
   </data>
+  <data name="SupportRequestsOfTenantSubtitle" xml:space="preserve">
+    <value>Was Menschen im KI-Chat von {0} erbeten haben. Dort lesen sie Ihre Antwort mit dem Code der Anfrage.</value>
+  </data>
   <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
     <value>Ändern Sie, wie {0} arbeitet, ohne neues Deployment</value>
   </data>

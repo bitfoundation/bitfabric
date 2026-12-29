@@ -158,7 +158,55 @@
     <value>وارد شده با حساب</value>
   </data>
   <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>درخواست شما با موفقیت ارسال شد. یک اپراتور حداکثر تا دو روز کاری دیگر با شما تماس می‌گیرد.</value>
+    <value>فرستاده شد. کد شما {0} است. تیم ما حداکثر تا دو روز کاری پاسخ می‌دهد: برای خواندن پاسخ، کد را همین‌جا در چت بنویسید. اگر ایمیلتان را داشته باشیم، وقتی آماده شد به شما خبر می‌دهیم.</value>
+  </data>
+  <data name="SupportRequestsTitle" xml:space="preserve">
+    <value>درخواست‌های پشتیبانی</value>
+  </data>
+  <data name="SupportRequestsSubtitle" xml:space="preserve">
+    <value>آنچه افراد در چت AI از تیم شما خواسته‌اند. پاسخ شما را همان‌جا با کد درخواست می‌خوانند.</value>
+  </data>
+  <data name="FeatureSupportRequestsManage" xml:space="preserve">
+    <value>پاسخ به درخواست‌های پشتیبانی</value>
+  </data>
+  <data name="FeatureSupportRequestsManageDescription" xml:space="preserve">
+    <value>دیدن آنچه افراد در چت AI از تیم خواسته‌اند، پاسخ به آن‌ها و حذف درخواست‌هایشان.</value>
+  </data>
+  <data name="SupportRequestCode" xml:space="preserve">
+    <value>کد</value>
+  </data>
+  <data name="SupportRequestAnswered" xml:space="preserve">
+    <value>پاسخ داده‌شده</value>
+  </data>
+  <data name="SupportRequestNotAnswered" xml:space="preserve">
+    <value>بی‌پاسخ</value>
+  </data>
+  <data name="SupportRequestAnswer" xml:space="preserve">
+    <value>پاسخ</value>
+  </data>
+  <data name="SupportRequestSendAnswer" xml:space="preserve">
+    <value>فرستادن پاسخ</value>
+  </data>
+  <data name="SupportRequestAnswerSent" xml:space="preserve">
+    <value>پاسخ شما به {0} فرستاده شد.</value>
+  </data>
+  <data name="SupportRequestWillEmail" xml:space="preserve">
+    <value>به او ایمیل می‌زنیم که پاسخ آماده است. خود پاسخ در ایمیل نیست و در چت با کد خوانده می‌شود.</value>
+  </data>
+  <data name="SupportRequestNoEmail" xml:space="preserve">
+    <value>ایمیلی نگذاشته است، پس نمی‌توانیم خبر بدهیم که پاسخ آماده است. وقتی در چت با کد بپرسد، آن را می‌خواند.</value>
+  </data>
+  <data name="SupportRequestsEmpty" xml:space="preserve">
+    <value>هنوز درخواستی نیست</value>
+  </data>
+  <data name="SupportRequestsEmptyDescription" xml:space="preserve">
+    <value>وقتی چت AI نتواند به کسی کمک کند و او از تیم کمک بخواهد، درخواستش اینجا دیده می‌شود.</value>
+  </data>
+  <data name="DeleteSupportRequest" xml:space="preserve">
+    <value>حذف درخواست</value>
+  </data>
+  <data name="AreYouSureWannaDeleteSupportRequest" xml:space="preserve">
+    <value>درخواست {0} و پاسخش حذف شود؟ پس از آن، کد دیگر چیزی را نشان نمی‌دهد.</value>
   </data>
   <data name="AiChatApprovalWhatHappens" xml:space="preserve">
     <value>چه اتفاقی می‌افتد</value>

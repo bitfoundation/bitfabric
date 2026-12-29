@@ -143,6 +143,7 @@ public partial class AppAiChat
                 CultureId = CultureInfo.CurrentCulture.LCID,
                 TimeZoneId = (await TimeZoneService.GetCurrentTimeZone()).Id,
                 DeviceInfo = TelemetryContext.Platform,
+                SupportRequestCodes = SupportRequestCodes(),
                 ChatMessagesHistory = VoiceCallHistory()
             }, callCts.Token);
 

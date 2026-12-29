@@ -717,6 +717,18 @@
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>هذه إجابة نموذجية. في التطبيق تأتي الإجابة من نموذج الذكاء الاصطناعي على الخادم، والذي يمكنه أيضًا فتح الصفحات وتبديل السمة أو اللغة.</value>
     </data>
+    <data name="SupportRequestSampleInvoice" xml:space="preserve">
+        <value>دفع مرتين مقابل الطلب نفسه ويريد استرداد إحدى الدفعتين. يعرض التطبيق فاتورة واحدة.</value>
+    </data>
+    <data name="SupportRequestSampleDelivery" xml:space="preserve">
+        <value>يسأل هل يمكن إرسال الطلب إلى عنوان آخر بعد دفعه.</value>
+    </data>
+    <data name="SupportRequestSampleAccount" xml:space="preserve">
+        <value>فقد الوصول إلى بريده الإلكتروني القديم ويريد تسجيل الدخول ببريد جديد.</value>
+    </data>
+    <data name="SupportRequestSampleAnswer" xml:space="preserve">
+        <value>نعم، حتى تغادر الشحنة مستودعنا. أرسل لنا **العنوان الجديد** وسنغيّره اليوم.</value>
+    </data>
     <data name="AiChatAskPerson" xml:space="preserve">
         <value>أريد التحدث إلى شخص</value>
     </data>

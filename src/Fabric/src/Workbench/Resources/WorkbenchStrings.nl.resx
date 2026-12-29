@@ -717,6 +717,18 @@
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>Dit is een voorbeeldantwoord. In de app komt het antwoord van het AI-model op de server, dat ook pagina's kan openen en het thema of de taal kan wisselen.</value>
     </data>
+    <data name="SupportRequestSampleInvoice" xml:space="preserve">
+        <value>Heeft twee keer voor dezelfde bestelling betaald en wil één betaling terug. De app toont één factuur.</value>
+    </data>
+    <data name="SupportRequestSampleDelivery" xml:space="preserve">
+        <value>Vraagt of een bestelling na betaling naar een ander adres kan.</value>
+    </data>
+    <data name="SupportRequestSampleAccount" xml:space="preserve">
+        <value>Heeft geen toegang meer tot het oude e-mailadres en wil met een nieuw adres inloggen.</value>
+    </data>
+    <data name="SupportRequestSampleAnswer" xml:space="preserve">
+        <value>Ja, zolang het pakket nog bij ons is. Stuur ons het **nieuwe adres**, dan passen we het vandaag aan.</value>
+    </data>
     <data name="AiChatAskPerson" xml:space="preserve">
         <value>Ik wil met een mens praten</value>
     </data>

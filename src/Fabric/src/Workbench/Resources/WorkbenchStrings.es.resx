@@ -717,6 +717,18 @@
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>Esta es una respuesta de ejemplo. En la app, la respuesta viene del modelo de IA del servidor, que también puede abrir páginas y cambiar el tema o el idioma.</value>
     </data>
+    <data name="SupportRequestSampleInvoice" xml:space="preserve">
+        <value>Pagó dos veces el mismo pedido y quiere recuperar uno de los pagos. La aplicación muestra una sola factura.</value>
+    </data>
+    <data name="SupportRequestSampleDelivery" xml:space="preserve">
+        <value>Pregunta si un pedido ya pagado puede enviarse a otra dirección.</value>
+    </data>
+    <data name="SupportRequestSampleAccount" xml:space="preserve">
+        <value>Perdió el acceso a su correo antiguo y quiere iniciar sesión con uno nuevo.</value>
+    </data>
+    <data name="SupportRequestSampleAnswer" xml:space="preserve">
+        <value>Sí, hasta que el paquete salga de aquí. Envíanos la **nueva dirección** y la cambiamos hoy.</value>
+    </data>
     <data name="AiChatAskPerson" xml:space="preserve">
         <value>Quiero hablar con una persona</value>
     </data>

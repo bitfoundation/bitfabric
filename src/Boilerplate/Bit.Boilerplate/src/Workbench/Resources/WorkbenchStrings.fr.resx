@@ -1341,6 +1341,36 @@ Plus dans [vos paramètres](/settings).</value>
     <data name="AppSystemPromptsDescription" xml:space="preserve">
         <value>La page des instructions système de l'app elle-même, avec celles qu'utilisent le chat IA et les images de produits.</value>
     </data>
+    <data name="AppSupportRequestsTitle" xml:space="preserve">
+        <value>Demandes d'assistance</value>
+    </data>
+    <data name="AppSupportRequestsDescription" xml:space="preserve">
+        <value>La page de l'application où une équipe répond à ceux que le chat IA n'a pas pu aider.</value>
+    </data>
+    <data name="SupportRequestsOpen" xml:space="preserve">
+        <value>Demande ouverte</value>
+    </data>
+    <data name="SupportRequestsOpenWaiting" xml:space="preserve">
+        <value>Sans réponse</value>
+    </data>
+    <data name="SupportRequestsOpenAnswered" xml:space="preserve">
+        <value>Répondue</value>
+    </data>
+    <data name="SupportRequestsOpenPhone" xml:space="preserve">
+        <value>Téléphone uniquement</value>
+    </data>
+    <data name="SupportRequestSampleInvoice" xml:space="preserve">
+        <value>A payé deux fois la même commande et souhaite récupérer l'un des paiements. L'application n'affiche qu'une facture.</value>
+    </data>
+    <data name="SupportRequestSampleDelivery" xml:space="preserve">
+        <value>Demande si une commande déjà payée peut être envoyée à une autre adresse.</value>
+    </data>
+    <data name="SupportRequestSampleAccount" xml:space="preserve">
+        <value>N'a plus accès à son ancienne adresse e-mail et souhaite se connecter avec une nouvelle.</value>
+    </data>
+    <data name="SupportRequestSampleAnswer" xml:space="preserve">
+        <value>Oui, tant que le colis est chez nous. Envoyez-nous la **nouvelle adresse** et nous la changerons aujourd'hui.</value>
+    </data>
     <data name="AppAllTenantsTitle" xml:space="preserve">
         <value>Tous les locataires</value>
     </data>

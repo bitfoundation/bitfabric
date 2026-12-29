@@ -262,6 +262,24 @@
   <data name="AccountExistsWhy" xml:space="preserve">
     <value>Si ce n’était pas vous, vous pouvez ignorer cet e-mail. Rien n’a changé sur votre compte.</value>
   </data>
+  <data name="SupportRequestAnsweredSubject" xml:space="preserve">
+    <value>Votre demande {0} a reçu une réponse</value>
+  </data>
+  <data name="SupportRequestAnsweredHeading" xml:space="preserve">
+    <value>Votre demande a reçu une réponse</value>
+  </data>
+  <data name="SupportRequestAnsweredPreheader" xml:space="preserve">
+    <value>Lisez-la dans le chat avec votre code.</value>
+  </data>
+  <data name="SupportRequestAnsweredBody" xml:space="preserve">
+    <value>Notre équipe a répondu à la demande que vous avez envoyée depuis le chat. Pour lire la réponse, ouvrez l'application et donnez ce code à l'assistant. Si vous étiez connecté lors de l'envoi, connectez-vous d'abord.</value>
+  </data>
+  <data name="SupportRequestAnsweredButton" xml:space="preserve">
+    <value>Ouvrir l'application</value>
+  </data>
+  <data name="SupportRequestAnsweredWhy" xml:space="preserve">
+    <value>Vous recevez cet e-mail car cette adresse est liée à une demande envoyée depuis notre chat.</value>
+  </data>
   <data name="TeamInvitationSubject" xml:space="preserve">
     <value>{0} vous a invité à rejoindre l’équipe {1} sur bit Fabric</value>
   </data>

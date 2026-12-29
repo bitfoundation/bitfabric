@@ -68,6 +68,11 @@ public class AppFeatures
 
         [Display(Name = nameof(AppStrings.FeatureAuditView), Description = nameof(AppStrings.FeatureAuditViewDescription))]
         public const string Audit_View = "1.11";
+
+        //#if (signalR == true)
+        [Display(Name = nameof(AppStrings.FeatureSupportRequestsManage), Description = nameof(AppStrings.FeatureSupportRequestsManageDescription))]
+        public const string SupportRequests_Manage = "1.12";
+        //#endif
     }
 
     public class System

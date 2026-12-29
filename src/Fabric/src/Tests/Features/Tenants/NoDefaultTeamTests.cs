@@ -109,6 +109,7 @@ public class NoDefaultTeamTests
 
         var teamAdminsChatbot = teamAdminClient.GetController<IChatbotController>();
         await Assert.ThrowsExactlyAsync<ForbiddenException>(() => teamAdminsChatbot.GetSystemPrompts(cancellationToken), "A team's admin read the prompt.");
+        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => teamAdminsChatbot.GetSupportRequests(cancellationToken), "A team's admin read what people asked bit Fabric's team.");
         await Assert.ThrowsExactlyAsync<ForbiddenException>(() => teamAdminsChatbot.UpdateSystemPrompt(new() { PromptKind = PromptKind.Support, Markdown = "Hijacked" }, cancellationToken),
             "A team's admin changed the prompt.");
 

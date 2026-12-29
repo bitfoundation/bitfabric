@@ -3,6 +3,7 @@ using System.Text.Json.Nodes;
 using Bit.Fabric.Server.Api.Features.Identity.OAuth.Models;
 using Bit.Fabric.Server.Api.Features.PersonalData;
 using Bit.Fabric.Server.Api.Features.Tenants;
+using Bit.Fabric.Shared.Features.Chatbot;
 using Bit.Fabric.Shared.Features.PushNotification;
 using FluentStorage.Storage;
 
@@ -64,6 +65,8 @@ public class PersonalDataExportAndErasureTests
 
             await dbContext.SaveChangesAsync(cancellationToken);
         }
+
+        var supportRequestCode = (await client.GetController<IChatbotController>().RequestHumanFollowUp(new() { ConversationSummary = "Asked by the export test." }, cancellationToken)).Code;
 
         // No column records who sent a picture to the chatbot, so it is outside her stores: the export names it as the
         // exception, and only the retention job deletes it.
@@ -127,6 +130,11 @@ public class PersonalDataExportAndErasureTests
         Assert.AreEqual("Some MCP client", authorizedApp["authorizedApplicationName"]!.GetValue<string>());
         Assert.AreEqual("dev-mcp", authorizedApp["authorizedScope"]!.GetValue<string>());
 
+        // What she asked a person for in the AI chat.
+        var supportRequest = sections["supportRequests"]!["data"]!.AsArray().Single()!;
+        Assert.AreEqual(supportRequestCode, supportRequest["code"]!.GetValue<string>());
+        Assert.AreEqual("Asked by the export test.", supportRequest["summary"]!.GetValue<string>());
+
         // Nothing she signs in with leaves in the export.
         foreach (var credential in (string[])["passwordHash", "securityStamp", "concurrencyStamp", "p256dh", authenticatorKey.Replace(" ", "")])
         {
@@ -156,6 +164,7 @@ public class PersonalDataExportAndErasureTests
             Assert.IsFalse(await dbContext.Users.IgnoreQueryFilters().AnyAsync(user => user.Id == userId, cancellationToken), "The account survived its deletion.");
             Assert.IsFalse(await dbContext.UserSessions.IgnoreQueryFilters().AnyAsync(session => session.UserId == userId, cancellationToken), "A session survived the deletion.");
             Assert.IsFalse(await dbContext.UserTokens.IgnoreQueryFilters().AnyAsync(token => token.UserId == userId, cancellationToken), "The authenticator key survived the deletion.");
+            Assert.IsFalse(await dbContext.SupportRequests.AnyAsync(request => request.UserId == userId, cancellationToken), "Her support request survived the deletion.");
             Assert.IsFalse(await dbContext.Attachments.IgnoreQueryFilters().AnyAsync(attachment => attachment.Id == userId, cancellationToken), "Her picture's rows survived the deletion.");
 
             foreach (var blob in pictureBlobs)

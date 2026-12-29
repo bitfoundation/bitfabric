@@ -21,6 +21,9 @@ public static class AiChatProtocol
     /// <summary>The device the app runs on, for the system prompt's variables.</summary>
     public const string DeviceInfo = "deviceInfo";
 
+    /// <summary>The codes of the requests for a person sent in this conversation, so the user can ask about them without typing one.</summary>
+    public const string SupportRequestCodes = "supportRequestCodes";
+
     #endregion
 
     #region What the server writes on an answer (BitAiGenerationMetadata.Extra)
@@ -54,6 +57,7 @@ public static class AiChatProtocol
     {
         public const string GetCurrentDateTime = nameof(GetCurrentDateTime);
         public const string RequestHumanFollowUp = nameof(RequestHumanFollowUp);
+        public const string GetSupportRequestAnswer = nameof(GetSupportRequestAnswer);
         public const string ShowFollowUpSuggestions = nameof(ShowFollowUpSuggestions);
         public const string GetAppPages = nameof(GetAppPages);
         public const string NavigateToPage = nameof(NavigateToPage);
@@ -70,7 +74,7 @@ public static class AiChatProtocol
         //#endif
 
         /// <summary>The calls the user doesn't see: the ones that only feed the model, and the suggestions, which show under the answer.</summary>
-        public static readonly IReadOnlySet<string> Hidden = new HashSet<string>([GetCurrentDateTime, GetAppPages, ShowFollowUpSuggestions]);
+        public static readonly IReadOnlySet<string> Hidden = new HashSet<string>([GetCurrentDateTime, GetAppPages, GetSupportRequestAnswer, ShowFollowUpSuggestions]);
 
         /// <summary>The calls drawn as a card of their own: a form, an approval, products.</summary>
         public static readonly IReadOnlySet<string> Cards = new HashSet<string>([

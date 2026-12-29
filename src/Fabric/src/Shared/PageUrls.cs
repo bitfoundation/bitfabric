@@ -144,6 +144,9 @@ public static partial class PageUrls
     [Description("Manage the AI assistant's system prompts. Requires sign-in.")]
     public const string SystemPrompts = "/system-prompts";
 
+    [Description("Answer the people who asked for a person in the AI chat. Requires sign-in.")]
+    public const string SupportRequests = "/support-requests";
+
     [Description("Manage the teams you own. Requires sign-in.")]
     public const string ManageMyTenants = "/manage-my-tenants";
 

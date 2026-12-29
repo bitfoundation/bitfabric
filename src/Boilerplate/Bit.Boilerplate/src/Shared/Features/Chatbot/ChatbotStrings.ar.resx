@@ -161,7 +161,58 @@
     <value>تم تسجيل الدخول باسم</value>
   </data>
   <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>تم إرسال طلبك بنجاح. سيتواصل معك أحد موظفي الدعم قريبًا.</value>
+    <value>تم الإرسال. رمزك هو {0}. احتفظ به: اكتبه هنا في الدردشة لقراءة ردّ فريقنا. وإذا كان بريدك الإلكتروني لدينا، فسنراسلك عندما يصبح الردّ جاهزًا.</value>
+  </data>
+  <data name="SupportRequestsTitle" xml:space="preserve">
+    <value>طلبات الدعم</value>
+  </data>
+  <data name="SupportRequestsSubtitle" xml:space="preserve">
+    <value>ما طلبه الناس من فريقك في دردشة الذكاء الاصطناعي. يقرؤون ردّك هناك باستخدام رمز الطلب.</value>
+  </data>
+  <data name="NavMenuSupportRequestsLine" xml:space="preserve">
+    <value>الردّ على من لم يستطع روبوت الذكاء الاصطناعي مساعدتهم</value>
+  </data>
+  <data name="FeatureSupportRequestsManage" xml:space="preserve">
+    <value>الردّ على طلبات الدعم</value>
+  </data>
+  <data name="FeatureSupportRequestsManageDescription" xml:space="preserve">
+    <value>الاطلاع على ما طلبه الناس من الفريق في دردشة الذكاء الاصطناعي والردّ عليهم وحذف طلباتهم.</value>
+  </data>
+  <data name="SupportRequestCode" xml:space="preserve">
+    <value>الرمز</value>
+  </data>
+  <data name="SupportRequestAnswered" xml:space="preserve">
+    <value>تم الردّ</value>
+  </data>
+  <data name="SupportRequestNotAnswered" xml:space="preserve">
+    <value>بلا ردّ</value>
+  </data>
+  <data name="SupportRequestAnswer" xml:space="preserve">
+    <value>الردّ</value>
+  </data>
+  <data name="SupportRequestSendAnswer" xml:space="preserve">
+    <value>إرسال الردّ</value>
+  </data>
+  <data name="SupportRequestAnswerSent" xml:space="preserve">
+    <value>تم إرسال ردّك على {0}.</value>
+  </data>
+  <data name="SupportRequestWillEmail" xml:space="preserve">
+    <value>سنرسل إليهم بريدًا إلكترونيًا بأن الردّ جاهز. لا يتضمن البريد الردّ نفسه: يقرؤونه في الدردشة باستخدام الرمز.</value>
+  </data>
+  <data name="SupportRequestNoEmail" xml:space="preserve">
+    <value>لم يتركوا بريدًا إلكترونيًا، لذا لا يمكننا إخبارهم بأن الردّ جاهز. يقرؤونه عندما يسألون في الدردشة باستخدام الرمز.</value>
+  </data>
+  <data name="SupportRequestsEmpty" xml:space="preserve">
+    <value>لا توجد طلبات بعد</value>
+  </data>
+  <data name="SupportRequestsEmptyDescription" xml:space="preserve">
+    <value>عندما لا تستطيع دردشة الذكاء الاصطناعي مساعدة شخص ما ويطلب التحدث إلى الفريق، يظهر طلبه هنا.</value>
+  </data>
+  <data name="DeleteSupportRequest" xml:space="preserve">
+    <value>حذف الطلب</value>
+  </data>
+  <data name="AreYouSureWannaDeleteSupportRequest" xml:space="preserve">
+    <value>هل تريد حذف الطلب {0} وردّه؟ لن يفتح رمزه أي شيء بعد ذلك.</value>
   </data>
   <data name="AiChatApprovalWhatHappens" xml:space="preserve">
     <value>ما الذي سيحدث</value>

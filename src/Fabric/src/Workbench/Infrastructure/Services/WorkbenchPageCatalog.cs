@@ -14,6 +14,7 @@ using Bit.Fabric.Workbench.Components.Pages.AppPages.AiChat;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.Audit;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.BackgroundJobs;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.BackgroundJobs.Data;
+using Bit.Fabric.Workbench.Components.Pages.AppPages.Chatbot;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.Licensing;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.Licensing.Data;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.OAuth.Data;
@@ -542,6 +543,28 @@ public static class WorkbenchPageCatalog
             nameof(WorkbenchStrings.CategoryAppPages),
             ["BitNav", "BitTextField", "BitButton"],
             "What your AI is told"),
+        new(SupportRequestsHost.PageKey,
+            "Support requests",
+            "Management > Support requests: what people asked a person for in the AI chat, the unanswered first, each opened to be answered, answered again or deleted",
+            BitIconName.Contact,
+            // The app's own page, on the sample requests (See SupportRequestsHost).
+            typeof(SupportRequestsHost),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitDataGrid", "BitPanel", "BitMarkdownEditor", "BitDialog"],
+            "What people asked a person for")
+        {
+            AppPageType = typeof(SupportRequestsPage),
+            Switches =
+            [
+                new(SupportRequestsHost.OpenSwitch, "Open request",
+                [
+                    new("closed", "Closed"),
+                    new(SupportRequestsHost.Waiting, "Not answered"),
+                    new(SupportRequestsHost.PhoneOnly, "Phone only"),
+                    new(SupportRequestsHost.Answered, "Answered")
+                ])
+            ]
+        },
         new("all-tenants",
             "All tenants",
             "The app's own page of every team, for global admins",

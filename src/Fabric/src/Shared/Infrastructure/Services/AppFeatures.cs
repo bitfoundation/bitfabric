@@ -95,6 +95,12 @@ public class AppFeatures
         /// </summary>
         [Display(Name = nameof(AppStrings.FeatureSystemPromptsWrite), Description = nameof(AppStrings.FeatureSystemPromptsWriteDescription))]
         public const string SystemPrompts_Write = "2.7";
+
+        /// <summary>
+        /// A System feature, so global admins only: the people who ask for a person write to bit Fabric, not to a team.
+        /// </summary>
+        [Display(Name = nameof(AppStrings.FeatureSupportRequestsManage), Description = nameof(AppStrings.FeatureSupportRequestsManageDescription))]
+        public const string SupportRequests_Manage = "2.8";
     }
 
     /// <summary>

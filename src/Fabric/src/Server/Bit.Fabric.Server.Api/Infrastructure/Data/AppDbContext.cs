@@ -38,6 +38,7 @@ public partial class AppDbContext
     public DbSet<WebAuthnCredential> WebAuthnCredential { get; set; } = default!;
 
     public DbSet<SystemPrompt> SystemPrompts { get; set; } = default!;
+    public DbSet<SupportRequest> SupportRequests { get; set; } = default!;
 
     public DbSet<Attachment> Attachments { get; set; } = default!;
 

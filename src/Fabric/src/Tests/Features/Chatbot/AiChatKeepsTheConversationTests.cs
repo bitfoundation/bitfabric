@@ -94,13 +94,20 @@ public partial class AiChatKeepsTheConversationTests : AiChatPanelTestBase
 
         // ---- Sent - signed in, she is reached at her account - it stays sent after a reload, rather than ask again ----
         await SendTheForm(panel).ClickAsync();
-        await Expect(panel.GetByText(AppStrings.AiChatHumanFollowUpSent)).ToBeVisibleAsync();
+        await Expect(SentMessage(panel)).ToBeVisibleAsync();
+        var sent = await SentMessage(panel).InnerTextAsync();
 
         await Page.ReloadAsync(new() { WaitUntil = WaitUntilState.NetworkIdle });
         panel = await OpenChatPanel();
 
-        await Expect(panel.GetByText(AppStrings.AiChatHumanFollowUpSent)).ToBeVisibleAsync();
+        await Expect(SentMessage(panel)).ToHaveTextAsync(sent);
         await Expect(SendTheForm(panel)).ToHaveCountAsync(0);
+
+        // The model is told the code, so she can ask about the request without typing it.
+        await SendChatMessageAfterAReload(panel, "has anyone answered?", chatClient);
+        var code = Regex.Match(sent, "[A-Z2-9]{3}-[A-Z2-9]{3}").Value;
+        Assert.IsNotEmpty(code);
+        Assert.Contains($"{{{{SupportRequestCodes}}}}: \"{code}\"", string.Join("\n", chatClient.ReceivedConversations[^1].Where(message => message.Role == ChatRole.System).Select(message => message.Text)));
 
         // ---- A change of language rebuilds the whole app, and the panel that reads the conversation back still has it ----
         // Only where there is another culture to be in.
@@ -119,6 +126,9 @@ public partial class AiChatKeepsTheConversationTests : AiChatPanelTestBase
         await Expect(panel.GetByText(LongStoryQuestion)).ToBeVisibleAsync();
         await Expect(panel.GetByText(ContactAnswer)).ToBeVisibleAsync();
     }
+
+    /// <summary>What stands in the form's place once it's sent, with the request's code.</summary>
+    private static ILocator SentMessage(ILocator panel) => panel.GetByText(new Regex(Regex.Escape(AppStrings.AiChatHumanFollowUpSent).Replace("\\{0}", "[A-Z2-9]{3}-[A-Z2-9]{3}")));
 
     /// <summary>The contact form's own Send, not the message box's.</summary>
     private static ILocator SendTheForm(ILocator panel) => panel.Locator("form").GetByRole(AriaRole.Button, new() { Name = AppStrings.Send, Exact = true });

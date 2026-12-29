@@ -88,6 +88,9 @@
                                         <AuthorizeView Policy="@AppFeatures.Management.SystemPrompts_Write">
                                             <AppNavItem Text="@localizer[nameof(AppStrings.SystemPromptsTitle)]" IconName="@BitIconName.TextDocumentSettings" Url="@PageUrls.SystemPrompts" Line="@localizer[nameof(AppStrings.NavMenuSystemPromptsLine)]" />
                                         </AuthorizeView>
+                                        <AuthorizeView Policy="@AppFeatures.Management.SupportRequests_Manage">
+                                            <AppNavItem Text="@localizer[nameof(AppStrings.SupportRequestsTitle)]" IconName="@BitIconName.Contact" Url="@PageUrls.SupportRequests" Line="@localizer[nameof(AppStrings.NavMenuSupportRequestsLine)]" />
+                                        </AuthorizeView>
                                         @*#endif*@
                                         @*#if (multitenant == true)*@
                                         <AuthorizeView Policy="@AppFeatures.Management.Tenant_Manage_Global">
@@ -147,6 +150,9 @@
                                         @*#if (signalR == true)*@
                                         <AuthorizeView Policy="@AppFeatures.Management.SystemPrompts_Write">
                                             <AppNavItem Text="@localizer[nameof(AppStrings.SystemPromptsTitle)]" IconName="@BitIconName.TextDocumentSettings" Url="@PageUrls.SystemPrompts" />
+                                        </AuthorizeView>
+                                        <AuthorizeView Policy="@AppFeatures.Management.SupportRequests_Manage">
+                                            <AppNavItem Text="@localizer[nameof(AppStrings.SupportRequestsTitle)]" IconName="@BitIconName.Contact" Url="@PageUrls.SupportRequests" />
                                         </AuthorizeView>
                                         @*#endif*@
                                         @*#if (multitenant == true)*@

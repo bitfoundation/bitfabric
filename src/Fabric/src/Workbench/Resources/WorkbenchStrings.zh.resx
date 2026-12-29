@@ -717,6 +717,18 @@
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>这是一个示例回答。在应用中，回答来自服务器上的 AI 模型，它还可以打开页面，以及切换主题或语言。</value>
     </data>
+    <data name="SupportRequestSampleInvoice" xml:space="preserve">
+        <value>同一订单付了两次款，希望退回其中一笔。应用中只显示一张发票。</value>
+    </data>
+    <data name="SupportRequestSampleDelivery" xml:space="preserve">
+        <value>询问付款后的订单能否改寄到其他地址。</value>
+    </data>
+    <data name="SupportRequestSampleAccount" xml:space="preserve">
+        <value>无法再访问旧邮箱，希望用新邮箱登录。</value>
+    </data>
+    <data name="SupportRequestSampleAnswer" xml:space="preserve">
+        <value>可以，只要包裹尚未寄出。请把**新地址**发给我们，我们今天就更改。</value>
+    </data>
     <data name="AiChatAskPerson" xml:space="preserve">
         <value>我想和真人沟通</value>
     </data>

@@ -259,6 +259,26 @@
   <data name="AccountExistsWhy" xml:space="preserve">
     <value>Hvis det ikke var dig, kan du ignorere denne e-mail. Intet er ændret på din konto.</value>
   </data>
+  <!--#if (signalR == true) -->
+  <data name="SupportRequestAnsweredSubject" xml:space="preserve">
+    <value>Der er svar på din henvendelse {0}</value>
+  </data>
+  <data name="SupportRequestAnsweredHeading" xml:space="preserve">
+    <value>Der er svar på din henvendelse</value>
+  </data>
+  <data name="SupportRequestAnsweredPreheader" xml:space="preserve">
+    <value>Læs det i chatten med din kode.</value>
+  </data>
+  <data name="SupportRequestAnsweredBody" xml:space="preserve">
+    <value>Vores team har svaret på den henvendelse, du sendte fra chatten. Åbn appen, og giv assistenten denne kode for at læse svaret. Var du logget ind, da du sendte den, så log ind først.</value>
+  </data>
+  <data name="SupportRequestAnsweredButton" xml:space="preserve">
+    <value>Åbn appen</value>
+  </data>
+  <data name="SupportRequestAnsweredWhy" xml:space="preserve">
+    <value>Du får denne e-mail, fordi adressen hører til en henvendelse sendt fra vores chat.</value>
+  </data>
+  <!--#endif -->
   <!--#if (multitenant == true) -->
   <data name="TenantInvitationSubject" xml:space="preserve">
     <value>{0} har inviteret dig til at blive medlem af {1} på Boilerplate</value>

@@ -161,7 +161,58 @@
     <value>Signed in as</value>
   </data>
   <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>Your request was sent successfully. A human operator will follow up with you soon.</value>
+    <value>Sent. Your code is {0}. Keep it: give it here in the chat to read our team's answer. If we have your email, we'll write to you when the answer is ready.</value>
+  </data>
+  <data name="SupportRequestsTitle" xml:space="preserve">
+    <value>Support requests</value>
+  </data>
+  <data name="SupportRequestsSubtitle" xml:space="preserve">
+    <value>What people asked your team for in the AI chat. They read your answer there, with the request's code.</value>
+  </data>
+  <data name="NavMenuSupportRequestsLine" xml:space="preserve">
+    <value>Answer the people the AI chatbot couldn't help</value>
+  </data>
+  <data name="FeatureSupportRequestsManage" xml:space="preserve">
+    <value>Answer support requests</value>
+  </data>
+  <data name="FeatureSupportRequestsManageDescription" xml:space="preserve">
+    <value>See what people asked a person for in the AI chat, answer them and delete their requests.</value>
+  </data>
+  <data name="SupportRequestCode" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="SupportRequestAnswered" xml:space="preserve">
+    <value>Answered</value>
+  </data>
+  <data name="SupportRequestNotAnswered" xml:space="preserve">
+    <value>Not answered</value>
+  </data>
+  <data name="SupportRequestAnswer" xml:space="preserve">
+    <value>Answer</value>
+  </data>
+  <data name="SupportRequestSendAnswer" xml:space="preserve">
+    <value>Send answer</value>
+  </data>
+  <data name="SupportRequestAnswerSent" xml:space="preserve">
+    <value>Your answer to {0} was sent.</value>
+  </data>
+  <data name="SupportRequestWillEmail" xml:space="preserve">
+    <value>We'll email them that the answer is ready. The answer itself isn't in the email: they read it in the chat with the code.</value>
+  </data>
+  <data name="SupportRequestNoEmail" xml:space="preserve">
+    <value>They left no email, so we can't tell them the answer is ready. They read it when they ask in the chat with the code.</value>
+  </data>
+  <data name="SupportRequestsEmpty" xml:space="preserve">
+    <value>No requests yet</value>
+  </data>
+  <data name="SupportRequestsEmptyDescription" xml:space="preserve">
+    <value>When the AI chat can't help someone and they ask for a person, their request shows up here.</value>
+  </data>
+  <data name="DeleteSupportRequest" xml:space="preserve">
+    <value>Delete the request</value>
+  </data>
+  <data name="AreYouSureWannaDeleteSupportRequest" xml:space="preserve">
+    <value>Delete request {0} and its answer? Its code won't open anything after that.</value>
   </data>
   <data name="AiChatApprovalWhatHappens" xml:space="preserve">
     <value>What happens</value>

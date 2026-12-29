@@ -4,6 +4,9 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components.Authorization;
+//#if (signalR == true)
+using Boilerplate.Workbench.Components.Pages.AppPages.Chatbot;
+//#endif
 //#if (multitenant == true)
 using Boilerplate.Shared.Features.Tenants.Dtos;
 using Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
@@ -225,6 +228,7 @@ public partial class ChromeShell
 
         //#if (signalR == true)
         var manageAiPrompt = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.SystemPrompts_Write);
+        var answerSupportRequests = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.SupportRequests_Manage);
         //#endif
 
         //#if (multitenant == true)
@@ -233,7 +237,7 @@ public partial class ChromeShell
 
         if (manageRoles || manageUsers || manageOAuthClients || manageJobs || viewActivityLog
             //#if (signalR == true)
-            || manageAiPrompt
+            || manageAiPrompt || answerSupportRequests
             //#endif
             //#if (multitenant == true)
             || manageTenantsGlobally
@@ -278,6 +282,11 @@ public partial class ChromeShell
             if (manageAiPrompt)
             {
                 managementItem.ChildItems.Add(new() { Text = AppLocalizer[nameof(AppStrings.SystemPromptsTitle)], IconName = BitIconName.TextDocumentSettings, Url = PageUrl("system-prompts", "#system-prompts") });
+            }
+
+            if (answerSupportRequests)
+            {
+                managementItem.ChildItems.Add(new() { Text = AppLocalizer[nameof(AppStrings.SupportRequestsTitle)], IconName = BitIconName.Contact, Url = PageUrl(SupportRequestsHost.PageKey, "#support-requests") });
             }
             //#endif
 

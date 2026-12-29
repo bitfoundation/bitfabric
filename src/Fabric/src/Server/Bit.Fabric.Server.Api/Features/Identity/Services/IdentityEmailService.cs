@@ -164,6 +164,27 @@ public partial class IdentityEmailService
         await SendEmail(body, user.Email!, user.DisplayName!, subject);
     }
 
+    /// <summary>The team has answered the request <paramref name="code"/> names, which the person reads in the AI chat: the answer itself isn't in the email.</summary>
+    public virtual Task SendSupportRequestAnswered(string toEmailAddress, string? toName, string code, string? cultureName, Uri webAppUrl, CancellationToken cancellationToken)
+    {
+        return InCulture(CultureInfoManager.GetCultureInfo(cultureName), async () =>
+        {
+            var subject = emailLocalizer[nameof(ApiStrings.SupportRequestAnsweredSubject), code];
+
+            if (hostEnvironment.IsDevelopment())
+            {
+                LogSendEmail(logger, subject, toEmailAddress, "SupportRequestAnswered", webAppUrl.ToString());
+            }
+
+            var body = await BuildBody<SupportRequestAnsweredTemplate>(new Dictionary<string, object?>()
+            {
+                [nameof(SupportRequestAnsweredTemplate.Model)] = new SupportRequestAnsweredTemplateModel { DisplayName = toName, Code = code, WebAppUrl = webAppUrl }
+            });
+
+            await SendEmail(body, toEmailAddress, toName ?? toEmailAddress, subject);
+        });
+    }
+
     /// <summary>Sends a message the recipient didn't ask for in their own language.</summary>
     public async Task InRecipientCulture(User user, Func<Task> send, CancellationToken cancellationToken)
     {
@@ -176,6 +197,11 @@ public partial class IdentityEmailService
             .Select(session => session.CultureName)
             .FirstOrDefaultAsync(cancellationToken));
 
+        await InCulture(recipientCulture, send);
+    }
+
+    private static async Task InCulture(CultureInfo? recipientCulture, Func<Task> send)
+    {
         // Flow-scoped and restored below, so the rest of the caller's request stays in their own culture.
         var (originalCulture, originalUICulture) = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
 

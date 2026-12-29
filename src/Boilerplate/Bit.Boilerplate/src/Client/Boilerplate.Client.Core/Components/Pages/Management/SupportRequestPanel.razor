@@ -1,0 +1,68 @@
+@using Boilerplate.Shared.Features.Chatbot
+@inherits AppComponentBase
+
+@* A support request whole, with the answer to write or change. *@
+<BitPanel IsOpen="Request is not null" IsOpenChanged="WrapHandled(async (bool isOpen) => { if (isOpen is false) await RequestChanged.InvokeAsync(null); })"
+          Size="640" ShowCloseButton ModeFull CloseButtonTitle="@Localizer[nameof(AppStrings.Close)]">
+    <Header>
+        @if (Request is { } request)
+        {
+            <div class="panel-header">
+                <BitText Typography="BitTypography.H5" Element="h2"><bdi dir="ltr" class="app-latin-digits">@request.Code</bdi></BitText>
+                <BitTag Text="@Localizer[request.IsAnswered ? nameof(AppStrings.SupportRequestAnswered) : nameof(AppStrings.SupportRequestNotAnswered)]" Color="@(request.IsAnswered ? BitColor.Success : BitColor.Warning)" Variant="BitVariant.Outline" Size="BitSize.Small" />
+            </div>
+        }
+    </Header>
+    <Body>
+        @if (Request is { } request)
+        {
+            <div class="details">
+                <dl class="facts app-latin-digits">
+                    <dt>@Localizer[nameof(AppStrings.AuditWhen)]</dt>
+                    <dd>@Text.Exact(request.CreatedOn)</dd>
+                    @if (request.Name is not null)
+                    {
+                        <dt>@Localizer[nameof(AppStrings.AuditWho)]</dt>
+                        <dd><bdi>@request.Name</bdi></dd>
+                    }
+                    @if (request.Email is not null)
+                    {
+                        <dt>@Localizer[nameof(AppStrings.Email)]</dt>
+                        <dd><BitLink Href="@($"mailto:{request.Email}")"><bdi dir="ltr">@request.Email</bdi></BitLink></dd>
+                    }
+                    @if (request.PhoneNumber is not null)
+                    {
+                        <dt>@Localizer[nameof(AppStrings.PhoneNumber)]</dt>
+                        <dd><BitLink Href="@($"tel:{request.PhoneNumber}")"><bdi dir="ltr">@request.PhoneNumber</bdi></BitLink></dd>
+                    }
+                </dl>
+
+                <BitText Dir="BitDir.Auto" Typography="BitTypography.Body1" Class="request-summary">@request.Summary</BitText>
+
+                <BitMarkdownEditor @bind-Value="request.Answer" Label="@Localizer[nameof(AppStrings.SupportRequestAnswer)]"
+                                   MaxLength="SupportRequestDto.MaxAnswerLength" Class="answer-editor" />
+
+                <BitMessage AutoMultiline Color="@(request.Email is null ? BitColor.Warning : BitColor.Info)">
+                    @Localizer[request.Email is null ? nameof(AppStrings.SupportRequestNoEmail) : nameof(AppStrings.SupportRequestWillEmail)]
+                </BitMessage>
+
+                <BitStack Horizontal Gap="0.5rem">
+                    <BitButton AutoLoading IconName="@BitIconName.Send" Disabled="string.IsNullOrWhiteSpace(request.Answer)" OnClick="WrapHandled(() => SendAnswer(request))">
+                        @Localizer[nameof(AppStrings.SupportRequestSendAnswer)]
+                    </BitButton>
+                    <BitButton Variant="BitVariant.Text" Color="BitColor.Error" IconName="@BitIconName.Delete" OnClick="() => isDeleteDialogOpen = true">
+                        @Localizer[nameof(AppStrings.Delete)]
+                    </BitButton>
+                </BitStack>
+            </div>
+        }
+    </Body>
+</BitPanel>
+
+<BitDialog OnOk="WrapHandled(DeleteRequest)"
+           @bind-IsOpen="isDeleteDialogOpen"
+           OkText="@Localizer[nameof(AppStrings.Delete)]"
+           CancelText="@Localizer[nameof(AppStrings.Cancel)]"
+           Classes="@(new() { OkButton = "app-danger-button" })"
+           Title="@Localizer[nameof(AppStrings.DeleteSupportRequest)]"
+           Message="@Localizer[nameof(AppStrings.AreYouSureWannaDeleteSupportRequest), Request?.Code ?? ""]" />

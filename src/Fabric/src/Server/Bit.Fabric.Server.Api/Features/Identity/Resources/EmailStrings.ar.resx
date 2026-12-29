@@ -262,6 +262,24 @@
   <data name="AccountExistsWhy" xml:space="preserve">
     <value>إذا لم تكن أنت، يمكنك تجاهل هذه الرسالة. لم يتغير شيء في حسابك.</value>
   </data>
+  <data name="SupportRequestAnsweredSubject" xml:space="preserve">
+    <value>تم الردّ على طلبك {0}</value>
+  </data>
+  <data name="SupportRequestAnsweredHeading" xml:space="preserve">
+    <value>تم الردّ على طلبك</value>
+  </data>
+  <data name="SupportRequestAnsweredPreheader" xml:space="preserve">
+    <value>اقرأه في الدردشة باستخدام رمزك.</value>
+  </data>
+  <data name="SupportRequestAnsweredBody" xml:space="preserve">
+    <value>ردّ فريقنا على الطلب الذي أرسلته من الدردشة. لقراءة الردّ، افتح التطبيق وأعطِ المساعد هذا الرمز. وإذا كنت قد سجّلت الدخول عند إرساله، فسجّل الدخول أولًا.</value>
+  </data>
+  <data name="SupportRequestAnsweredButton" xml:space="preserve">
+    <value>فتح التطبيق</value>
+  </data>
+  <data name="SupportRequestAnsweredWhy" xml:space="preserve">
+    <value>تصلك هذه الرسالة لأن عنوان البريد هذا مرتبط بطلب أُرسل من دردشتنا.</value>
+  </data>
   <data name="TeamInvitationSubject" xml:space="preserve">
     <value>دعاك {0} إلى فريق {1} على bit Fabric</value>
   </data>

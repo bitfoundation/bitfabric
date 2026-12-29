@@ -5,8 +5,9 @@ using Microsoft.Extensions.Localization;
 namespace Bit.Fabric.Workbench.Components.Pages.AppPages.Chatbot.Data;
 
 /// <summary>
-/// The stand-in for the app's <see cref="IChatbotController"/>, for the System prompts page: one prompt of each kind, a
-/// shorter one in the shape a new app is seeded with (SystemPromptConfiguration). What a view saves stays there.
+/// The stand-in for the app's <see cref="IChatbotController"/>, for the System prompts page - one prompt of each kind, a
+/// shorter one in the shape a new app is seeded with (SystemPromptConfiguration) - the Support requests page and the chat's
+/// contact form. What a view saves stays there.
 /// </summary>
 public sealed class WorkbenchChatbotController(WorkbenchScenarioState scenarioState, IStringLocalizer<WorkbenchStrings> localizer)
     : WorkbenchQueryStandIn(scenarioState, "chatbot"), IChatbotController
@@ -82,5 +83,22 @@ public sealed class WorkbenchChatbotController(WorkbenchScenarioState scenarioSt
     public Task<StartVoiceCallResponseDto> StartVoiceCall(StartVoiceCallRequestDto request, CancellationToken cancellationToken)
         => Save<StartVoiceCallResponseDto>(() => throw new BadRequestException(localizer[nameof(WorkbenchStrings.AiChatVoiceCallNote)]), cancellationToken);
 
-    public Task RequestHumanFollowUp(HumanFollowUpRequestDto request, CancellationToken cancellationToken) => Save(() => { }, cancellationToken);
+    public Task<HumanFollowUpResponseDto> RequestHumanFollowUp(HumanFollowUpRequestDto request, CancellationToken cancellationToken)
+        => Save(() => new HumanFollowUpResponseDto { Code = "AFC-23B" }, cancellationToken);
+
+    public Task<PagedResponse<SupportRequestDto>> GetSupportRequests(CancellationToken cancellationToken)
+        => Load("requests", () => Paged(Requests), NoRows<SupportRequestDto>, cancellationToken);
+
+    public Task<SupportRequestDto> AnswerSupportRequest(AnswerSupportRequestDto dto, CancellationToken cancellationToken)
+        => Save(() =>
+        {
+            var request = Requests.Single(request => request.Id == dto.Id);
+            (request.Answer, request.AnsweredOn, request.IsAnswered, request.Version) = (dto.Answer, DateTimeOffset.UtcNow, true, request.Version + 1);
+            return request;
+        }, cancellationToken);
+
+    public Task DeleteSupportRequest(Guid id, long version, CancellationToken cancellationToken)
+        => Save(() => { Requests.RemoveAll(request => request.Id == id); }, cancellationToken);
+
+    private List<SupportRequestDto> Requests => field ??= SupportRequestSamples.All(localizer);
 }

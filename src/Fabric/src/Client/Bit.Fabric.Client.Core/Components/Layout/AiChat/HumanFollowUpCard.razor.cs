@@ -16,16 +16,16 @@ public partial class HumanFollowUpCard
     /// <summary>The model's draft, in the user's language.</summary>
     [Parameter] public string? ConversationSummary { get; set; }
 
-    /// <summary>Sent already, in this visit or one before it: the form gives way to its confirmation.</summary>
-    [Parameter] public bool IsSent { get; set; }
+    /// <summary>The code of the request sent from this card, in this visit or one before it: the form gives way to it.</summary>
+    [Parameter] public string? Code { get; set; }
 
-    /// <summary>Keeps that it was sent with the conversation, so it isn't offered again once the app reloads it.</summary>
-    [Parameter] public EventCallback OnSent { get; set; }
+    /// <summary>Keeps the code with the conversation, so it's still there once the app reloads it.</summary>
+    [Parameter] public EventCallback<string> OnSent { get; set; }
 
     private readonly FollowUpRequest request = new();
 
-    /// <summary>Sent from this card just now, ahead of <see cref="IsSent"/> coming back from the conversation.</summary>
-    private bool sent;
+    /// <summary>The code of what was sent just now, ahead of <see cref="Code"/> coming back from the conversation.</summary>
+    private string? sentCode;
 
     private bool isSending;
 
@@ -45,8 +45,8 @@ public partial class HumanFollowUpCard
     }
 
     /// <summary>
-    /// The server emails the request to the team (See <c>ChatbotController.RequestHumanFollowUp</c>), and only once it has
-    /// taken it does the card say it was sent. A signed-in user's own details are the server's to read.
+    /// The server keeps the request and emails the team about it (See <c>ChatbotController.RequestHumanFollowUp</c>), and only
+    /// once it has does the card say it was sent. A signed-in user's own details are the server's to read.
     /// </summary>
     private async Task Send()
     {
@@ -56,21 +56,19 @@ public partial class HumanFollowUpCard
 
         try
         {
-            await chatbotController.RequestHumanFollowUp(new()
+            sentCode = (await chatbotController.RequestHumanFollowUp(new()
             {
                 ConversationSummary = request.ConversationSummary,
                 Email = CurrentUser is null ? request.Email : null,
                 PhoneNumber = CurrentUser is null ? request.PhoneNumber : null
-            }, CurrentCancellationToken);
-
-            sent = true;
+            }, CurrentCancellationToken)).Code;
         }
         finally
         {
             isSending = false;
         }
 
-        await OnSent.InvokeAsync();
+        await OnSent.InvokeAsync(sentCode);
     }
 
     [DtoResourceType(typeof(AppStrings))]

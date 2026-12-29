@@ -1341,6 +1341,36 @@ Más en [tus ajustes](/settings).</value>
     <data name="AppSystemPromptsDescription" xml:space="preserve">
         <value>La página de prompts del sistema de la propia app, con los prompts que usan el chat de IA y las imágenes de producto.</value>
     </data>
+    <data name="AppSupportRequestsTitle" xml:space="preserve">
+        <value>Solicitudes de soporte</value>
+    </data>
+    <data name="AppSupportRequestsDescription" xml:space="preserve">
+        <value>La página de la aplicación donde un equipo responde a quienes el chat de IA no pudo ayudar.</value>
+    </data>
+    <data name="SupportRequestsOpen" xml:space="preserve">
+        <value>Solicitud abierta</value>
+    </data>
+    <data name="SupportRequestsOpenWaiting" xml:space="preserve">
+        <value>Sin responder</value>
+    </data>
+    <data name="SupportRequestsOpenAnswered" xml:space="preserve">
+        <value>Respondida</value>
+    </data>
+    <data name="SupportRequestsOpenPhone" xml:space="preserve">
+        <value>Solo teléfono</value>
+    </data>
+    <data name="SupportRequestSampleInvoice" xml:space="preserve">
+        <value>Pagó dos veces el mismo pedido y quiere recuperar uno de los pagos. La aplicación muestra una sola factura.</value>
+    </data>
+    <data name="SupportRequestSampleDelivery" xml:space="preserve">
+        <value>Pregunta si un pedido ya pagado puede enviarse a otra dirección.</value>
+    </data>
+    <data name="SupportRequestSampleAccount" xml:space="preserve">
+        <value>Perdió el acceso a su correo antiguo y quiere iniciar sesión con uno nuevo.</value>
+    </data>
+    <data name="SupportRequestSampleAnswer" xml:space="preserve">
+        <value>Sí, hasta que el paquete salga de aquí. Envíanos la **nueva dirección** y la cambiamos hoy.</value>
+    </data>
     <data name="AppAllTenantsTitle" xml:space="preserve">
         <value>Todos los inquilinos</value>
     </data>

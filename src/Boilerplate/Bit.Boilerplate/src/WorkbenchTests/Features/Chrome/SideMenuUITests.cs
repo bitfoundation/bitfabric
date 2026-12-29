@@ -92,6 +92,7 @@ public class SideMenuUITests : AppViewPageTest
 
         //#if (signalR == true)
         await Expect(SideMenuLink(AppStrings.SystemPromptsTitle)).ToBeVisibleAsync();
+        await Expect(SideMenuLink(AppStrings.SupportRequestsTitle)).ToBeVisibleAsync();
         //#endif
 
         //#if (multitenant == true)

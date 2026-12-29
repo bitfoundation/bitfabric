@@ -80,6 +80,14 @@ public partial class TestIdentityEmailService : IdentityEmailService
         return Task.CompletedTask;
     }
 
+    //#if (signalR == true)
+    public override Task SendSupportRequestAnswered(string toEmailAddress, string? toName, string code, string? cultureName, Uri webAppUrl, CancellationToken cancellationToken)
+    {
+        captureStore.Add(new() { Kind = CapturedEmailKind.SupportRequestAnswered, ToEmailAddress = toEmailAddress, Token = code, Link = webAppUrl });
+        return Task.CompletedTask;
+    }
+    //#endif
+
     //#if (multitenant == true)
     public override Task SendTenantInvitation(User user, string inviterDisplayName, string tenantTitle, Uri link, CancellationToken cancellationToken)
     {

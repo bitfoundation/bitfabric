@@ -161,7 +161,58 @@
     <value>Sesión iniciada como</value>
   </data>
   <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>Tu solicitud se envió correctamente. Un operador se pondrá en contacto contigo pronto.</value>
+    <value>Enviado. Tu código es {0}. Guárdalo: escríbelo aquí en el chat para leer la respuesta de nuestro equipo. Si tenemos tu correo, te escribiremos cuando la respuesta esté lista.</value>
+  </data>
+  <data name="SupportRequestsTitle" xml:space="preserve">
+    <value>Solicitudes de soporte</value>
+  </data>
+  <data name="SupportRequestsSubtitle" xml:space="preserve">
+    <value>Lo que la gente ha pedido a tu equipo en el chat de IA. Allí leen tu respuesta con el código de la solicitud.</value>
+  </data>
+  <data name="NavMenuSupportRequestsLine" xml:space="preserve">
+    <value>Responde a quienes el chatbot de IA no pudo ayudar</value>
+  </data>
+  <data name="FeatureSupportRequestsManage" xml:space="preserve">
+    <value>Responder solicitudes de soporte</value>
+  </data>
+  <data name="FeatureSupportRequestsManageDescription" xml:space="preserve">
+    <value>Ver lo que la gente pidió a una persona en el chat de IA, responderles y eliminar sus solicitudes.</value>
+  </data>
+  <data name="SupportRequestCode" xml:space="preserve">
+    <value>Código</value>
+  </data>
+  <data name="SupportRequestAnswered" xml:space="preserve">
+    <value>Respondida</value>
+  </data>
+  <data name="SupportRequestNotAnswered" xml:space="preserve">
+    <value>Sin responder</value>
+  </data>
+  <data name="SupportRequestAnswer" xml:space="preserve">
+    <value>Respuesta</value>
+  </data>
+  <data name="SupportRequestSendAnswer" xml:space="preserve">
+    <value>Enviar respuesta</value>
+  </data>
+  <data name="SupportRequestAnswerSent" xml:space="preserve">
+    <value>Tu respuesta a {0} se ha enviado.</value>
+  </data>
+  <data name="SupportRequestWillEmail" xml:space="preserve">
+    <value>Le avisaremos por correo de que la respuesta está lista. La respuesta no va en el correo: se lee en el chat con el código.</value>
+  </data>
+  <data name="SupportRequestNoEmail" xml:space="preserve">
+    <value>No dejó correo, así que no podemos avisarle de que la respuesta está lista. La leerá cuando pregunte en el chat con el código.</value>
+  </data>
+  <data name="SupportRequestsEmpty" xml:space="preserve">
+    <value>Aún no hay solicitudes</value>
+  </data>
+  <data name="SupportRequestsEmptyDescription" xml:space="preserve">
+    <value>Cuando el chat de IA no puede ayudar a alguien y pide hablar con una persona, su solicitud aparece aquí.</value>
+  </data>
+  <data name="DeleteSupportRequest" xml:space="preserve">
+    <value>Eliminar la solicitud</value>
+  </data>
+  <data name="AreYouSureWannaDeleteSupportRequest" xml:space="preserve">
+    <value>¿Eliminar la solicitud {0} y su respuesta? Después, su código no abrirá nada.</value>
   </data>
   <data name="AiChatApprovalWhatHappens" xml:space="preserve">
     <value>Qué pasará</value>

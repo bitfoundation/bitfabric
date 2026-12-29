@@ -35,8 +35,8 @@ public partial class EmailServiceJobsRunner
     }
 
     /// <summary>
-    /// Sends the team a person's request for a human (See <c>ChatbotController.RequestHumanFollowUp</c>), which nothing but
-    /// this job keeps: it is retried for hours, Hangfire's default, and then stays among the failed jobs.
+    /// Tells the team of a person's request for a human (See <c>ChatbotController.RequestHumanFollowUp</c>): it is retried
+    /// for hours, Hangfire's default, and then stays among the failed jobs.
     /// </summary>
     public async Task SendHumanFollowUpJob(string subject, string body, string? replyTo, CancellationToken cancellationToken = default)
     {

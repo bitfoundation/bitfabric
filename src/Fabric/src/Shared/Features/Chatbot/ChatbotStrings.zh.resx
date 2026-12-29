@@ -158,7 +158,55 @@
     <value>当前登录身份</value>
   </data>
   <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>你的请求已成功发送。人工客服会在两个工作日内与你联系。</value>
+    <value>已发送。你的代码是 {0}。我们的团队会在两个工作日内答复：在此聊天中输入该代码即可查看。如果我们有你的邮箱，答复准备好后会写信通知你。</value>
+  </data>
+  <data name="SupportRequestsTitle" xml:space="preserve">
+    <value>支持请求</value>
+  </data>
+  <data name="SupportRequestsSubtitle" xml:space="preserve">
+    <value>用户在 AI 聊天中向您的团队提出的请求。他们凭请求代码在聊天中查看您的答复。</value>
+  </data>
+  <data name="FeatureSupportRequestsManage" xml:space="preserve">
+    <value>答复支持请求</value>
+  </data>
+  <data name="FeatureSupportRequestsManageDescription" xml:space="preserve">
+    <value>查看用户在 AI 聊天中请求人工协助的内容，进行答复并删除请求。</value>
+  </data>
+  <data name="SupportRequestCode" xml:space="preserve">
+    <value>代码</value>
+  </data>
+  <data name="SupportRequestAnswered" xml:space="preserve">
+    <value>已答复</value>
+  </data>
+  <data name="SupportRequestNotAnswered" xml:space="preserve">
+    <value>未答复</value>
+  </data>
+  <data name="SupportRequestAnswer" xml:space="preserve">
+    <value>答复</value>
+  </data>
+  <data name="SupportRequestSendAnswer" xml:space="preserve">
+    <value>发送答复</value>
+  </data>
+  <data name="SupportRequestAnswerSent" xml:space="preserve">
+    <value>您对 {0} 的答复已发送。</value>
+  </data>
+  <data name="SupportRequestWillEmail" xml:space="preserve">
+    <value>我们会发送邮件告知答复已准备好。邮件中不包含答复内容：对方凭代码在聊天中查看。</value>
+  </data>
+  <data name="SupportRequestNoEmail" xml:space="preserve">
+    <value>对方未留下邮箱，因此我们无法告知答复已准备好。对方在聊天中凭代码询问时即可查看。</value>
+  </data>
+  <data name="SupportRequestsEmpty" xml:space="preserve">
+    <value>暂无请求</value>
+  </data>
+  <data name="SupportRequestsEmptyDescription" xml:space="preserve">
+    <value>当 AI 聊天无法帮到用户、用户请求人工协助时，其请求会显示在这里。</value>
+  </data>
+  <data name="DeleteSupportRequest" xml:space="preserve">
+    <value>删除请求</value>
+  </data>
+  <data name="AreYouSureWannaDeleteSupportRequest" xml:space="preserve">
+    <value>删除请求 {0} 及其答复？删除后该代码将无法再查看任何内容。</value>
   </data>
   <data name="AiChatApprovalWhatHappens" xml:space="preserve">
     <value>将会发生什么</value>

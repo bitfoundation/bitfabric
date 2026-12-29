@@ -337,6 +337,9 @@
   <data name="SystemPromptsOfTenantSubtitle" xml:space="preserve">
     <value>AI 在 {0} 中如何工作</value>
   </data>
+  <data name="SupportRequestsOfTenantSubtitle" xml:space="preserve">
+    <value>用户在 AI 聊天中向 {0} 提出的请求。他们凭请求代码在聊天中查看您的答复。</value>
+  </data>
   <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
     <value>无需重新部署，即可改变 {0} 的运作方式</value>
   </data>

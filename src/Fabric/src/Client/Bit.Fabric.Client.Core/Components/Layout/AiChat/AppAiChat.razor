@@ -95,8 +95,8 @@
 @code {
     private RenderFragment HumanFollowUp(BitAiToolCallContext context) =>
         @<HumanFollowUpCard ConversationSummary="@Argument(context.Call, "conversationSummary")"
-                            IsSent="@IsFollowUpSent(context)"
-                            OnSent="@(() => MarkFollowUpSent(context))" />;
+                            Code="@FollowUpCode(context)"
+                            OnSent="@((string code) => KeepFollowUpCode(context, code))" />;
 
 
     private RenderFragment ApprovalDetails(BitAiToolCallPart call) =>

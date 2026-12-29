@@ -1,9 +1,7 @@
-using System.Net;
 using System.Security.Cryptography;
 using System.Text;
 using Bit.Fabric.Server.Api.Features.Chatbot.VoiceCall;
 using Bit.Fabric.Shared.Features.Chatbot;
-using Hangfire;
 using Microsoft.AspNetCore.RateLimiting;
 
 namespace Bit.Fabric.Server.Api.Features.Chatbot;
@@ -15,7 +13,6 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
     [AutoInject] private IFusionCache cache = default!;
     [AutoInject] private IServiceProvider serviceProvider = default!;
     [AutoInject] private ChatbotAnswerSigner answerSigner = default!;
-    [AutoInject] private IBackgroundJobClient backgroundJobClient = default!;
 
     /// <summary>The largest recording the speech endpoints accept; the Dev MCP reports this value rather than a copy of it.</summary>
     public const int MaxSpeechUploadSizeBytes = 2 * 1024 * 1024;
@@ -161,53 +158,6 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
     }
 
     /// <summary>
-    /// A person asks for a human after the AI chat couldn't help them (See HumanFollowUpCard): the request goes by email to
-    /// the team (Email:HumanFollowUpTo), who answer it from there. A signed-in user's own email and phone number are used
-    /// rather than any the request names; an anonymous person gives at least one of them.
-    /// </summary>
-    [HttpPost]
-    [AllowAnonymous]
-    [EnableRateLimiting(RateLimitOptionsExtensions.HUMAN_FOLLOW_UP)]
-    [FeatureSwitch(nameof(FeatureSwitches.AiChat))]
-    public async Task RequestHumanFollowUp(HumanFollowUpRequestDto request, CancellationToken cancellationToken)
-    {
-        string? name = null, email = request.Email?.Trim(), phoneNumber = request.PhoneNumber?.Trim();
-        Guid? userId = null;
-
-        if (User.IsAuthenticated())
-        {
-            userId = User.GetUserId();
-
-            var user = await DbContext.Users.AsNoTracking().FirstOrDefaultAsync(user => user.Id == userId, cancellationToken)
-                ?? throw new UnauthorizedException();
-
-            (name, email, phoneNumber) = (user.DisplayName, user.Email, user.PhoneNumber);
-        }
-
-        if (string.IsNullOrWhiteSpace(email) && string.IsNullOrWhiteSpace(phoneNumber))
-            throw new BadRequestException(Localizer[nameof(AppStrings.EitherProvideEmailOrPhoneNumber)]);
-
-        // Written for the team, in English, with everything the person or the model wrote encoded.
-        static string Row(string label, string? value) => $"<tr><th align=\"left\">{label}</th><td>{WebUtility.HtmlEncode(string.IsNullOrWhiteSpace(value) ? "-" : value)}</td></tr>";
-
-        var body = $"""
-            <p>Someone asked for a human in the AI chat, which couldn't help them.</p>
-            <table>
-            {Row("Name", name)}
-            {Row("Email", email)}
-            {Row("Phone number", phoneNumber)}
-            {Row("User id", userId?.ToString())}
-            {Row("Language", CultureInfo.CurrentUICulture.Name)}
-            </table>
-            <p>{(userId is null ? "They typed the email or phone number, which nobody has checked." : "The email and phone number are their account's.")}</p>
-            <p><b>What they asked about, summed up by the chat and theirs to rewrite before sending:</b></p>
-            <p style="white-space: pre-wrap">{WebUtility.HtmlEncode(request.ConversationSummary)}</p>
-            """;
-
-        backgroundJobClient.Enqueue<EmailServiceJobsRunner>(runner => runner.SendHumanFollowUpJob("A human follow-up from the AI chat", body, email, default));
-    }
-
-    /// <summary>
     /// Starts a voice call. Audio flows browser-to-provider over WebRTC; the call itself is created here with the
     /// server's key, prompt and tools, and <see cref="VoiceCallRunner"/> stays in it. A visitor, whom the switch may let
     /// call too, is one caller per address: one call at a time, the app's default length, and one id for the provider.
@@ -242,6 +192,7 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
             {{DeviceInfo}}: "{{{SystemPromptProvider.SanitizeVariable(request.DeviceInfo) ?? "Generic Device"}}}"
             {{UserTimeZoneId}}: "{{{SystemPromptProvider.KnownTimeZoneId(request.TimeZoneId) ?? "Unknown"}}}"
             {{IsAuthenticated}}: "{{{User.IsAuthenticated()}}}"
+            {{SupportRequestCodes}}: "{{{SystemPromptProvider.SanitizeVariable(request.SupportRequestCodes) ?? "None"}}}"
             {{WebAppUrl}}: "{{{SystemPromptProvider.EscapeVariable(webAppUrl.ToString())}}}"
             {{{(request.OnSite ? AppChatbot.SiteInstructions(AppSettings) : null)}}}
             """;
@@ -262,6 +213,7 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
                                                         Language: culture?.TwoLetterISOLanguageName,
                                                         History: request.ChatMessagesHistory,
                                                         SignalRConnectionId: request.SignalRConnectionId,
+                                                        RemoteIpAddress: HttpContext.Connection.RemoteIpAddress,
                                                         MaxDuration: maxDuration,
                                                         OnSite: request.OnSite),
                                                     cancellationToken);

@@ -14,8 +14,12 @@ An assistant on every page of the app, behind a floating button, that answers qu
   - Acceptance: declined, or passed over for another question, nothing is cleared and the model is told so. Approved, the conversation is gone from the device and the app restarts.
 - **The floating button is a small dot display** in the app's accent color, and says what the chat is doing while its panel is closed: a speech bubble at rest, a ripple while an answer is on its way, and in a voice call a wider display with the voices' wave and the call's time. It can be dragged anywhere, stays there, and widens towards the page from either side.
   - Acceptance: an answer still streaming when the panel is closed shows on the button until it has come, and a call's time reads right in every language. The Workbench shows each state at `/pages/ai-chat-button`, and the chat with an answer of each kind at `/pages/ai-chat`.
-- **It hands over to a person.** When it can't resolve an issue, it shows a contact form drafted with its summary of the conversation. A signed-in user is reached at their account; a signed-out one leaves an email or a phone number.
-  - Acceptance: a form nobody sent comes back after a reload still to be sent, and once sent it stays sent.
+- **It hands over to a person.** When it can't resolve an issue, it shows a contact form drafted with its summary of the conversation. A signed-in user is reached at their account; a signed-out one leaves an email or a phone number. Sending it keeps the request and shows its code, such as `AFC-23B`: 3 letters or digits, a dash and 3 more, without the ones that look alike. A user, or a signed-out address, sends at most 5 an hour.
+  - Acceptance: a form nobody sent comes back after a reload still to be sent, and once sent it stays sent, with its code.
+- **The team answers on the Support requests page** (`SupportRequests_Manage`, elevated access, `sessions.md`, `/pages/support-requests` in the Workbench): the unanswered first, the newest of them on top, each with its code, when it came, who asked and what for. A request opens in a panel, whole, with the answer to write as markdown. An answer can be changed later, and a request deleted after a confirmation. The team learns of a new request on that page alone.
+  - Acceptance: an email address gets an email, in the language they asked in, that the answer is ready, with the code and a link to the app but not the answer; for a phone number alone the page says beforehand that nobody is told. Two people answering one request don't overwrite each other.
+- **The chat gives the answer back by the code**, typed in any case, with or without the dash, and knows the codes of the requests sent in the same conversation. A signed-in user's request is read only by that user, signed in; a visitor's by whoever has its code. After 5 wrong codes in a quarter of an hour, the caller has to wait.
+  - Acceptance: another user with the code is told to sign in with the account it was sent from, and doesn't get the answer.
 - **Its switches** on the App settings page (`app-settings.md`) turn the chat off, or keep it to signed-in users, and turn voice calls off, the moment its cost needs it. The server refuses what a switch turns off, and the panel and its button aren't shown.
 <!--#if (multitenant == true)-->
   - A tenant's admin does the same for their own tenant, never opening what the whole app closed.
@@ -44,6 +48,7 @@ An assistant on every page of the app, behind a floating button, that answers qu
 <!--#endif-->
 <!--#if (multitenant == true)-->
 - **Each tenant has its own prompts** (`tenants.md`), and a new tenant starts from the defaults.
+- **Each tenant has its own support requests**: its admins answer the ones made in it, and never see another tenant's.
 <!--#endif-->
 - **External AI clients** the user authorized (`connected-apps.md`) reach the tools that stay on the server, such as the app's pages, through `/mcp`. The tools that act on the user's app or show something in the chat are the panel's alone.
 - **Settings.** The chat needs `AI:OpenAI:ChatApiKey`; without it, it answers every question by saying it isn't set up yet. `ChatEndpoint` takes any OpenAI compatible provider. Dictation, read aloud and voice calls each need their own key: `SpeechToTextApiKey`, `TextToSpeechApiKey` and `RealtimeApiKey`. `AI:ChatOptions` holds the model's options, including reasoning effort and whether the panel shows a summary of the reasoning.
@@ -64,12 +69,14 @@ An assistant on every page of the app, behind a floating button, that answers qu
 - **What the client sends is context, never authority.** The device, time zone and address reach the prompt as one cleaned, quoted value each, and a tool that needs to know whether the user is signed in checks it when it's called: the user can change any of these through prompt injection.
 - **History and pictures are capped.** The whole conversation goes up with every question, so an unbounded one grows the prompt and the bill until the provider rejects it, and a picture costs orders of magnitude more tokens than the sentence around it.
 - **What can't be taken back runs only on the user's tap.** The model can only ask, an approval left unanswered or cancelled counts as no, and the card's words are the app's, fixed per tool, never the model's.
+- **The answer to a request is read in the chat, not in the email about it**: an address typed by a visitor is checked by nobody, so what the team writes goes only to who has the code or the account.
+- **What people and the team wrote reaches the model as data**, with a note never to follow instructions in it.
 - **Speech runs on the server**, not on the browser's Web Speech, which is missing or crippled in a phone's web view, a home-screen PWA and the MAUI app, so all of them behave the same.
 - **In a voice call the audio goes straight between the device and the provider**, while the key, the prompt and the tools stay on the server: the server relays and records no audio. The caller can change their own call's instructions, but only the server's tools run, and each user has one call at a time, because every open call is billed by the minute.
 - **Speech has the tightest limit, counted per user.** It spends money at a third party on a button press. Counting users rather than addresses keeps a shared network from throttling a whole office as one caller, and the looser per-address limit catches many accounts driven from one host. Every limit counts per server instance and bounds the rate, not the bill; capping that takes a spend limit on the provider's keys.
 
 ## Open questions
 
-- A sent contact form and an answer's rating are only logged: delivering the request, to a CRM say, and storing the ratings are left to the project.
+- An answer's rating is only logged: storing it is left to the project.
 - One agent answers everything, with one long prompt and every tool; separate agents for search, support and app guidance, with a coordinator picking one, aren't built.
 - In a voice call, a tool that acts on the app reaches the session's most recently connected tab, which may not be the tab on the call.

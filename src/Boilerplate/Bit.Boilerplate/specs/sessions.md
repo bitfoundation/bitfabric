@@ -34,7 +34,7 @@ Where a user is signed in, and how much each of those places may do. Every sign-
   - The todo list.
 <!--#endif-->
 <!--#if (signalR == true)-->
-  - The AI chat's system prompts.
+  - The AI chat's system prompts and support requests.
 <!--#endif-->
 <!--#if (multitenant == true)-->
   - Managing every tenant.

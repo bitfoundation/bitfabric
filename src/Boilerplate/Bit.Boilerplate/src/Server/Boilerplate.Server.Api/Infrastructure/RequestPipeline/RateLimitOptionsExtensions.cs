@@ -26,6 +26,9 @@ public static class RateLimitOptionsExtensions
     /// whole office as one caller.
     /// </summary>
     public const string SPEECH = "speech";
+
+    /// <summary>Applied to <c>ChatbotController.RequestHumanFollowUp</c>, which anyone can call: nobody asks for a person this often.</summary>
+    public const string HUMAN_FOLLOW_UP = "humanFollowUp";
     //#endif
 
     extension(RateLimiterOptions options)
@@ -69,6 +72,15 @@ public static class RateLimitOptionsExtensions
                     {
                         PermitLimit = 10,
                         Window = TimeSpan.FromMinutes(1)
+                    }));
+
+            options.AddPolicy(HUMAN_FOLLOW_UP, context =>
+                RateLimitPartition.GetFixedWindowLimiter(
+                    partitionKey: GetPartitionKey(context),
+                    factory: _ => new FixedWindowRateLimiterOptions
+                    {
+                        PermitLimit = 5,
+                        Window = TimeSpan.FromHours(1)
                     }));
 
             // An endpoint is matched to a single policy, so the per-ip limit that holds alongside the per-user window

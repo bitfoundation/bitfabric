@@ -5884,29 +5884,6 @@
         }
       }
     },
-    "/api/v1/Chatbot/RequestHumanFollowUp": {
-      "post": {
-        "tags": [
-          "Chatbot"
-        ],
-        "summary": "A person asks for a human after the AI chat couldn't help them (See HumanFollowUpCard): the request goes by email to\r\nthe team (Email:HumanFollowUpTo), who answer it from there. A signed-in user's own email and phone number are used\r\nrather than any the request names; an anonymous person gives at least one of them.",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/HumanFollowUpRequestDto"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
     "/api/v1/Chatbot/StartVoiceCall": {
       "post": {
         "tags": [
@@ -5935,6 +5912,170 @@
             }
           }
         }
+      }
+    },
+    "/api/v1/Chatbot/RequestHumanFollowUp": {
+      "post": {
+        "tags": [
+          "Chatbot"
+        ],
+        "summary": "Keeps the request of somebody the AI chat couldn't help (See HumanFollowUpCard), tells the team of it by email\r\n(Email:HumanFollowUpTo) and answers with its code. A signed-in user's own email and phone number are used rather than\r\nany the request names; an anonymous person gives at least one of them.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HumanFollowUpRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HumanFollowUpResponseDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Chatbot/GetSupportRequests": {
+      "get": {
+        "tags": [
+          "Chatbot"
+        ],
+        "parameters": [
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filters the results, based on a Boolean condition. (ex. Age gt 25)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "Returns only the first n items from a collection. (ex. 10)",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "$skip",
+            "in": "query",
+            "description": "Skips the first n items from a collection. (ex. 10)",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Orders the results of a query by one or more properties. (ex. Name desc)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResponseOfSupportRequestDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/api/v1/Chatbot/AnswerSupportRequest": {
+      "post": {
+        "tags": [
+          "Chatbot"
+        ],
+        "summary": "Saves the answer, over an earlier one too, and emails the person, if there is an email, to come and read it in the chat.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnswerSupportRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupportRequestDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/api/v1/Chatbot/DeleteSupportRequest/{id}/{version}": {
+      "delete": {
+        "tags": [
+          "Chatbot"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
       }
     },
     "/api/v1/BackgroundJobs/GetOverview": {
@@ -6805,6 +6946,33 @@
       },
       "Algorithm": {
         "type": "integer"
+      },
+      "AnswerSupportRequestDto": {
+        "required": [
+          "answer"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "answer": {
+            "maxLength": 8192,
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          }
+        }
       },
       "AppPlatformType": {
         "type": "integer"
@@ -8955,6 +9123,18 @@
         },
         "description": "A person's request for a human after the AI chat couldn't help (See `ChatbotController.RequestHumanFollowUp`). A\r\nsigned-in user's own email and phone number are used, so only an anonymous one gives them here."
       },
+      "HumanFollowUpResponseDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "What the person reads the team's answer with in the chat, such as AFC-23B."
+          }
+        }
+      },
       "IdentityRequestDto": {
         "type": "object",
         "properties": {
@@ -10022,6 +10202,29 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/RoleDto"
+            }
+          },
+          "totalCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          }
+        }
+      },
+      "PagedResponseOfSupportRequestDto": {
+        "required": [
+          "items",
+          "totalCount"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SupportRequestDto"
             }
           },
           "totalCount": {
@@ -13572,6 +13775,15 @@
               "string"
             ]
           },
+          "supportRequestCodes": {
+            "maxLength": 64,
+            "minLength": 0,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "See string AiChatProtocol.SupportRequestCodes."
+          },
           "chatMessagesHistory": {
             "type": "array",
             "items": {
@@ -13835,6 +14047,76 @@
           }
         },
         "description": "An incident, an update to one, or an announcement the team posts (bitfabric-internal/specs/monitoring.md, Posting an update)."
+      },
+      "SupportRequestDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Null for somebody who wasn't signed in, or a user without a name."
+          },
+          "email": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "phoneNumber": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "summary": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "createdOn": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "isAnswered": {
+            "type": "boolean"
+          },
+          "answer": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "In markdown."
+          },
+          "answeredOn": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          }
+        },
+        "description": "A request for a person made in the AI chat, as the team sees it (See SupportRequestsPage)."
       },
       "SynthesizeSpeechRequestDto": {
         "required": [
