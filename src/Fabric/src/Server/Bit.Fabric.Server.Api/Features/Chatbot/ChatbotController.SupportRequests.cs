@@ -1,8 +1,8 @@
 using System.Net;
+using Bit.Fabric.Server.Api.Features.Identity.Services;
+using Bit.Fabric.Shared.Features.Chatbot;
 using Hangfire;
 using Microsoft.AspNetCore.RateLimiting;
-using Bit.Fabric.Shared.Features.Chatbot;
-using Bit.Fabric.Server.Api.Features.Identity.Services;
 
 namespace Bit.Fabric.Server.Api.Features.Chatbot;
 
