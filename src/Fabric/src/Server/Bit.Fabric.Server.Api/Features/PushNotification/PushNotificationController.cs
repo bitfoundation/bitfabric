@@ -5,7 +5,7 @@ namespace Bit.Fabric.Server.Api.Features.PushNotification;
 
 [ApiVersion(1)]
 [Route("api/v{v:apiVersion}/[controller]/[action]")]
-[ApiController, AllowAnonymous, EnableRateLimiting(RateLimitOptionsExtensions.PUSH_NOTIFICATION)]
+[ApiController, AllowAnonymous, EnableRateLimiting(RateLimitOptionsExtensions.PUSH_NOTIFICATION), RequestSizeLimit(16 * 1024)]
 public partial class PushNotificationController : AppControllerBase, IPushNotificationController
 {
     [AutoInject] PushNotificationService pushNotificationService = default!;

@@ -1,5 +1,7 @@
 //+:cnd:noEmit
+using Microsoft.AspNetCore.RateLimiting;
 using Boilerplate.Server.Shared;
+using Boilerplate.Server.Api.Infrastructure.RequestPipeline;
 using Boilerplate.Shared.Features.Tenants;
 using Boilerplate.Shared.Features.Tenants.Dtos;
 //#if (signalR == true)
@@ -184,7 +186,7 @@ public partial class TenantController : AppControllerBase, ITenantController
         return tenant.Map();
     }
 
-    [HttpPost]
+    [HttpPost, EnableRateLimiting(RateLimitOptionsExtensions.IDENTITY)]
     [Authorize(Policy = AppFeatures.Management.Tenant_Invite), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task InviteUser(InviteUserToTenantRequestDto request, CancellationToken cancellationToken)
     {
@@ -199,7 +201,7 @@ public partial class TenantController : AppControllerBase, ITenantController
             ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.TenantCouldNotBeFound)]);
 
         var user = await userManager.FindUser(new() { Email = request.Email, PhoneNumber = request.PhoneNumber })
-            ?? await userManager.CreateUserWithMembersRole(new IdentityRequestDto { Email = request.Email, PhoneNumber = request.PhoneNumber }); // Creates the user with a random password. The user can reset it later.
+            ?? await userManager.CreateUserWithMembersRole(new IdentityRequestDto { Email = request.Email, PhoneNumber = request.PhoneNumber });
 
         if (await DbContext.TenantMemberships.AnyAsync(tm => tm.TenantId == tenantId && tm.UserId == user.Id, cancellationToken))
             throw new BadRequestException(Localizer[nameof(AppStrings.UserIsAlreadyInTenantErrorMessage)]);
@@ -226,15 +228,16 @@ public partial class TenantController : AppControllerBase, ITenantController
 
         List<Task> sendMessagesTasks = [];
 
-        if (string.IsNullOrWhiteSpace(user.Email) is false)
+        // Only where the inviter typed: with both typed, the account found may have just one of them.
+        if (user.Email is not null && userManager.NormalizeEmail(request.Email) == user.NormalizedEmail)
         {
             sendMessagesTasks.Add(emailService.SendTenantInvitation(user, inviterDisplayName, tenantTitle, invitationLink, cancellationToken));
         }
 
-        if (string.IsNullOrWhiteSpace(user.PhoneNumber) is false)
+        if (user.PhoneNumber is not null && request.PhoneNumber == user.PhoneNumber)
         {
             var smsMessage = Localizer[nameof(AppStrings.TenantInvitationShortText), inviterDisplayName, tenantTitle, invitationLink.ToString()].ToString();
-            sendMessagesTasks.Add(phoneService.SendSms(smsMessage, user.PhoneNumber!));
+            sendMessagesTasks.Add(phoneService.SendSms(smsMessage, user.PhoneNumber));
         }
 
         await Task.WhenAll(sendMessagesTasks);

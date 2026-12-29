@@ -9,6 +9,11 @@ public partial class ExceptionDelegatingHandler(PubSubService pubSubService,
                                                 ClientExceptionHandlerBase exceptionHandler,
                                                 HttpMessageHandler handler) : DelegatingHandler(handler)
 {
+    /// <summary>
+    /// Just under HttpClient's own 100 seconds, which cancel the request the way its caller does, so nobody could tell a server that never answers from a page that was left.
+    /// </summary>
+    public TimeSpan Timeout { get; init; } = TimeSpan.FromSeconds(95);
+
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
         var logScopeData = (Dictionary<string, object?>)request.Options.GetValueOrDefault(RequestOptionNames.LogScopeData)!;
@@ -20,11 +25,14 @@ public partial class ExceptionDelegatingHandler(PubSubService pubSubService,
 
         HttpResponseMessage? response = null;
 
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        timeout.CancelAfter(Timeout);
+
         try
         {
             try
             {
-                response = await base.SendAsync(request, cancellationToken);
+                response = await base.SendAsync(request, timeout.Token);
 
                 if (response.Headers.TryGetValues("Request-Id", out var requestId))
                 {
@@ -87,11 +95,16 @@ public partial class ExceptionDelegatingHandler(PubSubService pubSubService,
             catch (Exception exp) when (exceptionHandler.IsTransientException(exp) || (exp is HttpRequestException && serverCommunicationSuccess is false))
             {
                 serverCommunicationSuccess = false; // Let's treat the server communication as failed if an exception is caught here.
-                throw new TransientException(localizer[nameof(AppStrings.TransientException)], exp);
+                var timedOut = timeout.IsCancellationRequested && cancellationToken.IsCancellationRequested is false;
+                // With the cancellation inside it, the error would be ignored (See IgnoreException).
+                throw timedOut
+                    ? new TransientException(localizer[nameof(AppStrings.TransientException)])
+                    : new TransientException(localizer[nameof(AppStrings.TransientException)], exp);
             }
             finally
             {
-                if (isInternalRequest)
+                // A request its caller cancelled says nothing about the server.
+                if (isInternalRequest && cancellationToken.IsCancellationRequested is false)
                 {
                     pubSubService.Publish(ClientAppMessages.IS_ONLINE_CHANGED, serverCommunicationSuccess);
 

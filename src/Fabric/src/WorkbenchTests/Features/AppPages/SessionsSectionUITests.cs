@@ -47,6 +47,29 @@ public class SessionsSectionUITests : SettingsPageTest
     }
 
     [TestMethod]
+    public async Task SigningOutOfAllOtherDevices_Should_AskFirstAndKeepTheApplications()
+    {
+        await OpenSection(AppStrings.SessionsTitle);
+
+        var signOutOfOthers = Sessions.GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOutOfOtherDevices, Exact = true });
+        var dialog = View().GetByRole(AriaRole.Dialog, new() { Name = AppStrings.SignOutOfOtherDevices, Exact = true });
+
+        await Press(signOutOfOthers);
+        await Expect(dialog.GetByText(AppStrings.SignOutOfOtherDevicesConfirmMessage, new() { Exact = true })).ToBeVisibleAsync();
+        await Press(dialog.GetByRole(AriaRole.Button, new() { Name = AppStrings.Cancel, Exact = true }));
+        await Expect(dialog).ToHaveCountAsync(0);
+        await Expect(OtherSessions).ToHaveCountAsync(otherDevices.Length);
+
+        await Press(signOutOfOthers);
+        await Press(dialog.GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true }));
+
+        await Expect(OtherSessions).ToHaveCountAsync(0);
+        await Expect(signOutOfOthers).ToHaveCountAsync(0);
+        await Expect(Sessions.GetByText(AppStrings.CurrentSession, new() { Exact = true })).ToBeVisibleAsync();
+        await Expect(Applications).ToHaveCountAsync(1);
+    }
+
+    [TestMethod]
     public async Task RevokingAnApplication_Should_AskFirst()
     {
         await OpenSection(AppStrings.SessionsTitle);

@@ -163,8 +163,8 @@ public partial class ProductsSection
 
         if (string.IsNullOrWhiteSpace(SearchText) is false)
         {
-            var text = SearchText.Trim().ToLowerInvariant().Replace("'", "''");
-            query.AndFilter = $"contains(tolower({nameof(ProductDto.Name)}),'{text}') or contains(tolower({nameof(ProductDto.CategoryName)}),'{text}')";
+            var text = SearchText.Trim().ToSearchText().Replace("'", "''");
+            query.AndFilter = $"contains({nameof(ProductDto.SearchText)},'{text}') or contains({nameof(ProductDto.CategorySearchText)},'{text}')";
         }
 
         return await productViewController.WithQuery(query).Get(request.CancellationToken);

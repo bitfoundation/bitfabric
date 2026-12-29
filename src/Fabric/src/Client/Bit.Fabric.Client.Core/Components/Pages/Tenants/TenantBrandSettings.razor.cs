@@ -60,10 +60,6 @@ public partial class TenantBrandSettings
 
             return true;
         }
-        catch (ResourceValidationException exp)
-        {
-            SnackBarService.Error(string.Join(Environment.NewLine, exp.Payload.Details.SelectMany(detail => detail.Errors).Select(error => error.Message)));
-        }
         catch (KnownException exp)
         {
             SnackBarService.Error(exp.Message);

@@ -22,6 +22,7 @@ public partial class SessionsSection
     private UserSessionDto[] applicationSessions = [];
     private UserSessionDto? applicationToRevoke;
     private bool isRevokeApplicationDialogOpen;
+    private bool isRevokeOthersDialogOpen;
 
     [AutoInject] private IUserController userController = default!;
 
@@ -85,6 +86,15 @@ public partial class SessionsSection
         if (applicationToRevoke is null) return;
 
         await RevokeSession(applicationToRevoke);
+    }
+
+    private async Task RevokeOtherSessions()
+    {
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
+        await userController.RevokeOtherSessions(CurrentCancellationToken);
+
+        await LoadSessions();
     }
 
     private async Task RevokeSession(UserSessionDto session)

@@ -14,7 +14,7 @@ public static class RenameCommand
         var pathArgument = new Argument<string?>("path") { Description = "The project folder. Default: the current folder.", Arity = ArgumentArity.ZeroOrOne };
         var yesOption = new Option<bool>("--yes", "-y") { Description = "Rename a project that isn't in a git repository without asking." };
 
-        var command = new Command("rename", "Rename a bit Boilerplate project: its files, folders, namespaces and every other place its name appears.")
+        var command = new Command("rename", "Rename a bit Boilerplate project: its files, folders, namespaces and every other place its name appears. On Windows, the apps that run from the project's folder are stopped.")
         {
             nameArgument,
             pathArgument,
@@ -30,7 +30,12 @@ public static class RenameCommand
             var cli = services();
             var newName = parseResult.GetValue(nameArgument)?.Trim() ?? "";
             var folder = Path.GetFullPath(parseResult.GetValue(pathArgument) ?? ".", cli.Environment.CurrentDirectory);
-            var oldName = Directory.Exists(folder) ? ProjectContext.FindProjectName(folder) : null;
+            var oldName = ProjectContext.FindProjectName(folder);
+
+            if (Directory.Exists(folder) is false)
+            {
+                return cli.UsageError("no-folder", $"{folder} doesn't exist. After the new name, which has no spaces, comes the project's folder; without one, bit rename takes the current folder.");
+            }
 
             if (string.IsNullOrEmpty(oldName))
             {
@@ -41,6 +46,11 @@ public static class RenameCommand
             {
                 cli.Console.Out.MarkupLine($"The project is already named [bold]{Markup.Escape(oldName)}[/].");
                 return CliApp.ExitOk;
+            }
+
+            if (RemoveCommand.KeptFolder(cli, Path.TrimEndingDirectorySeparator(folder), RealPath.Of(folder), isProject: true) is { } kept)
+            {
+                return cli.UsageError("unsafe-folder", $"{folder} {kept}, so bit rename won't change it. Move the project into a folder of its own first.");
             }
 
             var (parts, partsError) = projectOptions.Read(parseResult, cli, folder);
@@ -58,18 +68,26 @@ public static class RenameCommand
             }
 
             var renamer = new ProjectRenamer(oldName, newName);
+            var databaseIsInProject = new ProjectDatabase(cli, project) is { HasAppHost: false, SqliteFiles.Count: > 0 };
 
-            var inGit = false;
-            var gitRoot = await cli.Runner.RunAsync(new ProcessSpec { FileName = "git", Arguments = ["rev-parse", "--show-toplevel"], WorkingDirectory = folder, Timeout = TimeSpan.FromMinutes(1) }, cancellationToken);
+            var git = await cli.Runner.RunAsync(new ProcessSpec { FileName = "git", Arguments = ["rev-parse", "--show-toplevel"], WorkingDirectory = folder, Timeout = TimeSpan.FromMinutes(1) }, cancellationToken);
+            var inGit = git.Succeeded || ProjectCleaner.IsInRepository(folder);
 
-            if (gitRoot.Succeeded)
+            if (inGit)
             {
-                var status = await cli.Runner.RunAsync(new ProcessSpec { FileName = "git", Arguments = ["status", "--porcelain", "--", "."], WorkingDirectory = folder, Timeout = TimeSpan.FromMinutes(2) }, cancellationToken);
-                inGit = status.Succeeded;
-
-                if (inGit && string.IsNullOrWhiteSpace(status.Output) is false)
+                if (git.Succeeded)
                 {
-                    return cli.UsageError("uncommitted-changes", $"{folder} has changes that aren't committed. Commit or stash them first, so the rename can be reviewed with git diff and undone with git checkout.");
+                    git = await cli.Runner.RunAsync(new ProcessSpec { FileName = "git", Arguments = ["status", "--porcelain", "--untracked-files=normal", "--", "."], WorkingDirectory = folder, Timeout = TimeSpan.FromMinutes(2) }, cancellationToken);
+                }
+
+                if (git.Succeeded is false)
+                {
+                    return cli.UsageError("git-failed", $"bit rename needs git to tell whether {folder} has changes that aren't committed, and it didn't: {ProjectCleaner.GitSaid(git)}");
+                }
+
+                if (string.IsNullOrWhiteSpace(git.Output) is false)
+                {
+                    return cli.UsageError("uncommitted-changes", $"{folder} has changes that aren't committed. Commit or stash them first, so the rename can be reviewed and undone with git.");
                 }
             }
 
@@ -96,30 +114,32 @@ public static class RenameCommand
 
             var stoppedBuilds = await ProjectProcesses.StopAsync(cli, steps, folder, cancellationToken);
 
-            await steps.RunAsync("rename-clean", "Deleting bin, obj and .vs folders", (_, token) => Task.Run(() =>
+            await steps.RunAsync("rename-clean", "Deleting bin, obj and .vs folders", (_, token) => Task.Run(async () =>
             {
-                var (deleted, failures) = ProjectRenamer.DeleteBuildFolders(folder);
+                var (outputs, _, _) = await ProjectCleaner.ChooseAsync(cli, folder, [.. ProjectCleaner.Find(folder).Where(ProjectRenamer.IsBuildFolder)], token);
+                var deletion = ProjectCleaner.Delete(outputs);
                 var freed = FreedFiles.None;
 
-                if (failures.Count > 0)
+                if (deletion.Failures.Count > 0)
                 {
-                    freed = ProjectProcesses.Free(cli, failures.Select(f => f.Path), stoppedBuilds: stoppedBuilds);
+                    freed = ProjectProcesses.Free(cli, deletion.Failures.Select(f => f.Path), stoppedBuilds: stoppedBuilds);
 
                     if (freed.Stopped.Count > 0)
                     {
-                        (var deletedAfter, failures) = ProjectRenamer.DeleteBuildFolders(folder);
-                        deleted += deletedAfter;
+                        var again = ProjectCleaner.Delete(outputs.Except(deletion.Deleted));
+                        deletion = again with { Deleted = [.. deletion.Deleted, .. again.Deleted] };
                     }
                 }
 
-                Log(cli, failures);
+                Log(cli, deletion.Failures);
 
-                return failures.Count == 0
-                    ? StepResult.Succeeded("Deleted bin, obj and .vs folders", freed.Stopped.Count > 0 ? $"{Count(deleted, "folder")}, after stopping {string.Join(", ", freed.Stopped)}" : Count(deleted, "folder"))
-                    : StepResult.Warning("Couldn't delete every bin, obj and .vs folder", $"{Count(failures.Count, "folder")} left", hint: Hint(failures, freed));
+                return deletion.Failures.Count == 0
+                    ? StepResult.Succeeded("Deleted bin, obj and .vs folders", freed.Stopped.Count > 0 ? $"{Count(deletion.Deleted.Count, "folder")}, after stopping {string.Join(", ", freed.Stopped)}" : Count(deletion.Deleted.Count, "folder"))
+                    : StepResult.Warning("Couldn't delete every bin, obj and .vs folder", $"{Count(outputs.Count - deletion.Deleted.Count, "folder")} left", hint: Hint(deletion.Failures, freed));
             }, token), cancellationToken);
 
-            var contents = await steps.RunAsync("rename-contents", "Replacing the name in files", (_, token) => Task.Run(() =>
+            // From here on Ctrl+C waits for the end: half a rename is worse than a whole one, which git undoes
+            var contents = await steps.RunAsync("rename-contents", "Replacing the name in files", (_, _) => Task.Run(() =>
             {
                 var (changed, failures) = renamer.ReplaceInFiles(folder);
                 changedFiles = changed;
@@ -128,7 +148,7 @@ public static class RenameCommand
                 return failures.Count == 0
                     ? StepResult.Succeeded("Replaced the name in files", Count(changed, "file"))
                     : StepResult.Failed("Couldn't replace the name in every file", $"{Count(failures.Count, "file")} failed", hint: Hint(failures, ProjectProcesses.Free(cli, failures.Select(f => f.Path), stopBuildProcesses: false)));
-            }, token), cancellationToken);
+            }), CancellationToken.None);
 
             if (contents.Status is StepStatus.Failed)
             {
@@ -136,7 +156,7 @@ public static class RenameCommand
             }
             else
             {
-                await steps.RunAsync("rename-paths", "Renaming files and folders", (_, token) => Task.Run(() =>
+                await steps.RunAsync("rename-paths", "Renaming files and folders", (_, _) => Task.Run(() =>
                 {
                     var (files, folders, failures) = renamer.RenamePaths(folder);
                     renamedFiles = files;
@@ -146,7 +166,7 @@ public static class RenameCommand
                     return failures.Count == 0
                         ? StepResult.Succeeded("Renamed files and folders", $"{Count(files, "file")}, {Count(folders, "folder")}")
                         : StepResult.Failed("Couldn't rename every file and folder", $"{Count(failures.Count, "item")} failed", hint: Hint(failures, ProjectProcesses.Free(cli, failures.Select(f => f.Path), stopBuildProcesses: false)));
-                }, token), cancellationToken);
+                }), CancellationToken.None);
             }
 
             cli.Console.Out.WriteLine();
@@ -160,9 +180,22 @@ public static class RenameCommand
                 cli.Console.Out.MarkupLine($"    [grey]Every failure is in the log:[/] {Markup.Escape(logPath)}");
             }
 
-            cli.Console.Out.MarkupLine(inGit
-                ? "    Next: review the changes with [bold]git diff[/], then run [bold]bit setup[/] to restore and build."
-                : "    Next: run [bold]bit setup[/] to restore and build.");
+            if (steps.AnyFailed is false)
+            {
+                if (databaseIsInProject is false)
+                {
+                    cli.Console.Out.MarkupLine("    The app starts with a new development database, named after the project. The old one keeps its data.");
+                }
+
+                cli.Console.Out.MarkupLine(inGit
+                    ? "    Next: review the changes with [bold]git diff[/], then run [bold]bit setup[/] to restore and build."
+                    : "    Next: run [bold]bit setup[/] to restore and build.");
+            }
+
+            if (inGit)
+            {
+                cli.Console.Out.MarkupLine($"    {(steps.AnyFailed ? "Undo it before you run it again" : "To undo it")}: [bold]git checkout .[/] and [bold]git clean -fd .[/] in the project's folder. Files git ignores, such as .env, keep the new name.");
+            }
 
             if (string.Equals(Path.GetFileName(Path.TrimEndingDirectorySeparator(folder)), oldName, StringComparison.OrdinalIgnoreCase))
             {

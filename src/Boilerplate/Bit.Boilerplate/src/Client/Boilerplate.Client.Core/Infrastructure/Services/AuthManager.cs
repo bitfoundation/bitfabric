@@ -41,9 +41,13 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
                 _ => (Guid?)null
             };
 
-            var user = (await GetAuthenticationStateAsync()).User;
+            if (revokedUserSessionId is null || GetSessionId(await tokenProvider.GetAccessToken()) != revokedUserSessionId)
+                return;
 
-            if (user.IsAuthenticated() && user.GetSessionId() == revokedUserSessionId)
+            // The server's refusal says why the session ended, and signs out.
+            await RefreshToken(requestedBy: SharedAppMessages.SESSION_REVOKED, ignoreTransientException: true);
+
+            if (GetSessionId(await tokenProvider.GetAccessToken()) == revokedUserSessionId)
             {
                 await SignOut(default);
             }
@@ -102,7 +106,7 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
         await StoreTokens(response, rememberMe);
     }
 
-    public async Task StoreTokens(TokenResponseDto response, bool? rememberMe = null)
+    public async Task StoreTokens(TokenResponseDto response, bool? rememberMe = null, bool softRestartOnSwitch = false)
     {
         // A response without an access token means the sign-in did not complete - typically a two-factor challenge.
         // ConfirmEmail / ConfirmPhone can answer with one: register with both an e-mail and a phone, confirm one of
@@ -117,7 +121,7 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
 
         await WriteActiveTokens(response.AccessToken, response.RefreshToken, rememberMe is true);
 
-        await NotifyActiveAccountChanged(softRestartOnSwitch: false);
+        await NotifyActiveAccountChanged(softRestartOnSwitch);
     }
 
     public Task SignOut(CancellationToken cancellationToken) => SignOut(activateNextAccount: true, cancellationToken);
@@ -335,7 +339,7 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
     //#if (multitenant == true)
     /// <summary>
     /// Switches the user into the given tenant by refreshing the access token (See RefreshTokenRequestDto.TenantId).
-    /// Passing the id of a tenant that the user doesn't have access to (or is not active) ends up kicking the user out.
+    /// Passing the id of a tenant that the user doesn't have access to (or is not active) is refused, and the user stays in the current one.
     /// </summary>
     public async Task<bool> SwitchTenant(Guid tenantId, CancellationToken cancellationToken)
     {

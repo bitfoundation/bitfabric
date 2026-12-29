@@ -54,13 +54,15 @@ public static class DevMcpForbiddenColumns
             var segment = segments[i];
             var isLast = i == segments.Length - 1;
 
-            if (LooksLikeCredential(navigationEntityName!, segment))
+            var property = current?.FindProperty(segment);
+
+            if (LooksLikeCredential(navigationEntityName!, segment)
+                || property?.PropertyInfo?.IsDefined(typeof(AuditSecretAttribute), inherit: true) is true)
                 return $"Property '{path}' is forbidden. Credential-shaped columns are rejected at input.";
 
             if (current is null)
                 return $"Unknown property '{path}' on {root.ClrType.Name}.";
 
-            var property = current.FindProperty(segment);
             if (property is not null)
             {
                 if (isLast is false)

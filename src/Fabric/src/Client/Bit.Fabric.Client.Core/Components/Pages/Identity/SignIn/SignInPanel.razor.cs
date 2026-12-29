@@ -144,6 +144,20 @@ public partial class SignInPanel
         tfaCodeSentToPhoneNumber = null;
     }
 
+    private async Task Submit()
+    {
+        if (isWaiting) return; // The code's last digit submits, and so does an Enter right after it.
+
+        if (internalSignInPanelType is SignInPanelType.Otp && isOtpSent is false && requiresTwoFactor is false)
+        {
+            await SendOtp(resend: true);
+        }
+        else
+        {
+            await DoSignIn();
+        }
+    }
+
     private async Task DoSignIn()
     {
         if (isOtpSent && string.IsNullOrWhiteSpace(model.Otp)) return;
@@ -159,11 +173,21 @@ public partial class SignInPanel
 
             if (webAuthnAssertion.HasValue)
             {
-                var response = await identityController.VerifyWebAuthAndSignIn(new VerifyWebAuthnAndSignInRequestDto
+                SignInResponseDto response;
+
+                try
                 {
-                    ClientResponse = webAuthnAssertion.Value,
-                    TfaCode = model.TwoFactorCode
-                }, CurrentCancellationToken);
+                    response = await identityController.VerifyWebAuthAndSignIn(new VerifyWebAuthnAndSignInRequestDto
+                    {
+                        ClientResponse = webAuthnAssertion.Value,
+                        TfaCode = model.TwoFactorCode
+                    }, CurrentCancellationToken);
+                }
+                catch
+                {
+                    CloseTfaAndOtpPanels(); // A passkey's answer works once, so the next try starts from the first form.
+                    throw;
+                }
 
                 requiresTwoFactor = response.RequiresTwoFactor;
 
@@ -221,10 +245,7 @@ public partial class SignInPanel
         catch (KnownException e)
         {
             // To disable the sign-in button until a specific time after a user lockout, use the value of `e.TryGetExtensionDataValue<TimeSpan>("TryAgainIn", out var tryAgainIn)`.
-            webAuthnAssertion = null;
-            SnackBarService.Error(e is ResourceValidationException re
-                ? string.Join(" ", re.Payload.Details.SelectMany(d => d.Errors).Select(error => error.Message))
-                : e.Message);
+            SnackBarService.Error(e.Message);
         }
         finally
         {
@@ -337,9 +358,19 @@ public partial class SignInPanel
 
             if (validatorRef is not null && await IsIdentifierValid(validatorRef) is false) return;
 
-            var request = new IdentityRequestDto { Email = model.Email, PhoneNumber = model.PhoneNumber };
-
-            await identityController.SendOtp(request, GetSafeReturnUrl(), CurrentCancellationToken);
+            if (isNewUser is false)
+            {
+                await identityController.SendOtp(new() { Email = model.Email, PhoneNumber = model.PhoneNumber }, GetSafeReturnUrl(), CurrentCancellationToken);
+            }
+            else if (string.IsNullOrWhiteSpace(model.Email) is false)
+            {
+                // SendOtp would remove the password just typed for the new account.
+                await identityController.SendConfirmEmailToken(new() { Email = model.Email, ReturnUrl = GetSafeReturnUrl() }, CurrentCancellationToken);
+            }
+            else
+            {
+                await identityController.SendConfirmPhoneToken(new() { PhoneNumber = model.PhoneNumber }, CurrentCancellationToken);
+            }
 
             isOtpSent = true;
             otpSentCount++;
@@ -347,6 +378,7 @@ public partial class SignInPanel
         catch (TooManyRequestsException e)
         {
             isOtpSent = true;
+            isNewUser |= e.Key is nameof(AppStrings.WaitForEmailTokenRequestResendDelay) or nameof(AppStrings.WaitForPhoneNumberTokenRequestResendDelay); // The code already sent confirms the account.
             SnackBarService.Error(e.Message);
         }
         catch (BadRequestException e) when (e.Key == nameof(AppStrings.UserIsNotConfirmed))

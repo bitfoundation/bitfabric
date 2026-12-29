@@ -37,6 +37,9 @@ public class AppResponseCacheAttribute : Attribute
     /// </summary>
     public string? CacheTagTemplate { get; set; }
 
+    /// <summary>One more tag, which other responses have too, so a single purge clears them all.</summary>
+    public string? SharedCacheTag { get; set; }
+
     /// <summary>
     /// If the current request is authenticated, the pre-rendered HTML response might include the user's name,
     /// or the JSON content of API calls might be based on the user's roles or tenant.

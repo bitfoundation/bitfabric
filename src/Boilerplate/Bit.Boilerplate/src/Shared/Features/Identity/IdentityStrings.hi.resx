@@ -233,6 +233,12 @@
   <data name="OtherSessions" xml:space="preserve">
     <value>अन्य सत्र</value>
   </data>
+  <data name="SignOutOfOtherDevices" xml:space="preserve">
+    <value>अन्य सभी डिवाइस से साइन आउट करें</value>
+  </data>
+  <data name="SignOutOfOtherDevicesConfirmMessage" xml:space="preserve">
+    <value>आपके अन्य सभी डिवाइस साइन आउट हो जाएँगे। यह डिवाइस साइन इन रहेगा और अधिकृत एप्लिकेशन बने रहेंगे।</value>
+  </data>
   <data name="RemoveSessionSuccessMessage" xml:space="preserve">
     <value>सत्र सफलतापूर्वक हटा दिया गया</value>
   </data>

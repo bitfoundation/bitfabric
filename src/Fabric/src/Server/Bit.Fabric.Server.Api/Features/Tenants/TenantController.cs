@@ -1,7 +1,9 @@
 using Bit.Fabric.Server.Api.Features.Growth;
 using Bit.Fabric.Server.Api.Features.Monitoring.Services;
+using Bit.Fabric.Server.Api.Infrastructure.RequestPipeline;
 using Bit.Fabric.Shared.Features.Tenants;
 using Bit.Fabric.Shared.Features.Tenants.Dtos;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace Bit.Fabric.Server.Api.Features.Tenants;
 
@@ -132,7 +134,7 @@ public partial class TenantController : AppControllerBase, ITenantController
         return entityToUpdate.Map();
     }
 
-    [HttpPost]
+    [HttpPost, EnableRateLimiting(RateLimitOptionsExtensions.IDENTITY)]
     [Authorize(Policy = AppFeatures.Management.Tenant_Invite), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task InviteUser(InviteUserToTenantRequestDto request, CancellationToken cancellationToken)
     {
@@ -150,7 +152,6 @@ public partial class TenantController : AppControllerBase, ITenantController
 
         if (user is null)
         {
-            // Creates the user with a random password. The user can reset it later.
             user = await userManager.CreateUser(new IdentityRequestDto { Email = request.Email, PhoneNumber = request.PhoneNumber });
             GrowthMetrics.AccountCreated(GrowthMetrics.ViaInvitation);
         }
@@ -178,15 +179,16 @@ public partial class TenantController : AppControllerBase, ITenantController
 
         List<Task> sendMessagesTasks = [];
 
-        if (string.IsNullOrWhiteSpace(user.Email) is false)
+        // Only where the inviter typed: with both typed, the account found may have just one of them.
+        if (user.Email is not null && userManager.NormalizeEmail(request.Email) == user.NormalizedEmail)
         {
             sendMessagesTasks.Add(emailService.SendTenantInvitation(user, inviterDisplayName, tenantTitle, invitationLink, cancellationToken));
         }
 
-        if (string.IsNullOrWhiteSpace(user.PhoneNumber) is false)
+        if (user.PhoneNumber is not null && request.PhoneNumber == user.PhoneNumber)
         {
             var smsMessage = Localizer[nameof(AppStrings.TenantInvitationShortText), inviterDisplayName, tenantTitle, invitationLink.ToString()].ToString();
-            sendMessagesTasks.Add(phoneService.SendSms(smsMessage, user.PhoneNumber!));
+            sendMessagesTasks.Add(phoneService.SendSms(smsMessage, user.PhoneNumber));
         }
 
         await Task.WhenAll(sendMessagesTasks);

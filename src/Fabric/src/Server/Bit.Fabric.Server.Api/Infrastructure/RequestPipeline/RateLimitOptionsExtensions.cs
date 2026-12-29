@@ -6,8 +6,8 @@ namespace Bit.Fabric.Server.Api.Infrastructure.RequestPipeline;
 public static class RateLimitOptionsExtensions
 {
     /// <summary>
-    /// Applied with <c>[EnableRateLimiting(RateLimitOptionsExtensions.IDENTITY)]</c> to the anonymous credential
-    /// endpoints - the ones that verify a secret or send a message to a stranger.
+    /// Applied with <c>[EnableRateLimiting(RateLimitOptionsExtensions.IDENTITY)]</c> to the endpoints that
+    /// verify a secret or send a message to a stranger.
     /// </summary>
     public const string IDENTITY = "identity";
 

@@ -423,7 +423,7 @@ public partial class ProductResponseCacheTests
 
         var responseCacheService = scopeApiApp.ServiceProvider.GetRequiredService<ResponseCacheService>();
 
-        await responseCacheService.PurgeCacheTags(ProductCache.CreateTags(productShortId));
+        await responseCacheService.PurgeCacheTags(ProductCache.CreateTags([productShortId]));
     }
 
     /// <summary>

@@ -52,7 +52,7 @@ public partial class ProductReviewsPersonalDataSource : IPersonalDataSource
         if (shortIds.Length is 0)
             return;
 
-        await dbContext.PurgeProductCacheOnceSaved(shortIds, cancellationToken);
+        await dbContext.PurgeProductCacheOnceSaved(shortIds, cancellationToken, isRating: true);
 
         await dbContext.SaveChangesAsync(cancellationToken);
     }

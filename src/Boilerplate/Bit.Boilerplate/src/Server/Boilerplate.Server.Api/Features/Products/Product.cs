@@ -23,6 +23,10 @@ public partial class Product
     [Required, MaxLength(64)]
     public string? Name { get; set; }
 
+    /// <summary>What the lists of products are searched by (See <see cref="StringExtensions.ToSearchText"/>). EF Core saves it with the row.</summary>
+    [NotAudited]
+    public string SearchText { get => (Name ?? string.Empty).ToSearchText(); private set { } }
+
     /// <summary>The product in a sentence, which the store shows under its name.</summary>
     [MaxLength(160)]
     public string? Summary { get; set; }

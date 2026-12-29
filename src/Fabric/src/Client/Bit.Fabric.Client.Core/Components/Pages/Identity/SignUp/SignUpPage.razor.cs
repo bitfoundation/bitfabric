@@ -84,12 +84,7 @@ public partial class SignUpPage
         }
         catch (KnownException e)
         {
-            var message = e is ResourceValidationException re
-                            ? string.Join(" ", re.Payload.Details.SelectMany(d => d.Errors).Select(e => e.Message))
-                            : e.Message;
-
-            SnackBarService.Error(message);
-
+            SnackBarService.Error(e.Message);
         }
         finally
         {

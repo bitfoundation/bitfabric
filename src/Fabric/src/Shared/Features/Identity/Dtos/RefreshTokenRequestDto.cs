@@ -19,7 +19,7 @@ public partial class RefreshTokenRequestDto
     /// <summary>
     /// The id of the tenant the user is trying to switch into.
     /// If it has a value and the user has such an active tenant, then that id will be stored as the <see cref="AppClaimTypes.TENANT_ID"/> claim,
-    /// otherwise the user gets kicked out. When it's null, the tenant id of the passed refresh token remains unchanged.
+    /// otherwise the switch is refused and the session stays as it is. When it's null, the tenant id of the passed refresh token remains unchanged.
     /// </summary>
     public Guid? RequestedTenantId { get; set; }
 }

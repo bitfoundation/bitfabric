@@ -139,11 +139,20 @@
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
     <value>Är du säker på att du vill lämna teamet {0}?</value>
   </data>
+  <data name="DeactivateTenant" xml:space="preserve">
+    <value>Inaktivera</value>
+  </data>
+  <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
+    <value>Är du säker på att du vill inaktivera {0}? Alla i den loggas ut nu, och ingen kan öppna den förrän den är aktiv igen.</value>
+  </data>
   <data name="InviteUserToTenant" xml:space="preserve">
     <value>Bjud in användare till {0}</value>
   </data>
   <data name="UserInvitedSuccessfullyMessage" xml:space="preserve">
     <value>Användaren har bjudits in.</value>
+  </data>
+  <data name="TenantNeedsAnAdminErrorMessage" xml:space="preserve">
+    <value>Utse först en annan administratör, eftersom det alltid måste finnas minst en aktiv administratör.</value>
   </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
     <value>Den här användaren är redan medlem i teamet.</value>

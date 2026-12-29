@@ -139,6 +139,12 @@
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
     <value>Êtes-vous sûr de vouloir quitter le locataire {0} ?</value>
   </data>
+  <data name="DeactivateTenant" xml:space="preserve">
+    <value>Désactiver</value>
+  </data>
+  <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
+    <value>Voulez-vous vraiment désactiver {0} ? Toutes les personnes qui s'y trouvent sont déconnectées dès maintenant, et personne ne pourra l'ouvrir tant qu'il n'est pas de nouveau actif.</value>
+  </data>
   <data name="InviteUserToTenant" xml:space="preserve">
     <value>Inviter un utilisateur à {0}</value>
   </data>
@@ -147,6 +153,9 @@
   </data>
   <data name="UserInvitedSuccessfullyMessage" xml:space="preserve">
     <value>L'utilisateur a été invité avec succès.</value>
+  </data>
+  <data name="TenantNeedsAnAdminErrorMessage" xml:space="preserve">
+    <value>Nommez d'abord un autre administrateur, car il doit toujours y en avoir au moins un actif.</value>
   </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
     <value>Cet utilisateur est déjà membre du locataire.</value>

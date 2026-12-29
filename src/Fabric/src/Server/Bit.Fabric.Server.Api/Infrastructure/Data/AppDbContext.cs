@@ -203,6 +203,17 @@ public partial class AppDbContext
     /// </summary>
     private void ConfigureTenantAwareEntities(ModelBuilder modelBuilder)
     {
+        // Read across tenants on purpose, so each of its queries names its tenant itself.
+        Type[] readAcrossTenants = [typeof(TenantMembership)];
+
+        var unmarked = modelBuilder.Model.GetEntityTypes().Select(et => et.ClrType)
+            .FirstOrDefault(type => type.GetProperty(nameof(ITenantAware.TenantId))?.PropertyType == typeof(Guid)
+                && typeof(ITenantAware).IsAssignableFrom(type) is false
+                && readAcrossTenants.Contains(type) is false);
+
+        if (unmarked is not null)
+            throw new InvalidOperationException($"{unmarked.Name} has a TenantId but isn't {nameof(ITenantAware)}, so every tenant would read its rows.");
+
         foreach (var entityType in modelBuilder.Model.GetEntityTypes().Where(et => typeof(ITenantAware).IsAssignableFrom(et.ClrType)))
         {
             typeof(AppDbContext)

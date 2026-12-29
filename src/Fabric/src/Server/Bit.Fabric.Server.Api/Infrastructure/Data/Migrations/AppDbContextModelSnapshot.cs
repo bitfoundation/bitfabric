@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261228004956_AssistantPromptAndMembersFeatures";
+    public override string LastMigrationId => "20261229042924_UserSearchText";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -391,6 +391,10 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<DateTimeOffset?>("ResetPasswordTokenRequestedOn")
                     .HasColumnType("timestamp with time zone");
 
+                b.Property<string>("SearchText")
+                    .IsRequired()
+                    .HasColumnType("text");
+
                 b.Property<string>("SecurityStamp")
                     .HasColumnType("text");
 
@@ -444,6 +448,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         PasswordHash = "AQAAAAIAAYagAAAAEBK7Er86aEFNjxeC4LeiVtD3p/Qm8ZfvfYN/6jbyermwDMsN+ms0mRyMlFSF7IkZRQ==",
                         PhoneNumber = "+31684207362",
                         PhoneNumberConfirmed = true,
+                        SearchText = "bit.fabric test account\ntest\ntest@bitfabric.co\n+31684207362",
                         SecurityStamp = "959ff4a9-4b07-4cc1-8141-c5fc033daf83",
                         TwoFactorEnabled = false,
                         UserName = "test"
@@ -466,6 +471,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         NormalizedUserName = "STORE-ADMIN",
                         PasswordHash = "AQAAAAIAAYagAAAAEBK7Er86aEFNjxeC4LeiVtD3p/Qm8ZfvfYN/6jbyermwDMsN+ms0mRyMlFSF7IkZRQ==",
                         PhoneNumberConfirmed = false,
+                        SearchText = "store tenant admin\nstore-admin\nstore-admin@bitfabric.co\n",
                         SecurityStamp = "869ff4a9-4b07-4cc1-8141-c5fc033daf82",
                         TwoFactorEnabled = false,
                         UserName = "store-admin"
@@ -488,6 +494,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         NormalizedUserName = "STORE-USER",
                         PasswordHash = "AQAAAAIAAYagAAAAEBK7Er86aEFNjxeC4LeiVtD3p/Qm8ZfvfYN/6jbyermwDMsN+ms0mRyMlFSF7IkZRQ==",
                         PhoneNumberConfirmed = false,
+                        SearchText = "store tenant user\nstore-user\nstore-user@bitfabric.co\n",
                         SecurityStamp = "469ff4a9-4b07-4cc1-8141-c5fc033daf84",
                         TwoFactorEnabled = false,
                         UserName = "store-user"

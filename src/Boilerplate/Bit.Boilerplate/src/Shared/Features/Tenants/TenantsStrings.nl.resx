@@ -139,6 +139,12 @@
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
     <value>Weet je zeker dat je de tenant {0} wilt verlaten?</value>
   </data>
+  <data name="DeactivateTenant" xml:space="preserve">
+    <value>Deactiveren</value>
+  </data>
+  <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
+    <value>Weet je zeker dat je {0} wilt deactiveren? Iedereen erin wordt nu uitgelogd en niemand kan het openen tot het weer actief is.</value>
+  </data>
   <data name="InviteUserToTenant" xml:space="preserve">
     <value>Gebruiker uitnodigen voor {0}</value>
   </data>
@@ -147,6 +153,9 @@
   </data>
   <data name="UserInvitedSuccessfullyMessage" xml:space="preserve">
     <value>De gebruiker is succesvol uitgenodigd.</value>
+  </data>
+  <data name="TenantNeedsAnAdminErrorMessage" xml:space="preserve">
+    <value>Wijs eerst een andere beheerder aan, want er moet altijd minstens één actieve beheerder zijn.</value>
   </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
     <value>Deze gebruiker is al lid van de tenant.</value>

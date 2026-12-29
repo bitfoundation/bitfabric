@@ -8,6 +8,8 @@ public partial class ManageAllTenantsPage
     private bool isLoading;
     private bool loadFailed;
     private AddOrEditTenantModal? modal;
+    private TenantDto? tenantToDeactivate;
+    private bool isDeactivationDialogOpen;
 
     private BitDataGrid<TenantDto>? dataGrid;
 
@@ -83,9 +85,12 @@ public partial class ManageAllTenantsPage
         await modal!.ShowModal(tenant);
     }
 
-    /// <summary>
-    /// Deactivating a tenant kicks out all users that have this tenant in the list of their accepted tenants immediately.
-    /// </summary>
+    private async Task ConfirmDeactivation(TenantDto tenant)
+    {
+        tenantToDeactivate = tenant;
+        isDeactivationDialogOpen = true;
+    }
+
     private async Task ToggleIsActive(TenantDto tenant)
     {
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;

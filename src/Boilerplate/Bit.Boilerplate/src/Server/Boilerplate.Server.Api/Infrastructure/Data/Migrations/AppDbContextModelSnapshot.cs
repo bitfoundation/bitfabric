@@ -389,6 +389,10 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(64)
                     .HasColumnType("TEXT");
 
+                b.Property<string>("SearchText")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
                 b.Property<Guid>("TenantId")
                     .HasColumnType("TEXT");
 
@@ -409,6 +413,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Id = new Guid("31d78bd0-0b4f-4e87-b02f-8f66d4ab2845"),
                         Color = "#2A9D8F",
                         Name = "Kitchen",
+                        SearchText = "kitchen",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
@@ -417,6 +422,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Id = new Guid("582b8c19-0709-4dae-b7a6-fa0e704dad3c"),
                         Color = "#E9A23B",
                         Name = "Lighting",
+                        SearchText = "lighting",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
@@ -425,6 +431,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Id = new Guid("6fae78f3-b067-40fb-a2d5-9c8dd5eb2e08"),
                         Color = "#B5545C",
                         Name = "Bags",
+                        SearchText = "bags",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
@@ -433,6 +440,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Id = new Guid("ecf0496f-f1e3-4d92-8fe4-0d7fa2b4ffa4"),
                         Color = "#6D8B74",
                         Name = "Decor",
+                        SearchText = "decor",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
@@ -441,6 +449,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Id = new Guid("747f6d66-7524-40ca-8494-f65e85b5ee5d"),
                         Color = "#5B7DB1",
                         Name = "Desk",
+                        SearchText = "desk",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"),
                         Version = 1L
                     },
@@ -449,6 +458,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Id = new Guid("2c1f5b7e-6a43-4f0d-9a51-3f8e7b1c4d20"),
                         Color = "#C8622D",
                         Name = "Packs",
+                        SearchText = "packs",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
                         Version = 1L
                     },
@@ -457,6 +467,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Id = new Guid("8d3b9e14-52c7-4b6f-8e0a-1d7c5f2a9b31"),
                         Color = "#3F7D58",
                         Name = "Camp",
+                        SearchText = "camp",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
                         Version = 1L
                     },
@@ -465,6 +476,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Id = new Guid("b75e2a90-1f38-4c9d-a6b4-7e0d3c8f1a42"),
                         Color = "#D9A441",
                         Name = "Cook",
+                        SearchText = "cook",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
                         Version = 1L
                     },
@@ -473,6 +485,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Id = new Guid("e49c6d03-8b2e-4a75-9f17-5c3a0b6d2e53"),
                         Color = "#4A7BA6",
                         Name = "Trail",
+                        SearchText = "trail",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"),
                         Version = 1L
                     });
@@ -659,98 +672,98 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasData(
                     new
                     {
-                        Id = -1,
+                        Id = -1778464150,
                         ClaimType = "features",
                         ClaimValue = "3.0",
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8")
                     },
                     new
                     {
-                        Id = -2,
+                        Id = -2015339100,
                         ClaimType = "features",
                         ClaimValue = "3.1",
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8")
                     },
                     new
                     {
-                        Id = -3,
+                        Id = -400691465,
                         ClaimType = "features",
                         ClaimValue = "3.2",
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8")
                     },
                     new
                     {
-                        Id = -4,
+                        Id = -1195065313,
                         ClaimType = "features",
                         ClaimValue = "3.3",
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8")
                     },
                     new
                     {
-                        Id = -5,
+                        Id = -1436897786,
                         ClaimType = "features",
                         ClaimValue = "4.0",
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8")
                     },
                     new
                     {
-                        Id = -6,
+                        Id = -102410710,
                         ClaimType = "mx-p-s",
                         ClaimValue = "5",
                         RoleId = new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9")
                     },
                     new
                     {
-                        Id = -7,
+                        Id = -200764586,
                         ClaimType = "mx-v-c",
                         ClaimValue = "10",
                         RoleId = new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9")
                     },
                     new
                     {
-                        Id = -8,
+                        Id = -256950147,
                         ClaimType = "mx-t",
                         ClaimValue = "-1",
                         RoleId = new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9")
                     },
                     new
                     {
-                        Id = -9,
+                        Id = -2090495275,
                         ClaimType = "features",
                         ClaimValue = "3.2",
                         RoleId = new Guid("5ff71674-a1d5-4f97-abb7-d87d6b47d5ea")
                     },
                     new
                     {
-                        Id = -10,
+                        Id = -289085816,
                         ClaimType = "features",
                         ClaimValue = "3.0",
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9")
                     },
                     new
                     {
-                        Id = -11,
+                        Id = -164301158,
                         ClaimType = "features",
                         ClaimValue = "3.1",
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9")
                     },
                     new
                     {
-                        Id = -12,
+                        Id = -1265410091,
                         ClaimType = "features",
                         ClaimValue = "3.2",
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9")
                     },
                     new
                     {
-                        Id = -13,
+                        Id = -1899034957,
                         ClaimType = "features",
                         ClaimValue = "3.3",
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9")
                     },
                     new
                     {
-                        Id = -14,
+                        Id = -859471538,
                         ClaimType = "features",
                         ClaimValue = "4.0",
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9")
@@ -833,6 +846,10 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<long?>("ResetPasswordTokenRequestedOn")
                     .HasColumnType("INTEGER");
 
+                b.Property<string>("SearchText")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
                 b.Property<string>("SecurityStamp")
                     .HasColumnType("TEXT");
 
@@ -886,6 +903,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         PasswordHash = "AQAAAAIAAYagAAAAEFuqh6w3S1JOhGgtXfJK8lagE8kg3CNNj/8RqjIksya+UXhqDL/5ehmXfOSiGJfz/w==",
                         PhoneNumber = "+31684207362",
                         PhoneNumberConfirmed = true,
+                        SearchText = "boilerplate test account\ntest\ntest@bitfabric.co\n+31684207362",
                         SecurityStamp = "959ff4a9-4b07-4cc1-8141-c5fc033daf83",
                         TwoFactorEnabled = false,
                         UserName = "test"
@@ -908,6 +926,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         NormalizedUserName = "WILLOW-ADMIN",
                         PasswordHash = "AQAAAAIAAYagAAAAEFuqh6w3S1JOhGgtXfJK8lagE8kg3CNNj/8RqjIksya+UXhqDL/5ehmXfOSiGJfz/w==",
                         PhoneNumberConfirmed = false,
+                        SearchText = "willow home admin\nwillow-admin\nwillow-admin@bitfabric.co\n",
                         SecurityStamp = "869ff4a9-4b07-4cc1-8141-c5fc033daf82",
                         TwoFactorEnabled = false,
                         UserName = "willow-admin"
@@ -930,6 +949,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         NormalizedUserName = "WILLOW-USER",
                         PasswordHash = "AQAAAAIAAYagAAAAEFuqh6w3S1JOhGgtXfJK8lagE8kg3CNNj/8RqjIksya+UXhqDL/5ehmXfOSiGJfz/w==",
                         PhoneNumberConfirmed = false,
+                        SearchText = "willow home member\nwillow-user\nwillow-user@bitfabric.co\n",
                         SecurityStamp = "469ff4a9-4b07-4cc1-8141-c5fc033daf84",
                         TwoFactorEnabled = false,
                         UserName = "willow-user"
@@ -952,6 +972,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         NormalizedUserName = "SUMMIT-ADMIN",
                         PasswordHash = "AQAAAAIAAYagAAAAEFuqh6w3S1JOhGgtXfJK8lagE8kg3CNNj/8RqjIksya+UXhqDL/5ehmXfOSiGJfz/w==",
                         PhoneNumberConfirmed = false,
+                        SearchText = "summit outdoor admin\nsummit-admin\nsummit-admin@bitfabric.co\n",
                         SecurityStamp = "769ff4a9-4b07-4cc1-8141-c5fc033daf85",
                         TwoFactorEnabled = false,
                         UserName = "summit-admin"
@@ -974,6 +995,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         NormalizedUserName = "SUMMIT-USER",
                         PasswordHash = "AQAAAAIAAYagAAAAEFuqh6w3S1JOhGgtXfJK8lagE8kg3CNNj/8RqjIksya+UXhqDL/5ehmXfOSiGJfz/w==",
                         PhoneNumberConfirmed = false,
+                        SearchText = "summit outdoor member\nsummit-user\nsummit-user@bitfabric.co\n",
                         SecurityStamp = "569ff4a9-4b07-4cc1-8141-c5fc033daf86",
                         TwoFactorEnabled = false,
                         UserName = "summit-user"
@@ -1428,6 +1450,10 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<int?>("ReturnDays")
                     .HasColumnType("INTEGER");
 
+                b.Property<string>("SearchText")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
                 b.Property<int>("ShortId")
                     .HasColumnType("INTEGER");
 
@@ -1482,6 +1508,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         PreviousPrice = 60m,
                         Price = 48m,
                         ReturnDays = 30,
+                        SearchText = "stoneware cup set",
                         ShortId = 10001,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Stoneware\"},{\"Name\":\"Pieces\",\"Value\":\"5 cups, 1 jar\"},{\"Name\":\"Capacity\",\"Value\":\"180 ml a cup\"},{\"Name\":\"Weight\",\"Value\":\"1.9 kg\"},{\"Name\":\"Made in\",\"Value\":\"Portugal\"}]",
                         StockQuantity = 14,
@@ -1505,6 +1532,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Everyday mug",
                         Price = 18m,
                         ReturnDays = 30,
+                        SearchText = "everyday mug",
                         ShortId = 10002,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Porcelain\"},{\"Name\":\"Capacity\",\"Value\":\"350 ml\"},{\"Name\":\"Height\",\"Value\":\"9.5 cm\"}]",
                         StockQuantity = 120,
@@ -1528,6 +1556,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Blue glaze plates",
                         Price = 89m,
                         ReturnDays = 30,
+                        SearchText = "blue glaze plates",
                         ShortId = 10003,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Stoneware\"},{\"Name\":\"Pieces\",\"Value\":\"6\"},{\"Name\":\"Diameter\",\"Value\":\"26 cm\"}]",
                         StockQuantity = 18,
@@ -1552,6 +1581,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Stovetop kettle",
                         Price = 64m,
                         ReturnDays = 30,
+                        SearchText = "stovetop kettle",
                         ShortId = 10004,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Stainless steel\"},{\"Name\":\"Capacity\",\"Value\":\"1.8 litres\"},{\"Name\":\"Weight\",\"Value\":\"0.9 kg\"}]",
                         StockQuantity = 13,
@@ -1577,6 +1607,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         PreviousPrice = 149m,
                         Price = 119m,
                         ReturnDays = 30,
+                        SearchText = "walnut knife set",
                         ShortId = 10005,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Carbon steel, walnut\"},{\"Name\":\"Pieces\",\"Value\":\"5 and a roll\"},{\"Name\":\"Longest blade\",\"Value\":\"21 cm\"}]",
                         StockQuantity = 0,
@@ -1601,6 +1632,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Patterned bowls",
                         Price = 34m,
                         ReturnDays = 30,
+                        SearchText = "patterned bowls",
                         ShortId = 10006,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Porcelain\"},{\"Name\":\"Pieces\",\"Value\":\"2\"},{\"Name\":\"Diameter\",\"Value\":\"15 cm\"}]",
                         StockQuantity = 31,
@@ -1624,6 +1656,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Olive wood board",
                         Price = 42m,
                         ReturnDays = 30,
+                        SearchText = "olive wood board",
                         ShortId = 10007,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Olive wood\"},{\"Name\":\"Size\",\"Value\":\"42 \\u00D7 20 \\u00D7 2 cm\"},{\"Name\":\"Care\",\"Value\":\"By hand, oil it now and then\"}]",
                         StockQuantity = 23,
@@ -1647,6 +1680,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Linen tea towels",
                         Price = 24m,
                         ReturnDays = 30,
+                        SearchText = "linen tea towels",
                         ShortId = 10008,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"100% linen\"},{\"Name\":\"Pieces\",\"Value\":\"3\"},{\"Name\":\"Size\",\"Value\":\"50 \\u00D7 70 cm\"}]",
                         StockQuantity = 66,
@@ -1671,6 +1705,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         PreviousPrice = 65m,
                         Price = 54m,
                         ReturnDays = 30,
+                        SearchText = "pour-over coffee set",
                         ShortId = 10009,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Borosilicate glass, steel, oak\"},{\"Name\":\"Capacity\",\"Value\":\"800 ml\"},{\"Name\":\"Filter\",\"Value\":\"Steel, washable\"}]",
                         StockQuantity = 17,
@@ -1694,6 +1729,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Cast iron skillet",
                         Price = 58m,
                         ReturnDays = 30,
+                        SearchText = "cast iron skillet",
                         ShortId = 10010,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Cast iron\"},{\"Name\":\"Diameter\",\"Value\":\"26 cm\"},{\"Name\":\"Weight\",\"Value\":\"2.4 kg\"}]",
                         StockQuantity = 29,
@@ -1717,6 +1753,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Brushed dome pendant",
                         Price = 96m,
                         ReturnDays = 30,
+                        SearchText = "brushed dome pendant",
                         ShortId = 10011,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Brushed aluminium\"},{\"Name\":\"Diameter\",\"Value\":\"28 cm\"},{\"Name\":\"Bulb\",\"Value\":\"E27, up to 40 W\"},{\"Name\":\"Cable\",\"Value\":\"2 m\"}]",
                         StockQuantity = 9,
@@ -1742,6 +1779,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         PreviousPrice = 95m,
                         Price = 79m,
                         ReturnDays = 30,
+                        SearchText = "tripod table lamp",
                         ShortId = 10012,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Oak and linen\"},{\"Name\":\"Height\",\"Value\":\"52 cm\"},{\"Name\":\"Bulb\",\"Value\":\"E27, included\"}]",
                         StockQuantity = 11,
@@ -1766,6 +1804,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Reading floor lamp",
                         Price = 129m,
                         ReturnDays = 30,
+                        SearchText = "reading floor lamp",
                         ShortId = 10013,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Steel\"},{\"Name\":\"Height\",\"Value\":\"146 cm\"},{\"Name\":\"Bulb\",\"Value\":\"E27, up to 60 W\"}]",
                         StockQuantity = 5,
@@ -1790,6 +1829,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Matte pendant light",
                         Price = 72m,
                         ReturnDays = 30,
+                        SearchText = "matte pendant light",
                         ShortId = 10014,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Steel\"},{\"Name\":\"Diameter\",\"Value\":\"24 cm\"},{\"Name\":\"Bulb\",\"Value\":\"E27, up to 40 W\"}]",
                         StockQuantity = 16,
@@ -1814,6 +1854,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Paper globe lamp",
                         Price = 39m,
                         ReturnDays = 30,
+                        SearchText = "paper globe lamp",
                         ShortId = 10015,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Rice paper, bamboo\"},{\"Name\":\"Diameter\",\"Value\":\"50 cm\"},{\"Name\":\"Bulb\",\"Value\":\"E27, LED only\"}]",
                         StockQuantity = 48,
@@ -1837,6 +1878,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Brass wall light",
                         Price = 84m,
                         ReturnDays = 30,
+                        SearchText = "brass wall light",
                         ShortId = 10016,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Brass, opal glass\"},{\"Name\":\"Depth\",\"Value\":\"18 cm\"},{\"Name\":\"Bulb\",\"Value\":\"G9, included\"},{\"Name\":\"Protection\",\"Value\":\"IP44\"}]",
                         StockQuantity = 15,
@@ -1862,6 +1904,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         PreviousPrice = 85m,
                         Price = 69m,
                         ReturnDays = 30,
+                        SearchText = "cordless table lamp",
                         ShortId = 10017,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Aluminium\"},{\"Name\":\"Height\",\"Value\":\"26 cm\"},{\"Name\":\"Charging\",\"Value\":\"USB-C, 3 hours\"},{\"Name\":\"Protection\",\"Value\":\"IP54\"}]",
                         StockQuantity = 37,
@@ -1887,6 +1930,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         PreviousPrice = 130m,
                         Price = 104m,
                         ReturnDays = 30,
+                        SearchText = "leather day backpack",
                         ShortId = 10018,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Full-grain leather\"},{\"Name\":\"Capacity\",\"Value\":\"16 litres\"},{\"Name\":\"Size\",\"Value\":\"40 \\u00D7 30 \\u00D7 13 cm\"},{\"Name\":\"Weight\",\"Value\":\"1.1 kg\"}]",
                         StockQuantity = 3,
@@ -1911,6 +1955,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Waxed canvas backpack",
                         Price = 115m,
                         ReturnDays = 30,
+                        SearchText = "waxed canvas backpack",
                         ShortId = 10019,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Waxed canvas, leather\"},{\"Name\":\"Capacity\",\"Value\":\"22 litres\"},{\"Name\":\"Weight\",\"Value\":\"1.3 kg\"}]",
                         StockQuantity = 7,
@@ -1935,6 +1980,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "City backpack",
                         Price = 68m,
                         ReturnDays = 30,
+                        SearchText = "city backpack",
                         ShortId = 10020,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Recycled polyester\"},{\"Name\":\"Capacity\",\"Value\":\"18 litres\"},{\"Name\":\"Weight\",\"Value\":\"0.7 kg\"}]",
                         StockQuantity = 27,
@@ -1959,6 +2005,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Market tote",
                         Price = 22m,
                         ReturnDays = 30,
+                        SearchText = "market tote",
                         ShortId = 10021,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Jute, cotton\"},{\"Name\":\"Carries\",\"Value\":\"15 kg\"},{\"Name\":\"Size\",\"Value\":\"42 \\u00D7 33 \\u00D7 19 cm\"}]",
                         StockQuantity = 80,
@@ -1982,6 +2029,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Leather crossbody",
                         Price = 74m,
                         ReturnDays = 30,
+                        SearchText = "leather crossbody",
                         ShortId = 10022,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Vegetable-tanned leather\"},{\"Name\":\"Size\",\"Value\":\"21 \\u00D7 15 \\u00D7 5 cm\"},{\"Name\":\"Weight\",\"Value\":\"0.4 kg\"}]",
                         StockQuantity = 19,
@@ -2007,6 +2055,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         PreviousPrice = 120m,
                         Price = 98m,
                         ReturnDays = 30,
+                        SearchText = "weekend duffel",
                         ShortId = 10023,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Cotton canvas, leather\"},{\"Name\":\"Capacity\",\"Value\":\"34 litres\"},{\"Name\":\"Size\",\"Value\":\"50 \\u00D7 28 \\u00D7 24 cm\"}]",
                         StockQuantity = 12,
@@ -2031,6 +2080,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Canvas wash bag",
                         Price = 29m,
                         ReturnDays = 30,
+                        SearchText = "canvas wash bag",
                         ShortId = 10024,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Waxed canvas\"},{\"Name\":\"Size\",\"Value\":\"24 \\u00D7 13 \\u00D7 12 cm\"}]",
                         StockQuantity = 44,
@@ -2054,6 +2104,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Potted aloe",
                         Price = 28m,
                         ReturnDays = 30,
+                        SearchText = "potted aloe",
                         ShortId = 10025,
                         Specifications = "[{\"Name\":\"Height\",\"Value\":\"25 cm\"},{\"Name\":\"Pot\",\"Value\":\"Ceramic, 12 cm\"},{\"Name\":\"Light\",\"Value\":\"Bright, not direct\"}]",
                         StockQuantity = 40,
@@ -2077,6 +2128,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Stone vase",
                         Price = 58m,
                         ReturnDays = 30,
+                        SearchText = "stone vase",
                         ShortId = 10026,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Ceramic\"},{\"Name\":\"Height\",\"Value\":\"31 cm\"},{\"Name\":\"Opening\",\"Value\":\"9 cm\"}]",
                         StockQuantity = 6,
@@ -2100,6 +2152,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Amber candle",
                         Price = 26m,
                         ReturnDays = 30,
+                        SearchText = "amber candle",
                         ShortId = 10027,
                         Specifications = "[{\"Name\":\"Wax\",\"Value\":\"Soy\"},{\"Name\":\"Burning time\",\"Value\":\"40 hours\"},{\"Name\":\"Weight\",\"Value\":\"220 g\"}]",
                         StockQuantity = 55,
@@ -2123,6 +2176,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Cactus in terracotta",
                         Price = 19m,
                         ReturnDays = 30,
+                        SearchText = "cactus in terracotta",
                         ShortId = 10028,
                         Specifications = "[{\"Name\":\"Height\",\"Value\":\"14 cm\"},{\"Name\":\"Pot\",\"Value\":\"Terracotta, 8 cm\"}]",
                         StockQuantity = 34,
@@ -2146,6 +2200,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Walnut bud vases",
                         Price = 44m,
                         ReturnDays = 30,
+                        SearchText = "walnut bud vases",
                         ShortId = 10029,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Walnut, glass\"},{\"Name\":\"Pieces\",\"Value\":\"2\"},{\"Name\":\"Height\",\"Value\":\"14 and 19 cm\"}]",
                         StockQuantity = 12,
@@ -2170,6 +2225,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         PreviousPrice = 110m,
                         Price = 89m,
                         ReturnDays = 30,
+                        SearchText = "wool throw",
                         ShortId = 10030,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"100% wool\"},{\"Name\":\"Size\",\"Value\":\"130 \\u00D7 180 cm\"},{\"Name\":\"Weight\",\"Value\":\"1.1 kg\"},{\"Name\":\"Made in\",\"Value\":\"Ireland\"}]",
                         StockQuantity = 21,
@@ -2194,6 +2250,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Linen cushion",
                         Price = 36m,
                         ReturnDays = 30,
+                        SearchText = "linen cushion",
                         ShortId = 10031,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Linen, feathers\"},{\"Name\":\"Size\",\"Value\":\"50 \\u00D7 50 cm\"}]",
                         StockQuantity = 52,
@@ -2218,6 +2275,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         PreviousPrice = 155m,
                         Price = 125m,
                         ReturnDays = 30,
+                        SearchText = "round oak mirror",
                         ShortId = 10032,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Oak, glass\"},{\"Name\":\"Diameter\",\"Value\":\"60 cm\"},{\"Name\":\"Weight\",\"Value\":\"4.2 kg\"}]",
                         StockQuantity = 8,
@@ -2242,6 +2300,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Woven basket",
                         Price = 45m,
                         ReturnDays = 30,
+                        SearchText = "woven basket",
                         ShortId = 10033,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Seagrass\"},{\"Name\":\"Size\",\"Value\":\"40 \\u00D7 38 cm\"},{\"Name\":\"Carries\",\"Value\":\"20 kg\"}]",
                         StockQuantity = 26,
@@ -2265,6 +2324,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Oak wall clock",
                         Price = 52m,
                         ReturnDays = 30,
+                        SearchText = "oak wall clock",
                         ShortId = 10034,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Oak veneer\"},{\"Name\":\"Diameter\",\"Value\":\"30 cm\"},{\"Name\":\"Battery\",\"Value\":\"1 \\u00D7 AA\"}]",
                         StockQuantity = 22,
@@ -2288,6 +2348,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Station wall clock",
                         Price = 46m,
                         ReturnDays = 30,
+                        SearchText = "station wall clock",
                         ShortId = 10035,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Steel, glass\"},{\"Name\":\"Diameter\",\"Value\":\"32 cm\"},{\"Name\":\"Battery\",\"Value\":\"1 \\u00D7 AA\"}]",
                         StockQuantity = 19,
@@ -2311,6 +2372,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Twin-bell alarm clock",
                         Price = 38m,
                         ReturnDays = 30,
+                        SearchText = "twin-bell alarm clock",
                         ShortId = 10036,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Steel\"},{\"Name\":\"Height\",\"Value\":\"17 cm\"},{\"Name\":\"Battery\",\"Value\":\"1 \\u00D7 AA\"}]",
                         StockQuantity = 24,
@@ -2334,6 +2396,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Insulated bottle",
                         Price = 36m,
                         ReturnDays = 30,
+                        SearchText = "insulated bottle",
                         ShortId = 10037,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Stainless steel\"},{\"Name\":\"Capacity\",\"Value\":\"500 ml\"},{\"Name\":\"Weight\",\"Value\":\"310 g\"}]",
                         StockQuantity = 64,
@@ -2357,6 +2420,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Dotted sketchbook",
                         Price = 16m,
                         ReturnDays = 30,
+                        SearchText = "dotted sketchbook",
                         ShortId = 10038,
                         Specifications = "[{\"Name\":\"Pages\",\"Value\":\"100\"},{\"Name\":\"Size\",\"Value\":\"A5\"},{\"Name\":\"Paper\",\"Value\":\"120 g, recycled\"}]",
                         StockQuantity = 0,
@@ -2380,6 +2444,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Brass pen",
                         Price = 32m,
                         ReturnDays = 30,
+                        SearchText = "brass pen",
                         ShortId = 10039,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Solid brass\"},{\"Name\":\"Length\",\"Value\":\"13.5 cm\"},{\"Name\":\"Weight\",\"Value\":\"38 g\"}]",
                         StockQuantity = 41,
@@ -2403,6 +2468,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Wool desk mat",
                         Price = 49m,
                         ReturnDays = 30,
+                        SearchText = "wool desk mat",
                         ShortId = 10040,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Merino wool felt, cork\"},{\"Name\":\"Size\",\"Value\":\"80 \\u00D7 30 cm\"},{\"Name\":\"Thickness\",\"Value\":\"4 mm\"}]",
                         StockQuantity = 33,
@@ -2426,6 +2492,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Ridge 45 pack",
                         Price = 139m,
                         ReturnDays = 30,
+                        SearchText = "ridge 45 pack",
                         ShortId = 10041,
                         Specifications = "[{\"Name\":\"Capacity\",\"Value\":\"45 litres\"},{\"Name\":\"Weight\",\"Value\":\"1.4 kg\"},{\"Name\":\"Material\",\"Value\":\"Recycled ripstop nylon\"},{\"Name\":\"Back length\",\"Value\":\"42 to 54 cm\"}]",
                         StockQuantity = 11,
@@ -2451,6 +2518,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         PreviousPrice = 89m,
                         Price = 74m,
                         ReturnDays = 30,
+                        SearchText = "day pack 20",
                         ShortId = 10042,
                         Specifications = "[{\"Name\":\"Capacity\",\"Value\":\"20 litres\"},{\"Name\":\"Weight\",\"Value\":\"0.6 kg\"},{\"Name\":\"Material\",\"Value\":\"Recycled nylon\"}]",
                         StockQuantity = 28,
@@ -2475,6 +2543,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Roll-top dry bag",
                         Price = 28m,
                         ReturnDays = 30,
+                        SearchText = "roll-top dry bag",
                         ShortId = 10043,
                         Specifications = "[{\"Name\":\"Capacity\",\"Value\":\"15 litres\"},{\"Name\":\"Weight\",\"Value\":\"290 g\"},{\"Name\":\"Material\",\"Value\":\"Coated polyester\"}]",
                         StockQuantity = 57,
@@ -2498,6 +2567,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Trail vest",
                         Price = 68m,
                         ReturnDays = 30,
+                        SearchText = "trail vest",
                         ShortId = 10044,
                         Specifications = "[{\"Name\":\"Capacity\",\"Value\":\"8 litres\"},{\"Name\":\"Weight\",\"Value\":\"240 g\"},{\"Name\":\"Sizes\",\"Value\":\"S to XL\"}]",
                         StockQuantity = 16,
@@ -2522,6 +2592,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Hip pack",
                         Price = 32m,
                         ReturnDays = 30,
+                        SearchText = "hip pack",
                         ShortId = 10045,
                         Specifications = "[{\"Name\":\"Capacity\",\"Value\":\"2 litres\"},{\"Name\":\"Weight\",\"Value\":\"160 g\"},{\"Name\":\"Material\",\"Value\":\"Recycled nylon\"}]",
                         StockQuantity = 49,
@@ -2546,6 +2617,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         PreviousPrice = 179m,
                         Price = 139m,
                         ReturnDays = 30,
+                        SearchText = "two-person tent",
                         ShortId = 10046,
                         Specifications = "[{\"Name\":\"Sleeps\",\"Value\":\"2\"},{\"Name\":\"Weight\",\"Value\":\"1.9 kg\"},{\"Name\":\"Packed size\",\"Value\":\"44 \\u00D7 14 cm\"},{\"Name\":\"Seasons\",\"Value\":\"3\"}]",
                         StockQuantity = 7,
@@ -2570,6 +2642,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Down sleeping bag",
                         Price = 128m,
                         ReturnDays = 30,
+                        SearchText = "down sleeping bag",
                         ShortId = 10047,
                         Specifications = "[{\"Name\":\"Comfort\",\"Value\":\"\\u22125 \\u00B0C\"},{\"Name\":\"Weight\",\"Value\":\"980 g\"},{\"Name\":\"Filling\",\"Value\":\"650 fill down\"},{\"Name\":\"Length\",\"Value\":\"Up to 190 cm\"}]",
                         StockQuantity = 14,
@@ -2594,6 +2667,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Trail sleeping mat",
                         Price = 64m,
                         ReturnDays = 30,
+                        SearchText = "trail sleeping mat",
                         ShortId = 10048,
                         Specifications = "[{\"Name\":\"Size\",\"Value\":\"183 \\u00D7 55 \\u00D7 6 cm\"},{\"Name\":\"Weight\",\"Value\":\"470 g\"},{\"Name\":\"Warmth\",\"Value\":\"R-value 3.2\"}]",
                         StockQuantity = 33,
@@ -2618,6 +2692,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Rechargeable lantern",
                         Price = 38m,
                         ReturnDays = 30,
+                        SearchText = "rechargeable lantern",
                         ShortId = 10049,
                         Specifications = "[{\"Name\":\"Brightness\",\"Value\":\"10 to 400 lumens\"},{\"Name\":\"Charging\",\"Value\":\"USB-C\"},{\"Name\":\"Weight\",\"Value\":\"250 g\"},{\"Name\":\"Protection\",\"Value\":\"IPX5\"}]",
                         StockQuantity = 45,
@@ -2641,6 +2716,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Headlamp",
                         Price = 42m,
                         ReturnDays = 30,
+                        SearchText = "headlamp",
                         ShortId = 10050,
                         Specifications = "[{\"Name\":\"Brightness\",\"Value\":\"Up to 450 lumens\"},{\"Name\":\"Range\",\"Value\":\"90 m\"},{\"Name\":\"Weight\",\"Value\":\"78 g\"},{\"Name\":\"Charging\",\"Value\":\"USB-C\"}]",
                         StockQuantity = 61,
@@ -2665,6 +2741,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         PreviousPrice = 72m,
                         Price = 58m,
                         ReturnDays = 30,
+                        SearchText = "packable camp chair",
                         ShortId = 10051,
                         Specifications = "[{\"Name\":\"Weight\",\"Value\":\"890 g\"},{\"Name\":\"Packed size\",\"Value\":\"35 \\u00D7 11 cm\"},{\"Name\":\"Carries\",\"Value\":\"120 kg\"}]",
                         StockQuantity = 22,
@@ -2688,6 +2765,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Canister stove",
                         Price = 46m,
                         ReturnDays = 30,
+                        SearchText = "canister stove",
                         ShortId = 10052,
                         Specifications = "[{\"Name\":\"Weight\",\"Value\":\"83 g\"},{\"Name\":\"Power\",\"Value\":\"2,600 W\"},{\"Name\":\"Fuel\",\"Value\":\"Screw-on gas canister, not included\"}]",
                         StockQuantity = 38,
@@ -2711,6 +2789,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Titanium pot",
                         Price = 54m,
                         ReturnDays = 30,
+                        SearchText = "titanium pot",
                         ShortId = 10053,
                         Specifications = "[{\"Name\":\"Capacity\",\"Value\":\"900 ml\"},{\"Name\":\"Weight\",\"Value\":\"148 g\"},{\"Name\":\"Material\",\"Value\":\"Titanium\"}]",
                         StockQuantity = 25,
@@ -2734,6 +2813,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Enamel camp mug",
                         Price = 12m,
                         ReturnDays = 30,
+                        SearchText = "enamel camp mug",
                         ShortId = 10054,
                         Specifications = "[{\"Name\":\"Capacity\",\"Value\":\"350 ml\"},{\"Name\":\"Weight\",\"Value\":\"130 g\"},{\"Name\":\"Material\",\"Value\":\"Enamelled steel\"}]",
                         StockQuantity = 140,
@@ -2757,6 +2837,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Steel flask",
                         Price = 34m,
                         ReturnDays = 30,
+                        SearchText = "steel flask",
                         ShortId = 10055,
                         Specifications = "[{\"Name\":\"Capacity\",\"Value\":\"750 ml\"},{\"Name\":\"Weight\",\"Value\":\"420 g\"},{\"Name\":\"Material\",\"Value\":\"Stainless steel\"}]",
                         StockQuantity = 52,
@@ -2781,6 +2862,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         PreviousPrice = 149m,
                         Price = 119m,
                         ReturnDays = 30,
+                        SearchText = "rain shell",
                         ShortId = 10056,
                         Specifications = "[{\"Name\":\"Waterproof\",\"Value\":\"20,000 mm\"},{\"Name\":\"Weight\",\"Value\":\"340 g\"},{\"Name\":\"Material\",\"Value\":\"Recycled three-layer nylon\"},{\"Name\":\"Sizes\",\"Value\":\"XS to XXL\"}]",
                         StockQuantity = 18,
@@ -2805,6 +2887,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Trekking poles",
                         Price = 78m,
                         ReturnDays = 30,
+                        SearchText = "trekking poles",
                         ShortId = 10057,
                         Specifications = "[{\"Name\":\"Length\",\"Value\":\"110 to 130 cm\"},{\"Name\":\"Weight\",\"Value\":\"480 g a pair\"},{\"Name\":\"Material\",\"Value\":\"Aluminium, cork\"}]",
                         StockQuantity = 30,
@@ -2829,6 +2912,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Merino beanie",
                         Price = 26m,
                         ReturnDays = 30,
+                        SearchText = "merino beanie",
                         ShortId = 10058,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"100% merino wool\"},{\"Name\":\"Weight\",\"Value\":\"55 g\"},{\"Name\":\"Size\",\"Value\":\"One size\"}]",
                         StockQuantity = 73,
@@ -2852,6 +2936,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Hiking socks",
                         Price = 19m,
                         ReturnDays = 30,
+                        SearchText = "hiking socks",
                         ShortId = 10059,
                         Specifications = "[{\"Name\":\"Material\",\"Value\":\"Merino wool, nylon\"},{\"Name\":\"Height\",\"Value\":\"Mid-calf\"},{\"Name\":\"Sizes\",\"Value\":\"36 to 47\"}]",
                         StockQuantity = 95,
@@ -2875,6 +2960,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                         Name = "Field compass",
                         Price = 24m,
                         ReturnDays = 30,
+                        SearchText = "field compass",
                         ShortId = 10060,
                         Specifications = "[{\"Name\":\"Size\",\"Value\":\"11 \\u00D7 6 cm\"},{\"Name\":\"Weight\",\"Value\":\"36 g\"},{\"Name\":\"Accuracy\",\"Value\":\"\\u00B12\\u00B0\"}]",
                         StockQuantity = 42,

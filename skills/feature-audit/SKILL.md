@@ -54,6 +54,7 @@ How to judge evidence:
 - **A package isn't the feature.** A package in a dependency file counts only when the code uses it.
 - **A configured outside service is the feature.** For example Sentry, Stripe, Auth0, Supabase Auth or Firebase.
 - **Judge what the code does, not what its names promise.**
+- **Name where a secret is, never its value,** in a note, the report or the chat.
 
 The checklist covers what most production apps need. It doesn't cover the user's own business features, so don't add or judge those.
 
@@ -88,12 +89,13 @@ Without subagents, go group by group.
    - Never pad. A group the project does well gets a line that says so.
    - When the user talks to you in another language, translate the page's labels and write the notes in that language.
 4. **Features that aren't in the template:** if you added a feature to FEATURES.md that the template doesn't know, put its `group`, `name`, `weight` and `what` in its result.
-5. **Open the file in the user's default browser** from disk. Never upload it, host it or attach it anywhere.
+5. **Check the file with a short script:** `REPORT` parses as JSON, and every id in FEATURES.md, and no other, has one of the three statuses. Judge what was left out.
+6. **Open the file in the user's default browser** from disk. Never upload it, host it or attach it anywhere.
 
 The page draws the following:
 
 - a score ring for each group and one overall, counting `has` and `missing` by weight;
-- the gaps to close first, ordered by weight;
+- the gaps to close first, ordered by weight and, between equals, security, data, access and privacy before the rest;
 - the features the code can't show, apart and outside the score;
 - every feature with its evidence.
 
@@ -103,7 +105,7 @@ In the chat, give the user:
 
 - the overall score;
 - the three groups that need the most work;
-- the five heaviest gaps;
+- the report's first five gaps to close;
 - how many features the code couldn't show.
 
 Then add one short paragraph, not a sales pitch:

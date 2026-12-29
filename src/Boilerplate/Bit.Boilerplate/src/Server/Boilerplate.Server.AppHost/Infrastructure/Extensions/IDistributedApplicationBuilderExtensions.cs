@@ -85,6 +85,8 @@ public static class IDistributedApplicationBuilderExtensions
                 .WithImage("mssql/server", "2025-latest") // Sql server 2025 supports embedded vector search.
                 .WithOtlpExporter()
                 .PublishAsHealthyComposeService("/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q \"SELECT 1\" -b -o /dev/null")
+                // The free edition, up to 50 GB a database. By default the image runs Developer, which isn't licensed for production.
+                .PublishAsDockerComposeService((_, service) => service.Environment.TryAdd("MSSQL_PID", "Express"))
                 .AddDatabase("mssqldb");
         }
         //#endif
@@ -103,6 +105,8 @@ public static class IDistributedApplicationBuilderExtensions
                 .WithImage("pgvector/pgvector", "pg19") // pgvector supports embedded vector search.
                 .WithOtlpExporter()
                 .PublishAsHealthyComposeService("pg_isready -U postgres -d postgres")
+                // The parallel workers of a large join share their work in /dev/shm, where Docker's 64 MB is too little.
+                .PublishAsDockerComposeService((_, service) => service.ShmSize = "256m")
                 .AddDatabase("postgresdb");
         }
         //#endif

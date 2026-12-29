@@ -1,4 +1,5 @@
 using Bit.Fabric.Server.Api.Features.AppSettings;
+using Bit.Fabric.Shared.Features.AppSettings;
 
 namespace Bit.Fabric.Tests.Features.AppSettings;
 
@@ -42,6 +43,26 @@ public class SavedSettingsReachTheAppTests : AppPageTest
         {
             await DeleteWholeAppValue(server);
         }
+    }
+
+    /// <summary>
+    /// The native apps know the saved values only from what the app stores at its start, so a slow answer is stored too.
+    /// </summary>
+    [TestMethod]
+    public async Task ASlowAnswerIsStoredForTheNextStart()
+    {
+        await using var server = new AppTestServer(Context);
+        await server.Build(configureTestConfiguration: configuration => configuration["WebAppRender:BlazorMode"] = nameof(BlazorWebAppMode.BlazorWebAssembly)).Start(TestContext.CancellationToken);
+
+        await Page.RouteAsync($"**/{nameof(IAppSettingsController.GetClientValues)}*", async route =>
+        {
+            await Task.Delay(TimeSpan.FromSeconds(3));
+            await route.FulfillAsync(new() { Json = new Dictionary<string, string> { ["Slow"] = "Answer" } });
+        });
+
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.SignIn).ToString());
+
+        await Page.WaitForFunctionAsync("() => Object.values(localStorage).some(value => value.includes('\"Slow\"'))");
     }
 
     /// <summary>Loads the profile as the app's next start and waits until the app runs it, then gives the gender field.</summary>

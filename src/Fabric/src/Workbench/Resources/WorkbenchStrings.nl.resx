@@ -812,6 +812,18 @@ Meer in [je instellingen](/settings).</value>
     <data name="SignInSwitchOneTap" xml:space="preserve">
         <value>Knop met één tik</value>
     </data>
+    <data name="SignInSwitchStep" xml:space="preserve">
+        <value>Stap</value>
+    </data>
+    <data name="SignInStepForm" xml:space="preserve">
+        <value>Eerste formulier</value>
+    </data>
+    <data name="SignInStepEmailCode" xml:space="preserve">
+        <value>Code per e-mail</value>
+    </data>
+    <data name="SignInStepPhoneCode" xml:space="preserve">
+        <value>Code per sms</value>
+    </data>
     <data name="SignInSwitchAnswer" xml:space="preserve">
         <value>De server zegt</value>
     </data>

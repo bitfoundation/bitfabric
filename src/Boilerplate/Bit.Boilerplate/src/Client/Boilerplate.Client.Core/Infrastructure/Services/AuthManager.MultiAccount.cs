@@ -201,7 +201,7 @@ public partial class AuthManager
     {
         if (await storageService.GetItem("refresh_token") == sentRefreshToken || await IsCurrentSession(refreshTokenResponse.AccessToken))
         {
-            await StoreTokens(refreshTokenResponse);
+            await StoreTokens(refreshTokenResponse, softRestartOnSwitch: true);
             return true;
         }
 
