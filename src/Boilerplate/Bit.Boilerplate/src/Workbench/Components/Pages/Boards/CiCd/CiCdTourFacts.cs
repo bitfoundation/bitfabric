@@ -125,7 +125,7 @@ public static class CiCdTourFacts
             new GuideText("`bit check` checks the code style of the changed C# files and the formatting, runs `bit api check`, and runs the tests that cover the change in each test project, found by the types and components the changed files declare."),
             new GuideList(
                 "Every test but the Workbench's then runs in the CI of the next deployment, the Test CD of the branch's commit included, which deploys nothing until it passes.",
-                "A deployment doesn't test the same files twice: when a run of the last 7 days passed them, on Test or in an earlier try of the release, CI skips its steps and links to that run.",
+                "A deployment doesn't test the same files twice: when a run of the last 90 days passed them, on Test or in an earlier try of the release, CI skips its steps and links to that run.",
                 "To run CI on GitHub without deploying, only when it is truly needed: `gh workflow run ci.yml --ref <branch>`, since it spends the minutes the deployments need.",
                 "In a public repository, every build also gets a signed attestation of the commit and the run that made it, which `gh attestation verify` checks, and the About page links to them.")
         ],

@@ -324,8 +324,9 @@ public static class WorkbenchBoardCatalog
                 //#endif
                 //#endif
                 new(4, "2026-12-26T15:10:00+01:00", "Production: how to run one failed part of a release again. CI in CD: files that passed in the last 7 days aren't tested again."),
+                new(5, "2026-12-28T23:30:00+01:00", "CI in CD: files that passed in the last 90 days, instead of 7, aren't tested again."),
                 //#if (aspire == true)
-                new(5, "2026-12-28T23:30:00+01:00", "Migrations: going back a version in Production keeps the newer version's migrations and what was saved since.")
+                new(6, "2026-12-29T00:05:00+01:00", "Migrations: going back a version in Production keeps the newer version's migrations and what was saved since.")
                 //#endif
             ]
         },

@@ -32,8 +32,9 @@ domain and the services of section 5. Then go through the steps with them.
   as the Android app, run that part alone on `main`, whose workflows build the tag's code, so a fix to a workflow needs
   no new tag: `gh workflow run cd-production.yml --ref main -f version=v1.2.3 -f parts=android`. A Production environment
   whose deployment rules let only tags use it has to let `main` too.
-- **The same files are tested once.** A CD skips its tests when a run of the last 7 days passed them on exactly the same
-  files, on Test or in an earlier try of the release (`ci.yml`), so a second try costs only the part that failed.
+- **The same files are tested once.** A CD skips its tests when a run of the last 90 days passed them on exactly the same
+  files, on Test or in an earlier try of the release (`ci.yml`), so a second try costs only the part that failed, and
+  going back to an older version only its build and deployment.
 - **Test deploys a tag too.** To try a commit there, you push the tag `test-<its short id>` on it by hand (`git tag
   test-$(git rev-parse --short HEAD) && git push origin test-$(git rev-parse --short HEAD)`), and the Test CD deploys
   it, refusing a tag that doesn't name its commit. So each version on Test shows the commit it came from, in its tag,

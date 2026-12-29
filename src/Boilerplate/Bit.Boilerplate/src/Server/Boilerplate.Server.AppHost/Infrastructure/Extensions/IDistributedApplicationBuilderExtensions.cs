@@ -103,6 +103,8 @@ public static class IDistributedApplicationBuilderExtensions
                 .WithImage("pgvector/pgvector", "pg19") // pgvector supports embedded vector search.
                 .WithOtlpExporter()
                 .PublishAsHealthyComposeService("pg_isready -U postgres -d postgres")
+                // The parallel workers of a large join share their work in /dev/shm, where Docker's 64 MB is too little.
+                .PublishAsDockerComposeService((_, service) => service.ShmSize = "256m")
                 .AddDatabase("postgresdb");
         }
         //#endif
