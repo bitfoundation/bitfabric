@@ -24,9 +24,8 @@ public static class DevMcpForbiddenColumns
 
     private static readonly string[] CredentialFragments =
     [
-        "PasswordHash", "Password", "SecurityStamp", "ConcurrencyStamp",
-        "Authenticator", "RecoveryCode", "PrivateKey", "ApiKey", "ClientSecret",
-        "ConsumerSecret", "SecretKey", "ConnectionString"
+        "Password", "Secret", "SecurityStamp", "ConcurrencyStamp", "Authenticator", "RecoveryCode",
+        "PrivateKey", "ApiKey", "AccessKey", "SigningKey", "EncryptionKey", "ConnectionString"
     ];
 
     public static string? RejectEntity(IEntityType entityType)
