@@ -281,7 +281,8 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
 
                     if (exp is UnauthorizedException && await storageService.GetItem("refresh_token") == refreshToken) // refresh token is also invalid
                     {
-                        await ClearTokens();
+                        // Without a token there was nothing to renew, such as just after a lock, which leaves the other accounts closed.
+                        await ClearTokens(activateNextAccount: string.IsNullOrWhiteSpace(refreshToken) is false);
                     }
                     else if (exp is UnauthorizedException)
                     {
@@ -417,6 +418,19 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
         //#endif
 
         await NotifyActiveAccountChanged(softRestartOnSwitch: nextUserSession is not null);
+
+        // Until the cookie ends, a reload is pre-rendered for whoever just left (See UserController.UpdateSession).
+        if (nextUserSession is null && AppPlatform.IsBrowser && AppPlatform.IsWasmStandalone is false)
+        {
+            try
+            {
+                await userController.DeleteAccessTokenCookie(default);
+            }
+            catch (Exception exp)
+            {
+                authLogger.LogWarning(exp, "Failed to delete the access token cookie.");
+            }
+        }
     }
 
     //#if (signalR == true)

@@ -1,10 +1,17 @@
 //+:cnd:noEmit
+//#if (signalR == true)
+using Microsoft.AspNetCore.SignalR;
+using Boilerplate.Tests.Features.SignalR;
+using Boilerplate.Server.Api.Infrastructure.SignalR;
+//#endif
+
 namespace Boilerplate.Tests.Features.Identity;
 
 /// <summary>
 /// Pages are rendered on the server before the app starts in the browser, from a cookie that carries the access token.
-/// A signed-in user's pages render for her, script on the page can't read that cookie, and signing out removes it, so the
-/// next person at the computer doesn't get pages rendered as her.
+/// A signed-in user's pages render for her, script on the page can't read that cookie, and signing out, locking
+/// the account or ending the session from another device removes it, so the next person at the computer doesn't get pages
+/// rendered as her.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class PreRenderingSignInTests : AppPageTest
@@ -44,6 +51,37 @@ public class PreRenderingSignInTests : AppPageTest
 
         await AccessTokenCookie(server, expected: false);
         Assert.Contains(PageUrls.NotAuthorized, (await Context.APIRequest.GetAsync(protectedPage)).Url, "After signing out, a page rendered as her.");
+
+        // So does locking the account. Signed in with a code, she sets the PIN without confirming it's her once more.
+        const string pin = "12ab34cd";
+        await MagicLinkSignInUtils.SignInViaMagicLinkOtp(Page, server, MagicLinkSignInUtils.NewTestEmail(), cancellationToken);
+        await AccessTokenCookie(server, expected: true);
+
+        await AppMenuUtils.ClickItem(Page, AppStrings.Lock);
+        var lockDialog = Page.Locator(".bit-mdl", new() { HasText = AppStrings.LockAccountTitle });
+        await BitOtpInputUtils.FillOtpInputs(lockDialog.Locator(".bit-otp", new() { HasText = AppStrings.NewPin }), pin);
+        await BitOtpInputUtils.FillOtpInputs(lockDialog.Locator(".bit-otp", new() { HasText = AppStrings.RepeatPin }), pin);
+
+        await AccessTokenCookie(server, expected: false);
+        Assert.Contains(PageUrls.NotAuthorized, (await Context.APIRequest.GetAsync(protectedPage)).Url, "Behind her PIN, a page rendered as her.");
+        //#if (signalR == true)
+
+        // And so does ending this browser's session from another device.
+        var email = MagicLinkSignInUtils.NewTestEmail();
+        await MagicLinkSignInUtils.SignInViaMagicLinkOtp(Page, server, email, cancellationToken);
+        await AccessTokenCookie(server, expected: true);
+
+        var connectionId = await ShowMessageNotificationUITests.WaitForSignalRConnection(server, email, cancellationToken);
+
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        var userSession = await dbContext.UserSessions.IgnoreQueryFilters().SingleAsync(us => us.SignalRConnectionId == connectionId, cancellationToken);
+        dbContext.UserSessions.Remove(userSession);
+        await dbContext.SaveChangesAsync(cancellationToken);
+        await scope.ServiceProvider.GetRequiredService<IHubContext<AppHub>>().Clients.PublishSessionRevoked([(userSession.Id, connectionId)], cancellationToken);
+
+        await AccessTokenCookie(server, expected: false);
+        //#endif
     }
 
     /// <summary>Waits until the browser holds the access token's cookie for the app's address, or no longer does.</summary>
@@ -59,7 +97,7 @@ public class PreRenderingSignInTests : AppPageTest
                 return cookie;
 
             if (DateTimeOffset.UtcNow >= deadline)
-                Assert.Fail(expected ? "Signing in left no access token cookie for the page's host." : "Signing out left the access token cookie behind.");
+                Assert.Fail(expected ? "Signing in left no access token cookie for the page's host." : "The access token cookie stayed behind.");
 
             await Task.Delay(TimeSpan.FromMilliseconds(250), TestContext.CancellationToken);
         }

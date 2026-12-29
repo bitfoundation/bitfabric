@@ -174,6 +174,8 @@ public sealed class WorkbenchUserController(WorkbenchScenarioState scenarioState
 
     public Task UpdateSession(UpdateUserSessionRequestDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
 
+    public Task DeleteAccessTokenCookie(CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
+
     public Task ChangeUserName(ChangeUserNameRequestDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
 
     //#if (multitenant == true)
