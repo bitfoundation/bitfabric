@@ -8,6 +8,8 @@ Finding the app's data from what someone types, and giving an AI the data it ans
 
 - **The cheapest way that finds it.** Exact codes, numbers and plain names are searched by keyword. Long texts, several languages, synonyms and related ideas are searched by meaning.
   - Acceptance: a part number is found with no call to a model; a row described in other words than its name is found by meaning.
+- **A name is found however it is typed**: a person, a product or a category, in small or capital letters, with or without its accents and half-spaces, and with an Arabic or a Persian keyboard's ي and ك. Beside the name each row keeps a `SearchText`, the same text simplified by `ToSearchText`, and what somebody types is simplified the same way before the two are compared. A new kind of row that is searched by name gets one too. In a project with data in it already, a migration that adds the column has to fill it for the rows there are, or they aren't found until they're saved again.
+  - Acceptance: `jose` finds José, and علی typed on a Persian keyboard finds علي typed on an Arabic one.
 - **Hybrid search: keywords first.** Where both kinds of search matter, a full-text search runs first, and the vector search only when it finds too few. It isn't built yet.
 - **RAG.** An AI searches through a tool, narrows the results with its own filters, keeps the closest ten, and only picks and orders them. The names, prices and links it shows come from the data.
 <!--#if ((database == "PostgreSQL" || database == "SqlServer") && module == "Sales" && signalR == true)-->
@@ -26,7 +28,7 @@ Finding the app's data from what someone types, and giving an AI the data it ans
   - It needs an embedding generator. An OpenAI-compatible one is used once `AI:OpenAI:EmbeddingApiKey` is set, and otherwise the Hugging Face endpoint `AI:HuggingFace:EmbeddingEndpoint`.
   - The vector column's size matches the model: 384 for the local `BAAI/bge-small-en-v1.5`, 1536 for `text-embedding-3-small`.
   - The local model learned English only. Searching across languages takes a multilingual model such as `text-embedding-3-small`.
-  - With it off, a search in Development matches names that hold the words, and a search anywhere else fails.
+  - With it off, a search in Development matches names that hold the words, however they are typed, and a search anywhere else fails.
   - Acceptance:
     - With it on, a saved product is found by a search worded unlike its name.
     - A save fails while the generator doesn't answer.

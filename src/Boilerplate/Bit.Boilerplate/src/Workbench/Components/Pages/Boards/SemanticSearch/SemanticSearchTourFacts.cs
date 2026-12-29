@@ -156,7 +156,7 @@ public static class SemanticSearchTourFacts
                 SemanticSearchFacts.DistanceFunction,
                 "The threshold is one number for every model, while each model spreads its distances differently: after changing models, try a few real searches and tune `DISTANCE_THRESHOLD`.",
                 "It returns an `IQueryable`: the caller adds its filters and paging, and all of it runs as one query.",
-                "In Development with the flag off, it's `EF.Functions.Like(p.Name!, $\"%{searchQuery}%\")`: products whose name contains the words."),
+                "In Development with the flag off, it's `p.SearchText.Contains(searchQuery.ToSearchText())`: products whose name contains the words."),
             .. SemanticSearchFacts.SearchCallers
         ],
         new("orderby", "You add .OrderBy(p => p.Name) to what SearchProducts returns. What do users lose?",

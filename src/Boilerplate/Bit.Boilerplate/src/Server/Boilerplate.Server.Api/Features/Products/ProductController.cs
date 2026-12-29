@@ -55,7 +55,7 @@ public partial class ProductController : AppControllerBase, IProductController
         /*
         //#endif
         return await DbContext.Products
-            .Where(p => EF.Functions.Like(p.Name!, $"%{searchQuery}%"))
+            .Where(p => p.SearchText.Contains(searchQuery.ToSearchText()))
             .Project()
             .ToPagedResponse(odataQuery, cancellationToken);
         //#if (IsInsideProjectTemplate == true)
