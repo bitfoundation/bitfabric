@@ -256,6 +256,9 @@
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
     <value>Bonjour{0} ! Je suis {1}. En quoi puis-je vous aider ?</value>
   </data>
+  <data name="AiChatNoModelAnswer" xml:space="preserve">
+    <value>Cet assistant n’est pas encore configuré et ne peut donc pas répondre aux questions. Il répondra dès que sa clé d’IA sera ajoutée.</value>
+  </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>Ouvrir la page de réinitialisation du mot de passe et me dire comment ça marche</value>
   </data>

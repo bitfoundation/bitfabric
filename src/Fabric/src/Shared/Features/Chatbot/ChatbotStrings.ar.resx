@@ -238,6 +238,9 @@
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
     <value>مرحبًا{0}! أنا هنا لجعل تجربة التطبيق رائعة! هل لديك سؤال أو تحتاج مساعدة؟</value>
   </data>
+  <data name="AiChatNoModelAnswer" xml:space="preserve">
+    <value>لم يتم إعداد هذا المساعد بعد، لذلك لا يمكنه الإجابة عن الأسئلة. سيجيب بعد إضافة مفتاح الذكاء الاصطناعي الخاص به.</value>
+  </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>ما الميزات التي يأتي بها التطبيق المصنوع باستخدام bit Fabric؟</value>
   </data>

@@ -116,6 +116,15 @@ public partial class AppChatbot
                 return;
             }
 
+            // A project starts without an AI key
+            if (serviceProvider.GetService<IChatClient>() is null)
+            {
+                await events.WriteAsync(new BitAiMessageStartedEvent(), cancellationToken);
+                await events.WriteAsync(new BitAiTextDeltaEvent(localizer[nameof(AppStrings.AiChatNoModelAnswer)]), cancellationToken);
+                await events.WriteAsync(new BitAiMessageCompletedEvent(), cancellationToken);
+                return;
+            }
+
             supportAgent ??= serviceProvider.GetRequiredKeyedService<AIAgent>("SupportAgent");
 
             List<ChatMessage> conversation = [new(ChatRole.System, await VariablesPrompt(request, user, cancellationToken)), .. await ToChatMessages(request, cancellationToken)];

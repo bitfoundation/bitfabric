@@ -256,6 +256,9 @@
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
     <value>سلام{0}! من {1} هستم. چه کمکی از دستم برمی‌آید؟</value>
   </data>
+  <data name="AiChatNoModelAnswer" xml:space="preserve">
+    <value>این دستیار هنوز راه‌اندازی نشده و نمی‌تواند به سؤال‌ها جواب بدهد. بعد از اضافه شدن کلید AI آن، جواب می‌دهد.</value>
+  </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>صفحه ریست کردن رمز عبور رو باز کن و بگو چطوری کار می‌کنه</value>
   </data>

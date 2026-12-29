@@ -46,7 +46,7 @@ An assistant on every page of the app, behind a floating button, that answers qu
 - **Each tenant has its own prompts** (`tenants.md`), and a new tenant starts from the defaults.
 <!--#endif-->
 - **External AI clients** the user authorized (`connected-apps.md`) reach the tools that stay on the server, such as the app's pages, through `/mcp`. The tools that act on the user's app or show something in the chat are the panel's alone.
-- **Settings.** The chat needs `AI:OpenAI:ChatApiKey`, and `ChatEndpoint` takes any OpenAI compatible provider. Dictation, read aloud and voice calls each need their own key: `SpeechToTextApiKey`, `TextToSpeechApiKey` and `RealtimeApiKey`. `AI:ChatOptions` holds the model's options, including reasoning effort and whether the panel shows a summary of the reasoning.
+- **Settings.** The chat needs `AI:OpenAI:ChatApiKey`; without it, it answers every question by saying it isn't set up yet. `ChatEndpoint` takes any OpenAI compatible provider. Dictation, read aloud and voice calls each need their own key: `SpeechToTextApiKey`, `TextToSpeechApiKey` and `RealtimeApiKey`. `AI:ChatOptions` holds the model's options, including reasoning effort and whether the panel shows a summary of the reasoning.
 
 ## Decisions
 

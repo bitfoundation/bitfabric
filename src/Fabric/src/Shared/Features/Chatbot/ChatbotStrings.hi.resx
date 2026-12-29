@@ -238,6 +238,9 @@
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
     <value>नमस्ते{0}! मैं यहां आपके ऐप अनुभव को शानदार बनाने के लिए हूं! कोई प्रश्न है या मदद चाहिए?</value>
   </data>
+  <data name="AiChatNoModelAnswer" xml:space="preserve">
+    <value>यह असिस्टेंट अभी सेट अप नहीं है, इसलिए सवालों के जवाब नहीं दे सकता। इसकी AI कुंजी जुड़ते ही यह जवाब देने लगेगा।</value>
+  </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
     <value>bit Fabric से बने ऐप में कौन-कौन सी सुविधाएँ मिलती हैं?</value>
   </data>
