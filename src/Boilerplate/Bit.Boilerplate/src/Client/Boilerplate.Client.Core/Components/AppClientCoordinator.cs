@@ -177,27 +177,30 @@ public partial class AppClientCoordinator : AppComponentBase
     {
         try
         {
-            var uri = new Uri(location);
-            var query = HttpUtility.ParseQueryString(uri.Query);
-
-            if (Guid.TryParse(query[DeviceUserSessionDto.QueryParameter], out var userId) is false)
-                return;
-
-            query.Remove(DeviceUserSessionDto.QueryParameter);
-            var remainingQuery = query.ToString();
-
-            // The whole address: a path that starts with two slashes is read as a host.
-            NavigationManager.NavigateTo($"{uri.GetLeftPart(UriPartial.Path)}{(string.IsNullOrWhiteSpace(remainingQuery) ? "" : $"?{remainingQuery}")}{uri.Fragment}", replace: true);
-
-            var user = (await AuthManager.GetAuthenticationStateAsync()).User;
-
-            if (user.IsAuthenticated() && user.GetUserId() == userId)
+            if (AccountSwitchService.GetAccountInUrl(location) is not Guid userId)
                 return;
 
             if ((await AuthManager.GetOtherUserSessions()).FirstOrDefault(userSession => userSession.UserId == userId) is { } userSession)
             {
                 await accountSwitchService.Switch(userSession);
             }
+
+            var user = (await AuthManager.GetAuthenticationStateAsync()).User;
+
+            if (user.IsAuthenticated() && user.GetUserId() != userId)
+            {
+                SnackBarService.Warning(Localizer[nameof(AppStrings.LinkIsForAnotherAccount)]);
+                NavigationManager.NavigateTo(PageUrls.Home, replace: true);
+                return;
+            }
+
+            var uri = new Uri(location);
+            var query = HttpUtility.ParseQueryString(uri.Query);
+            query.Remove(DeviceUserSessionDto.QueryParameter);
+            var remainingQuery = query.ToString();
+
+            // The whole address: a path that starts with two slashes is read as a host.
+            NavigationManager.NavigateTo($"{uri.GetLeftPart(UriPartial.Path)}{(string.IsNullOrWhiteSpace(remainingQuery) ? "" : $"?{remainingQuery}")}{uri.Fragment}", replace: true);
         }
         catch (Exception exp)
         {

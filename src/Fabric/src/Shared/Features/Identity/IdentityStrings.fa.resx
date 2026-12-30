@@ -842,6 +842,12 @@
   <data name="SessionNoLongerValidMessage" xml:space="preserve">
     <value>این نشست دیگر معتبر نیست. لطفاً دوباره وارد شوید.</value>
   </data>
+  <data name="AnotherAccountTookOver" xml:space="preserve">
+    <value>نشست شما با حساب {0} پایان یافت. اکنون با حساب {1} از برنامه استفاده می‌کنید.</value>
+  </data>
+  <data name="LinkIsForAnotherAccount" xml:space="preserve">
+    <value>این لینک برای حساب دیگری است. وارد آن حساب شوید و دوباره لینک را باز کنید.</value>
+  </data>
   <data name="SamePhoneNumberErrorMessage" xml:space="preserve">
     <value>این همان شمارهٔ تلفن فعلی شماست. شمارهٔ دیگری وارد کنید.</value>
   </data>

@@ -842,6 +842,12 @@
   <data name="SessionNoLongerValidMessage" xml:space="preserve">
     <value>यह सत्र अब मान्य नहीं है। कृपया फिर से साइन इन करें।</value>
   </data>
+  <data name="AnotherAccountTookOver" xml:space="preserve">
+    <value>{0} के रूप में आपका सत्र समाप्त हो गया। अब आप {1} के रूप में ऐप का उपयोग कर रहे हैं।</value>
+  </data>
+  <data name="LinkIsForAnotherAccount" xml:space="preserve">
+    <value>यह लिंक किसी दूसरे खाते के लिए है। उस खाते में साइन इन करें, फिर लिंक दोबारा खोलें।</value>
+  </data>
   <data name="SamePhoneNumberErrorMessage" xml:space="preserve">
     <value>यह पहले से ही आपका फ़ोन नंबर है। कोई दूसरा दर्ज करें।</value>
   </data>

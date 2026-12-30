@@ -890,6 +890,12 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
   <data name="SessionNoLongerValidMessage" xml:space="preserve">
     <value>Deze sessie is niet langer geldig. Meld u opnieuw aan.</value>
   </data>
+  <data name="AnotherAccountTookOver" xml:space="preserve">
+    <value>Uw sessie als {0} is beëindigd. U gebruikt de app nu als {1}.</value>
+  </data>
+  <data name="LinkIsForAnotherAccount" xml:space="preserve">
+    <value>Deze link is voor een ander account. Meld u aan bij dat account en open de link opnieuw.</value>
+  </data>
   <data name="SamePhoneNumberErrorMessage" xml:space="preserve">
     <value>Dat is al uw telefoonnummer. Voer een ander nummer in.</value>
   </data>

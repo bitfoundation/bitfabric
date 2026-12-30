@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Web;
 using Microsoft.AspNetCore.Components.Web;
 
 namespace Boilerplate.Client.Core.Infrastructure.Services;
@@ -9,6 +10,12 @@ public partial class AccountSwitchService
     [AutoInject] private PubSubService pubSubService = default!;
     [AutoInject] private BitModalService modalService = default!;
     [AutoInject] private SignInModalService signInModalService = default!;
+
+    /// <summary>The account a link is for, such as the one a push notification was sent to.</summary>
+    public static Guid? GetAccountInUrl(string url)
+    {
+        return Guid.TryParse(HttpUtility.ParseQueryString(new Uri(url).Query)[DeviceUserSessionDto.QueryParameter], out var userId) ? userId : null;
+    }
 
     public async Task<bool> Switch(DeviceUserSessionDto userSession)
     {

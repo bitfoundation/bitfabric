@@ -842,6 +842,12 @@ Any device past {0} signs in with fewer features.</value>
   <data name="SessionNoLongerValidMessage" xml:space="preserve">
     <value>This session is no longer valid. Please sign in again.</value>
   </data>
+  <data name="AnotherAccountTookOver" xml:space="preserve">
+    <value>Your session as {0} ended. You're now using the app as {1}.</value>
+  </data>
+  <data name="LinkIsForAnotherAccount" xml:space="preserve">
+    <value>This link is for another account. Sign in to that account, then open the link again.</value>
+  </data>
   <data name="SamePhoneNumberErrorMessage" xml:space="preserve">
     <value>That is already your phone number. Enter a different one.</value>
   </data>

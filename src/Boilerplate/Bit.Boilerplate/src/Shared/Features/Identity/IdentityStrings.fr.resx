@@ -890,6 +890,12 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
   <data name="SessionNoLongerValidMessage" xml:space="preserve">
     <value>Cette session n'est plus valide. Veuillez vous reconnecter.</value>
   </data>
+  <data name="AnotherAccountTookOver" xml:space="preserve">
+    <value>Votre session en tant que {0} est terminée. Vous utilisez maintenant l'application en tant que {1}.</value>
+  </data>
+  <data name="LinkIsForAnotherAccount" xml:space="preserve">
+    <value>Ce lien concerne un autre compte. Connectez-vous à ce compte, puis ouvrez à nouveau le lien.</value>
+  </data>
   <data name="SamePhoneNumberErrorMessage" xml:space="preserve">
     <value>C'est déjà votre numéro de téléphone. Saisissez-en un autre.</value>
   </data>
