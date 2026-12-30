@@ -6,7 +6,7 @@ Where a user is signed in, and how much each of those places may do. Every sign-
 
 ## Requirements
 
-- **Every sign-in is a session**, kept with its device and platform, IP, app version, language, how it signed in, and when it started and was last used. The access token lives 5 minutes (`Identity:BearerTokenExpiration`) and is refreshed in the background, and a device stays signed in while it is used within `Identity:RefreshTokenExpiration` (14 days). With Remember me unchecked at sign-in, the tokens last only until the tab or the app closes, so nothing stays on a shared computer.
+- **Every sign-in is a session**, kept with its device and platform, IP, app version, language, how it signed in, and when it started and was last used. The access token lives 5 minutes (`Identity:BearerTokenExpiration`) and is refreshed in the background, and a device stays signed in while it is used within `Identity:RefreshTokenExpiration` (14 days). The app learns the server's time from each new token, so a device whose clock is wrong signs in and renews like any other. With Remember me unchecked at sign-in, the tokens last only until the tab or the app closes, so nothing stays on a shared computer.
 <!--#if (cloudflare == true)-->
   - It also keeps the city and country Cloudflare reports for it.
 <!--#endif-->

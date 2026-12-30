@@ -107,14 +107,16 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
 
     public async Task StoreTokens(TokenResponseDto response, bool? rememberMe = null, bool softRestartOnSwitch = false)
     {
-        // A response without an access token means the sign-in did not complete - typically a two-factor challenge.
-        // ConfirmEmail / ConfirmPhone can answer with one: register with both an e-mail and a phone, confirm one of
-        // them, turn 2FA on, then come back to confirm the other, and that confirmation's automatic sign-in is stopped
-        // by the second factor it has no way to ask for. Not being signed in there is fine - the user signs in again -
-        // but storing the empty response is not: on the Web client the null crosses JS interop as the string "null",
-        // which is non-empty enough to get past the token provider's guard and then throws while being parsed.
+        // Without an access token the sign-in isn't complete: it waits for the second factor.
         if (string.IsNullOrWhiteSpace(response.AccessToken))
             return;
+
+        // A token's times are the server's, and a device's clock can be hours off.
+        if (AppPlatform.IsBlazorHybridOrBrowser && GetTime(response.AccessToken, "iat") is DateTimeOffset serverTime)
+        {
+            var difference = serverTime - TimeProviderExtensions.Instance.GetUtcNow();
+            TimeProviderExtensions.ServerTimeDifference = difference.Duration() > TimeSpan.FromMinutes(1) ? difference : default;
+        }
 
         rememberMe ??= await storageService.IsPersistent("refresh_token");
 
