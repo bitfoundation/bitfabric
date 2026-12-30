@@ -66,26 +66,18 @@ public class DbTests
     [TestMethod]
     public async Task Reset_Should_StopTheRunningAppAndDeleteTheSqliteFile()
     {
-        var temp = Directory.CreateTempSubdirectory("bit-cli-db-").FullName;
+        using var host = new TestHost(HostOs.Linux);
+        var project = CreateProject(host, """builder.AddSqlite("sqlite", databasePath, "ContosoDb.db");""");
+        var database = Path.Combine(Path.GetDirectoryName(AppHost(project))!, "App_Data", "ContosoDb.db");
+        Write(database, "data");
+        Write($"{database}-wal", "data");
+        host.Runner.On("aspire", "ps", 0, $$"""[{"appHostPath":"{{Path.GetDirectoryName(AppHost(project))!.Replace("\\", "\\\\")}}"}]""");
 
-        try
-        {
-            using var host = new TestHost(HostOs.Linux, variables: new Dictionary<string, string> { ["TMPDIR"] = temp });
-            var project = CreateProject(host, """builder.AddSqlite("sqlite", databasePath, "ContosoDb.db");""");
-            File.WriteAllText(Path.Combine(temp, "ContosoDb.db"), "data");
-            File.WriteAllText(Path.Combine(temp, "ContosoDb.db-wal"), "data");
-            host.Runner.On("aspire", "ps", 0, $$"""[{"appHostPath":"{{Path.GetDirectoryName(AppHost(project))!.Replace("\\", "\\\\")}}"}]""");
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("db", "reset", "--project", project, "--yes"), host.Output);
 
-            Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("db", "reset", "--project", project, "--yes"), host.Output);
-
-            Assert.IsTrue(host.Runner.Calls.Any(c => c.FileName is "aspire" && c.Arguments[0] is "stop"));
-            Assert.IsFalse(File.Exists(Path.Combine(temp, "ContosoDb.db")));
-            Assert.IsFalse(File.Exists(Path.Combine(temp, "ContosoDb.db-wal")));
-        }
-        finally
-        {
-            Directory.Delete(temp, recursive: true);
-        }
+        Assert.IsTrue(host.Runner.Calls.Any(c => c.FileName is "aspire" && c.Arguments[0] is "stop"));
+        Assert.IsFalse(File.Exists(database));
+        Assert.IsFalse(File.Exists($"{database}-wal"));
     }
 
     [TestMethod]
@@ -221,15 +213,14 @@ public class DbTests
     }
 
     [TestMethod]
-    public async Task Reset_Should_SayThatEveryCloneUsesTheSqliteFile()
+    public async Task Reset_Should_NameTheSqliteFileWithoutATerminal()
     {
         using var host = new TestHost(HostOs.Linux);
         var project = CreateProject(host, """builder.AddSqlite("sqlite", databasePath, "ContosoDb.db");""");
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("db", "reset", "--project", project), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "ContosoDb.db");
-        StringAssert.Contains(host.FlatOutput, "every clone and worktree");
+        StringAssert.Contains(host.Output.ReplaceLineEndings(""), Path.Combine("Contoso.Server.AppHost", "App_Data", "ContosoDb.db"));
     }
 
     [TestMethod]

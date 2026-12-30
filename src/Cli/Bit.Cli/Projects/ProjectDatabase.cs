@@ -12,7 +12,7 @@ namespace Bit.Cli.Projects;
 /// <summary>
 /// The development database of a project, as its Aspire AppHost runs it: a container whose data is in a volume Aspire names
 /// after the AppHost (<c>&lt;app&gt;-&lt;hash&gt;-&lt;resource&gt;-data</c>, or with a suffix of the AppHost's own after it,
-/// such as a PostgreSQL major's <c>-data-pg19</c>), or a SQLite file in the temp folder. bit reads the resource and the file
+/// such as a PostgreSQL major's <c>-data-pg19</c>), or a SQLite file in the AppHost's App_Data folder. bit reads the resource and the file
 /// from the AppHost's code and the volumes from Docker or Podman, not from the template's names. A project without an
 /// AppHost keeps its database where its development settings point, which EF Core's tools reach.
 /// </summary>
@@ -35,15 +35,15 @@ public sealed partial class ProjectDatabase(CliServices cli, ProjectContext proj
         : AppHostCode.Contains("WithDbGate(", StringComparison.Ordinal) ? "dbgate" : null;
 
     /// <summary>
-    /// The SQLite file the AppHost keeps the database in, in the temp folder, or the one the settings name, which each server that
-    /// starts has in its own folder; with the files SQLite keeps next to it.
+    /// The SQLite file the AppHost keeps the database in, in its App_Data folder, or the one the settings name, which each server
+    /// that starts has in its own folder; with the files SQLite keeps next to it.
     /// </summary>
     public IReadOnlyList<string> SqliteFiles
     {
         get
         {
             string[] files = HasAppHost
-                ? SqliteFileRegex().Match(AppHostCode) is { Success: true } match ? [Path.Combine(TempDirectory, match.Groups["file"].Value)] : []
+                ? SqliteFileRegex().Match(AppHostCode) is { Success: true } match ? [Path.Combine(project.AppHostDirectory, "App_Data", match.Groups["file"].Value)] : []
                 : project.Database is "Sqlite" && SettingsDatabase() is { Server: { } source } ? [.. project.ServerWebProjects.Select(web => Path.GetDirectoryName(web)!).Append(project.ServerApiDirectory).Select(server => Path.GetFullPath(source, server)).Distinct().OrderByDescending(File.Exists)] : [];
 
             return [.. files.SelectMany(file => new[] { file, $"{file}-wal", $"{file}-shm", $"{file}-journal" })];
@@ -58,12 +58,8 @@ public sealed partial class ProjectDatabase(CliServices cli, ProjectContext proj
 
     public static string HashOf(string appHostProjectFile) => Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(appHostProjectFile.ToLowerInvariant())))[..10];
 
-    private string TempDirectory => cli.Environment.IsWindows
-        ? cli.Environment.GetVariable("TMP") ?? cli.Environment.GetVariable("TEMP") ?? Path.GetTempPath()
-        : cli.Environment.GetVariable("TMPDIR") ?? "/tmp";
-
     public string Describe() => ServerResource is { } server ? $"{project.Database ?? "the"} database of the {server} container"
-        : SqliteFiles is [var file, ..] ? $"the SQLite file {file}{(HasAppHost ? $", which every clone and worktree of {project.Name} on this computer uses" : "")}"
+        : SqliteFiles is [var file, ..] ? $"the SQLite file {file}"
         : $"the database its settings name{(SettingsDatabase() is { Name: { } name, Server: { } on } ? $", {name} on {on}" : "")}";
 
     /// <summary>Whether this project's AppHost runs now, as aspire ps tells.</summary>
