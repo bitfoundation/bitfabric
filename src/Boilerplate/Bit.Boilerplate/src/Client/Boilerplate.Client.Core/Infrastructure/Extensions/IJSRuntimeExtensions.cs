@@ -6,9 +6,16 @@ public static partial class IJSRuntimeExtensions
     extension(IJSRuntime jsRuntime)
     {
         //#if (captcha == "reCaptcha")
-        public ValueTask<string> GoogleRecaptchaGetResponse()
+        public async ValueTask<string?> GoogleRecaptchaGetResponse()
         {
-            return jsRuntime.InvokeAsync<string>("grecaptcha.getResponse");
+            try
+            {
+                return await jsRuntime.InvokeAsync<string>("grecaptcha.getResponse");
+            }
+            catch (JSException)
+            {
+                return null; // Google's script isn't there, such as on a network that blocks it.
+            }
         }
 
         public ValueTask<string> GoogleRecaptchaReset()

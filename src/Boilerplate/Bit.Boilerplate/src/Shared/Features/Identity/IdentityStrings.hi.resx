@@ -728,6 +728,9 @@
   <data name="InvalidGoogleRecaptchaChallenge" xml:space="preserve">
     <value>आपको Google reCAPTCHA चुनौती पास करनी होगी।</value>
   </data>
+  <data name="SignUpWithCodeInstead" xml:space="preserve">
+    <value>इसे हल नहीं कर पा रहे? इसके बजाय कोड से साइन अप करें।</value>
+  </data>
   <data name="Passwordless" xml:space="preserve">
     <value>पासवर्डरहित</value>
   </data>

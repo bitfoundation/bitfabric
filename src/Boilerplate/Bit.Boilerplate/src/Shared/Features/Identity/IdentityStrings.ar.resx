@@ -728,6 +728,9 @@
   <data name="InvalidGoogleRecaptchaChallenge" xml:space="preserve">
     <value>تحتاج إلى اجتياز تحدي Google reCAPTCHA.</value>
   </data>
+  <data name="SignUpWithCodeInstead" xml:space="preserve">
+    <value>لا يمكنك حل هذا؟ أنشئ حسابًا برمز بدلًا من ذلك.</value>
+  </data>
   <data name="Passwordless" xml:space="preserve">
     <value>بدون كلمة مرور</value>
   </data>

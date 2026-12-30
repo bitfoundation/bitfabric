@@ -8,11 +8,18 @@ public partial class GoogleRecaptchaService
 
     [AutoInject] protected JsonSerializerOptions jsonSerializerOptions = default!;
 
+    [AutoInject] protected ILogger<GoogleRecaptchaService> logger = default!;
+
     public virtual async ValueTask<bool> Verify(string? googleRecaptchaResponse, CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(googleRecaptchaResponse)) return false;
 
         var result = await SiteVerify(googleRecaptchaResponse, cancellationToken);
+
+        if (result is null || result.ErrorCodes?.Any(code => code.EndsWith("-input-secret", StringComparison.Ordinal)) is true)
+        {
+            logger.LogError("Google refuses to check the captcha, so nobody can sign up with a password: {ErrorCodes}", string.Join(", ", result?.ErrorCodes ?? ["no answer"]));
+        }
 
         return result?.Success is true;
     }
