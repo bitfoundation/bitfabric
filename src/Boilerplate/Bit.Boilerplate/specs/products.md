@@ -21,7 +21,7 @@ The product catalog: categories and the products in them. A project has one of t
 <!--#if (multitenant == true)-->
   - They also need a tenant selected.
 <!--#endif-->
-- **The Categories page** lists the categories with their color and how many products each has, adds and edits them in a dialog, with a preset color or any other, and deletes them after confirmation.
+- **The Categories page** lists the categories with their color and how many products each has, adds and edits them in a dialog, with a preset color, the first of them for a new category, or any other, and deletes them after confirmation.
   - Acceptance: deleting a category that still has products is refused with a message saying why, and the database refuses it too, so its products never go with it. A name typed in the dialog stays when the admin clicks outside it or presses back. After an edit the list shows the real product count.
 - **The Products page** lists the products by name with their category and price, sorts and filters by column, and deletes a product after confirmation.
 <!--#if (database == "PostgreSQL" || database == "SqlServer")-->

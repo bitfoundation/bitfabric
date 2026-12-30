@@ -130,6 +130,18 @@
   <data name="NoTodos" xml:space="preserve">
     <value>Noch keine Todos</value>
   </data>
+  <data name="TodosCount" xml:space="preserve">
+    <value>{0} Todos</value>
+  </data>
+  <data name="OneTodo" xml:space="preserve">
+    <value>1 Todo</value>
+  </data>
+  <data name="NoActiveTodos" xml:space="preserve">
+    <value>Nichts mehr zu tun</value>
+  </data>
+  <data name="NoCompletedTodos" xml:space="preserve">
+    <value>Noch nichts abgeschlossen</value>
+  </data>
   <data name="TodoSearchPlaceholder" xml:space="preserve">
     <value>Todo suchen...</value>
   </data>

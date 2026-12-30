@@ -17,7 +17,7 @@
     <BitStack Class="app-fill">
         <AuthorizeView Policy="@AppFeatures.AdminPanel.ProductCatalog_Manage">
             <BitStack Horizontal FitHeight>
-                <BitButton OnClick="CreateCategory"
+                <BitButton OnClick="WrapHandled(CreateCategory)"
                            IconName="@BitIconName.Add">
                     @Localizer[nameof(AppStrings.AddCategory)]
                 </BitButton>
@@ -87,7 +87,7 @@
            @bind-IsOpen="isDeleteDialogOpen"
            OkText="@Localizer[nameof(AppStrings.Delete)]"
            CancelText="@Localizer[nameof(AppStrings.Cancel)]"
-           Classes="@(new() { OkButton = "app-danger-button" })"
+           Classes="@(new() { OkButton = "app-danger-button", Message = "app-latin-digits" })"
            Title="@Localizer[nameof(AppStrings.DeleteCategory)]"
            Message="@Localizer[nameof(AppStrings.AreYouSureWannaDeleteCategory), deletingCategory?.Name ?? ""]" />
 

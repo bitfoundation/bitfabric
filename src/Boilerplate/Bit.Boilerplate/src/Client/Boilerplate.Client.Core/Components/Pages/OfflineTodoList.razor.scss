@@ -29,6 +29,11 @@ section {
         }
     }
 
+    .todo-count {
+        min-height: 1.25rem;
+        padding-inline: 0.5rem;
+    }
+
     .todo-list,
     .todo-loading {
         flex: 1 1 0;

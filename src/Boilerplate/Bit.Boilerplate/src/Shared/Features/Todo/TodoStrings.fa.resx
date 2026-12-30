@@ -130,6 +130,18 @@
   <data name="NoTodos" xml:space="preserve">
     <value>هنوز کاری ثبت نشده</value>
   </data>
+  <data name="TodosCount" xml:space="preserve">
+    <value>{0} کار</value>
+  </data>
+  <data name="OneTodo" xml:space="preserve">
+    <value>1 کار</value>
+  </data>
+  <data name="NoActiveTodos" xml:space="preserve">
+    <value>کاری باقی نمانده</value>
+  </data>
+  <data name="NoCompletedTodos" xml:space="preserve">
+    <value>هنوز کاری تمام نشده</value>
+  </data>
   <data name="TodoSearchPlaceholder" xml:space="preserve">
     <value>جستجوی کارها...</value>
   </data>

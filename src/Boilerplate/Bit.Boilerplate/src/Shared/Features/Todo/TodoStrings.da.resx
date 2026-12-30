@@ -130,6 +130,18 @@
   <data name="NoTodos" xml:space="preserve">
     <value>Ingen opgaver endnu</value>
   </data>
+  <data name="TodosCount" xml:space="preserve">
+    <value>{0} opgaver</value>
+  </data>
+  <data name="OneTodo" xml:space="preserve">
+    <value>1 opgave</value>
+  </data>
+  <data name="NoActiveTodos" xml:space="preserve">
+    <value>Intet tilbage at gøre</value>
+  </data>
+  <data name="NoCompletedTodos" xml:space="preserve">
+    <value>Intet fuldført endnu</value>
+  </data>
   <data name="TodoSearchPlaceholder" xml:space="preserve">
     <value>Søg i opgaver...</value>
   </data>

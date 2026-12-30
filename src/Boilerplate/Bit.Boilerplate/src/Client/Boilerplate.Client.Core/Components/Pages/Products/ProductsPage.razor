@@ -111,7 +111,7 @@
            @bind-IsOpen="isDeleteDialogOpen"
            OkText="@Localizer[nameof(AppStrings.Delete)]"
            CancelText="@Localizer[nameof(AppStrings.Cancel)]"
-           Classes="@(new() { OkButton = "app-danger-button" })"
+           Classes="@(new() { OkButton = "app-danger-button", Message = "app-latin-digits" })"
            Title="@Localizer[nameof(AppStrings.DeleteProduct)]"
            Message="@Localizer.GetString(nameof(AppStrings.AreYouSureWannaDeleteProduct), deletingProduct?.Name ?? "")" />
 

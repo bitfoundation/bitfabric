@@ -130,6 +130,18 @@
   <data name="NoTodos" xml:space="preserve">
     <value>لا توجد مهام بعد</value>
   </data>
+  <data name="TodosCount" xml:space="preserve">
+    <value>{0} مهمة</value>
+  </data>
+  <data name="OneTodo" xml:space="preserve">
+    <value>مهمة واحدة</value>
+  </data>
+  <data name="NoActiveTodos" xml:space="preserve">
+    <value>لم يتبقَّ شيء لإنجازه</value>
+  </data>
+  <data name="NoCompletedTodos" xml:space="preserve">
+    <value>لم يكتمل أي شيء بعد</value>
+  </data>
   <data name="TodoSearchPlaceholder" xml:space="preserve">
     <value>البحث في المهام...</value>
   </data>

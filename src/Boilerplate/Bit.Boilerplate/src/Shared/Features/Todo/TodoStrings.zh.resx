@@ -130,6 +130,18 @@
   <data name="NoTodos" xml:space="preserve">
     <value>暂无待办事项</value>
   </data>
+  <data name="TodosCount" xml:space="preserve">
+    <value>{0} 个待办事项</value>
+  </data>
+  <data name="OneTodo" xml:space="preserve">
+    <value>1 个待办事项</value>
+  </data>
+  <data name="NoActiveTodos" xml:space="preserve">
+    <value>没有剩余的待办事项</value>
+  </data>
+  <data name="NoCompletedTodos" xml:space="preserve">
+    <value>还没有已完成的事项</value>
+  </data>
   <data name="TodoSearchPlaceholder" xml:space="preserve">
     <value>搜索待办事项...</value>
   </data>
