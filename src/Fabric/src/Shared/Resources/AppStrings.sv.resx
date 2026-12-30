@@ -153,7 +153,7 @@
     <value>Resursen hittades inte</value>
   </data>
   <data name="TooManyRequestsException" xml:space="preserve">
-    <value>För många förfrågningar</value>
+    <value>För många förfrågningar. Vänta en minut och försök igen.</value>
   </data>
   <data name="TransientException" xml:space="preserve">
     <value>Kan inte ansluta till servern.</value>

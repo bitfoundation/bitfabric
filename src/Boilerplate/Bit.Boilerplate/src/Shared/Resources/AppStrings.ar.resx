@@ -153,7 +153,7 @@
     <value>المورد غير موجود</value>
   </data>
   <data name="TooManyRequestsException" xml:space="preserve">
-    <value>طلبات كثيرة جدًا</value>
+    <value>طلبات كثيرة جدًا. يرجى الانتظار دقيقة ثم المحاولة مرة أخرى.</value>
   </data>
   <data name="TransientException" xml:space="preserve">
     <value>تعذر الاتصال بالخادم</value>

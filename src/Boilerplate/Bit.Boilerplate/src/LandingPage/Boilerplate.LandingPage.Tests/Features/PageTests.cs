@@ -274,7 +274,8 @@ public partial class PageTests
         using var playwright = await Microsoft.Playwright.Playwright.CreateAsync();
         await using var chromium = await playwright.Chromium.LaunchAsync();
         var page = await chromium.NewPageAsync();
-        await page.GotoAsync(new Uri(server.Address, $"fr-FR{LandingSites.All[0].Path}").ToString());
+        var address = new Uri(server.Address, LandingCultures.InvariantGlobalization ? SamplePath() : $"fr-FR{LandingSites.All[0].Path}").ToString();
+        await page.GotoAsync(address);
         // Shows once the page runs
         await page.Locator(".lp-consent").WaitForAsync();
 
@@ -283,7 +284,7 @@ public partial class PageTests
         await page.Keyboard.PressAsync("Tab");
 
         Assert.IsTrue(await page.EvaluateAsync<bool>("() => document.activeElement.closest('main') !== null"), "The next stop is in the page's content.");
-        Assert.Contains("fr-FR", page.Url, "The page stays in its language.");
+        Assert.StartsWith(address, page.Url, "The page stays in its language.");
     }
 
     [TestMethod]

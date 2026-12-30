@@ -153,7 +153,7 @@
     <value>संसाधन नहीं मिला</value>
   </data>
   <data name="TooManyRequestsException" xml:space="preserve">
-    <value>बहुत अधिक अनुरोध</value>
+    <value>बहुत अधिक अनुरोध। कृपया एक मिनट रुककर फिर से कोशिश करें।</value>
   </data>
   <data name="TransientException" xml:space="preserve">
     <value>सर्वर से कनेक्ट करने में असमर्थ।</value>

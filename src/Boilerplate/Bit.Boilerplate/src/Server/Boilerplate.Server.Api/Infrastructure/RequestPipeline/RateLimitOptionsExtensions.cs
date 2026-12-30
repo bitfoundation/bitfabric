@@ -80,7 +80,7 @@ public static class RateLimitOptionsExtensions
                     factory: _ => new FixedWindowRateLimiterOptions
                     {
                         PermitLimit = 5,
-                        Window = TimeSpan.FromHours(1)
+                        Window = TimeSpan.FromMinutes(1)
                     }));
 
             // An endpoint is matched to a single policy, so the per-ip limit that holds alongside the per-user window
