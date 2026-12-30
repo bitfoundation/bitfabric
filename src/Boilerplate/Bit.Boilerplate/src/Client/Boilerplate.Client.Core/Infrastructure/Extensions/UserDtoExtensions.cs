@@ -17,6 +17,13 @@ public static class UserDtoExtensions
             if (string.IsNullOrWhiteSpace(search) is false)
             {
                 query.Filter = $"contains({nameof(UserDto.SearchText)},'{search.Trim().ToSearchText().Replace("'", "''")}')";
+
+                // A phone number is kept as +31684207362, and is typed as 06 8420 7362 or 0031684207362 too.
+                if (search.All(letter => char.IsDigit(letter) || " +-()./".Contains(letter))
+                    && string.Concat(search.Where(char.IsDigit).Select(digit => (int)char.GetNumericValue(digit))).TrimStart('0') is { Length: > 0 } digits)
+                {
+                    query.Filter += $" or contains({nameof(UserDto.SearchText)},'{digits}')";
+                }
             }
 
             return query.ToString()!;

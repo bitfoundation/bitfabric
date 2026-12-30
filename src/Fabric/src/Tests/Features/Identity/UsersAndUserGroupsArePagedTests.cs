@@ -49,14 +49,19 @@ public class UsersAndUserGroupsArePagedTests
         Assert.AreEqual(searchedId, found.Items.Single().Id);
 
         // ---- However the name is typed: without its accents and half-space, and with the other keyboard's yeh and kaf ----
+        // ---- And the phone number: with or without its country code, spaces and signs, and in Persian digits ----
+        var number = Random.Shared.Next(10_000_000, 99_999_999).ToString();
         await using (var scope = server.ApiApp.Services.CreateAsyncScope())
         {
             var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            (await dbContext.Users.SingleAsync(user => user.Id == searchedId, cancellationToken)).FullName = "José Işık علي ملك\u200Cزاده";
+            var searchedUser = await dbContext.Users.SingleAsync(user => user.Id == searchedId, cancellationToken);
+            searchedUser.FullName = "José Işık علي ملك\u200Cزاده";
+            searchedUser.PhoneNumber = $"+316{number}";
             await dbContext.SaveChangesAsync(cancellationToken);
         }
 
-        foreach (var typed in (string[])["jose", "JOSÉ IŞIK", "isik", "علی", "ملکزاده", "ملك\u200Cزاده"])
+        foreach (var typed in (string[])["jose", "JOSÉ IŞIK", "isik", "علی", "ملکزاده", "ملك\u200Cزاده",
+            $"+316{number}", $"06 {number[..4]} {number[4..]}", $"0031 6 {number[..4]}-{number[4..]}", string.Concat($"06{number}".Select(digit => (char)('۰' + (digit - '0'))))])
         {
             var matches = await userManagement.WithQuery(UserDto.ListQuery(typed, 0, 30)).GetUsers(cancellationToken);
             Assert.Contains(searchedId, matches.Items.Select(user => user.Id), $"\"{typed}\" doesn't find the user.");
