@@ -261,10 +261,10 @@ deployment; the response cache isn't, so settle it here even when prerendering s
 - **Not needed**: prerendering off and the mode at `NoPrerender`. If the user wants the interface itself served from
   a CDN, the standalone client (`src/Client/Boilerplate.Client.Web`) can go to
 <!--#endif-->
-  Cloudflare Pages or Azure Static Web Apps, and it ships `_headers` and `staticwebapp.config.json` for them. But that
-  is one more deployment: the API stays on the VM, `ServerAddress` becomes the API's absolute address with the static
-  site's origin in `TrustedOrigins`, and the sitemaps, the per-page titles and real 404 pages are gone. Recommend it
-  only when that trade is worth it to the user.
+  Cloudflare Pages or Azure Static Web Apps, and it ships `_headers`, `_redirects` and `staticwebapp.config.json` for
+  them. But that is one more deployment: the API stays on the VM, `ServerAddress` becomes the API's absolute address
+  with the static site's origin in `TrustedOrigins`, and the sitemaps, the per-page titles and real 404 pages are gone.
+  Recommend it only when that trade is worth it to the user.
 - **Needed**: prerendering on (`WebAppRender:PrerenderEnabled`), so crawlers and link previews get each page's title,
   description and structured data, and visitors see the page before the app has loaded, with the mode at
   `InitialPrerender`, or `AlwaysPrerender` to prerender every load, not only the first.
@@ -662,11 +662,10 @@ version stays, the database's container, Redis' and the others go back to what i
 - `bit new` writes the addresses given as `--apiServerUrl` and `--webAppUrl` into the project, and leaves
   `use-your-api-server-url-here.com` and `use-your-web-app-url-here.com` wherever one wasn't given. The CD fills in only
   the settings, `ServerAddress` and `TrustedOrigins`, so nothing replaces them in the files: the Android app's
-  `DataHosts`, the iOS and macOS `applinks:` entitlements, the `preconnect` links of both `index.html` files, the static
-  client's `robots.txt` and `.well-known/bit-app/v1.json`, and the MCP files of the next line. Before the first
-  deployment, search the repository for both and put Production's real address in each, the api's and the web app's, or
-  settle it another way, such as removing the app links of an app the user doesn't ship, so nothing is published with a
-  placeholder.
+  `DataHosts`, the iOS and macOS `applinks:` entitlements, the static client's `robots.txt` and
+  `.well-known/bit-app/v1.json`, and the MCP files of the next line. Before the first deployment, search the repository
+  for both and put Production's real address in each, the api's and the web app's, or settle it another way, such as
+  removing the app links of an app the user doesn't ship, so nothing is published with a placeholder.
 - Put each environment's dev-mcp address, `https://<its server>/dev-mcp`, into the `dev-mcp-test` and
   `dev-mcp-production` entries of every MCP file (`.mcp.json`, `.cursor/mcp.json`,
   `.junie/mcp/mcp.json`, `.codex/config.toml`, `.gemini/settings.json`), so the troubleshoot skill reads the environment

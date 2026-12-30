@@ -167,7 +167,7 @@
     <value>Confirm email address</value>
   </data>
   <data name="ConfirmEmailWhy" xml:space="preserve">
-    <value>You got this email because {0} was just added to a Boilerplate account. If that wasn't you, you can ignore it.</value>
+    <value>You got this email because {0} was just added to an account at Boilerplate. If that wasn't you, you can ignore it.</value>
   </data>
   <data name="ResetPasswordCodeSubject" xml:space="preserve">
     <value>{0} is your Boilerplate password reset code</value>
@@ -239,7 +239,7 @@
     <value>If you didn't ask for this code, you can ignore this email.</value>
   </data>
   <data name="AccountExistsSubject" xml:space="preserve">
-    <value>You already have a Boilerplate account</value>
+    <value>You already have an account at Boilerplate</value>
   </data>
   <data name="AccountExistsHeading" xml:space="preserve">
     <value>You already have an account</value>
@@ -248,7 +248,7 @@
     <value>Someone tried to sign up with this email address. Sign in instead.</value>
   </data>
   <data name="AccountExistsBody" xml:space="preserve">
-    <value>Someone just tried to sign up with this email address, which already has a Boilerplate account. If it was you, sign in instead:</value>
+    <value>Someone just tried to sign up with this email address, which already has an account at Boilerplate. If it was you, sign in instead:</value>
   </data>
   <data name="AccountExistsForgotLead" xml:space="preserve">
     <value>Forgot your password?</value>

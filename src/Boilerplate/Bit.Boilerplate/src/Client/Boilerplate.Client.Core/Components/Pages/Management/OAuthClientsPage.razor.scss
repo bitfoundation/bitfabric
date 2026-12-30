@@ -13,8 +13,9 @@ section {
         max-width: 100%;
         overflow-wrap: anywhere;
     }
+}
 
-    [dir="rtl"] .address {
-        text-align: right;
-    }
+// The page's dir attribute, not :dir(), which Safari has only from 16.4 and the apps run on iOS 15.
+[dir="rtl"] * ::deep .address {
+    text-align: right;
 }

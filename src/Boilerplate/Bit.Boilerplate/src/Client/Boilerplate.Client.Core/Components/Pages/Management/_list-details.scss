@@ -54,8 +54,10 @@
 
         &[aria-selected=true] {
             background-color: $bit-color-primary-tint;
-            --bit-Persona-surface-color: #{$bit-color-primary-tint};
-            --bit-Persona-presence-border-color: #{$bit-color-primary-tint};
+            // The tint as it shows on the card, since the dot lies over the coin and would let it through
+            --row-surface: color-mix(in srgb, #{$bit-color-primary} 10%, var(--bit-Card-background));
+            --bit-Persona-surface-color: var(--row-surface);
+            --bit-Persona-presence-border-color: var(--row-surface);
         }
     }
 

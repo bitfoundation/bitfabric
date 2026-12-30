@@ -74,6 +74,7 @@ self.assetsExclude = [
     // Host configuration, not app assets: the host consumes them and answers 404, which stalls the offline install.
     /staticwebapp\.config\.json$/,
     /_headers$/,
+    /_redirects$/,
 
     // The standalone app's css bundle; Server.Web serves that css inside its own bundle below instead.
     ...(isServerHosted ? [/Bit.Fabric\.Client\.Web\.styles\.css$/, /^_framework\/blazor\.webassembly\.js$/] : [])
@@ -95,9 +96,6 @@ self.externalAssets = [
 
 self.serverHandledUrls = [
     /\/api\//,
-    /\/odata\//,
-    /\/core\//,
-    /\/healthchecks-ui/,
     /\/bitfabric\//,
     /\/health/,
     /\/alive/,

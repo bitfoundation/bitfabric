@@ -515,9 +515,8 @@ public static partial class Program
             {
                 RPID = webAppUrl.Host,
                 TimestampDriftTolerance = 1000,
-                RPName = "bit Fabric WebAuthn",
-                Origins = sp.GetRequiredService<WebAuthnOrigins>().For(webAppUrl, env.IsDevelopment()),
-                ServerIcon = new Uri(webAppUrl, "images/icons/bit-logo.png").ToString()
+                RPName = "bit Fabric",
+                Origins = sp.GetRequiredService<WebAuthnOrigins>().For(webAppUrl, env.IsDevelopment())
             };
 
             return options;

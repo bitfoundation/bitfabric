@@ -81,6 +81,7 @@ self.assetsExclude = [
     // Host configuration, not app assets: the host consumes them and answers 404, which stalls the offline install.
     /staticwebapp\.config\.json$/,
     /_headers$/,
+    /_redirects$/,
 
     // The standalone app's css bundle; Server.Web serves that css inside its own bundle below instead.
     ...(isServerHosted ? [/Boilerplate\.Client\.Web\.styles\.css$/, /^_framework\/blazor\.webassembly\.js$/] : [])
@@ -102,9 +103,7 @@ self.externalAssets = [
 
 self.serverHandledUrls = [
     /\/api\//,
-    /\/odata\//,
-    /\/core\//,
-    /\/healthchecks-ui/,
+    /\/openapi\//,
     /\/bitfabric\//,
     /\/health/,
     /\/alive/,
@@ -113,13 +112,15 @@ self.serverHandledUrls = [
     /\/signin-/,
     /\/oauth\//,
     /\/.well-known/,
-    /\/sitemap.xml/,
+    /\/robots\.txt/,
+    /\/sitemap\.xml/,
     //#if (module == "Sales")
-    /\/products.xml/,
+    /\/products\.xml/,
     //#endif
-    /\/sitemap_index.xml/,
-    /\/llms.txt/,
-    /\/web-interop-app.html/
+    /\/sitemap_index\.xml/,
+    /\/llms\.txt/,
+    /\/deployment-configuration(\?|$)/,
+    /\/web-interop-app\.html/
 ];
 
 // How the app loads, from the App settings page's Advanced group (WebAppRender:ServiceWorkerMode), which App.razor passes in

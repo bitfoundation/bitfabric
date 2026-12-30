@@ -12,11 +12,9 @@
                 "appID": "76WD644YU8.com.bitplatform.AdminPanel.Template",
                 "paths": [
                     "NOT /api/*",
-                    "NOT /odata/*",
+                    "NOT /openapi/*",
                     "NOT /jobs/*",
-                    "NOT /core/*",
                     "NOT /signalr/*",
-                    "NOT /healthchecks-ui/*",
                     "NOT /bitfabric",
                     "NOT /bitfabric/*",
                     "NOT /health",
@@ -28,10 +26,12 @@
                     "NOT /signin-*",
                     "NOT /oauth/*",
                     "NOT /.well-known/*",
+                    "NOT /robots.txt",
                     "NOT /sitemap.xml",
                     "NOT /sitemap_index.xml",
                     "NOT /products.xml",
                     "NOT /llms.txt",
+                    "NOT /deployment-configuration",
                     "NOT /web-interop-app.html",
                     "*"
                 ]
@@ -40,11 +40,9 @@
                 "appID": "76WD644YU8.com.bitplatform.Todo.Template",
                 "paths": [
                     "NOT /api/*",
-                    "NOT /odata/*",
+                    "NOT /openapi/*",
                     "NOT /jobs/*",
-                    "NOT /core/*",
                     "NOT /signalr/*",
-                    "NOT /healthchecks-ui/*",
                     "NOT /bitfabric",
                     "NOT /bitfabric/*",
                     "NOT /health",
@@ -56,10 +54,12 @@
                     "NOT /signin-*",
                     "NOT /oauth/*",
                     "NOT /.well-known/*",
+                    "NOT /robots.txt",
                     "NOT /sitemap.xml",
                     "NOT /sitemap_index.xml",
                     "NOT /products.xml",
                     "NOT /llms.txt",
+                    "NOT /deployment-configuration",
                     "NOT /web-interop-app.html",
                     "*"
                 ]

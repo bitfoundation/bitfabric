@@ -808,9 +808,6 @@
     <data name="ImageEditorCropHint" xml:space="preserve">
     <value>Træk hen over billedet for at markere den del, der skal beholdes.</value>
   </data>
-    <data name="ImageEditorMoreFeatures" xml:space="preserve">
-    <value>Vil du tilføje flere funktioner til billedredigering i dit projekt?</value>
-  </data>
     <data name="ImageEditorCouldNotOpenImage" xml:space="preserve">
     <value>Dette billede kan ikke åbnes til redigering her. Du kan stadig uploade det, som det er.</value>
   </data>

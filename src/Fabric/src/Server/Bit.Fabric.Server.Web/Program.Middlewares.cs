@@ -100,7 +100,7 @@ public static partial class Program
             {
                 // iOS asks for the extension-less path, but the file on disk is the .json one - Azure Static Web Apps
                 // decides Content-Type from the extension and would serve an extension-less file as octet-stream,
-                // which Apple rejects, so staticwebapp.config.json rewrites the same way. One file, two hosts.
+                // which Apple rejects, so staticwebapp.config.json and _redirects rewrite the same way.
                 wellKnownApp.Use(async (context, next) =>
                 {
                     if (context.Request.Path.Equals("/.well-known/apple-app-site-association", StringComparison.OrdinalIgnoreCase))
