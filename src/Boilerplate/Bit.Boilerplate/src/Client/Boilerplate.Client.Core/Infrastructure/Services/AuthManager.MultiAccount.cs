@@ -227,7 +227,7 @@ public partial class AuthManager
     private async Task SetUserSessionTokens(DeviceUserSessionDto userSession, string? accessToken, string? refreshToken, DevicePinLockDto? pinLock)
     {
         userSession.SessionId = GetSessionId(accessToken);
-        userSession.RefreshTokenExpiresOn = GetExpiry(refreshToken);
+        userSession.RefreshTokenExpiresOn = GetTime(refreshToken, "exp");
         userSession.PinLock = pinLock;
 
         if (pinLock is null)
@@ -355,26 +355,16 @@ public partial class AuthManager
         if (string.IsNullOrWhiteSpace(json))
             return [];
 
-        List<DeviceUserSessionDto> userSessions;
-
         try
         {
-            userSessions = JsonSerializer.Deserialize(json, IdentityJsonContext.Default.ListDeviceUserSessionDto) ?? [];
+            // The ended ones leave the storage with the next write, not here: the device's date can be wrong for a moment.
+            return [.. (JsonSerializer.Deserialize(json, IdentityJsonContext.Default.ListDeviceUserSessionDto) ?? []).Where(userSession => userSession.RefreshTokenExpiresOn > TimeProvider.GetUtcNow())];
         }
         catch (JsonException exp)
         {
             authLogger.LogWarning(exp, "Failed to read the user sessions stored on this device.");
-            userSessions = [];
+            return [];
         }
-
-        var now = TimeProvider.GetUtcNow();
-
-        if (userSessions.RemoveAll(userSession => userSession.RefreshTokenExpiresOn is not DateTimeOffset expiresOn || expiresOn <= now) > 0)
-        {
-            await WriteUserSessions(persistent, userSessions);
-        }
-
-        return userSessions;
     }
 
     private async Task WriteUserSessions(bool persistent, List<DeviceUserSessionDto> userSessions)
@@ -390,10 +380,10 @@ public partial class AuthManager
         await storageService.SetItem(key, JsonSerializer.Serialize(userSessions, IdentityJsonContext.Default.ListDeviceUserSessionDto), persistent);
     }
 
-    private static DateTimeOffset? GetExpiry(string? token)
+    private static DateTimeOffset? GetTime(string? token, string claimType)
     {
-        return long.TryParse(IAuthTokenProvider.ParseAccessToken(token, validateExpiry: false).FindFirst("exp")?.Value, out var expSeconds)
-            ? DateTimeOffset.FromUnixTimeSeconds(expSeconds)
+        return long.TryParse(IAuthTokenProvider.ParseAccessToken(token, validateExpiry: false).FindFirst(claimType)?.Value, out var seconds)
+            ? DateTimeOffset.FromUnixTimeSeconds(seconds)
             : null;
     }
 
