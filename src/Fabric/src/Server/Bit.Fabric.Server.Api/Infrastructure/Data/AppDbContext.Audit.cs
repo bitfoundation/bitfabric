@@ -136,6 +136,9 @@ public partial class AppDbContext
                     if (auditActor.UserId is { } actorId && actorId != erased.Id)
                         rows.Add(NewAuditEntry(AuditAction.Deleted, AuditItemType.User, erased.Id.ToString(), itemTitle: null, aboutUserId: erased.Id, changes: null));
                     break;
+                // Only an invitation makes an account for somebody else, and it has a row of its own (See TenantController.InviteUser).
+                case User when entry.State is EntityState.Added && auditActor.UserId is not null:
+                    break;
                 case IAuditable auditable:
                     if (await RecordChange(entry, auditable, async, cancellationToken) is { } row)
                         rows.Add(row);
@@ -149,17 +152,25 @@ public partial class AppDbContext
                     RecordClaim(grants, entry.State, AuditItemType.UserGroup, claim.RoleId, role?.Name, claim.ClaimType, claim.ClaimValue, aboutUserId: null, tenantId: role?.TenantId);
                     break;
                 case UserRole userRole when entry.State is not EntityState.Modified:
+                    // The groups an open invitation comes with: the log names nobody who hasn't joined.
+                    if (userRole.TenantId is { } groupTenantId && await HasJoined(groupTenantId, userRole.UserId, async, cancellationToken) is false)
+                        break;
                     var group = await FindForAudit<Role>(userRole.RoleId, async, cancellationToken);
                     var member = await FindForAudit<User>(userRole.UserId, async, cancellationToken);
                     rows.Add(MembershipRow(entry.State, AuditItemType.UserGroup, userRole.RoleId, group?.Name, userRole.UserId, member?.DisplayName, tenantId: userRole.TenantId));
                     break;
-                // Leaving a tenant keeps the membership, without AcceptedOn, so switching back into it joins again.
-                case TenantMembership membership when entry.State is not EntityState.Modified
-                    || (entry.Property(nameof(TenantMembership.AcceptedOn)).OriginalValue is not null && membership.AcceptedOn is null):
+                // Only joining and leaving: an invitation has rows of its own, and leaving keeps the membership without AcceptedOn.
+                case TenantMembership membership when HadJoined(entry) != HasJoined(entry):
                     var tenant = await FindForAudit<Tenant>(membership.TenantId, async, cancellationToken);
                     var tenantMember = await FindForAudit<User>(membership.UserId, async, cancellationToken);
-                    rows.Add(MembershipRow(entry.State is EntityState.Modified ? EntityState.Deleted : entry.State, AuditItemType.Tenant, membership.TenantId, tenant?.Title ?? tenant?.Name,
-                        membership.UserId, tenantMember?.DisplayName, tenantId: membership.TenantId));
+                    var membershipRow = MembershipRow(HasJoined(entry) ? EntityState.Added : EntityState.Deleted, AuditItemType.Tenant, membership.TenantId, tenant?.Title ?? tenant?.Name,
+                        membership.UserId, tenantMember?.DisplayName, tenantId: membership.TenantId);
+
+                    // They join by renewing their session, which a request without a valid token does too.
+                    if (auditActor.IsAnonymousRequest)
+                        membershipRow.UserId = membership.UserId;
+
+                    rows.Add(membershipRow);
                     break;
             }
         }
@@ -305,6 +316,25 @@ public partial class AppDbContext
             [added ? new("Member", null, userTitle) : new("Member", userTitle, null)]);
         row.TenantId = tenantId;
         return row;
+    }
+
+    private static bool HadJoined(EntityEntry membership)
+        => membership.State is not EntityState.Added && membership.Property(nameof(TenantMembership.AcceptedOn)).OriginalValue is not null;
+
+    private static bool HasJoined(EntityEntry membership)
+        => membership.State is not EntityState.Deleted && membership.Property(nameof(TenantMembership.AcceptedOn)).CurrentValue is not null;
+
+    /// <summary>Whether the user is in the tenant, before or after the changes being saved.</summary>
+    private async ValueTask<bool> HasJoined(Guid tenantId, Guid userId, bool async, CancellationToken cancellationToken)
+    {
+        if (ChangeTracker.Entries<TenantMembership>().FirstOrDefault(e => e.Entity.TenantId == tenantId && e.Entity.UserId == userId) is { } tracked)
+            return HadJoined(tracked) || HasJoined(tracked);
+
+        var query = TenantMemberships.Where(tm => tm.TenantId == tenantId && tm.UserId == userId && tm.AcceptedOn != null);
+
+#pragma warning disable NonAsyncEFCoreMethodsUsageAnalyzer // for the synchronous SaveChanges
+        return async ? await query.AnyAsync(cancellationToken) : query.Any();
+#pragma warning restore NonAsyncEFCoreMethodsUsageAnalyzer
     }
 
     /// <summary>

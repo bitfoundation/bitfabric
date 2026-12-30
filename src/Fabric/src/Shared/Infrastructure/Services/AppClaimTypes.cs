@@ -40,6 +40,11 @@ public class AppClaimTypes
     public const string MAX_TENANTS = "mx-t";
 
     /// <summary>
+    /// Number: How many invitations to a tenant the user can send in 24 hours (See <see cref="AppQuotas.MaxInvitationsPerDay"/>).
+    /// </summary>
+    public const string MAX_INVITATIONS_PER_DAY = "mx-i";
+
+    /// <summary>
     /// Number: how many projects a User group's members get a free license for. Unlike <see cref="MAX_PRIVILEGED_SESSIONS"/>,
     /// it is the account's in every team, so the highest of all its groups' counts, whichever team holds the group.
     /// </summary>

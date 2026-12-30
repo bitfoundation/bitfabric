@@ -10,7 +10,8 @@ Who did what, and when. Every change to the app's data, and every sign-in and se
   - Acceptance: changing a product's price from $42,990 to $39,990 writes one row with `Price: $42,990 → $39,990`, the user, the time, the device and the IP.
 - **What is recorded:** adding, changing and deleting products, their pictures included, categories, user groups and users; approving and rejecting a product's review; disabling and enabling a user; granting and revoking features and quotas; adding and removing a group's members; saving and resetting a setting on the App settings page (`app-settings.md`), the whole app's value or a tenant's; sign-ins, failed sign-ins, password changes, two-factor turned on or off, ended sessions; and exporting personal data, by the user or by an admin.
 <!--#if (multitenant == true)-->
-  Also creating, editing and deleting a tenant, inviting someone into it and taking a member out.
+  Also creating, editing and deleting a tenant, inviting someone into it, taking an invitation back, joining it, leaving it and taking a member out.
+  - An invitation is one row, by the email or phone number it was sent to. The account it makes and the user group it comes with write none, and the invitee's name is first in the log when they join, in a row of their own.
 <!--#endif-->
   - Acceptance: opening a page or a product writes no row, and neither does adding a to-do item.
 - **What is read through `/dev-mcp`** (`connected-apps.md`) is in the log before the answer goes out. A query or an aggregate: the table, the columns it returned or filtered by, and how many rows it read. A job's arguments: the job, or, for a list, one row with the ids of the jobs in it. A value that was read, or that a filter names, is never in the row.

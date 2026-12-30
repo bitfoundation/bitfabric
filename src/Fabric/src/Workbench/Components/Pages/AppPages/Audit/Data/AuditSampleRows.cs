@@ -86,7 +86,6 @@ public static class AuditSampleRows
                 ItemId = itemId?.ToString(),
                 ItemTitle = itemTitle,
                 AboutUserId = about?.Id,
-                AboutUserName = about?.Name,
                 Changes = [.. changes],
                 Device = device,
                 Ip = ip,
@@ -128,8 +127,10 @@ public static class AuditSampleRows
         // Two days ago
         yield return Row(2, "16:44", yas, AuditAction.Updated, AuditItemType.StatusPage, MonitoringNoise.IdOf("yourapp-test:status-page"), "yourapp-test",
                          [new("IsPublished", "false", "true")], YasPc, YasPcIp);
-        yield return Row(2, "11:30", saleh, AuditAction.MemberAdded, AuditItemType.Tenant, WorkbenchClaims.TenantId, "Amsterdam store",
-                         [new("Member", null, zahra.Name)], SalehPc, SalehIp, about: zahra);
+        yield return Row(2, "11:30", zahra, AuditAction.MemberAdded, AuditItemType.Tenant, WorkbenchClaims.TenantId, "Amsterdam store",
+                         [new("Member", null, zahra.Name)], ZahraPhone, ZahraIp, about: zahra);
+        yield return Row(2, "11:04", saleh, AuditAction.Invited, AuditItemType.Tenant, WorkbenchClaims.TenantId, "Amsterdam store",
+                         [new("Email", null, "zahra@example.com")], SalehPc, SalehIp);
         yield return Account(2, "07:48", yas, AuditAction.SignedIn, yas, PasswordAndAuthenticator(), "App on Google Android 16", "198.51.100.7", alerted: true);
 
         // Four days ago and before

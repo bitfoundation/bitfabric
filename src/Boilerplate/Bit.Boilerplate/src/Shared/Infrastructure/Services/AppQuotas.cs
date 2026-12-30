@@ -58,6 +58,13 @@ public static class AppQuotas
                                                      Min: 0,
                                                      AllowsUnlimited: true,
                                                      RequiredFeature: AppFeatures.Management.Tenant_Manage_Global);
+
+    public static readonly AppQuota MaxInvitationsPerDay = new(AppClaimTypes.MAX_INVITATIONS_PER_DAY,
+                                                               nameof(AppStrings.MaxInvitationsPerDay),
+                                                               nameof(AppStrings.MaxInvitationsPerDayDescription),
+                                                               Min: 0,
+                                                               AllowsUnlimited: true,
+                                                               RequiredFeature: AppFeatures.Management.Tenant_Manage_Global);
     //#endif
 
     public static AppQuota[] All { get; } =
@@ -68,6 +75,7 @@ public static class AppQuotas
         //#endif
         //#if (multitenant == true)
         MaxTenants,
+        MaxInvitationsPerDay,
         //#endif
     ];
 

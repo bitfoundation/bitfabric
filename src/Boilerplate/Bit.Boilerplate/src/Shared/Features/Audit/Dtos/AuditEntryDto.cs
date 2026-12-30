@@ -27,8 +27,6 @@ public partial class AuditEntryDto
     /// <summary>The user whose account the row touches, who sees it in their own activity even when someone else did it.</summary>
     public Guid? AboutUserId { get; set; }
 
-    public string? AboutUserName { get; set; }
-
     public List<AuditChangeDto> Changes { get; set; } = [];
 
     public string? Device { get; set; }

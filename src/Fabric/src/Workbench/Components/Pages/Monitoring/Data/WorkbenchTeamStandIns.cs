@@ -51,7 +51,15 @@ public sealed class WorkbenchTenantController(IMonitoringSampleScenario scenario
     }
 
     public Task InviteUser(InviteUserToTenantRequestDto request, CancellationToken cancellationToken)
-        => Save(() => invitations.Insert(0, new() { UserId = Guid.NewGuid(), DisplayName = request.Email ?? request.PhoneNumber }), cancellationToken);
+        => Save(() =>
+        {
+            var invitedAs = request.Email ?? request.PhoneNumber;
+
+            if (invitations.Any(invitation => invitation.InvitedAs == invitedAs) is false)
+            {
+                invitations.Insert(0, new() { UserId = Guid.NewGuid(), InvitedAs = invitedAs, DisplayName = invitedAs });
+            }
+        }, cancellationToken);
 
     public Task<List<TenantInvitationDto>> GetInvitations(CancellationToken cancellationToken) => Load("invitations", () => invitations, () => [], cancellationToken);
 

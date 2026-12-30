@@ -1304,6 +1304,12 @@
   <data name="AuditActionMemberRemoved" xml:space="preserve">
     <value>أزال عضوًا</value>
   </data>
+  <data name="AuditActionJoined" xml:space="preserve">
+    <value>انضم</value>
+  </data>
+  <data name="AuditActionLeft" xml:space="preserve">
+    <value>غادر</value>
+  </data>
   <data name="AuditActionPersonalDataExported" xml:space="preserve">
     <value>صدّر البيانات الشخصية</value>
   </data>
@@ -1321,6 +1327,12 @@
   </data>
   <data name="AuditVerbMemberRemoved" xml:space="preserve">
     <value>أزال عضوًا من</value>
+  </data>
+  <data name="AuditVerbJoined" xml:space="preserve">
+    <value>انضم إلى</value>
+  </data>
+  <data name="AuditVerbLeft" xml:space="preserve">
+    <value>غادر</value>
   </data>
   <data name="AuditDoneToYouCreated" xml:space="preserve">
     <value>أنشأ حسابك</value>

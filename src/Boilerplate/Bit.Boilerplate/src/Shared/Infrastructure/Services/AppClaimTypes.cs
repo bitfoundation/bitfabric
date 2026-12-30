@@ -42,6 +42,11 @@ public class AppClaimTypes
     /// Number: How many tenants the user can be the admin of (See <see cref="AppQuotas.MaxTenants"/>).
     /// </summary>
     public const string MAX_TENANTS = "mx-t";
+
+    /// <summary>
+    /// Number: How many invitations to a tenant the user can send in 24 hours (See <see cref="AppQuotas.MaxInvitationsPerDay"/>).
+    /// </summary>
+    public const string MAX_INVITATIONS_PER_DAY = "mx-i";
     //#endif
 
     /// <summary>

@@ -1,6 +1,7 @@
 using Bit.Fabric.Server.Api.Features.Growth;
 using Bit.Fabric.Server.Api.Features.Monitoring.Services;
 using Bit.Fabric.Server.Api.Infrastructure.RequestPipeline;
+using Bit.Fabric.Shared.Features.Audit;
 using Bit.Fabric.Shared.Features.Tenants;
 using Bit.Fabric.Shared.Features.Tenants.Dtos;
 using Microsoft.AspNetCore.RateLimiting;
@@ -148,6 +149,8 @@ public partial class TenantController : AppControllerBase, ITenantController
         var tenant = await DbContext.Tenants.FindAsync([tenantId], cancellationToken)
             ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.TenantCouldNotBeFound)]);
 
+        await EnsureMayInviteToday(cancellationToken);
+
         var user = await userManager.FindUser(new() { Email = request.Email, PhoneNumber = request.PhoneNumber });
 
         if (user is null)
@@ -156,7 +159,9 @@ public partial class TenantController : AppControllerBase, ITenantController
             GrowthMetrics.AccountCreated(GrowthMetrics.ViaInvitation);
         }
 
-        if (await DbContext.TenantMemberships.AnyAsync(tm => tm.TenantId == tenantId && tm.UserId == user.Id, cancellationToken))
+        var membership = await DbContext.TenantMemberships.FirstOrDefaultAsync(tm => tm.TenantId == tenantId && tm.UserId == user.Id, cancellationToken);
+
+        if (membership?.AcceptedOn is not null)
             throw new BadRequestException(Localizer[nameof(AppStrings.UserIsAlreadyInTenantErrorMessage)]);
 
         // Grant the tenant's members role so that once she accepts the invitation she actually gets its
@@ -165,30 +170,36 @@ public partial class TenantController : AppControllerBase, ITenantController
 
         var invitationLink = new Uri(HttpContext.Request.GetWebAppUrl(), PageUrls.ManageMyTenants);
 
-        await DbContext.TenantMemberships.AddAsync(new()
-        {
-            TenantId = tenantId,
-            UserId = user.Id,
-            AcceptedOn = null // The invitation gets accepted the first time the user switches into the tenant (See IdentityController.Refresh).
-        }, cancellationToken);
-
-        await DbContext.SaveChangesAsync(cancellationToken);
-
         var inviterDisplayName = User.GetDisplayName();
         var tenantTitle = tenant.Title ?? tenant.Name!;
 
+        // Only where the inviter typed: with both typed, the account found may have just one of them.
+        var byEmail = user.Email is not null && userManager.NormalizeEmail(request.Email) == user.NormalizedEmail;
+        var bySms = user.PhoneNumber is not null && request.PhoneNumber == user.PhoneNumber;
+
+        if (membership is null)
+        {
+            // The invitation gets accepted the first time the user switches into the tenant (See IdentityController.Refresh).
+            membership = new() { TenantId = tenantId, UserId = user.Id };
+            await DbContext.TenantMemberships.AddAsync(membership, cancellationToken);
+        }
+
+        membership.InvitedAs = byEmail ? request.Email : request.PhoneNumber;
+        DbContext.Audit(AuditAction.Invited, AuditItemType.Tenant, tenantId.ToString(), tenantTitle, user.Id, [new(InviteeField(membership), null, membership.InvitedAs)]);
+
+        await DbContext.SaveChangesAsync(cancellationToken);
+
         List<Task> sendMessagesTasks = [];
 
-        // Only where the inviter typed: with both typed, the account found may have just one of them.
-        if (user.Email is not null && userManager.NormalizeEmail(request.Email) == user.NormalizedEmail)
+        if (byEmail)
         {
             sendMessagesTasks.Add(emailService.SendTenantInvitation(user, inviterDisplayName, tenantTitle, invitationLink, cancellationToken));
         }
 
-        if (user.PhoneNumber is not null && request.PhoneNumber == user.PhoneNumber)
+        if (bySms)
         {
             var smsMessage = Localizer[nameof(AppStrings.TenantInvitationShortText), inviterDisplayName, tenantTitle, invitationLink.ToString()].ToString();
-            sendMessagesTasks.Add(phoneService.SendSms(smsMessage, user.PhoneNumber));
+            sendMessagesTasks.Add(phoneService.SendSms(smsMessage, user.PhoneNumber!));
         }
 
         await Task.WhenAll(sendMessagesTasks);
@@ -204,7 +215,7 @@ public partial class TenantController : AppControllerBase, ITenantController
             .Include(tm => tm.User)
             .ToListAsync(cancellationToken);
 
-        return [.. invitations.Select(tm => new TenantInvitationDto { UserId = tm.UserId, DisplayName = tm.User!.DisplayName, HasLeft = tm.LastUsedOn is not null })
+        return [.. invitations.Select(tm => new TenantInvitationDto { UserId = tm.UserId, InvitedAs = tm.InvitedAs, DisplayName = tm.InvitedAs ?? tm.User!.DisplayName, HasLeft = tm.LastUsedOn is not null })
                               .OrderBy(invitation => invitation.DisplayName)];
     }
 
@@ -214,14 +225,36 @@ public partial class TenantController : AppControllerBase, ITenantController
     {
         var tenantId = User.GetTenantId();
 
-        var invitation = await DbContext.TenantMemberships.FirstOrDefaultAsync(tm => tm.TenantId == tenantId && tm.UserId == userId && tm.AcceptedOn == null, cancellationToken)
+        var invitation = await DbContext.TenantMemberships
+            .Include(tm => tm.User).Include(tm => tm.Tenant)
+            .FirstOrDefaultAsync(tm => tm.TenantId == tenantId && tm.UserId == userId && tm.AcceptedOn == null, cancellationToken)
             ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.TenantInvitationCouldNotBeFound)]);
 
         DbContext.TenantMemberships.Remove(invitation);
+        DbContext.Audit(AuditAction.InvitationTakenBack, AuditItemType.Tenant, tenantId.ToString(), invitation.Tenant!.Title ?? invitation.Tenant.Name, userId,
+            [new(InviteeField(invitation), invitation.InvitedAs ?? invitation.User!.DisplayName, null)]);
         DbContext.UserRoles.RemoveRange(await DbContext.UserRoles.Where(ur => ur.UserId == userId && ur.TenantId == tenantId).ToListAsync(cancellationToken));
 
         await DbContext.SaveChangesAsync(cancellationToken);
     }
+
+    /// <summary>Each invitation is a message the app pays for, sent to whomever its sender names, so each one counts, one sent again too.</summary>
+    private async Task EnsureMayInviteToday(CancellationToken cancellationToken)
+    {
+        var maxInvitations = User.GetQuota(AppQuotas.MaxInvitationsPerDay) ?? AppSettings.Identity.MaxInvitationsPerDay;
+
+        if (maxInvitations is AppQuotas.UNLIMITED)
+            return;
+
+        var userId = User.GetUserId();
+        var dayAgo = TimeProvider.GetUtcNow().AddDays(-1);
+
+        if (await DbContext.AuditEntries.CountAsync(e => e.UserId == userId && e.At > dayAgo && e.Action == AuditAction.Invited, cancellationToken) >= maxInvitations)
+            throw new BadRequestException(Localizer[nameof(AppStrings.MaxInvitationsReached), maxInvitations]);
+    }
+
+    /// <summary>The activity log names an invitee by the address the inviter typed, and someone who left the tenant by their name.</summary>
+    private static string InviteeField(TenantMembership invitation) => invitation.InvitedAs is not { } invitedAs ? "Member" : invitedAs.Contains('@') ? "Email" : "PhoneNumber";
 
     private async Task Validate(Tenant tenant, CancellationToken cancellationToken)
     {

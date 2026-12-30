@@ -36,6 +36,7 @@ public partial class ClaimGrantRules
             //#endif
             //#if (multitenant == true)
             AppClaimTypes.MAX_TENANTS => settings.Identity.MaxTenantsCount,
+            AppClaimTypes.MAX_INVITATIONS_PER_DAY => settings.Identity.MaxInvitationsPerDay,
             //#endif
             _ => throw new InvalidOperationException($"The quota '{quota.ClaimType}' has no default.")
         };

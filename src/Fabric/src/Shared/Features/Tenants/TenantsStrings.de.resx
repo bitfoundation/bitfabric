@@ -277,4 +277,34 @@
   <data name="TenantInvitationCouldNotBeFound" xml:space="preserve">
     <value>Diese Einladung ist nicht mehr offen.</value>
   </data>
+  <data name="MaxInvitationsReached" xml:space="preserve">
+    <value>Sie haben in den letzten 24 Stunden {0} Einladungen gesendet, mehr können Sie nicht senden. Versuchen Sie es später noch einmal.</value>
+  </data>
+  <data name="MaxInvitationsPerDay" xml:space="preserve">
+    <value>Einladungen, die ein Benutzer in 24 Stunden senden kann</value>
+  </data>
+  <data name="MaxInvitationsPerDayDescription" xml:space="preserve">
+    <value>Wie viele Einladungen ein Benutzer in 24 Stunden senden kann. Eine erneut gesendete zählt mit. Nur globale Admins legen die Zahl fest.</value>
+  </data>
+  <data name="AppSettingMaxInvitationsPerDayDescription" xml:space="preserve">
+    <value>Wie viele Einladungen ein Benutzer in 24 Stunden senden kann. Eine erneut gesendete zählt mit. Die Quote einer Benutzergruppe oder eines Benutzers hat Vorrang.</value>
+  </data>
+  <data name="AuditActionInvited" xml:space="preserve">
+    <value>Jemanden eingeladen</value>
+  </data>
+  <data name="AuditActionInvitationTakenBack" xml:space="preserve">
+    <value>Einladung zurückgezogen</value>
+  </data>
+  <data name="AuditVerbInvited" xml:space="preserve">
+    <value>Jemanden eingeladen zu</value>
+  </data>
+  <data name="AuditVerbInvitationTakenBack" xml:space="preserve">
+    <value>Einladung zurückgezogen zu</value>
+  </data>
+  <data name="AuditDoneToYouInvited" xml:space="preserve">
+    <value>hat Sie eingeladen zu</value>
+  </data>
+  <data name="AuditDoneToYouInvitationTakenBack" xml:space="preserve">
+    <value>hat Ihre Einladung zurückgezogen zu</value>
+  </data>
 </root>

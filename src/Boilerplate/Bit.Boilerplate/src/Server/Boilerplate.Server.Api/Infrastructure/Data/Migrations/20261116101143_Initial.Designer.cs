@@ -9599,6 +9599,10 @@ partial class _20261116101143_Initial
                 b.Property<long?>("DisabledOn")
                     .HasColumnType("INTEGER");
 
+                b.Property<string>("InvitedAs")
+                    .HasMaxLength(256)
+                    .HasColumnType("TEXT");
+
                 b.Property<long?>("LastUsedOn")
                     .HasColumnType("INTEGER");
 

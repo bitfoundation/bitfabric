@@ -1,30 +1,64 @@
 @using Boilerplate.Shared.Features.Tenants.Dtos
 @inherits AppComponentBase
 
-@* Who may enter the current tenant and isn't in it: each invitation can be taken back. *@
-@if (invitations.Count > 0)
-{
-    <BitStack Gap="0.5rem" FitHeight>
-        <BitText Typography="BitTypography.Subtitle2">@Localizer[nameof(AppStrings.TenantOpenInvitations)]</BitText>
-        <BitBasicList Items="invitations" FullWidth FitHeight Style="overflow:visible">
-            <RowTemplate Context="invitation">
-                <BitStack role="listitem" @key="invitation.UserId" Horizontal VerticalAlign="BitAlignment.Center" Gap="0.5rem" FitHeight>
-                    <BitStack Gap="0" Grows>
-                        <BitText Typography="BitTypography.Body2" Style="overflow-wrap:anywhere">@invitation.DisplayName</BitText>
-                        @if (invitation.HasLeft)
-                        {
-                            <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.TenantLeftAndCanComeBack)]</BitText>
-                        }
+<BitStack Gap="1.5rem" FillContent FitHeight>
+    <EditForm Model="request" OnValidSubmit="WrapHandled(InviteUser)" novalidate>
+        <AppDataAnnotationsValidator @ref="validatorRef" />
+        <BitStack Gap="0.5rem">
+            <BitTextField @bind-Value="request.Email"
+                          Type="BitInputType.Email" FullWidth
+                          Label="@Localizer[nameof(AppStrings.Email)]"
+                          Placeholder="@Localizer[nameof(AppStrings.EmailPlaceholder)]" />
+            <ValidationMessage For="() => request.Email" />
+            @* The invitee's number, so neither the browser nor the Android app offers the user's own *@
+            <BitPhoneInput @bind-Value="request.PhoneNumber"
+                           AutoComplete="off"
+                           Label="@Localizer[nameof(AppStrings.PhoneNumber)]"
+                           Placeholder="@Localizer[nameof(AppStrings.PhoneNumberPlaceholder)]" />
+            <ValidationMessage For="() => request.PhoneNumber" />
+            <BitStack Horizontal FitHeight>
+                <BitButton Loading="isInviting" ButtonType="BitButtonType.Submit">
+                    @Localizer[nameof(AppStrings.Invite)]
+                </BitButton>
+            </BitStack>
+        </BitStack>
+    </EditForm>
+    @* Who may enter the current tenant and isn't in it. *@
+    @if (invitations.Count > 0)
+    {
+        <BitStack Gap="0.5rem" FitHeight>
+            <BitText Typography="BitTypography.Subtitle2">@Localizer[nameof(AppStrings.TenantOpenInvitations)]</BitText>
+            <BitBasicList Items="invitations" FullWidth FitHeight Style="overflow:visible">
+                <RowTemplate Context="invitation">
+                    <BitStack role="listitem" @key="invitation.UserId" Horizontal Wrap VerticalAlign="BitAlignment.Center" Gap="0 0.5rem" FitHeight>
+                        <BitStack Gap="0" Style="flex:1 1 12rem;min-width:0">
+                            <BitText Typography="BitTypography.Body2" Style="overflow-wrap:anywhere" Class="app-latin-digits">@invitation.DisplayName</BitText>
+                            @if (invitation.HasLeft)
+                            {
+                                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.TenantLeftAndCanComeBack)]</BitText>
+                            }
+                        </BitStack>
+                        <BitStack Horizontal FitSize Gap="0.5rem" Style="margin-inline-start:auto">
+                            @if (invitation.InvitedAs is not null)
+                            {
+                                <BitButton AutoLoading
+                                           Variant="BitVariant.Text"
+                                           AriaLabel="@($"{Localizer[nameof(AppStrings.Resend)]}: {invitation.DisplayName}")"
+                                           OnClick="WrapHandled(() => SendAgain(invitation.InvitedAs))">
+                                    @Localizer[nameof(AppStrings.Resend)]
+                                </BitButton>
+                            }
+                            <BitButton AutoLoading
+                                       Variant="BitVariant.Text"
+                                       Color="BitColor.Error"
+                                       AriaLabel="@($"{Localizer[nameof(AppStrings.TakeInvitationBack)]}: {invitation.DisplayName}")"
+                                       OnClick="WrapHandled(() => TakeBack(invitation))">
+                                @Localizer[nameof(AppStrings.TakeInvitationBack)]
+                            </BitButton>
+                        </BitStack>
                     </BitStack>
-                    <BitButton Variant="BitVariant.Text"
-                               Color="BitColor.Error"
-                               Loading="takingBackUserId == invitation.UserId"
-                               AriaLabel="@($"{Localizer[nameof(AppStrings.TakeInvitationBack)]}: {invitation.DisplayName}")"
-                               OnClick="WrapHandled(() => TakeBack(invitation))">
-                        @Localizer[nameof(AppStrings.TakeInvitationBack)]
-                    </BitButton>
-                </BitStack>
-            </RowTemplate>
-        </BitBasicList>
-    </BitStack>
-}
+                </RowTemplate>
+            </BitBasicList>
+        </BitStack>
+    }
+</BitStack>

@@ -44,6 +44,16 @@ public partial class TenantInvitationTests : AppPageTest
         // ---- Until it's accepted, the store sees nothing of the invitee: not in its users, not in its roles ----
         await AssertUserInTenantUsersList(Page, invitedEmail, shouldExist: false);
 
+        // ---- The Users page invites too, and sends the open invitation again ----
+        var firstInvitation = await server.WaitForCapturedEmail(invitedEmail, email => email.Kind is CapturedEmailKind.TenantInvitation, cancellationToken);
+        await Page.GetByRole(AriaRole.Button, new() { Name = string.Format(AppStrings.InviteUserToTenant, tenantName), Exact = true }).ClickAsync();
+        var inviteDialog = Page.GetByRole(AriaRole.Dialog);
+        await Expect(inviteDialog.GetByPlaceholder(AppStrings.EmailPlaceholder)).ToBeVisibleAsync();
+        await inviteDialog.GetByRole(AriaRole.Button, new() { Name = $"{AppStrings.Resend}: {invitedEmail}" }).ClickAsync();
+        await server.WaitForCapturedEmail(invitedEmail, email => email.Kind is CapturedEmailKind.TenantInvitation && ReferenceEquals(email, firstInvitation) is false, cancellationToken);
+        await inviteDialog.GetByRole(AriaRole.Button, new() { Name = AppStrings.Close }).ClickAsync();
+        await Expect(inviteDialog).ToHaveCountAsync(0);
+
         var invitedUserId = await TestAccountUtils.ReadUserId(server, invitedEmail, cancellationToken);
         var adminAccessToken = await ReadAccessToken(Page);
 

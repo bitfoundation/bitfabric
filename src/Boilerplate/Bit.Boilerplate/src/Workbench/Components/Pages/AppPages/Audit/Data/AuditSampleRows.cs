@@ -73,7 +73,6 @@ public static class AuditSampleRows
                 ItemId = itemId?.ToString(),
                 ItemTitle = itemTitle,
                 AboutUserId = about?.Id,
-                AboutUserName = about?.Name,
                 Changes = [.. changes],
                 Device = device,
                 Ip = ip,
@@ -113,6 +112,10 @@ public static class AuditSampleRows
         yield return Account(3, "20:31", Yas, AuditAction.SignedIn, Yas, [C("Method", null, "Email")], YasPhone, YasPhoneIp);
         yield return Row(3, "11:00", Mina, AuditAction.MemberAdded, AuditItemType.UserGroup, GroupId(2), "early-adopters", [C("Member", null, "Zahra")], MinaMac, MinaIp, about: Zahra);
         yield return Row(3, "10:40", Saleh, AuditAction.MemberAdded, AuditItemType.UserGroup, GroupId(1), "premium", [C("Member", null, "Yas")], YasPc, SalehIp, about: Yas);
+        //#if (multitenant == true)
+        yield return Row(3, "10:12", Mina, AuditAction.MemberAdded, AuditItemType.Tenant, WorkbenchClaims.TenantId, "Amsterdam store", [C("Member", null, "Mina")], MinaMac, MinaIp, about: Mina);
+        yield return Row(3, "09:50", Saleh, AuditAction.Invited, AuditItemType.Tenant, WorkbenchClaims.TenantId, "Amsterdam store", [C("Email", null, "mina@example.com")], YasPc, SalehIp);
+        //#endif
         yield return Account(4, "08:20", Yas, AuditAction.SignedIn, Yas, [C("Method", null, "Sms")], YasPhone, YasPhoneIp, alerted: true);
         yield return Account(5, "12:30", Yas, AuditAction.SignedIn, Yas, [C("Method", null, "Password"), C("SecondFactor", null, "Authenticator")], YasPc, YasPcIp);
         yield return Account(9, "08:05", Yas, AuditAction.SignedIn, Yas, [C("Method", null, "WebAuthn")], YasPc, YasPcIp);

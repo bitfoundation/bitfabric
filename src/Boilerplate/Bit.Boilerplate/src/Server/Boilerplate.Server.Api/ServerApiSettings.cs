@@ -258,6 +258,13 @@ public partial class AppIdentityOptions : IdentityOptions
     [Range(AppQuotas.UNLIMITED, int.MaxValue)]
     [EditableSetting(nameof(AppStrings.AppSettingMaxTenantsCount), AppSettingGroup.Security, Description = nameof(AppStrings.AppSettingMaxTenantsCountDescription))]
     public int MaxTenantsCount { get; set; }
+
+    /// <summary>
+    /// <inheritdoc cref="AppQuotas.MaxInvitationsPerDay"/>
+    /// </summary>
+    [Range(AppQuotas.UNLIMITED, int.MaxValue)]
+    [EditableSetting(nameof(AppStrings.MaxInvitationsPerDay), AppSettingGroup.Security, Description = nameof(AppStrings.AppSettingMaxInvitationsPerDayDescription))]
+    public int MaxInvitationsPerDay { get; set; } = 50;
     //#endif
 }
 

@@ -388,4 +388,34 @@
   <data name="TenantDomainChangeMessage" xml:space="preserve">
     <value>{0} deja de abrir esta empresa en cuanto guardes. Un dominio nuevo solo la abre después de verificarlo.</value>
   </data>
+  <data name="MaxInvitationsReached" xml:space="preserve">
+    <value>Has enviado {0} invitaciones en las últimas 24 horas, que es el máximo que puedes enviar. Inténtalo más tarde.</value>
+  </data>
+  <data name="MaxInvitationsPerDay" xml:space="preserve">
+    <value>Invitaciones que un usuario puede enviar en 24 horas</value>
+  </data>
+  <data name="MaxInvitationsPerDayDescription" xml:space="preserve">
+    <value>Cuántas invitaciones puede enviar un usuario en 24 horas. Una reenviada también cuenta. Solo los administradores globales lo establecen.</value>
+  </data>
+  <data name="AppSettingMaxInvitationsPerDayDescription" xml:space="preserve">
+    <value>Cuántas invitaciones puede enviar un usuario en 24 horas. Una reenviada también cuenta. La cuota de un grupo de usuarios o de un usuario tiene prioridad.</value>
+  </data>
+  <data name="AuditActionInvited" xml:space="preserve">
+    <value>Invitó a alguien</value>
+  </data>
+  <data name="AuditActionInvitationTakenBack" xml:space="preserve">
+    <value>Retiró una invitación</value>
+  </data>
+  <data name="AuditVerbInvited" xml:space="preserve">
+    <value>Invitó a alguien a</value>
+  </data>
+  <data name="AuditVerbInvitationTakenBack" xml:space="preserve">
+    <value>Retiró una invitación a</value>
+  </data>
+  <data name="AuditDoneToYouInvited" xml:space="preserve">
+    <value>te invitó a</value>
+  </data>
+  <data name="AuditDoneToYouInvitationTakenBack" xml:space="preserve">
+    <value>retiró tu invitación a</value>
+  </data>
 </root>

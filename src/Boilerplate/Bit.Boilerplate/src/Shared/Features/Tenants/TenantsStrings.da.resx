@@ -388,4 +388,34 @@
   <data name="TenantDomainChangeMessage" xml:space="preserve">
     <value>{0} åbner ikke længere denne virksomhed, så snart du gemmer. Et nyt domæne åbner den først, når det er bekræftet.</value>
   </data>
+  <data name="MaxInvitationsReached" xml:space="preserve">
+    <value>Du har sendt {0} invitationer inden for de seneste 24 timer, hvilket er det højeste antal, du kan sende. Prøv igen senere.</value>
+  </data>
+  <data name="MaxInvitationsPerDay" xml:space="preserve">
+    <value>Invitationer en bruger kan sende på 24 timer</value>
+  </data>
+  <data name="MaxInvitationsPerDayDescription" xml:space="preserve">
+    <value>Hvor mange invitationer en bruger kan sende på 24 timer. En, der sendes igen, tæller også med. Kun globale administratorer kan angive det.</value>
+  </data>
+  <data name="AppSettingMaxInvitationsPerDayDescription" xml:space="preserve">
+    <value>Hvor mange invitationer en bruger kan sende på 24 timer. En, der sendes igen, tæller også med. En brugergruppes eller en brugers kvote går forud.</value>
+  </data>
+  <data name="AuditActionInvited" xml:space="preserve">
+    <value>Inviterede en person</value>
+  </data>
+  <data name="AuditActionInvitationTakenBack" xml:space="preserve">
+    <value>Trak en invitation tilbage</value>
+  </data>
+  <data name="AuditVerbInvited" xml:space="preserve">
+    <value>Inviterede en person til</value>
+  </data>
+  <data name="AuditVerbInvitationTakenBack" xml:space="preserve">
+    <value>Trak en invitation tilbage til</value>
+  </data>
+  <data name="AuditDoneToYouInvited" xml:space="preserve">
+    <value>inviterede dig til</value>
+  </data>
+  <data name="AuditDoneToYouInvitationTakenBack" xml:space="preserve">
+    <value>trak din invitation tilbage til</value>
+  </data>
 </root>

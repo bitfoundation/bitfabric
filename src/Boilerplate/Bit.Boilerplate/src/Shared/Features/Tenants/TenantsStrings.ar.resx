@@ -388,4 +388,34 @@
   <data name="TenantDomainChangeMessage" xml:space="preserve">
     <value>يتوقف {0} عن فتح هذه الشركة فور الحفظ. ولا يفتحها نطاق جديد إلا بعد التحقق منه.</value>
   </data>
+  <data name="MaxInvitationsReached" xml:space="preserve">
+    <value>لقد أرسلت {0} من الدعوات خلال آخر 24 ساعة، وهو الحد الأقصى المسموح لك. حاول مرة أخرى لاحقًا.</value>
+  </data>
+  <data name="MaxInvitationsPerDay" xml:space="preserve">
+    <value>الدعوات التي يمكن للمستخدم إرسالها خلال 24 ساعة</value>
+  </data>
+  <data name="MaxInvitationsPerDayDescription" xml:space="preserve">
+    <value>عدد الدعوات التي يمكن للمستخدم إرسالها خلال 24 ساعة. وتُحتسب الدعوة التي يُعاد إرسالها أيضًا. يحدده المسؤولون العامون فقط.</value>
+  </data>
+  <data name="AppSettingMaxInvitationsPerDayDescription" xml:space="preserve">
+    <value>عدد الدعوات التي يمكن للمستخدم إرسالها خلال 24 ساعة. وتُحتسب الدعوة التي يُعاد إرسالها أيضًا. حصة مجموعة المستخدمين أو المستخدم لها الأولوية.</value>
+  </data>
+  <data name="AuditActionInvited" xml:space="preserve">
+    <value>دعا شخصًا</value>
+  </data>
+  <data name="AuditActionInvitationTakenBack" xml:space="preserve">
+    <value>سحب دعوة</value>
+  </data>
+  <data name="AuditVerbInvited" xml:space="preserve">
+    <value>دعا شخصًا إلى</value>
+  </data>
+  <data name="AuditVerbInvitationTakenBack" xml:space="preserve">
+    <value>سحب دعوة إلى</value>
+  </data>
+  <data name="AuditDoneToYouInvited" xml:space="preserve">
+    <value>دعاك إلى</value>
+  </data>
+  <data name="AuditDoneToYouInvitationTakenBack" xml:space="preserve">
+    <value>سحب دعوتك إلى</value>
+  </data>
 </root>

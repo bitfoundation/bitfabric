@@ -49,6 +49,13 @@ public static class AppQuotas
                                                      AllowsUnlimited: true,
                                                      RequiredFeature: AppFeatures.Management.Tenant_Manage_Global);
 
+    public static readonly AppQuota MaxInvitationsPerDay = new(AppClaimTypes.MAX_INVITATIONS_PER_DAY,
+                                                               nameof(AppStrings.MaxInvitationsPerDay),
+                                                               nameof(AppStrings.MaxInvitationsPerDayDescription),
+                                                               Min: 0,
+                                                               AllowsUnlimited: true,
+                                                               RequiredFeature: AppFeatures.Management.Tenant_Manage_Global);
+
     /// <summary>
     /// How many projects a user gets a free license for (See FreeLicenses). It counts in every team, whichever team
     /// gives it, so only the holders of <see cref="AppFeatures.System.FreeLicenses_Manage"/> set it.
@@ -65,6 +72,7 @@ public static class AppQuotas
         MaxPrivilegedSessions,
         MaxVoiceCallMinutes,
         MaxTenants,
+        MaxInvitationsPerDay,
         MaxFreeLicenses,
     ];
 

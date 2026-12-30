@@ -388,4 +388,34 @@
   <data name="TenantDomainChangeMessage" xml:space="preserve">
     <value>{0} öppnar inte längre det här företaget så snart du sparar. En ny domän öppnar det först när den är verifierad.</value>
   </data>
+  <data name="MaxInvitationsReached" xml:space="preserve">
+    <value>Du har skickat {0} inbjudningar under de senaste 24 timmarna, vilket är så många du kan skicka. Försök igen senare.</value>
+  </data>
+  <data name="MaxInvitationsPerDay" xml:space="preserve">
+    <value>Inbjudningar som en användare kan skicka på 24 timmar</value>
+  </data>
+  <data name="MaxInvitationsPerDayDescription" xml:space="preserve">
+    <value>Hur många inbjudningar en användare kan skicka på 24 timmar. En som skickas igen räknas också. Bara globala administratörer anger det.</value>
+  </data>
+  <data name="AppSettingMaxInvitationsPerDayDescription" xml:space="preserve">
+    <value>Hur många inbjudningar en användare kan skicka på 24 timmar. En som skickas igen räknas också. En användargrupps eller en användares kvot går före.</value>
+  </data>
+  <data name="AuditActionInvited" xml:space="preserve">
+    <value>Bjöd in någon</value>
+  </data>
+  <data name="AuditActionInvitationTakenBack" xml:space="preserve">
+    <value>Drog tillbaka en inbjudan</value>
+  </data>
+  <data name="AuditVerbInvited" xml:space="preserve">
+    <value>Bjöd in någon till</value>
+  </data>
+  <data name="AuditVerbInvitationTakenBack" xml:space="preserve">
+    <value>Drog tillbaka en inbjudan till</value>
+  </data>
+  <data name="AuditDoneToYouInvited" xml:space="preserve">
+    <value>bjöd in dig till</value>
+  </data>
+  <data name="AuditDoneToYouInvitationTakenBack" xml:space="preserve">
+    <value>drog tillbaka din inbjudan till</value>
+  </data>
 </root>

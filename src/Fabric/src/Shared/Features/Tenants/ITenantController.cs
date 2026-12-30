@@ -31,7 +31,8 @@ public interface ITenantController : IAppController
     Task<TenantDto> Update(TenantDto request, CancellationToken cancellationToken);
 
     /// <summary>
-    /// Finds or creates the user by email/phone number, adds it to the current tenant and sends an invitation email/sms to her.
+    /// Finds or creates the user by email/phone number, invites it to the current tenant and sends an invitation email/sms to her,
+    /// again when she is invited already or has left the tenant.
     /// </summary>
     [HttpPost]
     Task InviteUser(InviteUserToTenantRequestDto request, CancellationToken cancellationToken);
