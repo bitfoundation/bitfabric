@@ -98,6 +98,10 @@ public partial class AppUserClaimsPrincipalFactory(UserClaimsService userClaimsS
                     : claim.Type,
                 claim.Value))
             .Where(claim => serverManagedClaimTypes.Contains(claim.Type) is false)
+            //#if (multitenant == true)
+            // Keycloak's groups name no tenant, so this one would make an admin of every tenant.
+            .Where(claim => claim.Type is not ClaimTypes.Role || claim.Value is not AppRoles.TenantAdmin)
+            //#endif
             .ToList();
 
         foreach (var claim in keycloakClaims.Where(c => aspnetCoreIdentityClaims.HasClaim(c.Type, c.Value) is false))

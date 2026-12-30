@@ -207,7 +207,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
 
         EnsureRoleClaimsAreEditable(role);
 
-        claimGrantRules.EnsureCallerCanGrant(User, claims);
+        await claimGrantRules.EnsureCallerCanGrant(User, claims, cancellationToken);
 
         // A role may hold at most one row of a single valued claim type, which is what lets every reader (and the roles
         // page) treat it as a single value. Two rows have to be rejected rather than silently accepted - the unique
@@ -249,7 +249,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
 
         EnsureRoleClaimsAreEditable(role);
 
-        claimGrantRules.EnsureCallerCanGrant(User, claims);
+        await claimGrantRules.EnsureCallerCanGrant(User, claims, cancellationToken);
 
         ClaimGrantRules.EnsureSingleValuedClaimsAreNotRepeated(claims);
 
@@ -491,6 +491,6 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
             .Select(rc => new ClaimDto { ClaimType = rc.ClaimType, ClaimValue = rc.ClaimValue })
             .ToListAsync(cancellationToken);
 
-        claimGrantRules.EnsureCallerCanGrant(User, claimGrantRules.ImpliedBy(role.Name, roleClaims));
+        await claimGrantRules.EnsureCallerCanGrant(User, claimGrantRules.ImpliedBy(role.Name, roleClaims), cancellationToken);
     }
 }

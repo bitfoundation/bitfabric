@@ -400,12 +400,12 @@ public static class IdentityTourFacts
             [
                 ["`test`", "`12345678`", "`g-admin`"],
                 //#if (multitenant == true)
-                ["`willow-admin`", "`12345678`", "`t-admin`, the default tenant's admin"],
+                ["`willow-admin`", "`12345678`", "None: the app itself makes it an admin of `willow`"],
                 //#else
                 //#if (IsInsideProjectTemplate == true)
                 /*
                 //#endif
-                ["`willow-admin`", "`12345678`", "`t-admin`, which grants nothing without multi-tenancy"],
+                ["`willow-admin`", "`12345678`", "None"],
                 //#if (IsInsideProjectTemplate == true)
                 */
                 //#endif
@@ -424,6 +424,9 @@ public static class IdentityTourFacts
             //#endif
             new GuideList(
                 "Keycloak groups become ASP.NET Core roles, and Keycloak user attributes become claims. Keycloak's own roles, a different idea, aren't mapped.",
+                //#if (multitenant == true)
+                "A group named `t-admin` counts for nothing: Keycloak's groups name no tenant, so a tenant's admin is made in the app.",
+                //#endif
                 "Tokens are still issued by the app, not by Keycloak.",
                 "A user counts as Keycloak-backed when the deployment has Keycloak configured and a Keycloak refresh token is stored for them, not by how they signed in this time."),
             new GuideCode(IdentityFacts.KeycloakRevalidation),
