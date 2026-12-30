@@ -97,6 +97,7 @@ public sealed class WorkbenchTenants(WorkbenchScenarioState scenarioState,
             return new()
             {
                 Id = current?.Id ?? WorkbenchClaims.TenantId,
+                DisplayName = current?.DisplayName,
                 LogoId = current?.LogoId,
                 AccentColor = current?.AccentColor,
                 //#if (signalR == true)

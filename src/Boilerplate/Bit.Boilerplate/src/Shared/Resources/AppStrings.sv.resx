@@ -337,7 +337,7 @@
     <value>Allt du ser fungerar redan, på webben, Android, iOS, Windows, macOS och Linux. Gör det till ditt och publicera.</value>
   </data>
   <data name="HomePageTitle" xml:space="preserve">
-    <value>Hem</value>
+    <value>Boilerplate</value>
   </data>
   <data name="HomePanelTitle" xml:space="preserve">
     <value>Din app börjar komplett</value>
@@ -373,7 +373,7 @@
       <value>Koden, databasen och servern är dina från början, så det finns inget att exportera.</value>
     </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>Boilerplate, på webben, Android, iOS, Windows, macOS och Linux, där allt redan fungerar.</value>
+    <value>Webbplatsen och appen från {0}.</value>
   </data>
   <data name="Or" xml:space="preserve">
     <value>eller</value>

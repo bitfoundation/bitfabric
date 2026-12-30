@@ -1,5 +1,6 @@
 //+:cnd:noEmit
 using System.Net.Http.Headers;
+using System.Text.Json.Nodes;
 using Boilerplate.Shared.Features.Tenants;
 using Boilerplate.Shared.Features.Attachments;
 //#if (signalR == true)
@@ -75,16 +76,18 @@ public class ATenantHasItsOwnBrandAndFeaturesTests
         current.AccentColor = "tomato";
         await Assert.ThrowsExactlyAsync<ResourceValidationException>(() => tenants.Update(current, cancellationToken));
         current.AccentColor = "#AA3366";
+        current.Title = "Lagoon";
         current.LogoId = null;
         current = await tenants.Update(current, cancellationToken);
         Assert.AreEqual("#aa3366", current.AccentColor);
         Assert.AreEqual(logoId, current.LogoId, "Saving the form changed the logo, which only an upload does.");
 
-        // ---- Its host's visitors see both at once, and no other page was rendered again ----
+        // ---- Its host's visitors see them at once, and no other page was rendered again ----
         var branded = await Visit(tenant.Name!);
         Assert.IsFalse(branded.FromCache, "The tenant's visitors keep getting the page from before the change.");
         Assert.Contains("--bit-clr-pri:#aa3366", branded.Html.ToLowerInvariant());
         Assert.Contains($"{logoId}/{AttachmentKind.TenantLogo}", branded.Html);
+        Assert.Contains("""<meta property="og:site_name" content="Lagoon""", branded.Html);
         Assert.AreEqual(keepsPages, (await Visit(tenant.Name!)).FromCache);
 
         var other = await Visit(otherHost);
@@ -123,6 +126,70 @@ public class ATenantHasItsOwnBrandAndFeaturesTests
             response.EnsureSuccessStatusCode();
 
             return (await response.Content.ReadAsStringAsync(cancellationToken), response.Headers.Age is not null);
+        }
+    }
+
+    /// <summary>
+    /// What a search engine and a shared link read of the pages of a tenant's host is the tenant's own logo and title, or its
+    /// name while it has no title.
+    /// </summary>
+    [TestMethod]
+    public async Task ATenantsPages_Should_CarryItsNameAndLogo()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build(configureTestConfiguration: configuration =>
+        {
+            configuration["WebAppRender:PrerenderEnabled"] = "true";
+            configuration["TrustedOrigins:0"] = $"http://*.shops.localhost:{server.WebAppAddress.Port}";
+        }).Start(cancellationToken);
+
+        await using var ownerClient = server.CreateAppClient();
+        var tenant = await CreateTenant(ownerClient, cancellationToken);
+        var tenants = ownerClient.GetController<ITenantController>();
+        var logoId = await UploadLogo(ownerClient.HttpClient, 256);
+
+        await PagesName(tenant.Name!);
+
+        foreach (var title in new[] { "Lagoon </script> & \"Sons\"", "Lagoon" })
+        {
+            var current = (await tenants.GetCurrentTenant(cancellationToken))!;
+            current.Title = title;
+            await tenants.Update(current, cancellationToken);
+
+            await PagesName(title);
+        }
+
+        async Task PagesName(string name)
+        {
+            var terms = await Visit(PageUrls.Terms);
+            Assert.AreEqual(name, HeadContent(terms, """<meta property="og:site_name" content="(?<text>[^"]*)"""));
+            Assert.Contains(name, HeadContent(terms, """<meta name="description" content="(?<text>[^"]*)"""));
+            Assert.Contains(logoId.ToString(), HeadContent(terms, """<meta property="og:image" content="(?<text>[^"]*)"""));
+
+            var home = await Visit(PageUrls.Home);
+            Assert.AreEqual(name, HeadContent(home, "<title>(?<text>[^<]*)</title>"));
+            Assert.AreEqual(name, HeadContent(home, """<meta property="og:title" content="(?<text>[^"]*)"""));
+
+            var graph = JsonNode.Parse(Regex.Match(home, """<script type="application/ld[^>]*>(?<text>.*?)</script>""", RegexOptions.Singleline).Groups["text"].Value)!["@graph"]!.AsArray();
+            Assert.IsTrue(graph.All(node => node!["name"]!.GetValue<string>() == name), graph.ToJsonString());
+            Assert.Contains(logoId.ToString(), graph.Single(node => node!["@type"]!.GetValue<string>() is "Organization")!["logo"]!.GetValue<string>());
+        }
+
+        static string HeadContent(string html, string pattern) => WebUtility.HtmlDecode(Regex.Match(html, pattern).Groups["text"].Value);
+
+        async Task<string> Visit(string page)
+        {
+            using var httpClient = new HttpClient();
+            using var request = new HttpRequestMessage(HttpMethod.Get, new Uri(server.WebAppAddress, $"{(CultureInfoManager.InvariantGlobalization ? "" : "/en-US")}{page}"));
+            request.Headers.UserAgent.ParseAdd("Googlebot/2.1"); // Streamed to a browser, the page starts with the app's own name.
+            request.Headers.Host = $"{tenant.Name}.shops.localhost:{server.WebAppAddress.Port}";
+
+            using var response = await httpClient.SendAsync(request, cancellationToken);
+            response.EnsureSuccessStatusCode();
+
+            return await response.Content.ReadAsStringAsync(cancellationToken);
         }
     }
 

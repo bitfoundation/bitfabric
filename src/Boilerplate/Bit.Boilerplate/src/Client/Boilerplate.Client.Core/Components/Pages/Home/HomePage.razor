@@ -5,7 +5,8 @@
 @inherits AppPageBase
 
 <AppPageData Title="@Localizer[nameof(AppStrings.Home)]"
-             PageTitle="@Localizer[nameof(AppStrings.HomePageTitle)]">
+             PageTitle="@SiteTitle"
+             Description="@SiteDescription">
     <Head>
         <script type="application/ld+json">@((MarkupString)BuildSiteJsonLd())</script>
     </Head>

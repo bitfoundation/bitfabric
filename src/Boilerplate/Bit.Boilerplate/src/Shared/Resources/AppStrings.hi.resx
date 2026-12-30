@@ -337,7 +337,7 @@
     <value>यहाँ आप जो कुछ भी देख रहे हैं वह पहले से काम कर रहा है - वेब, Android, iOS, Windows, macOS और Linux पर। इसे अपना बनाइए और प्रकाशित कीजिए।</value>
   </data>
   <data name="HomePageTitle" xml:space="preserve">
-    <value>होम</value>
+    <value>Boilerplate</value>
   </data>
   <data name="HomePanelTitle" xml:space="preserve">
     <value>आपका ऐप पूरी सुविधाओं के साथ शुरू होता है</value>
@@ -373,7 +373,7 @@
       <value>कोड, डेटाबेस और सर्वर शुरू से आपके हैं, इसलिए कुछ भी एक्सपोर्ट करने की ज़रूरत नहीं।</value>
     </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>Boilerplate, वेब, Android, iOS, Windows, macOS और Linux पर, जिसमें सब कुछ पहले से काम करता है।</value>
+    <value>{0} की वेबसाइट और ऐप।</value>
   </data>
   <data name="Or" xml:space="preserve">
     <value>या</value>

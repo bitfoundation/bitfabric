@@ -7,6 +7,9 @@ using Boilerplate.Tests.Features.Identity;
 //#if (module == "Sales")
 using System.Xml.Linq;
 //#endif
+//#if (multitenant == true)
+using Boilerplate.Server.Api.Features.Tenants;
+//#endif
 
 namespace Boilerplate.Tests.Features.Seo;
 
@@ -271,6 +274,52 @@ public partial class CrawlersGetAWorkingDescribedPageTests
         }
     }
 
+    /// <summary>
+    /// The home page is the one a search result, a tab and a shared link show for the whole site, so its title is the site's
+    /// name and its description says what the visitor finds there, in the page's language.
+    /// </summary>
+    [TestMethod]
+    public async Task TheHomePage_Should_BeCalledByTheSitesName()
+    {
+        await using var server = await StartServer(configuration => configuration["WebAppRender:PrerenderEnabled"] = "true");
+        using var httpClient = NoRedirectClient(server);
+
+        var siteName = "Boilerplate";
+        //#if (multitenant == true)
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            siteName = await scope.ServiceProvider.GetRequiredService<AppDbContext>().Tenants
+                .Where(tenant => tenant.Id == TenantConfiguration.FallbackTenantId)
+                .Select(tenant => tenant.Title)
+                .SingleAsync(TestContext.CancellationToken);
+        }
+        //#endif
+
+        string[] cultures = CultureInfoManager.InvariantGlobalization ? [""] : ["en-US", "fa-IR"];
+
+        foreach (var culture in cultures)
+        {
+            var html = WebUtility.HtmlDecode(await GetPage(httpClient, $"/{culture}", GooglebotUserAgent));
+            var description = MetaContent(html, "name", "description");
+
+            Assert.AreEqual(siteName, Regex.Match(html, "<title>(?<title>[^<]*)</title>").Groups["title"].Value);
+            Assert.AreEqual(siteName, MetaContent(html, "property", "og:title"));
+            Assert.AreEqual(siteName, MetaContent(html, "property", "og:site_name"));
+
+            //#if (module == "Sales")
+            Assert.AreEqual(AppStrings.ResourceManager.GetString(nameof(AppStrings.StoreHeroMessage), CultureInfo.GetCultureInfo(culture)), description);
+            //#else
+            //#if (IsInsideProjectTemplate == true)
+            /*
+            //#endif
+            Assert.Contains(siteName!, description!);
+            //#if (IsInsideProjectTemplate == true)
+            */
+            //#endif
+            //#endif
+        }
+    }
+
     private async Task<AppTestServer> StartServer(Action<ConfigurationManager> configure)
     {
         var server = new AppTestServer();
@@ -300,7 +349,7 @@ public partial class CrawlersGetAWorkingDescribedPageTests
     private static string HomeMessage(CultureInfo culture)
     {
         //#if (module == "Sales")
-        return AppStrings.ResourceManager.GetString(nameof(AppStrings.StoreHeroMessage), culture)!;
+        return AppStrings.ResourceManager.GetString(nameof(AppStrings.StoreHeroTitle), culture)!;
         //#else
         return AppStrings.ResourceManager.GetString(nameof(AppStrings.HomeMessage), culture)!;
         //#endif

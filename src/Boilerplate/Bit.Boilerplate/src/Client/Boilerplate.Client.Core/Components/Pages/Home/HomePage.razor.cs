@@ -1,11 +1,38 @@
 //+:cnd:noEmit
 using System.Text.Json.Nodes;
+//#if (multitenant == true)
+using Boilerplate.Shared.Features.Tenants.Dtos;
+//#endif
 
 namespace Boilerplate.Client.Core.Components.Pages.Home;
 
 public partial class HomePage
 {
     [CascadingParameter] public BitDir? CurrentDir { get; set; }
+    //#if (multitenant == true)
+
+    [CascadingParameter] public TenantProfileDto? TenantProfile { get; set; }
+    //#endif
+
+    private string SiteTitle =>
+        //#if (multitenant == true)
+        TenantProfile?.DisplayName ??
+        //#endif
+        Localizer[nameof(AppStrings.HomePageTitle)];
+
+    /// <summary>Null where the page has none of its own, for the app-wide one.</summary>
+    private string? SiteDescription =>
+        //#if (module == "Sales")
+        Localizer[nameof(AppStrings.StoreHeroMessage)];
+    //#else
+    //#if (IsInsideProjectTemplate == true)
+    /*
+    //#endif
+    null;
+    //#if (IsInsideProjectTemplate == true)
+    */
+    //#endif
+    //#endif
 
     /// <summary>
     /// The site itself, as JSON-LD. The home page is the one a crawler treats as the site, and it describes no entity
@@ -16,20 +43,30 @@ public partial class HomePage
         // The origin, not this page's url: the same two nodes are the site's identity under every culture prefix.
         var siteUrl = new Uri(NavigationManager.BaseUri).GetLeftPart(UriPartial.Authority);
 
+        var siteName =
+            //#if (multitenant == true)
+            TenantProfile?.DisplayName ??
+            //#endif
+            "Boilerplate";
+
         var organization = new JsonObject
         {
             ["@type"] = "Organization",
             ["@id"] = $"{siteUrl}/#organization",
-            ["name"] = "Boilerplate",
+            ["name"] = siteName,
             ["url"] = siteUrl,
-            ["logo"] = $"{siteUrl}/images/icons/bit-icon-512.png"
+            ["logo"] =
+                //#if (multitenant == true)
+                TenantProfile?.GetLogoUrl(AbsoluteServerAddress) ??
+                //#endif
+                $"{siteUrl}/images/icons/bit-icon-512.png"
         };
 
         var webSite = new JsonObject
         {
             ["@type"] = "WebSite",
             ["@id"] = $"{siteUrl}/#website",
-            ["name"] = "Boilerplate",
+            ["name"] = siteName,
             ["url"] = CanonicalUrl,
             ["publisher"] = new JsonObject { ["@id"] = $"{siteUrl}/#organization" }
         };

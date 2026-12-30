@@ -337,10 +337,10 @@
     <value>هر چیزی که می‌بینید همین حالا کار می‌کند؛ روی وب، اندروید، iOS، ویندوز، مک و لینوکس. آن را از آنِ خود کنید و منتشر کنید.</value>
   </data>
     <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>Boilerplate، روی وب، Android، iOS، Windows، macOS و Linux، که همه‌چیزش از همین حالا کار می‌کند.</value>
+    <value>وب‌سایت و برنامهٔ {0}.</value>
   </data>
     <data name="HomePageTitle" xml:space="preserve">
-    <value>خانه</value>
+    <value>Boilerplate</value>
   </data>
     <data name="HomePanelTitle" xml:space="preserve">
     <value>اپ شما با همهٔ امکانات شروع می‌شود</value>

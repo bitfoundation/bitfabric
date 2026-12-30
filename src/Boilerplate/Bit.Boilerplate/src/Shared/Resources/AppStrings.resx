@@ -337,7 +337,7 @@
     <value>Everything you see already works, on web, Android, iOS, Windows, macOS and Linux. Make it yours and publish.</value>
   </data>
     <data name="HomePageTitle" xml:space="preserve">
-    <value>Home</value>
+    <value>Boilerplate</value>
   </data>
     <data name="HomePanelTitle" xml:space="preserve">
     <value>Your app starts full featured</value>
@@ -373,7 +373,7 @@
       <value>The code, the database and the server are yours from the start, so there is nothing to export.</value>
     </data>
     <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>Boilerplate, on web, Android, iOS, Windows, macOS and Linux, with everything already working.</value>
+    <value>The website and app of {0}.</value>
   </data>
     <data name="Or" xml:space="preserve">
     <value>or</value>

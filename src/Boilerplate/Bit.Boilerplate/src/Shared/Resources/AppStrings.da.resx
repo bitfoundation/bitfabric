@@ -337,7 +337,7 @@
     <value>Alt, hvad du ser, virker allerede på web, Android, iOS, Windows, macOS og Linux. Gør det til dit eget, og udgiv det.</value>
   </data>
   <data name="HomePageTitle" xml:space="preserve">
-    <value>Forside</value>
+    <value>Boilerplate</value>
   </data>
   <data name="HomePanelTitle" xml:space="preserve">
     <value>Din app starter fuldt udstyret</value>
@@ -373,7 +373,7 @@
       <value>Koden, databasen og serveren er dine fra starten, så der er intet at eksportere.</value>
     </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>Boilerplate, på web, Android, iOS, Windows, macOS og Linux, hvor alt allerede virker.</value>
+    <value>Hjemmesiden og appen fra {0}.</value>
   </data>
   <data name="Or" xml:space="preserve">
     <value>eller</value>

@@ -154,7 +154,7 @@ public static class BlazorPagesFacts
                 <meta name="robots" content="noindex" />
             }
             <meta property="og:type" content="@OpenGraphType" />
-            <meta property="og:site_name" content="Boilerplate" />
+            <meta property="og:site_name" content="@SiteName" />
             <meta property="og:title" content="@(PageTitle ?? Title)" />
             <meta property="og:description" content="@MetaDescription" />
             <meta property="og:image" content="@ShareImageUrl" />

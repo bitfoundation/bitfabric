@@ -337,7 +337,7 @@
     <value>Alles, was Sie hier sehen, funktioniert bereits - im Web, auf Android, iOS, Windows, macOS und Linux. Machen Sie es zu Ihrem und veröffentlichen Sie es.</value>
   </data>
   <data name="HomePageTitle" xml:space="preserve">
-    <value>Startseite</value>
+    <value>Boilerplate</value>
   </data>
   <data name="HomePanelTitle" xml:space="preserve">
     <value>Ihre App startet voll ausgestattet</value>
@@ -373,7 +373,7 @@
       <value>Code, Datenbank und Server gehören Ihnen von Anfang an – es gibt nichts zu exportieren.</value>
     </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>Boilerplate – im Web, auf Android, iOS, Windows, macOS und Linux, und alles funktioniert bereits.</value>
+    <value>Die Website und App von {0}.</value>
   </data>
   <data name="Or" xml:space="preserve">
     <value>oder</value>

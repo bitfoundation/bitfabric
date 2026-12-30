@@ -44,7 +44,7 @@ public partial class TenantController : AppControllerBase, ITenantController
         var tenantId = TenantProvider.GetCurrentTenantId();
 
         var profile = await DbContext.Tenants.Where(t => t.Id == tenantId)
-            .Select(t => new TenantProfileDto { Id = t.Id, LogoId = t.LogoId, AccentColor = t.AccentColor })
+            .Select(t => new TenantProfileDto { Id = t.Id, DisplayName = string.IsNullOrWhiteSpace(t.Title) ? t.Name : t.Title, LogoId = t.LogoId, AccentColor = t.AccentColor })
             .FirstOrDefaultAsync(cancellationToken) ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.TenantCouldNotBeFound)]);
 
         profile.FeatureSwitches = AppSettings.FeatureSwitches;
