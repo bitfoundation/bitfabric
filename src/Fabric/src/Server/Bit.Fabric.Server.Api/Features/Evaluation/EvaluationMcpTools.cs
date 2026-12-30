@@ -28,7 +28,7 @@ public class EvaluationMcpTools(IConfiguration configuration)
     /// How many calls of either tool one caller gets an hour. EvaluationMcp:CallsPerHour raises it on a machine whose own
     /// readers all call from one address, as a cold read of a local run does.
     /// </summary>
-    public const int CallsPerHour = 10;
+    public const int CallsPerHour = 30;
 
     /// <summary>How many calls every caller gets together a day: the ceiling of what this server pays for them (EvaluationMcp:CallsPerDay).</summary>
     public const int CallsPerDay = 300;

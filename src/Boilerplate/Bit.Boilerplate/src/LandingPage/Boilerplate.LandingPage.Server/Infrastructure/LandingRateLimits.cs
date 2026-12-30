@@ -7,13 +7,13 @@ public static class LandingRateLimits
     public const string Chat = "chat";
 
     /// <summary>
-    /// What one address may send the waitlist in ten minutes, through its endpoints and on Blazor Server, where the form
+    /// What one address may send the waitlist a minute, through its endpoints and on Blazor Server, where the form
     /// calls the service itself, together (See LandingWaitlistLimiter).
     /// </summary>
     public static SlidingWindowRateLimiterOptions WaitlistAllowance => new()
     {
         PermitLimit = 5,
-        Window = TimeSpan.FromMinutes(10),
+        Window = TimeSpan.FromMinutes(1),
         SegmentsPerWindow = 5,
         QueueLimit = 0
     };

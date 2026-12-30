@@ -153,7 +153,7 @@
     <value>Bron niet gevonden</value>
   </data>
   <data name="TooManyRequestsException" xml:space="preserve">
-    <value>Te veel verzoeken</value>
+    <value>Te veel verzoeken. Wacht een minuut en probeer het opnieuw.</value>
   </data>
   <data name="TransientException" xml:space="preserve">
     <value>Kan geen verbinding maken met de server.</value>
