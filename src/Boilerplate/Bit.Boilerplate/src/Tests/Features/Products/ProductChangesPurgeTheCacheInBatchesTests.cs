@@ -107,6 +107,12 @@ public class ProductChangesPurgeTheCacheInBatchesTests
         category.Name += " 2";
         await categories.Update(category, cancellationToken);
         await AssertPurgedByTheNextRun("A new name of its category");
+
+        category = await categories.Get(product.CategoryId, cancellationToken);
+        category.Color = category.Color is "#123456" ? "#654321" : "#123456";
+        await categories.Update(category, cancellationToken);
+        Assert.AreSequenceEqual(ProductCache.CreateTags([]).Order(StringComparer.Ordinal), (await PendingTags(server)).Order(StringComparer.Ordinal), "A new color of its category purges the product's page, which doesn't show it, or not what lists the category.");
+        await RunJob(server);
         //#endif
         //#if (module == "Sales")
 

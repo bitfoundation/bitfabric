@@ -68,6 +68,73 @@ public class TheStoresListsTests
         await Assert.ThrowsExactlyAsync<ResourceNotFoundException>(() => store.Get(first + 3, cancellationToken));
         Assert.DoesNotContain(product => product.CategoryName == name, await store.GetSiblings(first + 3, cancellationToken), "A product that isn't published tells what its category is.");
     }
+
+    // DoNotParallelize: other tests compare the whole store with what the api answers, which more than a page of products breaks.
+    [TestMethod, DoNotParallelize]
+    public async Task TheStoresLists_Should_GiveAPageOfProducts_WithTheirPicturesInOrder()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        var name = $"Pages {Guid.NewGuid():N}"[..20];
+        var first = Random.Shared.Next(1_000_000, int.MaxValue - 200);
+        Category category = new()
+        {
+            Id = Guid.NewGuid(),
+            Name = name,
+            //#if (multitenant == true)
+            TenantId = TenantConfiguration.FallbackTenantId
+            //#endif
+        };
+
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+            await dbContext.Products.AddRangeAsync(Enumerable.Range(0, 102).Select(number => new Product
+            {
+                Id = Guid.NewGuid(),
+                ShortId = first + number,
+                Name = $"{name} {number}",
+                Price = 20,
+                IsPublished = true,
+                Category = category,
+                // The ids run against the order.
+                Images = number is not 1 ? [] : [.. Enumerable.Range(0, 3).Select(order => new ProductImage
+                {
+                    Id = new Guid($"{9 - order}{Guid.NewGuid().ToString()[1..]}"),
+                    Order = order,
+                    AltText = $"Picture {order}",
+                    //#if (multitenant == true)
+                    TenantId = TenantConfiguration.FallbackTenantId
+                    //#endif
+                })],
+                //#if (multitenant == true)
+                TenantId = TenantConfiguration.FallbackTenantId
+                //#endif
+            }), cancellationToken);
+
+            await dbContext.SaveChangesAsync(cancellationToken);
+        }
+
+        await using var visitor = server.CreateAppClient();
+        var store = visitor.GetController<IProductViewController>();
+
+        try
+        {
+            Assert.HasCount(100, await store.GetSiblings(first, cancellationToken));
+
+            var product = (await store.WithQuery(new ODataQuery { Top = 1, Expand = nameof(ProductDto.Images) }).GetSiblings(first, cancellationToken)).Single();
+            Assert.AreSequenceEqual(["Picture 0", "Picture 1", "Picture 2"], product.Images.Select(image => image.AltText));
+        }
+        finally
+        {
+            await using var scope = server.ApiApp.Services.CreateAsyncScope();
+            await scope.ServiceProvider.GetRequiredService<AppDbContext>().Products.IgnoreQueryFilters().Where(product => product.CategoryId == category.Id).ExecuteDeleteAsync(CancellationToken.None);
+        }
+    }
     //#if (database == "PostgreSQL" || database == "SqlServer")
 
     /// <summary>The assistant searches with a sentence, which no product's name holds as a whole.</summary>

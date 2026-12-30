@@ -254,7 +254,7 @@ public static partial class WebApplicationExtensions
                 // A catalogue larger than this needs the document split into /products-1.xml, /products-2.xml, ...
                 // listed in sitemap_index.xml; until then the tail is not advertised, and the warning below says so.
                 var maxProducts = 50_000 / (CultureInfoManager.InvariantGlobalization ? 1 : CultureInfoManager.SupportedCultures.Length);
-                const int pageSize = 100; // ProductViewController.Get's EnableQuery(PageSize), and the largest $top EnableQueryFeatures(maxTopValue) accepts.
+                const int pageSize = 100; // The largest $top EnableQueryFeatures(maxTopValue) accepts.
 
                 List<string> pagedProductsUrls = [];
 

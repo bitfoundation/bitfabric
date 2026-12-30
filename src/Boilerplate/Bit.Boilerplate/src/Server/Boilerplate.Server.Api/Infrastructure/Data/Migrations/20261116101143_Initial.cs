@@ -2148,9 +2148,19 @@ public partial class _20261116101143_Initial : Migration
             unique: true);
 
         migrationBuilder.CreateIndex(
-            name: "IX_Products_TenantId_CategoryId",
+            name: "IX_Products_CategoryPictures",
             table: "Products",
-            columns: new[] { "TenantId", "CategoryId" });
+            columns: new[] { "TenantId", "CategoryId", "IsPublished", "IsFeatured", "CreatedOn" });
+
+        migrationBuilder.CreateIndex(
+            name: "IX_Products_TenantId_IsPublished_CreatedOn",
+            table: "Products",
+            columns: new[] { "TenantId", "IsPublished", "CreatedOn" });
+
+        migrationBuilder.CreateIndex(
+            name: "IX_Products_TenantId_IsPublished_IsFeatured_CreatedOn",
+            table: "Products",
+            columns: new[] { "TenantId", "IsPublished", "IsFeatured", "CreatedOn" });
 
         migrationBuilder.CreateIndex(
             name: "IX_Products_TenantId_Name",

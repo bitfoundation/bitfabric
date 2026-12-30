@@ -71,8 +71,12 @@ public partial class CategoryController : AppControllerBase, ICategoryController
 
         await Validate(entityToUpdate, cancellationToken);
 
-        // A product's page shows the name of its category.
-        await DbContext.PurgeProductCacheOnceSaved(await DbContext.Products.Where(p => p.CategoryId == entityToUpdate.Id).Select(p => p.ShortId).ToArrayAsync(cancellationToken), cancellationToken);
+        // A product's page shows the name of its category, and nothing else of it.
+        int[] renamedProducts = DbContext.Entry(entityToUpdate).Property(c => c.Name).IsModified
+            ? await DbContext.Products.Where(p => p.CategoryId == entityToUpdate.Id).Select(p => p.ShortId).ToArrayAsync(cancellationToken)
+            : [];
+
+        await DbContext.PurgeProductCacheOnceSaved(renamedProducts, cancellationToken);
 
         await DbContext.SaveChangesAsync(cancellationToken);
 
