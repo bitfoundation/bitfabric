@@ -397,13 +397,13 @@
         <value>Fall</value>
     </data>
     <data name="NotAuthorizedCaseNoTenant" xml:space="preserve">
-        <value>Välj en tenant</value>
+        <value>Välj ett företag</value>
     </data>
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
-        <value>Ingen tenant alls</value>
+        <value>Inget företag alls</value>
     </data>
     <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
-        <value>Inaktiverad i den enda tenanten</value>
+        <value>Inaktiverad i det enda företaget</value>
     </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>En enhet för mycket</value>
@@ -1369,16 +1369,16 @@ Mer i [dina inställningar](/settings).</value>
         <value>Ja, tills paketet lämnar oss. Skicka oss den **nya adressen** så ändrar vi den i dag.</value>
     </data>
     <data name="AppAllTenantsTitle" xml:space="preserve">
-        <value>Alla tenants</value>
+        <value>Alla företag</value>
     </data>
     <data name="AppAllTenantsDescription" xml:space="preserve">
-        <value>Appens sida med alla tenants, för globala administratörer.</value>
+        <value>Appens sida med alla företag, för globala administratörer.</value>
     </data>
     <data name="AppMyTenantsTitle" xml:space="preserve">
-        <value>Mina tenants</value>
+        <value>Mina företag</value>
     </data>
     <data name="AppMyTenantsDescription" xml:space="preserve">
-        <value>Appens sida med de tenants som användaren tillhör eller har bjudits in till.</value>
+        <value>Appens sida med de företag som användaren tillhör eller har bjudits in till.</value>
     </data>
     <data name="MyTenantsEveryKind" xml:space="preserve">
         <value>Av varje sort</value>
@@ -1474,10 +1474,10 @@ Mer i [dina inställningar](/settings).</value>
         <value>Bara en inbjudan</value>
     </data>
     <data name="NotAuthorizedCaseManyTenants" xml:space="preserve">
-        <value>Många tenants</value>
+        <value>Många företag</value>
     </data>
     <data name="NotAuthorizedCaseOtherTenant" xml:space="preserve">
-        <value>Ingen åtkomst i den här tenanten</value>
+        <value>Ingen åtkomst i det här företaget</value>
     </data>
     <data name="NotAuthorizedCasePrivilegeTwo" xml:space="preserve">
         <value>Två enheter för mycket</value>

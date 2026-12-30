@@ -119,25 +119,25 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
   <data name="ManageAllTenantsPageTitle" xml:space="preserve">
-    <value>Manage all tenants</value>
+    <value>Manage all businesses</value>
   </data>
   <data name="ManageMyTenantsPageTitle" xml:space="preserve">
-    <value>Manage my tenants</value>
+    <value>Manage my businesses</value>
   </data>
   <data name="CreateNewTenant" xml:space="preserve">
-    <value>Create new tenant</value>
+    <value>Create new business</value>
   </data>
   <data name="AddTenant" xml:space="preserve">
-    <value>Add tenant</value>
+    <value>Add business</value>
   </data>
   <data name="EditTenant" xml:space="preserve">
-    <value>Edit tenant</value>
+    <value>Edit business</value>
   </data>
   <data name="LeaveTenant" xml:space="preserve">
-    <value>Leave tenant</value>
+    <value>Leave business</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>Are you sure you want to leave the {0} tenant?</value>
+    <value>Are you sure you want to leave {0}?</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>Deactivate</value>
@@ -158,25 +158,25 @@
     <value>Appoint another admin first, as there must always be at least one active admin.</value>
   </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
-    <value>This user is already a member of the tenant.</value>
+    <value>This user is already a member of the business.</value>
   </data>
   <data name="DuplicateTenantName" xml:space="preserve">
-    <value>The tenant name '{0}' is already taken.</value>
+    <value>The business name '{0}' is already taken.</value>
   </data>
   <data name="ReservedTenantName" xml:space="preserve">
-    <value>The tenant name '{0}' is reserved and cannot be used.</value>
+    <value>The business name '{0}' is reserved and cannot be used.</value>
   </data>
   <data name="TenantCouldNotBeFound" xml:space="preserve">
-    <value>Tenant could not be found.</value>
+    <value>Business could not be found.</value>
   </data>
   <data name="TenantNameRegexPatternError" xml:space="preserve">
-    <value>{0} must be a valid sub domain name consisting of lowercase letters, digits and hyphens (e.g. my-tenant).</value>
+    <value>{0} must be a valid sub domain name consisting of lowercase letters, digits and hyphens (e.g. my-business).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>Enter tenant name</value>
+    <value>Enter business name</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>Enter tenant title</value>
+    <value>Enter business title</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
     <value>e.g. myapp.com</value>
@@ -191,13 +191,13 @@
     <value>The domain '{0}' is reserved and cannot be used.</value>
   </data>
   <data name="TenantDomainRecordNotFound" xml:space="preserve">
-    <value>No TXT record at {0} holds this tenant's value yet. DNS changes can take a few minutes to spread, so try again shortly.</value>
+    <value>No TXT record at {0} holds this business's value yet. DNS changes can take a few minutes to spread, so try again shortly.</value>
   </data>
   <data name="TenantDomainVerified" xml:space="preserve">
     <value>Verified</value>
   </data>
   <data name="TenantDomainAddTxtRecord" xml:space="preserve">
-    <value>To prove {0} is yours, add this TXT record to its DNS, then verify it. Until then, the domain doesn't open this tenant.</value>
+    <value>To prove {0} is yours, add this TXT record to its DNS, then verify it. Until then, the domain doesn't open this business.</value>
   </data>
   <data name="TenantDomainRecordName" xml:space="preserve">
     <value>TXT record name</value>
@@ -209,22 +209,22 @@
     <value>Verify</value>
   </data>
   <data name="TenantDomainVerifiedMessage" xml:space="preserve">
-    <value>{0} now opens this tenant.</value>
+    <value>{0} now opens this business.</value>
   </data>
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0} (not verified)</value>
   </data>
   <data name="TenantDomainRecordMissing" xml:space="preserve">
-    <value>The TXT record of {0} is gone. Add it again and verify it, or {0} stops opening this tenant on {1}.</value>
+    <value>The TXT record of {0} is gone. Add it again and verify it, or {0} stops opening this business on {1}.</value>
   </data>
   <data name="TenantDomainLimitTitle" xml:space="preserve">
     <value>Before your app goes live, limit who can have a domain of their own</value>
   </data>
   <data name="TenantDomainLimitMessage" xml:space="preserve">
-    <value>A tenant's name makes a sub-domain of your own domain, which stays in your hands. Your customer controls a custom domain, and the sign-in and password reset links your app emails to people open there. So limit it in your project, for example to customers on your paid plan. This project leaves that decision to you, because it depends on your business.</value>
+    <value>A business's name makes a sub-domain of your own domain, which stays in your hands. Your customer controls a custom domain, and the sign-in and password reset links your app emails to people open there. So limit it in your project, for example to customers on your paid plan. This project leaves that decision to you, because it depends on how you sell.</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} has invited you to join {1}. Open {2} and sign in to be in that tenant.</value>
+    <value>{0} has invited you to join {1}. Open {2} and sign in to be in that business.</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>Switch</value>
@@ -245,7 +245,7 @@
     <value>Decline the invitation to {0}? This can't be undone - you'll need a new invitation to join.</value>
   </data>
   <data name="MaxTenantsReached" xml:space="preserve">
-    <value>You're already the admin of {0} tenants, which is as many as you can have.</value>
+    <value>You're already the admin of {0} businesses, which is as many as you can have.</value>
   </data>
   <data name="TenantLogo" xml:space="preserve">
     <value>Logo</value>
@@ -263,10 +263,10 @@
     <value>Use the default color</value>
   </data>
   <data name="DisabledInTenant" xml:space="preserve">
-    <value>Disabled in this tenant</value>
+    <value>Disabled in this business</value>
   </data>
   <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
-    <value>Are you sure you want to disable {0} in this tenant? They are signed out of it now and can't open it until they are enabled again. Their other tenants aren't affected.</value>
+    <value>Are you sure you want to disable {0} in this business? They are signed out of it now and can't open it until they are enabled again. Their other businesses aren't affected.</value>
   </data>
   <data name="TenantAccessDisabled" xml:space="preserve">
     <value>Your access is disabled</value>
@@ -275,37 +275,37 @@
     <value>Your access to {0} is disabled. Ask one of its admins to enable it again.</value>
   </data>
   <data name="SelectATenant" xml:space="preserve">
-    <value>Select a tenant</value>
+    <value>Select a business</value>
   </data>
   <data name="YourTenants" xml:space="preserve">
-    <value>Your tenants</value>
+    <value>Your businesses</value>
   </data>
   <data name="SearchTenants" xml:space="preserve">
-    <value>Search tenants</value>
+    <value>Search businesses</value>
   </data>
   <data name="NoTenantHasThisName" xml:space="preserve">
-    <value>No tenant has this name.</value>
+    <value>No business has this name.</value>
   </data>
   <data name="NotAuthorizedInvitedTitle" xml:space="preserve">
     <value>Accept your invitation</value>
   </data>
   <data name="NotAuthorizedNoTenantTitle" xml:space="preserve">
-    <value>You aren't in a tenant yet</value>
+    <value>You aren't in a business yet</value>
   </data>
   <data name="NotAuthorizedOtherTenantTitle" xml:space="preserve">
     <value>You don't have access to this page in {0}</value>
   </data>
   <data name="NotAuthorizedInvitedMessage" xml:space="preserve">
-    <value>This page shows one tenant's data. Accept the invitation and it opens right here.</value>
+    <value>This page shows one business's data. Accept the invitation and it opens right here.</value>
   </data>
   <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
-    <value>This page shows one tenant's data. Pick yours and it opens right here.</value>
+    <value>This page shows one business's data. Pick yours and it opens right here.</value>
   </data>
   <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
-    <value>This page shows one tenant's data. Create a tenant, or ask yours to invite you, then come back.</value>
+    <value>This page shows one business's data. Create a business, or ask yours to invite you, then come back.</value>
   </data>
   <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
-    <value>One of its admins can give it to you. If you have access in another tenant, switch to it here.</value>
+    <value>One of its admins can give it to you. If you have access in another business, switch to it here.</value>
   </data>
   <data name="OneUserGroupInTenant" xml:space="preserve">
     <value>1 user group in {0}</value>
@@ -320,10 +320,10 @@
     <value>{0} users in {1}</value>
   </data>
   <data name="OneUserInAllTenants" xml:space="preserve">
-    <value>1 user in all tenants</value>
+    <value>1 user in all businesses</value>
   </data>
   <data name="UsersCountInAllTenants" xml:space="preserve">
-    <value>{0} users in all tenants</value>
+    <value>{0} users in all businesses</value>
   </data>
   <data name="InTenant" xml:space="preserve">
     <value>In {0}.</value>
@@ -353,7 +353,7 @@
     <value>Saved.</value>
   </data>
   <data name="TenantBrandCardTitle" xml:space="preserve">
-    <value>Each tenant can have its own brand</value>
+    <value>Each business can have its own brand</value>
   </data>
   <data name="TenantBrandCardText" xml:space="preserve">
     <value>Its own logo, color, assistant's name and domain, and only the features it needs. Create it first, then press Edit on it.</value>
@@ -383,9 +383,9 @@
     <value>Change address</value>
   </data>
   <data name="TenantNameChangeMessage" xml:space="preserve">
-    <value>The name {0} stops opening this tenant as soon as you save. Links already sent with it stop working, and another tenant can take it.</value>
+    <value>The name {0} stops opening this business as soon as you save. Links already sent with it stop working, and another business can take it.</value>
   </data>
   <data name="TenantDomainChangeMessage" xml:space="preserve">
-    <value>{0} stops opening this tenant as soon as you save. A new domain opens it only after it is verified.</value>
+    <value>{0} stops opening this business as soon as you save. A new domain opens it only after it is verified.</value>
   </data>
 </root>

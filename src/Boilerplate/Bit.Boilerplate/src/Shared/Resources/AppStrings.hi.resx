@@ -657,28 +657,28 @@
   <!--#endif -->
   <!--#if (multitenant == true) -->
     <data name="Tenant" xml:space="preserve">
-    <value>टेनेंट</value>
+    <value>कंपनी</value>
   </data>
     <data name="ManageAllTenants" xml:space="preserve">
-    <value>सभी टेनेंट्स प्रबंधित करें</value>
+    <value>सभी कंपनियाँ प्रबंधित करें</value>
   </data>
     <data name="ManageMyTenants" xml:space="preserve">
-    <value>मेरे टेनेंट्स प्रबंधित करें</value>
+    <value>मेरी कंपनियाँ प्रबंधित करें</value>
   </data>
     <data name="SwitchTenant" xml:space="preserve">
-    <value>टेनेंट बदलें</value>
+    <value>कंपनी बदलें</value>
   </data>
     <data name="Domain" xml:space="preserve">
     <value>डोमेन</value>
   </data>
     <data name="SelectTenantMessage" xml:space="preserve">
-    <value>आपने अभी तक कोई टेनेंट नहीं चुना है। शुरू करने के लिए अपने किसी टेनेंट पर स्विच करें या एक नया टेनेंट बनाएं।</value>
+    <value>आपने अभी तक कोई कंपनी नहीं चुनी है। शुरू करने के लिए अपनी किसी कंपनी पर स्विच करें या एक नई कंपनी बनाएं।</value>
   </data>
     <data name="PendingInvitation" xml:space="preserve">
     <value>लंबित आमंत्रण</value>
   </data>
     <data name="CurrentTenant" xml:space="preserve">
-    <value>वर्तमान टेनेंट</value>
+    <value>वर्तमान कंपनी</value>
   </data>
   <!--#endif-->
     <data name="TimeZone" xml:space="preserve">
@@ -1114,34 +1114,34 @@
   </data>
     <!--#if (multitenant == true) -->
   <data name="FeatureTenantManage" xml:space="preserve">
-    <value>टेनेंट प्रबंधित करें</value>
+    <value>कंपनी प्रबंधित करें</value>
   </data>
   <data name="FeatureTenantManageDescription" xml:space="preserve">
-    <value>मौजूदा टेनेंट का विवरण बदलें। इसमें लोगों को उसमें आमंत्रित करना भी शामिल है।</value>
+    <value>मौजूदा कंपनी का विवरण बदलें। इसमें लोगों को उसमें आमंत्रित करना भी शामिल है।</value>
   </data>
   <data name="FeatureTenantManageGlobal" xml:space="preserve">
-    <value>सभी टेनेंट्स प्रबंधित करें</value>
+    <value>सभी कंपनियाँ प्रबंधित करें</value>
   </data>
   <data name="FeatureTenantManageGlobalDescription" xml:space="preserve">
-    <value>ऐप के सभी टेनेंट्स देखें, उन्हें चालू या बंद करें, और उनमें से किसी में भी काम करें। ग्लोबल एडमिन के लिए।</value>
+    <value>ऐप की सभी कंपनियाँ देखें, उन्हें चालू या बंद करें, और उनमें से किसी में भी काम करें। ग्लोबल एडमिन के लिए।</value>
   </data>
   <data name="FeatureUsersManageGlobal" xml:space="preserve">
-    <value>सभी टेनेंट्स के उपयोगकर्ता प्रबंधित करें</value>
+    <value>सभी कंपनियों के उपयोगकर्ता प्रबंधित करें</value>
   </data>
   <data name="FeatureUsersManageGlobalDescription" xml:space="preserve">
-    <value>सभी टेनेंट्स के उपयोगकर्ताओं को एक साथ देखें और प्रबंधित करें। किसी को हटाने से उसका पूरा खाता मिट जाता है। ग्लोबल एडमिन के लिए।</value>
+    <value>सभी कंपनियों के उपयोगकर्ताओं को एक साथ देखें और प्रबंधित करें। किसी को हटाने से उसका पूरा खाता मिट जाता है। ग्लोबल एडमिन के लिए।</value>
   </data>
   <data name="FeatureTenantInvite" xml:space="preserve">
-    <value>लोगों को टेनेंट में आमंत्रित करें</value>
+    <value>लोगों को कंपनी में आमंत्रित करें</value>
   </data>
   <data name="FeatureTenantInviteDescription" xml:space="preserve">
-    <value>किसी को ईमेल या फ़ोन नंबर से मौजूदा टेनेंट में शामिल होने के लिए आमंत्रित करें।</value>
+    <value>किसी को ईमेल या फ़ोन नंबर से मौजूदा कंपनी में शामिल होने के लिए आमंत्रित करें।</value>
   </data>
   <data name="MaxTenants" xml:space="preserve">
-    <value>उपयोगकर्ता द्वारा बनाए जा सकने वाले टेनेंट्स</value>
+    <value>उपयोगकर्ता द्वारा बनाई जा सकने वाली कंपनियाँ</value>
   </data>
   <data name="MaxTenantsDescription" xml:space="preserve">
-    <value>कोई उपयोगकर्ता कितने टेनेंट्स का एडमिन हो सकता है। यह सीमा पूरी होने पर नया टेनेंट बनाना अस्वीकार कर दिया जाता है। इसे केवल ग्लोबल एडमिन सेट करते हैं।</value>
+    <value>कोई उपयोगकर्ता कितनी कंपनियों का एडमिन हो सकता है। यह सीमा पूरी होने पर नई कंपनी बनाना अस्वीकार कर दिया जाता है। इसे केवल ग्लोबल एडमिन सेट करते हैं।</value>
   </data>
     <!--#endif -->
     <!--#if (notification == true || signalR == true) -->
@@ -1552,10 +1552,10 @@
   </data>
     <!--#if (multitenant == true) -->
   <data name="AppSettingMaxTenantsCount" xml:space="preserve">
-    <value>एक उपयोगकर्ता कितने टेनेंट बना सकता है</value>
+    <value>एक उपयोगकर्ता कितनी कंपनियाँ बना सकता है</value>
   </data>
   <data name="AppSettingMaxTenantsCountDescription" xml:space="preserve">
-    <value>एक उपयोगकर्ता कितने टेनेंट्स का एडमिन हो सकता है। उपयोगकर्ता समूह या उपयोगकर्ता का कोटा इस पर भारी पड़ता है।</value>
+    <value>एक उपयोगकर्ता कितनी कंपनियों का एडमिन हो सकता है। उपयोगकर्ता समूह या उपयोगकर्ता का कोटा इस पर भारी पड़ता है।</value>
   </data>
     <!--#endif -->
     <!--#if (signalR == true) -->
@@ -1771,7 +1771,7 @@
     <value>क्या बिकता है, कब और किसे</value>
   </data>
     <data name="NavMenuCompany" xml:space="preserve">
-    <value>कंपनी</value>
+    <value>हमारे बारे में</value>
   </data>
     <data name="NavMenuCompanyLine" xml:space="preserve">
     <value>ऐप के बारे में, और उसकी शर्तें</value>
@@ -1810,7 +1810,7 @@
     <!--#endif -->
     <!--#if (multitenant == true) -->
     <data name="NavMenuManageAllTenantsLine" xml:space="preserve">
-    <value>ऐप के सभी टेनेंट्स</value>
+    <value>ऐप की सभी कंपनियाँ</value>
   </data>
     <!--#endif -->
     <data name="ComingSoonOnItsWay" xml:space="preserve">
@@ -1830,7 +1830,7 @@
   </data>
     <!--#if (multitenant == true) -->
     <data name="ComingSoonHasTenants" xml:space="preserve">
-    <value>टेनेंट्स, हर एक के अपने लोग और डेटा</value>
+    <value>कंपनियाँ, हर एक के अपने लोग और डेटा</value>
   </data>
     <!--#endif -->
     <data name="ComingSoonHasAppSettings" xml:space="preserve">

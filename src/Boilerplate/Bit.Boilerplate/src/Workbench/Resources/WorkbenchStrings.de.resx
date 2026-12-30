@@ -397,13 +397,13 @@
         <value>Fall</value>
     </data>
     <data name="NotAuthorizedCaseNoTenant" xml:space="preserve">
-        <value>Mandant auswählen</value>
+        <value>Unternehmen auswählen</value>
     </data>
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
-        <value>Gar kein Mandant</value>
+        <value>Gar kein Unternehmen</value>
     </data>
     <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
-        <value>Im einzigen Mandanten deaktiviert</value>
+        <value>Im einzigen Unternehmen deaktiviert</value>
     </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>Ein Gerät zu viel</value>
@@ -1369,16 +1369,16 @@ Mehr in [Ihren Einstellungen](/settings).</value>
         <value>Ja, solange das Paket noch bei uns ist. Senden Sie uns die **neue Adresse**, und wir ändern sie heute.</value>
     </data>
     <data name="AppAllTenantsTitle" xml:space="preserve">
-        <value>Alle Mandanten</value>
+        <value>Alle Unternehmen</value>
     </data>
     <data name="AppAllTenantsDescription" xml:space="preserve">
-        <value>Die Seite der App mit allen Mandanten, für globale Administratoren.</value>
+        <value>Die Seite der App mit allen Unternehmen, für globale Administratoren.</value>
     </data>
     <data name="AppMyTenantsTitle" xml:space="preserve">
-        <value>Meine Mandanten</value>
+        <value>Meine Unternehmen</value>
     </data>
     <data name="AppMyTenantsDescription" xml:space="preserve">
-        <value>Die Seite der App mit den Mandanten, zu denen der Benutzer gehört oder eingeladen wurde.</value>
+        <value>Die Seite der App mit den Unternehmen, zu denen der Benutzer gehört oder eingeladen wurde.</value>
     </data>
     <data name="MyTenantsEveryKind" xml:space="preserve">
         <value>Von jeder Art</value>
@@ -1474,10 +1474,10 @@ Mehr in [Ihren Einstellungen](/settings).</value>
         <value>Nur eine Einladung</value>
     </data>
     <data name="NotAuthorizedCaseManyTenants" xml:space="preserve">
-        <value>Viele Mandanten</value>
+        <value>Viele Unternehmen</value>
     </data>
     <data name="NotAuthorizedCaseOtherTenant" xml:space="preserve">
-        <value>Kein Zugriff in diesem Mandanten</value>
+        <value>Kein Zugriff in diesem Unternehmen</value>
     </data>
     <data name="NotAuthorizedCasePrivilegeTwo" xml:space="preserve">
         <value>Zwei Geräte zu viel</value>

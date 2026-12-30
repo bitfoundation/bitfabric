@@ -119,31 +119,31 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ManageAllTenantsPageTitle" xml:space="preserve">
-    <value>Hantera alla tenants</value>
+    <value>Hantera alla företag</value>
   </data>
   <data name="ManageMyTenantsPageTitle" xml:space="preserve">
-    <value>Hantera mina tenants</value>
+    <value>Hantera mina företag</value>
   </data>
   <data name="CreateNewTenant" xml:space="preserve">
-    <value>Skapa ny tenant</value>
+    <value>Skapa nytt företag</value>
   </data>
   <data name="AddTenant" xml:space="preserve">
-    <value>Lägg till tenant</value>
+    <value>Lägg till företag</value>
   </data>
   <data name="EditTenant" xml:space="preserve">
-    <value>Redigera tenant</value>
+    <value>Redigera företag</value>
   </data>
   <data name="LeaveTenant" xml:space="preserve">
-    <value>Lämna tenant</value>
+    <value>Lämna företag</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>Är du säker på att du vill lämna tenanten {0}?</value>
+    <value>Är du säker på att du vill lämna företaget {0}?</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>Inaktivera</value>
   </data>
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
-    <value>Är du säker på att du vill inaktivera {0}? Alla i den loggas ut nu, och ingen kan öppna den förrän den är aktiv igen.</value>
+    <value>Är du säker på att du vill inaktivera {0}? Alla i företaget loggas ut nu, och ingen kan öppna det förrän det är aktivt igen.</value>
   </data>
   <data name="InviteUserToTenant" xml:space="preserve">
     <value>Bjud in användare till {0}</value>
@@ -158,25 +158,25 @@
     <value>Utse först en annan administratör, eftersom det alltid måste finnas minst en aktiv administratör.</value>
   </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
-    <value>Den här användaren är redan medlem i tenanten.</value>
+    <value>Den här användaren är redan medlem i företaget.</value>
   </data>
   <data name="DuplicateTenantName" xml:space="preserve">
-    <value>Tenantnamnet '{0}' är redan upptaget.</value>
+    <value>Företagsnamnet '{0}' är redan upptaget.</value>
   </data>
   <data name="ReservedTenantName" xml:space="preserve">
-    <value>Tenantnamnet '{0}' är reserverat och kan inte användas.</value>
+    <value>Företagsnamnet '{0}' är reserverat och kan inte användas.</value>
   </data>
   <data name="TenantCouldNotBeFound" xml:space="preserve">
-    <value>Tenanten kunde inte hittas.</value>
+    <value>Företaget kunde inte hittas.</value>
   </data>
   <data name="TenantNameRegexPatternError" xml:space="preserve">
-    <value>{0} måste vara ett giltigt subdomännamn som består av små bokstäver, siffror och bindestreck (t.ex. my-tenant).</value>
+    <value>{0} måste vara ett giltigt subdomännamn som består av små bokstäver, siffror och bindestreck (t.ex. my-business).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>Ange tenantnamn</value>
+    <value>Ange företagsnamn</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>Ange tenanttitel</value>
+    <value>Ange företagstitel</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
     <value>t.ex. myapp.com</value>
@@ -191,13 +191,13 @@
     <value>Domänen '{0}' är reserverad och kan inte användas.</value>
   </data>
   <data name="TenantDomainRecordNotFound" xml:space="preserve">
-    <value>Ingen TXT-post på {0} innehåller ännu den här tenantens värde. DNS-ändringar kan ta några minuter att spridas, så försök igen om en stund.</value>
+    <value>Ingen TXT-post på {0} innehåller ännu det här företagets värde. DNS-ändringar kan ta några minuter att spridas, så försök igen om en stund.</value>
   </data>
   <data name="TenantDomainVerified" xml:space="preserve">
     <value>Verifierad</value>
   </data>
   <data name="TenantDomainAddTxtRecord" xml:space="preserve">
-    <value>För att visa att {0} är ditt lägger du till den här TXT-posten i dess DNS och verifierar den sedan. Tills dess öppnar domänen inte den här tenanten.</value>
+    <value>För att visa att {0} är ditt lägger du till den här TXT-posten i dess DNS och verifierar den sedan. Tills dess öppnar domänen inte det här företaget.</value>
   </data>
   <data name="TenantDomainRecordName" xml:space="preserve">
     <value>TXT-postens namn</value>
@@ -209,22 +209,22 @@
     <value>Verifiera</value>
   </data>
   <data name="TenantDomainVerifiedMessage" xml:space="preserve">
-    <value>{0} öppnar nu den här tenanten.</value>
+    <value>{0} öppnar nu det här företaget.</value>
   </data>
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0} (inte verifierad)</value>
   </data>
   <data name="TenantDomainRecordMissing" xml:space="preserve">
-    <value>TXT-posten för {0} är borta. Lägg till den igen och verifiera den, annars slutar {0} att öppna den här tenanten {1}.</value>
+    <value>TXT-posten för {0} är borta. Lägg till den igen och verifiera den, annars slutar {0} att öppna det här företaget {1}.</value>
   </data>
   <data name="TenantDomainLimitTitle" xml:space="preserve">
     <value>Begränsa vem som kan ha en egen domän innan din app går live</value>
   </data>
   <data name="TenantDomainLimitMessage" xml:space="preserve">
-    <value>En tenants namn ger en underdomän till din egen domän, som du själv styr. En egen domän styrs av din kund, och de länkar för inloggning och återställning av lösenord som din app mejlar till folk öppnas där. Begränsa det därför i ditt projekt, till exempel till kunder med din betalda plan. Det här projektet lämnar beslutet till dig, eftersom det beror på din verksamhet.</value>
+    <value>Ett företags namn ger en underdomän till din egen domän, som du själv styr. En egen domän styrs av din kund, och de länkar för inloggning och återställning av lösenord som din app mejlar till folk öppnas där. Begränsa det därför i ditt projekt, till exempel till kunder med din betalda plan. Det här projektet lämnar beslutet till dig, eftersom det beror på din verksamhet.</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} har bjudit in dig att gå med i {1}. Öppna {2} och logga in för att vara i den tenanten.</value>
+    <value>{0} har bjudit in dig att gå med i {1}. Öppna {2} och logga in för att vara i det företaget.</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>Byt</value>
@@ -245,7 +245,7 @@
     <value>Avböja inbjudan till {0}? Detta kan inte ångras - du behöver en ny inbjudan för att gå med.</value>
   </data>
   <data name="MaxTenantsReached" xml:space="preserve">
-    <value>Du är redan administratör för {0} tenants, vilket är så många du kan ha.</value>
+    <value>Du är redan administratör för {0} företag, vilket är så många du kan ha.</value>
   </data>
   <data name="TenantLogo" xml:space="preserve">
     <value>Logotyp</value>
@@ -263,10 +263,10 @@
     <value>Använd standardfärgen</value>
   </data>
   <data name="DisabledInTenant" xml:space="preserve">
-    <value>Inaktiverad i den här tenanten</value>
+    <value>Inaktiverad i det här företaget</value>
   </data>
   <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
-    <value>Är du säker på att du vill inaktivera {0} i den här tenanten? Användaren loggas ut från den nu och kan inte öppna den förrän hen aktiveras igen. Användarens andra tenants påverkas inte.</value>
+    <value>Är du säker på att du vill inaktivera {0} i det här företaget? Användaren loggas ut från det nu och kan inte öppna det förrän hen aktiveras igen. Användarens andra företag påverkas inte.</value>
   </data>
   <data name="TenantAccessDisabled" xml:space="preserve">
     <value>Din åtkomst är inaktiverad</value>
@@ -275,37 +275,37 @@
     <value>Din åtkomst till {0} är inaktiverad. Be någon av administratörerna där att aktivera den igen.</value>
   </data>
   <data name="SelectATenant" xml:space="preserve">
-    <value>Välj en tenant</value>
+    <value>Välj ett företag</value>
   </data>
   <data name="YourTenants" xml:space="preserve">
-    <value>Dina tenants</value>
+    <value>Dina företag</value>
   </data>
   <data name="SearchTenants" xml:space="preserve">
-    <value>Sök tenants</value>
+    <value>Sök företag</value>
   </data>
   <data name="NoTenantHasThisName" xml:space="preserve">
-    <value>Ingen tenant har det namnet.</value>
+    <value>Inget företag har det namnet.</value>
   </data>
   <data name="NotAuthorizedInvitedTitle" xml:space="preserve">
     <value>Acceptera din inbjudan</value>
   </data>
   <data name="NotAuthorizedNoTenantTitle" xml:space="preserve">
-    <value>Du är inte med i någon tenant än</value>
+    <value>Du är inte med i något företag än</value>
   </data>
   <data name="NotAuthorizedOtherTenantTitle" xml:space="preserve">
     <value>Du har inte åtkomst till den här sidan i {0}</value>
   </data>
   <data name="NotAuthorizedInvitedMessage" xml:space="preserve">
-    <value>Sidan visar en tenants data. Acceptera inbjudan så öppnas den direkt.</value>
+    <value>Sidan visar ett företags data. Acceptera inbjudan så öppnas den direkt.</value>
   </data>
   <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
-    <value>Sidan visar en tenants data. Välj din så öppnas den direkt.</value>
+    <value>Sidan visar ett företags data. Välj ditt så öppnas den direkt.</value>
   </data>
   <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
-    <value>Sidan visar en tenants data. Skapa en tenant, eller be din att bjuda in dig, och kom sedan tillbaka.</value>
+    <value>Sidan visar ett företags data. Skapa ett företag, eller be ditt att bjuda in dig, och kom sedan tillbaka.</value>
   </data>
   <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
-    <value>En av dess administratörer kan ge dig den. Har du åtkomst i en annan tenant, byt till den här.</value>
+    <value>En av dess administratörer kan ge dig den. Har du åtkomst i ett annat företag, byt till det här.</value>
   </data>
   <data name="OneUserGroupInTenant" xml:space="preserve">
     <value>1 användargrupp i {0}</value>
@@ -320,10 +320,10 @@
     <value>{0} användare i {1}</value>
   </data>
   <data name="OneUserInAllTenants" xml:space="preserve">
-    <value>1 användare i alla tenants</value>
+    <value>1 användare i alla företag</value>
   </data>
   <data name="UsersCountInAllTenants" xml:space="preserve">
-    <value>{0} användare i alla tenants</value>
+    <value>{0} användare i alla företag</value>
   </data>
   <data name="InTenant" xml:space="preserve">
     <value>I {0}.</value>
@@ -353,13 +353,13 @@
     <value>Sparat.</value>
   </data>
   <data name="TenantBrandCardTitle" xml:space="preserve">
-    <value>Varje tenant kan ha sitt eget varumärke</value>
+    <value>Varje företag kan ha sitt eget varumärke</value>
   </data>
   <data name="TenantBrandCardText" xml:space="preserve">
-    <value>Egen logotyp, färg, assistentnamn och domän, och bara de funktioner den behöver. Skapa den först och tryck sedan på Redigera på den.</value>
+    <value>Egen logotyp, färg, assistentnamn och domän, och bara de funktioner det behöver. Skapa det först och tryck sedan på Redigera på det.</value>
   </data>
   <data name="TenantBrandCardTextWithoutAssistant" xml:space="preserve">
-    <value>Egen logotyp, färg och domän, och bara de funktioner den behöver. Skapa den först och tryck sedan på Redigera på den.</value>
+    <value>Egen logotyp, färg och domän, och bara de funktioner det behöver. Skapa det först och tryck sedan på Redigera på det.</value>
   </data>
   <data name="TenantLogoHint" xml:space="preserve">
     <value>Visas i stället för appens logotyp. En med genomskinlig bakgrund passar både ljust och mörkt.</value>
@@ -383,9 +383,9 @@
     <value>Ändra adress</value>
   </data>
   <data name="TenantNameChangeMessage" xml:space="preserve">
-    <value>Namnet {0} öppnar inte längre den här tenanten så snart du sparar. Länkar som redan skickats med det slutar fungera, och en annan tenant kan ta det.</value>
+    <value>Namnet {0} öppnar inte längre det här företaget så snart du sparar. Länkar som redan skickats med det slutar fungera, och ett annat företag kan ta det.</value>
   </data>
   <data name="TenantDomainChangeMessage" xml:space="preserve">
-    <value>{0} öppnar inte längre den här tenanten så snart du sparar. En ny domän öppnar den först när den är verifierad.</value>
+    <value>{0} öppnar inte längre det här företaget så snart du sparar. En ny domän öppnar det först när den är verifierad.</value>
   </data>
 </root>

@@ -119,25 +119,25 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ManageAllTenantsPageTitle" xml:space="preserve">
-    <value>管理所有租户</value>
+    <value>管理所有公司</value>
   </data>
   <data name="ManageMyTenantsPageTitle" xml:space="preserve">
-    <value>管理我的租户</value>
+    <value>管理我的公司</value>
   </data>
   <data name="CreateNewTenant" xml:space="preserve">
-    <value>新建租户</value>
+    <value>新建公司</value>
   </data>
   <data name="AddTenant" xml:space="preserve">
-    <value>添加租户</value>
+    <value>添加公司</value>
   </data>
   <data name="EditTenant" xml:space="preserve">
-    <value>编辑租户</value>
+    <value>编辑公司</value>
   </data>
   <data name="LeaveTenant" xml:space="preserve">
-    <value>离开租户</value>
+    <value>离开公司</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>您确定要离开 {0} 租户吗？</value>
+    <value>您确定要离开 {0} 公司吗？</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>停用</value>
@@ -158,25 +158,25 @@
     <value>请先指定另一位管理员，因为必须始终至少有一位有效的管理员。</value>
   </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
-    <value>该用户已是此租户的成员。</value>
+    <value>该用户已是此公司的成员。</value>
   </data>
   <data name="DuplicateTenantName" xml:space="preserve">
-    <value>租户名称 '{0}' 已被占用。</value>
+    <value>公司名称 '{0}' 已被占用。</value>
   </data>
   <data name="ReservedTenantName" xml:space="preserve">
-    <value>租户名称 '{0}' 为保留名称，无法使用。</value>
+    <value>公司名称 '{0}' 为保留名称，无法使用。</value>
   </data>
   <data name="TenantCouldNotBeFound" xml:space="preserve">
-    <value>未找到租户。</value>
+    <value>未找到公司。</value>
   </data>
   <data name="TenantNameRegexPatternError" xml:space="preserve">
-    <value>{0} 必须是由小写字母、数字和连字符组成的有效子域名（例如 my-tenant）。</value>
+    <value>{0} 必须是由小写字母、数字和连字符组成的有效子域名（例如 my-business）。</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>输入租户名称</value>
+    <value>输入公司名称</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>输入租户标题</value>
+    <value>输入公司标题</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
     <value>例如 myapp.com</value>
@@ -191,13 +191,13 @@
     <value>域名 '{0}' 为保留域名，无法使用。</value>
   </data>
   <data name="TenantDomainRecordNotFound" xml:space="preserve">
-    <value>{0} 上还没有包含此租户值的 TXT 记录。DNS 更改可能需要几分钟才能生效，请稍后重试。</value>
+    <value>{0} 上还没有包含此公司值的 TXT 记录。DNS 更改可能需要几分钟才能生效，请稍后重试。</value>
   </data>
   <data name="TenantDomainVerified" xml:space="preserve">
     <value>已验证</value>
   </data>
   <data name="TenantDomainAddTxtRecord" xml:space="preserve">
-    <value>要证明 {0} 属于您，请将此 TXT 记录添加到其 DNS，然后进行验证。在此之前，该域名不会打开此租户。</value>
+    <value>要证明 {0} 属于您，请将此 TXT 记录添加到其 DNS，然后进行验证。在此之前，该域名不会打开此公司。</value>
   </data>
   <data name="TenantDomainRecordName" xml:space="preserve">
     <value>TXT 记录名称</value>
@@ -209,22 +209,22 @@
     <value>验证</value>
   </data>
   <data name="TenantDomainVerifiedMessage" xml:space="preserve">
-    <value>{0} 现在会打开此租户。</value>
+    <value>{0} 现在会打开此公司。</value>
   </data>
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0}（未验证）</value>
   </data>
   <data name="TenantDomainRecordMissing" xml:space="preserve">
-    <value>{0} 的 TXT 记录已不存在。请重新添加并验证，否则 {0} 将从 {1} 起不再打开此租户。</value>
+    <value>{0} 的 TXT 记录已不存在。请重新添加并验证，否则 {0} 将从 {1} 起不再打开此公司。</value>
   </data>
   <data name="TenantDomainLimitTitle" xml:space="preserve">
     <value>应用上线前，请限制谁可以使用自己的域名</value>
   </data>
   <data name="TenantDomainLimitMessage" xml:space="preserve">
-    <value>租户的名称会生成您自己域名下的子域名，由您掌控。自定义域名则由您的客户掌控，您的应用通过邮件发给用户的登录链接和密码重置链接都会在该域名上打开。因此请在您的项目中加以限制，例如仅限付费方案的客户使用。此项目将这一决定留给您，因为它取决于您的业务。</value>
+    <value>公司的名称会生成您自己域名下的子域名，由您掌控。自定义域名则由您的客户掌控，您的应用通过邮件发给用户的登录链接和密码重置链接都会在该域名上打开。因此请在您的项目中加以限制，例如仅限付费方案的客户使用。此项目将这一决定留给您，因为它取决于您的业务。</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} 邀请您加入 {1}。打开 {2} 并登录即可进入该租户。</value>
+    <value>{0} 邀请您加入 {1}。打开 {2} 并登录即可进入该公司。</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>切换</value>
@@ -245,7 +245,7 @@
     <value>拒绝加入 {0} 的邀请？此操作无法撤销 - 您需要新的邀请才能加入。</value>
   </data>
   <data name="MaxTenantsReached" xml:space="preserve">
-    <value>您已经是 {0} 个租户的管理员，已达到您可拥有的上限。</value>
+    <value>您已经是 {0} 家公司的管理员，已达到您可拥有的上限。</value>
   </data>
   <data name="TenantLogo" xml:space="preserve">
     <value>徽标</value>
@@ -263,10 +263,10 @@
     <value>使用默认颜色</value>
   </data>
   <data name="DisabledInTenant" xml:space="preserve">
-    <value>在此租户中已禁用</value>
+    <value>在此公司中已禁用</value>
   </data>
   <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
-    <value>确定要在此租户中禁用 {0} 吗？该用户会立即退出此租户，重新启用之前无法打开它。该用户的其他租户不受影响。</value>
+    <value>确定要在此公司中禁用 {0} 吗？该用户会立即退出此公司，重新启用之前无法打开它。该用户的其他公司不受影响。</value>
   </data>
   <data name="TenantAccessDisabled" xml:space="preserve">
     <value>您的访问权限已被禁用</value>
@@ -275,37 +275,37 @@
     <value>您对 {0} 的访问权限已被禁用。请联系其管理员重新启用。</value>
   </data>
   <data name="SelectATenant" xml:space="preserve">
-    <value>选择租户</value>
+    <value>选择公司</value>
   </data>
   <data name="YourTenants" xml:space="preserve">
-    <value>你的租户</value>
+    <value>你的公司</value>
   </data>
   <data name="SearchTenants" xml:space="preserve">
-    <value>搜索租户</value>
+    <value>搜索公司</value>
   </data>
   <data name="NoTenantHasThisName" xml:space="preserve">
-    <value>没有叫这个名称的租户。</value>
+    <value>没有叫这个名称的公司。</value>
   </data>
   <data name="NotAuthorizedInvitedTitle" xml:space="preserve">
     <value>接受邀请</value>
   </data>
   <data name="NotAuthorizedNoTenantTitle" xml:space="preserve">
-    <value>你还不属于任何租户</value>
+    <value>你还不属于任何公司</value>
   </data>
   <data name="NotAuthorizedOtherTenantTitle" xml:space="preserve">
     <value>你在 {0} 中无权访问此页面</value>
   </data>
   <data name="NotAuthorizedInvitedMessage" xml:space="preserve">
-    <value>此页面显示某个租户的数据。接受邀请后，它会直接在这里打开。</value>
+    <value>此页面显示某家公司的数据。接受邀请后，它会直接在这里打开。</value>
   </data>
   <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
-    <value>此页面显示某个租户的数据。选择你的租户，它会直接在这里打开。</value>
+    <value>此页面显示某家公司的数据。选择你的公司，它会直接在这里打开。</value>
   </data>
   <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
-    <value>此页面显示某个租户的数据。请创建租户，或请你的租户邀请你，然后再回来。</value>
+    <value>此页面显示某家公司的数据。请创建公司，或请你的公司邀请你，然后再回来。</value>
   </data>
   <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
-    <value>它的管理员可以为你开通。如果你在另一个租户中有权访问，请在这里切换过去。</value>
+    <value>它的管理员可以为你开通。如果你在另一家公司中有权访问，请在这里切换过去。</value>
   </data>
   <data name="OneUserGroupInTenant" xml:space="preserve">
     <value>{0} 中有 1 个用户组</value>
@@ -320,10 +320,10 @@
     <value>{1} 中有 {0} 位用户</value>
   </data>
   <data name="OneUserInAllTenants" xml:space="preserve">
-    <value>所有租户中有 1 位用户</value>
+    <value>所有公司中有 1 位用户</value>
   </data>
   <data name="UsersCountInAllTenants" xml:space="preserve">
-    <value>所有租户中有 {0} 位用户</value>
+    <value>所有公司中有 {0} 位用户</value>
   </data>
   <data name="InTenant" xml:space="preserve">
     <value>在 {0} 中。</value>
@@ -353,13 +353,13 @@
     <value>已保存。</value>
   </data>
   <data name="TenantBrandCardTitle" xml:space="preserve">
-    <value>每个租户都可以有自己的品牌</value>
+    <value>每家公司都可以有自己的品牌</value>
   </data>
   <data name="TenantBrandCardText" xml:space="preserve">
-    <value>拥有自己的徽标、颜色、助手名称和域名，并且只启用所需的功能。先创建租户，然后点击它的“编辑”。</value>
+    <value>拥有自己的徽标、颜色、助手名称和域名，并且只启用所需的功能。先创建公司，然后点击它的“编辑”。</value>
   </data>
   <data name="TenantBrandCardTextWithoutAssistant" xml:space="preserve">
-    <value>拥有自己的徽标、颜色和域名，并且只启用所需的功能。先创建租户，然后点击它的“编辑”。</value>
+    <value>拥有自己的徽标、颜色和域名，并且只启用所需的功能。先创建公司，然后点击它的“编辑”。</value>
   </data>
   <data name="TenantLogoHint" xml:space="preserve">
     <value>代替应用的徽标显示。背景透明的徽标同时适合浅色和深色模式。</value>
@@ -383,9 +383,9 @@
     <value>更改地址</value>
   </data>
   <data name="TenantNameChangeMessage" xml:space="preserve">
-    <value>保存后，名称 {0} 将立即不再打开此租户。已发出的相关链接会失效，其他租户也可以使用该名称。</value>
+    <value>保存后，名称 {0} 将立即不再打开此公司。已发出的相关链接会失效，其他公司也可以使用该名称。</value>
   </data>
   <data name="TenantDomainChangeMessage" xml:space="preserve">
-    <value>保存后，{0} 将立即不再打开此租户。新域名只有在验证后才能打开它。</value>
+    <value>保存后，{0} 将立即不再打开此公司。新域名只有在验证后才能打开它。</value>
   </data>
 </root>

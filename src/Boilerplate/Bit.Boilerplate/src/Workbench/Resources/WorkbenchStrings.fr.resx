@@ -397,13 +397,13 @@
         <value>Cas</value>
     </data>
     <data name="NotAuthorizedCaseNoTenant" xml:space="preserve">
-        <value>Sélectionnez un locataire</value>
+        <value>Sélectionnez une entreprise</value>
     </data>
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
-        <value>Aucun locataire</value>
+        <value>Aucune entreprise</value>
     </data>
     <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
-        <value>Désactivé dans son seul locataire</value>
+        <value>Désactivé dans sa seule entreprise</value>
     </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>Un appareil de trop</value>
@@ -1369,16 +1369,16 @@ Plus dans [vos paramètres](/settings).</value>
         <value>Oui, tant que le colis est chez nous. Envoyez-nous la **nouvelle adresse** et nous la changerons aujourd'hui.</value>
     </data>
     <data name="AppAllTenantsTitle" xml:space="preserve">
-        <value>Tous les locataires</value>
+        <value>Toutes les entreprises</value>
     </data>
     <data name="AppAllTenantsDescription" xml:space="preserve">
-        <value>La page de l'app avec tous les locataires, pour les administrateurs globaux.</value>
+        <value>La page de l'app avec toutes les entreprises, pour les administrateurs globaux.</value>
     </data>
     <data name="AppMyTenantsTitle" xml:space="preserve">
-        <value>Mes locataires</value>
+        <value>Mes entreprises</value>
     </data>
     <data name="AppMyTenantsDescription" xml:space="preserve">
-        <value>La page de l'app avec les locataires dont l'utilisateur fait partie ou auxquels il a été invité.</value>
+        <value>La page de l'app avec les entreprises dont l'utilisateur fait partie ou auxquelles il a été invité.</value>
     </data>
     <data name="MyTenantsEveryKind" xml:space="preserve">
         <value>De chaque sorte</value>
@@ -1474,10 +1474,10 @@ Plus dans [vos paramètres](/settings).</value>
         <value>Seulement une invitation</value>
     </data>
     <data name="NotAuthorizedCaseManyTenants" xml:space="preserve">
-        <value>Beaucoup de locataires</value>
+        <value>Beaucoup d'entreprises</value>
     </data>
     <data name="NotAuthorizedCaseOtherTenant" xml:space="preserve">
-        <value>Pas d’accès dans ce locataire</value>
+        <value>Pas d’accès dans cette entreprise</value>
     </data>
     <data name="NotAuthorizedCasePrivilegeTwo" xml:space="preserve">
         <value>Deux appareils de trop</value>

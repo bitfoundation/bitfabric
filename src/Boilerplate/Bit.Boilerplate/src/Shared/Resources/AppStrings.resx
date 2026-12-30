@@ -657,28 +657,28 @@
   <!--#endif -->
   <!--#if (multitenant == true) -->
     <data name="Tenant" xml:space="preserve">
-    <value>Tenant</value>
+    <value>Business</value>
   </data>
     <data name="ManageAllTenants" xml:space="preserve">
-    <value>Manage all tenants</value>
+    <value>Manage all businesses</value>
   </data>
     <data name="ManageMyTenants" xml:space="preserve">
-    <value>Manage my tenants</value>
+    <value>Manage my businesses</value>
   </data>
     <data name="SwitchTenant" xml:space="preserve">
-    <value>Switch tenant</value>
+    <value>Switch business</value>
   </data>
     <data name="Domain" xml:space="preserve">
     <value>Domain</value>
   </data>
     <data name="SelectTenantMessage" xml:space="preserve">
-    <value>You haven't selected a tenant yet. Switch to one of your tenants or create a new one to get started.</value>
+    <value>You haven't selected a business yet. Switch to one of your businesses or create a new one to get started.</value>
   </data>
     <data name="PendingInvitation" xml:space="preserve">
     <value>Pending invitation</value>
   </data>
     <data name="CurrentTenant" xml:space="preserve">
-    <value>Current tenant</value>
+    <value>Current business</value>
   </data>
   <!--#endif-->
     <data name="TimeZone" xml:space="preserve">
@@ -1114,34 +1114,34 @@
   </data>
     <!--#if (multitenant == true) -->
   <data name="FeatureTenantManage" xml:space="preserve">
-    <value>Manage the tenant</value>
+    <value>Manage the business</value>
   </data>
   <data name="FeatureTenantManageDescription" xml:space="preserve">
-    <value>Change the current tenant's details. Includes inviting people into it.</value>
+    <value>Change the current business's details. Includes inviting people into it.</value>
   </data>
   <data name="FeatureTenantManageGlobal" xml:space="preserve">
-    <value>Manage every tenant</value>
+    <value>Manage every business</value>
   </data>
   <data name="FeatureTenantManageGlobalDescription" xml:space="preserve">
-    <value>See every tenant of the app, turn them on or off, and act in any of them. For global admins.</value>
+    <value>See every business of the app, turn them on or off, and act in any of them. For global admins.</value>
   </data>
   <data name="FeatureUsersManageGlobal" xml:space="preserve">
-    <value>Manage every tenant's users</value>
+    <value>Manage every business's users</value>
   </data>
   <data name="FeatureUsersManageGlobalDescription" xml:space="preserve">
-    <value>See and manage the users of every tenant together. Deleting one erases their whole account. For global admins.</value>
+    <value>See and manage the users of every business together. Deleting one erases their whole account. For global admins.</value>
   </data>
   <data name="FeatureTenantInvite" xml:space="preserve">
-    <value>Invite people into the tenant</value>
+    <value>Invite people into the business</value>
   </data>
   <data name="FeatureTenantInviteDescription" xml:space="preserve">
-    <value>Invite someone by email or phone number to join the current tenant.</value>
+    <value>Invite someone by email or phone number to join the current business.</value>
   </data>
   <data name="MaxTenants" xml:space="preserve">
-    <value>Tenants a user can create</value>
+    <value>Businesses a user can create</value>
   </data>
   <data name="MaxTenantsDescription" xml:space="preserve">
-    <value>How many tenants a user can be the admin of. Creating another is refused once they reach it. Only global admins set it.</value>
+    <value>How many businesses a user can be the admin of. Creating another is refused once they reach it. Only global admins set it.</value>
   </data>
     <!--#endif -->
     <!--#if (notification == true || signalR == true) -->
@@ -1546,10 +1546,10 @@
   </data>
     <!--#if (multitenant == true) -->
   <data name="AppSettingMaxTenantsCount" xml:space="preserve">
-    <value>Tenants a user can create</value>
+    <value>Businesses a user can create</value>
   </data>
   <data name="AppSettingMaxTenantsCountDescription" xml:space="preserve">
-    <value>How many tenants a user can be the admin of. A user group's or a user's quota wins over it.</value>
+    <value>How many businesses a user can be the admin of. A user group's or a user's quota wins over it.</value>
   </data>
     <!--#endif -->
     <!--#if (signalR == true) -->
@@ -1771,7 +1771,7 @@
     <value>What sells, when, and to whom</value>
   </data>
     <data name="NavMenuCompany" xml:space="preserve">
-    <value>Company</value>
+    <value>About us</value>
   </data>
     <data name="NavMenuCompanyLine" xml:space="preserve">
     <value>About the app, and its terms</value>
@@ -1810,7 +1810,7 @@
     <!--#endif -->
     <!--#if (multitenant == true) -->
     <data name="NavMenuManageAllTenantsLine" xml:space="preserve">
-    <value>Every tenant of the app</value>
+    <value>Every business of the app</value>
   </data>
     <!--#endif -->
     <data name="ComingSoonOnItsWay" xml:space="preserve">
@@ -1830,7 +1830,7 @@
   </data>
     <!--#if (multitenant == true) -->
     <data name="ComingSoonHasTenants" xml:space="preserve">
-    <value>Tenants, each with its own people and data</value>
+    <value>Businesses, each with its own people and data</value>
   </data>
     <!--#endif -->
     <data name="ComingSoonHasAppSettings" xml:space="preserve">

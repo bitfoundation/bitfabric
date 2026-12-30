@@ -397,13 +397,13 @@
         <value>Tilfælde</value>
     </data>
     <data name="NotAuthorizedCaseNoTenant" xml:space="preserve">
-        <value>Vælg en tenant</value>
+        <value>Vælg en virksomhed</value>
     </data>
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
-        <value>Slet ingen tenant</value>
+        <value>Slet ingen virksomhed</value>
     </data>
     <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
-        <value>Deaktiveret i den eneste tenant</value>
+        <value>Deaktiveret i den eneste virksomhed</value>
     </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>Én enhed for meget</value>
@@ -1369,16 +1369,16 @@ Mere i [dine indstillinger](/settings).</value>
         <value>Ja, indtil pakken forlader os. Send os den **nye adresse**, så ændrer vi den i dag.</value>
     </data>
     <data name="AppAllTenantsTitle" xml:space="preserve">
-        <value>Alle lejere</value>
+        <value>Alle virksomheder</value>
     </data>
     <data name="AppAllTenantsDescription" xml:space="preserve">
-        <value>Appens egen side med alle lejere, for globale administratorer.</value>
+        <value>Appens egen side med alle virksomheder, for globale administratorer.</value>
     </data>
     <data name="AppMyTenantsTitle" xml:space="preserve">
-        <value>Mine lejere</value>
+        <value>Mine virksomheder</value>
     </data>
     <data name="AppMyTenantsDescription" xml:space="preserve">
-        <value>Appens egen side med de lejere, brugeren hører til eller er inviteret til.</value>
+        <value>Appens egen side med de virksomheder, brugeren hører til eller er inviteret til.</value>
     </data>
     <data name="MyTenantsEveryKind" xml:space="preserve">
         <value>Af hver slags</value>
@@ -1474,10 +1474,10 @@ Mere i [dine indstillinger](/settings).</value>
         <value>Kun en invitation</value>
     </data>
     <data name="NotAuthorizedCaseManyTenants" xml:space="preserve">
-        <value>Mange tenants</value>
+        <value>Mange virksomheder</value>
     </data>
     <data name="NotAuthorizedCaseOtherTenant" xml:space="preserve">
-        <value>Ingen adgang i denne tenant</value>
+        <value>Ingen adgang i denne virksomhed</value>
     </data>
     <data name="NotAuthorizedCasePrivilegeTwo" xml:space="preserve">
         <value>To enheder for meget</value>

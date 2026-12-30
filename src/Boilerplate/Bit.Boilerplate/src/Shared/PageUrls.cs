@@ -82,10 +82,10 @@ public static partial class PageUrls
     //#endif
 
     //#if (multitenant == true)
-    [Description("Manage the tenants you own. Requires sign-in.")]
+    [Description("Manage the businesses you belong to. Requires sign-in.")]
     public const string ManageMyTenants = "/manage-my-tenants";
 
-    [Description("Administer all tenants. Requires sign-in.")]
+    [Description("Administer every business of the app. Requires sign-in.")]
     public const string ManageAllTenants = "/manage-all-tenants";
     //#endif
 

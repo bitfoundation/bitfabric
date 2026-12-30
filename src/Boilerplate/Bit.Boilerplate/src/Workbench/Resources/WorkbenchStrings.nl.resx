@@ -397,13 +397,13 @@
         <value>Geval</value>
     </data>
     <data name="NotAuthorizedCaseNoTenant" xml:space="preserve">
-        <value>Selecteer een tenant</value>
+        <value>Selecteer een bedrijf</value>
     </data>
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
-        <value>Geen enkele tenant</value>
+        <value>Geen enkel bedrijf</value>
     </data>
     <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
-        <value>Uitgeschakeld in de enige tenant</value>
+        <value>Uitgeschakeld in het enige bedrijf</value>
     </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>Eén apparaat te veel</value>
@@ -1369,16 +1369,16 @@ Meer in [je instellingen](/settings).</value>
         <value>Ja, zolang het pakket nog bij ons is. Stuur ons het **nieuwe adres**, dan passen we het vandaag aan.</value>
     </data>
     <data name="AppAllTenantsTitle" xml:space="preserve">
-        <value>Alle tenants</value>
+        <value>Alle bedrijven</value>
     </data>
     <data name="AppAllTenantsDescription" xml:space="preserve">
-        <value>De pagina van de app met alle tenants, voor globale beheerders.</value>
+        <value>De pagina van de app met alle bedrijven, voor globale beheerders.</value>
     </data>
     <data name="AppMyTenantsTitle" xml:space="preserve">
-        <value>Mijn tenants</value>
+        <value>Mijn bedrijven</value>
     </data>
     <data name="AppMyTenantsDescription" xml:space="preserve">
-        <value>De pagina van de app met de tenants waar de gebruiker bij hoort of voor is uitgenodigd.</value>
+        <value>De pagina van de app met de bedrijven waar de gebruiker bij hoort of voor is uitgenodigd.</value>
     </data>
     <data name="MyTenantsEveryKind" xml:space="preserve">
         <value>Van elke soort</value>
@@ -1474,10 +1474,10 @@ Meer in [je instellingen](/settings).</value>
         <value>Alleen een uitnodiging</value>
     </data>
     <data name="NotAuthorizedCaseManyTenants" xml:space="preserve">
-        <value>Veel tenants</value>
+        <value>Veel bedrijven</value>
     </data>
     <data name="NotAuthorizedCaseOtherTenant" xml:space="preserve">
-        <value>Geen toegang in deze tenant</value>
+        <value>Geen toegang in dit bedrijf</value>
     </data>
     <data name="NotAuthorizedCasePrivilegeTwo" xml:space="preserve">
         <value>Twee apparaten te veel</value>

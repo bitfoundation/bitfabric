@@ -397,13 +397,13 @@
         <value>الحالة</value>
     </data>
     <data name="NotAuthorizedCaseNoTenant" xml:space="preserve">
-        <value>اختر مستأجرًا</value>
+        <value>اختر شركة</value>
     </data>
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
-        <value>بلا أي مستأجر</value>
+        <value>بلا أي شركة</value>
     </data>
     <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
-        <value>معطّل لدى مستأجره الوحيد</value>
+        <value>معطّل لدى شركته الوحيدة</value>
     </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>جهاز واحد زائد</value>
@@ -1369,16 +1369,16 @@
         <value>نعم، حتى تغادر الشحنة مستودعنا. أرسل لنا **العنوان الجديد** وسنغيّره اليوم.</value>
     </data>
     <data name="AppAllTenantsTitle" xml:space="preserve">
-        <value>كل المستأجرين</value>
+        <value>كل الشركات</value>
     </data>
     <data name="AppAllTenantsDescription" xml:space="preserve">
-        <value>صفحة التطبيق لكل المستأجرين، للمسؤولين العامين.</value>
+        <value>صفحة التطبيق لكل الشركات، للمسؤولين العامين.</value>
     </data>
     <data name="AppMyTenantsTitle" xml:space="preserve">
-        <value>مستأجريّ</value>
+        <value>شركاتي</value>
     </data>
     <data name="AppMyTenantsDescription" xml:space="preserve">
-        <value>صفحة التطبيق للمستأجرين الذين ينتمي إليهم المستخدم أو دُعي إليهم.</value>
+        <value>صفحة التطبيق للشركات التي ينتمي إليها المستخدم أو دُعي إليها.</value>
     </data>
     <data name="MyTenantsEveryKind" xml:space="preserve">
         <value>من كل نوع</value>
@@ -1474,10 +1474,10 @@
         <value>دعوة فقط</value>
     </data>
     <data name="NotAuthorizedCaseManyTenants" xml:space="preserve">
-        <value>مستأجرون كثيرون</value>
+        <value>شركات كثيرة</value>
     </data>
     <data name="NotAuthorizedCaseOtherTenant" xml:space="preserve">
-        <value>لا وصول في هذا المستأجر</value>
+        <value>لا وصول في هذه الشركة</value>
     </data>
     <data name="NotAuthorizedCasePrivilegeTwo" xml:space="preserve">
         <value>جهازان زائدان</value>

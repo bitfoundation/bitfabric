@@ -657,28 +657,28 @@
   <!--#endif -->
   <!--#if (multitenant == true) -->
     <data name="Tenant" xml:space="preserve">
-    <value>Mandant</value>
+    <value>Unternehmen</value>
   </data>
     <data name="ManageAllTenants" xml:space="preserve">
-    <value>Alle Mandanten verwalten</value>
+    <value>Alle Unternehmen verwalten</value>
   </data>
     <data name="ManageMyTenants" xml:space="preserve">
-    <value>Meine Mandanten verwalten</value>
+    <value>Meine Unternehmen verwalten</value>
   </data>
     <data name="SwitchTenant" xml:space="preserve">
-    <value>Mandant wechseln</value>
+    <value>Unternehmen wechseln</value>
   </data>
     <data name="Domain" xml:space="preserve">
     <value>Domain</value>
   </data>
     <data name="SelectTenantMessage" xml:space="preserve">
-    <value>Sie haben noch keinen Mandanten ausgewählt. Wechseln Sie zu einem Ihrer Mandanten oder erstellen Sie einen neuen, um loszulegen.</value>
+    <value>Sie haben noch kein Unternehmen ausgewählt. Wechseln Sie zu einem Ihrer Unternehmen oder erstellen Sie ein neues, um loszulegen.</value>
   </data>
     <data name="PendingInvitation" xml:space="preserve">
     <value>Ausstehende Einladung</value>
   </data>
     <data name="CurrentTenant" xml:space="preserve">
-    <value>Aktueller Mandant</value>
+    <value>Aktuelles Unternehmen</value>
   </data>
   <!--#endif-->
     <data name="TimeZone" xml:space="preserve">
@@ -1114,34 +1114,34 @@
   </data>
     <!--#if (multitenant == true) -->
   <data name="FeatureTenantManage" xml:space="preserve">
-    <value>Mandanten verwalten</value>
+    <value>Das Unternehmen verwalten</value>
   </data>
   <data name="FeatureTenantManageDescription" xml:space="preserve">
-    <value>Die Angaben des aktuellen Mandanten ändern. Schließt das Einladen von Personen ein.</value>
+    <value>Die Angaben des aktuellen Unternehmens ändern. Schließt das Einladen von Personen ein.</value>
   </data>
   <data name="FeatureTenantManageGlobal" xml:space="preserve">
-    <value>Alle Mandanten verwalten</value>
+    <value>Alle Unternehmen verwalten</value>
   </data>
   <data name="FeatureTenantManageGlobalDescription" xml:space="preserve">
-    <value>Alle Mandanten der App sehen, sie ein- oder ausschalten und in jedem von ihnen handeln. Für globale Admins.</value>
+    <value>Alle Unternehmen der App sehen, sie ein- oder ausschalten und in jedem von ihnen handeln. Für globale Admins.</value>
   </data>
   <data name="FeatureUsersManageGlobal" xml:space="preserve">
-    <value>Benutzer aller Mandanten verwalten</value>
+    <value>Benutzer aller Unternehmen verwalten</value>
   </data>
   <data name="FeatureUsersManageGlobalDescription" xml:space="preserve">
-    <value>Die Benutzer aller Mandanten zusammen sehen und verwalten. Das Löschen eines Benutzers löscht sein ganzes Konto. Für globale Admins.</value>
+    <value>Die Benutzer aller Unternehmen zusammen sehen und verwalten. Das Löschen eines Benutzers löscht sein ganzes Konto. Für globale Admins.</value>
   </data>
   <data name="FeatureTenantInvite" xml:space="preserve">
-    <value>Personen in den Mandanten einladen</value>
+    <value>Personen in das Unternehmen einladen</value>
   </data>
   <data name="FeatureTenantInviteDescription" xml:space="preserve">
-    <value>Jemanden per E-Mail oder Telefonnummer einladen, dem aktuellen Mandanten beizutreten.</value>
+    <value>Jemanden per E-Mail oder Telefonnummer einladen, dem aktuellen Unternehmen beizutreten.</value>
   </data>
   <data name="MaxTenants" xml:space="preserve">
-    <value>Mandanten, die ein Benutzer erstellen kann</value>
+    <value>Unternehmen, die ein Benutzer erstellen kann</value>
   </data>
   <data name="MaxTenantsDescription" xml:space="preserve">
-    <value>Für wie viele Mandanten ein Benutzer Admin sein kann. Ist die Zahl erreicht, wird das Erstellen eines weiteren abgelehnt. Nur globale Admins legen sie fest.</value>
+    <value>Für wie viele Unternehmen ein Benutzer Admin sein kann. Ist die Zahl erreicht, wird das Erstellen eines weiteren abgelehnt. Nur globale Admins legen sie fest.</value>
   </data>
     <!--#endif -->
     <!--#if (notification == true || signalR == true) -->
@@ -1552,10 +1552,10 @@
   </data>
     <!--#if (multitenant == true) -->
   <data name="AppSettingMaxTenantsCount" xml:space="preserve">
-    <value>Mandanten, die ein Benutzer anlegen kann</value>
+    <value>Unternehmen, die ein Benutzer anlegen kann</value>
   </data>
   <data name="AppSettingMaxTenantsCountDescription" xml:space="preserve">
-    <value>Von wie vielen Mandanten ein Benutzer Admin sein kann. Die Quote einer Benutzergruppe oder eines Benutzers hat Vorrang.</value>
+    <value>Von wie vielen Unternehmen ein Benutzer Admin sein kann. Die Quote einer Benutzergruppe oder eines Benutzers hat Vorrang.</value>
   </data>
     <!--#endif -->
     <!--#if (signalR == true) -->
@@ -1771,7 +1771,7 @@
     <value>Was sich verkauft, wann und an wen</value>
   </data>
     <data name="NavMenuCompany" xml:space="preserve">
-    <value>Unternehmen</value>
+    <value>Über uns</value>
   </data>
     <data name="NavMenuCompanyLine" xml:space="preserve">
     <value>Über die App und ihre Bedingungen</value>
@@ -1810,7 +1810,7 @@
     <!--#endif -->
     <!--#if (multitenant == true) -->
     <data name="NavMenuManageAllTenantsLine" xml:space="preserve">
-    <value>Alle Mandanten der App</value>
+    <value>Alle Unternehmen der App</value>
   </data>
     <!--#endif -->
     <data name="ComingSoonOnItsWay" xml:space="preserve">
@@ -1830,7 +1830,7 @@
   </data>
     <!--#if (multitenant == true) -->
     <data name="ComingSoonHasTenants" xml:space="preserve">
-    <value>Mandanten, jeder mit eigenen Personen und Daten</value>
+    <value>Unternehmen, jedes mit eigenen Personen und Daten</value>
   </data>
     <!--#endif -->
     <data name="ComingSoonHasAppSettings" xml:space="preserve">

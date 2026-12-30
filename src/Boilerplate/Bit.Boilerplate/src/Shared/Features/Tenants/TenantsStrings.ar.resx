@@ -119,31 +119,31 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ManageAllTenantsPageTitle" xml:space="preserve">
-    <value>إدارة جميع المستأجرين</value>
+    <value>إدارة جميع الشركات</value>
   </data>
   <data name="ManageMyTenantsPageTitle" xml:space="preserve">
-    <value>إدارة المستأجرين الخاصين بي</value>
+    <value>إدارة شركاتي</value>
   </data>
   <data name="CreateNewTenant" xml:space="preserve">
-    <value>إنشاء مستأجر جديد</value>
+    <value>إنشاء شركة جديدة</value>
   </data>
   <data name="AddTenant" xml:space="preserve">
-    <value>إضافة مستأجر</value>
+    <value>إضافة شركة</value>
   </data>
   <data name="EditTenant" xml:space="preserve">
-    <value>تعديل المستأجر</value>
+    <value>تعديل الشركة</value>
   </data>
   <data name="LeaveTenant" xml:space="preserve">
-    <value>مغادرة المستأجر</value>
+    <value>مغادرة الشركة</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>هل أنت متأكد أنك تريد مغادرة المستأجر {0}؟</value>
+    <value>هل أنت متأكد أنك تريد مغادرة الشركة {0}؟</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>إلغاء التنشيط</value>
   </data>
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
-    <value>هل أنت متأكد من أنك تريد إلغاء تنشيط {0}؟ سيتم تسجيل خروج جميع من فيه الآن، ولن يتمكن أحد من فتحه حتى يصبح نشطًا مرة أخرى.</value>
+    <value>هل أنت متأكد من أنك تريد إلغاء تنشيط {0}؟ سيتم تسجيل خروج جميع من فيها الآن، ولن يتمكن أحد من فتحها حتى تصبح نشطة مرة أخرى.</value>
   </data>
   <data name="InviteUserToTenant" xml:space="preserve">
     <value>دعوة مستخدم إلى {0}</value>
@@ -158,25 +158,25 @@
     <value>عيّن مسؤولًا آخر أولًا، إذ يجب أن يكون هناك دائمًا مسؤول نشط واحد على الأقل.</value>
   </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
-    <value>هذا المستخدم عضو بالفعل في المستأجر.</value>
+    <value>هذا المستخدم عضو بالفعل في الشركة.</value>
   </data>
   <data name="DuplicateTenantName" xml:space="preserve">
-    <value>اسم المستأجر '{0}' مستخدم بالفعل.</value>
+    <value>اسم الشركة '{0}' مستخدم بالفعل.</value>
   </data>
   <data name="ReservedTenantName" xml:space="preserve">
-    <value>اسم المستأجر '{0}' محجوز ولا يمكن استخدامه.</value>
+    <value>اسم الشركة '{0}' محجوز ولا يمكن استخدامه.</value>
   </data>
   <data name="TenantCouldNotBeFound" xml:space="preserve">
-    <value>لم يتم العثور على المستأجر.</value>
+    <value>لم يتم العثور على الشركة.</value>
   </data>
   <data name="TenantNameRegexPatternError" xml:space="preserve">
-    <value>يجب أن يكون {0} اسم نطاق فرعي صالحًا يتكون من أحرف صغيرة وأرقام وشرطات (مثل my-tenant).</value>
+    <value>يجب أن يكون {0} اسم نطاق فرعي صالحًا يتكون من أحرف صغيرة وأرقام وشرطات (مثل my-business).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>أدخل اسم المستأجر</value>
+    <value>أدخل اسم الشركة</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>أدخل عنوان المستأجر</value>
+    <value>أدخل عنوان الشركة</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
     <value>مثل myapp.com</value>
@@ -191,13 +191,13 @@
     <value>النطاق '{0}' محجوز ولا يمكن استخدامه.</value>
   </data>
   <data name="TenantDomainRecordNotFound" xml:space="preserve">
-    <value>لا يوجد بعد سجل TXT في {0} يحمل قيمة هذا المستأجر. قد تستغرق تغييرات DNS بضع دقائق للانتشار، لذا حاول مرة أخرى بعد قليل.</value>
+    <value>لا يوجد بعد سجل TXT في {0} يحمل قيمة هذه الشركة. قد تستغرق تغييرات DNS بضع دقائق للانتشار، لذا حاول مرة أخرى بعد قليل.</value>
   </data>
   <data name="TenantDomainVerified" xml:space="preserve">
     <value>تم التحقق</value>
   </data>
   <data name="TenantDomainAddTxtRecord" xml:space="preserve">
-    <value>لإثبات أن {0} ملكك، أضف سجل TXT هذا إلى DNS الخاص به، ثم تحقق منه. وحتى ذلك الحين، لا يفتح النطاق هذا المستأجر.</value>
+    <value>لإثبات أن {0} ملكك، أضف سجل TXT هذا إلى DNS الخاص به، ثم تحقق منه. وحتى ذلك الحين، لا يفتح النطاق هذه الشركة.</value>
   </data>
   <data name="TenantDomainRecordName" xml:space="preserve">
     <value>اسم سجل TXT</value>
@@ -209,22 +209,22 @@
     <value>تحقق</value>
   </data>
   <data name="TenantDomainVerifiedMessage" xml:space="preserve">
-    <value>{0} يفتح الآن هذا المستأجر.</value>
+    <value>{0} يفتح الآن هذه الشركة.</value>
   </data>
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0} (لم يتم التحقق)</value>
   </data>
   <data name="TenantDomainRecordMissing" xml:space="preserve">
-    <value>لم يعد سجل TXT الخاص بـ {0} موجودًا. أضفه مرة أخرى وتحقق منه، وإلا فسيتوقف {0} عن فتح هذا المستأجر في {1}.</value>
+    <value>لم يعد سجل TXT الخاص بـ {0} موجودًا. أضفه مرة أخرى وتحقق منه، وإلا فسيتوقف {0} عن فتح هذه الشركة في {1}.</value>
   </data>
   <data name="TenantDomainLimitTitle" xml:space="preserve">
     <value>قبل إطلاق تطبيقك، حدّد من يمكنه امتلاك نطاق خاص به</value>
   </data>
   <data name="TenantDomainLimitMessage" xml:space="preserve">
-    <value>اسم المستأجر ينشئ نطاقًا فرعيًا من نطاقك أنت، ويبقى تحت سيطرتك. أما النطاق المخصص فيتحكم فيه عميلك، وروابط تسجيل الدخول وإعادة تعيين كلمة المرور التي يرسلها تطبيقك إلى المستخدمين بالبريد الإلكتروني تُفتح عليه. لذا قيّده في مشروعك، مثلًا لعملاء خطتك المدفوعة فقط. يترك هذا المشروع القرار لك، لأنه يعتمد على نشاطك التجاري.</value>
+    <value>اسم الشركة ينشئ نطاقًا فرعيًا من نطاقك أنت، ويبقى تحت سيطرتك. أما النطاق المخصص فيتحكم فيه عميلك، وروابط تسجيل الدخول وإعادة تعيين كلمة المرور التي يرسلها تطبيقك إلى المستخدمين بالبريد الإلكتروني تُفتح عليه. لذا قيّده في مشروعك، مثلًا لعملاء خطتك المدفوعة فقط. يترك هذا المشروع القرار لك، لأنه يعتمد على نشاطك التجاري.</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>قام {0} بدعوتك للانضمام إلى {1}. افتح {2} وسجل الدخول لتكون في هذا المستأجر.</value>
+    <value>قام {0} بدعوتك للانضمام إلى {1}. افتح {2} وسجل الدخول لتكون في هذه الشركة.</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>تبديل</value>
@@ -245,7 +245,7 @@
     <value>رفض الدعوة إلى {0}؟ لا يمكن التراجع عن هذا الإجراء - ستحتاج إلى دعوة جديدة للانضمام.</value>
   </data>
   <data name="MaxTenantsReached" xml:space="preserve">
-    <value>أنت بالفعل مسؤول عن {0} من المستأجرين، وهو الحد الأقصى المسموح لك.</value>
+    <value>أنت بالفعل مسؤول عن {0} من الشركات، وهو الحد الأقصى المسموح لك.</value>
   </data>
   <data name="TenantLogo" xml:space="preserve">
     <value>الشعار</value>
@@ -263,49 +263,49 @@
     <value>استخدام اللون الافتراضي</value>
   </data>
   <data name="DisabledInTenant" xml:space="preserve">
-    <value>معطّل في هذا المستأجر</value>
+    <value>معطّل في هذه الشركة</value>
   </data>
   <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
-    <value>هل أنت متأكد من أنك تريد تعطيل {0} في هذا المستأجر؟ سيتم تسجيل خروجه منه الآن ولن يتمكن من فتحه حتى يُعاد تفعيله. ولن يتأثر مستأجروه الآخرون.</value>
+    <value>هل أنت متأكد من أنك تريد تعطيل {0} في هذه الشركة؟ سيتم تسجيل خروجه منها الآن ولن يتمكن من فتحها حتى يُعاد تفعيله. ولن تتأثر شركاته الأخرى.</value>
   </data>
   <data name="TenantAccessDisabled" xml:space="preserve">
     <value>وصولك معطّل</value>
   </data>
   <data name="UserDisabledInTenant" xml:space="preserve">
-    <value>وصولك إلى {0} معطّل. اطلب من أحد مسؤوليه إعادة تفعيله.</value>
+    <value>وصولك إلى {0} معطّل. اطلب من أحد مسؤوليها إعادة تفعيله.</value>
   </data>
   <data name="SelectATenant" xml:space="preserve">
-    <value>اختر مستأجرًا</value>
+    <value>اختر شركة</value>
   </data>
   <data name="YourTenants" xml:space="preserve">
-    <value>المستأجرون لديك</value>
+    <value>شركاتك</value>
   </data>
   <data name="SearchTenants" xml:space="preserve">
-    <value>البحث في المستأجرين</value>
+    <value>البحث في الشركات</value>
   </data>
   <data name="NoTenantHasThisName" xml:space="preserve">
-    <value>لا يوجد مستأجر بهذا الاسم.</value>
+    <value>لا توجد شركة بهذا الاسم.</value>
   </data>
   <data name="NotAuthorizedInvitedTitle" xml:space="preserve">
     <value>اقبل دعوتك</value>
   </data>
   <data name="NotAuthorizedNoTenantTitle" xml:space="preserve">
-    <value>لست في أي مستأجر بعد</value>
+    <value>لست في أي شركة بعد</value>
   </data>
   <data name="NotAuthorizedOtherTenantTitle" xml:space="preserve">
     <value>ليس لديك حق الوصول إلى هذه الصفحة في {0}</value>
   </data>
   <data name="NotAuthorizedInvitedMessage" xml:space="preserve">
-    <value>تعرض هذه الصفحة بيانات مستأجر واحد. اقبل الدعوة وستُفتح هنا مباشرة.</value>
+    <value>تعرض هذه الصفحة بيانات شركة واحدة. اقبل الدعوة وستُفتح هنا مباشرة.</value>
   </data>
   <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
-    <value>تعرض هذه الصفحة بيانات مستأجر واحد. اختر مستأجرك وستُفتح هنا مباشرة.</value>
+    <value>تعرض هذه الصفحة بيانات شركة واحدة. اختر شركتك وستُفتح هنا مباشرة.</value>
   </data>
   <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
-    <value>تعرض هذه الصفحة بيانات مستأجر واحد. أنشئ مستأجرًا أو اطلب دعوة من مستأجرك، ثم عد إلى هنا.</value>
+    <value>تعرض هذه الصفحة بيانات شركة واحدة. أنشئ شركة أو اطلب دعوة من شركتك، ثم عد إلى هنا.</value>
   </data>
   <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
-    <value>يمكن لأحد مسؤوليه أن يمنحك إياه. وإذا كان لديك حق الوصول في مستأجر آخر، فبدّل إليه هنا.</value>
+    <value>يمكن لأحد مسؤوليها أن يمنحك إياه. وإذا كان لديك حق الوصول في شركة أخرى، فبدّل إليها هنا.</value>
   </data>
   <data name="OneUserGroupInTenant" xml:space="preserve">
     <value>1 مجموعة مستخدمين في {0}</value>
@@ -320,10 +320,10 @@
     <value>{0} مستخدم في {1}</value>
   </data>
   <data name="OneUserInAllTenants" xml:space="preserve">
-    <value>1 مستخدم في كل المستأجرين</value>
+    <value>1 مستخدم في كل الشركات</value>
   </data>
   <data name="UsersCountInAllTenants" xml:space="preserve">
-    <value>{0} مستخدم في كل المستأجرين</value>
+    <value>{0} مستخدم في كل الشركات</value>
   </data>
   <data name="InTenant" xml:space="preserve">
     <value>في {0}.</value>
@@ -353,13 +353,13 @@
     <value>تم الحفظ.</value>
   </data>
   <data name="TenantBrandCardTitle" xml:space="preserve">
-    <value>يمكن أن تكون لكل مستأجر علامته التجارية</value>
+    <value>يمكن أن تكون لكل شركة علامتها التجارية</value>
   </data>
   <data name="TenantBrandCardText" xml:space="preserve">
-    <value>شعاره ولونه واسم مساعده ونطاقه، والميزات التي يحتاجها فقط. أنشئه أولًا، ثم اضغط «تعديل» عليه.</value>
+    <value>شعارها ولونها واسم مساعدها ونطاقها، والميزات التي تحتاجها فقط. أنشئها أولًا، ثم اضغط «تعديل» عليها.</value>
   </data>
   <data name="TenantBrandCardTextWithoutAssistant" xml:space="preserve">
-    <value>شعاره ولونه ونطاقه، والميزات التي يحتاجها فقط. أنشئه أولًا، ثم اضغط «تعديل» عليه.</value>
+    <value>شعارها ولونها ونطاقها، والميزات التي تحتاجها فقط. أنشئها أولًا، ثم اضغط «تعديل» عليها.</value>
   </data>
   <data name="TenantLogoHint" xml:space="preserve">
     <value>يظهر بدلًا من شعار التطبيق. الشعار ذو الخلفية الشفافة يناسب الوضعين الفاتح والداكن.</value>
@@ -383,9 +383,9 @@
     <value>تغيير العنوان</value>
   </data>
   <data name="TenantNameChangeMessage" xml:space="preserve">
-    <value>يتوقف الاسم {0} عن فتح هذا المستأجر فور الحفظ. وتتوقف الروابط المرسلة به عن العمل، ويمكن لمستأجر آخر أخذه.</value>
+    <value>يتوقف الاسم {0} عن فتح هذه الشركة فور الحفظ. وتتوقف الروابط المرسلة به عن العمل، ويمكن لشركة أخرى أخذه.</value>
   </data>
   <data name="TenantDomainChangeMessage" xml:space="preserve">
-    <value>يتوقف {0} عن فتح هذا المستأجر فور الحفظ. ولا يفتحه نطاق جديد إلا بعد التحقق منه.</value>
+    <value>يتوقف {0} عن فتح هذه الشركة فور الحفظ. ولا يفتحها نطاق جديد إلا بعد التحقق منه.</value>
   </data>
 </root>

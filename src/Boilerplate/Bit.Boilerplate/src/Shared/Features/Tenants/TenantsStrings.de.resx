@@ -119,25 +119,25 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ManageAllTenantsPageTitle" xml:space="preserve">
-    <value>Alle Mandanten verwalten</value>
+    <value>Alle Unternehmen verwalten</value>
   </data>
   <data name="ManageMyTenantsPageTitle" xml:space="preserve">
-    <value>Meine Mandanten verwalten</value>
+    <value>Meine Unternehmen verwalten</value>
   </data>
   <data name="CreateNewTenant" xml:space="preserve">
-    <value>Neuen Mandanten erstellen</value>
+    <value>Neues Unternehmen erstellen</value>
   </data>
   <data name="AddTenant" xml:space="preserve">
-    <value>Mandant hinzufügen</value>
+    <value>Unternehmen hinzufügen</value>
   </data>
   <data name="EditTenant" xml:space="preserve">
-    <value>Mandant bearbeiten</value>
+    <value>Unternehmen bearbeiten</value>
   </data>
   <data name="LeaveTenant" xml:space="preserve">
-    <value>Mandant verlassen</value>
+    <value>Unternehmen verlassen</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>Sind Sie sicher, dass Sie den Mandanten {0} verlassen möchten?</value>
+    <value>Sind Sie sicher, dass Sie das Unternehmen {0} verlassen möchten?</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>Deaktivieren</value>
@@ -158,25 +158,25 @@
     <value>Ernennen Sie zuerst einen weiteren Admin, denn es muss immer mindestens einen aktiven Admin geben.</value>
   </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
-    <value>Dieser Benutzer ist bereits Mitglied des Mandanten.</value>
+    <value>Dieser Benutzer ist bereits Mitglied des Unternehmens.</value>
   </data>
   <data name="DuplicateTenantName" xml:space="preserve">
-    <value>Der Mandantenname '{0}' ist bereits vergeben.</value>
+    <value>Der Unternehmensname '{0}' ist bereits vergeben.</value>
   </data>
   <data name="ReservedTenantName" xml:space="preserve">
-    <value>Der Mandantenname '{0}' ist reserviert und kann nicht verwendet werden.</value>
+    <value>Der Unternehmensname '{0}' ist reserviert und kann nicht verwendet werden.</value>
   </data>
   <data name="TenantCouldNotBeFound" xml:space="preserve">
-    <value>Mandant konnte nicht gefunden werden.</value>
+    <value>Unternehmen konnte nicht gefunden werden.</value>
   </data>
   <data name="TenantNameRegexPatternError" xml:space="preserve">
-    <value>{0} muss ein gültiger Subdomain-Name sein, der aus Kleinbuchstaben, Ziffern und Bindestrichen besteht (z. B. my-tenant).</value>
+    <value>{0} muss ein gültiger Subdomain-Name sein, der aus Kleinbuchstaben, Ziffern und Bindestrichen besteht (z. B. my-business).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>Mandantennamen eingeben</value>
+    <value>Unternehmensnamen eingeben</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>Mandantentitel eingeben</value>
+    <value>Unternehmenstitel eingeben</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
     <value>z. B. myapp.com</value>
@@ -191,13 +191,13 @@
     <value>Die Domain '{0}' ist reserviert und kann nicht verwendet werden.</value>
   </data>
   <data name="TenantDomainRecordNotFound" xml:space="preserve">
-    <value>Noch kein TXT-Eintrag unter {0} enthält den Wert dieses Mandanten. DNS-Änderungen brauchen ein paar Minuten, bis sie überall ankommen, also versuchen Sie es gleich noch einmal.</value>
+    <value>Noch kein TXT-Eintrag unter {0} enthält den Wert dieses Unternehmens. DNS-Änderungen brauchen ein paar Minuten, bis sie überall ankommen, also versuchen Sie es gleich noch einmal.</value>
   </data>
   <data name="TenantDomainVerified" xml:space="preserve">
     <value>Bestätigt</value>
   </data>
   <data name="TenantDomainAddTxtRecord" xml:space="preserve">
-    <value>Um zu zeigen, dass {0} Ihnen gehört, fügen Sie diesen TXT-Eintrag in seinem DNS hinzu und bestätigen ihn dann. Bis dahin öffnet die Domain diesen Mandanten nicht.</value>
+    <value>Um zu zeigen, dass {0} Ihnen gehört, fügen Sie diesen TXT-Eintrag in seinem DNS hinzu und bestätigen ihn dann. Bis dahin öffnet die Domain dieses Unternehmen nicht.</value>
   </data>
   <data name="TenantDomainRecordName" xml:space="preserve">
     <value>Name des TXT-Eintrags</value>
@@ -209,22 +209,22 @@
     <value>Bestätigen</value>
   </data>
   <data name="TenantDomainVerifiedMessage" xml:space="preserve">
-    <value>{0} öffnet jetzt diesen Mandanten.</value>
+    <value>{0} öffnet jetzt dieses Unternehmen.</value>
   </data>
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0} (nicht bestätigt)</value>
   </data>
   <data name="TenantDomainRecordMissing" xml:space="preserve">
-    <value>Der TXT-Eintrag von {0} fehlt. Fügen Sie ihn wieder hinzu und bestätigen Sie ihn, sonst öffnet {0} diesen Mandanten ab {1} nicht mehr.</value>
+    <value>Der TXT-Eintrag von {0} fehlt. Fügen Sie ihn wieder hinzu und bestätigen Sie ihn, sonst öffnet {0} dieses Unternehmen ab {1} nicht mehr.</value>
   </data>
   <data name="TenantDomainLimitTitle" xml:space="preserve">
     <value>Begrenzen Sie vor dem Start Ihrer App, wer eine eigene Domain haben kann</value>
   </data>
   <data name="TenantDomainLimitMessage" xml:space="preserve">
-    <value>Der Name eines Mandanten ergibt eine Subdomain Ihrer eigenen Domain, die in Ihrer Hand bleibt. Eine eigene Domain liegt in der Hand Ihres Kunden, und die Links zum Anmelden und zum Zurücksetzen des Passworts, die Ihre App per E-Mail verschickt, öffnen sich dort. Begrenzen Sie das deshalb in Ihrem Projekt, zum Beispiel auf Kunden mit Ihrem kostenpflichtigen Tarif. Dieses Projekt überlässt Ihnen die Entscheidung, weil sie von Ihrem Geschäft abhängt.</value>
+    <value>Der Name eines Unternehmens ergibt eine Subdomain Ihrer eigenen Domain, die in Ihrer Hand bleibt. Eine eigene Domain liegt in der Hand Ihres Kunden, und die Links zum Anmelden und zum Zurücksetzen des Passworts, die Ihre App per E-Mail verschickt, öffnen sich dort. Begrenzen Sie das deshalb in Ihrem Projekt, zum Beispiel auf Kunden mit Ihrem kostenpflichtigen Tarif. Dieses Projekt überlässt Ihnen die Entscheidung, weil sie von Ihrem Geschäft abhängt.</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} hat Sie eingeladen, {1} beizutreten. Öffnen Sie {2} und melden Sie sich an, um in diesem Mandanten zu sein.</value>
+    <value>{0} hat Sie eingeladen, {1} beizutreten. Öffnen Sie {2} und melden Sie sich an, um in diesem Unternehmen zu sein.</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>Wechseln</value>
@@ -245,7 +245,7 @@
     <value>Die Einladung zu {0} ablehnen? Dies kann nicht rückgängig gemacht werden - Sie benötigen eine neue Einladung, um beizutreten.</value>
   </data>
   <data name="MaxTenantsReached" xml:space="preserve">
-    <value>Sie sind bereits Admin von {0} Mandanten, mehr können Sie nicht haben.</value>
+    <value>Sie sind bereits Admin von {0} Unternehmen, mehr können Sie nicht haben.</value>
   </data>
   <data name="TenantLogo" xml:space="preserve">
     <value>Logo</value>
@@ -263,10 +263,10 @@
     <value>Standardfarbe verwenden</value>
   </data>
   <data name="DisabledInTenant" xml:space="preserve">
-    <value>In diesem Mandanten deaktiviert</value>
+    <value>In diesem Unternehmen deaktiviert</value>
   </data>
   <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
-    <value>Sind Sie sicher, dass Sie {0} in diesem Mandanten deaktivieren möchten? {0} wird sofort daraus abgemeldet und kann ihn erst nach erneuter Aktivierung wieder öffnen. Andere Mandanten sind nicht betroffen.</value>
+    <value>Sind Sie sicher, dass Sie {0} in diesem Unternehmen deaktivieren möchten? {0} wird sofort daraus abgemeldet und kann es erst nach erneuter Aktivierung wieder öffnen. Andere Unternehmen sind nicht betroffen.</value>
   </data>
   <data name="TenantAccessDisabled" xml:space="preserve">
     <value>Ihr Zugang ist deaktiviert</value>
@@ -275,37 +275,37 @@
     <value>Ihr Zugang zu {0} ist deaktiviert. Bitten Sie dort einen Admin, ihn wieder zu aktivieren.</value>
   </data>
   <data name="SelectATenant" xml:space="preserve">
-    <value>Mandant auswählen</value>
+    <value>Unternehmen auswählen</value>
   </data>
   <data name="YourTenants" xml:space="preserve">
-    <value>Ihre Mandanten</value>
+    <value>Ihre Unternehmen</value>
   </data>
   <data name="SearchTenants" xml:space="preserve">
-    <value>Mandanten suchen</value>
+    <value>Unternehmen suchen</value>
   </data>
   <data name="NoTenantHasThisName" xml:space="preserve">
-    <value>Kein Mandant hat diesen Namen.</value>
+    <value>Kein Unternehmen hat diesen Namen.</value>
   </data>
   <data name="NotAuthorizedInvitedTitle" xml:space="preserve">
     <value>Nehmen Sie Ihre Einladung an</value>
   </data>
   <data name="NotAuthorizedNoTenantTitle" xml:space="preserve">
-    <value>Sie gehören noch keinem Mandanten an</value>
+    <value>Sie gehören noch keinem Unternehmen an</value>
   </data>
   <data name="NotAuthorizedOtherTenantTitle" xml:space="preserve">
     <value>Sie haben in {0} keinen Zugriff auf diese Seite</value>
   </data>
   <data name="NotAuthorizedInvitedMessage" xml:space="preserve">
-    <value>Diese Seite zeigt die Daten eines Mandanten. Nehmen Sie die Einladung an, und sie öffnet sich gleich hier.</value>
+    <value>Diese Seite zeigt die Daten eines Unternehmens. Nehmen Sie die Einladung an, und sie öffnet sich gleich hier.</value>
   </data>
   <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
-    <value>Diese Seite zeigt die Daten eines Mandanten. Wählen Sie Ihren aus, und sie öffnet sich gleich hier.</value>
+    <value>Diese Seite zeigt die Daten eines Unternehmens. Wählen Sie Ihres aus, und sie öffnet sich gleich hier.</value>
   </data>
   <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
-    <value>Diese Seite zeigt die Daten eines Mandanten. Erstellen Sie einen Mandanten oder lassen Sie sich von Ihrem einladen, und kommen Sie dann zurück.</value>
+    <value>Diese Seite zeigt die Daten eines Unternehmens. Erstellen Sie ein Unternehmen oder lassen Sie sich von Ihrem einladen, und kommen Sie dann zurück.</value>
   </data>
   <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
-    <value>Ein Admin dort kann ihn Ihnen geben. Wenn Sie in einem anderen Mandanten Zugriff haben, wechseln Sie hier dorthin.</value>
+    <value>Ein Admin dort kann ihn Ihnen geben. Wenn Sie in einem anderen Unternehmen Zugriff haben, wechseln Sie hier dorthin.</value>
   </data>
   <data name="OneUserGroupInTenant" xml:space="preserve">
     <value>1 Benutzergruppe in {0}</value>
@@ -320,10 +320,10 @@
     <value>{0} Benutzer in {1}</value>
   </data>
   <data name="OneUserInAllTenants" xml:space="preserve">
-    <value>1 Benutzer in allen Mandanten</value>
+    <value>1 Benutzer in allen Unternehmen</value>
   </data>
   <data name="UsersCountInAllTenants" xml:space="preserve">
-    <value>{0} Benutzer in allen Mandanten</value>
+    <value>{0} Benutzer in allen Unternehmen</value>
   </data>
   <data name="InTenant" xml:space="preserve">
     <value>In {0}.</value>
@@ -353,13 +353,13 @@
     <value>Gespeichert.</value>
   </data>
   <data name="TenantBrandCardTitle" xml:space="preserve">
-    <value>Jeder Mandant kann seine eigene Marke haben</value>
+    <value>Jedes Unternehmen kann seine eigene Marke haben</value>
   </data>
   <data name="TenantBrandCardText" xml:space="preserve">
-    <value>Eigenes Logo, eigene Farbe, eigener Assistentenname und eigene Domain, und nur die Funktionen, die er braucht. Erstellen Sie ihn zuerst, und klicken Sie dann bei ihm auf „Bearbeiten“.</value>
+    <value>Eigenes Logo, eigene Farbe, eigener Assistentenname und eigene Domain, und nur die Funktionen, die es braucht. Erstellen Sie es zuerst, und klicken Sie dann bei ihm auf „Bearbeiten“.</value>
   </data>
   <data name="TenantBrandCardTextWithoutAssistant" xml:space="preserve">
-    <value>Eigenes Logo, eigene Farbe und eigene Domain, und nur die Funktionen, die er braucht. Erstellen Sie ihn zuerst, und klicken Sie dann bei ihm auf „Bearbeiten“.</value>
+    <value>Eigenes Logo, eigene Farbe und eigene Domain, und nur die Funktionen, die es braucht. Erstellen Sie es zuerst, und klicken Sie dann bei ihm auf „Bearbeiten“.</value>
   </data>
   <data name="TenantLogoHint" xml:space="preserve">
     <value>Wird anstelle des App-Logos angezeigt. Eines mit transparentem Hintergrund passt zu Hell und Dunkel.</value>
@@ -383,9 +383,9 @@
     <value>Adresse ändern</value>
   </data>
   <data name="TenantNameChangeMessage" xml:space="preserve">
-    <value>Der Name {0} öffnet diesen Mandanten nicht mehr, sobald Sie speichern. Bereits verschickte Links damit funktionieren nicht mehr, und ein anderer Mandant kann ihn übernehmen.</value>
+    <value>Der Name {0} öffnet dieses Unternehmen nicht mehr, sobald Sie speichern. Bereits verschickte Links damit funktionieren nicht mehr, und ein anderes Unternehmen kann ihn übernehmen.</value>
   </data>
   <data name="TenantDomainChangeMessage" xml:space="preserve">
-    <value>{0} öffnet diesen Mandanten nicht mehr, sobald Sie speichern. Eine neue Domain öffnet ihn erst, wenn sie bestätigt ist.</value>
+    <value>{0} öffnet dieses Unternehmen nicht mehr, sobald Sie speichern. Eine neue Domain öffnet es erst, wenn sie bestätigt ist.</value>
   </data>
 </root>

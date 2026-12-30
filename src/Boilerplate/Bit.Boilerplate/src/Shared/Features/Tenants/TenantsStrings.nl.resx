@@ -119,25 +119,25 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ManageAllTenantsPageTitle" xml:space="preserve">
-    <value>Alle tenants beheren</value>
+    <value>Alle bedrijven beheren</value>
   </data>
   <data name="ManageMyTenantsPageTitle" xml:space="preserve">
-    <value>Mijn tenants beheren</value>
+    <value>Mijn bedrijven beheren</value>
   </data>
   <data name="CreateNewTenant" xml:space="preserve">
-    <value>Nieuwe tenant aanmaken</value>
+    <value>Nieuw bedrijf aanmaken</value>
   </data>
   <data name="AddTenant" xml:space="preserve">
-    <value>Tenant toevoegen</value>
+    <value>Bedrijf toevoegen</value>
   </data>
   <data name="EditTenant" xml:space="preserve">
-    <value>Tenant bewerken</value>
+    <value>Bedrijf bewerken</value>
   </data>
   <data name="LeaveTenant" xml:space="preserve">
-    <value>Tenant verlaten</value>
+    <value>Bedrijf verlaten</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>Weet je zeker dat je de tenant {0} wilt verlaten?</value>
+    <value>Weet je zeker dat je het bedrijf {0} wilt verlaten?</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>Deactiveren</value>
@@ -158,25 +158,25 @@
     <value>Wijs eerst een andere beheerder aan, want er moet altijd minstens één actieve beheerder zijn.</value>
   </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
-    <value>Deze gebruiker is al lid van de tenant.</value>
+    <value>Deze gebruiker is al lid van het bedrijf.</value>
   </data>
   <data name="DuplicateTenantName" xml:space="preserve">
-    <value>De tenantnaam '{0}' is al in gebruik.</value>
+    <value>De bedrijfsnaam '{0}' is al in gebruik.</value>
   </data>
   <data name="ReservedTenantName" xml:space="preserve">
-    <value>De tenantnaam '{0}' is gereserveerd en kan niet worden gebruikt.</value>
+    <value>De bedrijfsnaam '{0}' is gereserveerd en kan niet worden gebruikt.</value>
   </data>
   <data name="TenantCouldNotBeFound" xml:space="preserve">
-    <value>Tenant kon niet worden gevonden.</value>
+    <value>Bedrijf kon niet worden gevonden.</value>
   </data>
   <data name="TenantNameRegexPatternError" xml:space="preserve">
-    <value>{0} moet een geldige subdomeinnaam zijn die bestaat uit kleine letters, cijfers en koppeltekens (bijv. my-tenant).</value>
+    <value>{0} moet een geldige subdomeinnaam zijn die bestaat uit kleine letters, cijfers en koppeltekens (bijv. my-business).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>Voer de tenantnaam in</value>
+    <value>Voer de bedrijfsnaam in</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>Voer de tenanttitel in</value>
+    <value>Voer de bedrijfstitel in</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
     <value>bijv. myapp.com</value>
@@ -191,13 +191,13 @@
     <value>Het domein '{0}' is gereserveerd en kan niet worden gebruikt.</value>
   </data>
   <data name="TenantDomainRecordNotFound" xml:space="preserve">
-    <value>Nog geen TXT-record op {0} bevat de waarde van deze tenant. DNS-wijzigingen kunnen een paar minuten nodig hebben om door te komen, dus probeer het zo opnieuw.</value>
+    <value>Nog geen TXT-record op {0} bevat de waarde van dit bedrijf. DNS-wijzigingen kunnen een paar minuten nodig hebben om door te komen, dus probeer het zo opnieuw.</value>
   </data>
   <data name="TenantDomainVerified" xml:space="preserve">
     <value>Geverifieerd</value>
   </data>
   <data name="TenantDomainAddTxtRecord" xml:space="preserve">
-    <value>Om te bewijzen dat {0} van jou is, voeg je dit TXT-record toe aan de DNS ervan en verifieer je het daarna. Tot die tijd opent het domein deze tenant niet.</value>
+    <value>Om te bewijzen dat {0} van jou is, voeg je dit TXT-record toe aan de DNS ervan en verifieer je het daarna. Tot die tijd opent het domein dit bedrijf niet.</value>
   </data>
   <data name="TenantDomainRecordName" xml:space="preserve">
     <value>Naam van het TXT-record</value>
@@ -209,22 +209,22 @@
     <value>Verifiëren</value>
   </data>
   <data name="TenantDomainVerifiedMessage" xml:space="preserve">
-    <value>{0} opent nu deze tenant.</value>
+    <value>{0} opent nu dit bedrijf.</value>
   </data>
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0} (niet geverifieerd)</value>
   </data>
   <data name="TenantDomainRecordMissing" xml:space="preserve">
-    <value>Het TXT-record van {0} is weg. Voeg het opnieuw toe en verifieer het, anders opent {0} deze tenant vanaf {1} niet meer.</value>
+    <value>Het TXT-record van {0} is weg. Voeg het opnieuw toe en verifieer het, anders opent {0} dit bedrijf vanaf {1} niet meer.</value>
   </data>
   <data name="TenantDomainLimitTitle" xml:space="preserve">
     <value>Bepaal voordat je app live gaat wie een eigen domein mag hebben</value>
   </data>
   <data name="TenantDomainLimitMessage" xml:space="preserve">
-    <value>De naam van een tenant geeft een subdomein van je eigen domein, dat in jouw handen blijft. Een eigen domein is in handen van je klant, en de links om aan te melden en het wachtwoord opnieuw in te stellen die je app mailt, openen daar. Beperk het daarom in je project, bijvoorbeeld tot klanten met je betaalde abonnement. Dit project laat die beslissing aan jou over, omdat ze van je bedrijf afhangt.</value>
+    <value>De naam van een bedrijf geeft een subdomein van je eigen domein, dat in jouw handen blijft. Een eigen domein is in handen van je klant, en de links om aan te melden en het wachtwoord opnieuw in te stellen die je app mailt, openen daar. Beperk het daarom in je project, bijvoorbeeld tot klanten met je betaalde abonnement. Dit project laat die beslissing aan jou over, omdat ze afhangt van hoe je verkoopt.</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} heeft je uitgenodigd om deel te nemen aan {1}. Open {2} en meld je aan om in die tenant te zijn.</value>
+    <value>{0} heeft je uitgenodigd om deel te nemen aan {1}. Open {2} en meld je aan om in dat bedrijf te zijn.</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>Wisselen</value>
@@ -245,7 +245,7 @@
     <value>De uitnodiging voor {0} afwijzen? Dit kan niet ongedaan worden gemaakt - u hebt een nieuwe uitnodiging nodig om deel te nemen.</value>
   </data>
   <data name="MaxTenantsReached" xml:space="preserve">
-    <value>Je bent al beheerder van {0} tenants, het maximum dat je kunt hebben.</value>
+    <value>Je bent al beheerder van {0} bedrijven, het maximum dat je kunt hebben.</value>
   </data>
   <data name="TenantLogo" xml:space="preserve">
     <value>Logo</value>
@@ -263,10 +263,10 @@
     <value>Standaardkleur gebruiken</value>
   </data>
   <data name="DisabledInTenant" xml:space="preserve">
-    <value>Uitgeschakeld in deze tenant</value>
+    <value>Uitgeschakeld in dit bedrijf</value>
   </data>
   <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
-    <value>Weet je zeker dat je {0} in deze tenant wilt uitschakelen? Deze gebruiker wordt er nu uitgelogd en kan hem pas weer openen na opnieuw inschakelen. Andere tenants van deze gebruiker veranderen niet.</value>
+    <value>Weet je zeker dat je {0} in dit bedrijf wilt uitschakelen? Deze gebruiker wordt er nu uitgelogd en kan het pas weer openen na opnieuw inschakelen. Andere bedrijven van deze gebruiker veranderen niet.</value>
   </data>
   <data name="TenantAccessDisabled" xml:space="preserve">
     <value>Je toegang is uitgeschakeld</value>
@@ -275,37 +275,37 @@
     <value>Je toegang tot {0} is uitgeschakeld. Vraag een van de beheerders daar om die weer in te schakelen.</value>
   </data>
   <data name="SelectATenant" xml:space="preserve">
-    <value>Selecteer een tenant</value>
+    <value>Selecteer een bedrijf</value>
   </data>
   <data name="YourTenants" xml:space="preserve">
-    <value>Je tenants</value>
+    <value>Je bedrijven</value>
   </data>
   <data name="SearchTenants" xml:space="preserve">
-    <value>Tenants zoeken</value>
+    <value>Bedrijven zoeken</value>
   </data>
   <data name="NoTenantHasThisName" xml:space="preserve">
-    <value>Geen tenant heeft deze naam.</value>
+    <value>Geen bedrijf heeft deze naam.</value>
   </data>
   <data name="NotAuthorizedInvitedTitle" xml:space="preserve">
     <value>Accepteer je uitnodiging</value>
   </data>
   <data name="NotAuthorizedNoTenantTitle" xml:space="preserve">
-    <value>Je zit nog niet in een tenant</value>
+    <value>Je hoort nog niet bij een bedrijf</value>
   </data>
   <data name="NotAuthorizedOtherTenantTitle" xml:space="preserve">
     <value>Je hebt in {0} geen toegang tot deze pagina</value>
   </data>
   <data name="NotAuthorizedInvitedMessage" xml:space="preserve">
-    <value>Deze pagina toont de gegevens van één tenant. Accepteer de uitnodiging en ze opent hier meteen.</value>
+    <value>Deze pagina toont de gegevens van één bedrijf. Accepteer de uitnodiging en ze opent hier meteen.</value>
   </data>
   <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
-    <value>Deze pagina toont de gegevens van één tenant. Kies de jouwe en ze opent hier meteen.</value>
+    <value>Deze pagina toont de gegevens van één bedrijf. Kies het jouwe en ze opent hier meteen.</value>
   </data>
   <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
-    <value>Deze pagina toont de gegevens van één tenant. Maak een tenant aan of vraag de jouwe om je uit te nodigen, en kom dan terug.</value>
+    <value>Deze pagina toont de gegevens van één bedrijf. Maak een bedrijf aan of vraag het jouwe om je uit te nodigen, en kom dan terug.</value>
   </data>
   <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
-    <value>Een van de beheerders kan je die geven. Heb je toegang in een andere tenant, wissel er dan hier naartoe.</value>
+    <value>Een van de beheerders kan je die geven. Heb je toegang in een ander bedrijf, wissel er dan hier naartoe.</value>
   </data>
   <data name="OneUserGroupInTenant" xml:space="preserve">
     <value>1 gebruikersgroep in {0}</value>
@@ -320,10 +320,10 @@
     <value>{0} gebruikers in {1}</value>
   </data>
   <data name="OneUserInAllTenants" xml:space="preserve">
-    <value>1 gebruiker in alle tenants</value>
+    <value>1 gebruiker in alle bedrijven</value>
   </data>
   <data name="UsersCountInAllTenants" xml:space="preserve">
-    <value>{0} gebruikers in alle tenants</value>
+    <value>{0} gebruikers in alle bedrijven</value>
   </data>
   <data name="InTenant" xml:space="preserve">
     <value>In {0}.</value>
@@ -353,13 +353,13 @@
     <value>Opgeslagen.</value>
   </data>
   <data name="TenantBrandCardTitle" xml:space="preserve">
-    <value>Elke tenant kan een eigen merk hebben</value>
+    <value>Elk bedrijf kan een eigen merk hebben</value>
   </data>
   <data name="TenantBrandCardText" xml:space="preserve">
-    <value>Een eigen logo, kleur, assistentnaam en domein, en alleen de functies die nodig zijn. Maak de tenant eerst aan en druk er dan op Bewerken.</value>
+    <value>Een eigen logo, kleur, assistentnaam en domein, en alleen de functies die nodig zijn. Maak het bedrijf eerst aan en druk er dan op Bewerken.</value>
   </data>
   <data name="TenantBrandCardTextWithoutAssistant" xml:space="preserve">
-    <value>Een eigen logo, kleur en domein, en alleen de functies die nodig zijn. Maak de tenant eerst aan en druk er dan op Bewerken.</value>
+    <value>Een eigen logo, kleur en domein, en alleen de functies die nodig zijn. Maak het bedrijf eerst aan en druk er dan op Bewerken.</value>
   </data>
   <data name="TenantLogoHint" xml:space="preserve">
     <value>Wordt getoond in plaats van het logo van de app. Een logo met een transparante achtergrond past bij licht en donker.</value>
@@ -383,9 +383,9 @@
     <value>Adres wijzigen</value>
   </data>
   <data name="TenantNameChangeMessage" xml:space="preserve">
-    <value>De naam {0} opent deze tenant niet meer zodra je opslaat. Links die er al mee zijn verstuurd werken niet meer, en een andere tenant kan de naam overnemen.</value>
+    <value>De naam {0} opent dit bedrijf niet meer zodra je opslaat. Links die er al mee zijn verstuurd werken niet meer, en een ander bedrijf kan de naam overnemen.</value>
   </data>
   <data name="TenantDomainChangeMessage" xml:space="preserve">
-    <value>{0} opent deze tenant niet meer zodra je opslaat. Een nieuw domein opent de tenant pas als het is geverifieerd.</value>
+    <value>{0} opent dit bedrijf niet meer zodra je opslaat. Een nieuw domein opent het bedrijf pas als het is geverifieerd.</value>
   </data>
 </root>

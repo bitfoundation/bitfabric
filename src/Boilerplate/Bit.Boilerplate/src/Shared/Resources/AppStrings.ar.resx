@@ -657,28 +657,28 @@
   <!--#endif -->
   <!--#if (multitenant == true) -->
     <data name="Tenant" xml:space="preserve">
-    <value>المستأجر</value>
+    <value>الشركة</value>
   </data>
     <data name="ManageAllTenants" xml:space="preserve">
-    <value>إدارة جميع المستأجرين</value>
+    <value>إدارة جميع الشركات</value>
   </data>
     <data name="ManageMyTenants" xml:space="preserve">
-    <value>إدارة المستأجرين الخاصين بي</value>
+    <value>إدارة شركاتي</value>
   </data>
     <data name="SwitchTenant" xml:space="preserve">
-    <value>تبديل المستأجر</value>
+    <value>تبديل الشركة</value>
   </data>
     <data name="Domain" xml:space="preserve">
     <value>النطاق</value>
   </data>
     <data name="SelectTenantMessage" xml:space="preserve">
-    <value>لم تقم بتحديد أي مستأجر بعد. بدّل إلى أحد مستأجريك أو أنشئ مستأجرًا جديدًا للبدء.</value>
+    <value>لم تقم بتحديد أي شركة بعد. بدّل إلى إحدى شركاتك أو أنشئ شركة جديدة للبدء.</value>
   </data>
     <data name="PendingInvitation" xml:space="preserve">
     <value>دعوة معلقة</value>
   </data>
     <data name="CurrentTenant" xml:space="preserve">
-    <value>المستأجر الحالي</value>
+    <value>الشركة الحالية</value>
   </data>
   <!--#endif-->
     <data name="TimeZone" xml:space="preserve">
@@ -1114,34 +1114,34 @@
   </data>
     <!--#if (multitenant == true) -->
   <data name="FeatureTenantManage" xml:space="preserve">
-    <value>إدارة المستأجر</value>
+    <value>إدارة الشركة</value>
   </data>
   <data name="FeatureTenantManageDescription" xml:space="preserve">
-    <value>تغيير تفاصيل المستأجر الحالي. يشمل دعوة الأشخاص إليه.</value>
+    <value>تغيير تفاصيل الشركة الحالية. يشمل دعوة الأشخاص إليها.</value>
   </data>
   <data name="FeatureTenantManageGlobal" xml:space="preserve">
-    <value>إدارة جميع المستأجرين</value>
+    <value>إدارة جميع الشركات</value>
   </data>
   <data name="FeatureTenantManageGlobalDescription" xml:space="preserve">
-    <value>عرض جميع مستأجري التطبيق، وتفعيلهم أو تعطيلهم، والعمل داخل أي منهم. للمسؤولين العامين.</value>
+    <value>عرض جميع شركات التطبيق، وتفعيلها أو تعطيلها، والعمل داخل أي منها. للمسؤولين العامين.</value>
   </data>
   <data name="FeatureUsersManageGlobal" xml:space="preserve">
-    <value>إدارة مستخدمي جميع المستأجرين</value>
+    <value>إدارة مستخدمي جميع الشركات</value>
   </data>
   <data name="FeatureUsersManageGlobalDescription" xml:space="preserve">
-    <value>عرض مستخدمي جميع المستأجرين وإدارتهم معًا. حذف أحدهم يمحو حسابه بالكامل. للمسؤولين العامين.</value>
+    <value>عرض مستخدمي جميع الشركات وإدارتهم معًا. حذف أحدهم يمحو حسابه بالكامل. للمسؤولين العامين.</value>
   </data>
   <data name="FeatureTenantInvite" xml:space="preserve">
-    <value>دعوة الأشخاص إلى المستأجر</value>
+    <value>دعوة الأشخاص إلى الشركة</value>
   </data>
   <data name="FeatureTenantInviteDescription" xml:space="preserve">
-    <value>دعوة شخص عبر البريد الإلكتروني أو رقم الهاتف للانضمام إلى المستأجر الحالي.</value>
+    <value>دعوة شخص عبر البريد الإلكتروني أو رقم الهاتف للانضمام إلى الشركة الحالية.</value>
   </data>
   <data name="MaxTenants" xml:space="preserve">
-    <value>المستأجرون الذين يمكن للمستخدم إنشاؤهم</value>
+    <value>الشركات التي يمكن للمستخدم إنشاؤها</value>
   </data>
   <data name="MaxTenantsDescription" xml:space="preserve">
-    <value>عدد المستأجرين الذين يمكن للمستخدم أن يكون مسؤولًا عنهم. يُرفض إنشاء مستأجر آخر عند بلوغ هذا العدد. يحدده المسؤولون العامون فقط.</value>
+    <value>عدد الشركات التي يمكن للمستخدم أن يكون مسؤولًا عنها. يُرفض إنشاء شركة أخرى عند بلوغ هذا العدد. يحدده المسؤولون العامون فقط.</value>
   </data>
     <!--#endif -->
     <!--#if (notification == true || signalR == true) -->
@@ -1552,10 +1552,10 @@
   </data>
     <!--#if (multitenant == true) -->
   <data name="AppSettingMaxTenantsCount" xml:space="preserve">
-    <value>المستأجرون الذين يمكن للمستخدم إنشاؤهم</value>
+    <value>الشركات التي يمكن للمستخدم إنشاؤها</value>
   </data>
   <data name="AppSettingMaxTenantsCountDescription" xml:space="preserve">
-    <value>لكم مستأجرًا يمكن أن يكون المستخدم مسؤولًا. حصة مجموعة المستخدمين أو المستخدم لها الأولوية.</value>
+    <value>لكم شركة يمكن أن يكون المستخدم مسؤولًا. حصة مجموعة المستخدمين أو المستخدم لها الأولوية.</value>
   </data>
     <!--#endif -->
     <!--#if (signalR == true) -->
@@ -1771,7 +1771,7 @@
     <value>ما الذي يُباع، ومتى، ولمن</value>
   </data>
     <data name="NavMenuCompany" xml:space="preserve">
-    <value>الشركة</value>
+    <value>من نحن</value>
   </data>
     <data name="NavMenuCompanyLine" xml:space="preserve">
     <value>عن التطبيق وشروطه</value>
@@ -1810,7 +1810,7 @@
     <!--#endif -->
     <!--#if (multitenant == true) -->
     <data name="NavMenuManageAllTenantsLine" xml:space="preserve">
-    <value>كل المستأجرين في التطبيق</value>
+    <value>كل الشركات في التطبيق</value>
   </data>
     <!--#endif -->
     <data name="ComingSoonOnItsWay" xml:space="preserve">
@@ -1830,7 +1830,7 @@
   </data>
     <!--#if (multitenant == true) -->
     <data name="ComingSoonHasTenants" xml:space="preserve">
-    <value>مستأجرون، لكلٍّ منهم أشخاصه وبياناته</value>
+    <value>شركات، لكلٍّ منها أشخاصها وبياناتها</value>
   </data>
     <!--#endif -->
     <data name="ComingSoonHasAppSettings" xml:space="preserve">

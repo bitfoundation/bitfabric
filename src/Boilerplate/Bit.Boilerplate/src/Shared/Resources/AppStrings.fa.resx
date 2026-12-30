@@ -657,28 +657,28 @@
   <!--#endif -->
   <!--#if (multitenant == true) -->
     <data name="Tenant" xml:space="preserve">
-    <value>مستأجر</value>
+    <value>شرکت</value>
   </data>
     <data name="ManageAllTenants" xml:space="preserve">
-    <value>مدیریت همه مستأجرها</value>
+    <value>مدیریت همه شرکت‌ها</value>
   </data>
     <data name="ManageMyTenants" xml:space="preserve">
-    <value>مدیریت مستأجرهای من</value>
+    <value>مدیریت شرکت‌های من</value>
   </data>
     <data name="SwitchTenant" xml:space="preserve">
-    <value>تغییر مستأجر</value>
+    <value>تغییر شرکت</value>
   </data>
     <data name="Domain" xml:space="preserve">
     <value>دامنه</value>
   </data>
     <data name="SelectTenantMessage" xml:space="preserve">
-    <value>شما هنوز مستأجری را انتخاب نکرده‌اید. به یکی از مستأجران خود تغییر دهید یا مستأجر جدیدی ایجاد کنید تا شروع کنید.</value>
+    <value>هنوز شرکتی را انتخاب نکرده‌اید. برای شروع، به یکی از شرکت‌های خود بروید یا شرکت جدیدی بسازید.</value>
   </data>
     <data name="PendingInvitation" xml:space="preserve">
     <value>دعوت‌نامه در انتظار</value>
   </data>
     <data name="CurrentTenant" xml:space="preserve">
-    <value>مستأجر فعلی</value>
+    <value>شرکت فعلی</value>
   </data>
   <!--#endif-->
     <data name="TimeZone" xml:space="preserve">
@@ -1114,34 +1114,34 @@
   </data>
     <!--#if (multitenant == true) -->
   <data name="FeatureTenantManage" xml:space="preserve">
-    <value>مدیریت مستأجر</value>
+    <value>مدیریت شرکت</value>
   </data>
   <data name="FeatureTenantManageDescription" xml:space="preserve">
-    <value>تغییر مشخصات مستأجر فعلی. دعوت افراد به آن را هم در بر دارد.</value>
+    <value>تغییر مشخصات شرکت فعلی. دعوت افراد به آن را هم در بر دارد.</value>
   </data>
   <data name="FeatureTenantManageGlobal" xml:space="preserve">
-    <value>مدیریت همه مستأجرها</value>
+    <value>مدیریت همه شرکت‌ها</value>
   </data>
   <data name="FeatureTenantManageGlobalDescription" xml:space="preserve">
-    <value>مشاهده همه مستأجرهای برنامه، روشن یا خاموش کردن آن‌ها و کار کردن در هر کدام از آن‌ها. برای مدیران کل.</value>
+    <value>مشاهده همه شرکت‌های برنامه، روشن یا خاموش کردن آن‌ها و کار کردن در هر کدام از آن‌ها. برای مدیران کل.</value>
   </data>
   <data name="FeatureUsersManageGlobal" xml:space="preserve">
-    <value>مدیریت کاربران همه مستأجرها</value>
+    <value>مدیریت کاربران همه شرکت‌ها</value>
   </data>
   <data name="FeatureUsersManageGlobalDescription" xml:space="preserve">
-    <value>مشاهده و مدیریت کاربران همه مستأجرها با هم. حذف یک کاربر کل حساب او را پاک می‌کند. برای مدیران کل.</value>
+    <value>مشاهده و مدیریت کاربران همه شرکت‌ها با هم. حذف یک کاربر کل حساب او را پاک می‌کند. برای مدیران کل.</value>
   </data>
   <data name="FeatureTenantInvite" xml:space="preserve">
-    <value>دعوت افراد به مستأجر</value>
+    <value>دعوت افراد به شرکت</value>
   </data>
   <data name="FeatureTenantInviteDescription" xml:space="preserve">
-    <value>دعوت از یک نفر با ایمیل یا شماره تلفن برای پیوستن به مستأجر فعلی.</value>
+    <value>دعوت از یک نفر با ایمیل یا شماره تلفن برای پیوستن به شرکت فعلی.</value>
   </data>
   <data name="MaxTenants" xml:space="preserve">
-    <value>مستأجرهایی که کاربر می‌تواند بسازد</value>
+    <value>شرکت‌هایی که کاربر می‌تواند بسازد</value>
   </data>
   <data name="MaxTenantsDescription" xml:space="preserve">
-    <value>کاربر مدیر چند مستأجر می‌تواند باشد. وقتی به این عدد برسد، ساختن مستأجر دیگر پذیرفته نمی‌شود. فقط مدیران کل آن را تعیین می‌کنند.</value>
+    <value>کاربر مدیر چند شرکت می‌تواند باشد. وقتی به این عدد برسد، ساختن شرکت دیگر پذیرفته نمی‌شود. فقط مدیران کل آن را تعیین می‌کنند.</value>
   </data>
     <!--#endif -->
     <!--#if (notification == true || signalR == true) -->
@@ -1552,10 +1552,10 @@
   </data>
     <!--#if (multitenant == true) -->
   <data name="AppSettingMaxTenantsCount" xml:space="preserve">
-    <value>تعداد مستأجرهایی که یک کاربر می‌تواند بسازد</value>
+    <value>تعداد شرکت‌هایی که یک کاربر می‌تواند بسازد</value>
   </data>
   <data name="AppSettingMaxTenantsCountDescription" xml:space="preserve">
-    <value>یک کاربر ادمین چند مستأجر می‌تواند باشد. ظرفیت گروه کاربری یا خود کاربر بر این مقدار مقدم است.</value>
+    <value>یک کاربر ادمین چند شرکت می‌تواند باشد. ظرفیت گروه کاربری یا خود کاربر بر این مقدار مقدم است.</value>
   </data>
     <!--#endif -->
     <!--#if (signalR == true) -->
@@ -1771,7 +1771,7 @@
     <value>چه چیزی، کی و به چه کسی فروش می‌رود</value>
   </data>
     <data name="NavMenuCompany" xml:space="preserve">
-    <value>شرکت</value>
+    <value>درباره‌ی ما</value>
   </data>
     <data name="NavMenuCompanyLine" xml:space="preserve">
     <value>درباره‌ی اپ و شرایط آن</value>
@@ -1810,7 +1810,7 @@
     <!--#endif -->
     <!--#if (multitenant == true) -->
     <data name="NavMenuManageAllTenantsLine" xml:space="preserve">
-    <value>همه‌ی مستأجرهای اپ</value>
+    <value>همه‌ی شرکت‌های اپ</value>
   </data>
     <!--#endif -->
     <data name="ComingSoonOnItsWay" xml:space="preserve">
@@ -1830,7 +1830,7 @@
   </data>
     <!--#if (multitenant == true) -->
     <data name="ComingSoonHasTenants" xml:space="preserve">
-    <value>مستأجرها، هرکدام با افراد و داده‌های خودش</value>
+    <value>شرکت‌ها، هرکدام با افراد و داده‌های خودش</value>
   </data>
     <!--#endif -->
     <data name="ComingSoonHasAppSettings" xml:space="preserve">

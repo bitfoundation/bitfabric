@@ -5,7 +5,7 @@ using Bit.Fabric.Server.Api.Features.PersonalData;
 namespace Bit.Fabric.Server.Api.Features.Tenants;
 
 /// <summary>
-/// Which organisations this account belongs to, and whether the invitation was accepted.
+/// Which teams this account belongs to, and whether the invitation was accepted.
 /// </summary>
 public partial class TenantsPersonalDataSource : IPersonalDataSource
 {
@@ -15,9 +15,9 @@ public partial class TenantsPersonalDataSource : IPersonalDataSource
 
     public int Order => 50;
 
-    public string Purpose => "Deciding which organisation's data you can see, and which you have been invited to.";
+    public string Purpose => "Deciding which team's data you can see, and which you have been invited to.";
 
-    public string Retention => "For as long as the membership exists. An account made by an invitation nobody answers is deleted, with the invitation, 30 days after it was created. Leaving an organisation clears the acceptance; deleting your account removes the membership row.";
+    public string Retention => "For as long as the membership exists. An account made by an invitation nobody answers is deleted, with the invitation, 30 days after it was created. Leaving a team clears the acceptance; deleting your account removes the membership row.";
 
     public PersonalDataErasure Erasure => PersonalDataErasure.CascadeFromUser;
 
@@ -31,7 +31,7 @@ public partial class TenantsPersonalDataSource : IPersonalDataSource
             {
                 tenantUser.TenantId,
                 TenantTitle = tenantUser.Tenant!.Title,
-                // Null while the invitation is still open, or after you left the organisation.
+                // Null while the invitation is still open, or after you left the team.
                 tenantUser.AcceptedOn,
                 tenantUser.LastUsedOn,
                 tenantUser.DisabledOn

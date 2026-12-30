@@ -657,28 +657,28 @@
   <!--#endif -->
   <!--#if (multitenant == true) -->
     <data name="Tenant" xml:space="preserve">
-    <value>Locataire</value>
+    <value>Entreprise</value>
   </data>
     <data name="ManageAllTenants" xml:space="preserve">
-    <value>Gérer tous les locataires</value>
+    <value>Gérer toutes les entreprises</value>
   </data>
     <data name="ManageMyTenants" xml:space="preserve">
-    <value>Gérer mes locataires</value>
+    <value>Gérer mes entreprises</value>
   </data>
     <data name="SwitchTenant" xml:space="preserve">
-    <value>Changer de locataire</value>
+    <value>Changer d'entreprise</value>
   </data>
     <data name="Domain" xml:space="preserve">
     <value>Domaine</value>
   </data>
     <data name="SelectTenantMessage" xml:space="preserve">
-    <value>Vous n'avez pas encore sélectionné de locataire. Passez à l'un de vos locataires ou créez-en un nouveau pour commencer.</value>
+    <value>Vous n'avez pas encore sélectionné d'entreprise. Passez à l'une de vos entreprises ou créez-en une nouvelle pour commencer.</value>
   </data>
     <data name="PendingInvitation" xml:space="preserve">
     <value>Invitation en attente</value>
   </data>
     <data name="CurrentTenant" xml:space="preserve">
-    <value>Locataire actuel</value>
+    <value>Entreprise actuelle</value>
   </data>
   <!--#endif-->
     <data name="TimeZone" xml:space="preserve">
@@ -1114,34 +1114,34 @@
   </data>
     <!--#if (multitenant == true) -->
   <data name="FeatureTenantManage" xml:space="preserve">
-    <value>Gérer le locataire</value>
+    <value>Gérer l'entreprise</value>
   </data>
   <data name="FeatureTenantManageDescription" xml:space="preserve">
-    <value>Modifier les informations du locataire actuel. Inclut l'invitation de personnes.</value>
+    <value>Modifier les informations de l'entreprise actuelle. Inclut l'invitation de personnes.</value>
   </data>
   <data name="FeatureTenantManageGlobal" xml:space="preserve">
-    <value>Gérer tous les locataires</value>
+    <value>Gérer toutes les entreprises</value>
   </data>
   <data name="FeatureTenantManageGlobalDescription" xml:space="preserve">
-    <value>Voir tous les locataires de l'application, les activer ou les désactiver, et agir dans n'importe lequel d'entre eux. Pour les administrateurs globaux.</value>
+    <value>Voir toutes les entreprises de l'application, les activer ou les désactiver, et agir dans n'importe laquelle d'entre elles. Pour les administrateurs globaux.</value>
   </data>
   <data name="FeatureUsersManageGlobal" xml:space="preserve">
-    <value>Gérer les utilisateurs de tous les locataires</value>
+    <value>Gérer les utilisateurs de toutes les entreprises</value>
   </data>
   <data name="FeatureUsersManageGlobalDescription" xml:space="preserve">
-    <value>Voir et gérer ensemble les utilisateurs de tous les locataires. En supprimer un efface tout son compte. Pour les administrateurs globaux.</value>
+    <value>Voir et gérer ensemble les utilisateurs de toutes les entreprises. En supprimer un efface tout son compte. Pour les administrateurs globaux.</value>
   </data>
   <data name="FeatureTenantInvite" xml:space="preserve">
-    <value>Inviter des personnes dans le locataire</value>
+    <value>Inviter des personnes dans l'entreprise</value>
   </data>
   <data name="FeatureTenantInviteDescription" xml:space="preserve">
-    <value>Inviter quelqu'un par e-mail ou numéro de téléphone à rejoindre le locataire actuel.</value>
+    <value>Inviter quelqu'un par e-mail ou numéro de téléphone à rejoindre l'entreprise actuelle.</value>
   </data>
   <data name="MaxTenants" xml:space="preserve">
-    <value>Locataires qu'un utilisateur peut créer</value>
+    <value>Entreprises qu'un utilisateur peut créer</value>
   </data>
   <data name="MaxTenantsDescription" xml:space="preserve">
-    <value>De combien de locataires un utilisateur peut être l'administrateur. Une fois ce nombre atteint, la création d'un autre est refusée. Seuls les administrateurs globaux le définissent.</value>
+    <value>De combien d'entreprises un utilisateur peut être l'administrateur. Une fois ce nombre atteint, la création d'une autre est refusée. Seuls les administrateurs globaux le définissent.</value>
   </data>
     <!--#endif -->
     <!--#if (notification == true || signalR == true) -->
@@ -1552,10 +1552,10 @@
   </data>
     <!--#if (multitenant == true) -->
   <data name="AppSettingMaxTenantsCount" xml:space="preserve">
-    <value>Locataires qu'un utilisateur peut créer</value>
+    <value>Entreprises qu'un utilisateur peut créer</value>
   </data>
   <data name="AppSettingMaxTenantsCountDescription" xml:space="preserve">
-    <value>De combien de locataires un utilisateur peut être administrateur. Le quota d'un groupe d'utilisateurs ou d'un utilisateur l'emporte.</value>
+    <value>De combien d'entreprises un utilisateur peut être administrateur. Le quota d'un groupe d'utilisateurs ou d'un utilisateur l'emporte.</value>
   </data>
     <!--#endif -->
     <!--#if (signalR == true) -->
@@ -1771,7 +1771,7 @@
     <value>Ce qui se vend, quand et à qui</value>
   </data>
     <data name="NavMenuCompany" xml:space="preserve">
-    <value>Entreprise</value>
+    <value>À propos de nous</value>
   </data>
     <data name="NavMenuCompanyLine" xml:space="preserve">
     <value>À propos de l'application et ses conditions</value>
@@ -1810,7 +1810,7 @@
     <!--#endif -->
     <!--#if (multitenant == true) -->
     <data name="NavMenuManageAllTenantsLine" xml:space="preserve">
-    <value>Tous les locataires de l'application</value>
+    <value>Toutes les entreprises de l'application</value>
   </data>
     <!--#endif -->
     <data name="ComingSoonOnItsWay" xml:space="preserve">
@@ -1830,7 +1830,7 @@
   </data>
     <!--#if (multitenant == true) -->
     <data name="ComingSoonHasTenants" xml:space="preserve">
-    <value>Des locataires, chacun avec ses propres personnes et données</value>
+    <value>Des entreprises, chacune avec ses propres personnes et données</value>
   </data>
     <!--#endif -->
     <data name="ComingSoonHasAppSettings" xml:space="preserve">

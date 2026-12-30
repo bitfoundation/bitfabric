@@ -161,16 +161,16 @@
     <value>التطبيق كله</value>
   </data>
   <data name="AppSettingsCurrentTenant" xml:space="preserve">
-    <value>هذا المستأجر</value>
+    <value>هذه الشركة</value>
   </data>
   <data name="AppSettingsWholeAppHint" xml:space="preserve">
-    <value>تنطبق هذه على كل المستأجرين. إذا كانت للمستأجر قيمة خاصة به لإعداد ما، فالأولوية لها. أما في الميزات فلا تُحتسب إلا إذا كانت أضيق.</value>
+    <value>تنطبق هذه على كل الشركات. إذا كانت للشركة قيمة خاصة بها لإعداد ما، فالأولوية لها. أما في الميزات فلا تُحتسب إلا إذا كانت أضيق.</value>
   </data>
   <data name="AppSettingsTenantHint" xml:space="preserve">
-    <value>تنطبق هذه على هذا المستأجر فقط، بدلًا من قيم التطبيق كله.</value>
+    <value>تنطبق هذه على هذه الشركة فقط، بدلًا من قيم التطبيق كله.</value>
   </data>
   <data name="AppSettingsFeatureCeiling" xml:space="preserve">
-    <value>قيمة التطبيق كله هي {0}. لا يمكن لهذا المستأجر إلا تضييقها.</value>
+    <value>قيمة التطبيق كله هي {0}. لا يمكن لهذه الشركة إلا تضييقها.</value>
   </data>
   <data name="AppSettingsResetToWholeApp" xml:space="preserve">
     <value>استخدام قيمة التطبيق كله</value>

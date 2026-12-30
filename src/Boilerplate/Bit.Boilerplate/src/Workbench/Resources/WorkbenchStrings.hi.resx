@@ -397,13 +397,13 @@
         <value>स्थिति</value>
     </data>
     <data name="NotAuthorizedCaseNoTenant" xml:space="preserve">
-        <value>एक टेनेंट चुनें</value>
+        <value>एक कंपनी चुनें</value>
     </data>
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
-        <value>कोई टेनेंट नहीं</value>
+        <value>कोई कंपनी नहीं</value>
     </data>
     <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
-        <value>एकमात्र टेनेंट में अक्षम</value>
+        <value>एकमात्र कंपनी में अक्षम</value>
     </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>एक डिवाइस ज़्यादा</value>
@@ -1369,16 +1369,16 @@
         <value>हाँ, जब तक पार्सल हमारे यहाँ से न निकले। हमें **नया पता** भेजें और हम उसे आज ही बदल देंगे।</value>
     </data>
     <data name="AppAllTenantsTitle" xml:space="preserve">
-        <value>सभी टेनेंट्स</value>
+        <value>सभी कंपनियाँ</value>
     </data>
     <data name="AppAllTenantsDescription" xml:space="preserve">
-        <value>ऐप का वह पेज जिसमें हर टेनेंट है, ग्लोबल एडमिन के लिए।</value>
+        <value>ऐप का वह पेज जिसमें हर कंपनी है, ग्लोबल एडमिन के लिए।</value>
     </data>
     <data name="AppMyTenantsTitle" xml:space="preserve">
-        <value>मेरे टेनेंट्स</value>
+        <value>मेरी कंपनियाँ</value>
     </data>
     <data name="AppMyTenantsDescription" xml:space="preserve">
-        <value>ऐप का वह पेज जिसमें वे टेनेंट्स हैं जिनका उपयोगकर्ता सदस्य है या जिनमें उसे आमंत्रित किया गया है।</value>
+        <value>ऐप का वह पेज जिसमें वे कंपनियाँ हैं जिनका उपयोगकर्ता सदस्य है या जिनमें उसे आमंत्रित किया गया है।</value>
     </data>
     <data name="MyTenantsEveryKind" xml:space="preserve">
         <value>हर तरह के</value>
@@ -1474,10 +1474,10 @@
         <value>सिर्फ़ एक आमंत्रण</value>
     </data>
     <data name="NotAuthorizedCaseManyTenants" xml:space="preserve">
-        <value>बहुत सारे टेनेंट</value>
+        <value>बहुत सारी कंपनियाँ</value>
     </data>
     <data name="NotAuthorizedCaseOtherTenant" xml:space="preserve">
-        <value>इस टेनेंट में एक्सेस नहीं</value>
+        <value>इस कंपनी में एक्सेस नहीं</value>
     </data>
     <data name="NotAuthorizedCasePrivilegeTwo" xml:space="preserve">
         <value>दो डिवाइस ज़्यादा</value>

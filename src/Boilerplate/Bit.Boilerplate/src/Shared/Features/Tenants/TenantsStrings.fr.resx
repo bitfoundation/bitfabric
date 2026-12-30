@@ -119,31 +119,31 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ManageAllTenantsPageTitle" xml:space="preserve">
-    <value>Gérer tous les locataires</value>
+    <value>Gérer toutes les entreprises</value>
   </data>
   <data name="ManageMyTenantsPageTitle" xml:space="preserve">
-    <value>Gérer mes locataires</value>
+    <value>Gérer mes entreprises</value>
   </data>
   <data name="CreateNewTenant" xml:space="preserve">
-    <value>Créer un nouveau locataire</value>
+    <value>Créer une nouvelle entreprise</value>
   </data>
   <data name="AddTenant" xml:space="preserve">
-    <value>Ajouter un locataire</value>
+    <value>Ajouter une entreprise</value>
   </data>
   <data name="EditTenant" xml:space="preserve">
-    <value>Modifier le locataire</value>
+    <value>Modifier l'entreprise</value>
   </data>
   <data name="LeaveTenant" xml:space="preserve">
-    <value>Quitter le locataire</value>
+    <value>Quitter l'entreprise</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>Êtes-vous sûr de vouloir quitter le locataire {0} ?</value>
+    <value>Êtes-vous sûr de vouloir quitter l'entreprise {0} ?</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>Désactiver</value>
   </data>
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
-    <value>Voulez-vous vraiment désactiver {0} ? Toutes les personnes qui s'y trouvent sont déconnectées dès maintenant, et personne ne pourra l'ouvrir tant qu'il n'est pas de nouveau actif.</value>
+    <value>Voulez-vous vraiment désactiver {0} ? Toutes les personnes qui s'y trouvent sont déconnectées dès maintenant, et personne ne pourra l'ouvrir tant qu'elle n'est pas de nouveau active.</value>
   </data>
   <data name="InviteUserToTenant" xml:space="preserve">
     <value>Inviter un utilisateur à {0}</value>
@@ -158,25 +158,25 @@
     <value>Nommez d'abord un autre administrateur, car il doit toujours y en avoir au moins un actif.</value>
   </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
-    <value>Cet utilisateur est déjà membre du locataire.</value>
+    <value>Cet utilisateur est déjà membre de l'entreprise.</value>
   </data>
   <data name="DuplicateTenantName" xml:space="preserve">
-    <value>Le nom de locataire '{0}' est déjà utilisé.</value>
+    <value>Le nom d'entreprise '{0}' est déjà utilisé.</value>
   </data>
   <data name="ReservedTenantName" xml:space="preserve">
-    <value>Le nom de locataire '{0}' est réservé et ne peut pas être utilisé.</value>
+    <value>Le nom d'entreprise '{0}' est réservé et ne peut pas être utilisé.</value>
   </data>
   <data name="TenantCouldNotBeFound" xml:space="preserve">
-    <value>Locataire introuvable.</value>
+    <value>Entreprise introuvable.</value>
   </data>
   <data name="TenantNameRegexPatternError" xml:space="preserve">
-    <value>{0} doit être un nom de sous-domaine valide composé de lettres minuscules, de chiffres et de tirets (par ex. my-tenant).</value>
+    <value>{0} doit être un nom de sous-domaine valide composé de lettres minuscules, de chiffres et de tirets (par ex. my-business).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>Saisissez le nom du locataire</value>
+    <value>Saisissez le nom de l'entreprise</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>Saisissez le titre du locataire</value>
+    <value>Saisissez le titre de l'entreprise</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
     <value>par ex. myapp.com</value>
@@ -191,13 +191,13 @@
     <value>Le domaine '{0}' est réservé et ne peut pas être utilisé.</value>
   </data>
   <data name="TenantDomainRecordNotFound" xml:space="preserve">
-    <value>Aucun enregistrement TXT sur {0} ne contient encore la valeur de ce locataire. Les changements DNS peuvent mettre quelques minutes à se propager : réessayez dans un instant.</value>
+    <value>Aucun enregistrement TXT sur {0} ne contient encore la valeur de cette entreprise. Les changements DNS peuvent mettre quelques minutes à se propager : réessayez dans un instant.</value>
   </data>
   <data name="TenantDomainVerified" xml:space="preserve">
     <value>Vérifié</value>
   </data>
   <data name="TenantDomainAddTxtRecord" xml:space="preserve">
-    <value>Pour prouver que {0} vous appartient, ajoutez cet enregistrement TXT à son DNS, puis vérifiez-le. D'ici là, le domaine n'ouvre pas ce locataire.</value>
+    <value>Pour prouver que {0} vous appartient, ajoutez cet enregistrement TXT à son DNS, puis vérifiez-le. D'ici là, le domaine n'ouvre pas cette entreprise.</value>
   </data>
   <data name="TenantDomainRecordName" xml:space="preserve">
     <value>Nom de l'enregistrement TXT</value>
@@ -209,22 +209,22 @@
     <value>Vérifier</value>
   </data>
   <data name="TenantDomainVerifiedMessage" xml:space="preserve">
-    <value>{0} ouvre désormais ce locataire.</value>
+    <value>{0} ouvre désormais cette entreprise.</value>
   </data>
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0} (non vérifié)</value>
   </data>
   <data name="TenantDomainRecordMissing" xml:space="preserve">
-    <value>L'enregistrement TXT de {0} a disparu. Ajoutez-le de nouveau et vérifiez-le, sinon {0} n'ouvrira plus ce locataire à partir du {1}.</value>
+    <value>L'enregistrement TXT de {0} a disparu. Ajoutez-le de nouveau et vérifiez-le, sinon {0} n'ouvrira plus cette entreprise à partir du {1}.</value>
   </data>
   <data name="TenantDomainLimitTitle" xml:space="preserve">
     <value>Avant de publier votre application, limitez qui peut avoir son propre domaine</value>
   </data>
   <data name="TenantDomainLimitMessage" xml:space="preserve">
-    <value>Le nom d'un locataire crée un sous-domaine de votre propre domaine, qui reste entre vos mains. Un domaine personnalisé est entre les mains de votre client, et c'est là que s'ouvrent les liens de connexion et de réinitialisation du mot de passe que votre application envoie par e-mail. Limitez-le donc dans votre projet, par exemple aux clients de votre offre payante. Ce projet vous laisse cette décision, car elle dépend de votre activité.</value>
+    <value>Le nom d'une entreprise crée un sous-domaine de votre propre domaine, qui reste entre vos mains. Un domaine personnalisé est entre les mains de votre client, et c'est là que s'ouvrent les liens de connexion et de réinitialisation du mot de passe que votre application envoie par e-mail. Limitez-le donc dans votre projet, par exemple aux clients de votre offre payante. Ce projet vous laisse cette décision, car elle dépend de votre activité.</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} vous a invité à rejoindre {1}. Ouvrez {2} et connectez-vous pour être dans ce locataire.</value>
+    <value>{0} vous a invité à rejoindre {1}. Ouvrez {2} et connectez-vous pour être dans cette entreprise.</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>Changer</value>
@@ -245,7 +245,7 @@
     <value>Refuser l'invitation à {0} ? Cette action est irréversible - vous aurez besoin d'une nouvelle invitation pour rejoindre.</value>
   </data>
   <data name="MaxTenantsReached" xml:space="preserve">
-    <value>Vous êtes déjà l'administrateur de {0} locataires, soit le maximum autorisé.</value>
+    <value>Vous êtes déjà l'administrateur de {0} entreprises, soit le maximum autorisé.</value>
   </data>
   <data name="TenantLogo" xml:space="preserve">
     <value>Logo</value>
@@ -263,10 +263,10 @@
     <value>Utiliser la couleur par défaut</value>
   </data>
   <data name="DisabledInTenant" xml:space="preserve">
-    <value>Désactivé dans ce locataire</value>
+    <value>Désactivé dans cette entreprise</value>
   </data>
   <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
-    <value>Voulez-vous vraiment désactiver {0} dans ce locataire ? Cette personne en est déconnectée dès maintenant et ne pourra plus l'ouvrir tant qu'elle n'est pas réactivée. Ses autres locataires ne sont pas concernés.</value>
+    <value>Voulez-vous vraiment désactiver {0} dans cette entreprise ? Cette personne en est déconnectée dès maintenant et ne pourra plus l'ouvrir tant qu'elle n'est pas réactivée. Ses autres entreprises ne sont pas concernées.</value>
   </data>
   <data name="TenantAccessDisabled" xml:space="preserve">
     <value>Votre accès est désactivé</value>
@@ -275,37 +275,37 @@
     <value>Votre accès à {0} est désactivé. Demandez à l'un de ses administrateurs de le réactiver.</value>
   </data>
   <data name="SelectATenant" xml:space="preserve">
-    <value>Sélectionnez un locataire</value>
+    <value>Sélectionnez une entreprise</value>
   </data>
   <data name="YourTenants" xml:space="preserve">
-    <value>Vos locataires</value>
+    <value>Vos entreprises</value>
   </data>
   <data name="SearchTenants" xml:space="preserve">
-    <value>Rechercher un locataire</value>
+    <value>Rechercher une entreprise</value>
   </data>
   <data name="NoTenantHasThisName" xml:space="preserve">
-    <value>Aucun locataire ne porte ce nom.</value>
+    <value>Aucune entreprise ne porte ce nom.</value>
   </data>
   <data name="NotAuthorizedInvitedTitle" xml:space="preserve">
     <value>Acceptez votre invitation</value>
   </data>
   <data name="NotAuthorizedNoTenantTitle" xml:space="preserve">
-    <value>Vous ne faites encore partie d’aucun locataire</value>
+    <value>Vous ne faites encore partie d’aucune entreprise</value>
   </data>
   <data name="NotAuthorizedOtherTenantTitle" xml:space="preserve">
     <value>Vous n’avez pas accès à cette page dans {0}</value>
   </data>
   <data name="NotAuthorizedInvitedMessage" xml:space="preserve">
-    <value>Cette page affiche les données d’un seul locataire. Acceptez l’invitation et elle s’ouvrira ici même.</value>
+    <value>Cette page affiche les données d’une seule entreprise. Acceptez l’invitation et elle s’ouvrira ici même.</value>
   </data>
   <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
-    <value>Cette page affiche les données d’un seul locataire. Choisissez le vôtre et elle s’ouvrira ici même.</value>
+    <value>Cette page affiche les données d’une seule entreprise. Choisissez la vôtre et elle s’ouvrira ici même.</value>
   </data>
   <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
-    <value>Cette page affiche les données d’un seul locataire. Créez un locataire, ou demandez au vôtre de vous inviter, puis revenez.</value>
+    <value>Cette page affiche les données d’une seule entreprise. Créez une entreprise, ou demandez à la vôtre de vous inviter, puis revenez.</value>
   </data>
   <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
-    <value>L’un de ses administrateurs peut vous le donner. Si vous avez accès dans un autre locataire, passez-y ici.</value>
+    <value>L’un de ses administrateurs peut vous le donner. Si vous avez accès dans une autre entreprise, passez-y ici.</value>
   </data>
   <data name="OneUserGroupInTenant" xml:space="preserve">
     <value>1 groupe d'utilisateurs dans {0}</value>
@@ -320,10 +320,10 @@
     <value>{0} utilisateurs dans {1}</value>
   </data>
   <data name="OneUserInAllTenants" xml:space="preserve">
-    <value>1 utilisateur dans tous les locataires</value>
+    <value>1 utilisateur dans toutes les entreprises</value>
   </data>
   <data name="UsersCountInAllTenants" xml:space="preserve">
-    <value>{0} utilisateurs dans tous les locataires</value>
+    <value>{0} utilisateurs dans toutes les entreprises</value>
   </data>
   <data name="InTenant" xml:space="preserve">
     <value>Dans {0}.</value>
@@ -353,13 +353,13 @@
     <value>Enregistré.</value>
   </data>
   <data name="TenantBrandCardTitle" xml:space="preserve">
-    <value>Chaque locataire peut avoir sa propre marque</value>
+    <value>Chaque entreprise peut avoir sa propre marque</value>
   </data>
   <data name="TenantBrandCardText" xml:space="preserve">
-    <value>Son propre logo, sa couleur, le nom de son assistant et son domaine, et seulement les fonctionnalités dont il a besoin. Créez-le d'abord, puis appuyez sur Modifier.</value>
+    <value>Son propre logo, sa couleur, le nom de son assistant et son domaine, et seulement les fonctionnalités dont elle a besoin. Créez-la d'abord, puis appuyez sur Modifier.</value>
   </data>
   <data name="TenantBrandCardTextWithoutAssistant" xml:space="preserve">
-    <value>Son propre logo, sa couleur et son domaine, et seulement les fonctionnalités dont il a besoin. Créez-le d'abord, puis appuyez sur Modifier.</value>
+    <value>Son propre logo, sa couleur et son domaine, et seulement les fonctionnalités dont elle a besoin. Créez-la d'abord, puis appuyez sur Modifier.</value>
   </data>
   <data name="TenantLogoHint" xml:space="preserve">
     <value>Affiché à la place du logo de l'app. Un logo à fond transparent convient au clair comme au sombre.</value>
@@ -383,9 +383,9 @@
     <value>Changer l'adresse</value>
   </data>
   <data name="TenantNameChangeMessage" xml:space="preserve">
-    <value>Le nom {0} n'ouvre plus ce locataire dès que vous enregistrez. Les liens déjà envoyés avec ce nom ne fonctionnent plus, et un autre locataire peut le prendre.</value>
+    <value>Le nom {0} n'ouvre plus cette entreprise dès que vous enregistrez. Les liens déjà envoyés avec ce nom ne fonctionnent plus, et une autre entreprise peut le prendre.</value>
   </data>
   <data name="TenantDomainChangeMessage" xml:space="preserve">
-    <value>{0} n'ouvre plus ce locataire dès que vous enregistrez. Un nouveau domaine ne l'ouvre qu'une fois vérifié.</value>
+    <value>{0} n'ouvre plus cette entreprise dès que vous enregistrez. Un nouveau domaine ne l'ouvre qu'une fois vérifié.</value>
   </data>
 </root>

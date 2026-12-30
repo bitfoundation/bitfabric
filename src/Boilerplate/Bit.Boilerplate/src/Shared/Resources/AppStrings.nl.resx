@@ -657,28 +657,28 @@
   <!--#endif -->
   <!--#if (multitenant == true) -->
     <data name="Tenant" xml:space="preserve">
-    <value>Tenant</value>
+    <value>Bedrijf</value>
   </data>
     <data name="ManageAllTenants" xml:space="preserve">
-    <value>Alle tenants beheren</value>
+    <value>Alle bedrijven beheren</value>
   </data>
     <data name="ManageMyTenants" xml:space="preserve">
-    <value>Mijn tenants beheren</value>
+    <value>Mijn bedrijven beheren</value>
   </data>
     <data name="SwitchTenant" xml:space="preserve">
-    <value>Van tenant wisselen</value>
+    <value>Van bedrijf wisselen</value>
   </data>
     <data name="Domain" xml:space="preserve">
     <value>Domein</value>
   </data>
     <data name="SelectTenantMessage" xml:space="preserve">
-    <value>Je hebt nog geen tenant geselecteerd. Wissel naar een van je tenants of maak een nieuwe aan om te beginnen.</value>
+    <value>Je hebt nog geen bedrijf geselecteerd. Wissel naar een van je bedrijven of maak een nieuw bedrijf aan om te beginnen.</value>
   </data>
     <data name="PendingInvitation" xml:space="preserve">
     <value>Openstaande uitnodiging</value>
   </data>
     <data name="CurrentTenant" xml:space="preserve">
-    <value>Huidige tenant</value>
+    <value>Huidig bedrijf</value>
   </data>
   <!--#endif-->
     <data name="TimeZone" xml:space="preserve">
@@ -1114,34 +1114,34 @@
   </data>
     <!--#if (multitenant == true) -->
   <data name="FeatureTenantManage" xml:space="preserve">
-    <value>De tenant beheren</value>
+    <value>Het bedrijf beheren</value>
   </data>
   <data name="FeatureTenantManageDescription" xml:space="preserve">
-    <value>De gegevens van de huidige tenant wijzigen. Omvat ook mensen uitnodigen.</value>
+    <value>De gegevens van het huidige bedrijf wijzigen. Omvat ook mensen uitnodigen.</value>
   </data>
   <data name="FeatureTenantManageGlobal" xml:space="preserve">
-    <value>Alle tenants beheren</value>
+    <value>Alle bedrijven beheren</value>
   </data>
   <data name="FeatureTenantManageGlobalDescription" xml:space="preserve">
-    <value>Alle tenants van de app bekijken, ze in- of uitschakelen en in elk ervan handelen. Voor globale beheerders.</value>
+    <value>Alle bedrijven van de app bekijken, ze in- of uitschakelen en in elk ervan handelen. Voor globale beheerders.</value>
   </data>
   <data name="FeatureUsersManageGlobal" xml:space="preserve">
-    <value>Gebruikers van alle tenants beheren</value>
+    <value>Gebruikers van alle bedrijven beheren</value>
   </data>
   <data name="FeatureUsersManageGlobalDescription" xml:space="preserve">
-    <value>De gebruikers van alle tenants samen bekijken en beheren. Een gebruiker verwijderen wist zijn hele account. Voor globale beheerders.</value>
+    <value>De gebruikers van alle bedrijven samen bekijken en beheren. Een gebruiker verwijderen wist zijn hele account. Voor globale beheerders.</value>
   </data>
   <data name="FeatureTenantInvite" xml:space="preserve">
-    <value>Mensen uitnodigen voor de tenant</value>
+    <value>Mensen uitnodigen voor het bedrijf</value>
   </data>
   <data name="FeatureTenantInviteDescription" xml:space="preserve">
-    <value>Iemand via e-mail of telefoonnummer uitnodigen om lid te worden van de huidige tenant.</value>
+    <value>Iemand via e-mail of telefoonnummer uitnodigen om lid te worden van het huidige bedrijf.</value>
   </data>
   <data name="MaxTenants" xml:space="preserve">
-    <value>Tenants die een gebruiker kan aanmaken</value>
+    <value>Bedrijven die een gebruiker kan aanmaken</value>
   </data>
   <data name="MaxTenantsDescription" xml:space="preserve">
-    <value>Van hoeveel tenants een gebruiker beheerder kan zijn. Zodra dat aantal is bereikt, wordt het aanmaken van nog een geweigerd. Alleen globale beheerders stellen dit in.</value>
+    <value>Van hoeveel bedrijven een gebruiker beheerder kan zijn. Zodra dat aantal is bereikt, wordt het aanmaken van nog een geweigerd. Alleen globale beheerders stellen dit in.</value>
   </data>
     <!--#endif -->
     <!--#if (notification == true || signalR == true) -->
@@ -1552,10 +1552,10 @@
   </data>
     <!--#if (multitenant == true) -->
   <data name="AppSettingMaxTenantsCount" xml:space="preserve">
-    <value>Tenants die een gebruiker kan maken</value>
+    <value>Bedrijven die een gebruiker kan maken</value>
   </data>
   <data name="AppSettingMaxTenantsCountDescription" xml:space="preserve">
-    <value>Van hoeveel tenants een gebruiker beheerder kan zijn. Het quotum van een gebruikersgroep of een gebruiker gaat voor.</value>
+    <value>Van hoeveel bedrijven een gebruiker beheerder kan zijn. Het quotum van een gebruikersgroep of een gebruiker gaat voor.</value>
   </data>
     <!--#endif -->
     <!--#if (signalR == true) -->
@@ -1771,7 +1771,7 @@
     <value>Wat verkoopt, wanneer en aan wie</value>
   </data>
     <data name="NavMenuCompany" xml:space="preserve">
-    <value>Bedrijf</value>
+    <value>Over ons</value>
   </data>
     <data name="NavMenuCompanyLine" xml:space="preserve">
     <value>Over de app en de voorwaarden</value>
@@ -1810,7 +1810,7 @@
     <!--#endif -->
     <!--#if (multitenant == true) -->
     <data name="NavMenuManageAllTenantsLine" xml:space="preserve">
-    <value>Alle tenants van de app</value>
+    <value>Alle bedrijven van de app</value>
   </data>
     <!--#endif -->
     <data name="ComingSoonOnItsWay" xml:space="preserve">
@@ -1830,7 +1830,7 @@
   </data>
     <!--#if (multitenant == true) -->
     <data name="ComingSoonHasTenants" xml:space="preserve">
-    <value>Tenants, elk met eigen mensen en gegevens</value>
+    <value>Bedrijven, elk met eigen mensen en gegevens</value>
   </data>
     <!--#endif -->
     <data name="ComingSoonHasAppSettings" xml:space="preserve">

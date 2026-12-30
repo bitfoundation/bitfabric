@@ -119,25 +119,25 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ManageAllTenantsPageTitle" xml:space="preserve">
-    <value>सभी टेनेंट्स प्रबंधित करें</value>
+    <value>सभी कंपनियाँ प्रबंधित करें</value>
   </data>
   <data name="ManageMyTenantsPageTitle" xml:space="preserve">
-    <value>मेरे टेनेंट्स प्रबंधित करें</value>
+    <value>मेरी कंपनियाँ प्रबंधित करें</value>
   </data>
   <data name="CreateNewTenant" xml:space="preserve">
-    <value>नया टेनेंट बनाएं</value>
+    <value>नई कंपनी बनाएं</value>
   </data>
   <data name="AddTenant" xml:space="preserve">
-    <value>टेनेंट जोड़ें</value>
+    <value>कंपनी जोड़ें</value>
   </data>
   <data name="EditTenant" xml:space="preserve">
-    <value>टेनेंट संपादित करें</value>
+    <value>कंपनी संपादित करें</value>
   </data>
   <data name="LeaveTenant" xml:space="preserve">
-    <value>टेनेंट छोड़ें</value>
+    <value>कंपनी छोड़ें</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>क्या आप वाकई {0} टेनेंट छोड़ना चाहते हैं?</value>
+    <value>क्या आप वाकई {0} कंपनी छोड़ना चाहते हैं?</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>निष्क्रिय करें</value>
@@ -158,25 +158,25 @@
     <value>पहले किसी और को एडमिन बनाएँ, क्योंकि हमेशा कम से कम एक सक्रिय एडमिन होना चाहिए।</value>
   </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
-    <value>यह उपयोगकर्ता पहले से ही टेनेंट का सदस्य है।</value>
+    <value>यह उपयोगकर्ता पहले से ही कंपनी का सदस्य है।</value>
   </data>
   <data name="DuplicateTenantName" xml:space="preserve">
-    <value>टेनेंट नाम '{0}' पहले से उपयोग में है।</value>
+    <value>कंपनी का नाम '{0}' पहले से उपयोग में है।</value>
   </data>
   <data name="ReservedTenantName" xml:space="preserve">
-    <value>टेनेंट नाम '{0}' आरक्षित है और इसका उपयोग नहीं किया जा सकता।</value>
+    <value>कंपनी का नाम '{0}' आरक्षित है और इसका उपयोग नहीं किया जा सकता।</value>
   </data>
   <data name="TenantCouldNotBeFound" xml:space="preserve">
-    <value>टेनेंट नहीं मिला।</value>
+    <value>कंपनी नहीं मिली।</value>
   </data>
   <data name="TenantNameRegexPatternError" xml:space="preserve">
-    <value>{0} एक मान्य सब-डोमेन नाम होना चाहिए जिसमें छोटे अक्षर, अंक और हाइफ़न हों (जैसे my-tenant)।</value>
+    <value>{0} एक मान्य सब-डोमेन नाम होना चाहिए जिसमें छोटे अक्षर, अंक और हाइफ़न हों (जैसे my-business)।</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>टेनेंट नाम दर्ज करें</value>
+    <value>कंपनी का नाम दर्ज करें</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>टेनेंट शीर्षक दर्ज करें</value>
+    <value>कंपनी का शीर्षक दर्ज करें</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
     <value>जैसे myapp.com</value>
@@ -191,13 +191,13 @@
     <value>डोमेन '{0}' आरक्षित है और इसका उपयोग नहीं किया जा सकता।</value>
   </data>
   <data name="TenantDomainRecordNotFound" xml:space="preserve">
-    <value>{0} पर अभी कोई TXT रिकॉर्ड इस टेनेंट का मान नहीं रखता। DNS बदलावों को फैलने में कुछ मिनट लग सकते हैं, इसलिए थोड़ी देर में फिर से कोशिश करें।</value>
+    <value>{0} पर अभी कोई TXT रिकॉर्ड इस कंपनी का मान नहीं रखता। DNS बदलावों को फैलने में कुछ मिनट लग सकते हैं, इसलिए थोड़ी देर में फिर से कोशिश करें।</value>
   </data>
   <data name="TenantDomainVerified" xml:space="preserve">
     <value>सत्यापित</value>
   </data>
   <data name="TenantDomainAddTxtRecord" xml:space="preserve">
-    <value>{0} आपका है, यह साबित करने के लिए इसके DNS में यह TXT रिकॉर्ड जोड़ें, फिर इसे सत्यापित करें। तब तक यह डोमेन इस टेनेंट को नहीं खोलता।</value>
+    <value>{0} आपका है, यह साबित करने के लिए इसके DNS में यह TXT रिकॉर्ड जोड़ें, फिर इसे सत्यापित करें। तब तक यह डोमेन इस कंपनी को नहीं खोलता।</value>
   </data>
   <data name="TenantDomainRecordName" xml:space="preserve">
     <value>TXT रिकॉर्ड का नाम</value>
@@ -209,22 +209,22 @@
     <value>सत्यापित करें</value>
   </data>
   <data name="TenantDomainVerifiedMessage" xml:space="preserve">
-    <value>{0} अब इस टेनेंट को खोलता है।</value>
+    <value>{0} अब इस कंपनी को खोलता है।</value>
   </data>
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0} (सत्यापित नहीं)</value>
   </data>
   <data name="TenantDomainRecordMissing" xml:space="preserve">
-    <value>{0} का TXT रिकॉर्ड अब नहीं है। इसे फिर से जोड़ें और सत्यापित करें, नहीं तो {0} {1} से इस टेनेंट को खोलना बंद कर देगा।</value>
+    <value>{0} का TXT रिकॉर्ड अब नहीं है। इसे फिर से जोड़ें और सत्यापित करें, नहीं तो {0} {1} से इस कंपनी को खोलना बंद कर देगा।</value>
   </data>
   <data name="TenantDomainLimitTitle" xml:space="preserve">
     <value>ऐप लाइव होने से पहले तय करें कि अपना डोमेन कौन रख सकता है</value>
   </data>
   <data name="TenantDomainLimitMessage" xml:space="preserve">
-    <value>टेनेंट का नाम आपके अपने डोमेन का सब-डोमेन बनाता है, जो आपके नियंत्रण में रहता है। कस्टम डोमेन आपके ग्राहक के नियंत्रण में होता है, और साइन इन तथा पासवर्ड रीसेट के जो लिंक आपका ऐप लोगों को ईमेल करता है, वे वहीं खुलते हैं। इसलिए अपने प्रोजेक्ट में इसे सीमित करें, जैसे केवल आपके सशुल्क प्लान के ग्राहकों के लिए। यह प्रोजेक्ट यह निर्णय आप पर छोड़ता है, क्योंकि यह आपके व्यवसाय पर निर्भर है।</value>
+    <value>कंपनी का नाम आपके अपने डोमेन का सब-डोमेन बनाता है, जो आपके नियंत्रण में रहता है। कस्टम डोमेन आपके ग्राहक के नियंत्रण में होता है, और साइन इन तथा पासवर्ड रीसेट के जो लिंक आपका ऐप लोगों को ईमेल करता है, वे वहीं खुलते हैं। इसलिए अपने प्रोजेक्ट में इसे सीमित करें, जैसे केवल आपके सशुल्क प्लान के ग्राहकों के लिए। यह प्रोजेक्ट यह निर्णय आप पर छोड़ता है, क्योंकि यह आपके व्यवसाय पर निर्भर है।</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} ने आपको {1} में शामिल होने के लिए आमंत्रित किया है। {2} खोलें और उस टेनेंट में रहने के लिए साइन इन करें।</value>
+    <value>{0} ने आपको {1} में शामिल होने के लिए आमंत्रित किया है। {2} खोलें और उस कंपनी में रहने के लिए साइन इन करें।</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>बदलें</value>
@@ -245,7 +245,7 @@
     <value>{0} का निमंत्रण अस्वीकार करें? इसे पूर्ववत नहीं किया जा सकता - शामिल होने के लिए आपको नए निमंत्रण की आवश्यकता होगी।</value>
   </data>
   <data name="MaxTenantsReached" xml:space="preserve">
-    <value>आप पहले से {0} टेनेंट्स के एडमिन हैं, जो आपकी अधिकतम सीमा है।</value>
+    <value>आप पहले से {0} कंपनियों के एडमिन हैं, जो आपकी अधिकतम सीमा है।</value>
   </data>
   <data name="TenantLogo" xml:space="preserve">
     <value>लोगो</value>
@@ -263,10 +263,10 @@
     <value>डिफ़ॉल्ट रंग का उपयोग करें</value>
   </data>
   <data name="DisabledInTenant" xml:space="preserve">
-    <value>इस टेनेंट में अक्षम</value>
+    <value>इस कंपनी में अक्षम</value>
   </data>
   <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
-    <value>क्या आप वाकई {0} को इस टेनेंट में अक्षम करना चाहते हैं? उन्हें अभी इससे साइन आउट कर दिया जाएगा और फिर से सक्षम किए जाने तक वे इसे नहीं खोल पाएंगे। उनके अन्य टेनेंट पर कोई असर नहीं पड़ेगा।</value>
+    <value>क्या आप वाकई {0} को इस कंपनी में अक्षम करना चाहते हैं? उन्हें अभी इससे साइन आउट कर दिया जाएगा और फिर से सक्षम किए जाने तक वे इसे नहीं खोल पाएंगे। उनकी अन्य कंपनियों पर कोई असर नहीं पड़ेगा।</value>
   </data>
   <data name="TenantAccessDisabled" xml:space="preserve">
     <value>आपकी पहुँच अक्षम है</value>
@@ -275,37 +275,37 @@
     <value>{0} तक आपकी पहुँच अक्षम है। इसे फिर से सक्षम करने के लिए उसके किसी एडमिन से कहें।</value>
   </data>
   <data name="SelectATenant" xml:space="preserve">
-    <value>एक टेनेंट चुनें</value>
+    <value>एक कंपनी चुनें</value>
   </data>
   <data name="YourTenants" xml:space="preserve">
-    <value>आपके टेनेंट</value>
+    <value>आपकी कंपनियाँ</value>
   </data>
   <data name="SearchTenants" xml:space="preserve">
-    <value>टेनेंट खोजें</value>
+    <value>कंपनियाँ खोजें</value>
   </data>
   <data name="NoTenantHasThisName" xml:space="preserve">
-    <value>इस नाम का कोई टेनेंट नहीं है।</value>
+    <value>इस नाम की कोई कंपनी नहीं है।</value>
   </data>
   <data name="NotAuthorizedInvitedTitle" xml:space="preserve">
     <value>अपना आमंत्रण स्वीकार करें</value>
   </data>
   <data name="NotAuthorizedNoTenantTitle" xml:space="preserve">
-    <value>आप अभी किसी टेनेंट में नहीं हैं</value>
+    <value>आप अभी किसी कंपनी में नहीं हैं</value>
   </data>
   <data name="NotAuthorizedOtherTenantTitle" xml:space="preserve">
     <value>{0} में आपके पास इस पेज का एक्सेस नहीं है</value>
   </data>
   <data name="NotAuthorizedInvitedMessage" xml:space="preserve">
-    <value>यह पेज एक टेनेंट का डेटा दिखाता है। आमंत्रण स्वीकार करें और यह यहीं खुल जाएगा।</value>
+    <value>यह पेज एक कंपनी का डेटा दिखाता है। आमंत्रण स्वीकार करें और यह यहीं खुल जाएगा।</value>
   </data>
   <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
-    <value>यह पेज एक टेनेंट का डेटा दिखाता है। अपना चुनें और यह यहीं खुल जाएगा।</value>
+    <value>यह पेज एक कंपनी का डेटा दिखाता है। अपनी चुनें और यह यहीं खुल जाएगा।</value>
   </data>
   <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
-    <value>यह पेज एक टेनेंट का डेटा दिखाता है। एक टेनेंट बनाएँ, या अपने टेनेंट से आमंत्रण माँगें, फिर वापस आएँ।</value>
+    <value>यह पेज एक कंपनी का डेटा दिखाता है। एक कंपनी बनाएँ, या अपनी कंपनी से आमंत्रण माँगें, फिर वापस आएँ।</value>
   </data>
   <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
-    <value>इसका कोई एडमिन आपको यह दे सकता है। अगर किसी दूसरे टेनेंट में आपके पास एक्सेस है, तो यहीं उस पर स्विच करें।</value>
+    <value>इसका कोई एडमिन आपको यह दे सकता है। अगर किसी दूसरी कंपनी में आपके पास एक्सेस है, तो यहीं उस पर स्विच करें।</value>
   </data>
   <data name="OneUserGroupInTenant" xml:space="preserve">
     <value>{0} में 1 उपयोगकर्ता समूह</value>
@@ -320,10 +320,10 @@
     <value>{1} में {0} उपयोगकर्ता</value>
   </data>
   <data name="OneUserInAllTenants" xml:space="preserve">
-    <value>सभी टेनेंट में 1 उपयोगकर्ता</value>
+    <value>सभी कंपनियों में 1 उपयोगकर्ता</value>
   </data>
   <data name="UsersCountInAllTenants" xml:space="preserve">
-    <value>सभी टेनेंट में {0} उपयोगकर्ता</value>
+    <value>सभी कंपनियों में {0} उपयोगकर्ता</value>
   </data>
   <data name="InTenant" xml:space="preserve">
     <value>{0} में।</value>
@@ -353,7 +353,7 @@
     <value>सहेजा गया।</value>
   </data>
   <data name="TenantBrandCardTitle" xml:space="preserve">
-    <value>हर टेनेंट का अपना ब्रांड हो सकता है</value>
+    <value>हर कंपनी का अपना ब्रांड हो सकता है</value>
   </data>
   <data name="TenantBrandCardText" xml:space="preserve">
     <value>अपना लोगो, रंग, सहायक का नाम और डोमेन, और सिर्फ़ वे सुविधाएँ जिनकी उसे ज़रूरत है। पहले उसे बनाएँ, फिर उस पर “संपादित करें” दबाएँ।</value>
@@ -383,9 +383,9 @@
     <value>पता बदलें</value>
   </data>
   <data name="TenantNameChangeMessage" xml:space="preserve">
-    <value>सहेजते ही {0} नाम से यह टेनेंट नहीं खुलेगा। इससे भेजे गए लिंक काम करना बंद कर देंगे, और कोई दूसरा टेनेंट यह नाम ले सकता है।</value>
+    <value>सहेजते ही {0} नाम से यह कंपनी नहीं खुलेगी। इससे भेजे गए लिंक काम करना बंद कर देंगे, और कोई दूसरी कंपनी यह नाम ले सकती है।</value>
   </data>
   <data name="TenantDomainChangeMessage" xml:space="preserve">
-    <value>सहेजते ही {0} से यह टेनेंट नहीं खुलेगा। नया डोमेन सत्यापित होने के बाद ही इसे खोलता है।</value>
+    <value>सहेजते ही {0} से यह कंपनी नहीं खुलेगी। नया डोमेन सत्यापित होने के बाद ही इसे खोलता है।</value>
   </data>
 </root>
