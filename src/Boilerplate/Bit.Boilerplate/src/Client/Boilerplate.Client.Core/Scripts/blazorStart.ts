@@ -26,7 +26,7 @@ if (start) {
             keepOnBlazorServer();
         }
 
-        return start(withCulture(options));
+        return start(withVisitor(options));
     };
 }
 
@@ -45,26 +45,30 @@ function keepOnBlazorServer() {
  * The culture the app starts in, so the browser downloads only its ICU data (See CultureService.IsCultureDataLoaded). It is
  * read here the way Client.Web's Program.cs reads it, since a cached page is served whichever culture it was rendered in.
  */
-function withCulture(options?: any) {
+function findCulture() {
     const url = new URL(location.href);
     const cookie = document.cookie.match(/\.AspNetCore\.Culture=[^;]*uic(?:=|%3D)([\w-]+)/i)?.[1];
-    const culture = [url.searchParams.get('culture'), url.pathname.split('/')[1], cookie]
+
+    return [url.searchParams.get('culture'), url.pathname.split('/')[1], cookie]
         .map(name => cultures.find(culture => culture.toLowerCase() === name?.toLowerCase()))
         .find(culture => culture !== undefined);
+}
 
-    if (culture === undefined) return options;
+function withVisitor(options?: any) {
+    const culture = findCulture();
 
     return {
         ...options,
         // blazor.webassembly.js reads this one, and blazor.web.js the two below.
-        applicationCulture: culture,
-        webAssembly: { ...options?.webAssembly, applicationCulture: culture },
+        ...(culture && { applicationCulture: culture, webAssembly: { ...options?.webAssembly, applicationCulture: culture } }),
         circuit: {
             ...options?.circuit,
             configureSignalR: (builder: any) => {
                 options?.circuit?.configureSignalR?.(builder);
-                // A circuit's WebSocket request says nothing else of the page's culture (See UseLocalization).
-                builder.withUrl(`_blazor?culture=${culture}`);
+                // A circuit's WebSocket request says nothing else of the page's culture (See UseLocalization) or the visitor's time zone.
+                const visitor = new URLSearchParams({ 'time-zone': localStorage.getItem('time-zone') ?? Intl.DateTimeFormat().resolvedOptions().timeZone });
+                if (culture) visitor.set('culture', culture);
+                builder.withUrl(`_blazor?${visitor}`);
             }
         }
     };
