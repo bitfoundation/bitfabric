@@ -45,6 +45,31 @@ public class PreRenderingSignInTests : AppPageTest
         Assert.AreEqual(200, signedIn.Status);
         Assert.DoesNotContain(PageUrls.NotAuthorized, signedIn.Url, "The page rendered on the server showed the signed-in user as signed out.");
 
+        // The cookie ends with its token, so a renewed token renews it too. The first renewal alone wouldn't show it: it drops
+        // how she signed in from the token, which the app announces as a change of the user.
+        foreach (var section in new[] { PageUrls.SettingsSections.Sessions, PageUrls.SettingsSections.Activity })
+        {
+            await Page.EvaluateAsync("""
+                () => {
+                    const [header, claims, signature] = localStorage.getItem('access_token').split('.');
+                    const ranOut = JSON.stringify({ ...JSON.parse(atob(claims.replaceAll('-', '+').replaceAll('_', '/'))), exp: 1 });
+                    localStorage.setItem('access_token', [header, btoa(ranOut).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', ''), signature].join('.'));
+                }
+                """);
+            await Page.EvaluateAsync("url => window.postMessage({ key: 'PUBLISH_MESSAGE', message: 'NAVIGATE_TO', payload: url }, window.location.origin)", $"{PageUrls.Settings}/{section}");
+
+            var renewed = cookie;
+            var deadline = DateTimeOffset.UtcNow + TimeSpan.FromSeconds(30);
+            while (renewed!.Value == cookie!.Value)
+            {
+                Assert.IsLessThan(deadline, DateTimeOffset.UtcNow, "The cookie still holds the token from before the renewal.");
+                await Task.Delay(TimeSpan.FromMilliseconds(250), cancellationToken);
+                renewed = await AccessTokenCookie(server, expected: true);
+            }
+
+            cookie = renewed;
+        }
+
         // Signing out removes the cookie, so the pages render for nobody again.
         await AppMenuUtils.ClickItem(Page, AppStrings.SignOut);
         await Page.GetByRole(AriaRole.Alertdialog, new() { Name = AppStrings.SignOut }).GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true }).ClickAsync();

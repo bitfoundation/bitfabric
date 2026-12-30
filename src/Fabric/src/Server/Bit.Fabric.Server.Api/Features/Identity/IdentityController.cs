@@ -377,12 +377,10 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     public async Task<ActionResult<TokenResponseDto>> Refresh(RefreshTokenRequestDto request, CancellationToken cancellationToken)
     {
         UserSession? userSession = null;
+        var refreshTicket = bearerTokenOptions.Get(IdentityConstants.BearerScheme).RefreshTokenProtector.Unprotect(request.RefreshToken);
 
         try
         {
-            var refreshTokenProtector = bearerTokenOptions.Get(IdentityConstants.BearerScheme).RefreshTokenProtector;
-            var refreshTicket = refreshTokenProtector.Unprotect(request.RefreshToken);
-
             if (refreshTicket?.Principal?.IsAuthenticated() is not true)
                 throw new UnauthorizedException().WithData("Reason", "Refresh token is not authenticated.");
 
@@ -399,10 +397,10 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             var user = userSession?.User ?? await userManager.FindByIdAsync(refreshTicket.Principal.GetUserId().ToString());
 
             if (user?.DisabledOn is not null)
-                throw new UnauthorizedException(Localizer[nameof(AppStrings.UserDisabled)]).WithData("UserId", user.Id);
+                throw new UnauthorizedException(Localizer[nameof(AppStrings.UserDisabled)]);
 
             if (userSession is null || user is null)
-                throw new UnauthorizedException(Localizer[nameof(AppStrings.SessionNoLongerValidMessage)]).WithData("UserSessionId", currentSessionId); // User session has been deleted.
+                throw new UnauthorizedException(Localizer[nameof(AppStrings.SessionNoLongerValidMessage)]).WithData("Reason", "User session has been deleted.");
 
             if ((refreshTicket.Properties.ExpiresUtc ?? DateTimeOffset.MinValue) < TimeProvider.GetUtcNow())
                 throw new UnauthorizedException(Localizer[nameof(AppStrings.SessionNoLongerValidMessage)]).WithData("Reason", "Refresh token is expired.");
@@ -563,10 +561,17 @@ public partial class IdentityController : AppControllerBase, IIdentityController
 
             return SignIn(newPrincipal, authenticationScheme: IdentityConstants.BearerScheme);
         }
-        catch (UnauthorizedException) when (userSession is not null)
+        catch (UnauthorizedException exp) when (refreshTicket?.Principal?.IsAuthenticated() is true)
         {
-            DbContext.UserSessions.Remove(userSession);
-            await DbContext.SaveChangesAsync(cancellationToken);
+            // The log takes them from the caller otherwise, who is anonymous here.
+            exp.WithData(new() { { "UserId", refreshTicket.Principal.GetUserId() }, { "UserSessionId", refreshTicket.Principal.GetSessionId() } });
+
+            if (userSession is not null)
+            {
+                DbContext.UserSessions.Remove(userSession);
+                await DbContext.SaveChangesAsync(cancellationToken);
+            }
+
             throw;
         }
     }

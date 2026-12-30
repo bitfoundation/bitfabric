@@ -243,7 +243,17 @@ public partial class AppClientCoordinator : AppComponentBase
             var userId = isAuthenticated ? user.GetUserId() : (Guid?)null;
 
             if (user.IsTheSame(propagatingUser ?? lastPropagatedUser))
+            {
+                if (AppPlatform.IsBrowser && AppPlatform.IsWasmStandalone is false && isAuthenticated
+                    && propagatingUser is null && user.GetClaimValue<long>("exp") != lastPropagatedUser!.GetClaimValue<long>("exp"))
+                {
+                    // Pages are pre-rendered by a cookie that ends with the token (See UserController.UpdateSession).
+                    lastPropagatedUser = user;
+                    await UpdateUserSession();
+                }
+
                 return;
+            }
 
             propagatingUser = user;
             lastPropagatedUser = null;
