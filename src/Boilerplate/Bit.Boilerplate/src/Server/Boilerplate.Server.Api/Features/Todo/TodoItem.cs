@@ -5,7 +5,7 @@ public partial class TodoItem
 {
     public string Id { get; set; } = default!;
 
-    [Required]
+    [Required, MaxLength(256)]
     public string? Title { get; set; }
     public bool IsDone { get; set; }
     public DateTimeOffset? UpdatedAt { get; set; }

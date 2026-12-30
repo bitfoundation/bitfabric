@@ -540,7 +540,7 @@ public partial class _20261116101143_Initial : Migration
             columns: table => new
             {
                 Id = table.Column<string>(type: "TEXT", nullable: false),
-                Title = table.Column<string>(type: "TEXT", nullable: false),
+                Title = table.Column<string>(type: "TEXT", maxLength: 256, nullable: false),
                 IsDone = table.Column<bool>(type: "INTEGER", nullable: false),
                 UpdatedAt = table.Column<long>(type: "INTEGER", nullable: true),
                 Version = table.Column<long>(type: "INTEGER", nullable: false),

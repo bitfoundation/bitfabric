@@ -55,6 +55,21 @@ public class ATodoItemStaysItsOwnersTests
         Assert.IsTrue(done.IsDone);
     }
 
+    [TestMethod]
+    public async Task ATitleOver256Letters_Should_BeRefused()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var items = await SignInWithTodos(server, client, cancellationToken);
+
+        await items.Create(new() { Id = Guid.CreateVersion7().ToString(), Title = new('a', 256) }, cancellationToken);
+        await Assert.ThrowsExactlyAsync<ResourceValidationException>(() => items.Create(new() { Id = Guid.CreateVersion7().ToString(), Title = new('a', 257) }, cancellationToken));
+    }
+
     private static async Task<ITodoItemController> SignInWithTodos(AppTestServer server, AppClient client, CancellationToken cancellationToken)
     {
         var user = await TestUser.Create(server, cancellationToken);

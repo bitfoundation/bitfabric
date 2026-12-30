@@ -9668,6 +9668,7 @@ partial class _20261116101143_Initial
 
                 b.Property<string>("Title")
                     .IsRequired()
+                    .HasMaxLength(256)
                     .HasColumnType("TEXT");
 
                 b.Property<long?>("UpdatedAt")
