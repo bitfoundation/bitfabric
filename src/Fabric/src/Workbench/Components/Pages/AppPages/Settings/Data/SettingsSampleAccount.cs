@@ -17,6 +17,12 @@ public sealed class SettingsSampleAccount(WorkbenchScenarioState scenarioState, 
 
     public const string PasskeySwitch = "passkey";
 
+    /// <summary>Whether this device's session holds one of the user's privileged places.</summary>
+    public const string PrivilegedSwitch = "privileged";
+
+    /// <summary>The value of <see cref="PrivilegedSwitch"/> for a device signed in on after three others had taken the places.</summary>
+    public const string NotPrivileged = "no";
+
     /// <summary>The value of <see cref="TwoFactorSwitch"/> and <see cref="PasskeySwitch"/> that has it set up already.</summary>
     public const string On = "on";
 
@@ -164,18 +170,19 @@ public sealed class SettingsSampleAccount(WorkbenchScenarioState scenarioState, 
         var twoFactorCase = scenario.GetSwitch(TwoFactorSwitch);
         var twoFactor = twoFactorCase is On or OneCodeLeft;
         var passkey = scenario.GetSwitch(PasskeySwitch) is On;
-        var shapedFor = $"{scenario.User}/{CultureInfo.CurrentUICulture.Name}/{twoFactorCase}/{passkey}";
+        var isPrivileged = scenario.GetSwitch(PrivilegedSwitch) is not NotPrivileged;
+        var shapedFor = $"{scenario.User}/{CultureInfo.CurrentUICulture.Name}/{twoFactorCase}/{passkey}/{isPrivileged}";
 
         if (store.ShapedFor == shapedFor && store.User is not null)
             return;
 
-        var (user, sessions) = Sample(scenario.User, localizer[WorkbenchDemoUsers.Find(scenario.User).NameKey], DateTimeOffset.UtcNow);
+        var (user, sessions) = Sample(scenario.User, localizer[WorkbenchDemoUsers.Find(scenario.User).NameKey], DateTimeOffset.UtcNow, isPrivileged);
 
         store.StartOver(shapedFor, user, [.. sessions], twoFactor, FirstKey, twoFactorCase switch { On => 8, OneCodeLeft => 1, _ => 0 }, passkey, WorkbenchProfileImages.LastUpload(user.Id));
     }
 
     /// <summary>The demo user's profile and the devices and apps they are signed in on, before anything was changed.</summary>
-    public static (UserDto User, List<UserSessionDto> Sessions) Sample(int userIndex, string fullName, DateTimeOffset now)
+    public static (UserDto User, List<UserSessionDto> Sessions) Sample(int userIndex, string fullName, DateTimeOffset now, bool isPrivileged = true)
     {
         var demoUser = WorkbenchDemoUsers.Find(userIndex);
 
@@ -194,10 +201,10 @@ public sealed class SettingsSampleAccount(WorkbenchScenarioState scenarioState, 
 
         List<UserSessionDto> sessions =
         [
-            Session(WorkbenchClaims.CurrentSessionId, "Amsterdam, Netherlands", "203.0.113.24", "Chrome on Windows", now, privileged: true, notifications: true),
+            Session(WorkbenchClaims.CurrentSessionId, "Amsterdam, Netherlands", "203.0.113.24", "Chrome on Windows", now, privileged: isPrivileged, notifications: true),
             Session(new(2, 0, 0, new byte[8]), "Rotterdam, Netherlands", "2001:db8:85a3::8a2e:370:7334", "Safari on iPhone", now.AddMinutes(-9), privileged: true, notifications: true),
-            Session(new(3, 0, 0, new byte[8]), "Utrecht, Netherlands", "198.51.100.7", "App on Google Android 16", now.AddHours(-26), privileged: false, notifications: false),
-            Session(new(4, 0, 0, new byte[8]), "Berlin, Germany", "198.51.100.82", "Firefox on Linux", now.AddDays(-4), privileged: false, notifications: false),
+            Session(new(3, 0, 0, new byte[8]), "Utrecht, Netherlands", "198.51.100.7", "App on Google Android 16", now.AddHours(-26), privileged: isPrivileged is false, notifications: false),
+            Session(new(4, 0, 0, new byte[8]), "Berlin, Germany", "198.51.100.82", "Firefox on Linux", now.AddDays(-4), privileged: isPrivileged is false, notifications: false),
             // An assistant the user let read their projects through bit Fabric's MCP tools.
             Session(new(5, 0, 0, new byte[8]), "Amsterdam, Netherlands", "203.0.113.91", null, now.AddDays(-2), privileged: false, notifications: false,
                     oAuthClient: ("claude.ai", "Claude", OAuthScopes.Chat))

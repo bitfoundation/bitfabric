@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using Bit.Fabric.Workbench.Components.Pages.AppPages.Settings.Data;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.Tenants.Data;
 using Microsoft.AspNetCore.Components.Authorization;
 
@@ -14,9 +15,11 @@ public sealed class WorkbenchAuthenticationStateProvider : AuthenticationStatePr
     private readonly WorkbenchScenarioState scenarioState;
     private readonly WorkbenchDeviceStore deviceStore;
     private readonly WorkbenchTenants tenants;
-    private (WorkbenchAuthState, int, Guid) shown;
+    private object shown;
 
-    private (WorkbenchAuthState, int, Guid) Current => (scenarioState.Scenario.Auth, scenarioState.Scenario.User, tenants.Current.Id);
+    /// <summary>What the user's claims come from.</summary>
+    private object Current => (scenarioState.Scenario.Auth, scenarioState.Scenario.User, tenants.Current.Id,
+        scenarioState.Scenario.GetSwitch(SettingsSampleAccount.PrivilegedSwitch), scenarioState.Scenario.GetSwitch(SettingsSampleAccount.TwoFactorSwitch));
 
     public WorkbenchAuthenticationStateProvider(WorkbenchScenarioState scenarioState, WorkbenchElevation elevation, WorkbenchDeviceStore deviceStore, WorkbenchTenants tenants)
     {
@@ -36,7 +39,7 @@ public sealed class WorkbenchAuthenticationStateProvider : AuthenticationStatePr
         var current = Current;
 
         // Other changes leave the user as is, so they don't re-run the page's authorization.
-        if (current == shown)
+        if (current.Equals(shown))
             return;
 
         shown = current;

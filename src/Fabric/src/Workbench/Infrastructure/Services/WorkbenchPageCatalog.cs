@@ -250,6 +250,11 @@ public static class WorkbenchPageCatalog
                     new(SettingsSampleAccount.On, nameof(WorkbenchStrings.SettingsPasskeyOn)),
                     new(SettingsSampleAccount.Unavailable, nameof(WorkbenchStrings.SettingsPasskeyUnavailable))
                 ]),
+                new(SettingsSampleAccount.PrivilegedSwitch, nameof(WorkbenchStrings.SettingsSwitchPrivileged),
+                [
+                    new("yes", nameof(WorkbenchStrings.SettingsPrivileged)),
+                    new(SettingsSampleAccount.NotPrivileged, nameof(WorkbenchStrings.SettingsNotPrivileged))
+                ]),
                 ConfirmSwitch()
             ]
         },
@@ -384,6 +389,11 @@ public static class WorkbenchPageCatalog
                 [
                     new(SignInHost.PageSurface, nameof(WorkbenchStrings.SignInSurfacePage)),
                     new(SignInHost.DialogSurface, nameof(WorkbenchStrings.SignInSurfaceDialog))
+                ]),
+                new(SignInHost.SignUpSwitch, nameof(WorkbenchStrings.SignInSwitchSignUp),
+                [
+                    new(SignInHost.SignUpOpen, nameof(WorkbenchStrings.SignInSignUpOpen)),
+                    new(SignInHost.SignUpClosed, nameof(WorkbenchStrings.SignInSignUpClosed))
                 ])
             ]
         },
@@ -401,7 +411,8 @@ public static class WorkbenchPageCatalog
                 new(AccountLockHost.DialogSwitch, nameof(WorkbenchStrings.AccountLockSwitchDialog),
                 [
                     new("lock", nameof(WorkbenchStrings.AccountLockDialogLock)),
-                    new(AccountLockHost.Unlock, nameof(WorkbenchStrings.AccountLockDialogUnlock))
+                    new(AccountLockHost.Unlock, nameof(WorkbenchStrings.AccountLockDialogUnlock)),
+                    new(AccountLockHost.UnlockLast, nameof(WorkbenchStrings.AccountLockDialogUnlockLast))
                 ])
             ]
         },
@@ -409,10 +420,21 @@ public static class WorkbenchPageCatalog
             "Sign up",
             "The app's own sign-up page, by email or phone, with its external sign-in buttons",
             BitIconName.AddFriend,
-            typeof(SignUpPage),
+            typeof(SignUpHost),
             nameof(WorkbenchStrings.CategoryAppPages),
             ["BitTextField", "BitPivot", "BitButton"],
-            "Start in a minute"),
+            "Start in a minute")
+        {
+            AppPageType = typeof(SignUpPage),
+            Switches =
+            [
+                new(SignInHost.SignUpSwitch, nameof(WorkbenchStrings.SignInSwitchSignUp),
+                [
+                    new(SignInHost.SignUpOpen, nameof(WorkbenchStrings.SignInSignUpOpen)),
+                    new(SignInHost.SignUpClosed, nameof(WorkbenchStrings.SignInSignUpClosed))
+                ])
+            ]
+        },
         new("confirm",
             "Confirm",
             "The app's own page that confirms a new account's email or phone with the code sent to it",

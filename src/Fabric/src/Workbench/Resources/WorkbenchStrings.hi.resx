@@ -579,6 +579,15 @@
     <data name="SettingsPasskeyUnavailable" xml:space="preserve">
         <value>इस डिवाइस पर संभव नहीं</value>
     </data>
+    <data name="SettingsSwitchPrivileged" xml:space="preserve">
+        <value>यह डिवाइस</value>
+    </data>
+    <data name="SettingsPrivileged" xml:space="preserve">
+        <value>विशेषाधिकार प्राप्त</value>
+    </data>
+    <data name="SettingsNotPrivileged" xml:space="preserve">
+        <value>विशेषाधिकार नहीं, सभी जगहें भरी हैं</value>
+    </data>
     <data name="SettingsSwitchConfirm" xml:space="preserve">
         <value>पुष्टि कि यह आप हैं</value>
     </data>
@@ -794,6 +803,9 @@
     <data name="AccountLockDialogUnlock" xml:space="preserve">
         <value>लॉक किया हुआ खाता खोलें</value>
     </data>
+    <data name="AccountLockDialogUnlockLast" xml:space="preserve">
+        <value>अनलॉक, आख़िरी कोशिश</value>
+    </data>
     <data name="OAuthLeavesNote" xml:space="preserve">
         <value>ऐप में, ब्राउज़र अब इस उत्तर के साथ अनुरोध करने वाले ऐप पर लौटता है।</value>
     </data>
@@ -895,6 +907,15 @@
     </data>
     <data name="SignInSurfaceDialog" xml:space="preserve">
         <value>डायलॉग</value>
+    </data>
+    <data name="SignInSwitchSignUp" xml:space="preserve">
+        <value>साइन-अप</value>
+    </data>
+    <data name="SignInSignUpOpen" xml:space="preserve">
+        <value>खुला</value>
+    </data>
+    <data name="SignInSignUpClosed" xml:space="preserve">
+        <value>बंद</value>
     </data>
     <data name="SitePricingTitle" xml:space="preserve">
         <value>कीमतें</value>

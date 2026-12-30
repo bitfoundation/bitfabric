@@ -384,6 +384,11 @@ public static class WorkbenchPageCatalog
                     new(SettingsSampleAccount.On, nameof(WorkbenchStrings.SettingsPasskeyOn)),
                     new(SettingsSampleAccount.Unavailable, nameof(WorkbenchStrings.SettingsPasskeyUnavailable))
                 ]),
+                new(SettingsSampleAccount.PrivilegedSwitch, nameof(WorkbenchStrings.SettingsSwitchPrivileged),
+                [
+                    new("yes", nameof(WorkbenchStrings.SettingsPrivileged)),
+                    new(SettingsSampleAccount.NotPrivileged, nameof(WorkbenchStrings.SettingsNotPrivileged))
+                ]),
                 ConfirmSwitch()
             ]
         },
@@ -467,6 +472,11 @@ public static class WorkbenchPageCatalog
                 [
                     new(SignInHost.PageSurface, nameof(WorkbenchStrings.SignInSurfacePage)),
                     new(SignInHost.DialogSurface, nameof(WorkbenchStrings.SignInSurfaceDialog))
+                ]),
+                new(SignInHost.SignUpSwitch, nameof(WorkbenchStrings.SignInSwitchSignUp),
+                [
+                    new(SignInHost.SignUpOpen, nameof(WorkbenchStrings.SignInSignUpOpen)),
+                    new(SignInHost.SignUpClosed, nameof(WorkbenchStrings.SignInSignUpClosed))
                 ])
             ]
         },
@@ -484,7 +494,8 @@ public static class WorkbenchPageCatalog
                 new(AccountLockHost.DialogSwitch, nameof(WorkbenchStrings.AccountLockSwitchDialog),
                 [
                     new("lock", nameof(WorkbenchStrings.AccountLockDialogLock)),
-                    new(AccountLockHost.Unlock, nameof(WorkbenchStrings.AccountLockDialogUnlock))
+                    new(AccountLockHost.Unlock, nameof(WorkbenchStrings.AccountLockDialogUnlock)),
+                    new(AccountLockHost.UnlockLast, nameof(WorkbenchStrings.AccountLockDialogUnlockLast))
                 ])
             ]
         },
@@ -492,9 +503,20 @@ public static class WorkbenchPageCatalog
             nameof(WorkbenchStrings.AppSignUpTitle),
             nameof(WorkbenchStrings.AppSignUpDescription),
             BitIconName.AddFriend,
-            typeof(SignUpPage),
+            typeof(SignUpHost),
             nameof(WorkbenchStrings.CategoryAppPages),
-            ["BitTextField", "BitPivot", "BitButton", "BitLink"]),
+            ["BitTextField", "BitPivot", "BitButton", "BitLink"])
+        {
+            AppPageType = typeof(SignUpPage),
+            Switches =
+            [
+                new(SignInHost.SignUpSwitch, nameof(WorkbenchStrings.SignInSwitchSignUp),
+                [
+                    new(SignInHost.SignUpOpen, nameof(WorkbenchStrings.SignInSignUpOpen)),
+                    new(SignInHost.SignUpClosed, nameof(WorkbenchStrings.SignInSignUpClosed))
+                ])
+            ]
+        },
         new("confirm",
             nameof(WorkbenchStrings.AppConfirmTitle),
             nameof(WorkbenchStrings.AppConfirmDescription),

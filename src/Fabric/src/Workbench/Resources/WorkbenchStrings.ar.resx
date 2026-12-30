@@ -579,6 +579,15 @@
     <data name="SettingsPasskeyUnavailable" xml:space="preserve">
         <value>غير ممكن على هذا الجهاز</value>
     </data>
+    <data name="SettingsSwitchPrivileged" xml:space="preserve">
+        <value>هذا الجهاز</value>
+    </data>
+    <data name="SettingsPrivileged" xml:space="preserve">
+        <value>مميز</value>
+    </data>
+    <data name="SettingsNotPrivileged" xml:space="preserve">
+        <value>غير مميز، كل الأماكن مشغولة</value>
+    </data>
     <data name="SettingsSwitchConfirm" xml:space="preserve">
         <value>تأكيد هويتك</value>
     </data>
@@ -794,6 +803,9 @@
     <data name="AccountLockDialogUnlock" xml:space="preserve">
         <value>فتح حساب مقفل</value>
     </data>
+    <data name="AccountLockDialogUnlockLast" xml:space="preserve">
+        <value>فتح القفل، آخر محاولة</value>
+    </data>
     <data name="OAuthLeavesNote" xml:space="preserve">
         <value>في التطبيق، يعود المتصفح الآن إلى التطبيق الطالب بهذه الإجابة.</value>
     </data>
@@ -895,6 +907,15 @@
     </data>
     <data name="SignInSurfaceDialog" xml:space="preserve">
         <value>نافذة حوار</value>
+    </data>
+    <data name="SignInSwitchSignUp" xml:space="preserve">
+        <value>إنشاء الحسابات</value>
+    </data>
+    <data name="SignInSignUpOpen" xml:space="preserve">
+        <value>مفتوح</value>
+    </data>
+    <data name="SignInSignUpClosed" xml:space="preserve">
+        <value>مغلق</value>
     </data>
     <data name="SitePricingTitle" xml:space="preserve">
         <value>الأسعار</value>

@@ -579,6 +579,15 @@
     <data name="SettingsPasskeyUnavailable" xml:space="preserve">
         <value>此设备不支持</value>
     </data>
+    <data name="SettingsSwitchPrivileged" xml:space="preserve">
+        <value>此设备</value>
+    </data>
+    <data name="SettingsPrivileged" xml:space="preserve">
+        <value>特权</value>
+    </data>
+    <data name="SettingsNotPrivileged" xml:space="preserve">
+        <value>非特权，名额已满</value>
+    </data>
     <data name="SettingsSwitchConfirm" xml:space="preserve">
         <value>确认是您本人</value>
     </data>
@@ -794,6 +803,9 @@
     <data name="AccountLockDialogUnlock" xml:space="preserve">
         <value>打开已锁定的账户</value>
     </data>
+    <data name="AccountLockDialogUnlockLast" xml:space="preserve">
+        <value>解锁，最后一次机会</value>
+    </data>
     <data name="OAuthLeavesNote" xml:space="preserve">
         <value>在应用中，浏览器现在会带着此答复返回发出请求的应用。</value>
     </data>
@@ -895,6 +907,15 @@
     </data>
     <data name="SignInSurfaceDialog" xml:space="preserve">
         <value>对话框</value>
+    </data>
+    <data name="SignInSwitchSignUp" xml:space="preserve">
+        <value>注册</value>
+    </data>
+    <data name="SignInSignUpOpen" xml:space="preserve">
+        <value>开放</value>
+    </data>
+    <data name="SignInSignUpClosed" xml:space="preserve">
+        <value>关闭</value>
     </data>
     <data name="SitePricingTitle" xml:space="preserve">
         <value>价格</value>

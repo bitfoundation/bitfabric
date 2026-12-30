@@ -375,6 +375,15 @@
     <data name="SettingsPasskeyUnavailable" xml:space="preserve">
         <value>Inte möjligt på den här enheten</value>
     </data>
+    <data name="SettingsSwitchPrivileged" xml:space="preserve">
+        <value>Den här enheten</value>
+    </data>
+    <data name="SettingsPrivileged" xml:space="preserve">
+        <value>Privilegierad</value>
+    </data>
+    <data name="SettingsNotPrivileged" xml:space="preserve">
+        <value>Inte privilegierad, alla platser är upptagna</value>
+    </data>
     <data name="SettingsSwitchConfirm" xml:space="preserve">
         <value>Bekräfta att det är du</value>
     </data>
@@ -1119,6 +1128,9 @@ Mer i [dina inställningar](/settings).</value>
     <data name="AccountLockDialogUnlock" xml:space="preserve">
         <value>Öppna ett låst konto</value>
     </data>
+    <data name="AccountLockDialogUnlockLast" xml:space="preserve">
+        <value>Lås upp, sista försöket</value>
+    </data>
     <data name="AppConfirmTitle" xml:space="preserve">
         <value>Bekräfta</value>
     </data>
@@ -1469,6 +1481,15 @@ Mer i [dina inställningar](/settings).</value>
     </data>
     <data name="SignInSurfaceDialog" xml:space="preserve">
         <value>Dialogruta</value>
+    </data>
+    <data name="SignInSwitchSignUp" xml:space="preserve">
+        <value>Registrering</value>
+    </data>
+    <data name="SignInSignUpOpen" xml:space="preserve">
+        <value>Öppen</value>
+    </data>
+    <data name="SignInSignUpClosed" xml:space="preserve">
+        <value>Stängd</value>
     </data>
     <data name="NotAuthorizedCaseInvited" xml:space="preserve">
         <value>Bara en inbjudan</value>

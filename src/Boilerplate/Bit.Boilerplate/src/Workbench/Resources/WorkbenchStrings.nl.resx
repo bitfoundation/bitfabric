@@ -375,6 +375,15 @@
     <data name="SettingsPasskeyUnavailable" xml:space="preserve">
         <value>Niet mogelijk op dit apparaat</value>
     </data>
+    <data name="SettingsSwitchPrivileged" xml:space="preserve">
+        <value>Dit apparaat</value>
+    </data>
+    <data name="SettingsPrivileged" xml:space="preserve">
+        <value>Geprivilegieerd</value>
+    </data>
+    <data name="SettingsNotPrivileged" xml:space="preserve">
+        <value>Niet geprivilegieerd, alle plaatsen bezet</value>
+    </data>
     <data name="SettingsSwitchConfirm" xml:space="preserve">
         <value>Bevestigen dat u het bent</value>
     </data>
@@ -1119,6 +1128,9 @@ Meer in [je instellingen](/settings).</value>
     <data name="AccountLockDialogUnlock" xml:space="preserve">
         <value>Een vergrendeld account openen</value>
     </data>
+    <data name="AccountLockDialogUnlockLast" xml:space="preserve">
+        <value>Ontgrendelen, laatste poging</value>
+    </data>
     <data name="AppConfirmTitle" xml:space="preserve">
         <value>Bevestigen</value>
     </data>
@@ -1469,6 +1481,15 @@ Meer in [je instellingen](/settings).</value>
     </data>
     <data name="SignInSurfaceDialog" xml:space="preserve">
         <value>Dialoogvenster</value>
+    </data>
+    <data name="SignInSwitchSignUp" xml:space="preserve">
+        <value>Registratie</value>
+    </data>
+    <data name="SignInSignUpOpen" xml:space="preserve">
+        <value>Open</value>
+    </data>
+    <data name="SignInSignUpClosed" xml:space="preserve">
+        <value>Gesloten</value>
     </data>
     <data name="NotAuthorizedCaseInvited" xml:space="preserve">
         <value>Alleen een uitnodiging</value>

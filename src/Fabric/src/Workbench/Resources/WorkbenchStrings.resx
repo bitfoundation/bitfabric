@@ -579,6 +579,15 @@
     <data name="SettingsPasskeyUnavailable" xml:space="preserve">
         <value>Not possible on this device</value>
     </data>
+    <data name="SettingsSwitchPrivileged" xml:space="preserve">
+        <value>This device</value>
+    </data>
+    <data name="SettingsPrivileged" xml:space="preserve">
+        <value>Privileged</value>
+    </data>
+    <data name="SettingsNotPrivileged" xml:space="preserve">
+        <value>Not privileged, every place taken</value>
+    </data>
     <data name="SettingsSwitchConfirm" xml:space="preserve">
         <value>Confirming it's you</value>
     </data>
@@ -794,6 +803,9 @@ More in [your settings](/settings).</value>
     <data name="AccountLockDialogUnlock" xml:space="preserve">
         <value>Open a locked account</value>
     </data>
+    <data name="AccountLockDialogUnlockLast" xml:space="preserve">
+        <value>Unlock, last try</value>
+    </data>
     <data name="OAuthLeavesNote" xml:space="preserve">
         <value>In the app, the browser now goes back to the asking app with this answer.</value>
     </data>
@@ -895,6 +907,15 @@ More in [your settings](/settings).</value>
     </data>
     <data name="SignInSurfaceDialog" xml:space="preserve">
         <value>Dialog</value>
+    </data>
+    <data name="SignInSwitchSignUp" xml:space="preserve">
+        <value>Sign-up</value>
+    </data>
+    <data name="SignInSignUpOpen" xml:space="preserve">
+        <value>Open</value>
+    </data>
+    <data name="SignInSignUpClosed" xml:space="preserve">
+        <value>Closed</value>
     </data>
     <data name="SitePricingTitle" xml:space="preserve">
         <value>Pricing</value>

@@ -29,7 +29,7 @@ public partial class SettingsHost
     private string Section => Scenario.GetSwitch(SectionSwitch)
         ?? (Scenario.GetSwitch(SettingsSampleAccount.TwoFactorSwitch) is not null ? PageUrls.SettingsSections.Tfa
           : Scenario.GetSwitch(SettingsSampleAccount.PasskeySwitch) is not null ? PageUrls.SettingsSections.Account
-          : Scenario.GetSwitch(WorkbenchElevation.Switch) is not null ? PageUrls.SettingsSections.Sessions
+          : (Scenario.GetSwitch(SettingsSampleAccount.PrivilegedSwitch) ?? Scenario.GetSwitch(WorkbenchElevation.Switch)) is not null ? PageUrls.SettingsSections.Sessions
           : PageUrls.SettingsSections.Profile);
 
     protected override async Task OnInitializedAsync()

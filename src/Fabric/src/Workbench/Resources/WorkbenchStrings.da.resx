@@ -579,6 +579,15 @@
     <data name="SettingsPasskeyUnavailable" xml:space="preserve">
         <value>Ikke muligt på denne enhed</value>
     </data>
+    <data name="SettingsSwitchPrivileged" xml:space="preserve">
+        <value>Denne enhed</value>
+    </data>
+    <data name="SettingsPrivileged" xml:space="preserve">
+        <value>Privilegeret</value>
+    </data>
+    <data name="SettingsNotPrivileged" xml:space="preserve">
+        <value>Ikke privilegeret, alle pladser er optaget</value>
+    </data>
     <data name="SettingsSwitchConfirm" xml:space="preserve">
         <value>Bekræftelse af, at det er dig</value>
     </data>
@@ -794,6 +803,9 @@ Mere i [dine indstillinger](/settings).</value>
     <data name="AccountLockDialogUnlock" xml:space="preserve">
         <value>Åbn en låst konto</value>
     </data>
+    <data name="AccountLockDialogUnlockLast" xml:space="preserve">
+        <value>Lås op, sidste forsøg</value>
+    </data>
     <data name="OAuthLeavesNote" xml:space="preserve">
         <value>I appen går browseren nu tilbage til den app, der spurgte, med dette svar.</value>
     </data>
@@ -895,6 +907,15 @@ Mere i [dine indstillinger](/settings).</value>
     </data>
     <data name="SignInSurfaceDialog" xml:space="preserve">
         <value>Dialog</value>
+    </data>
+    <data name="SignInSwitchSignUp" xml:space="preserve">
+        <value>Oprettelse af konto</value>
+    </data>
+    <data name="SignInSignUpOpen" xml:space="preserve">
+        <value>Åben</value>
+    </data>
+    <data name="SignInSignUpClosed" xml:space="preserve">
+        <value>Lukket</value>
     </data>
     <data name="SitePricingTitle" xml:space="preserve">
         <value>Priser</value>

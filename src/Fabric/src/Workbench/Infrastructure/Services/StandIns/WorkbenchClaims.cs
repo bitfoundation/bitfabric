@@ -44,7 +44,8 @@ public static class WorkbenchClaims
         string[] features = user.Features ?? [.. (user.Role is AppRoles.Members ? AppFeatures.GetMembersFeatures() : AppFeatures.GetRoleImpliedFeatures(role => role == user.Role)).Select(feature => feature.Value)];
 
         // A global admin has unlimited privileged sessions (AppQuotas.GetRoleImpliedQuotas); anyone else gets the server's MaxPrivilegedSessionsCount.
-        var maxPrivilegedSessions = user.Role is AppRoles.GlobalAdmin ? AppClaimTypes.UNLIMITED_PRIVILEGED_SESSIONS : 3;
+        var isPrivileged = scenario.GetSwitch(SettingsSampleAccount.PrivilegedSwitch) is not SettingsSampleAccount.NotPrivileged;
+        var maxPrivilegedSessions = isPrivileged && user.Role is AppRoles.GlobalAdmin ? AppClaimTypes.UNLIMITED_PRIVILEGED_SESSIONS : 3;
 
         return
         [
@@ -56,7 +57,7 @@ public static class WorkbenchClaims
             new(AppClaimTypes.METHOD, "Password"),
             // A session of an account with two-factor on signed in with it.
             .. scenario.GetSwitch(SettingsSampleAccount.TwoFactorSwitch) is SettingsSampleAccount.On or SettingsSampleAccount.OneCodeLeft ? [new(AppClaimTypes.AMR, "mfa")] : Array.Empty<Claim>(),
-            new(AppClaimTypes.PRIVILEGED_SESSION, "true"),
+            new(AppClaimTypes.PRIVILEGED_SESSION, isPrivileged ? "true" : "false"),
             new(AppClaimTypes.MAX_PRIVILEGED_SESSIONS, maxPrivilegedSessions.ToString(CultureInfo.InvariantCulture)),
             new(AppClaimTypes.TENANT_ID, (tenantId ?? TenantId).ToString()),
             .. features.Select(feature => new Claim(AppClaimTypes.FEATURES, feature))
