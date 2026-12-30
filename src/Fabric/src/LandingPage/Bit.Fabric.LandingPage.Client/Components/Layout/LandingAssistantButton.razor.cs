@@ -45,6 +45,19 @@ public partial class LandingAssistantButton
     [Parameter] public EventCallback OnClick { get; set; }
 
 
+    /// <summary>What the display shows, in words: a screen reader and a tooltip have nothing else of it.</summary>
+    private string Label
+    {
+        get
+        {
+            if (Status.IsInVoiceCall) return Localizer[nameof(LandingStrings.AiChatPanelBackToVoiceCall)];
+
+            string label = Localizer[nameof(LandingStrings.AiChatPanelTitle)];
+
+            return Status.IsAnswering ? $"{label}: {Localizer[nameof(LandingStrings.AiChatInProgress)]}" : label;
+        }
+    }
+
     private string CallTime => $"{(int)Status.VoiceCallTime!.Value.TotalMinutes}:{Status.VoiceCallTime.Value.Seconds:00}";
 
     private int CallColumns => TimeStartColumn + CallTime.Sum(ColumnsOf);

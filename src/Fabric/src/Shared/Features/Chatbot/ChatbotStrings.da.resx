@@ -406,4 +406,13 @@
   <data name="AiChatToolReadingDocs" xml:space="preserve">
     <value>Læsning af dokumentationen</value>
   </data>
+  <data name="AiChatMessageTooLong" xml:space="preserve">
+    <value>En besked kan højst have {0:N0} tegn. Gør den kortere, eller send den i flere dele.</value>
+  </data>
+  <data name="AiChatVoiceNotSetUp" xml:space="preserve">
+    <value>Tale er ikke sat op endnu. Det virker, når dens AI-nøgle er tilføjet.</value>
+  </data>
+  <data name="AiChatReadAloudFailed" xml:space="preserve">
+    <value>Svaret kunne ikke læses højt.</value>
+  </data>
 </root>

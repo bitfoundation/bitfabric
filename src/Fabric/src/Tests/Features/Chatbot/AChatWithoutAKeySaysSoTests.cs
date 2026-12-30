@@ -1,6 +1,8 @@
 using Bit.BlazorUI;
+using Bit.Fabric.Server.Api.Features.Chatbot;
 using Bit.Fabric.Shared.Features.Chatbot;
 using static Bit.Fabric.Tests.Features.Chatbot.TestAiChatPanel;
+using static Bit.Fabric.Tests.Features.Chatbot.TestVoiceCall;
 
 namespace Bit.Fabric.Tests.Features.Chatbot;
 
@@ -32,5 +34,38 @@ public class AChatWithoutAKeySaysSoTests
 
         Assert.AreEqual(BitAiMessageStatus.Complete, answer.Status);
         Assert.AreEqual(AppStrings.ResourceManager.GetString(nameof(AppStrings.AiChatNoModelAnswer), culture), answer.GetText());
+    }
+
+    /// <summary>Dictation, read aloud and voice calls each have a key of their own, and their buttons show without it.</summary>
+    [TestMethod]
+    public async Task TheVoiceFeatures_Should_SayTheyAreNotSetUp()
+    {
+        await using var server = new AppTestServer();
+        await server.Build(configureTestConfiguration: configuration =>
+        {
+            configuration["AI:OpenAI:SpeechToTextApiKey"] = null;
+            configuration["AI:OpenAI:TextToSpeechApiKey"] = null;
+            configuration["AI:OpenAI:RealtimeApiKey"] = null;
+        }).Start(TestContext.CancellationToken);
+
+        await using var client = server.CreateAppClient();
+        await TestAccountUtils.CreateAndSignIn(client, TestContext.CancellationToken);
+
+        const string answer = "It's in the settings.";
+        var signature = server.ApiApp.Services.GetRequiredService<ChatbotAnswerSigner>().Sign(answer);
+
+        Func<Task>[] uses =
+        [
+            () => client.HttpClient.PostAsync("api/v1/Chatbot/TranscribeSpeech", new MultipartFormDataContent { { new ByteArrayContent([1, 2, 3]), "file", "recording" } }, TestContext.CancellationToken),
+            () => client.HttpClient.PostAsJsonAsync("api/v1/Chatbot/SynthesizeSpeech", new { Text = answer, Signature = signature }, TestContext.CancellationToken),
+            () => Start(client, TestContext.CancellationToken)
+        ];
+
+        foreach (var use in uses)
+        {
+            var refused = await Assert.ThrowsExactlyAsync<BadRequestException>(use);
+
+            Assert.AreEqual(AppStrings.AiChatVoiceNotSetUp, refused.Message);
+        }
     }
 }

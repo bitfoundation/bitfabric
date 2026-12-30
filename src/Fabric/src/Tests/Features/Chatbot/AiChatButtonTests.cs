@@ -6,7 +6,7 @@ using Bunit;
 
 namespace Bit.Fabric.Tests.Features.Chatbot;
 
-/// <summary>The AI chat's floating button draws a voice call's time in dots, so no text of the page says what it reads.</summary>
+/// <summary>The AI chat's floating button says what the chat is doing in dots, which no text of the page repeats but its name.</summary>
 [TestClass]
 public class AiChatButtonTests
 {
@@ -29,6 +29,22 @@ public class AiChatButtonTests
             .#..#...#.#.#...#
             ###.###...###.###
             """.ReplaceLineEndings("\n"), LitDots(button.Find("svg path:not(.unlit)").GetAttribute("d")!));
+    }
+
+    [TestMethod, TestCategory("FastTest")]
+    public async Task ItsName_Should_SayWhatTheChatIsDoing()
+    {
+        await using var ctx = AppFeaturesPanelTests.CreateContext(_ => { });
+
+        string NameOf(AppAiChatStatus status) => ctx.Render<AppAiChatButton>(parameters => parameters
+            .Add(b => b.Status, status)).Find("button").GetAttribute("aria-label")!;
+
+        var atRest = AppStrings.AiChatPanelTitle;
+
+        Assert.AreEqual(atRest, NameOf(new()));
+        Assert.AreEqual($"{atRest}: {AppStrings.AiChatInProgress}", NameOf(new(IsAnswering: true)));
+        Assert.AreEqual($"{atRest}: {AppStrings.AiChatApprovalWaiting}", NameOf(new(IsAnswering: true, NeedsAnswer: true)));
+        Assert.AreEqual(AppStrings.AiChatPanelBackToVoiceCall, NameOf(new(VoiceCallTime: TimeSpan.FromSeconds(5))));
     }
 
     private static string LitDots(string path)

@@ -40,6 +40,7 @@ public class ChatbotBillIsBoundedTests
             Assert.IsEmpty(chatClient.ReceivedConversations, "A message longer than any the panel sends reached the model.");
             Assert.AreEqual(BitAiMessageStatus.Failed, refused.Status);
             Assert.IsNotNull(refused.Error, "The answer says why it failed.");
+            Assert.AreEqual(string.Format(AppStrings.AiChatMessageTooLong, AiChatMessage.MaxContentLength), refused.Error.Message);
             Assert.IsFalse(refused.Error.IsRetryable, "Sending it again would be refused again, so the panel must not offer to.");
 
             await panel.Ask(new string('a', AiChatMessage.MaxContentLength), cancellationToken: cancellationToken);

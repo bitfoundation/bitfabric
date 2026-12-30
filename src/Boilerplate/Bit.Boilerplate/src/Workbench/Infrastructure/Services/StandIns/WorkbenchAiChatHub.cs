@@ -75,9 +75,11 @@ public class WorkbenchAiChatHub(IStringLocalizer<WorkbenchStrings> localizer, IS
             yield return new BitAiToolApprovalRequestedEvent(callId) { Reason = appLocalizer[nameof(AppStrings.AiChatApprovalClearAppFilesDescription)], AllowApproveAlways = false };
             var decision = await approvalBroker.WaitAsync(callId, cancellationToken);
             // Approved, a view has no files to clear; the text is what the server tells its model (See AppChatbot.ClearAppFiles).
-            yield return new BitAiToolResultEvent(callId, BitAiToolOutcome.FromText(decision is BitAiApprovalDecision.Rejected
-                ? "The user declined, so nothing was cleared. Carry on another way, and don't offer it again unless they bring it up."
-                : "The user approved, and the app files are being cleared: the app signs out, deletes this conversation and restarts."));
+            // Declined, the panel gets no result, as from the server.
+            if (decision is not BitAiApprovalDecision.Rejected)
+            {
+                yield return new BitAiToolResultEvent(callId, BitAiToolOutcome.FromText("The user approved, and the app files are being cleared: the app signs out, deletes this conversation and restarts."));
+            }
         }
         else if (Asks(nameof(WorkbenchStrings.AiChatAskSteps)))
         {
