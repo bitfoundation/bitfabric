@@ -78,8 +78,19 @@ public class UserFeaturesAndQuotasTests
         //#if (module == "Admin")
         await memberClient.GetController<IProductController>().Get(cancellationToken);
         await memberClient.GetController<ICategoryController>().Get(cancellationToken);
-        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => memberClient.GetController<IProductController>().Delete(Guid.NewGuid(), 0, cancellationToken));
-        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => memberClient.GetController<ICategoryController>().Delete(Guid.NewGuid(), 0, cancellationToken));
+
+        foreach (var change in new Func<Task>[]
+        {
+            () => memberClient.GetController<IProductController>().Create(new() { Name = "Lamp", CategoryId = Guid.NewGuid() }, cancellationToken),
+            () => memberClient.GetController<IProductController>().Update(new() { Id = Guid.NewGuid(), Name = "Lamp", CategoryId = Guid.NewGuid() }, cancellationToken),
+            () => memberClient.GetController<IProductController>().Delete(Guid.NewGuid(), 0, cancellationToken),
+            () => memberClient.GetController<ICategoryController>().Create(new() { Name = "Lighting" }, cancellationToken),
+            () => memberClient.GetController<ICategoryController>().Update(new() { Id = Guid.NewGuid(), Name = "Lighting" }, cancellationToken),
+            () => memberClient.GetController<ICategoryController>().Delete(Guid.NewGuid(), 0, cancellationToken)
+        })
+        {
+            await Assert.ThrowsExactlyAsync<ForbiddenException>(change, "Seeing the catalog isn't changing it.");
+        }
         //#endif
 
         //#if (notification == true || signalR == true)
