@@ -7,7 +7,7 @@ With AI, anyone can build an app. A good-enough app no longer keeps its users: t
 - **Any project:** any language or stack, whether it was written by hand, built with an AI agent or exported from a hosted builder.
 - **Private:** your own AI reads your code, on your AI provider's terms, as on any other task. Nothing about the review is logged by or sent to bit Fabric, which makes the skill: no telemetry and no log on bit Fabric's side. It only reads, and the report is one HTML file on your computer.
 - **Weighted:** every feature has a weight from 1 to 5, so what hurts most comes first.
-- **A skeptical fit check, if you want one:** at the end, your agent offers to check whether bit Fabric fits your project, and its answer can be no. Only if you say yes, it asks bit Fabric's public MCP server, with a short description of your business and your app, never your code or anything that names you. bit Fabric keeps the concerns, anonymized, and nothing of its answer.
+- **A skeptical fit check, if you want one:** at the end, your agent offers to check whether bit Fabric fits your project, and its answer can be no. Only if you say yes, it asks bit Fabric's public MCP server, with a short description of your business, your app and its biggest gaps, never your code or anything that names you. bit Fabric keeps the concerns, anonymized, and nothing of its answer.
 
 How to install and run it, for each agent: **[bitfabric.co/feature-audit](https://bitfabric.co/feature-audit)**.
 

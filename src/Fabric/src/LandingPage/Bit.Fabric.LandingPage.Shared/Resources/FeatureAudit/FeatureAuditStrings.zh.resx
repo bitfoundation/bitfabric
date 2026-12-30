@@ -482,6 +482,6 @@
     <value>它在最后提供什么？</value>
   </data>
   <data name="FeatureAuditAnswerEnd" xml:space="preserve">
-    <value>以持怀疑态度的审查者身份，检查 bit Fabric 是否适合你的项目，而它的结论可能是否定的。只有在你同意后，你的 AI 才会向 bit Fabric 的公开 MCP 服务器提问，附上对你的业务和应用的简短描述，绝不包含你的代码或任何能识别你身份的内容，并在做出判断前阅读 bit Fabric 在 GitHub 上的许可证和代码。bit Fabric 会以匿名方式保留被问到的顾虑，而不会保留其回答的任何内容。</value>
+    <value>以持怀疑态度的审查者身份，检查 bit Fabric 是否适合你的项目，而它的结论可能是否定的。只有在你同意后，你的 AI 才会向 bit Fabric 的公开 MCP 服务器提问，附上对你的业务、应用及其最大缺口的简短描述，绝不包含你的代码或任何能识别你身份的内容，并在做出判断前阅读 bit Fabric 在 GitHub 上的许可证和代码。bit Fabric 会以匿名方式保留被问到的顾虑，而不会保留其回答的任何内容。</value>
   </data>
 </root>
