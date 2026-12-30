@@ -436,4 +436,13 @@
   <data name="AssistantCouldNotAnswer" xml:space="preserve">
     <value>{0} نتوانست پاسخ بدهد. دوباره تلاش کنید.</value>
   </data>
+  <data name="AiChatMessageTooLong" xml:space="preserve">
+    <value>یک پیام حداکثر می‌تواند {0:N0} نویسه داشته باشد. کوتاه‌ترش کنید یا آن را در چند پیام بفرستید.</value>
+  </data>
+  <data name="AiChatVoiceNotSetUp" xml:space="preserve">
+    <value>قابلیت صوتی هنوز راه‌اندازی نشده است. بعد از اضافه شدن کلید AI آن، کار می‌کند.</value>
+  </data>
+  <data name="AiChatReadAloudFailed" xml:space="preserve">
+    <value>پاسخ با صدای بلند خوانده نشد.</value>
+  </data>
 </root>

@@ -61,6 +61,7 @@ public class DocsMcpCodeIndexer(IOptions<ServerApiSettings> settings,
         catch (Exception exp) when (cancellationToken.IsCancellationRequested is false)
         {
             logger.LogError(exp, "Preparing the source code index of /public-mcp failed, retrying in {RetryInterval}.", retryInterval);
+            versions.ReportProblem("the newest bit platform code could not be prepared; retry in a quarter of an hour");
             return false;
         }
     }
@@ -74,11 +75,7 @@ public class DocsMcpCodeIndexer(IOptions<ServerApiSettings> settings,
             return false;
         }
 
-        if (await bitPlatformTags.GetNewest(cancellationToken) is not { } newest)
-        {
-            versions.ReportProblem("the bit platform tags could not be read from GitHub; retry in a few minutes");
-            return false;
-        }
+        var newest = await bitPlatformTags.GetNewest(cancellationToken);
 
         if (versions.Served?.Name != newest.Name)
         {
@@ -97,6 +94,7 @@ public class DocsMcpCodeIndexer(IOptions<ServerApiSettings> settings,
             logger.LogInformation("The source code tools of /public-mcp read {VersionName} now, in place of {ReplacedVersionName}.", newest.Name, replaced?.Name ?? "nothing");
         }
 
+        RemoveOtherCliVersions();
         RemoveSourcesOtherThan(versions.Served!);
         await RemoveIndexesOtherThan(versions.Served!, cancellationToken);
 
@@ -104,6 +102,27 @@ public class DocsMcpCodeIndexer(IOptions<ServerApiSettings> settings,
     }
 
     private string SourcesDirectory => Path.Combine(Options.DataDirectoryPath!, "sources");
+
+    /// <summary>Deletes every codebase-memory installed here but the configured version, a few hundred MB each.</summary>
+    private void RemoveOtherCliVersions()
+    {
+        var cliDirectory = Path.Combine(Options.DataDirectoryPath!, "cli");
+
+        // A configured executable may be one of them.
+        if (string.IsNullOrWhiteSpace(Options.CliPath) is false || Directory.Exists(cliDirectory) is false) return;
+
+        foreach (var directory in Directory.EnumerateDirectories(cliDirectory).Where(directory => Path.GetFileName(directory) != Options.CliVersion))
+        {
+            try
+            {
+                Directory.Delete(directory, recursive: true);
+            }
+            catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
+            {
+                logger.LogWarning(exp, "Deleting {Directory} failed, retrying on the next pass.", directory);
+            }
+        }
+    }
 
     /// <summary>
     /// Deletes the sources of every tag but the served one's: the one it replaced, and any an earlier run of the app left

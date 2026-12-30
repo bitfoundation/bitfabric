@@ -133,9 +133,10 @@ visitor's comments stay in their tab until it reloads.
 ## How it stays in step with the app
 
 - It references `Client.Core`, so the theme, the styles and the components are the app's own.
-- The app's navigation, header, account menu and bottom bar are drawn by `Components/Chrome`, a copy that can show the
-  signed-out, signed-in and multi-account states without a server. It and the app's originals start with `[mirror]`
-  comments naming each other, as do the host page in `Components/App.razor` and the storage service.
+- Every page is drawn in the app's own frame, `AppShell`: its menu, header, account menu and bottom bar show the
+  signed-out, signed-in and multi-account states on the stand-ins in `Infrastructure/Services/StandIns`.
+- The host page in `Components/App.razor`, what `PreviewSurface.razor` puts around a page and the storage service start
+  with `[mirror]` comments naming the app's originals, which name them back.
 - The app's pages in the list are the app's own components, not copies: `Infrastructure/Services/WorkbenchPageCatalog.cs`
   names them, and the stand-ins in `Components/Pages/AppPages` and `Infrastructure/Services/StandIns` answer in place of
   the server. A page is copied here only to redesign it.

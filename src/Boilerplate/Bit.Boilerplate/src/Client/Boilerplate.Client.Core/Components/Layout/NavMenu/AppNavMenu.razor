@@ -10,7 +10,14 @@
 }
 
 @*#if (module == "Sales")*@
+@*#if (IsInsideProjectTemplate == true)*@
+@if (false) // As in AppMainMenu.
+{
+    @*#endif*@
 <AppTopBar Menu="this" />
+    @*#if (IsInsideProjectTemplate == true)*@
+}
+@*#endif*@
 @*#else*@
 @if (entriesDeferred is false)
 {

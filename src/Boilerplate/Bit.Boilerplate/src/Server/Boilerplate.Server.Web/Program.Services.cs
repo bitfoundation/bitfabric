@@ -201,6 +201,14 @@ public static partial class Program
 
         services.AddScoped<IAuthTokenProvider, ServerSideAuthTokenProvider>();
 
+        services.AddScoped(sp =>
+        {
+            var timeZoneService = ActivatorUtilities.CreateInstance<TimeZoneService>(sp);
+            timeZoneService.StartIn(sp.GetRequiredService<IHttpContextAccessor>().HttpContext?.Request.Query["time-zone"].ToString());
+
+            return timeZoneService;
+        });
+
         services.AddSingleton(_ => new SocketsHttpHandler
         {
             UseCookies = false,

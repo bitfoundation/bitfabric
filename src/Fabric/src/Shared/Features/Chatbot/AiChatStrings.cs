@@ -131,6 +131,8 @@ public sealed class AiChatStrings(IStringLocalizer<AppStrings> localizer) : BitA
 
     public override string ReadAloud => localizer[nameof(AppStrings.AiChatPanelReadAloud)];
 
+    public override string ReadAloudFailed(string error) => localizer[nameof(AppStrings.AiChatReadAloudFailed)];
+
     public override string StopReadingAloud => localizer[nameof(AppStrings.AiChatPanelStopReading)];
 
     // A tool's heading is the title the panel gives it (See AppAiChatTools), the same while it runs and once it's done:
@@ -145,7 +147,7 @@ public sealed class AiChatStrings(IStringLocalizer<AppStrings> localizer) : BitA
 
     public override string ToolCancelled(string tool) => localizer[nameof(AppStrings.AiChatToolCancelled), tool];
 
-    public override string ToolAwaitingApproval(string tool) => localizer[nameof(AppStrings.AiChatApprovalWaiting)];
+    public override string ToolAwaitingApproval(string tool) => $"{tool}: {localizer[nameof(AppStrings.AiChatApprovalWaiting)]}";
 
     public override string Approve => localizer[nameof(AppStrings.AiChatApprovalApprove)];
 

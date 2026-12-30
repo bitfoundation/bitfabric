@@ -1,6 +1,4 @@
 @*+:cnd:noEmit*@
-@* [mirror] app chrome - nav panel, header, account menu and bottom bar - keep in sync with: *@
-@* - src/Workbench/Components/Chrome/ChromeShell.razor *@
 @inherits AppComponentBase
 
 @* The named scroll timeline lets the phone's bottom bar follow the scroll, and TrackScrollState takes it away once the page
@@ -8,7 +6,7 @@
 <BitAppShell PersistScroll TrackScrollState ScrollPadding="5rem 0 4rem" Styles="@(new() { Main = "scroll-timeline:--app-scroll block" })">
     <main class="@GetMainCssClass()">
         <div class="main-container">
-            @* The app's menu (MainLayout.razor): the nav panel beside the page, or with the Sales module the bar above it. *@
+            @* The app's menu (AppMainMenu.razor): the nav panel beside the page, or with the Sales module the bar above it. *@
             @if (IsIdentityPage is not true)
             {
                 @NavMenu

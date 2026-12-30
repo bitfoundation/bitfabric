@@ -69,7 +69,7 @@ public class ProfileSectionUITests : SettingsPageTest
         await PickUser(WorkbenchStrings.DemoUserYas);
         await CloseTools();
 
-        await Expect(AccountButton(WorkbenchStrings.DemoUserYas)).ToBeVisibleAsync();
+        await Expect(AccountButton(name)).ToBeVisibleAsync();
         await Expect(FullName).ToHaveValueAsync(name);
     }
 

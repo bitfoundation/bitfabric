@@ -1,15 +1,21 @@
+using System.Collections.Concurrent;
+using System.Diagnostics;
 using System.Net;
 using System.Runtime.CompilerServices;
 using System.Text;
+using System.Text.RegularExpressions;
 using Bit.BlazorUI;
 using Bit.Fabric.Server.Api.Features.DocsMcp;
 using Bit.Fabric.Server.Api.Features.Evaluation;
 using Bit.Fabric.Server.Api.Features.Evaluation.Models;
 using Bit.Fabric.Shared.Features.Chatbot;
 using Bit.Fabric.Tests.Features.DocsMcp;
+using Bit.Fabric.Tests.Features.Growth;
 using Microsoft.AspNetCore.Http.Connections;
 using Microsoft.AspNetCore.SignalR.Client;
 using Microsoft.Extensions.AI;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Time.Testing;
 using ModelContextProtocol.Client;
 using ModelContextProtocol.Protocol;
 using ZiggyCreatures.Caching.Fusion;
@@ -42,10 +48,9 @@ public partial class EvaluationTests
         Assert.Contains(EvaluationMcpTools.Instructions, mcp.ServerInstructions!, "An AI that connects learns it can evaluate bit Fabric with no project.");
 
         var tools = (await mcp.ListToolsAsync(cancellationToken: TestContext.CancellationToken)).ToArray();
-        Assert.AreSequenceEqual(new[] { PublicMcp.EvaluateToolName, PublicMcp.AskToolName }, tools.Take(2).Select(tool => tool.Name).ToArray(), "Both come first.");
-        Assert.Contains("SearchBitBlazorUI", tools.Select(tool => tool.Name).ToArray(), "Beside the documentation's tools.");
+        Assert.AreSequenceEqual(new[] { PublicMcp.EvaluateToolName, PublicMcp.AskToolName }, tools.Select(tool => tool.Name).ToArray(), "The ones that answer without a project.");
 
-        foreach (var tool in tools.Take(2))
+        foreach (var tool in tools)
         {
             var annotations = tool.ProtocolTool.Annotations;
             Assert.IsNotNull(annotations, tool.Name);
@@ -165,11 +170,7 @@ public partial class EvaluationTests
         var refused = await mcp.CallToolAsync(PublicMcp.AskToolName, new Dictionary<string, object?> { ["question"] = "One more?" }, cancellationToken: TestContext.CancellationToken);
         Assert.IsTrue(refused.IsError ?? false, "A caller gets its calls an hour, of either tool, and no more: each runs a model this server pays for.");
         Assert.Contains("calls this hour", Text(refused));
-
-        using var http = new HttpClient();
-        using var everyPage = await http.GetAsync(SiteTextAddress().Match(Text(refused)).Value, TestContext.CancellationToken);
-        Assert.AreEqual((HttpStatusCode.OK, "text/plain"), (everyPage.StatusCode, everyPage.Content.Headers.ContentType?.MediaType), "The address it is sent to has the site's text.");
-
+        await AssertLinksToTheSitesText(refused);
         Assert.AreEqual(EvaluationMcpTools.CallsPerHour, model.Calls);
     }
 
@@ -181,14 +182,95 @@ public partial class EvaluationTests
         await using var server = await StartServer(model, platform, configuration => configuration["EvaluationMcp:CallsPerDay"] = "2");
         await using var mcp = await Connect(server.AppServer);
         await using var other = await Connect(server.AppServer);
+        var log = new ErrorLog();
+        server.AppServer.ApiApp.Services.GetRequiredService<ILoggerFactory>().AddProvider(log);
 
         await Call(mcp, PublicMcp.AskToolName, new() { ["question"] = "Who owns the code?" });
         await Call(other, PublicMcp.AskToolName, new() { ["question"] = "Who owns the data?" });
 
-        var refused = await other.CallToolAsync(PublicMcp.AskToolName, new Dictionary<string, object?> { ["question"] = "Who owns the users?" }, cancellationToken: TestContext.CancellationToken);
-        Assert.IsTrue(refused.IsError ?? false, "Every caller together gets the day's calls, and no more.");
-        Assert.Contains("used up", Text(refused));
+        for (var i = 0; i < EvaluationMcpTools.CallsPerHour; i++)
+        {
+            var refused = await other.CallToolAsync(PublicMcp.AskToolName, new Dictionary<string, object?> { ["question"] = "Who owns the users?" }, cancellationToken: TestContext.CancellationToken);
+            Assert.IsTrue(refused.IsError ?? false, "Every caller together gets the day's calls, and no more.");
+            Assert.Contains("used up", Text(refused), $"Refusal {i + 1} names the day: a call the day refuses doesn't count in the hour.");
+        }
+
         Assert.AreEqual(2, model.Calls);
+        Assert.HasCount(1, log.Errors, "The team learns that the day is used up, once however many callers are refused.");
+        Assert.Contains("used up", log.Errors.Single());
+    }
+
+    [TestMethod]
+    public async Task WithoutAModel_EveryCall_Should_SaySo()
+    {
+        await using var platform = new FakeBitPlatform();
+        await using var server = await StartServer(model: null, platform);
+        await using var mcp = await Connect(server.AppServer);
+
+        for (var i = 0; i <= EvaluationMcpTools.CallsPerHour; i++)
+        {
+            var refused = await mcp.CallToolAsync(PublicMcp.AskToolName, new Dictionary<string, object?> { ["question"] = "Who owns the code?" }, cancellationToken: TestContext.CancellationToken);
+            Assert.IsTrue(refused.IsError ?? false);
+            Assert.Contains("isn't available here", Text(refused), $"Call {i + 1} ran no model, so it doesn't count in the hour.");
+        }
+    }
+
+    [TestMethod]
+    public async Task ARunWithoutAnAnswer_Should_BeAnError_WithTheSitesTextInstead()
+    {
+        await using var platform = new FakeBitPlatform();
+        await using var server = await StartServer(new ScriptedModel(_ => Task.FromResult(new ChatResponse(new ChatMessage(ChatRole.Assistant, "")))), platform);
+        await using var mcp = await Connect(server.AppServer);
+
+        var unanswered = await mcp.CallToolAsync(PublicMcp.AskToolName, new Dictionary<string, object?> { ["question"] = "Who owns the code?" }, cancellationToken: TestContext.CancellationToken);
+
+        Assert.IsTrue(unanswered.IsError ?? false, "The asking AI must not pass this on as bit Fabric's answer.");
+        await AssertLinksToTheSitesText(unanswered);
+    }
+
+    [TestMethod]
+    public async Task ARunTheModelNeverAnswers_Should_EndAtItsLimit()
+    {
+        var clock = new FakeTimeProvider(DateTimeOffset.UtcNow);
+        var asked = new TaskCompletionSource();
+        await using var platform = new FakeBitPlatform();
+        await using var server = await StartServer(new ScriptedModel(async cancellationToken =>
+        {
+            asked.TrySetResult();
+            await Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken);
+            throw new UnreachableException();
+        }), platform, configureServices: services => services.Replace(ServiceDescriptor.Singleton<TimeProvider>(clock)));
+        await using var mcp = await Connect(server.AppServer);
+
+        var call = mcp.CallToolAsync(PublicMcp.AskToolName, new Dictionary<string, object?> { ["question"] = "Who owns the code?" }, cancellationToken: TestContext.CancellationToken).AsTask();
+        await asked.Task.WaitAsync(TimeSpan.FromMinutes(1), TestContext.CancellationToken);
+        clock.Advance(TimeSpan.FromSeconds(124)); // Cloudflare ends a response that is silent for 125.
+
+        var ended = await call.WaitAsync(TimeSpan.FromSeconds(30), TestContext.CancellationToken);
+        Assert.IsTrue(ended.IsError ?? false, "The caller learns that there is no answer.");
+        Assert.Contains("couldn't be finished", Text(ended));
+    }
+
+    /// <summary>The share of the site read from the provider's cache is what an evaluation's cost depends on. DoNotParallelize: see <see cref="MetricRecorder"/>.</summary>
+    [TestMethod, DoNotParallelize]
+    public async Task ARunsUsage_Should_BeRecorded_WithItsCachedAndReasoningTokens()
+    {
+        const string tokenUsage = "gen_ai.client.token.usage";
+        await using var platform = new FakeBitPlatform();
+        await using var server = await StartServer(new ScriptedModel(_ => Task.FromResult(new ChatResponse(new ChatMessage(ChatRole.Assistant, "The code is the team's."))
+        {
+            Usage = new() { InputTokenCount = 62_000, CachedInputTokenCount = 60_000, OutputTokenCount = 700, ReasoningTokenCount = 300 }
+        })), platform);
+        await using var mcp = await Connect(server.AppServer);
+        using var metrics = new MetricRecorder(tokenUsage);
+
+        await Call(mcp, PublicMcp.AskToolName, new() { ["question"] = "Who owns the code?" });
+
+        var model = server.AppServer.ApiApp.Configuration["AI:Anthropic:ChatModel"];
+        foreach (var type in new[] { "input_text", "input_cached", "output_text", "output_reasoning" })
+        {
+            Assert.AreEqual(1, metrics.Count(tokenUsage, ("gen_ai.agent.name", "EvaluationAgent"), ("gen_ai.request.model", model), ("gen_ai.token.type", type)), $"{type} is recorded once.");
+        }
     }
 
     /// <summary>A model that never stops asking for tools still gets only a few rounds past the call's tool calls.</summary>
@@ -204,6 +286,28 @@ public partial class EvaluationTests
 
         Assert.IsLessThanOrEqualTo(EvaluationMcpTools.MaxToolCalls + 2, model.Rounds, "Each round past the tool calls is a request the server pays for.");
         Assert.IsFalse(string.IsNullOrWhiteSpace(answer), "The caller still gets an answer.");
+    }
+
+    /// <summary>DoNotParallelize: see <see cref="MetricRecorder"/>.</summary>
+    [TestMethod, DoNotParallelize]
+    public async Task TheUsageOfTheChatAndTheTools_Should_NameTheProviderTheModelRunsOn()
+    {
+        const string tokenUsage = "gen_ai.client.token.usage";
+        await using var platform = new FakeBitPlatform();
+        await using var server = await StartServer(new ScriptedModel(_ => Task.FromResult(new ChatResponse(new ChatMessage(ChatRole.Assistant, "The code is the team's."))
+        {
+            Usage = new() { InputTokenCount = 62_000, CachedInputTokenCount = 60_000, OutputTokenCount = 700 }
+        })), platform);
+        await using var mcp = await Connect(server.AppServer);
+        using var metrics = new MetricRecorder(tokenUsage);
+
+        await Chat(server.AppServer, "Who owns the code?", evaluation: false);
+        await Call(mcp, PublicMcp.AskToolName, new() { ["question"] = "Who owns the code?" });
+
+        foreach (var agent in new[] { "SupportAgent", "EvaluationAgent" })
+        {
+            Assert.AreEqual(1, metrics.Count(tokenUsage, ("gen_ai.agent.name", agent), ("gen_ai.provider.name", "anthropic"), ("gen_ai.token.type", "input_cached")), $"The usage of {agent}, whose model runs on Anthropic's api, is found under its provider.");
+        }
     }
 
     [TestMethod]
@@ -252,6 +356,9 @@ public partial class EvaluationTests
     [DataRow("Contact sara@bitfabric.co about the bakery.", false)]
     [DataRow("The business at bloomflowers.biz needs online orders.", false)]
     [DataRow("Call 5551234 about the bakery.", false)]
+    [DataRow("Call ۰۹۱۲ ۰۰۰ ۰۰۰۰ about the bakery.", false)]
+    [DataRow("Call ٠١٠ ٠٠٠٠ ٠٠٠٠ about the bakery.", false)]
+    [DataRow("A shop with ۲۰۰۰ orders a month: whether it can move.", true)]
     [DataRow("A shop on ASP.NET and Node.js today, 2,000 orders a month: whether it can move.", true)]
     public async Task Concerns_Should_BeKept_OnlyWhenTheyNameNobody(string concerns, bool kept)
     {
@@ -283,10 +390,22 @@ public partial class EvaluationTests
         return text;
     }
 
-    [GeneratedRegex(@"https?://\S+/llms-full\.txt")]
-    private static partial Regex SiteTextAddress();
-
     private static string Text(CallToolResult result) => string.Join("\n", result.Content.OfType<TextContentBlock>().Select(block => block.Text));
+
+    /// <summary>A refusal sends the asking AI to every page of the site in one file, so the address in it has to answer with them.</summary>
+    private async Task AssertLinksToTheSitesText(CallToolResult refused)
+    {
+        var address = SitesText().Match(Text(refused)).Value;
+        Assert.AreNotEqual("", address, $"\"{Text(refused)}\" links to the site.");
+
+        using var httpClient = new HttpClient();
+        using var response = await httpClient.GetAsync(address, TestContext.CancellationToken);
+        Assert.AreEqual((HttpStatusCode.OK, "text/plain"), (response.StatusCode, response.Content.Headers.ContentType?.MediaType), $"{address} answers with the site's text.");
+        Assert.Contains("Keycloak", await response.Content.ReadAsStringAsync(TestContext.CancellationToken), "/features' words are there.");
+    }
+
+    [GeneratedRegex(@"https?://\S+/llms-full\.txt")]
+    private static partial Regex SitesText();
 
     /// <summary>Connects the way a customer's own AI does: to /public-mcp, with no sign-in and no project.</summary>
     private async Task<McpClient> Connect(AppTestServer server)
@@ -356,12 +475,12 @@ public partial class EvaluationTests
     }
 
     /// <summary>
-    /// The app with <paramref name="model"/> as its chat model, whatever key this machine has, the license stood in and, when
-    /// given, <paramref name="platform"/> for everything /public-mcp reaches. A key is configured so the assistant is
-    /// registered, as on the site; the model it would reach is replaced.
+    /// The app, with the landing page beside it, whose pages the site content reads. <paramref name="model"/> is its chat
+    /// model, whatever key this machine has, or it has none; the license is stood in and, when given, so is everything
+    /// /public-mcp reaches, by <paramref name="platform"/>. A key is configured so the assistant is registered, as on the
+    /// site; the model it would reach is replaced.
     /// </summary>
-    /// <summary>The api, with the landing page beside it, whose pages the site content reads.</summary>
-    private async Task<LandingTestServer> StartServer(IChatClient model, FakeBitPlatform? platform = null, Action<Microsoft.Extensions.Configuration.ConfigurationManager>? configure = null)
+    private async Task<LandingTestServer> StartServer(IChatClient? model, FakeBitPlatform? platform = null, Action<Microsoft.Extensions.Configuration.ConfigurationManager>? configure = null, Action<IServiceCollection>? configureServices = null)
     {
         if (platform is not null)
         {
@@ -372,13 +491,19 @@ public partial class EvaluationTests
 
         await server.Build(configureTestAppServices: services =>
         {
-            services.Replace(ServiceDescriptor.Singleton<IChatClient>(new ChatClientBuilder(model).UseFunctionInvocation().Build()));
+            services.RemoveAll<IChatClient>();
+            if (model is not null)
+            {
+                services.AddSingleton(new ChatClientBuilder(model).UseFunctionInvocation().Build());
+            }
             services.AddHttpClient(SiteContent.HttpClientName).AddHttpMessageHandler(() => new LicenseHandler());
 
             if (platform is not null)
             {
                 services.AddHttpClient(DocsMcpHttp.ClientName).AddHttpMessageHandler(() => new FakeBitPlatform.Handler(platform));
             }
+
+            configureServices?.Invoke(services);
         }, configureTestAppConfiguration: configuration =>
         {
             configuration["WebAppRender:PrerenderEnabled"] = "true";
@@ -447,6 +572,41 @@ public partial class EvaluationTests
         }
 
         public object? GetService(Type serviceType, object? serviceKey = null) => null;
+
+        public void Dispose() { }
+    }
+
+    /// <summary>Answers every round with <paramref name="answer"/>.</summary>
+    private sealed class ScriptedModel(Func<CancellationToken, Task<ChatResponse>> answer) : IChatClient
+    {
+        public Task<ChatResponse> GetResponseAsync(IEnumerable<ChatMessage> messages, ChatOptions? options = null, CancellationToken cancellationToken = default) => answer(cancellationToken);
+
+        public async IAsyncEnumerable<ChatResponseUpdate> GetStreamingResponseAsync(IEnumerable<ChatMessage> messages, ChatOptions? options = null, [EnumeratorCancellation] CancellationToken cancellationToken = default)
+        {
+            foreach (var update in (await answer(cancellationToken)).ToChatResponseUpdates())
+            {
+                yield return update;
+            }
+        }
+
+        public object? GetService(Type serviceType, object? serviceKey = null) => null;
+
+        public void Dispose() { }
+    }
+
+    /// <summary>The errors the two tools log, from when it is added to the server's loggers on.</summary>
+    private sealed class ErrorLog : ILoggerProvider, ILogger
+    {
+        public ConcurrentQueue<string> Errors { get; } = [];
+
+        public ILogger CreateLogger(string categoryName)
+            => categoryName == typeof(EvaluationMcpTools).FullName ? this : Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+
+        public bool IsEnabled(LogLevel logLevel) => logLevel >= LogLevel.Error;
+
+        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter) => Errors.Enqueue(formatter(state, exception));
 
         public void Dispose() { }
     }

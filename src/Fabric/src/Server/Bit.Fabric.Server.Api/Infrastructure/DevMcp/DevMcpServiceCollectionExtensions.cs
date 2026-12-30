@@ -30,6 +30,8 @@ public static class DevMcpServiceCollectionExtensions
         return services.AddMcpServer()
             .WithHttpTransport(options =>
             {
+                // No session is kept, so the options below are made for each request, from its own address and scope.
+                options.Stateless = true;
                 options.ConfigureSessionOptions = async (httpContext, mcpOptions, cancellationToken) =>
                 {
                     if (httpContext.Request.Path.StartsWithSegments(DocsMcpServer.Path))

@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Logging;
+using ModelContextProtocol;
 using ModelContextProtocol.Server;
 
 namespace Bit.Fabric.Tests.Features.DocsMcp;
@@ -36,8 +37,14 @@ public sealed class FakeBitPlatform : IAsyncDisposable
     /// <summary>Hosts that answer 503 to everything, as a server that is down does.</summary>
     public ConcurrentDictionary<string, bool> Down { get; } = new(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>How long a host takes to answer a request that reaches it from now on. One that isn't here answers at once.</summary>
+    public ConcurrentDictionary<string, TimeSpan> Delays { get; } = new(StringComparer.OrdinalIgnoreCase);
+
     /// <summary>Every host asked for, in order.</summary>
     public ConcurrentQueue<string> Requested { get; } = [];
+
+    /// <summary>How many requests have reached <paramref name="host"/> so far.</summary>
+    public int RequestsTo(string host) => Requested.Count(requested => requested == host);
 
     /// <summary>codebase-memory's archives don't match the checksums published with them, as a tampered download wouldn't.</summary>
     public bool ServesTamperedCli { get; set; }
@@ -125,7 +132,7 @@ public sealed class FakeBitPlatform : IAsyncDisposable
         if (library.Name is "Bmage")
         {
             yield return McpServerTool.Create((string query) => $"{BmageAnswer} ({query})", new() { Name = "SearchBmage", Description = "Finds what Bmage does for a task." });
-            yield return McpServerTool.Create((string recipe) => $"The {recipe} recipe of Bmage.", new() { Name = "GetBmageRecipe", Description = "Returns a worked Bmage recipe." });
+            yield return McpServerTool.Create((string recipe) => recipe is "none" ? throw new McpProtocolException("Bmage has no recipe named none.", McpErrorCode.InvalidParams) : $"The {recipe} recipe of Bmage.", new() { Name = "GetBmageRecipe", Description = "Returns a worked Bmage recipe." });
             yield break;
         }
 
@@ -136,9 +143,14 @@ public sealed class FakeBitPlatform : IAsyncDisposable
     private async Task<HttpResponseMessage> Answer(HttpRequestMessage request, Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> send, CancellationToken cancellationToken)
     {
         var uri = request.RequestUri!;
+        var isDown = Down.ContainsKey(uri.Host);
+        var delay = Delays.GetValueOrDefault(uri.Host);
+
         Requested.Enqueue(uri.Host);
 
-        if (Down.ContainsKey(uri.Host))
+        await Task.Delay(delay, cancellationToken);
+
+        if (isDown)
             return new HttpResponseMessage(HttpStatusCode.ServiceUnavailable) { RequestMessage = request };
 
         if (uri.Host is "api.github.com" && uri.Segments is [_, "repos/", "bitfoundation/", var releasesOf, "releases"])

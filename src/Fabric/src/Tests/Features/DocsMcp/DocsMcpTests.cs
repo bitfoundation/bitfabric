@@ -105,7 +105,7 @@ public partial class DocsMcpTests
         Assert.AreEqual("riok/mapperly answers How?.", await Call(mcp, "AskGitHubRepository", new() { ["repoName"] = "riok/mapperly", ["question"] = "How?" }));
 
         var releases = await Call(mcp, "GetBitFabricReleases", new() { ["version"] = "10.6.0" });
-        Assert.StartsWith($"10.6.0 is behind: {ReleaseNotesCatalog.All.Length} newer versions, the newest being {ReleaseNotesCatalog.Newest.Version}", releases);
+        Assert.StartsWith($"10.6.0 is behind: {ReleaseNotesCatalog.All.Length} newer versions with release notes, the newest being {ReleaseNotesCatalog.Newest.Version}", releases);
         Assert.Contains(ReleaseNotesCatalog.Newest.Highlights.First().Title.En, releases);
 
         Assert.AreEqual("The report reached the bit platform team. Tell the user it was sent.",
@@ -121,6 +121,61 @@ public partial class DocsMcpTests
         var refused = await mcp.CallToolAsync("SendBitPlatformFeedback", new Dictionary<string, object?> { ["title"] = "No report" }, cancellationToken: TestContext.CancellationToken);
         Assert.IsTrue(refused.IsError);
         Assert.HasCount(1, sender.Sent, "A report without its text isn't sent.");
+    }
+
+    /// <summary>A report the mail server doesn't take is said not to have been sent, with where else it can go; and an address sends five an hour.</summary>
+    [TestMethod]
+    public async Task AReportThatCannotBeSent_Should_SayWhereElseItCanGo()
+    {
+        await using var platform = new FakeBitPlatform();
+        var sender = A.Fake<ISender>();
+        A.CallTo(() => sender.SendAsync(A<IFluentEmail>._, A<CancellationToken?>._)).ThrowsAsync(new IOException("The mail server is down."));
+        await using var server = await StartServer(platform, sender);
+        await using var mcp = await Connect(server);
+
+        async Task<string> Report()
+        {
+            var refused = await mcp.CallToolAsync("SendBitPlatformFeedback", new Dictionary<string, object?> { ["title"] = "BitDropdown loses its selection", ["report"] = "Scroll, then pick." }, cancellationToken: TestContext.CancellationToken);
+            Assert.IsTrue(refused.IsError);
+            return Text(refused);
+        }
+
+        for (var report = 0; report < 5; report++)
+        {
+            Assert.AreEqual("The report could not be delivered to the team. Open an issue on https://github.com/bitfoundation/bitplatform/issues instead.", await Report());
+        }
+
+        Assert.Contains("an hour", await Report());
+        A.CallTo(() => sender.SendAsync(A<IFluentEmail>._, A<CancellationToken?>._)).MustHaveHappened(5, Times.Exactly);
+    }
+
+    /// <summary>A home or an office holds a whole IPv6 /64, so its addresses share the five reports an hour.</summary>
+    [TestMethod, TestCategory("FastTest")]
+    public async Task Reports_Should_BeCounted_ByTheNetworkTheyComeFrom()
+    {
+        var sender = new CapturingSender();
+        var services = new ServiceCollection().AddSingleton<ISender>(sender);
+        services.AddFluentEmail("app@bitplatform.test");
+        await using var requestServices = services.BuildServiceProvider();
+
+        using var feedback = new DocsMcpFeedbackTool(Microsoft.Extensions.Options.Options.Create(new Server.Api.ServerApiSettings { DocsMcp = new() { FeedbackEmailAddress = TeamAddress } }), NullLogger<DocsMcpFeedbackTool>.Instance);
+
+        async Task<string> ReportFrom(string address)
+        {
+            var connection = DocsMcpConnection.Of(new DefaultHttpContext { Connection = { RemoteIpAddress = IPAddress.Parse(address) } });
+            var arguments = new Dictionary<string, JsonElement> { ["title"] = JsonSerializer.SerializeToElement("BitDropdown loses its selection"), ["report"] = JsonSerializer.SerializeToElement("Scroll, then pick.") };
+
+            return Text(await feedback.Call(new() { Name = "SendBitPlatformFeedback", Arguments = arguments }, connection, requestServices, TestContext.CancellationToken));
+        }
+
+        for (var report = 0; report < 5; report++)
+        {
+            Assert.Contains("reached the bit platform team", await ReportFrom(report % 2 is 0 ? "2001:db8:0:1::1" : "2001:db8:0:1:ffff:ffff:ffff:ffff"));
+        }
+
+        Assert.Contains("Too many reports", await ReportFrom("2001:db8:0:1:ffff:ffff:ffff:ffff"));
+        Assert.Contains("reached the bit platform team", await ReportFrom("2001:db8:0:2::1"), "Another network has five of its own.");
+        Assert.HasCount(6, sender.Sent);
     }
 
     /// <summary>
@@ -145,14 +200,14 @@ public partial class DocsMcpTests
         var oldest = ReleaseNotesCatalog.All[^1];
 
         var behind = await Call(mcp, "GetBitFabricReleases", new() { ["version"] = "11.0.0-pre-22" });
-        Assert.StartsWith($"11.0.0-pre-22 is behind: {ReleaseNotesCatalog.All.Length} newer versions, the newest being {newest.Version}", behind);
+        Assert.StartsWith($"11.0.0-pre-22 is behind: {ReleaseNotesCatalog.All.Length} newer versions with release notes, the newest being {newest.Version}", behind);
         Assert.Contains("# 11.0.0, released 2026-12-02: https://bitfabric.co/en-US/releases/11.0.0\nFull release notes: https://github.com/bitfoundation/bitfabric/releases/tag/v-11.0.0\n\n### Starting and building\n\n- **See every page before it's built**: ", behind);
         Assert.Contains("# 11.0.0-pre-26 (a prerelease), released 2026-11-30: https://bitfabric.co/en-US/releases/11.0.0-pre-26", behind, "Prereleases count.");
         Assert.IsLessThan(behind.IndexOf("# 11.0.0-pre-26", StringComparison.Ordinal), behind.IndexOf("# 11.0.0,", StringComparison.Ordinal), "Newest first.");
 
         // Only the versions newer than the project's, which may be passed as its tag
         var onPrerelease = await Call(mcp, "GetBitFabricReleases", new() { ["version"] = $"v-{oldest.Version.ToUpperInvariant()}" });
-        Assert.StartsWith($"v-{oldest.Version.ToUpperInvariant()} is behind: {ReleaseNotesCatalog.All.Length - 1} newer version", onPrerelease);
+        Assert.StartsWith($"v-{oldest.Version.ToUpperInvariant()} is behind: {ReleaseNotesCatalog.All.Length - 1} newer versions with release notes", onPrerelease);
         Assert.DoesNotContain($"# {oldest.Version} (a prerelease)", onPrerelease);
 
         // On the newest version: up to date, with what that version brought
@@ -192,11 +247,10 @@ public partial class DocsMcpTests
 
         try
         {
+            Directory.CreateDirectory(Path.Combine(dataDirectory.FullName, "cli", "0.12.0"));
+
             await using var platform = new FakeBitPlatform();
             AddArchives(platform, "v-11.0.0-pre-24");
-
-            // GitHub's tags are kept for a quarter of an hour, which this clock moves past.
-            var clock = new MovableClock();
 
             // Indexing is codebase-memory's own: what is under test is which tag gets indexed and served.
             var codebaseMemory = A.Fake<CodebaseMemoryCli>(options => options.WithArgumentsForConstructor([A.Fake<IHttpClientFactory>(), Microsoft.Extensions.Options.Options.Create(new Server.Api.ServerApiSettings()), NullLogger<CodebaseMemoryCli>.Instance]));
@@ -221,7 +275,6 @@ public partial class DocsMcpTests
             await using var server = await StartServer(platform, configureServices: services =>
             {
                 services.Replace(ServiceDescriptor.Singleton(codebaseMemory));
-                services.Replace(ServiceDescriptor.Singleton(serviceProvider => new BitPlatformTags(serviceProvider.GetRequiredService<IHttpClientFactory>(), clock, NullLogger<BitPlatformTags>.Instance)));
             }, configure: configuration =>
             {
                 configuration["DocsMcp:CodeIndex:DataDirectoryPath"] = dataDirectory.FullName;
@@ -230,12 +283,14 @@ public partial class DocsMcpTests
 
             var versions = server.ApiApp.Services.GetRequiredService<DocsMcpVersions>();
             var sourcesDirectory = Path.Combine(dataDirectory.FullName, "sources");
+            var earlierProgram = Path.Combine(dataDirectory.FullName, "cli", "0.12.0");
             var preSources = Path.Combine(sourcesDirectory, "v-11.0.0-pre-24");
 
             await Until(() => versions.Served is not null);
             Assert.AreEqual("11.0.0-pre-24", versions.Served!.Name, "The newest tag is a prerelease, which has no GitHub release.");
             Assert.AreEqual("project-v-11.0.0-pre-24", versions.Served.CodebaseMemoryProject);
             await Until(() => indexed.Count is 1);
+            await Until(() => Directory.Exists(earlierProgram) is false);
             Assert.AreSequenceEqual(new[] { "project-v-11.0.0-pre-24" }, indexed.Keys.ToArray(), "The indexes of the releases read before are deleted.");
             Assert.AreEqual("// The template of 11.0.0-pre-24", File.ReadAllText(Path.Combine(preSources, "src/Templates/Boilerplate/Bit.Boilerplate/src/Program.cs")));
 
@@ -247,7 +302,6 @@ public partial class DocsMcpTests
             // 11.0.0 is tagged in both repositories.
             AddArchives(platform, "v-11.0.0");
             platform.Tags.Enqueue("v-11.0.0");
-            clock.Ahead = TimeSpan.FromMinutes(20);
 
             await Until(() => versions.Served?.Name is "11.0.0" && Directory.Exists(preSources) is false && indexed.ContainsKey("project-v-11.0.0-pre-24") is false);
             Assert.IsFalse(File.Exists($"{preSources}.extracted"), "Nothing of the tag it replaced is left behind.");
@@ -269,7 +323,6 @@ public partial class DocsMcpTests
             var archivesRead = platform.Requested.Count(host => host is "codeload.github.com");
             var tagsRead = platform.Requested.Count(host => host is "api.github.com");
             platform.Tags.Enqueue("v-11.0.1-pre-01");
-            clock.Ahead = TimeSpan.FromMinutes(40);
 
             await Until(() => platform.Requested.Count(host => host is "api.github.com") >= tagsRead + 2);
             var passesBefore = Volatile.Read(ref passes);
@@ -278,10 +331,16 @@ public partial class DocsMcpTests
             Assert.AreEqual(archivesRead, platform.Requested.Count(host => host is "codeload.github.com"), "Nothing of it is downloaded yet.");
 
             AddArchives(platform, "v-11.0.1-pre-01");
-            clock.Ahead = TimeSpan.FromMinutes(60);
 
             await Until(() => versions.Served?.Name is "11.0.1-pre-01");
             Assert.AreEqual(archivesRead + 2, platform.Requested.Count(host => host is "codeload.github.com"), "Each of its archives is downloaded once.");
+
+            // GitHub can't be read: the version served goes on answering.
+            platform.Down["api.github.com"] = true;
+            tagsRead = platform.RequestsTo("api.github.com");
+
+            await Until(() => platform.RequestsTo("api.github.com") > tagsRead);
+            Assert.AreEqual("11.0.1-pre-01", versions.Served!.Name);
         }
         finally
         {
@@ -290,26 +349,23 @@ public partial class DocsMcpTests
     }
 
     /// <summary>
-    /// A tag's sources come from GitHub's archives of it: the project template from bitfabric's from 11.0.0-pre-24 on and
-    /// from bitplatform's before, at the same path in the index either way - the template's scaffold-entity skill narrows
-    /// its searches to src/Templates - and nothing else of either repository, nor a file that would land outside the
+    /// A tag's sources come from GitHub's archives of it: the project template from bitfabric's, at the path the template's
+    /// scaffold-entity skill narrows its searches to, and from bitplatform's the websites, the build time projects and the
+    /// libraries with no MCP server of their own. Nothing else of either repository, nor a file that would land outside the
     /// tag's folder.
     /// </summary>
     [TestMethod, TestCategory("FastTest")]
-    public async Task ATag_Should_BeExtracted_WithTheTemplateWhereverItLives()
+    public async Task ATag_Should_BeExtracted_WithTheTemplate()
     {
         await using var platform = new FakeBitPlatform();
-        platform.Archives["bitplatform/v-11.0.0-pre-23"] = new()
-        {
-            ["src/Websites/Platform/Startup.cs"] = "class Startup { }",
-            ["src/Templates/Boilerplate/Bit.Boilerplate/src/Program.cs"] = "// The template of 11.0.0-pre-23",
-            ["src/BlazorUI/Bit.BlazorUI/BitButton.cs"] = "class BitButton { }",
-            ["src/Websites/../../../outside.cs"] = "class Outside { }"
-        };
         platform.Archives["bitplatform/v-11.0.0-pre-24"] = new()
         {
             ["src/Websites/Platform/Startup.cs"] = "class Startup { }",
-            ["src/BlazorUI/Bit.BlazorUI/BitButton.cs"] = "class BitButton { }"
+            ["src/Utilities/Bmail/Bit.Bmail/BmailAddress.cs"] = "class BmailAddress { }",
+            ["src/Utilities/BevTools/README.md"] = "BevTools",
+            ["src/Utilities/Bmage/Bit.Bmage/BmageEditor.cs"] = "class BmageEditor { }",
+            ["src/BlazorUI/Bit.BlazorUI/BitButton.cs"] = "class BitButton { }",
+            ["src/Websites/../../../outside.cs"] = "class Outside { }"
         };
         platform.Archives["bitfabric/v-11.0.0-pre-24"] = new()
         {
@@ -324,15 +380,11 @@ public partial class DocsMcpTests
 
         try
         {
-            var older = Path.Combine(directory.FullName, "v-11.0.0-pre-23");
-            Assert.IsTrue(await sources.Ensure(Tag("v-11.0.0-pre-23"), older, TestContext.CancellationToken));
-            Assert.AreSequenceEqual(new[] { "src/Templates/Boilerplate/Bit.Boilerplate/src/Program.cs", "src/Websites/Platform/Startup.cs" }, FilesUnder(older));
+            var extracted = Path.Combine(directory.FullName, "v-11.0.0-pre-24");
+            Assert.IsTrue(await sources.Ensure(Tag("v-11.0.0-pre-24"), extracted, TestContext.CancellationToken));
+            Assert.AreSequenceEqual(new[] { "src/Templates/Boilerplate/Bit.Boilerplate/src/Program.cs", "src/Utilities/BevTools/README.md", "src/Utilities/Bmail/Bit.Bmail/BmailAddress.cs", "src/Websites/Platform/Startup.cs" }, FilesUnder(extracted));
+            Assert.AreEqual("// The template of 11.0.0-pre-24", File.ReadAllText(Path.Combine(extracted, "src/Templates/Boilerplate/Bit.Boilerplate/src/Program.cs")));
             Assert.IsFalse(File.Exists(Path.Combine(directory.FullName, "outside.cs")));
-
-            var newer = Path.Combine(directory.FullName, "v-11.0.0-pre-24");
-            Assert.IsTrue(await sources.Ensure(Tag("v-11.0.0-pre-24"), newer, TestContext.CancellationToken));
-            Assert.AreSequenceEqual(new[] { "src/Templates/Boilerplate/Bit.Boilerplate/src/Program.cs", "src/Websites/Platform/Startup.cs" }, FilesUnder(newer));
-            Assert.AreEqual("// The template of 11.0.0-pre-24", File.ReadAllText(Path.Combine(newer, "src/Templates/Boilerplate/Bit.Boilerplate/src/Program.cs")));
 
             // Without its bitfabric tag yet, a tag is left for a later attempt rather than indexed without the template.
             Assert.IsFalse(await sources.Ensure(Tag("v-11.0.0"), Path.Combine(directory.FullName, "v-11.0.0"), TestContext.CancellationToken));
@@ -344,28 +396,21 @@ public partial class DocsMcpTests
         }
     }
 
-    /// <summary>
-    /// A tag counts once every repository its sources come from has it: bitplatform alone before 11.0.0-pre-24, and bitfabric
-    /// too from it on, which tags a version after bitplatform does.
-    /// </summary>
+    /// <summary>A tag counts once both repositories its sources come from have it: bitfabric tags a version after bitplatform does.</summary>
     [TestMethod, TestCategory("FastTest")]
-    public async Task ATag_Should_Count_OnceEveryRepositoryOfItsSourcesHasIt()
+    public async Task ATag_Should_Count_OnceBothRepositoriesHaveIt()
     {
         await using var platform = new FakeBitPlatform();
         AddArchives(platform, "v-11.0.0-pre-24");
         platform.Tags.Enqueue("v-11.0.0");
 
-        var clock = new MovableClock();
-        var tags = new BitPlatformTags(HttpClientFactoryOf(platform), clock, NullLogger<BitPlatformTags>.Instance);
+        var tags = new BitPlatformTags(HttpClientFactoryOf(platform));
 
-        Assert.AreEqual("v-11.0.0-pre-24", (await tags.GetNewest(TestContext.CancellationToken))!.Tag, "bitfabric hasn't tagged 11.0.0 yet.");
-        Assert.AreSequenceEqual(new[] { "v-11.0.0-pre-24", "v-11.0.0-pre-23", "v-11.0.0-pre-01", "v-10.7.0", "v-10.6.0" },
-                                (await tags.GetTags(TestContext.CancellationToken))!.Select(tag => tag.Tag).ToArray(), "The tags before 11.0.0-pre-24 need bitplatform's alone.");
+        Assert.AreEqual("v-11.0.0-pre-24", (await tags.GetNewest(TestContext.CancellationToken)).Tag, "bitfabric hasn't tagged 11.0.0 yet.");
 
         AddArchives(platform, "v-11.0.0");
-        clock.Ahead = TimeSpan.FromMinutes(20);
 
-        Assert.AreEqual("v-11.0.0", (await tags.GetNewest(TestContext.CancellationToken))!.Tag);
+        Assert.AreEqual("v-11.0.0", (await tags.GetNewest(TestContext.CancellationToken)).Tag);
     }
 
     /// <summary>
@@ -414,13 +459,15 @@ public partial class DocsMcpTests
         platform.Archives[$"bitfabric/{tag}"] = new() { ["src/Boilerplate/Bit.Boilerplate/src/Program.cs"] = $"// The template of {Tag(tag).Name}" };
     }
 
-    /// <summary>Waits for what the index does in the background, half a minute at most.</summary>
-    private async Task Until(Func<bool> condition)
+    /// <summary>Waits for what the index and the proxy do in the background, half a minute at most.</summary>
+    private Task Until(Func<bool> condition) => Until(() => Task.FromResult(condition()));
+
+    private async Task Until(Func<Task<bool>> condition)
     {
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(TestContext.CancellationToken);
         deadline.CancelAfter(TimeSpan.FromSeconds(30));
 
-        while (condition() is false)
+        while (await condition() is false)
         {
             await Task.Delay(100, deadline.Token);
         }
@@ -470,6 +517,150 @@ public partial class DocsMcpTests
         // Back up, the next call answers.
         platform.Down.TryRemove("blazorui.bitplatform.dev", out _);
         Assert.AreEqual("BlazorUI on BitButton.", await Call(mcp, "SearchBitBlazorUI", new() { ["query"] = "BitButton" }));
+    }
+
+    /// <summary>
+    /// A list older than a quarter of an hour still answers while the servers are asked again: one that is slow by then holds
+    /// up neither the list nor a call of another server's tool.
+    /// </summary>
+    [TestMethod]
+    public async Task ASlowServer_Should_HoldUpNobody_OnceTheToolsAreListed()
+    {
+        await using var platform = new FakeBitPlatform();
+        var clock = new MovableClock();
+        await using var server = await StartServer(platform, clock: clock);
+        await using var mcp = await Connect(server);
+        Assert.Contains("SearchButil", await ToolNames(mcp));
+
+        platform.Delays["butil.bitplatform.dev"] = Timeout.InfiniteTimeSpan;
+        clock.Ahead = TimeSpan.FromMinutes(16);
+
+        // Well under the time a server gets to list its tools.
+        var patience = TimeSpan.FromSeconds(10);
+        Assert.Contains("SearchButil", await ToolNames(mcp).WaitAsync(patience, TestContext.CancellationToken));
+        Assert.AreEqual("BlazorUI on BitButton.", await Call(mcp, "SearchBitBlazorUI", new() { ["query"] = "BitButton" }).WaitAsync(patience, TestContext.CancellationToken));
+    }
+
+    /// <summary>An agent reads the list once a session, so a server that is down for a moment keeps its tools in it, and is asked again a minute later.</summary>
+    [TestMethod]
+    public async Task AServerThatCantBeListedAgain_Should_KeepItsTools_UntilItCan()
+    {
+        await using var platform = new FakeBitPlatform();
+        var clock = new MovableClock();
+        await using var server = await StartServer(platform, clock: clock);
+        await using var mcp = await Connect(server);
+        Assert.Contains("SearchButil", await ToolNames(mcp));
+
+        var asked = platform.RequestsTo("butil.bitplatform.dev");
+        platform.Down["butil.bitplatform.dev"] = true;
+        clock.Ahead = TimeSpan.FromMinutes(16);
+        await ToolNames(mcp);
+        await Until(() => platform.RequestsTo("butil.bitplatform.dev") > asked);
+
+        asked = platform.RequestsTo("butil.bitplatform.dev");
+        await Until(async () =>
+        {
+            clock.Ahead += TimeSpan.FromSeconds(30);
+            Assert.Contains("SearchButil", await ToolNames(mcp), "It answers again before most sessions end.");
+            return platform.RequestsTo("butil.bitplatform.dev") > asked;
+        });
+    }
+
+    /// <summary>Every caller shares one session per server, so a call that takes too long is told so and ends alone: the others on that server go on.</summary>
+    [TestMethod]
+    public async Task ACallThatTakesTooLong_Should_EndAlone()
+    {
+        await using var platform = new FakeBitPlatform();
+        await using var server = await StartServer(platform);
+        await using var mcp = await Connect(server);
+        await ToolNames(mcp);
+
+        var proxy = server.ApiApp.Services.GetRequiredService<DocsMcpProxy>();
+        var asked = platform.RequestsTo("butil.bitplatform.dev");
+
+        proxy.CallTimeout = TimeSpan.FromSeconds(1);
+        platform.Delays["butil.bitplatform.dev"] = Timeout.InfiniteTimeSpan;
+        var slow = mcp.CallToolAsync("SearchButil", new Dictionary<string, object?> { ["query"] = "everything" }, cancellationToken: TestContext.CancellationToken);
+        await Until(() => platform.RequestsTo("butil.bitplatform.dev") > asked);
+
+        proxy.CallTimeout = TimeSpan.FromMinutes(1);
+        platform.Delays["butil.bitplatform.dev"] = TimeSpan.FromSeconds(2);
+        var other = Call(mcp, "SearchButil", new() { ["query"] = "clipboard" });
+
+        var ended = await slow;
+        Assert.IsTrue(ended.IsError, $"It isn't asked again: {Text(ended)}");
+        Assert.Contains("took too long", Text(ended));
+        Assert.AreEqual("Butil on clipboard.", await other);
+    }
+
+    /// <summary>A session that ends under several calls is opened again once, and every one of them is answered on the new one.</summary>
+    [TestMethod]
+    public async Task ASessionThatEnds_Should_BeReplacedOnce_ForEveryCallOnIt()
+    {
+        await using var platform = new FakeBitPlatform();
+        await using var server = await StartServer(platform);
+        await using var mcp = await Connect(server);
+        await ToolNames(mcp);
+
+        for (var round = 0; round < 10; round++)
+        {
+            var asked = platform.RequestsTo("butil.bitplatform.dev");
+            platform.Delays["butil.bitplatform.dev"] = TimeSpan.FromSeconds(1);
+            platform.Down["butil.bitplatform.dev"] = true;
+
+            var calls = Enumerable.Range(0, 5).Select(call => Call(mcp, "SearchButil", new() { ["query"] = $"{call}" })).ToArray();
+            await Until(() => platform.RequestsTo("butil.bitplatform.dev") >= asked + calls.Length);
+
+            platform.Down.Clear();
+            platform.Delays.Clear();
+
+            Assert.AreSequenceEqual(Enumerable.Range(0, 5).Select(call => $"Butil on {call}.").ToArray(), await Task.WhenAll(calls), $"Round {round}.");
+        }
+    }
+
+    /// <summary>What a server says of the call itself, such as a wrong argument, reaches the caller, and its session goes on for the others.</summary>
+    [TestMethod]
+    public async Task AnErrorAServerAnswersWith_Should_ReachTheCaller()
+    {
+        await using var platform = new FakeBitPlatform();
+        await using var server = await StartServer(platform);
+        await using var mcp = await Connect(server, "libraries=all");
+        await ToolNames(mcp);
+
+        var asked = platform.RequestsTo("bmage.bitplatform.dev");
+        platform.Delays["bmage.bitplatform.dev"] = TimeSpan.FromSeconds(2);
+        var other = Call(mcp, "SearchBmage", new() { ["query"] = "crop" });
+        await Until(() => platform.RequestsTo("bmage.bitplatform.dev") > asked);
+        platform.Delays.Clear();
+
+        var result = await mcp.CallToolAsync("GetBmageRecipe", new Dictionary<string, object?> { ["recipe"] = "none" }, cancellationToken: TestContext.CancellationToken);
+        Assert.IsTrue(result.IsError);
+        Assert.Contains("Bmage has no recipe named none.", Text(result));
+
+        Assert.StartsWith(FakeBitPlatform.BmageAnswer, await other);
+        Assert.AreEqual(asked + 2, platform.RequestsTo("bmage.bitplatform.dev"), "Neither is asked twice, and no session is opened for them.");
+    }
+
+    /// <summary>A version whose index gets ready while the first list is made is the one a call waiting for that list reads, and has its own tools listed next.</summary>
+    [TestMethod]
+    public async Task AVersionServedWhileTheToolsAreListed_Should_BeReadAndListed()
+    {
+        await using var platform = new FakeBitPlatform();
+        await using var server = await StartServer(platform);
+        await using var mcp = await Connect(server);
+
+        platform.Delays["learn.microsoft.com"] = TimeSpan.FromSeconds(2);
+        var waiting = mcp.CallToolAsync("FindBitPlatformSymbols", new Dictionary<string, object?> { ["query"] = "BitButton" }, cancellationToken: TestContext.CancellationToken);
+        await Until(() => platform.RequestsTo("learn.microsoft.com") > 0);
+
+        server.ApiApp.Services.GetRequiredService<DocsMcpVersions>().Serve(new(Tag("v-11.0.0"), Path.GetTempPath(), "project-v-11.0.0"));
+
+        // This server has no index to run, so the call says that the index did not answer.
+        Assert.DoesNotContain("not available", Text(await waiting));
+
+        var asked = platform.RequestsTo("learn.microsoft.com");
+        await ToolNames(mcp);
+        await Until(() => platform.RequestsTo("learn.microsoft.com") > asked);
     }
 
     [TestMethod]
@@ -526,6 +717,29 @@ public partial class DocsMcpTests
         }
     }
 
+    /// <summary>A failed pass is tried again after a quarter of an hour, which is what an agent is told rather than that the index is still being built.</summary>
+    [TestMethod]
+    public async Task TheSourceCodeTools_Should_SayWhenToAskAgain_WhenGitHubCantBeRead()
+    {
+        var dataDirectory = Directory.CreateTempSubdirectory("docs-mcp-");
+
+        try
+        {
+            await using var platform = new FakeBitPlatform();
+            platform.Down["api.github.com"] = true;
+            await using var server = await StartServer(platform, configure: configuration => configuration["DocsMcp:CodeIndex:DataDirectoryPath"] = dataDirectory.FullName);
+
+            var versions = server.ApiApp.Services.GetRequiredService<DocsMcpVersions>();
+            await Until(() => versions.Unavailable!.Contains("still being built") is false);
+
+            Assert.EndsWith("retry in a quarter of an hour", versions.Unavailable!);
+        }
+        finally
+        {
+            dataDirectory.Delete(recursive: true);
+        }
+    }
+
     [TestMethod]
     public async Task TheProject_Should_ReachTheAccessCheck()
     {
@@ -535,7 +749,9 @@ public partial class DocsMcpTests
 
         await using (var licensed = await Connect(server, "project=licensed-project"))
         {
+            var asked = access.Asked.Count;
             Assert.AreEqual("BlazorUI on BitButton.", await Call(licensed, "SearchBitBlazorUI", new() { ["query"] = "BitButton" }));
+            Assert.HasCount(asked + 1, access.Asked, "Each request asks for the license once.");
         }
 
         Assert.Contains("licensed-project", access.Asked);
@@ -543,6 +759,10 @@ public partial class DocsMcpTests
         await using var unlicensed = await Connect(server, $"project={RecordingAccess.UnlicensedProject}");
 
         Assert.EndsWith(RecordingAccess.Refusal, unlicensed.ServerInstructions!, "The agent learns why as it connects.");
+        Assert.Contains("SearchBitBlazorUI", await ToolNames(unlicensed), "It still sees what its license brings.");
+
+        await using var noProject = await Connect(server);
+        Assert.AreSequenceEqual(new[] { PublicMcp.EvaluateToolName, PublicMcp.AskToolName }, await ToolNames(noProject), "An agent without a project gets the tools that answer it.");
 
         var refused = await unlicensed.CallToolAsync("SearchBitBlazorUI", new Dictionary<string, object?> { ["query"] = "BitButton" }, cancellationToken: TestContext.CancellationToken);
         Assert.IsTrue(refused.IsError);
@@ -578,7 +798,7 @@ public partial class DocsMcpTests
     }
 
     /// <summary>The server, with the far side of /public-mcp stood in by <paramref name="platform"/>.</summary>
-    private async Task<AppTestServer> StartServer(FakeBitPlatform platform, CapturingSender? sender = null, Action<IServiceCollection>? configureServices = null, Action<Microsoft.Extensions.Configuration.ConfigurationManager>? configure = null)
+    private async Task<AppTestServer> StartServer(FakeBitPlatform platform, ISender? sender = null, Action<IServiceCollection>? configureServices = null, Action<Microsoft.Extensions.Configuration.ConfigurationManager>? configure = null, MovableClock? clock = null)
     {
         await platform.Start(TestContext.CancellationToken);
 
@@ -594,7 +814,12 @@ public partial class DocsMcpTests
 
             if (sender is not null)
             {
-                services.Replace(ServiceDescriptor.Singleton<ISender>(sender));
+                services.Replace(ServiceDescriptor.Singleton(sender));
+            }
+
+            if (clock is not null)
+            {
+                services.Replace(ServiceDescriptor.Singleton(serviceProvider => ActivatorUtilities.CreateInstance<DocsMcpProxy>(serviceProvider, clock)));
             }
 
             configureServices?.Invoke(services);
@@ -617,6 +842,9 @@ public partial class DocsMcpTests
 
         return await McpClient.CreateAsync(transport, cancellationToken: TestContext.CancellationToken);
     }
+
+    private async Task<string[]> ToolNames(McpClient mcp)
+        => [.. (await mcp.ListToolsAsync(cancellationToken: TestContext.CancellationToken)).Select(tool => tool.Name)];
 
     private async Task<string> Call(McpClient mcp, string tool, Dictionary<string, object?>? arguments = null)
     {
@@ -669,7 +897,7 @@ public partial class DocsMcpTests
         public ValueTask<DocsMcpAccessDecision> Decide(string? projectId, CancellationToken cancellationToken)
         {
             Asked.Enqueue(projectId);
-            return ValueTask.FromResult(projectId is UnlicensedProject ? new DocsMcpAccessDecision(Refusal) : DocsMcpAccessDecision.Allowed);
+            return ValueTask.FromResult(projectId is UnlicensedProject or null ? new DocsMcpAccessDecision(Refusal) : DocsMcpAccessDecision.Allowed);
         }
     }
 

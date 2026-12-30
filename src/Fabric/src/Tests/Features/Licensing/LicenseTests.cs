@@ -257,7 +257,7 @@ public partial class LicenseTests
         var access = scope.ServiceProvider.GetRequiredService<IDocsMcpAccess>();
 
         Assert.IsTrue((await access.Decide(project.ToString(), TestContext.CancellationToken)).IsAllowed, "A project in its trial gets the docs.");
-        Assert.IsFalse((await access.Decide(null, TestContext.CancellationToken)).IsAllowed, "An address that names no project is refused.");
+        Assert.Contains("/public-mcp?project=", (await access.Decide(null, TestContext.CancellationToken)).Refusal!, "An address that names no project is refused, with how it names one.");
         Assert.IsFalse((await access.Decide(Guid.NewGuid().ToString(), TestContext.CancellationToken)).IsAllowed, "A project bit Fabric doesn't know is refused.");
         Assert.IsFalse((await access.Decide("not-an-id", TestContext.CancellationToken)).IsAllowed);
     }

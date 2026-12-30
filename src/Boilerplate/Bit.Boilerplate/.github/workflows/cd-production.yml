@@ -5,7 +5,7 @@ name: Boilerplate Production CD
 # origin v1.2.3`) and this deploys it. Run it by hand on an older tag to roll back (`gh workflow run cd-production.yml
 # --ref v1.2.2`). When one part of a release failed, run that part alone, on `main`, whose workflows build the tag's code,
 # so a fix to a workflow needs no new tag (`gh workflow run cd-production.yml --ref main -f version=v1.2.3 -f
-# parts=android`).
+# parts=<part>`).
 run-name: ${{ inputs.version || github.ref_name }}, ${{ inputs.parts || 'everything' }}
 
 on:
@@ -25,10 +25,11 @@ on:
 #if (aspire == true)
           - server
 #endif
-          - windows
-          - linux
-          - android
-          - iOS
+          # The job of each of these in cd-template.yml is off. Turn that on, then its line here.
+          # - windows
+          # - linux
+          # - android
+          # - iOS
 
 # `environment:` gates approval but does NOT serialize runs, so without this two pushes in quick
 # succession can finish out of order and leave the OLDER commit deployed. Queue instead of cancelling:

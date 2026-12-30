@@ -3,6 +3,7 @@ using Bit.Fabric.Shared.Features.Identity;
 using Bit.Fabric.Shared.Features.Identity.Dtos;
 using Bit.Fabric.Shared.Infrastructure.Exceptions;
 using Bit.Fabric.Workbench.Components.Pages.AppPages;
+using Bit.Fabric.Workbench.Components.Pages.AppPages.Tenants.Data;
 using Microsoft.Extensions.Localization;
 
 namespace Bit.Fabric.Workbench.Infrastructure.Services.StandIns;
@@ -18,6 +19,7 @@ namespace Bit.Fabric.Workbench.Infrastructure.Services.StandIns;
 public sealed class WorkbenchIdentityController(WorkbenchScenarioState scenarioState,
                                                 WorkbenchElevation elevation,
                                                 WorkbenchAccess access,
+                                                WorkbenchTenants tenants,
                                                 IAuthTokenProvider tokenProvider,
                                                 IStringLocalizer<AppStrings> localizer,
                                                 IStringLocalizer<WorkbenchStrings> workbenchLocalizer)
@@ -45,7 +47,14 @@ public sealed class WorkbenchIdentityController(WorkbenchScenarioState scenarioS
         }
         else if (request.RequestedTenantId is { } tenantId)
         {
-            access.EnterTenant(tenantId);
+            if (access.Case is null)
+            {
+                tenants.Enter(tenantId);
+            }
+            else
+            {
+                access.EnterTenant(tenantId);
+            }
         }
         else
         {

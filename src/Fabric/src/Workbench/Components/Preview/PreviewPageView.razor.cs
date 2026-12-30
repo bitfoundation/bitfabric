@@ -1,3 +1,5 @@
+using Bit.Fabric.Workbench.Components.Pages.HomeDirections;
+using Bit.Fabric.Workbench.Components.Pages.Site;
 using RouteData = Microsoft.AspNetCore.Components.RouteData;
 
 namespace Bit.Fabric.Workbench.Components.Preview;
@@ -12,7 +14,16 @@ public partial class PreviewPageView
     private PreviewErrorBoundary? errorBoundary;
     private bool isReady;
 
+    /// <summary>The pages whose heroes hold their own h1, for which the app's header shows no title (bitfabric-internal/specs/home-page.md, 2026-11-18).</summary>
+    private static readonly string[] heroPages =
+    [
+        SitePageHost.HomeKey, SitePageHost.FeaturesKey, SitePageHost.CostKey, SitePageHost.CliKey, SitePageHost.FeatureAuditKey,
+        SitePageHost.PricingKey, SitePageHost.CompareKey, SitePageHost.ForKey, SitePageHost.TrustKey, SitePageHost.AboutKey,
+        SitePageHost.ReleasesKey, SitePageHost.NotFoundKey, SitePageHost.ContentsKey, HomeDirectionsPage.Key
+    ];
+
     [AutoInject] private BlexManager blexManager = default!;
+    [AutoInject] private PubSubService pubSubService = default!;
 
     [Parameter] public WorkbenchPageInfo Page { get; set; } = default!;
 
@@ -42,6 +53,13 @@ public partial class PreviewPageView
         if (routeData?.PageType != Page.ComponentType)
         {
             routeData = new(Page.ComponentType, new Dictionary<string, object?>(Page.RouteValues));
+
+            // A page of the app gives the header its own title (See AppPageData), a design gets the catalog's.
+            if (Page.AppPageType is null)
+            {
+                var title = heroPages.Contains(Page.Key) ? null : Localizer[Page.TitleKey].Value;
+                pubSubService.Publish(ClientAppMessages.PAGE_DATA_CHANGED, (title, (string?)null, false), keepLatest: true);
+            }
         }
     }
 

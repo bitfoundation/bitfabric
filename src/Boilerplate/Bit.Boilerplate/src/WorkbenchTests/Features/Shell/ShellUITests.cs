@@ -670,7 +670,7 @@ public class ShellUITests : ShellPageTest
         await OpenWorkbench("theme", "?device=desktop-1536");
 
         var breakpoints = Page.GetByRole(AriaRole.Group, new() { Name = WorkbenchStrings.Breakpoints }).GetByRole(AriaRole.Button);
-        var bottomBar = View().Locator("section.nav-bar");
+        var bottomBar = View().Locator(".app-bottom-bar");
         var menuButton = View().GetByRole(AriaRole.Button, new() { Name = AppStrings.OpenNavigationMenuTitle, Exact = true });
 
         await ExpectViewSize(1536, 864);

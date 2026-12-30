@@ -131,21 +131,37 @@ public partial class AppChatbot
         if (Uri.IsAppRelativeUrl(pageUrl) is false)
             return "Invalid page url. Only app relative urls such as /dashboard are allowed.";
 
+        if (IsPageOfTheApp(pageUrl) is false)
+            return $"Nothing was opened: the app has no page at this url. Call {nameof(GetAppPages)} and use only a url it returns.";
+
         await using var scope = serviceProvider.CreateAsyncScope();
 
         try
         {
-            _ = await scope.ServiceProvider.GetRequiredService<IHubContext<AppHub>>()
+            var navigated = await scope.ServiceProvider.GetRequiredService<IHubContext<AppHub>>()
                 .Clients.Client(signalRConnectionId!)
                 .InvokeAsync<bool>(SharedAppMessages.NAVIGATE_TO, pageUrl, cancellationToken);
 
-            return "Navigation completed";
+            return navigated ? "Navigation completed" : "Navigation failed";
         }
         catch (Exception exp)
         {
             serviceProvider.GetRequiredService<ApiServerExceptionHandler>().Handle(exp);
             return "Navigation failed";
         }
+    }
+
+    /// <summary>
+    /// The model can make an address up, and the tab would open the "not found" page for it. A page under a listed one, such
+    /// as a project under /projects, counts as the app's: only the tab knows whether that one exists.
+    /// </summary>
+    private static bool IsPageOfTheApp(string pageUrl)
+    {
+        var path = new Uri(new Uri("https://app"), pageUrl).GetPath().TrimEnd('/');
+
+        if (path is "") return true;
+
+        return PageUrls.GetPages().Any(page => $"{path}/".StartsWith($"{page.Url}/", StringComparison.OrdinalIgnoreCase));
     }
 
     /// <summary>

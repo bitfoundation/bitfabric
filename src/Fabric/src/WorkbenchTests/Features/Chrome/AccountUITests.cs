@@ -75,7 +75,7 @@ public class AccountUITests : AppViewPageTest
     [TestMethod]
     public async Task SignOut_Should_AskAndThenSignTheViewOut()
     {
-        await OpenWorkbench("theme");
+        await OpenWorkbench("theme", "?auth=signedin");
 
         await OpenAccountMenu();
         await Press(MenuItem(AppStrings.SignOut));
@@ -89,7 +89,7 @@ public class AccountUITests : AppViewPageTest
 
         await Expect(dialog).ToHaveCountAsync(0);
         await Expect(AccountButton(WorkbenchStrings.DemoUserYas)).ToBeVisibleAsync();
-        await Expect(Page).Not.ToHaveURLAsync(new Regex("auth="));
+        await Expect(Page).ToHaveURLAsync(new Regex(@"\?auth=signedin$"));
 
         await OpenAccountMenu();
         await Press(MenuItem(AppStrings.SignOut));
@@ -101,6 +101,30 @@ public class AccountUITests : AppViewPageTest
         await OpenTools();
 
         await Expect(SignInTools.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.SignedOut, Exact = true })).ToHaveAttributeAsync("aria-pressed", "true");
+    }
+
+    [TestMethod]
+    public async Task SignOutWithSeveralAccounts_Should_MoveToTheNextOneOrSignAllOfThemOut()
+    {
+        await OpenWorkbench("theme");
+
+        var dialog = View().GetByRole(AriaRole.Alertdialog);
+
+        await OpenAccountMenu();
+        await Press(MenuItem(AppStrings.SignOut));
+        await Press(dialog.GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true }));
+
+        await WaitForTheViewToReloadWith("user=");
+        await Expect(AccountButton(WorkbenchStrings.DemoUserYas)).ToHaveCountAsync(0);
+        await Expect(AccountButton(AppStrings.AccountMenuTitle)).ToHaveCountAsync(0);
+
+        await OpenAccountMenu();
+        await Press(MenuItem(AppStrings.SignOut));
+        await Press(dialog.GetByText(AppStrings.SignOutOfAllAccounts, new() { Exact = true }));
+        await Press(dialog.GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true }));
+
+        await Expect(AccountButton(AppStrings.AccountMenuTitle)).ToBeVisibleAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex(@"\?auth=signedout$"));
     }
 
     [TestMethod]
@@ -210,10 +234,10 @@ public class AccountUITests : AppViewPageTest
         await Press(MenuItem(AppStrings.Tenant));
         await Press(tenants.GetByText(WorkbenchStrings.DemoTenantHeadOffice, new() { Exact = true }));
 
-        await Expect(tenants).ToHaveCountAsync(0);
+        await ExpectTheAppStartedOver();
         await Expect(current).ToHaveTextAsync(WorkbenchStrings.DemoTenantHeadOffice);
 
-        await ReloadTheViewOnceSaved($"\"TenantKey\":\"{nameof(WorkbenchStrings.DemoTenantHeadOffice)}\"");
+        await ReloadTheViewOnceSaved("\"tenant\":");
 
         await Expect(current).ToHaveTextAsync(WorkbenchStrings.DemoTenantHeadOffice);
 
@@ -244,6 +268,9 @@ public class AccountUITests : AppViewPageTest
         await TimeZoneSearch.FillAsync("Tokyo");
         await Press(View().GetByRole(AriaRole.Option, new() { NameRegex = new Regex("Tokyo") }));
 
+        await ExpectTheAppStartedOver();
+        await OpenAccountMenu();
+
         await Expect(TimeZoneField).ToContainTextAsync("Tokyo");
 
         await ReloadTheViewOnceSaved("Tokyo");
@@ -253,7 +280,7 @@ public class AccountUITests : AppViewPageTest
     }
 
     [TestMethod]
-    public async Task TheNotificationsSwitch_Should_TurnThemOffAndStayOffAfterAReload()
+    public async Task TheNotificationsSwitch_Should_TurnThemOnAndStayOnAfterAReload()
     {
         await OpenWorkbench("theme");
 
@@ -262,13 +289,9 @@ public class AccountUITests : AppViewPageTest
         var turnOff = AccountMenu.GetByRole(AriaRole.Switch, new() { Name = AppStrings.TurnNotificationsOff, Exact = true });
         var turnOn = AccountMenu.GetByRole(AriaRole.Switch, new() { Name = AppStrings.TurnNotificationsOn, Exact = true });
 
-        await Expect(turnOff).ToBeCheckedAsync();
-
-        await Press(turnOff);
-
         await Expect(turnOn).Not.ToBeCheckedAsync();
 
-        await Press(MenuItem(AppStrings.Notifications));
+        await Press(turnOn);
 
         await Expect(turnOff).ToBeCheckedAsync();
 
@@ -276,10 +299,14 @@ public class AccountUITests : AppViewPageTest
 
         await Expect(turnOn).Not.ToBeCheckedAsync();
 
-        await ReloadTheViewOnceSaved("\"AreNotificationsOn\":false");
+        await Press(MenuItem(AppStrings.Notifications));
+
+        await Expect(turnOff).ToBeCheckedAsync();
+
+        await ReloadTheViewOnceSaved("\"NotificationsEnabled\":\"true\"");
         await OpenAccountMenu();
 
-        await Expect(turnOn).Not.ToBeCheckedAsync();
+        await Expect(turnOff).ToBeCheckedAsync();
     }
 
     [TestMethod]

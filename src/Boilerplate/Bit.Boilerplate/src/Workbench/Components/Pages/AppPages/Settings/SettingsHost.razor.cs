@@ -9,8 +9,7 @@ namespace Boilerplate.Workbench.Components.Pages.AppPages.Settings;
 /// Hosts the app's settings page on the view's sample account (See SettingsSampleAccount), opened on the section the
 /// Section switch picks. It does what the app's MainLayout does for the page: loads the signed-in user, hands it down, and
 /// follows the page's PROFILE_UPDATED. A link of the page to one of its own sections, such as the privacy section's to the
-/// account settings, opens that section here. When the app signs the device out, as it does after the account is deleted,
-/// the view's sign-in follows, and the not-authorized page shows.
+/// account settings, opens that section here.
 /// </summary>
 public partial class SettingsHost
 {
@@ -19,7 +18,6 @@ public partial class SettingsHost
     [AutoInject] private IUserController userController = default!;
     [AutoInject] private PubSubService pubSubService = default!;
     [AutoInject] private ClientExceptionHandlerBase exceptionHandler = default!;
-    [AutoInject] private WorkbenchScenarioSignOut signOut = default!;
     [AutoInject] private WorkbenchAppLinks appLinks = default!;
 
     private UserDto? currentUser;
@@ -38,7 +36,6 @@ public partial class SettingsHost
     {
         await base.OnInitializedAsync();
 
-        signOut.SignedOut += OnSignedOut;
         linkHandler = appLinks.Add(FollowSettingsLink);
         unsubscribe = pubSubService.Subscribe(ClientAppMessages.PROFILE_UPDATED, async payload =>
         {
@@ -86,14 +83,14 @@ public partial class SettingsHost
         {
             await ReportScenario(Scenario.WithSwitch(SectionSwitch, section.Length is 0 ? null : section.ToLowerInvariant()));
             StateHasChanged();
+
+            // As the app's router would, so the page opens the section again when the visitor had closed it.
+            NavigationManager.NavigateTo(NavigationManager.Uri);
         };
     }
 
-    private Task OnSignedOut(WorkbenchScenario signedOut) => InvokeAsync(() => ReportScenario(signedOut));
-
     public override async ValueTask DisposeAsync()
     {
-        signOut.SignedOut -= OnSignedOut;
         linkHandler?.Dispose();
         unsubscribe?.Invoke();
 

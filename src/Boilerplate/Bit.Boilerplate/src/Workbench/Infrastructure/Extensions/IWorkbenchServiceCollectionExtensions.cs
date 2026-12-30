@@ -75,7 +75,6 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddScoped<IUserController, WorkbenchUserController>();
             services.AddScoped<IAttachmentController, WorkbenchAttachmentController>();
             services.AddScoped<IWebAuthnService, WorkbenchWebAuthnService>();
-            services.AddScoped<WorkbenchScenarioSignOut>();
             //#if (ads == true)
             services.AddScoped<IAdsService, WorkbenchAdsService>();
             //#endif
@@ -137,7 +136,6 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddBitBlexServices(options => options.DevToolsName = "bit Workbench");
             services.AddBitBlexStore<WorkbenchStore>();
             services.AddBitBlexStore<WorkbenchDraftStore>();
-            services.AddBitBlexStore<ChromeStore>();
             services.AddBitBlexStore<AssistantStore>();
             services.AddBitBlexStore<SettingsStore>();
             //#if (IsInsideProjectTemplate == true)
@@ -165,7 +163,7 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddBitBlexPersistence();
             // What the reader picks on a board goes to a file of the board's too, where the agent that built it reads it.
             services.AddSingleton<WorkbenchBoardFiles>();
-            services.AddScoped<IBitAccentColorStore, ChromeAccentStore>();
+            services.AddScoped<IBitAccentColorStore, WorkbenchAccentColorStore>();
             //#if (IsInsideProjectTemplate == true)
             services.AddAuthorizationCore(options => options.AddPolicy(WorkbenchPolicies.ManageBuildings, policy => policy.RequireRole(WorkbenchPolicies.AdminRoles)));
             //#endif

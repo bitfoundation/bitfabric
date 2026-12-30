@@ -4,7 +4,8 @@ namespace Bit.Fabric.Workbench.Infrastructure.Services;
 
 /// <summary>
 /// Creates the components of a circuit as Blazor does, constructor injection included, and records each bit BlazorUI one in
-/// <see cref="WorkbenchComponentInstances"/>.
+/// <see cref="WorkbenchComponentInstances"/>. The options of the app's bottom bar are made as ones that know their page's address
+/// here, so the page shown is marked in it.
 /// </summary>
 public sealed class WorkbenchComponentActivator(IServiceProvider services, WorkbenchComponentInstances instances) : IComponentActivator
 {
@@ -12,6 +13,11 @@ public sealed class WorkbenchComponentActivator(IServiceProvider services, Workb
 
     public IComponent CreateInstance([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] Type componentType)
     {
+        if (componentType == typeof(BitNavBarOption))
+        {
+            componentType = typeof(PreviewNavBarOption);
+        }
+
         var factory = factories.GetOrAdd(componentType, type => ActivatorUtilities.CreateFactory(type, Type.EmptyTypes));
         var component = (IComponent)factory(services, []);
 

@@ -48,7 +48,7 @@ public partial class EvaluationRecorder(AppDbContext dbContext, TimeProvider tim
     /// </summary>
     public static bool Identifies(string text)
         => Email().IsMatch(text)
-           || Phone().Matches(text).Any(match => match.Value.Count(char.IsAsciiDigit) >= 7)
+           || Phone().Matches(text).Any(match => match.Value.Count(char.IsDigit) >= 7)
            || Address().IsMatch(OwnSite().Replace(text, "bit Fabric"));
 
     /// <summary>A language as its two or three letter code, such as <c>fa</c>; null for anything else.</summary>

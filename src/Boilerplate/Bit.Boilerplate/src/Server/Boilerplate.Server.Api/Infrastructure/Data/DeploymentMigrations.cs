@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore.Infrastructure;
+
 namespace Boilerplate.Server.Api.Infrastructure.Data;
 
 /// <summary>
@@ -13,6 +15,13 @@ public static class DeploymentMigrations
     /// </param>
     public static async Task Run(AppDbContext dbContext, string? targetMigration)
     {
+        // The host looks for a missing setting as it starts, which this run never does: the new version would stop on it once
+        // the database has changed. Going back runs the image from before, which its settings let start already.
+        if (targetMigration is null)
+        {
+            dbContext.GetService<IStartupValidator>().Validate();
+        }
+
         var applied = (await dbContext.Database.GetAppliedMigrationsAsync()).ToArray();
         var ofThisImage = dbContext.Database.GetMigrations().ToArray();
         var unknown = applied.Except(ofThisImage).ToArray();

@@ -2,7 +2,7 @@
 namespace Boilerplate.Client.Core.Components.Pages;
 
 /// <summary>
-/// What the store's pages that are still to come open (MainLayout.razor, "Coming soon"): a line that the page is on its way,
+/// What the store's pages that are still to come open (AppMainMenu.razor, "Coming soon"): a line that the page is on its way,
 /// then what the app already has, each with a link to its page where it has one.
 /// </summary>
 public partial class ComingSoonPage

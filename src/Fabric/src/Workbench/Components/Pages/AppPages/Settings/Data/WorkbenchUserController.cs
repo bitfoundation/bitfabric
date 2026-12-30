@@ -17,11 +17,10 @@ namespace Bit.Fabric.Workbench.Components.Pages.AppPages.Settings.Data;
 /// </summary>
 public sealed class WorkbenchUserController(WorkbenchScenarioState scenarioState,
                                             SettingsSampleAccount account,
-                                            WorkbenchScenarioSignOut signOut,
                                             WorkbenchElevation elevation,
                                             WorkbenchAccess access,
-                                            IStringLocalizer<AppStrings> localizer,
-                                            IStringLocalizer<WorkbenchStrings> workbenchLocalizer)
+                                            WorkbenchTenants tenants,
+                                            IStringLocalizer<AppStrings> localizer)
     : WorkbenchStandIn(scenarioState, "settings"), IUserController
 {
     /// <summary>The current password the change password form refuses.</summary>
@@ -88,11 +87,8 @@ public sealed class WorkbenchUserController(WorkbenchScenarioState scenarioState
     /// <summary>The account is gone: the app signs the device out next, which here signs the view out.</summary>
     public Task Delete(CancellationToken cancellationToken) => Save(() => { }, cancellationToken);
 
-    public async Task SignOut(CancellationToken cancellationToken)
-    {
-        await ScenarioState.Save(cancellationToken);
-        signOut.SignOut();
-    }
+    /// <summary>The app removes the view's tokens next, which signs it out (See WorkbenchViewStorage).</summary>
+    public Task SignOut(CancellationToken cancellationToken) => ScenarioState.Save(cancellationToken);
 
     /// <summary>The server's two-factor endpoint (UserController.TwoFactorAuth): the empty request is a read.</summary>
     public async Task<TwoFactorAuthResponseDto> TwoFactorAuth(TwoFactorAuthRequestDto request, CancellationToken cancellationToken)
@@ -167,40 +163,20 @@ public sealed class WorkbenchUserController(WorkbenchScenarioState scenarioState
 
     public Task UpdateSession(UpdateUserSessionRequestDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
 
-    public Task DeleteAccessTokenCookie(CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
+    public Task DeleteAccessTokenCookie(CancellationToken cancellationToken) => Task.CompletedTask;
 
     public Task ChangeUserName(ChangeUserNameRequestDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
 
     /// <summary>
-    /// The tenants the user belongs to or was invited to (See TenantSamples), or those of the not-authorized page's
+    /// The tenants the user belongs to or was invited to (See WorkbenchTenants), or those of the not-authorized page's
     /// case (See WorkbenchAccess); one left in a view stays an invitation there.
     /// </summary>
     public Task<List<TenantDto>> GetTenants(CancellationToken cancellationToken)
         => Load("tenants", () => access.Case is { } accessCase
             ? [.. accessCase.Tenants]
-            : TenantSamples.All(key => workbenchLocalizer[key]).Select(AsListed).ToList(), () => [], cancellationToken);
+            : tenants.ListFor(WorkbenchDemoUsers.Find(ScenarioState.Scenario.User)), () => [], cancellationToken);
 
-    /// <summary>
-    /// As the server lists it for the view's user: one they left is an invitation again, and a global admin, who gets every
-    /// tenant, has no membership in one they never joined.
-    /// </summary>
-    private TenantDto AsListed(TenantDto tenant)
-    {
-        if (leftTenants.Contains(tenant.Id))
-        {
-            tenant.CurrentUserMembershipStatus = TenantMembershipStatus.Invited;
-        }
-        else if (tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Invited && WorkbenchDemoUsers.Find(ScenarioState.Scenario.User).Role is AppRoles.GlobalAdmin)
-        {
-            tenant.CurrentUserMembershipStatus = TenantMembershipStatus.None;
-        }
-
-        return tenant;
-    }
-
-    public Task LeaveTenant(Guid tenantId, CancellationToken cancellationToken) => Save(() => leftTenants.Add(tenantId), cancellationToken);
-
-    private readonly HashSet<Guid> leftTenants = [];
+    public Task LeaveTenant(Guid tenantId, CancellationToken cancellationToken) => Save(() => tenants.Leave(tenantId), cancellationToken);
 
     /// <summary>What the server answers: the enrolment material only while two-factor is off, and its QR code made the same way.</summary>
     private TwoFactorAuthResponseDto Answer(string[]? recoveryCodes)

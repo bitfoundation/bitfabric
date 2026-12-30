@@ -309,12 +309,6 @@
     <data name="HomeCtaPromptLabel" xml:space="preserve">
         <value>این را امتحان کنید</value>
     </data>
-    <data name="NavShowcases" xml:space="preserve">
-        <value>نمونه‌ها</value>
-    </data>
-    <data name="NavShowcasesGives" xml:space="preserve">
-        <value>صفحه‌های خود Workbench</value>
-    </data>
     <data name="RoleGlobalAdmin" xml:space="preserve">
         <value>G-Admin</value>
     </data>
