@@ -46,6 +46,9 @@ public static class WebApplicationBuilderExtensions
                 {
                     var policyBuilder = policy.AddPolicy<AppResponseCachePolicy>();
                 }, excludeDefaultPolicy: true);
+
+                // Anyone may ask for the api's description, and writing it takes the server a second or more.
+                options.AddPolicy("OpenApi", policy => policy.Expire(TimeSpan.FromMinutes(1)).SetVaryByQuery([]));
             });
             if (settings.ResponseCaching?.EnableCdnEdgeCaching is not false || settings.ResponseCaching?.EnableOutputCaching is not false)
             {

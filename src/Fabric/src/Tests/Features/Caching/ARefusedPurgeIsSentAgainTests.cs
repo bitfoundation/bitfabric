@@ -38,6 +38,9 @@ public class ARefusedPurgeIsSentAgainTests
         var tag = $"attachment-{userId}";
 
         await UploadPicture(client.HttpClient);
+        Assert.IsFalse(await IsPending(), "A first picture, which no cache holds, spends one of the CDN's purges.");
+
+        await UploadPicture(client.HttpClient);
         await WaitUntilPurged();
         Assert.AreEqual(1, TimesSent(), "The CDN isn't asked to drop the old picture as soon as there is a new one.");
 

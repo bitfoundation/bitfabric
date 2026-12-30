@@ -1242,7 +1242,7 @@
     <value>आप जो जोड़ते, बदलते या हटाते हैं, वह यहाँ दिखता है, और आपके साइन-इन और सुरक्षा बदलाव भी।</value>
   </data>
   <data name="AuditNewIpAlerted" xml:space="preserve">
-    <value>नया IP: हमने आपको एक ईमेल और एक SMS भेजा है</value>
+    <value>नया IP: हमने आपको एक संदेश भेजा है</value>
   </data>
   <data name="AuditShowOlder" xml:space="preserve">
     <value>पुराने दिखाएँ</value>

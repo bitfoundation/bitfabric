@@ -1242,7 +1242,7 @@ Enheter utöver det loggar in med färre funktioner.</value>
     <value>Det du lägger till, ändrar eller tar bort visas här, liksom dina inloggningar och säkerhetsändringar.</value>
   </data>
   <data name="AuditNewIpAlerted" xml:space="preserve">
-    <value>Ny IP: vi har skickat ett e-postmeddelande och ett sms till dig</value>
+    <value>Ny IP: vi har skickat ett meddelande till dig</value>
   </data>
   <data name="AuditShowOlder" xml:space="preserve">
     <value>Visa äldre</value>

@@ -1173,7 +1173,7 @@ Enheder ud over det logger ind med færre funktioner.</value>
     <value>Det, du tilføjer, ændrer eller sletter, vises her, og det samme gør dine log-ind og sikkerhedsændringer.</value>
   </data>
   <data name="AuditNewIpAlerted" xml:space="preserve">
-    <value>Ny IP: vi har sendt dig en e-mail og en sms</value>
+    <value>Ny IP: vi har sendt dig en besked</value>
   </data>
   <data name="AuditShowOlder" xml:space="preserve">
     <value>Vis ældre</value>

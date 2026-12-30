@@ -1194,7 +1194,7 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Wat u toevoegt, wijzigt of verwijdert, verschijnt hier, net als uw aanmeldingen en beveiligingswijzigingen.</value>
   </data>
   <data name="AuditNewIpAlerted" xml:space="preserve">
-    <value>Nieuw IP: we hebben u een e-mail en een sms gestuurd</value>
+    <value>Nieuw IP: we hebben u een bericht gestuurd</value>
   </data>
   <data name="AuditShowOlder" xml:space="preserve">
     <value>Oudere tonen</value>

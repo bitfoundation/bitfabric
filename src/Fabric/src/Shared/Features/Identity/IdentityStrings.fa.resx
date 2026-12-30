@@ -1194,7 +1194,7 @@
     <value>هر چه اضافه، تغییر یا حذف کنید اینجا نشان داده می‌شود، و ورودها و تغییرات امنیتی شما هم.</value>
   </data>
   <data name="AuditNewIpAlerted" xml:space="preserve">
-    <value>IP جدید: برایتان ایمیل و پیامک فرستادیم</value>
+    <value>IP جدید: برایتان پیام فرستادیم</value>
   </data>
   <data name="AuditShowOlder" xml:space="preserve">
     <value>نمایش قدیمی‌ترها</value>

@@ -209,8 +209,8 @@ public static partial class Program
             //#endif
 
             //#if (api == "Integrated")
-            app.MapOpenApi().CacheOutput("AppResponseCachePolicy");
-            app.MapScalarApiReference().CacheOutput("AppResponseCachePolicy");
+            app.MapOpenApi().CacheOutput("OpenApi");
+            app.MapScalarApiReference();
             app.MapGet("/swagger", () => Results.Redirect("/scalar")).ExcludeFromDescription();
 
             app.MapGet("/api/minimal-api-sample/{routeParameter}", [AppResponseCache(MaxAge = 3600 * 24)] (string routeParameter, [FromQuery] string queryStringParameter) => new

@@ -52,6 +52,19 @@ public class ANewSignInAlertsItsOwnerTests
         //#endif
     }
 
+    [TestMethod]
+    public async Task TheAlert_Should_TextItsOwnerThreeTimesADayAtMost()
+    {
+        await using var owner = await Owner.Create(TestContext.CancellationToken);
+
+        for (var i = 0; i < 5; i++)
+        {
+            await owner.SignInFromElsewhere();
+        }
+
+        Assert.AreEqual((5, 3), (owner.Emails.Count, owner.Texts.Count), "The emails and texts of five sign-ins from new addresses.");
+    }
+
     /// <summary>An account signed in on a phone of its owner's, in Dutch, with a confirmed email and phone number.</summary>
     private sealed class Owner : IAsyncDisposable
     {

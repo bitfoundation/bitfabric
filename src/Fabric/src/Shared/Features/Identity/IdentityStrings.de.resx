@@ -1194,7 +1194,7 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
     <value>Was Sie hinzufügen, ändern oder löschen, erscheint hier, ebenso Ihre Anmeldungen und Sicherheitsänderungen.</value>
   </data>
   <data name="AuditNewIpAlerted" xml:space="preserve">
-    <value>Neue IP: Wir haben Ihnen eine E-Mail und eine SMS gesendet</value>
+    <value>Neue IP: Wir haben Ihnen eine Nachricht gesendet</value>
   </data>
   <data name="AuditShowOlder" xml:space="preserve">
     <value>Ältere anzeigen</value>

@@ -72,8 +72,8 @@ public static partial class Program
         // Production doesn't publish the api's description (bitfabric-internal/specs/build-and-ship.md).
         if (app.Environment.IsProduction() is false)
         {
-            app.MapOpenApi().CacheOutput("AppResponseCachePolicy");
-            app.MapScalarApiReference().CacheOutput("AppResponseCachePolicy");
+            app.MapOpenApi().CacheOutput("OpenApi");
+            app.MapScalarApiReference();
             app.MapGet("/", () => Results.Redirect("/scalar")).ExcludeFromDescription();
             app.MapGet("/swagger", () => Results.Redirect("/scalar")).ExcludeFromDescription();
         }

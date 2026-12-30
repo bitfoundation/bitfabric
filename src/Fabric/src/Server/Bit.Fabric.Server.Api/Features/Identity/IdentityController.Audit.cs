@@ -5,6 +5,8 @@ namespace Bit.Fabric.Server.Api.Features.Identity;
 /// <summary>The activity log's sign-in rows and the New sign-in message (See bitfabric-internal/specs/audit-log.md).</summary>
 public partial class IdentityController
 {
+    private const int MaxNewSignInTextsPerDay = 3;
+
     [AutoInject] private IStringLocalizer<ApiStrings> emailLocalizer = default!;
 
     /// <summary>Added before the sign-in's SaveChanges, so the session and its row are saved together.</summary>
@@ -73,7 +75,7 @@ public partial class IdentityController
             sendMessagesTasks.Add(emailService.SendNewSignIn(user, device, ip, row.At, sessionsLink, cancellationToken));
         }
 
-        if (await userManager.IsPhoneNumberConfirmedAsync(user))
+        if (await userManager.IsPhoneNumberConfirmedAsync(user) && await HasTextsLeftToday(user, row, cancellationToken))
         {
             sendMessagesTasks.Add(phoneService.SendSms(message, user.PhoneNumber!));
         }
@@ -85,5 +87,13 @@ public partial class IdentityController
         }, customSubscriptionFilter: s => s.UserSession!.UserId == user.Id && s.UserSession.Trusted, cancellationToken: cancellationToken));
 
         await Task.WhenAll(sendMessagesTasks);
+    }
+
+    /// <summary>Each text costs money, and anyone can sign in to an account of their own from one new address after another.</summary>
+    private async Task<bool> HasTextsLeftToday(User user, AuditEntry row, CancellationToken cancellationToken)
+    {
+        var dayAgo = row.At.AddDays(-1);
+
+        return await DbContext.AuditEntries.CountAsync(e => e.UserId == user.Id && e.At > dayAgo && e.Alerted, cancellationToken) <= MaxNewSignInTextsPerDay;
     }
 }

@@ -37,7 +37,7 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
     // For open telemetry metrics
     private static readonly Histogram<double> updateResizeDurationHistogram = Meter.Current.CreateHistogram<double>("attachment.resize_duration", "ms", "Elapsed time to resize and persist an uploaded image");
 
-    [HttpPost]
+    [HttpPost, EnableRateLimiting(RateLimitOptionsExtensions.IDENTITY)]
     [RequestSizeLimit(MaxUploadSizeBytes)]
     public async Task<IActionResult> UploadUserProfileImage(IFormFile? file, CancellationToken cancellationToken)
     {
@@ -77,7 +77,7 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
     /// Takes the current team's logo (See Tenant.LogoId) and answers with the id it was stored under: a new one each time,
     /// so the edge and browsers, which keep a logo a week, show the new one at once.
     /// </summary>
-    [HttpPost]
+    [HttpPost, EnableRateLimiting(RateLimitOptionsExtensions.IDENTITY)]
     [RequestSizeLimit(MaxUploadSizeBytes)]
     [Authorize(Policy = AuthPolicies.TENANT_SELECTED), Authorize(Policy = AppFeatures.Management.Tenant_Manage)]
     public async Task<IActionResult> UploadTeamLogo(IFormFile? file, CancellationToken cancellationToken)
@@ -321,7 +321,7 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
             // The replacement is stored under the very key the old bytes were (See GetFilePath), so nothing else
             // invalidates the copies already on the edge and in browsers. In the finally because a second kind that
             // fails still leaves the first one replaced, and the edge still holding what it replaced.
-            if (wroteAnyBlob)
+            if (wroteAnyBlob && existingKinds.Length > 0)
             {
                 await responseCacheService.PurgeAttachmentCache(attachmentId);
             }
