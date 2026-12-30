@@ -27,9 +27,6 @@ env:
   APP_SERVICE_NAME: 'bit-adminpanel'
   R2_BUCKET: 'adminpanel'
   APP_BUNDLE_ID: 'com.bitplatform.AdminPanel.Template'
-  OpenAI__ApiKey: ${{ secrets.OPENAI__APIKEY }}
-  OpenAI__Endpoint: ${{ vars.OPENAI__ENDPOINT }}
-  OPENAI__MODEL: ${{ vars.OPENAI__MODEL }}
 
 on:
   workflow_dispatch:
@@ -135,12 +132,6 @@ jobs:
         license: ${{ secrets.DEMO_ADMINPANEL_LICENSE }}
         arguments: AdminPanel --framework net11.0 --database PostgreSQL --module Admin --appInsights --apiServerUrl ${{ env.SERVER_API_ADDRESS }} --webAppUrl ${{ env.SERVER_WEB_ADDRESS }} --filesStorage S3 --notification --captcha reCaptcha --signalR --ads --api Standalone --template-package "$BIT_TEMPLATE_PACKAGE" --yes --no-build --no-format --no-migration --no-trust
        
-    - name: Translate .resx files
-      run: |
-            $PSNativeCommandUseErrorActionPreference = $true
-            cd AdminPanel
-            bit translate
-
     - name: Update core appsettings.json
       uses: devops-actions/variable-substitution@2344e258b5e8b1bd83b53f14271a410f7a4f5a44 # v3.1.0
       with:
@@ -321,12 +312,6 @@ jobs:
         license: ${{ secrets.DEMO_ADMINPANEL_LICENSE }}
         arguments: AdminPanel --framework net11.0 --database PostgreSQL --module Admin --appInsights --apiServerUrl ${{ env.SERVER_API_ADDRESS }} --webAppUrl ${{ env.SERVER_WEB_ADDRESS }} --filesStorage S3 --captcha reCaptcha --signalR --ads --template-package "$BIT_TEMPLATE_PACKAGE" --yes --platforms windows --no-build --no-format --no-migration --no-trust
   
-    - name: Translate .resx files
-      run: |
-            $PSNativeCommandUseErrorActionPreference = $true
-            cd AdminPanel
-            bit translate
-
     - name: Update core appsettings.json
       uses: devops-actions/variable-substitution@2344e258b5e8b1bd83b53f14271a410f7a4f5a44 # v3.1.0
       with:
@@ -454,11 +439,6 @@ jobs:
         license: ${{ secrets.DEMO_ADMINPANEL_LICENSE }}
         arguments: AdminPanel --framework net11.0 --database PostgreSQL --module Admin --appInsights --apiServerUrl ${{ env.SERVER_API_ADDRESS }} --webAppUrl ${{ env.SERVER_WEB_ADDRESS }} --filesStorage S3 --captcha reCaptcha --signalR --ads --template-package "$BIT_TEMPLATE_PACKAGE" --yes --platforms linux --no-build --no-format --no-migration --no-trust
 
-    - name: Translate .resx files
-      run: |
-            cd AdminPanel
-            bit translate
-
     - name: Update core appsettings.json
       uses: devops-actions/variable-substitution@2344e258b5e8b1bd83b53f14271a410f7a4f5a44 # v3.1.0
       with:
@@ -560,11 +540,6 @@ jobs:
           fileName: 'google-services.json'
           encodedString: ${{ secrets.ADMINPANEL_GOOGLE_SERVICES_JSON_BASE64 }}
   
-    - name: Translate .resx files
-      run: |
-            cd AdminPanel
-            bit translate
-
     - name: Update core appsettings.json
       uses: devops-actions/variable-substitution@2344e258b5e8b1bd83b53f14271a410f7a4f5a44 # v3.1.0
       with:
@@ -656,11 +631,6 @@ jobs:
         license: ${{ secrets.DEMO_ADMINPANEL_LICENSE }}
         arguments: AdminPanel --framework net11.0 --database PostgreSQL --module Admin --sentry --appInsights --apiServerUrl ${{ env.SERVER_API_ADDRESS }} --webAppUrl ${{ env.SERVER_WEB_ADDRESS }} --filesStorage S3 --notification --captcha reCaptcha --signalR --ads --theme Glass --template-package "$BIT_TEMPLATE_PACKAGE" --yes --platforms ios --no-build --no-format --no-migration --no-trust
   
-    - name: Translate .resx files
-      run: |
-            cd AdminPanel
-            bit translate
-
     - name: Update core appsettings.json
       uses: devops-actions/variable-substitution@2344e258b5e8b1bd83b53f14271a410f7a4f5a44 # v3.1.0
       with:

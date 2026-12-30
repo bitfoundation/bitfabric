@@ -33,7 +33,7 @@ public static class LocalizationFacts
     public const string UriExtensionsFile = "src/Shared/Infrastructure/Extensions/UriExtensions.cs";
     public const string BuildPropsFile = "src/Directory.Build.props";
     public const string TranslatorConfigFile = "Bit.ResxTranslator.json";
-    public const string CdWorkflowFile = ".github/workflows/cd-template.yml";
+    public const string TranslationsTestFile = "src/Tests/Features/Culture/TranslationsMatchTheirNeutralFileTests.cs";
     public const string ServerSharedExtensionsFile = "src/Server/Boilerplate.Server.Shared/Infrastructure/Extensions/WebApplicationExtensions.cs";
     public const string ServerWebExtensionsFile = "src/Server/Boilerplate.Server.Web/Infrastructure/Extensions/WebApplicationExtensions.cs";
     public const string SignInPageFile = "src/Client/Boilerplate.Client.Core/Components/Pages/Identity/SignIn/SignInPage.razor";
@@ -248,16 +248,6 @@ public static class LocalizationFacts
             }
         }
         """, [2, 4, 6, 7, 10, 11, 12]);
-
-    public static readonly GuideExcerpt CdStep = new(CdWorkflowFile, """
-        - name: Translate .resx files
-          timeout-minutes: 15
-          env:
-            OpenAI__ApiKey: ${{ secrets.OPENAI_APIKEY }}
-            OpenAI__Endpoint: ${{ vars.OPENAI_ENDPOINT }}
-          run: |
-            bit translate
-        """, [4, 5, 7]);
 
     public static readonly GuideExcerpt InvariantSwitch = new(BuildPropsFile, """
         <!-- Examples: dotnet publish -c Release -p:InvariantGlobalization=true -->
@@ -611,7 +601,7 @@ public static class LocalizationFacts
         new(ExceptionHandlerFile),
         new(RequestHeadersHandlerFile),
         new(TranslatorConfigFile),
-        new(CdWorkflowFile),
+        new(TranslationsTestFile),
         new(BuildPropsFile),
         new(ServerSharedExtensionsFile),
         new(ServerWebExtensionsFile),

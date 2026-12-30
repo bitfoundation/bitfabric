@@ -24,9 +24,6 @@ env:
   # so that one License fits every run (See .github/actions/new-demo-project). Not a secret: without the License it gives nothing.
   DEMO_PROJECT_ID: '469f0afd-5043-484c-be01-877e08e602cd'
   R2_BUCKET: 'sales'
-  OpenAI__ApiKey: ${{ secrets.OPENAI__APIKEY }}
-  OpenAI__Endpoint: ${{ vars.OPENAI__ENDPOINT }}
-  OPENAI__MODEL: ${{ vars.OPENAI__MODEL }}
 
 on:
   workflow_dispatch:
@@ -210,12 +207,6 @@ jobs:
         GoogleRecaptchaSiteKey: ${{ secrets.GOOGLE_RECAPTCHA_SITE_KEY }}
         GoogleClientId: ${{ env.GOOGLE_CLIENT_ID }}
         WindowsUpdate.FilesUrl: https://windows-sales.bitfabric.co
-
-    - name: Translate .resx files
-      run: |
-            $PSNativeCommandUseErrorActionPreference = $true
-            cd SalesModule
-            bit translate
 
     - name: Install vpk
       shell: pwsh

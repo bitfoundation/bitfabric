@@ -12,8 +12,8 @@ public class TranslationsMatchTheirNeutralFileTests
     private static readonly Regex placeholderRegex = new(@"\{(\d+)(?:,-?\d+)?(?::[^}]*)?\}", RegexOptions.Compiled);
 
     /// <summary>
-    /// Every language has every text of its neutral file, with the same placeholders, and none blank. The translations are
-    /// written by a machine translator in CD, whose mistakes are no compile error: a missing key shows that language's
+    /// Every language of <c>Bit.ResxTranslator.json</c> has every text of its neutral file, with the same placeholders, and
+    /// none blank. A deployment translates nothing, and none of it is a compile error: a missing key shows that language's
     /// users English in the middle of a translated screen, a placeholder too many reads as a literal brace or throws on
     /// that page in that language only, and a blank value is a label that isn't there. Every resource family under
     /// <c>src</c> is covered, the ones a customer adds included.
@@ -24,6 +24,7 @@ public class TranslationsMatchTheirNeutralFileTests
         var families = ResourceFamilies().ToArray();
         Assert.Contains(family => Path.GetFileName(family.NeutralFile) is "AppStrings.resx", families, "AppStrings.resx wasn't found, so this test checks nothing.");
 
+        var languages = Languages();
         List<string> failures = [];
 
         foreach (var (neutralFile, localeFiles) in families)
@@ -35,6 +36,9 @@ public class TranslationsMatchTheirNeutralFileTests
             {
                 failures.AddRange(values.Where(string.IsNullOrWhiteSpace).Select(_ => $"{Path.GetFileName(neutralFile)} :: {key} is blank"));
             }
+
+            failures.AddRange(languages.Select(language => Path.ChangeExtension(neutralFile, $".{language}.resx"))
+                .Except(localeFiles, StringComparer.OrdinalIgnoreCase).Select(file => $"{Path.GetFileName(file)} is missing"));
 
             foreach (var localeFile in localeFiles)
             {
@@ -76,7 +80,21 @@ public class TranslationsMatchTheirNeutralFileTests
     }
 
     /// <summary>
-    /// Each neutral <c>.resx</c> under <c>src</c> that has translations next to it (<c>AppStrings.resx</c> and
+    /// The languages the app is translated into: none for a build in English alone.
+    /// </summary>
+    private static string[] Languages()
+    {
+        if (CultureInfoManager.InvariantGlobalization)
+            return [];
+
+        using var translatorConfig = JsonDocument.Parse(File.ReadAllText(Path.Combine(SupportedCulturesInMainActivityTests.FindRepositoryRoot(), "Bit.ResxTranslator.json")),
+            new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip });
+
+        return [.. translatorConfig.RootElement.GetProperty("SupportedLanguages").EnumerateArray().Select(language => language.GetString()!)];
+    }
+
+    /// <summary>
+    /// Each neutral <c>.resx</c> under <c>src</c> with the translations next to it (<c>AppStrings.resx</c> and
     /// <c>AppStrings.fa.resx</c>, ...), found on disk so a new family or language is covered the day it is added.
     /// </summary>
     private static IEnumerable<(string NeutralFile, string[] LocaleFiles)> ResourceFamilies()
@@ -89,10 +107,7 @@ public class TranslationsMatchTheirNeutralFileTests
         {
             var stem = Path.GetFileNameWithoutExtension(neutralFile);
 
-            var localeFiles = Directory.GetFiles(Path.GetDirectoryName(neutralFile)!, $"{stem}.*.resx").Order().ToArray();
-
-            if (localeFiles.Length > 0)
-                yield return (neutralFile, localeFiles);
+            yield return (neutralFile, Directory.GetFiles(Path.GetDirectoryName(neutralFile)!, $"{stem}.*.resx").Order().ToArray());
         }
     }
 
