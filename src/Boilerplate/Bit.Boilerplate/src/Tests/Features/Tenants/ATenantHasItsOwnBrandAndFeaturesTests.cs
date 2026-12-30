@@ -52,7 +52,7 @@ public class ATenantHasItsOwnBrandAndFeaturesTests
         var tenant = await CreateTenant(ownerClient, cancellationToken);
         var tenants = ownerClient.GetController<ITenantController>();
 
-        var otherHost = $"t{Guid.NewGuid():N}";
+        const string otherHost = "www"; // No tenant can take it, so it is the app's own.
 
         foreach (var host in new[] { tenant.Name!, otherHost })
         {
@@ -206,7 +206,7 @@ public class ATenantHasItsOwnBrandAndFeaturesTests
         saved = await appSettings.Save(new() { Key = aiChat, Value = nameof(FeatureAccess.Off), IsTenantValue = true, Version = saved.Version }, cancellationToken);
         Assert.AreEqual(FeatureAccess.Off, await OwnersChat());
         Assert.AreEqual(FeatureAccess.Off, await VisitorsChat(tenant.Name!));
-        Assert.AreEqual(FeatureAccess.SignedIn, await VisitorsChat($"t{Guid.NewGuid():N}"), "One tenant turned another's chat off.");
+        Assert.AreEqual(FeatureAccess.SignedIn, await VisitorsChat("www"), "One tenant turned another's chat off.");
         await Assert.ThrowsExactlyAsync<ForbiddenException>(UploadAiChatImage, "The server still answers a chat the tenant turned off.");
 
         await appSettings.Reset(saved, cancellationToken);
@@ -216,7 +216,7 @@ public class ATenantHasItsOwnBrandAndFeaturesTests
         saved = await appSettings.Save(new() { Key = nameof(SharedSettings.AssistantName), Value = "Sara", IsTenantValue = true }, cancellationToken);
         Assert.AreEqual("Sara", (await ownerClient.GetController<ITenantController>().GetProfile(cancellationToken)).AssistantName);
         Assert.AreEqual("Sara", (await VisitorsProfile(tenant.Name!)).AssistantName);
-        Assert.AreEqual("Nova", (await VisitorsProfile($"t{Guid.NewGuid():N}")).AssistantName, "One tenant renamed another's assistant.");
+        Assert.AreEqual("Nova", (await VisitorsProfile("www")).AssistantName, "One tenant renamed another's assistant.");
 
         await appSettings.Reset(saved, cancellationToken);
         Assert.AreEqual("Nova", (await VisitorsProfile(tenant.Name!)).AssistantName);

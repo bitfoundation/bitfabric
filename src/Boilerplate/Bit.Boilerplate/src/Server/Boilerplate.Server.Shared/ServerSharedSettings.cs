@@ -30,6 +30,16 @@ public partial class ServerSharedSettings : SharedSettings
             || TrustedOriginsRegex().IsMatch(origin.ToString());
     }
 
+    //#if (multitenant == true)
+    public bool IsTrustedByWildcardOnly(Uri origin)
+    {
+        var requestOrigin = origin.GetLeftPart(UriPartial.Authority);
+
+        return TrustedOrigins.Where(trustedOrigin => MatchTrustedOrigin(trustedOrigin, requestOrigin)).ToArray() is { Length: > 0 } matches
+            && matches.All(trustedOrigin => trustedOrigin.Contains('*'));
+    }
+
+    //#endif
     /// <summary>
     /// Whether a token stamped with <paramref name="issuer"/> could have been minted by this deployment. The current
     /// request's origin always qualifies - <see cref="TrustedOrigins"/> lists the <i>other</i> origins and ships empty,

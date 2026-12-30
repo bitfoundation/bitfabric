@@ -7,7 +7,8 @@ namespace Boilerplate.Server.Api.Features.Identity.Services;
 /// 1. The <see cref="AppClaimTypes.TENANT_ID"/> claim of the signed-in user.
 /// 2. The tenant whose verified custom <see cref="Tenant.Domain"/> equals the complete host of the current request (custom/vanity domains).
 /// 3. The tenant whose name is equal to the sub domain of the current request (For anonymous requests such as the sales module's product pages).
-/// 4. The default tenant created by <see cref="TenantConfiguration"/> as fallback.
+/// 4. None for another sub domain a tenant could have, such as a closed tenant's or a mistyped one: there is nothing there.
+/// 5. The default tenant created by <see cref="TenantConfiguration"/> as fallback.
 /// </summary>
 public partial class TenantProvider
 {
@@ -19,6 +20,7 @@ public partial class TenantProvider
     [AutoInject] private IFusionCache fusionCache = default!;
     [AutoInject] private IHttpContextAccessor httpContextAccessor = default!;
     [AutoInject] private IDbContextFactory<AppDbContext> dbContextFactory = default!;
+    [AutoInject] private IOptions<ServerApiSettings> settings = default!;
 
     /// <summary>
     /// Note: The lack of async here wouldn't hurt that much, because it needs no I/O at all for signed-in users,
@@ -42,7 +44,8 @@ public partial class TenantProvider
 
         // Protecting endpoints by AuthPolicies.TENANT_SELECTED would guarantee that the tenant id is always present in the claims, so this code would never be reached for these endpoints.
 
-        var host = httpContext.Request.GetWebAppUrl().Host.ToLowerInvariant();
+        var webAppUrl = httpContext.Request.GetWebAppUrl();
+        var host = webAppUrl.Host.ToLowerInvariant();
 
         if (string.IsNullOrWhiteSpace(host) is false)
         {
@@ -56,9 +59,12 @@ public partial class TenantProvider
             if (host.Split('.') is { Length: > 2 } hostSegments
                 && tenants.IdsByName.TryGetValue(hostSegments[0], out var subDomainTenantId))
                 return subDomainTenantId;
+
+            if (IsForTenantsOnly(webAppUrl))
+                throw new ResourceNotFoundException();
         }
 
-        // 4. The default tenant as fallback. Whether a fallback means anything at all depends on how your domains are
+        // 5. The default tenant as fallback. Whether a fallback means anything at all depends on how your domains are
         // laid out: it fits an apex domain that serves a tenant's own data (the sales module's main store), but plenty
         // of products are the other way around - tenant1.app.com and tenant2.app.com carry the tenant data while
         // app.com is the product's own marketing site, and there a request to the apex has no tenant, so answering it
@@ -76,6 +82,20 @@ public partial class TenantProvider
         return origin.Scheme == Uri.UriSchemeHttps
             && origin.IsDefaultPort
             && GetTenantsLookup().IdsByDomain.ContainsKey(origin.Host);
+    }
+
+    /// <summary>
+    /// Whether <paramref name="origin"/> is a sub domain that only a tenant could answer on: one trusted by nothing but a wildcard
+    /// (<c>https://*.myapp.com</c>), or one of <c>dev.localhost</c>. The app's own addresses are in <c>TrustedOrigins</c> without one.
+    /// </summary>
+    private bool IsForTenantsOnly(Uri origin)
+    {
+        if (origin.Host.EndsWith(".dev.localhost", StringComparison.OrdinalIgnoreCase))
+            return true;
+
+        return settings.Value.IsTrustedByWildcardOnly(origin)
+            && (Uri.TryCreate(settings.Value.WebAppUrl, UriKind.Absolute, out var webAppUrl) is false || webAppUrl.Host != origin.Host)
+            && ReservedTenantNames.IsReserved(origin.Host.Split('.')[0]) is false;
     }
 
     private TenantsLookup GetTenantsLookup()
