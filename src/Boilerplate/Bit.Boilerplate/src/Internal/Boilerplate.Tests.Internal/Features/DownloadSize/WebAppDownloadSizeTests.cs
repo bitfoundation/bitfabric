@@ -18,8 +18,8 @@ public partial class WebAppDownloadSizeTests : AppPageTest
 
     /// <summary>
     /// AppConsentBanner opens from OnAfterFirstRenderAsync - the app's own "I am up" signal. It is the only bottom
-    /// panel in the app, so its position identifies it without depending on its localized text. The landing page's
-    /// banner, .lp-consent, opens after its first render the same way.
+    /// panel in the app, so its position identifies it without depending on its localized text. The banner of the landing
+    /// page's sample sites, .lp-consent, opens after their first render the same way; the page that lists them has none.
     /// </summary>
     private const string consentBannerSelector = ".bit-pnl-cnt.bit-pnl-bottom.bit-pnl-opn, .lp-consent";
 
@@ -44,7 +44,7 @@ public partial class WebAppDownloadSizeTests : AppPageTest
 
     [DataRow(DeployedApps.Sales, 6.6, DisplayName = nameof(DeployedApps.Sales))]
 
-    [DataRow(DeployedApps.LandingPage, 3.8, DisplayName = nameof(DeployedApps.LandingPage))]
+    [DataRow(DeployedApps.LandingPage + "minimal", 4.1, DisplayName = nameof(DeployedApps.LandingPage))]
     public async Task FirstVisitDownloadSize_Should_NotRegress(string url, double expectedMegabytes)
     {
         // Qualified because the inherited BrowserType property shadows the type of the same name.

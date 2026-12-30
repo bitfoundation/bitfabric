@@ -59,6 +59,7 @@ public class ACircuitThatCantStartReloadsOnWebAssemblyTests : AppPageTest
         // The first visit downloads the WebAssembly app while its circuit fails to start.
         await Page.GotoAsync(page.ToString());
         await Expect(errorCard).ToBeVisibleAsync();
+        await Expect(Page.Locator("#app-starting")).ToBeHiddenAsync();
         await Page.WaitForFunctionAsync(ResourceHashWritten, null, new() { Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds });
         Assert.Contains(1, circuits, "The first visit tried to start a circuit.");
 

@@ -137,15 +137,15 @@
        actually carries pre-rendered html - otherwise the caller gets a page with no content AND no way to fetch any. *@
     @if ((HttpContext.Request.IsLightHouseRequest() || HttpContext.Request.IsCrawlerClient()) is false || noPrerenderedContent)
     {
-        if (renderMode is not null)
-        {
-            <AppStartIndicator />
-        }
         @* Only a Blazor Server circuit drops and reconnects, so the WebAssembly and native hosts' index.html have none, and a
            visit Blazor Auto runs on WebAssembly keeps them hidden (See Client.Web's Program.cs). *@
         if (renderMode is InteractiveServerRenderMode or InteractiveAutoRenderMode)
         {
             <AppReconnectIndicator />
+        }
+        if (renderMode is not null)
+        {
+            <AppStartIndicator />
         }
         <Script Src="_framework/bit.blazor.web.es2019.js" autostart="false"></Script>
         @* The values saved on the App settings page, which the WebAssembly app reads as it starts (See SavedAppSettingsService.Load). *@

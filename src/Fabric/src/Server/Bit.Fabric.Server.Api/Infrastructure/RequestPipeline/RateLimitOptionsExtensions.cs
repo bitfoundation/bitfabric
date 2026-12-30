@@ -104,7 +104,7 @@ public static class RateLimitOptionsExtensions
                     factory: _ => new FixedWindowRateLimiterOptions
                     {
                         PermitLimit = 60,
-                        Window = TimeSpan.FromHours(1)
+                        Window = TimeSpan.FromMinutes(1)
                     }));
 
             options.AddPolicy(HUMAN_FOLLOW_UP, context =>
@@ -113,7 +113,7 @@ public static class RateLimitOptionsExtensions
                     factory: _ => new FixedWindowRateLimiterOptions
                     {
                         PermitLimit = 5,
-                        Window = TimeSpan.FromHours(1)
+                        Window = TimeSpan.FromMinutes(1)
                     }));
 
             options.AddPolicy(APP_ADDRESS, context =>

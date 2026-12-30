@@ -153,7 +153,7 @@
     <value>Ressourcen blev ikke fundet</value>
   </data>
     <data name="TooManyRequestsException" xml:space="preserve">
-    <value>For mange anmodninger</value>
+    <value>For mange anmodninger. Vent et minut, og prøv igen.</value>
   </data>
     <data name="TransientException" xml:space="preserve">
     <value>Kan ikke oprette forbindelse til serveren.</value>
