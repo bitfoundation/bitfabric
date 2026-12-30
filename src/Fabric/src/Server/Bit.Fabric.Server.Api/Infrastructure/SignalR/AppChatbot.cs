@@ -195,6 +195,10 @@ When you can't resolve an issue, or the user asks for a person, give them this a
                         await events.WriteAsync(new BitAiToolResultEvent(result.ToolCallId, BitAiToolOutcome.Success(shown)), cancellationToken);
                         continue;
 
+                    // The panel shows it declined already, and would show it done with the note the model got.
+                    case BitAiToolResultEvent result when result.ToolCallId == turn.DeclinedCallId:
+                        continue;
+
                     case BitAiMessageCompletedEvent when string.IsNullOrWhiteSpace(answer.ToString()) && turn.ToolRanSinceText is false:
                         await events.WriteAsync(Failure(string.Empty, retryable: true), cancellationToken);
                         return;
@@ -296,8 +300,11 @@ When you can't resolve an issue, or the user asks for a person, give them this a
             return turnedOff;
 
         // The question is the last message, the user's; anything else is a request this panel never sends.
-        if (request.Messages is not [.., { Role.IsUser: true } question] || question.GetText().Length > AiChatMessage.MaxContentLength)
+        if (request.Messages is not [.., { Role.IsUser: true } question])
             return new BadRequestException();
+
+        if (question.GetText().Length > AiChatMessage.MaxContentLength)
+            return new BadRequestException(localizer[nameof(AppStrings.AiChatMessageTooLong), AiChatMessage.MaxContentLength]);
 
         if (rateLimiter.TryProcessMessage(httpContextAccessor.HttpContext!, out retryAfter) is false)
             return new TooManyRequestsException(localizer[nameof(AppStrings.AiChatTooManyRequests)]);

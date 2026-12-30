@@ -126,6 +126,8 @@ internal sealed class LandingAiStrings(IStringLocalizer<LandingStrings> localize
 
     public override string ReadAloud => localizer[nameof(LandingStrings.AiChatPanelReadAloud)];
 
+    public override string ReadAloudFailed(string error) => localizer[nameof(LandingStrings.AiChatReadAloudFailed)];
+
     public override string StopReadingAloud => localizer[nameof(LandingStrings.AiChatPanelStopReading)];
 
     // A tool's heading is the title the panel gives it (See AppAiChatTools), the same while it runs and once it's done:
@@ -140,7 +142,7 @@ internal sealed class LandingAiStrings(IStringLocalizer<LandingStrings> localize
 
     public override string ToolCancelled(string tool) => localizer[nameof(LandingStrings.AiChatToolCancelled), tool];
 
-    public override string ToolAwaitingApproval(string tool) => localizer[nameof(LandingStrings.AiChatApprovalWaiting)];
+    public override string ToolAwaitingApproval(string tool) => $"{tool}: {localizer[nameof(LandingStrings.AiChatApprovalWaiting)]}";
 
     public override string Approve => localizer[nameof(LandingStrings.AiChatApprovalApprove)];
 

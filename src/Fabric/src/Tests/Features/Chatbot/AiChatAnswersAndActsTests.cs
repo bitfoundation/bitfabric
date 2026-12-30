@@ -15,6 +15,7 @@ public partial class AiChatAnswersAndActsTests : AiChatPanelTestBase
     private const string LongQuestion = "tell me everything you know";
     private const string MoveOnQuestion = "never mind, what can you do?";
     private const string MoveOnAnswer = "All kinds of things.";
+    private const string PageQuestion = "take me to the page I need";
 
     private static readonly string[] followUpSuggestions = ["What else can you do?", "Take me to the settings page", "Change the language"];
 
@@ -46,6 +47,8 @@ public partial class AiChatAnswersAndActsTests : AiChatPanelTestBase
                 // A call id per time it is asked, so each one's result can be told apart.
                 ClearFilesQuestion => ToolCalls(new FunctionCallContent($"clear-files-{conversation.Count(message => message.Role == ChatRole.User && message.Text == ClearFilesQuestion)}", AiChatProtocol.Tools.ClearAppFiles)),
                 MoveOnQuestion => InPieces(MoveOnAnswer),
+                PageQuestion when ToolsRanSinceTheQuestion(conversation) => InPieces("Here it is."),
+                PageQuestion => ToolCalls(new FunctionCallContent("open-page-call", AiChatProtocol.Tools.NavigateToPage, new Dictionary<string, object?> { ["pageUrl"] = PageUrls.SignIn })),
                 _ => InPieces($"The answer to '{LastQuestion(conversation)}'.")
             }
         };
@@ -144,6 +147,7 @@ public partial class AiChatAnswersAndActsTests : AiChatPanelTestBase
 
         // What clearing does is the app's own words, never the model's.
         await Expect(panel.GetByText(AppStrings.AiChatApprovalClearAppFilesRestart)).ToBeVisibleAsync();
+        await Expect(panel.GetByText($"{AppStrings.AiChatApprovalClearAppFilesApprove}: {AppStrings.AiChatApprovalWaiting}", new() { Exact = true })).ToBeVisibleAsync();
         await Expect(Approve(panel)).ToBeVisibleAsync();
 
         await panel.GetByRole(AriaRole.Button, new() { Name = "Close", Exact = true }).ClickAsync();
@@ -158,6 +162,10 @@ public partial class AiChatAnswersAndActsTests : AiChatPanelTestBase
         await Expect(Approve(panel)).ToHaveCountAsync(0);
         await Expect(Page.Locator(".open-panel-button.needs-answer")).ToHaveCountAsync(0);
         Assert.Contains("declined", await ToolResult(chatClient, "clear-files-1"), StringComparison.OrdinalIgnoreCase, "The model is told the user declined.");
+
+        // The user reads that in their own language, never the note the model got.
+        await Expect(panel.GetByText(string.Format(AppStrings.AiChatToolDeclined, AppStrings.AiChatApprovalClearAppFilesApprove), new() { Exact = true })).ToBeVisibleAsync();
+        await Expect(panel).Not.ToContainTextAsync("nothing was cleared");
 
         // The decision is kept with the conversation, so the question isn't asked again after a reload.
         await WaitUntilKeptOnTheDevice("Okay.");
@@ -183,6 +191,13 @@ public partial class AiChatAnswersAndActsTests : AiChatPanelTestBase
 
         Assert.DoesNotContain(message => message.Role == ChatRole.Assistant, afterMovingOn[(askedAgainAt + 1)..],
             $"The answer stopped while it waited on the user is not the model's to read. Conversation: {Describe(afterMovingOn)}");
+
+        // ---- A page of the app opens beside the conversation ----
+        await SendFollowUpMessage(panel, PageQuestion, chatClient);
+
+        await Expect(Page).ToHaveURLAsync(new Uri(server.WebAppAddress, PageUrls.SignIn).ToString());
+        Assert.AreEqual("Navigation completed", await ToolResult(chatClient, "open-page-call"));
+        await Expect(panel.GetByText("Here it is.")).ToBeVisibleAsync();
 
         // ---- Approved, the conversation is deleted from the device and the app restarts ----
         await SendFollowUpMessage(panel, ClearFilesQuestion, chatClient);
@@ -252,6 +267,26 @@ public partial class AiChatAnswersAndActsTests : AiChatPanelTestBase
 
             Assert.IsNull(oneThing.Run, "A single thing done stays a line rather than a timeline of one step.");
             Assert.HasCount(1, oneThing.PartsOf<BitAiToolCallPart>());
+
+            // ---- An address the model made up opens nothing, and it is told so ----
+            Assert.StartsWith("Nothing was opened", await OpenPage("/cart"));
+
+            // No tab is on the other end, so the app's own pages get as far as failing to reach one.
+            foreach (var pageOfTheApp in new[] { $"{PageUrls.About}/?from=chat", $"/fa-IR{PageUrls.Settings}", PageUrls.Home, $"{PageUrls.Projects}/5" })
+            {
+                Assert.AreEqual("Navigation failed", await OpenPage(pageOfTheApp), pageOfTheApp);
+            }
+
+            async Task<string?> OpenPage(string pageUrl)
+            {
+                chatClient.StreamingUpdates = (_, conversation) => conversation.Any(message => message.Contents.OfType<FunctionResultContent>().Any(result => result.CallId == pageUrl))
+                    ? InPieces("Done.")
+                    : ToolCalls(new FunctionCallContent(pageUrl, AiChatProtocol.Tools.NavigateToPage, new Dictionary<string, object?> { ["pageUrl"] = pageUrl }));
+
+                await panel.Ask($"open {pageUrl}", cancellationToken: TestContext.CancellationToken);
+
+                return await ToolResult(chatClient, pageUrl);
+            }
         }
         finally
         {
