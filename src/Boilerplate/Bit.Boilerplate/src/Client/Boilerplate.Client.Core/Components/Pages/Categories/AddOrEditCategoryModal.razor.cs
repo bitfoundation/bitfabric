@@ -56,6 +56,9 @@ public partial class AddOrEditCategoryModal
         catch (KnownException e)
         {
             SnackBarService.Error(e.Message);
+
+            // Somebody else changed or deleted it: the list behind the dialog shows it as it is now.
+            if (e is ConflictException or ResourceNotFoundException) await OnSave.InvokeAsync();
         }
         finally
         {

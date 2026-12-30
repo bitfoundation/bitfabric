@@ -109,7 +109,7 @@ public static class SemanticSearchTourFacts
             new GuideTable(["`IsEmbeddingEnabled`", "Environment", "SearchProducts", "Embed"],
             [
                 ["`false`, as shipped", "Development", "a name match: `Like '%query%'`", "returns at once: no call, no vector"],
-                ["`false`", "Staging or Production", "asks the generator for the query's vector, then fails: the vector query reaches a property the model ignores", "returns at once: no call, no vector"],
+                ["`false`", "Staging or Production", "fails at once, and the log names the setting", "returns at once: no call, no vector"],
                 ["`true`", "any", "the query's vector against every product's", "asks the generator and sets the vector"]
             ]),
             new GuideText("That's deliberate. A Staging or Production server with the flag off, or with no generator configured, is a misconfiguration, and it's meant to fail loudly rather than quietly serve worse results that nobody notices. So outside Development, treat \"embeddings on\" and \"a generator configured\" as requirements, not options."),
@@ -120,7 +120,7 @@ public static class SemanticSearchTourFacts
         [
             new("error", "The search fails with an error", true, "Outside Development there's no fallback, on purpose: the misconfiguration shows at once."),
             new("like", "It falls back to a name match", false, "Only in Development."),
-            new("empty", "It returns no products", false, "It doesn't get that far: the vector query reaches a property the model ignores.")
+            new("empty", "It returns no products", false, "It doesn't get that far: `SearchProducts` fails before it searches.")
         ]));
 
     public static readonly GuideStop Embed = new("embed", "Embed()", BitIconName.Processing, "Embed(): a product becomes one vector",

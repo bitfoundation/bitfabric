@@ -111,11 +111,11 @@ public partial class AiChatProductCardsTests : AiChatPanelTestBase
     }
 
     /// <summary>
-    /// What a shopper types in the store's search box is a question for the assistant, which finds products by what they are
-    /// for. With nothing typed there is nothing to ask, so it opens on its suggestions and nothing goes out in the shopper's name.
+    /// The button beside the store's search box asks the assistant what the box holds. With nothing typed there is nothing to
+    /// ask, so it opens on its suggestions and nothing goes out in the shopper's name.
     /// </summary>
     [TestMethod]
-    public async Task ASearchOnTheStoresHome_Should_AskTheAssistant()
+    public async Task AskOnTheStoresHome_Should_AskWhatTheSearchBoxHolds()
     {
         var chatClient = new TestChatClient { StreamingUpdates = (_, _) => Answer(GiftAnswer) };
 
@@ -127,7 +127,8 @@ public partial class AiChatProductCardsTests : AiChatPanelTestBase
         await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Home).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
-        await Page.Locator(".hero").GetByRole(AriaRole.Button, new() { NameRegex = new("^Ask ") }).ClickAsync();
+        var ask = Page.Locator(".hero").GetByRole(AriaRole.Button, new() { NameRegex = new("^Ask ") });
+        await ask.ClickAsync();
 
         var panel = Page.Locator(".panel-cnt");
         await Expect(panel.GetByRole(AriaRole.Button, new() { Name = AppStrings.AiChatPanelPrompt3 })).ToBeVisibleAsync();
@@ -138,12 +139,11 @@ public partial class AiChatProductCardsTests : AiChatPanelTestBase
 
         var searchBox = Page.GetByRole(AriaRole.Searchbox, new() { Name = AppStrings.SearchProducts, Exact = true });
         await searchBox.FillAsync(GiftQuestion);
-        await searchBox.PressAsync("Enter");
+        await ask.ClickAsync();
 
         await Expect(panel.GetByText(GiftQuestion, new() { Exact = true })).ToBeVisibleAsync();
         await Expect(panel.GetByText(GiftAnswer)).ToBeVisibleAsync();
         Assert.AreEqual(GiftQuestion, LastQuestion(chatClient.ReceivedConversations[^1]));
-        await Expect(searchBox).ToHaveValueAsync("");
     }
 
     /// <summary>Each call carries an id of its own, as a model's do: the panel keeps the cards it loaded by their call.</summary>

@@ -12,6 +12,11 @@ public static class RateLimitOptionsExtensions
     /// </summary>
     public const string IDENTITY = "identity";
 
+    //#if (module == "Sales" && (database == "PostgreSQL" || database == "SqlServer"))
+    /// <summary>Applied to <c>ProductViewController.Search</c>, which anyone can call and which asks the embedding model each time.</summary>
+    public const string PRODUCT_SEARCH = "productSearch";
+    //#endif
+
     //#if (notification == true)
     public const string PUSH_NOTIFICATION = "pushNotification";
     //#endif
@@ -50,6 +55,17 @@ public static class RateLimitOptionsExtensions
                         PermitLimit = 30,
                         Window = TimeSpan.FromMinutes(1)
                     }));
+
+            //#if (module == "Sales" && (database == "PostgreSQL" || database == "SqlServer"))
+            options.AddPolicy(PRODUCT_SEARCH, context =>
+                RateLimitPartition.GetFixedWindowLimiter(
+                    partitionKey: GetAddressKey(context),
+                    factory: _ => new FixedWindowRateLimiterOptions
+                    {
+                        PermitLimit = 60,
+                        Window = TimeSpan.FromMinutes(1)
+                    }));
+            //#endif
 
             //#if (notification == true)
             options.AddPolicy(PUSH_NOTIFICATION, context =>

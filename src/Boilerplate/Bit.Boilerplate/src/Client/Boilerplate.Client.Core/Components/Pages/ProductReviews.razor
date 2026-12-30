@@ -46,16 +46,11 @@
                                Size="BitSize.Large"
                                Color="BitColor.Warning"
                                AriaLabelledBy="rate-title"
-                               GetAriaLabel="GetRatingAriaLabel"
                                ValueChanged="WrapHandled((double stars) => Rate((int)stars))"
                                Class="rate-stars" />
-                    @if (reviewSent)
+                    @if (reviewSent is false)
                     {
-                        <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" role="status">@Localizer[nameof(AppStrings.ProductReviewAwaitsApproval)]</BitText>
-                    }
-                    else
-                    {
-                        <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.Edit" OnClick="WrapHandled(Write)">@Localizer[nameof(AppStrings.ProductWriteReview)]</BitButton>
+                        <BitButton @ref="writeButton" Variant="BitVariant.Outline" IconName="@BitIconName.Edit" OnClick="WrapHandled(Write)">@Localizer[nameof(AppStrings.ProductWriteReview)]</BitButton>
                     }
                 </BitCard>
             }
@@ -75,13 +70,9 @@
                                            Size="BitSize.Large"
                                            Color="BitColor.Warning"
                                            Label="@Localizer[nameof(AppStrings.ProductYourRating)]"
-                                           GetAriaLabel="GetRatingAriaLabel"
+                                           ErrorMessage="@(reviewContext.GetValidationMessages(() => newReview.Rating).Any() ? Localizer[nameof(AppStrings.ProductChooseStars)] : null)"
                                            Class="rate-stars"
                                            Styles="@(new() { Label = "margin-inline-start:0.375rem" })" />
-                                @if (reviewContext.GetValidationMessages(() => newReview.Rating).Any())
-                                {
-                                    <div class="validation-message">@Localizer[nameof(AppStrings.ProductChooseStars)]</div>
-                                }
                             </div>
                             <BitTextField @bind-Value="newReview.Text"
                                           Multiline AutoHeight ShowCount AutoFocus
@@ -91,12 +82,17 @@
                                           Placeholder="@Localizer[nameof(AppStrings.ProductReviewPlaceholder)]" />
                             <ValidationMessage For="() => newReview.Text" />
                             <BitStack Horizontal FitHeight HorizontalAlign="BitAlignment.End" Gap="0.5rem">
-                                <BitButton ButtonType="BitButtonType.Button" Variant="BitVariant.Outline" OnClick="() => isWriting = false">@Localizer[nameof(AppStrings.Cancel)]</BitButton>
+                                <BitButton ButtonType="BitButtonType.Button" Variant="BitVariant.Outline" Disabled="isSending" OnClick="WrapHandled(CloseForm)">@Localizer[nameof(AppStrings.Cancel)]</BitButton>
                                 <BitButton ButtonType="BitButtonType.Submit" Loading="isSending">@Localizer[nameof(AppStrings.Send)]</BitButton>
                             </BitStack>
                         </BitStack>
                     </EditForm>
                 </BitCard>
+            }
+
+            @if (reviewSent)
+            {
+                <BitMessage @ref="sentMessage" Color="BitColor.Success" tabindex="-1">@Localizer[nameof(AppStrings.ProductReviewAwaitsApproval)]</BitMessage>
             }
 
             @if (loadFailed)
@@ -125,7 +121,7 @@
                     {
                         <li @key="review.Id" class="review">
                             <div class="review-header">
-                                <BitPersona PrimaryText="@(review.AuthorName ?? Localizer[nameof(AppStrings.ProductReviewShopper)])" SecondaryText="@review.CreatedOn.ToLocalTime().ToString("Y", CultureInfo.CurrentCulture)" Size="BitPersonaSize.Size40" />
+                                <BitPersona PrimaryText="@(review.AuthorName ?? Localizer[nameof(AppStrings.ProductReviewShopper)])" SecondaryText="@TimeZoneService.ToLocalTime(review.CreatedOn).ToString("Y", CultureInfo.CurrentCulture)" Size="BitPersonaSize.Size40" />
                                 <BitRating ReadOnly Value="review.Rating" Size="BitSize.Small" Color="BitColor.Warning" GetAriaLabel="GetRatingAriaLabel" />
                             </div>
                             <BitText Typography="BitTypography.Body1" Dir="BitDir.Auto" Class="review-text">@review.Text</BitText>

@@ -99,6 +99,8 @@ public partial class CategoriesPage
         catch (KnownException exp)
         {
             SnackBarService.Error(exp.Message);
+
+            if (exp is ConflictException or ResourceNotFoundException) await RefreshData(); // Somebody else changed or deleted it.
         }
         finally
         {

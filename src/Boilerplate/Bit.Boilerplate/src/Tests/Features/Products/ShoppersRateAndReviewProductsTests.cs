@@ -87,7 +87,8 @@ public class ShoppersRateAndReviewProductsTests
 
         await Assert.ThrowsExactlyAsync<ResourceValidationException>(() => signedInStore.AddReview(shortId, device, new() { Rating = 5 }, cancellationToken), "A review says nothing.");
 
-        await signedInStore.AddReview(shortId, device, new() { Rating = 5, Text = "The first one", Status = ProductReviewStatus.Approved }, cancellationToken);
+        var reviewed = await signedInStore.AddReview(shortId, device, new() { Rating = 5, Text = "The first one", Status = ProductReviewStatus.Approved }, cancellationToken);
+        Assert.AreEqual(5, reviewed.AverageRating, "The page isn't told what the product's rating is with the review's stars in it.");
 
         Assert.IsEmpty((await store.GetReviews(shortId, cancellationToken)).Items, "A review shows before the store approves it.");
         await AssertRatings(store, shortId, [0, 0, 0, 0, 1]);

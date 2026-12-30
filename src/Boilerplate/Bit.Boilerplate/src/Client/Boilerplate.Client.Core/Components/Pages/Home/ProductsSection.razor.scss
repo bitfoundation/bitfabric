@@ -21,10 +21,6 @@
     }
 }
 
-::deep .sort {
-    margin-inline-start: auto;
-}
-
 // A picture for each category, which shows only its products. On a phone they are smaller, in a row that scrolls sideways.
 .categories {
     gap: 1rem;
@@ -52,6 +48,7 @@
     cursor: pointer;
     color: inherit;
     background: none;
+    text-decoration: none;
     justify-items: center;
 
     @include lt-sm {
@@ -63,7 +60,7 @@
         transform: scale(1.05);
     }
 
-    &[aria-pressed="true"] {
+    &[aria-current] {
         .category-picture {
             outline: 2px solid $bit-color-primary;
             outline-offset: 2px;
@@ -82,6 +79,7 @@
     aspect-ratio: 16 / 9;
     overflow: hidden;
     place-items: center;
+    grid-template-rows: 100%; // A row of its own height would grow with the picture, which is cut then.
     border-radius: $bit-shape-radius-surface;
     background-color: $bit-color-background-secondary;
 
@@ -96,6 +94,10 @@
         display: block;
         object-fit: cover;
         transition: transform $bit-motion-duration-long $bit-motion-easing;
+
+        &.placeholder {
+            object-fit: contain;
+        }
     }
 }
 

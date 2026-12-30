@@ -18,12 +18,13 @@
                     @foreach (var image in Images)
                     {
                         <BitCarouselItem @key="image.Id">
-                            <button type="button" class="picture" aria-label="@Localizer[nameof(AppStrings.ProductPictureSeeLarger), NameOf(image)]" @onclick="() => isZoomed = true">
-                                <img src="@image.GetLargeUrl(AbsoluteServerAddress)"
+                            <button type="button" @ref="pictures[image.Id]" class="picture" aria-label="@Localizer[nameof(AppStrings.ProductPictureSeeLarger), NameOf(image)]" @onclick="() => (isZoomed, zoom) = (true, 1)">
+                                @* loading before src: Safari starts the download as soon as an img has its src. *@
+                                <img loading="@(image == Images[0] ? "eager" : "lazy")"
+                                     fetchpriority="@(image == Images[0] ? "high" : null)"
+                                     src="@image.GetLargeUrl(AbsoluteServerAddress)"
                                      alt="@image.AltText"
-                                     draggable="false"
-                                     loading="@(image == Images[0] ? "eager" : "lazy")"
-                                     fetchpriority="@(image == Images[0] ? "high" : null)" />
+                                     draggable="false" />
                             </button>
                         </BitCarouselItem>
                     }
@@ -49,7 +50,7 @@
                             aria-label="@NameOf(image)"
                             aria-pressed="@(page == selectedPage ? "true" : "false")"
                             @onclick="() => selectedPage = page">
-                        <img src="@image.GetMediumUrl(AbsoluteServerAddress)" alt="" loading="lazy" />
+                        <img loading="lazy" src="@image.GetMediumUrl(AbsoluteServerAddress)" alt="" />
                     </button>
                 }
             </div>
@@ -59,7 +60,7 @@
     @* Outside the pictures, which stay in view as the page scrolls: they would hold a full screen viewer among them. *@
     @if (Selected is { } selected)
     {
-        <BitModal @bind-IsOpen="isZoomed" FullSize AriaLabel="@Localizer[nameof(AppStrings.ProductPictures)]">
+        <BitModal IsOpen="isZoomed" IsOpenChanged="WrapHandled((bool isOpen) => ShowViewer(isOpen))" FullSize AriaLabel="@Localizer[nameof(AppStrings.ProductPictures)]">
             <div class="viewer" @onkeydown="HandleViewerKeyDown">
                 <BitSwipeTrap Class="viewer-frame"
                               OrientationLock="BitSwipeOrientation.Horizontal"
@@ -78,7 +79,7 @@
                            Color="BitColor.PrimaryBackground"
                            IconName="@BitIconName.ChromeClose"
                            Title="@Localizer[nameof(AppStrings.Close)]"
-                           OnClick="() => isZoomed = false" />
+                           OnClick="WrapHandled(() => ShowViewer(false))" />
 
                 @if (Images.Count > 1)
                 {

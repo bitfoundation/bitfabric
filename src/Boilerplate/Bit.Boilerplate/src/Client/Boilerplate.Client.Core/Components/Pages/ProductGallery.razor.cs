@@ -13,11 +13,20 @@ public partial class ProductGallery
     private double zoom = 1;
     private bool isZoomed;
     private int selectedPage = 1;
+    private readonly Dictionary<Guid, ElementReference> pictures = [];
 
     private ProductImageDto? Selected => Images.ElementAtOrDefault(selectedPage - 1) ?? Images.FirstOrDefault();
 
     /// <summary>A zoomed picture takes the drags and the arrow keys itself, to be moved around.</summary>
     private bool CanBrowse => Images.Count > 1 && zoom <= 1;
+
+    /// <summary>Closing it leaves the shopper on the picture they saw last, which may be another one than they opened.</summary>
+    private async Task ShowViewer(bool isOpen)
+    {
+        isZoomed = isOpen;
+
+        if (isOpen is false && Selected is { } selected) await pictures[selected.Id].FocusAsync(preventScroll: true);
+    }
 
     private void Browse(int step)
     {

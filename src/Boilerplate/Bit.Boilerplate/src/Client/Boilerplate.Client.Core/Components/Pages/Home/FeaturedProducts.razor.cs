@@ -32,6 +32,8 @@ public partial class FeaturedProducts
                                 .WithQuery(new ODataQuery
                                 {
                                     Top = Count,
+                                    Select = ProductCard.Select,
+                                    Expand = nameof(ProductDto.Images),
                                     OrderBy = $"{nameof(ProductDto.IsFeatured)} desc,{nameof(ProductDto.CreatedOn)} desc"
                                 })
                                 .Get(CurrentCancellationToken);

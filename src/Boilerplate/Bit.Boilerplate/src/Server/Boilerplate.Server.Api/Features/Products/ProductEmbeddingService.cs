@@ -24,7 +24,10 @@ public partial class ProductEmbeddingService
     public async Task<IQueryable<Product>> SearchProducts(string searchQuery, CancellationToken cancellationToken)
     {
         if (AppDbContext.IsEmbeddingEnabled is false && env.IsDevelopment())
-            return dbContext.Products.Where(p => p.SearchText.Contains(searchQuery.ToSearchText()));
+            return dbContext.Products.Where(p => p.SearchText.Contains(searchQuery.ToSearchText())).OrderBy(p => p.ShortId);
+
+        if (AppDbContext.IsEmbeddingEnabled is false)
+            throw new InvalidOperationException($"Searching products needs {nameof(AppDbContext)}.{nameof(AppDbContext.IsEmbeddingEnabled)} set to true, and a migration for the column it adds. (See specs/search.md)");
 
         // It would be a good idea to try finding products using full-text search first, and if not enough results are found, then use the vector-based search.
         // Note that test products data that have been seeded do not have embeddings, so searching for them will not return any results.

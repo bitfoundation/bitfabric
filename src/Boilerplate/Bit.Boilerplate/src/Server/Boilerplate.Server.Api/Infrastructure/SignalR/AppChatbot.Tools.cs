@@ -321,7 +321,7 @@ public partial class AppChatbot
         var productEmbeddingService = scope.ServiceProvider.GetRequiredService<ProductEmbeddingService>();
         var searchQuery = string.IsNullOrWhiteSpace(category)
             ? userNeeds
-            : $"**{category}** {userNeeds}";
+            : $"{category} {userNeeds}";
 
         // Get serverApiAddress from current context
         var httpContextAccessor = scope.ServiceProvider.GetService<IHttpContextAccessor>();
@@ -348,7 +348,7 @@ public partial class AppChatbot
             p.Summary,
             p.Highlights,
             Specifications = p.Specifications.Select(specification => specification.ToString()),
-            Description = p.DescriptionText,
+            Description = p.DescriptionText is { Length: > 500 } text ? $"{text[..500]}..." : p.DescriptionText,
             InStock = p.StockQuantity > 0,
             Rating = p.AverageRating is { } rating ? string.Create(CultureInfo.InvariantCulture, $"{rating:0.0} of 5, {p.RatingsCount} ratings") : null,
             PreviewImageUrl = p.GetPrimaryMediumImageUrl(serverApiAddress!) ?? "_content/Boilerplate.Client.Core/images/product_placeholder.png"
@@ -400,7 +400,7 @@ public partial class AppChatbot
             return "None of these products exist, so nothing was shown.";
 
         var list = recommendations.Select((recommendation, index) =>
-            $"{index + 1}. [{recommendation.Product.Name}]({recommendation.Product.PageUrl}) - {recommendation.Product.CategoryName} - {recommendation.Product.Price.ToString("N0", CultureInfo.InvariantCulture)} {recommendation.Product.CurrencyIso ?? "USD"}");
+            $"{index + 1}. [{recommendation.Product.Name}]({recommendation.Product.PageUrl}) - {recommendation.Product.CategoryName} - {recommendation.Product.Price.ToString("0.##", CultureInfo.InvariantCulture)} {recommendation.Product.CurrencyIso ?? "USD"}");
 
         var shown = await ui.Show(AiChatProtocol.Tools.ShowProducts,
                                   arguments: null,

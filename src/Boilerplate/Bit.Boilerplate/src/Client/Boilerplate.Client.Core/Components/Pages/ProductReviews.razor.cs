@@ -34,6 +34,8 @@ public partial class ProductReviews
     private bool reviewSent;
     private ProductReviewDto newReview = new();
     private AppDataAnnotationsValidator? validatorRef;
+    private BitButton? writeButton;
+    private BitMessage? sentMessage;
 
     protected override async Task OnInitAsync()
     {
@@ -104,7 +106,7 @@ public partial class ProductReviews
     {
         if ((await AuthenticationStateTask).User.IsAuthenticated() is false && await signInModalService.SignIn() is false) return;
 
-        newReview = new() { Rating = givenRating };
+        if (givenRating > 0) newReview.Rating = givenRating; // Its words are still there after Cancel.
         isWriting = true;
     }
 
@@ -116,11 +118,11 @@ public partial class ProductReviews
 
         try
         {
-            await productViewController.AddReview(Product.ShortId, await GetVisitorId(), newReview, CurrentCancellationToken);
+            await OnRated.InvokeAsync(await productViewController.AddReview(Product.ShortId, await GetVisitorId(), newReview, CurrentCancellationToken));
 
-            isWriting = false;
-            reviewSent = true;
             givenRating = savedRating = newReview.Rating;
+            reviewSent = true;
+            await CloseForm();
         }
         catch (ResourceValidationException exp)
         {
@@ -130,6 +132,16 @@ public partial class ProductReviews
         {
             isSending = false;
         }
+    }
+
+    /// <summary>The form goes with the button that had the focus, which moves on to what took the form's place.</summary>
+    private async Task CloseForm()
+    {
+        isWriting = false;
+        StateHasChanged();
+        await Task.Yield();
+
+        await (reviewSent ? sentMessage!.RootElement : writeButton!.RootElement).FocusAsync();
     }
 
     /// <summary>A random id this device keeps, so rating again without signing in changes the rating rather than adding one.</summary>

@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using Microsoft.AspNetCore.RateLimiting;
 using Boilerplate.Shared.Features.Products;
 using Boilerplate.Shared.Features.Categories;
@@ -8,6 +9,10 @@ namespace Boilerplate.Server.Api.Features.Products;
 [ApiController, Route("api/v{v:apiVersion}/[controller]/[action]")]
 public partial class ProductViewController : AppControllerBase, IProductViewController
 {
+    //#if (database == "PostgreSQL" || database == "SqlServer")
+    [AutoInject] private ProductEmbeddingService productEmbeddingService = default!;
+
+    //#endif
     [AllowAnonymous]
     [HttpGet, EnableQuery(PageSize = 100), AppResponseCache(MaxAge = 60 * 5, UserAgnostic = true)]
     public IQueryable<ProductDto> Get()
@@ -15,6 +20,19 @@ public partial class ProductViewController : AppControllerBase, IProductViewCont
         return PublishedProducts.Project();
     }
 
+    //#if (database == "PostgreSQL" || database == "SqlServer")
+    /// <summary>
+    /// The published products closest in meaning to <paramref name="searchQuery"/>, closest first, as <c>ProductController.SearchProducts</c>
+    /// finds them for the admin panel. Limited, since anyone can call it and each call asks the embedding model.
+    /// </summary>
+    [AllowAnonymous]
+    [HttpGet, EnableQuery(PageSize = 100, EnsureStableOrdering = false), AppResponseCache(MaxAge = 60 * 5, UserAgnostic = true), EnableRateLimiting(RateLimitOptionsExtensions.PRODUCT_SEARCH)]
+    public async Task<IQueryable<ProductDto>> Search([FromQuery] string searchQuery, CancellationToken cancellationToken)
+    {
+        return (await productEmbeddingService.SearchProducts(searchQuery, cancellationToken)).Where(p => p.IsPublished).Project();
+    }
+
+    //#endif
     [AllowAnonymous]
     [HttpGet("{id}")]
     [AppResponseCache(SharedMaxAge = 3600 * 24 * 7, MaxAge = 60 * 5, UserAgnostic = true, CacheTagTemplate = ProductDto.CacheTagTemplate)]
@@ -41,22 +59,33 @@ public partial class ProductViewController : AppControllerBase, IProductViewCont
     public IQueryable<ProductDto> GetSimilar(int id)
     {
         var similarProducts = Get()
+                              //#if (database == "SqlServer")
+                              //#if (IsInsideProjectTemplate == true)
+                              /*
+                              //#endif
+                              .OrderBy(p => Guid.NewGuid()) // SQL Server works Random() out once for the whole query.
+                              //#if (IsInsideProjectTemplate == true)
+                              */
+                              //#endif
+                              //#else
                               .OrderBy(p => EF.Functions.Random())
+                              //#endif
                               .Where(p => p.ShortId != id);
 
         return similarProducts;
     }
 
+    // The nearest numbers first, so neighbors lead to each other rather than every page to the same ten.
     [AllowAnonymous]
-    [EnableQuery(PageSize = 100), HttpGet("{id}"), AppResponseCache(MaxAge = 60 * 5, UserAgnostic = true, SharedCacheTag = ProductDto.OtherProductsCacheTag)]
+    [EnableQuery(PageSize = 100, EnsureStableOrdering = false), HttpGet("{id}"), AppResponseCache(MaxAge = 60 * 5, UserAgnostic = true, SharedCacheTag = ProductDto.OtherProductsCacheTag)]
     public async Task<IQueryable<ProductDto>> GetSiblings(int id, CancellationToken cancellationToken)
     {
-        var categoryId = await DbContext.Products
+        var categoryId = await PublishedProducts
             .Where(p => p.ShortId == id)
             .Select(p => p.CategoryId)
             .FirstOrDefaultAsync(cancellationToken);
 
-        var siblings = Get().Where(t => t.ShortId != id && t.CategoryId == categoryId);
+        var siblings = Get().Where(t => t.ShortId != id && t.CategoryId == categoryId).OrderBy(t => Math.Abs(t.ShortId - id));
 
         return siblings;
     }
@@ -114,7 +143,7 @@ public partial class ProductViewController : AppControllerBase, IProductViewCont
     }
 
     [HttpPost("{id}/{visitorId}"), EnableRateLimiting(RateLimitOptionsExtensions.IDENTITY)]
-    public async Task AddReview(int id, Guid visitorId, ProductReviewDto dto, CancellationToken cancellationToken)
+    public async Task<ProductDto> AddReview(int id, Guid visitorId, ProductReviewDto dto, CancellationToken cancellationToken)
     {
         var userId = User.GetUserId();
         var productId = await GetPublishedProductId(id, cancellationToken);
@@ -138,6 +167,8 @@ public partial class ProductViewController : AppControllerBase, IProductViewCont
         await DbContext.PurgeProductCacheOnceSaved([id], cancellationToken, isRating: true);
 
         await DbContext.SaveChangesAsync(cancellationToken);
+
+        return await Get(id, cancellationToken);
     }
 
     private IQueryable<Product> PublishedProducts => DbContext.Products.Where(p => p.IsPublished);

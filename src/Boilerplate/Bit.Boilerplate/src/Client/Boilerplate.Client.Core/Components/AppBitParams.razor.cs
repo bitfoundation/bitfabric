@@ -165,11 +165,13 @@ public partial class AppBitParams
             }),
             new BitDeferredParams(BitCarouselParams.ParamName, () => new BitCarouselParams
             {
+                ItemAriaLabelFormat = bitBlazorUILocalizer[nameof(AppStrings.ChartPositionFormat)],
                 DotAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.CarouselDotAriaLabel)],
                 DotsAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.CarouselDotsAriaLabel)],
                 PauseButtonAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.CarouselPauseButtonAriaLabel)],
                 PlayButtonAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.CarouselPlayButtonAriaLabel)]
             }),
+            new BitDeferredParams(BitRatingParams.ParamName, () => new BitRatingParams { AriaLabelFormat = bitBlazorUILocalizer[nameof(AppStrings.ChartPositionFormat)], ValueTextFormat = bitBlazorUILocalizer[nameof(AppStrings.ChartPositionFormat)] }),
             // Its technical labels, like HEX, RGB, R, G and B, read the same in every language
             new BitDeferredParams(BitColorPickerParams.ParamName, () => new BitColorPickerParams
             {

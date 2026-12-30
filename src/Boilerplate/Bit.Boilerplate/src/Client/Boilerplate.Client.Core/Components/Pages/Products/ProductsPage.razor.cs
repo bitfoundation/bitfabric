@@ -101,6 +101,11 @@ public partial class ProductsPage
 
             await RefreshData();
         }
+        catch (Exception exp) when (exp is ConflictException or ResourceNotFoundException) // Somebody else changed or deleted it.
+        {
+            ExceptionHandler.Handle(exp);
+            await RefreshData();
+        }
         finally
         {
             deletingProduct = null;

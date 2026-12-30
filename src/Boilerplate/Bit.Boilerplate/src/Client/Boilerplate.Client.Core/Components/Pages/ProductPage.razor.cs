@@ -1,6 +1,7 @@
 //+:cnd:noEmit
 using System.Text.Json.Nodes;
 using Boilerplate.Shared.Features.Products;
+using Boilerplate.Client.Core.Components.Pages.Home;
 
 namespace Boilerplate.Client.Core.Components.Pages;
 
@@ -18,11 +19,9 @@ public partial class ProductPage
     private int loadedId;
     private bool loadFailed;
     private ProductDto? product;
+    private bool isLoadingProduct = true;
     private List<ProductDto>? similarProducts;
     private List<ProductDto>? siblingProducts;
-    private bool isLoadingProduct = true;
-    private bool isLoadingSimilarProducts = true;
-    private bool isLoadingSiblingProducts = true;
 
 
     protected override async Task OnParamsSetAsync()
@@ -36,65 +35,64 @@ public partial class ProductPage
         await Load();
     }
 
-    private async Task Load()
-    {
-        product = null;
-        loadFailed = false;
-        similarProducts = siblingProducts = null;
-        isLoadingProduct = isLoadingSimilarProducts = isLoadingSiblingProducts = true;
-
-        await Task.WhenAll(LoadProduct(), LoadSimilarProducts(), LoadSiblingProducts());
-    }
+    private Task Load() => Task.WhenAll(LoadProduct(), LoadShelves());
 
     private async Task LoadProduct()
     {
+        var id = Id;
+        product = null;
+        loadFailed = false;
+        isLoadingProduct = true;
+
         try
         {
-            product = await productViewController.Get(Id, CurrentCancellationToken);
+            var loaded = await productViewController.Get(id, CurrentCancellationToken);
+            if (id == Id) product = loaded; // The shopper may have opened another product meanwhile.
         }
         catch (ResourceNotFoundException)
         {
-            NavigationManager.NotFound();
+            if (id == Id) NavigationManager.NotFound();
         }
         catch (Exception exp)
         {
-            loadFailed = true;
+            if (id == Id) loadFailed = true;
             ExceptionHandler.Handle(exp, displayKind: ExceptionDisplayKind.None);
         }
         finally
         {
-            isLoadingProduct = false;
-            StateHasChanged();
+            if (id == Id)
+            {
+                isLoadingProduct = false;
+                StateHasChanged();
+            }
         }
     }
 
-    private async Task LoadSimilarProducts()
+    private async Task LoadShelves()
     {
-        try
-        {
-            similarProducts = await productViewController
-                .WithQuery(new ODataQuery { Top = 10 })
-                .GetSimilar(Id, CurrentCancellationToken);
-        }
-        finally
-        {
-            isLoadingSimilarProducts = false;
-            StateHasChanged();
-        }
+        var id = Id;
+        similarProducts = siblingProducts = null;
+
+        ODataQuery query = new() { Top = 10, Select = ProductCard.Select, Expand = nameof(ProductDto.Images) };
+
+        var shelves = await Task.WhenAll(
+            LoadShelf(productViewController.WithQuery(query).GetSiblings(id, CurrentCancellationToken)),
+            LoadShelf(productViewController.WithQuery(query).GetSimilar(id, CurrentCancellationToken)));
+
+        if (id == Id) (siblingProducts, similarProducts) = (shelves[0], shelves[1]);
     }
 
-    private async Task LoadSiblingProducts()
+    /// <summary>A shelf that can't be loaded is left out: the product above it is what the shopper came for.</summary>
+    private async Task<List<ProductDto>> LoadShelf(Task<List<ProductDto>> loading)
     {
         try
         {
-            siblingProducts = await productViewController
-                .WithQuery(new ODataQuery { Top = 10 })
-                .GetSiblings(Id, CurrentCancellationToken);
+            return await loading;
         }
-        finally
+        catch (Exception exp)
         {
-            isLoadingSiblingProducts = false;
-            StateHasChanged();
+            ExceptionHandler.Handle(exp, displayKind: ExceptionDisplayKind.None);
+            return [];
         }
     }
 
@@ -110,7 +108,7 @@ public partial class ProductPage
             {
                 Text = product.CategoryName,
                 Class = "app-latin-digits",
-                Href = product.CategoryId is null ? null : CultureInfoManager.GetCurrentCultureUrl($"{PageUrls.Home}?category={product.CategoryId}")
+                Href = product.CategoryId is null ? null : CultureInfoManager.GetCurrentCultureUrl($"{PageUrls.Home}?{HomePage.CategoryQueryKey}={product.CategoryId}")
             }
         ]
     ];
@@ -135,7 +133,7 @@ public partial class ProductPage
     {
         get
         {
-            if (product!.DeliveryDays is { } deliveryDays)
+            if (product is { StockQuantity: > 0, DeliveryDays: { } deliveryDays })
                 yield return (BitIconName.DeliveryTruck, deliveryDays switch
                 {
                     0 => Localizer[nameof(AppStrings.ProductDeliveredSameDay)],
@@ -143,11 +141,11 @@ public partial class ProductPage
                     _ => Localizer[nameof(AppStrings.ProductDeliveredInDays), deliveryDays]
                 });
 
-            if (product.ReturnDays is > 0 and var returnDays)
+            if (product!.ReturnDays is > 0 and var returnDays)
                 yield return (BitIconName.ReturnToSession, Localizer[nameof(AppStrings.ProductReturnsWithinDays), returnDays]);
 
             if (product.WarrantyMonths is > 0 and var months)
-                yield return (BitIconName.Shield, months % 12 is 0 ? Localizer[nameof(AppStrings.ProductWarrantyYears), months / 12] : Localizer[nameof(AppStrings.ProductWarrantyMonths), months]);
+                yield return (BitIconName.Shield, months >= 24 && months % 12 is 0 ? Localizer[nameof(AppStrings.ProductWarrantyYears), months / 12] : Localizer[nameof(AppStrings.ProductWarrantyMonths), months]);
         }
     }
 

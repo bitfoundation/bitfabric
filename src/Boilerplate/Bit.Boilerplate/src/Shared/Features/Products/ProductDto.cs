@@ -149,6 +149,7 @@ public partial class ProductDto
 
         var numberFormat = (NumberFormatInfo)CultureInfo.CurrentCulture.NumberFormat.Clone();
         numberFormat.CurrencySymbol = currencySymbol;
+        if (decimal.Round(price, numberFormat.CurrencyDecimalDigits) != price) numberFormat.CurrencyDecimalDigits = 2; // Persian and Japanese write their own currency without decimals.
 
         return CultureInfo.CurrentCulture.TextInfo.IsRightToLeft
                 ? $"{price.ToString($"N{numberFormat.CurrencyDecimalDigits}")} {currencySymbol}"

@@ -17,6 +17,8 @@ public partial class StoreHome
     //#endif
     [AutoInject] private ClientCoreSettings settings = default!;
 
+    private bool canAskAssistant;
+
     private string AssistantName =>
         //#if (multitenant == true)
         TenantProfile?.AssistantName ??
@@ -31,8 +33,6 @@ public partial class StoreHome
 
     [SupplyParameterFromQuery(Name = HomePage.SortQueryKey)] private string? SortInUrl { get; set; }
 
-    private ProductsSection productsSection = default!;
-
     /// <summary>What the search box holds, typed but not yet searched for.</summary>
     private string? searchText;
 
@@ -45,25 +45,26 @@ public partial class StoreHome
 
     private ProductsSort Sort => Enum.TryParse<ProductsSort>(SortInUrl, ignoreCase: true, out var sort) && Enum.IsDefined(sort) ? sort : ProductsSort.Newest;
 
-    private (string IconName, string Title, string Text)[] Promises =>
-    [
-        (BitIconName.DeliveryTruck, Localizer[nameof(AppStrings.StorePromiseDelivery)], Localizer[nameof(AppStrings.StorePromiseDeliveryText)]),
-        (BitIconName.ReturnToSession, Localizer[nameof(AppStrings.StorePromiseReturns)], Localizer[nameof(AppStrings.StorePromiseReturnsText)]),
-        (BitIconName.Headset, Localizer[nameof(AppStrings.StorePromiseSupport)], SupportPromise)
-    ];
-
-    private string SupportPromise =>
-        //#if (signalR == true)
-        Localizer[nameof(AppStrings.StorePromiseAssistantText), AssistantName];
-    //#else
-    //#if (IsInsideProjectTemplate == true)
-    /*
-    //#endif
-    Localizer[nameof(AppStrings.StorePromiseSupportText)];
-    //#if (IsInsideProjectTemplate == true)
-    */
-    //#endif
-    //#endif
+    private IEnumerable<(string IconName, string Title, string Text)> Promises
+    {
+        get
+        {
+            yield return (BitIconName.DeliveryTruck, Localizer[nameof(AppStrings.StorePromiseDelivery)], Localizer[nameof(AppStrings.StorePromiseDeliveryText)]);
+            yield return (BitIconName.ReturnToSession, Localizer[nameof(AppStrings.StorePromiseReturns)], Localizer[nameof(AppStrings.StorePromiseReturnsText)]);
+            //#if (signalR == true)
+            if (canAskAssistant)
+                yield return (BitIconName.Headset, Localizer[nameof(AppStrings.StorePromiseSupport)], Localizer[nameof(AppStrings.StorePromiseAssistantText), AssistantName]);
+            //#else
+            //#if (IsInsideProjectTemplate == true)
+            /*
+            //#endif
+            yield return (BitIconName.Headset, Localizer[nameof(AppStrings.StorePromiseSupport)], Localizer[nameof(AppStrings.StorePromiseSupportText)]);
+            //#if (IsInsideProjectTemplate == true)
+            */
+            //#endif
+            //#endif
+        }
+    }
 
     private (string Title, string Text, string? Href)[] BitFabricPoints =>
     [
@@ -81,31 +82,23 @@ public partial class StoreHome
         {
             searchText = searchTextFromAddress = AppliedSearchText;
         }
+        //#if (signalR == true)
+
+        canAskAssistant = await CanAskAssistant();
+        //#endif
     }
 
-    private async Task Search(string? text)
+    private void Search(string? text)
     {
         var search = string.IsNullOrWhiteSpace(text) ? null : text.Trim();
 
-        //#if ((database == "PostgreSQL" || database == "SqlServer") && signalR == true)
-        // The assistant finds products by what they are for, not only by the words they are described with.
-        if (search is not null && await CanAskAiAssistant())
-        {
-            // The box has to render the typed text first: on WebAssembly it would otherwise see no change, and keep showing it.
-            await Task.Yield();
-            searchText = null;
-            PubSubService.Publish(ClientAppMessages.SEARCH_PRODUCTS, search);
-            return;
-        }
-
-        //#endif
         // A search from the top of the page is for the whole store; the categories narrow its results down after.
         ShowInAddress(search is null ? CategoryId : null, search, Sort);
     }
 
-    private Task ClearSearch() => Search(null);
+    private void ClearSearch() => Search(null);
 
-    /// <summary>In place of the current entry, so Back leaves the store rather than stepping through every category picked.</summary>
+    /// <summary>A category or a search is a step of its own for Back; another order takes the place of the current one.</summary>
     private void ShowInAddress(Guid? categoryId, string? search, ProductsSort sort)
     {
         NavigationManager.NavigateTo(NavigationManager.GetUriWithQueryParameters(new Dictionary<string, object?>
@@ -113,10 +106,8 @@ public partial class StoreHome
             [HomePage.CategoryQueryKey] = categoryId,
             [HomePage.SearchQueryKey] = search,
             [HomePage.SortQueryKey] = sort is ProductsSort.Newest ? null : sort.ToString().ToLowerInvariant()
-        }), replace: true);
+        }), replace: categoryId == CategoryId && search == AppliedSearchText);
     }
-
-    private Task ShopNow() => productsSection.ScrollIntoView();
     //#if (signalR == true)
 
     /// <summary>The AI chat takes what the box holds, and only opens when it's empty.</summary>
@@ -124,9 +115,8 @@ public partial class StoreHome
     {
         PubSubService.Publish(ClientAppMessages.SEARCH_PRODUCTS, searchText);
     }
-    //#if (database == "PostgreSQL" || database == "SqlServer")
 
-    private async Task<bool> CanAskAiAssistant()
+    private async Task<bool> CanAskAssistant()
     {
         //#if (multitenant == true)
         return TenantProfile is not null && TenantProfile.FeatureSwitches.AiChat.Allows((await AuthenticationStateTask).User);
@@ -140,6 +130,5 @@ public partial class StoreHome
         //#endif
         //#endif
     }
-    //#endif
     //#endif
 }

@@ -105,8 +105,10 @@
 
 .tile-name {
     overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
     font-weight: $bit-typography-fw-semibold;
 }
 

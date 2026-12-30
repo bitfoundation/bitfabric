@@ -25,10 +25,13 @@ Finding the app's data from what someone types, and giving an AI the data it ans
 <!--#if (module == "Admin")-->
   - The Products page's search box uses it.
 <!--#endif-->
+<!--#if (module == "Sales")-->
+  - The store's search box uses it.
+<!--#endif-->
   - It needs an embedding generator. An OpenAI-compatible one is used once `AI:OpenAI:EmbeddingApiKey` is set, and otherwise the Hugging Face endpoint `AI:HuggingFace:EmbeddingEndpoint`.
   - The vector column's size matches the model: 384 for the local `BAAI/bge-small-en-v1.5`, 1536 for `text-embedding-3-small`.
   - The local model learned English only. Searching across languages takes a multilingual model such as `text-embedding-3-small`.
-  - With it off, a search in Development matches names that hold the words, however they are typed, and a search anywhere else fails.
+  - With it off, a search in Development matches names that hold the words, however they are typed, and a search anywhere else fails, and the log names the setting.
   - Acceptance:
     - With it on, a saved product is found by a search worded unlike its name.
     - A save fails while the generator doesn't answer.
