@@ -4,3 +4,8 @@ WebAuthNAuthenticatorGetAssertion
 WebAuthNFreeCredentialAttestation
 WebAuthNFreeAssertion
 WebAuthNGetErrorName
+WebAuthNGetCancellationId
+WebAuthNCancelCurrentOperation
+GetForegroundWindow
+FindWindowEx
+IsWindowVisible
