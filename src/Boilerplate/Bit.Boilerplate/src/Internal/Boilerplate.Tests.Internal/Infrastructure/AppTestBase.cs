@@ -451,14 +451,12 @@ public abstract class AppTestBase : AppPageTest
     }
 
     /// <summary>
-    /// <see cref="PlaywrightPageExtensions.GoToInApp"/> against a deadline: in-app navigation is a message only a
-    /// running app is subscribed to, and one posted before a prerendered app boots is dropped silently.
+    /// <see cref="PlaywrightPageExtensions.RouteInApp"/>, asked again until the page is there: the message is dropped before
+    /// a prerendered app boots, and when the app moves to another page of its own at the same moment, that one wins.
     /// </summary>
     protected static async Task GoToWhenInteractive(IPage page, string path)
     {
-        // Not the real signal - a prerendered page is idle long before its WebAssembly boots - but it keeps the
-        // ordinary case to one attempt.
-        await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        await page.WaitForBlazorInteractive();
 
         var deadline = DateTimeOffset.UtcNow + TimeSpan.FromMinutes(2);
 
@@ -466,7 +464,7 @@ public abstract class AppTestBase : AppPageTest
         {
             try
             {
-                await page.GoToInApp(path);
+                await page.RouteInApp(path, timeout: 10_000);
                 return;
             }
             catch (PlaywrightException) when (DateTimeOffset.UtcNow < deadline)
