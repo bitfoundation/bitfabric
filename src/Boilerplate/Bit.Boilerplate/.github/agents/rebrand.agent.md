@@ -123,6 +123,7 @@ Two things are easy to get wrong:
   each one's license in the report. A family whose files you can't get takes a substitute: the one the brand's own
   guidelines name, otherwise the closest face you can get. Self-host it whenever the app must render offline (MAUI, Windows, the PWA), and give a
   Latin-only family per-script fallbacks for the app's non-Latin cultures, or those cultures drop to a system font.
+  The font preloads in the native apps' `index.html` name the brand's files instead.
   Decide the digits each culture expects as well: native digits where its readers expect them, Latin digits for codes,
   versions and identifiers.
 - **Logos.** An SVG shown through `<img>` needs its `xmlns` attribute and cannot inherit `currentColor`; markup copied
@@ -141,7 +142,7 @@ at least its chapters on design tokens, presets, and color derivation and contra
 This app is drawn in Material 3 Expressive: the Material layer (`DesignSystems/Material/`) over bit BlazorUI's Fluent 2
 preset (`fluent2-light` and `fluent2-dark`). Its colors are Material's roles (`--md-sys-color-*`), from which the layer
 sets bit's `--bit-clr-*` tokens over anything else, so a brand's colors re-value the roles: a new seed's tonal spot
-scheme in `_material-colors.scss`, made with Material Color Utilities, with `$material-seed` naming it. Every other
+scheme in `_material-colors.scss`, which `DesignSystems/Material/material-scheme.mjs` prints, with `$material-seed` naming it. Every other
 decision below re-values the preset in place.
 <!--#elif (theme == "Glass")-->
 This app is drawn in Apple's Liquid Glass: the Glass layer (`DesignSystems/Glass/`) over bit BlazorUI's Fluent 2 preset
@@ -264,7 +265,7 @@ Some pixels come from the browser or a third party, not from bit, and no token r
 
 | What | Where | Note |
 | --- | --- | --- |
-| Native chrome and first paint | `AppThemePresets` and its `[mirror]` counterparts | They must equal the new page background of each scheme, or the window caption, the status bar and the WebView meet the page at a visible seam |
+| Native chrome and first paint | `AppThemePresets` and its `[mirror]` counterparts, and `theme_color` in the PWA's `manifest.json` | They must equal the new page background of each scheme, or the window caption, the status bar and the WebView meet the page at a visible seam |
 | Accent picker | `Components/Common/AppAccentColorSwitcher.razor`, in the account menu | A picked accent overrides the brand. Remove it, or limit it to brand accents, and report that as a behavior change |
 | Logo and identity art | the menu's logo in `Components/Layout/NavMenu/` (the nav panel's, or the Sales top bar's) and the identity side image in `Components/Layout/AppShell.razor`; the WebAuthn server icon in `src/Server/Boilerplate.Server.Api/Program.Services.cs` | It must read on both schemes' surfaces. Replace assets in place rather than adding copies |
 | Home | `Components/Pages/Home/` | May become the reference's hero or landing composition, built with Bit components; its existing links keep leading where they lead |

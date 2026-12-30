@@ -12,7 +12,8 @@ public class Fluent2UITests : ShowcaseUITest
         .Filter(new() { Has = Page.GetByRole(AriaRole.Heading, new() { Name = component, Level = 3, Exact = true }) })
         .Locator(".state").Filter(new() { Has = Page.GetByText(state, new() { Exact = true }) });
 
-    private Task OpenTheThemePage(string section, string theme) => OpenPreview("theme", $"?sw-section={section}&design=fluent2&theme={theme}");
+    private Task OpenTheThemePage(string section, string theme, string? accent = null)
+        => OpenPreview("theme", $"?sw-section={section}&design=fluent2&theme={theme}{(accent is null ? null : $"&accent={accent}")}");
 
     [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
     public async Task AnOutlineButton_Should_BeFluentsNeutralDefaultButton(WorkbenchSurface surface)
@@ -32,6 +33,44 @@ public class Fluent2UITests : ShowcaseUITest
         var button = StateOf($"BitButton · {BitVariant.Fill}", WorkbenchStrings.ThemeStateDefault).GetByRole(AriaRole.Button);
 
         Assert.AreEqual("rgb(17, 94, 163) | rgba(0, 0, 0, 0) | rgb(255, 255, 255)", await button.EvaluateAsync<string>(Colors));
+    }
+
+    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
+    public async Task APickedAccent_Should_ReachWhatReadsFluentsOwnBrandColors(WorkbenchSurface surface)
+    {
+        await OpenTheThemePage("navs", "light", "6750a4");
+
+        // The current page of a pagination is one of them.
+        var currentPage = Page.Locator(".component").Filter(new() { Has = Page.GetByRole(AriaRole.Heading, new() { Name = "BitPagination", Level = 3, Exact = true }) })
+                              .Locator("[aria-current]").First;
+
+        await WorkbenchTestReviewer.WaitFor(() => currentPage.EvaluateAsync<string>("page => getComputedStyle(page).backgroundColor"),
+                                            color => color is "rgb(103, 80, 164)");
+    }
+
+    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
+    public async Task APrimaryButtonInDark_Should_KeepItsWhiteLabelReadable_OnAPickedAccent(WorkbenchSurface surface)
+    {
+        await OpenTheThemePage("buttons", "dark", "ca5010");
+
+        foreach (var state in new[] { WorkbenchStrings.ThemeStateDefault, WorkbenchStrings.ThemeStateHover, WorkbenchStrings.ThemeStatePressed })
+        {
+            var button = StateOf($"BitButton · {BitVariant.Fill}", state).GetByRole(AriaRole.Button);
+
+            Assert.AreEqual("rgb(255, 255, 255)", await button.EvaluateAsync<string>("button => getComputedStyle(button).color"));
+
+            // Drawn on a canvas, since a color of color-mix() isn't computed as rgb().
+            var fill = await button.EvaluateAsync<string>("""
+                button => {
+                    const canvas = document.createElement('canvas').getContext('2d');
+                    canvas.fillStyle = getComputedStyle(button).backgroundColor;
+                    canvas.fillRect(0, 0, 1, 1);
+                    return '#' + [...canvas.getImageData(0, 0, 1, 1).data.slice(0, 3)].map(part => part.toString(16).padStart(2, '0')).join('');
+                }
+                """);
+
+            Assert.IsGreaterThanOrEqualTo(4.5, BitThemeColorContrast.GetContrastRatio("#FFFFFF", fill), $"{state}: {fill}");
+        }
     }
 
     [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]

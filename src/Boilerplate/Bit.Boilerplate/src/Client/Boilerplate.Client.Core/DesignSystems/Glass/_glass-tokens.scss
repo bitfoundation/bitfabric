@@ -130,19 +130,19 @@
     $tints: map.get($glass-tints, $accent);
 
     // The tint as text and icons reads 4.5:1 on every surface, and on the tint's own fill of a checked or selected
-    // control too; a prominent fill keeps the accent itself.
+    // control too; a prominent fill keeps the accent itself, darkened only where its white label would read under 4.5:1.
     @if $theme == 1 {
         $tint: glass-text(list.nth($tints, 1), 1);
         --glass-tint: #{$tint};
         --glass-tint-on-tint: #{glass-text($tint, 1, glass-mix($tint, #F2F2F7, 34%))};
-        --glass-tint-fill: #{list.nth($tints, 1)};
+        --glass-tint-fill: #{glass-text(list.nth($tints, 1), 1, #FFFFFF)};
         --glass-on-tint: #FFFFFF;
     }
     @else {
         $tint: glass-text(list.nth($tints, 2), 2);
         --glass-tint: #{$tint};
         --glass-tint-on-tint: #{glass-text($tint, 2, glass-mix($tint, #1C1C1E, 34%))};
-        --glass-tint-fill: #{list.nth($tints, 3)};
+        --glass-tint-fill: #{glass-text(list.nth($tints, 3), 1, #FFFFFF)};
         --glass-on-tint: #000000;
     }
 }
