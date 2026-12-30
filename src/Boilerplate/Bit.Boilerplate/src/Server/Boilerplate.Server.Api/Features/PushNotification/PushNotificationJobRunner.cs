@@ -45,7 +45,7 @@ public partial class PushNotificationJobRunner
 
         AdsPushBasicSendPayload CreatePayload(User? account)
         {
-            var title = request.Title ?? "Boilerplate push";
+            var title = request.Title ?? "Boilerplate";
             var pageUrl = request.PageUrl;
 
             if (account is not null)

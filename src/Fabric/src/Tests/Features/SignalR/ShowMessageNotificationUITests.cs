@@ -62,6 +62,7 @@ public partial class ShowMessageNotificationUITests : AppPageTest
             .InvokeAsync<bool>(SharedAppMessages.SHOW_MESSAGE, "Read about the app", new Dictionary<string, string?> { { "pageUrl", PageUrls.About } }, TestContext.CancellationToken);
 
         Assert.IsTrue(shown, "The app didn't show the message as a notification.");
+        Assert.AreEqual("bit Fabric", await Page.EvaluateAsync<string>("window.shownNotifications.at(-1).title"));
 
         await Page.EvaluateAsync("window.shownNotifications.at(-1).onclick?.()");
 
