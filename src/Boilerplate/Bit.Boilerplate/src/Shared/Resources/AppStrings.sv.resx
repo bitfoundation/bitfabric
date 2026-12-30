@@ -279,6 +279,9 @@
   <data name="GettingPageReady" xml:space="preserve">
     <value>Sidan görs klar...</value>
   </data>
+  <data name="BrowserTooOld" xml:space="preserve">
+    <value>Den här webbläsaren är för gammal för appen. Uppdatera den eller använd en annan.</value>
+  </data>
   <data name="BackToHome" xml:space="preserve">
     <value>Tillbaka till hem</value>
   </data>

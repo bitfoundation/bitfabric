@@ -281,6 +281,9 @@
   <data name="GettingPageReady" xml:space="preserve">
     <value>جارٍ تجهيز الصفحة...</value>
   </data>
+  <data name="BrowserTooOld" xml:space="preserve">
+    <value>هذا المتصفح قديم جدًا لهذا التطبيق. حدّثه أو استخدم متصفحًا آخر.</value>
+  </data>
   <data name="BackToHome" xml:space="preserve">
     <value>العودة إلى الرئيسية</value>
   </data>

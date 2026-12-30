@@ -17,7 +17,16 @@ if (start) {
         document.querySelector('blazor-ssr template[type="not-found"]')?.remove();
 
         // .NET's WebAssembly runtime needs exnref: Chrome and Edge 137, Firefox 131, Safari 18.4.
-        if (localStorage.getItem(stayOnBlazorServerKey) !== null || BitButil.webAssembly.isFeatureSupported('exnref') === false) {
+        const isTooOld = BitButil.webAssembly.isFeatureSupported('exnref') === false;
+
+        // An interactive page without the reconnect card (See App.razor) runs on WebAssembly alone.
+        const card = document.getElementById('app-starting');
+        if (isTooOld && card !== null && document.getElementById('components-reconnect-modal') === null) {
+            card.classList.add('too-old');
+            return Promise.resolve();
+        }
+
+        if (localStorage.getItem(stayOnBlazorServerKey) !== null || isTooOld) {
             keepOnBlazorServer();
         }
 

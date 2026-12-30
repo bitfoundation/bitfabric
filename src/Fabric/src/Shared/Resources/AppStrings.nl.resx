@@ -281,6 +281,9 @@
   <data name="GettingPageReady" xml:space="preserve">
     <value>De pagina wordt klaargezet...</value>
   </data>
+  <data name="BrowserTooOld" xml:space="preserve">
+    <value>Deze browser is te oud voor deze app. Werk hem bij of gebruik een andere.</value>
+  </data>
   <data name="BackToHome" xml:space="preserve">
     <value>Terug naar home</value>
   </data>

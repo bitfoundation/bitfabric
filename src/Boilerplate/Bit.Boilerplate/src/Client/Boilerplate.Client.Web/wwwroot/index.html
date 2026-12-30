@@ -202,7 +202,8 @@
             position: fixed;
         }
 
-            #app-starting:not(.failed) {
+            #app-starting:not(.failed) .when-failed,
+            #app-starting:not(.too-old) .when-too-old {
                 display: none;
             }
 
@@ -226,7 +227,8 @@
         </div>
 
         <div id="app-starting" role="status">
-            Oops, something went wrong... <button type="button">Reload</button>
+            <span class="when-failed">Oops, something went wrong... <button type="button">Reload</button></span>
+            <span class="when-too-old">This browser is too old for this app. Update it or use another one.</span>
         </div>
 
         <div id="bit-bswup">
@@ -245,6 +247,8 @@
             const listen = e => {
                 const isOwnScript = e.target.tagName === 'SCRIPT' && e.target.src.startsWith(document.baseURI);
                 if (isOwnScript || e.reason?.stack?.includes('/_framework/')) card.classList.add('failed');
+                // Without one of these, the app would start only to put errors over the page the server drew.
+                if (isOwnScript && window.Blazor && e.target.src.includes('/_content/')) Blazor.start = () => Promise.resolve();
             };
             addEventListener('error', listen, true);
             addEventListener('unhandledrejection', listen);
