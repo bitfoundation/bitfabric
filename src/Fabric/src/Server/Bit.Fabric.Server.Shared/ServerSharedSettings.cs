@@ -15,7 +15,7 @@ public partial class ServerSharedSettings : SharedSettings
     /// </summary>
     public string[] TrustedOrigins { get; set; } = [];
 
-    public ResponseCachingOptions? ResponseCaching { get; set; } = default!;
+    public ResponseCachingOptions ResponseCaching { get; set; } = new();
 
     /// <summary>The app's ids in the stores, which bit Fabric reads (See BitFabricAppsSettingsDto). None of them is a secret.</summary>
     public AppStoresOptions? AppStores { get; set; }

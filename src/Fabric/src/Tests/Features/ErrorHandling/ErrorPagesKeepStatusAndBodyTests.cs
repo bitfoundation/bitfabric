@@ -41,6 +41,9 @@ public class ErrorPagesKeepStatusAndBodyTests : AppPageTest
                 using var refusedInPersian = await httpClient.GetAsync($"/fa-IR{PageUrls.Settings}", TestContext.CancellationToken);
                 Assert.AreEqual($"/fa-IR{PageUrls.NotAuthorized}", refusedInPersian.RequestMessage!.RequestUri!.AbsolutePath,
                     "A page asked for in Persian sends a signed-out visitor to the not-authorized page in another language, and back to the page in that one.");
+
+                using var brokenInPersian = await httpClient.GetAsync("/fa-IR/e2e/route/that-does-not-exist", TestContext.CancellationToken);
+                Assert.AreEqual($"/fa-IR{PageUrls.NotFound}", brokenInPersian.RequestMessage!.RequestUri!.AbsolutePath, "A broken Persian link shows the not-found page in another language.");
             }
         }
 

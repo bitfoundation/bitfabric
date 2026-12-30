@@ -18,7 +18,7 @@ public class LinksTheServerBuildsStayTrustedTests
         var cancellationToken = TestContext.CancellationToken;
 
         await using var server = new AppTestServer();
-        await server.Build().Start(cancellationToken);
+        await server.Build(configureTestConfiguration: configuration => configuration["TrustedOrigins:0"] = "https://*.contoso.com").Start(cancellationToken);
 
         await using var client = server.CreateAppClient();
         var identityController = client.GetController<IIdentityController>();
@@ -45,9 +45,9 @@ public class LinksTheServerBuildsStayTrustedTests
         Assert.AreEqual("/settings/sessions", ReturnUrlOf(inAppReset.Link!));
 
         // The origin a request names is where the links go. One that isn't a url, one the app doesn't trust, and a trusted
-        // host carrying more than a path base, whose rest would end up in the e-mail's text, are refused: a bad request,
+        // host carrying more than a path base, or a name before it, whose rest would end up in the e-mail's text, are refused: a bad request,
         // never a server fault, and nothing is sent. An empty one counts as none.
-        string[] refusedOrigins = ["notaurl", "/relative", "https://evil.example", "http://localhost/%22%20{{UserEmail}}:%20%22ceo@corp.com%22", "http://localhost/?next=https://evil.example", "http://localhost/#fragment"];
+        string[] refusedOrigins = ["notaurl", "/relative", "https://evil.example", "http://localhost/%22%20{{UserEmail}}:%20%22ceo@corp.com%22", "http://localhost/?next=https://evil.example", "http://localhost/#fragment", "https://your-bank.com@app.contoso.com"];
         string[] acceptedOrigins = ["http://localhost:5000/", "http://localhost/app/"];
 
         foreach (var origin in (string[])[.. refusedOrigins, .. acceptedOrigins, "", " "])

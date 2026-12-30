@@ -220,9 +220,9 @@ public static class ResponseCachingFacts
         var edgeCacheTtl = sharedMaxAge;
         var outputCacheTtl = sharedMaxAge;
 
-        if (settings.ResponseCaching?.EnableCdnEdgeCaching is false)
+        if (settings.ResponseCaching.EnableCdnEdgeCaching is false)
             edgeCacheTtl = -1;
-        if (settings.ResponseCaching?.EnableOutputCaching is false)
+        if (settings.ResponseCaching.EnableOutputCaching is false)
             outputCacheTtl = -1;
         if (responseCacheAtt.SkipOutputCache)
             outputCacheTtl = -1;

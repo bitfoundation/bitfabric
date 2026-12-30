@@ -35,8 +35,8 @@ public partial class AppResponseCachePolicy(IHostEnvironment env, ServerSharedSe
     private static readonly string appVersion = typeof(AppResponseCachePolicy).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion;
 
     /// <summary>
-    /// The tag both the ASP.NET Core output cache entry and the CDN edge entry are stored under, so that a single
-    /// <c>ResponseCacheService.PurgeCache("/product/5")</c> invalidates both.
+    /// The tag of a response without a <see cref="AppResponseCacheAttribute.CacheTagTemplate"/>, in the output cache and at
+    /// the edge alike, so <c>ResponseCacheService.PurgeCache("/terms")</c> clears both.
     /// </summary>
     public static string CreateCacheTag(string relativePath)
     {
@@ -119,12 +119,8 @@ public partial class AppResponseCachePolicy(IHostEnvironment env, ServerSharedSe
             context.CacheVaryByRules.VaryByValues.Add("Tenant", currentTenantId.Value.ToString());
         }
 
-        // The bare path, with neither the culture nor the query string in it, because ResponseCacheService.PurgeCache is
-        // always called with bare paths ("/product/5") while the dimensions above each give a request its own entry:
-        // QueryKeys = "*" splits by query string, VaryByValues["Culture"] splits by culture, and /fa-IR/product/5 is a
-        // different path from /en-US/product/5 to begin with. Tagging an entry with any of that would leave
-        // /product/5?utm_source=x - or the whole Persian half of the site - unpurgeable for the rest of its lifetime.
-        // One tag for all of them means one purge clears every variant of the page, which is the point.
+        // Without the culture and the query string, which each give a request an entry of its own: one purge of /terms
+        // clears /fa-IR/terms and /terms?utm_source=x too.
         var cacheTag = (responseCacheAtt.CacheTagTemplate is not null ? CreateCacheTagFromTemplate(context.HttpContext, responseCacheAtt.CacheTagTemplate) : null)
                        ?? CreateCacheTag(new Uri(context.HttpContext.Request.GetUri().GetUrlWithoutCulture()).AbsolutePath);
 
@@ -134,11 +130,11 @@ public partial class AppResponseCachePolicy(IHostEnvironment env, ServerSharedSe
         var edgeCacheTtl = sharedMaxAge;
         var outputCacheTtl = sharedMaxAge;
 
-        if (settings.ResponseCaching?.EnableCdnEdgeCaching is false)
+        if (settings.ResponseCaching.EnableCdnEdgeCaching is false)
         {
             edgeCacheTtl = -1;
         }
-        if (settings.ResponseCaching?.EnableOutputCaching is false)
+        if (settings.ResponseCaching.EnableOutputCaching is false)
         {
             outputCacheTtl = -1;
         }

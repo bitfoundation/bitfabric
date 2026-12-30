@@ -50,7 +50,7 @@ public static partial class HttpRequestExtensions
 
             // Scheme, host, port and at most a path base: anything more ends up in emails, links and the chatbot's prompt,
             // where Uri.ToString() unescapes %22 and %20 back into quotes and spaces.
-            if (origin.Query.Length > 0 || origin.Fragment.Length > 0 || PathBaseRegex().IsMatch(origin.AbsolutePath) is false)
+            if (origin.UserInfo.Length > 0 || origin.Query.Length > 0 || origin.Fragment.Length > 0 || PathBaseRegex().IsMatch(origin.AbsolutePath) is false)
                 throw new BadRequestException($"Invalid origin {origin}");
 
             if ((origin == serverUrl && IsUnderWebAppUrl(serverUrl, settings.WebAppUrl)) || settings.IsTrustedOrigin(origin))

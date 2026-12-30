@@ -238,12 +238,17 @@ public static partial class Program
 
             // Chatbot tools. Isolated from /dev-mcp. Served under the api version the controllers carry as well.
             foreach (var path in new[] { OAuthResources.McpPath, $"{OAuthResources.McpPath}/v1" })
+            {
                 app.MapMcp(path).RequireAuthorization(OAuthEndpoints.AuthorizationFor(OAuthResources.McpPath));
+                // MapMcp only takes a POST, and HomePage's {culture} route would answer the GET a client may try first.
+                app.MapGet(path, () => Results.StatusCode(StatusCodes.Status405MethodNotAllowed)).ExcludeFromDescription();
+            }
             //#endif
 
             // The feature AND two factor, for the app's own bearer scheme or a token issued for this resource; every
             // requirement is read off OAuthResources (OAuthEndpoints.AuthorizationFor).
             app.MapMcp(OAuthResources.DevMcpPath).RequireAuthorization(OAuthEndpoints.AuthorizationFor(OAuthResources.DevMcpPath));
+            app.MapGet(OAuthResources.DevMcpPath, () => Results.StatusCode(StatusCodes.Status405MethodNotAllowed)).ExcludeFromDescription();
 
             app.MapOpenIdConfiguration();
 
@@ -388,7 +393,10 @@ public static partial class Program
                         httpContext.Request.Path.StartsWithSegments("/_framework") is false &&
                         httpContext.Request.Path.StartsWithSegments("/_content") is false)
                     {
-                        httpContext.Response.Redirect($"{PageUrls.NotFound}{QueryString.Create("url", httpContext.Request.GetEncodedPathAndQuery())}");
+                        var notFoundUrl = new Uri(httpContext.Request.GetEncodedUrl()).GetCulture() is string culture
+                            ? $"/{culture}{PageUrls.NotFound}"
+                            : PageUrls.NotFound;
+                        httpContext.Response.Redirect($"{notFoundUrl}{QueryString.Create("url", httpContext.Request.GetEncodedPathAndQuery())}");
                     }
                 }
             });

@@ -34,6 +34,20 @@ public class McpToolsDeclareWhatTheyDoTests
         }
         //#endif
 
+        using (var httpClient = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { BaseAddress = server.ApiAppAddress })
+        {
+            string[] paths = [
+                //#if (signalR == true)
+                "mcp", "mcp/v1",
+                //#endif
+                "dev-mcp"];
+            foreach (var path in paths)
+            {
+                using var response = await httpClient.GetAsync(path, cancellationToken);
+                Assert.AreEqual(HttpStatusCode.MethodNotAllowed, response.StatusCode, $"A client that tries a GET of /{path} first isn't told to post.");
+            }
+        }
+
         await using var client = server.CreateAppClient();
         await using var globalAdminGrant = (await DevMcpTestUtils.SignInAsGlobalAdmin(client, cancellationToken)).Grant;
         var accessToken = await DevMcpTestUtils.AccessToken(client);

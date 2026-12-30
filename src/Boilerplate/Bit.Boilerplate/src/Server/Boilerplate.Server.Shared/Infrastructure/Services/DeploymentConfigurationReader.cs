@@ -43,8 +43,8 @@ public static class DeploymentConfigurationReader
             TrustedOriginsRegex = settings.TrustedOriginsRegex().ToString(),
             ForwardedHeadersConfigured = configuration.GetSection("ForwardedHeaders").Exists(),
 
-            OutputCachingEnabled = settings.ResponseCaching?.EnableOutputCaching is true,
-            CdnEdgeCachingEnabled = settings.ResponseCaching?.EnableCdnEdgeCaching is true,
+            OutputCachingEnabled = settings.ResponseCaching.EnableOutputCaching,
+            CdnEdgeCachingEnabled = settings.ResponseCaching.EnableCdnEdgeCaching,
 
             // Null in a standalone api, which renders nothing; Server.Web answers for it there.
             BlazorMode = ReadBlazorMode(configuration),
@@ -97,8 +97,8 @@ public static class DeploymentConfigurationReader
             },
             Caching = new()
             {
-                OutputCachingEnabled = settings.ResponseCaching?.EnableOutputCaching is true,
-                CdnEdgeCachingEnabled = settings.ResponseCaching?.EnableCdnEdgeCaching is true,
+                OutputCachingEnabled = settings.ResponseCaching.EnableOutputCaching,
+                CdnEdgeCachingEnabled = settings.ResponseCaching.EnableCdnEdgeCaching,
                 // CloudflareOptions.Configured, read here as keys: the purge lives in Server.Api, which this project can't reference.
                 CloudflareCachePurgeConfigured = string.IsNullOrWhiteSpace(configuration["Cloudflare:ApiToken"]) is false
                                                  && configuration.GetSection("Cloudflare:ZoneIds").Get<string[]>() is { Length: > 0 }
