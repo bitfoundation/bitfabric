@@ -56,6 +56,45 @@ public static class WorkbenchPageCatalog
     /// <summary>Called by hot reload after it applies an edit (<see cref="System.Reflection.Metadata.MetadataUpdateHandlerAttribute"/>).</summary>
     public static void ClearCache(Type[]? updatedTypes) => pages = null;
 
+    /// <summary>The page here that stands for the one the app's router shows at this address.</summary>
+    public static WorkbenchPageInfo? FindByAppAddress(Uri address)
+    {
+        var segments = new Uri(address.GetUrlWithoutCulture()).AbsolutePath.Split('/', StringSplitOptions.RemoveEmptyEntries);
+
+        return Pages.FirstOrDefault(page => page.AppPageType?.GetCustomAttributes<RouteAttribute>().Any(route => IsMatch(route.Template, segments)) is true);
+    }
+
+    /// <summary>Whether a route template of the app matches the address's segments, its culture left out.</summary>
+    private static bool IsMatch(string template, string[] segments)
+    {
+        var parts = template.Split('/', StringSplitOptions.RemoveEmptyEntries);
+
+        // Each page has the same route without its culture too.
+        if (parts.FirstOrDefault()?.StartsWith("{culture", StringComparison.Ordinal) is true)
+            return false;
+
+        for (var i = 0; i < parts.Length; i++)
+        {
+            var isParameter = parts[i].StartsWith('{');
+
+            if (isParameter && parts[i].StartsWith("{*", StringComparison.Ordinal))
+                return true;
+
+            if (i >= segments.Length)
+            {
+                if (isParameter && parts[i].EndsWith("?}", StringComparison.Ordinal))
+                    continue;
+
+                return false;
+            }
+
+            if (isParameter is false && string.Equals(parts[i], segments[i], StringComparison.OrdinalIgnoreCase) is false)
+                return false;
+        }
+
+        return segments.Length <= parts.Length;
+    }
+
     /// <summary>What removing a session, deleting the account and the like first ask for (AuthManager.TryEnterElevatedAccessMode).</summary>
     private static WorkbenchPageSwitch ConfirmSwitch() => new(WorkbenchElevation.Switch, nameof(WorkbenchStrings.SettingsSwitchConfirm),
     [

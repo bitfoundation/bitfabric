@@ -1,5 +1,6 @@
 using System.Buffers.Text;
 using System.Text;
+using Bit.Fabric.Workbench.Components.Pages.Site;
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
 using Microsoft.AspNetCore.WebUtilities;
@@ -53,6 +54,17 @@ public static class WorkbenchUrls
         }
 
         return snapshotId is null ? url : QueryHelpers.AddQueryString(url, SnapshotQueryKey, snapshotId);
+    }
+
+    /// <summary>The address, without a scenario, of the page here that stands for the app's or the site's at <paramref name="url"/>.</summary>
+    public static string[] PreviewOf(string? url, NavigationManager navigationManager)
+    {
+        if (url is null)
+            return [];
+
+        var address = navigationManager.ToAbsoluteUri(url);
+
+        return (WorkbenchPageCatalog.FindByAppAddress(address)?.Key ?? SitePageHost.FindPage(address)?.PageKey) is { } pageKey ? [$"/preview/{pageKey}"] : [];
     }
 
     public static string Screenshot(string pageKey, WorkbenchScenario scenario, string? snapshotId = null)

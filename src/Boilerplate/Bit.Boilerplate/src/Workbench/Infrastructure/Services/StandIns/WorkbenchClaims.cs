@@ -29,6 +29,14 @@ public static class WorkbenchClaims
     /// <summary>The demo user an id belongs to, or null.</summary>
     public static WorkbenchDemoUser? UserOf(Guid id) => Enumerable.Range(0, WorkbenchDemoUsers.All.Count).Where(index => UserIdOf(index) == id).Select(WorkbenchDemoUsers.Find).FirstOrDefault();
 
+    /// <summary>The index of the demo user an access token is of; null without one.</summary>
+    public static int? UserIndexOf(string? accessToken)
+    {
+        var user = IAuthTokenProvider.ParseAccessToken(accessToken, validateExpiry: false);
+
+        return user.IsAuthenticated() ? Enumerable.Range(0, WorkbenchDemoUsers.All.Count).First(index => UserIdOf(index) == user.GetUserId()) : null;
+    }
+
     /// <summary>The scenario's user's claims; none when the view is signed out.</summary>
     public static IReadOnlyList<Claim> Of(WorkbenchScenario scenario
         //#if (multitenant == true)

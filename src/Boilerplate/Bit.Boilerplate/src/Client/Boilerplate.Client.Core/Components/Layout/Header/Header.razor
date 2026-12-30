@@ -1,10 +1,12 @@
 @*+:cnd:noEmit*@
-@* [mirror] app chrome - nav panel, header, account menu and bottom bar - keep in sync with: *@
-@* - src/Workbench/Components/Chrome/ChromeShell.razor *@
 @inherits AppComponentBase
 
 @*#if (module == "Sales")*@
 @* The bar above the page (AppTopBar) has the logo, the menu and the account menu; under it, the page's title. *@
+@*#if (IsInsideProjectTemplate == true)*@
+@if (false) // As in AppMainMenu.
+{
+    @*#endif*@
 @if (showGoBackButton || string.IsNullOrWhiteSpace(pageTitle) is false)
 {
     <div class="page-title">
@@ -29,6 +31,9 @@
         }
     </div>
 }
+    @*#if (IsInsideProjectTemplate == true)*@
+}
+@*#endif*@
 @*#else*@
 <header class="app-header">
     <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.25rem">

@@ -8,7 +8,7 @@ namespace Bit.Fabric.Client.Core.Components.Layout.Header;
 /// </summary>
 public sealed record AppMenuLink(string Text, string Url, string? Line = null, string? IconName = null)
 {
-    /// <summary>Every address the page answers to, Url among them (See MainLayout.AddCultureUrls).</summary>
+    /// <summary>Every address the page answers to, Url among them (See AppMenuSections.Link).</summary>
     public string[] Urls { get; init; } = [Url];
 
     /// <summary>A page of another site, such as the Workbench's demo, which opens in a tab of its own.</summary>
@@ -30,10 +30,7 @@ public sealed record AppMenuSection(string Key, string Text, string IconName, st
 
 /// <summary>
 /// The site's sections, in the order of the bar (bitfabric-internal/specs/app-shell.md, Horizon), then Management with the
-/// management pages the signed in user may open, when there is one. The app and the Workbench build them alike: each turns a
-/// page's address (a <see cref="PageUrls"/> constant) into the link it opens and the addresses that mark it, the app under
-/// the current culture, the Workbench to its own designs. The public pages are the landing page's, which
-/// <c>landing</c> turns into its full address.
+/// management pages the signed in user may open, when there is one. The public pages are the landing page's.
 /// </summary>
 public static class AppMenuSections
 {
@@ -46,13 +43,10 @@ public static class AppMenuSections
     public const string CompanyKey = "company";
     public const string ManagementKey = "management";
 
-    public static AppMenuSection[] Create(IStringLocalizer<AppStrings> localizer, Func<string, string> href, Func<string[], string[]> addresses, Func<string, string> landing, AppMenuLink[] management)
+    public static async Task<AppMenuSection[]> Create(IStringLocalizer<AppStrings> localizer, IAuthorizationService authorizationService, ClientCoreSettings settings, ClaimsPrincipal user)
     {
-        AppMenuLink Link(string text, string? line, string? iconName, params string[] urls)
-            => new(text, href(urls[0]), line, iconName) { Urls = addresses(urls) };
-
         AppMenuLink Site(string text, string? line, string? iconName, string url)
-            => new(text, landing(url), line, iconName) { Urls = [] };
+            => new(text, settings.SiteUrl(url), line, iconName) { Urls = [] };
 
         static AppMenuLink Demo(string text, string line, string iconName, string path)
             => new(text, $"{WorkbenchDemoUrl}/{path}", line, iconName) { NewTab = true };
@@ -87,10 +81,41 @@ public static class AppMenuSections
             ])
         ];
 
-        return management.Length is 0 ? site :
+        List<AppMenuLink> management = [];
+
+        foreach (var (policy, text, iconName, url) in new[]
+        {
+            (AppFeatures.UserGroupsPage, nameof(AppStrings.UserGroups), BitIconName.WorkforceManagement, PageUrls.Roles),
+            (AppFeatures.Management.Users_View, nameof(AppStrings.Users), BitIconName.SecurityGroup, PageUrls.Users),
+            (AuthPolicies.APP_SETTINGS_PAGE, nameof(AppStrings.AppSettingsTitle), BitIconName.Settings, PageUrls.AppSettings),
+            (AppFeatures.Management.Audit_View, nameof(AppStrings.AuditLogTitle), BitIconName.FullHistory, PageUrls.ActivityLog),
+            (AppFeatures.System.OAuthClients_Manage, nameof(AppStrings.OAuthClients), BitIconName.PlugConnected, PageUrls.OAuthClients),
+            (AppFeatures.System.Growth_View, nameof(AppStrings.GrowthTitle), BitIconName.AreaChart, PageUrls.Growth),
+            (AppFeatures.System.Jobs_Manage, nameof(AppStrings.BackgroundJobsTitle), BitIconName.TaskManager, PageUrls.BackgroundJobs),
+            (AppFeatures.System.SystemPrompts_Write, nameof(AppStrings.SystemPromptsTitle), BitIconName.TextDocumentSettings, PageUrls.SystemPrompts),
+            (AppFeatures.System.SupportRequests_Manage, nameof(AppStrings.SupportRequestsTitle), BitIconName.Contact, PageUrls.SupportRequests),
+            (AppFeatures.Management.Tenant_Manage_Global, nameof(AppStrings.ManageAllTenants), BitIconName.Org, PageUrls.ManageAllTenants)
+        })
+        {
+            if (await authorizationService.IsAuthorized(user, policy))
+            {
+                management.Add(Link(localizer[text], null, iconName, url));
+            }
+        }
+
+        return management.Count is 0 ? site :
         [
             .. site,
-            new(ManagementKey, localizer[nameof(AppStrings.Management)], BitIconName.SettingsSecure, localizer[nameof(AppStrings.AppMenuManagementGives)], management)
+            new(ManagementKey, localizer[nameof(AppStrings.Management)], BitIconName.SettingsSecure, localizer[nameof(AppStrings.AppMenuManagementGives)], [.. management])
         ];
     }
+
+    /// <summary>
+    /// The links lead to the page under the current culture (<c>/en-US/about</c>), the address a full page load serves it
+    /// under, so a search engine that follows one meets no redirect. Every page answers to its culture-less url too
+    /// (<c>/about</c>), which the app's own code navigates to, and to every other culture's. The top bar marks the page shown
+    /// by comparing the address with each link's, so it is given all of those forms.
+    /// </summary>
+    private static AppMenuLink Link(string text, string? line, string iconName, params string[] urls)
+        => new(text, CultureInfoManager.GetCurrentCultureUrl(urls[0]), line, iconName) { Urls = [.. urls, .. urls.SelectMany(CultureInfoManager.GetCultureUrls)] };
 }

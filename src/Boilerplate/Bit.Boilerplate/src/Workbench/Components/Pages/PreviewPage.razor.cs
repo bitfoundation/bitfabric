@@ -1,7 +1,6 @@
 //+:cnd:noEmit
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using System.Reflection;
 using Microsoft.AspNetCore.Components.Routing;
 using Microsoft.AspNetCore.WebUtilities;
 //#if (module == "Sales" && signalR == true)
@@ -108,7 +107,7 @@ public partial class PreviewPage
     }
 
     /// <summary>
-    /// Keeps the view where it is when a link of the app's chrome names a page that isn't here, as the host page's base
+    /// Keeps the view where it is when a link of the app names a page that isn't here, as the host page's base
     /// address makes it the Workbench's home page. A link of one of the app's own pages that a Workbench page stands for
     /// opens that page instead (See WorkbenchAppLinks), and so does a link to any other of the app's pages the catalog has.
     /// </summary>
@@ -145,13 +144,11 @@ public partial class PreviewPage
     /// <summary>Opens the catalog's page whose app page the app's router shows at this address, in the view's scenario, with what its query asks of the page.</summary>
     private Func<Task>? FollowToAppPage(Uri target)
     {
-        // The chrome's placeholder links, such as #about, stand for a page that isn't here.
+        // A link to a part of the page itself.
         if (target.OriginalString.Contains('#'))
             return null;
 
-        var segments = new Uri(target.GetUrlWithoutCulture()).AbsolutePath.Split('/', StringSplitOptions.RemoveEmptyEntries);
-
-        if (WorkbenchPageCatalog.Pages.FirstOrDefault(page => page.AppPageType?.GetCustomAttributes<RouteAttribute>().Any(route => IsMatch(route.Template, segments)) is true) is not { } page)
+        if (WorkbenchPageCatalog.FindByAppAddress(target) is not { } page)
             return null;
 
         return () =>
@@ -159,37 +156,6 @@ public partial class PreviewPage
             NavigationManager.NavigateTo(QueryHelpers.AddQueryString(WorkbenchUrls.Preview(page.Key, Scenario with { Switches = null, Variant = null }, PaneId), QueryHelpers.ParseQuery(target.Query)));
             return Task.CompletedTask;
         };
-    }
-
-    /// <summary>Whether a route template of the app matches the address's segments, its culture left out.</summary>
-    private static bool IsMatch(string template, string[] segments)
-    {
-        var parts = template.Split('/', StringSplitOptions.RemoveEmptyEntries);
-
-        // Each page has the same route without its culture too.
-        if (parts.FirstOrDefault()?.StartsWith("{culture", StringComparison.Ordinal) is true)
-            return false;
-
-        for (var i = 0; i < parts.Length; i++)
-        {
-            var isParameter = parts[i].StartsWith('{');
-
-            if (isParameter && parts[i].StartsWith("{*", StringComparison.Ordinal))
-                return true;
-
-            if (i >= segments.Length)
-            {
-                if (isParameter && parts[i].EndsWith("?}", StringComparison.Ordinal))
-                    continue;
-
-                return false;
-            }
-
-            if (isParameter is false && string.Equals(parts[i], segments[i], StringComparison.OrdinalIgnoreCase) is false)
-                return false;
-        }
-
-        return segments.Length <= parts.Length;
     }
 
     /// <summary>Every Blex store of this preview as JSON, for a screenshot or a comment to restore.</summary>

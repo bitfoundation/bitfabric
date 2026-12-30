@@ -60,6 +60,10 @@ public static class WorkbenchUrls
         return snapshotId is null ? url : QueryHelpers.AddQueryString(url, SnapshotQueryKey, snapshotId);
     }
 
+    /// <summary>The address, without a scenario, of the page here that stands for the app's page at <paramref name="appUrl"/>.</summary>
+    public static string[] PreviewOf(string? appUrl, NavigationManager navigationManager) =>
+        appUrl is not null && WorkbenchPageCatalog.FindByAppAddress(navigationManager.ToAbsoluteUri(appUrl)) is { } page ? [$"/preview/{page.Key}"] : [];
+
     public static string Screenshot(string pageKey, WorkbenchScenario scenario, string? snapshotId = null)
     {
         var url = $"/api/screenshots/{pageKey}{scenario.ToQueryString()}";

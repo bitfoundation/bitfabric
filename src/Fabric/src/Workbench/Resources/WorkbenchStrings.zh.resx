@@ -309,12 +309,6 @@
     <data name="HomeCtaPromptLabel" xml:space="preserve">
         <value>试着这样问</value>
     </data>
-    <data name="NavShowcases" xml:space="preserve">
-        <value>示例</value>
-    </data>
-    <data name="NavShowcasesGives" xml:space="preserve">
-        <value>工作台自带的页面</value>
-    </data>
     <data name="RoleGlobalAdmin" xml:space="preserve">
         <value>G-Admin</value>
     </data>
