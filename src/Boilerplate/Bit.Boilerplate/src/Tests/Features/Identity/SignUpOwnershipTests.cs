@@ -24,6 +24,25 @@ public class SignUpOwnershipTests
 
     public Microsoft.VisualStudio.TestTools.UnitTesting.TestContext TestContext { get; set; } = default!;
 
+    //#if (captcha == "reCaptcha")
+    [TestMethod]
+    public async Task ASignUp_Should_MakeNoAccount_WithoutASolvedCaptcha()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var signUp = NewSignUp(MagicLinkSignInUtils.NewTestEmail(), OwnersPassword);
+        signUp.GoogleRecaptchaResponse = "";
+
+        var refused = await Assert.ThrowsExactlyAsync<BadRequestException>(() => client.GetController<IIdentityController>().SignUp(signUp, cancellationToken));
+        Assert.AreEqual(nameof(AppStrings.InvalidGoogleRecaptchaResponse), refused.Key);
+        Assert.IsFalse(await HasAccount(server, signUp.Email!), "A sign-up without a solved captcha made an account.");
+    }
+    //#endif
+
     [TestMethod]
     public async Task SignUpOwnership()
     {

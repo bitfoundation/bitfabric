@@ -2,9 +2,13 @@ using System.Web;
 using Bit.BlazorUI;
 using Bit.Fabric.Client.Core.Components.Pages.Identity;
 using Bit.Fabric.Client.Core.Components.Pages.Identity.SignIn;
+using Bit.Fabric.Server.Api;
+using Bit.Fabric.Shared.Features.Identity.Dtos;
 using Bunit;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Time.Testing;
 
 namespace Bit.Fabric.Tests.Features.Identity;
 
@@ -152,6 +156,37 @@ public class OneTimeCodeSignInTests
         {
             await Assert.ThrowsExactlyAsync<BadRequestException>(() => identityController.SendConfirmPhoneToken(new() { PhoneNumber = notANumber }, cancellationToken));
         }
+    }
+
+    /// <summary>The email says how long its code works, so a code left in an open mailbox signs nobody in after that.</summary>
+    [TestMethod]
+    public async Task ASignInCode_Should_EndAfterItsLifetime()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        var clock = new FakeTimeProvider(DateTimeOffset.UtcNow);
+
+        await using var server = new AppTestServer();
+        await server.Build(configureTestServices: services => services.Replace(ServiceDescriptor.Singleton<TimeProvider>(clock))).Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var identityController = client.GetController<IIdentityController>();
+        var (email, _) = await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var lifetime = scope.ServiceProvider.GetRequiredService<ServerApiSettings>().Identity.OtpTokenLifetime;
+
+        async Task<SignInResponseDto> SignInWithACodeOfAge(TimeSpan age)
+        {
+            await identityController.SendOtp(new() { Email = email }, null, cancellationToken);
+            var code = await server.WaitForCapturedEmail(email, e => e.Kind is CapturedEmailKind.Otp, cancellationToken);
+            clock.Advance(age);
+            return await identityController.SignIn(new() { Email = email, Otp = code.Token }, cancellationToken);
+        }
+
+        Assert.IsNotNull((await SignInWithACodeOfAge(lifetime - TimeSpan.FromSeconds(10))).AccessToken);
+
+        var refused = await Assert.ThrowsExactlyAsync<BadRequestException>(() => SignInWithACodeOfAge(lifetime + TimeSpan.FromSeconds(1)));
+        Assert.AreEqual(nameof(AppStrings.ExpiredToken), refused.Key);
     }
 
     /// <summary>An address with no account gets one without a password, so stricter password rules don't keep it out.</summary>
