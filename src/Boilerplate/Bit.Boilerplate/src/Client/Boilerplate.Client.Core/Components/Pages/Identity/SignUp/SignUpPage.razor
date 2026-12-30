@@ -91,19 +91,15 @@
             {
                 <BitMessage Color="BitColor.Info" Multiline>
                     @Localizer[nameof(AppStrings.SignUpClosed)]
-                    @*#if (multitenant == true)*@
-                    @Localizer[nameof(AppStrings.SignUpClosedInvitationHint)]
-                    @*#endif*@
                 </BitMessage>
             }
 
             <BitText Typography="BitTypography.Body2">
                 @Localizer[nameof(AppStrings.SignInMessageInSignUp)]
-                <BitLink Underlined Href="@($"{PageUrls.SignIn}?return-url={Uri.EscapeDataString(ReturnUrlQueryString ?? PageUrls.Home)}")">@Localizer[nameof(AppStrings.SignIn)]</BitLink>
-                @Localizer[nameof(AppStrings.Or)]
-                <BitLink Underlined Href="@($"{PageUrls.Confirm}?email={Uri.EscapeDataString(signUpModel.Email ?? "")}&phoneNumber={Uri.EscapeDataString(signUpModel.PhoneNumber ?? "")}&return-url={Uri.EscapeDataString(ReturnUrlQueryString ?? PageUrls.Home)}")">
-                    @Localizer[nameof(AppStrings.Confirm)]
-                </BitLink>
+                <BitLink Underlined Href="@SignInUrl">@Localizer[nameof(AppStrings.SignIn)]</BitLink>
+            </BitText>
+            <BitText Typography="BitTypography.Body2">
+                <BitLink Underlined Href="@($"{PageUrls.Confirm}?email={Uri.EscapeDataString(signUpModel.Email ?? "")}&phoneNumber={Uri.EscapeDataString(signUpModel.PhoneNumber ?? "")}&return-url={Uri.EscapeDataString(ReturnUrlQueryString ?? PageUrls.Home)}")">@Localizer[nameof(AppStrings.AlreadyHaveCode)]</BitLink>
             </BitText>
             @if (FeatureSwitches.SignUp)
             {

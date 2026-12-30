@@ -14,7 +14,8 @@ namespace Boilerplate.Tests.Features.Identity;
 
 /// <summary>
 /// The pages of signing up and signing in say what happens: a mailed link's page is busy from its first paint, the confirm
-/// page tells whoever has an account already what their message is, and a password that is too short is answered plainly.
+/// page tells whoever has an account already what their message is, the address typed goes along to the sign-in page, and a
+/// password that is too short is answered plainly.
 /// </summary>
 [TestClass, TestCategory("FastTest")]
 public class TheSignInPagesSayWhatHappensTests
@@ -50,6 +51,25 @@ public class TheSignInPagesSayWhatHappensTests
     }
 
     [TestMethod]
+    [DataRow(PageUrls.SignUp, "sara@example.com", null)]
+    [DataRow($"{PageUrls.Confirm}?email=sara@example.com", null, null)]
+    [DataRow($"{PageUrls.Confirm}?phoneNumber=%2B14155552671", null, "415")]
+    public async Task ThePagesLinkToSignIn_Should_CarryTheAddress(string address, string? typed, string? phone)
+    {
+        await using var ctx = CreateContext();
+        var page = Open(ctx, address);
+        if (typed is not null)
+        {
+            await page.Find($"input[placeholder='{AppStrings.EmailPlaceholder}']").ChangeAsync(new() { Value = typed });
+        }
+
+        var signIn = Open(ctx, page.FindComponents<BitLink>().Select(link => link.Instance.Href!).Single(href => new Uri(href).AbsolutePath == PageUrls.SignIn));
+
+        Assert.AreEqual(phone is null ? "Email" : "Phone", signIn.Find("[role=tab][aria-selected=true]").TextContent.Trim());
+        Assert.Contains(input => phone is null ? input.GetAttribute("value") == "sara@example.com" : input.GetAttribute("value")?.Contains(phone) is true, signIn.FindAll("input"));
+    }
+
+    [TestMethod]
     public async Task AShortPassword_Should_BeAnsweredPlainly()
     {
         await using var ctx = CreateContext();
@@ -71,7 +91,7 @@ public class TheSignInPagesSayWhatHappensTests
 
         return ctx.Render<CascadingAuthenticationState>(parameters =>
         {
-            switch (address.Split('?')[0])
+            switch (new Uri(new Uri("https://app"), address).AbsolutePath)
             {
                 case PageUrls.SignIn: parameters.AddChildContent<SignInPanel>(); break;
                 case PageUrls.SignUp: parameters.AddChildContent<SignUpPage>(); break;

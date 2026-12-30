@@ -72,6 +72,8 @@ public partial class SignInPanel
 
         model.Email = EmailQueryString;
         model.PhoneNumber = PhoneNumberQueryString;
+        // CleanModel keeps only the identifier of the tab picked, so the tab follows the one the url came with.
+        currentTab = string.IsNullOrWhiteSpace(model.Email) && string.IsNullOrWhiteSpace(model.PhoneNumber) is false ? SignInPanelTab.Phone : SignInPanelTab.Email;
 
         if (InPrerenderSession is false)
         {
@@ -89,9 +91,6 @@ public partial class SignInPanel
 
             if (InPrerenderSession is false && hasIdentifier)
             {
-                // CleanModel keeps only the identifier of the tab picked, so the tab follows the one this code came with.
-                currentTab = string.IsNullOrWhiteSpace(model.Email) ? SignInPanelTab.Phone : SignInPanelTab.Email;
-
                 await DoSignIn();
 
                 // The one-time code is spent, whether or not it worked. It has no input of its own while the
@@ -127,8 +126,8 @@ public partial class SignInPanel
     {
         // We're treating OtpPanel and TfaPanel as modal dialogs. This means that no matter where the user tries to navigate,
         // we will block the navigation and close either the TfaPanel or OtpPanel if it's visible.
-        // The only exception to this is when the sign-in process is successful.
-        if (successfulSignIn)
+        // The exceptions are a successful sign-in and a link, which says where the user wants to go.
+        if (successfulSignIn || args.IsNavigationIntercepted)
             return;
 
         args.PreventNavigation();

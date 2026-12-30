@@ -34,6 +34,14 @@ public partial class ConfirmPage
 
     private string GetSafeReturnUrl() => Uri.IsAppRelativeUrl(ReturnUrlQueryString, requireLeadingSlash: false) ? ReturnUrlQueryString : PageUrls.Home;
 
+    // The address typed here goes along, so the sign-in page opens on its tab with it filled in.
+    private string SignInUrl => NavigationManager.GetUriWithQueryParameters(PageUrls.SignIn, new Dictionary<string, object?>
+    {
+        ["return-url"] = ReturnUrlQueryString ?? PageUrls.Home,
+        ["email"] = string.IsNullOrWhiteSpace(emailModel.Email) ? null : emailModel.Email,
+        ["phoneNumber"] = string.IsNullOrWhiteSpace(phoneModel.PhoneNumber) ? null : phoneModel.PhoneNumber
+    });
+
 
     protected override async Task OnInitAsync()
     {

@@ -22,12 +22,6 @@ public partial class IdentityHeader : AppComponentBase
         }
     }
 
-
-    private async Task HandleGoHomeLink()
-    {
-        NavigationManager.NavigateTo(PageUrls.Home, replace: true);
-    }
-
     private async Task ToggleTheme()
     {
         await themeService.ToggleTheme();

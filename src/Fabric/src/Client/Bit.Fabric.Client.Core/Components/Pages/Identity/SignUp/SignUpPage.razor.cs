@@ -17,6 +17,14 @@ public partial class SignUpPage
     private const string PhoneNumberTabKey = nameof(SignUpRequestDto.PhoneNumber);
     private readonly SignUpRequestDto signUpModel = new() { UserName = Guid.CreateVersion7().ToString() };
 
+    // The address typed here goes along, so the sign-in page opens on its tab with it filled in.
+    private string SignInUrl => NavigationManager.GetUriWithQueryParameters(PageUrls.SignIn, new Dictionary<string, object?>
+    {
+        ["return-url"] = ReturnUrlQueryString ?? PageUrls.Home,
+        ["email"] = string.IsNullOrWhiteSpace(signUpModel.Email) ? null : signUpModel.Email,
+        ["phoneNumber"] = string.IsNullOrWhiteSpace(signUpModel.PhoneNumber) ? null : signUpModel.PhoneNumber
+    });
+
     /// <summary>
     /// Both tabs bind to the same model, so a value typed on one and then left behind would still be submitted - from
     /// a text box the user can no longer see. An account is meant to be registered with a single identifier and grow
@@ -109,6 +117,7 @@ public partial class SignUpPage
     {
         try
         {
+            pubSubUnsubscribe?.Invoke();
             pubSubUnsubscribe = PubSubService.Subscribe(ClientAppMessages.EXTERNAL_SIGN_IN_CALLBACK, async (uriString) =>
             {
                 // External sign-in creates a new user automatically, so we only need to navigate to the sign-in page to automatically sign-in the user by provided OTP.

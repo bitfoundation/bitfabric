@@ -648,7 +648,7 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
     <value>Envoyer le code par SMS</value>
   </data>
   <data name="SendMagicLinkButtonText" xml:space="preserve">
-    <value>Envoyer le lien et le code</value>
+    <value>M’envoyer un code de connexion</value>
   </data>
   <data name="SignInByPassword" xml:space="preserve">
     <value>Par mot de passe</value>
@@ -1137,10 +1137,7 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
     <value>Ce que reçoit cet utilisateur. Laissez un quota vide pour suivre ses groupes d'utilisateurs ou la valeur par défaut de l'application. Le nombre le plus élevé l'emporte.</value>
   </data>
   <data name="SignUpClosed" xml:space="preserve">
-    <value>Cette application n’accepte pas de nouveaux comptes pour le moment.</value>
-  </data>
-  <data name="SignUpClosedInvitationHint" xml:space="preserve">
-    <value>Si vous avez été invité, connectez-vous avec l’adresse e-mail ou le numéro de téléphone auquel l’invitation a été envoyée.</value>
+    <value>Cette application n’accepte pas de nouveaux comptes pour le moment. Si vous avez déjà un compte ou une invitation, connectez-vous avec l’adresse e-mail ou le numéro de téléphone correspondant.</value>
   </data>
   <data name="AuditActivityTitle" xml:space="preserve">
     <value>Votre activité</value>

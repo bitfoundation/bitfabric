@@ -666,7 +666,7 @@ Enheter utöver det loggar in med färre funktioner.</value>
     <value>Skicka kod via sms</value>
   </data>
   <data name="SendMagicLinkButtonText" xml:space="preserve">
-    <value>Skicka länk och kod</value>
+    <value>Skicka en inloggningskod</value>
   </data>
   <data name="SignInByPassword" xml:space="preserve">
     <value>Använd lösenord</value>
@@ -1221,10 +1221,7 @@ Enheter utöver det loggar in med färre funktioner.</value>
     <value>Det är allt från det senaste året.</value>
   </data>
   <data name="SignUpClosed" xml:space="preserve">
-    <value>Den här appen tar inte emot nya konton just nu.</value>
-  </data>
-  <data name="SignUpClosedInvitationHint" xml:space="preserve">
-    <value>Om du har blivit inbjuden loggar du in med den e-postadress eller det telefonnummer som inbjudan skickades till.</value>
+    <value>Den här appen tar inte emot nya konton just nu. Om du redan har ett konto eller en inbjudan loggar du in med e-postadressen eller telefonnumret som hör till.</value>
   </data>
   <data name="AccountDisabled" xml:space="preserve">
     <value>Kontot inaktiverat</value>

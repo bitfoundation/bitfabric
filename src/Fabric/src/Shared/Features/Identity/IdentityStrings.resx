@@ -648,7 +648,7 @@ Any device past {0} signs in with fewer features.</value>
     <value>Text me a code</value>
   </data>
   <data name="SendMagicLinkButtonText" xml:space="preserve">
-    <value>Email me a link and a code</value>
+    <value>Send me a sign-in code</value>
   </data>
   <data name="SignInByPassword" xml:space="preserve">
     <value>Use Password</value>
@@ -1137,10 +1137,7 @@ Any device past {0} signs in with fewer features.</value>
     <value>How much this user gets. Leave a quota blank to go by their user groups or the app's default. The highest number wins.</value>
   </data>
   <data name="SignUpClosed" xml:space="preserve">
-    <value>This app isn't taking new accounts right now.</value>
-  </data>
-  <data name="SignUpClosedInvitationHint" xml:space="preserve">
-    <value>If you were invited, sign in with the email or phone number the invitation was sent to.</value>
+    <value>This app isn't taking new accounts right now. If you already have an account or an invitation, sign in with the email or phone number it was made for.</value>
   </data>
   <data name="AuditActivityTitle" xml:space="preserve">
     <value>Your activity</value>
