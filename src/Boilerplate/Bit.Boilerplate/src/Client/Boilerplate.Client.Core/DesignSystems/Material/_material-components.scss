@@ -1459,10 +1459,10 @@ $material-button-corner: 1.75rem;
     // Material leaves 4dp of the surface between a determinate bar and its track: https://github.com/bitfoundation/bitplatform/issues/15828
     .m3-progress-bars[aria-valuenow] .m3-progress-bar {
         box-shadow: 0.25rem 0 0 var(--m3-surface, var(--bit-clr-bg-pri));
+    }
 
-        &:dir(rtl) {
-            box-shadow: -0.25rem 0 0 var(--m3-surface, var(--bit-clr-bg-pri));
-        }
+    &[dir="rtl"] .m3-progress-bars[aria-valuenow] .m3-progress-bar {
+        box-shadow: -0.25rem 0 0 var(--m3-surface, var(--bit-clr-bg-pri));
     }
 
     // The switch's handle grows from 16dp to 24dp as it slides across, in one motion that doesn't overshoot. M3's 28dp

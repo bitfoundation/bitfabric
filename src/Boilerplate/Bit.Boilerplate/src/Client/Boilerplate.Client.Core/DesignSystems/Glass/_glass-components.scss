@@ -1715,18 +1715,18 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 
     .glass-disclosure-icon {
         transform: none;
+    }
 
-        &:dir(rtl) {
-            transform: scaleX(-1);
-        }
+    &[dir="rtl"] .glass-disclosure-icon {
+        transform: scaleX(-1);
     }
 
     .glass-disclosure-open .glass-disclosure {
         rotate: 90deg;
+    }
 
-        &:dir(rtl) {
-            rotate: -90deg;
-        }
+    &[dir="rtl"] .glass-disclosure-open .glass-disclosure {
+        rotate: -90deg;
     }
 
     // An alert's other buttons carry the label's color, not the tint.

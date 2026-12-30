@@ -67,7 +67,10 @@ html, body, #app-container {
     width: 100%;
     height: 100%;
     overflow: auto;
-    scroll-behavior: smooth;
+
+    @media (prefers-reduced-motion: no-preference) {
+        scroll-behavior: smooth;
+    }
 
     @include lt-md {
         overflow: hidden;
@@ -248,7 +251,7 @@ main:has(.body > .app-fill-page, .body > :not([hidden]) > .app-fill-page) {
 }
 
 // The icon shows the column at its start, which is on the right in Persian and Arabic.
-.nav-panel-toggle:dir(rtl) i {
+[dir="rtl"] .nav-panel-toggle i {
     scale: -1 1;
 }
 
@@ -339,7 +342,7 @@ main:has(.body > .app-fill-page, .body > :not([hidden]) > .app-fill-page) {
     @include gt-xs {
         translate: -0.5rem 0;
 
-        &:dir(rtl) {
+        [dir="rtl"] & {
             translate: 0.5rem 0;
         }
     }
@@ -374,9 +377,9 @@ p {
 }
 
 .validation-message {
-    font-size: 12px;
+    font-size: 0.75rem;
     text-align: start;
-    line-height: 16px;
+    line-height: 1rem;
     // Clear of the ring around the field that has the focus.
     margin-top: 0.25rem;
     color: $bit-color-error-foreground;
@@ -416,7 +419,7 @@ p {
 .app-tabs {
     --app-tabs-fade: to left;
 
-    &:dir(rtl) {
+    [dir="rtl"] & {
         --app-tabs-fade: to right;
     }
 
