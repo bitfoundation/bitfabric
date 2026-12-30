@@ -337,10 +337,10 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
                     var response = await analyzeProductImageAgent.RunAsync<AIImageReviewResponse>(
                         messages: [
                             new ChatMessage(ChatRole.User,
-                                "Check this picture for our catalog. Is it a clear photo of a thing a shop sells?")
-                            {
-                                Contents = [new DataContent(storedBytes, "image/webp")]
-                            }
+                            [
+                                new TextContent($"Check this picture for our catalog. Is it a clear photo of a thing a shop sells? Write 'alt' in {(CultureInfoManager.InvariantGlobalization ? "English" : CultureInfo.CurrentUICulture.EnglishName)}."),
+                                new DataContent(storedBytes, "image/webp")
+                            ])
                         ],
                         cancellationToken: cancellationToken,
                         options: new Microsoft.Agents.AI.ChatClientAgentRunOptions(chatOptions));

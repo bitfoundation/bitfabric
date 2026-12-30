@@ -221,6 +221,56 @@ public class WhatReachesTheModelTests
         Assert.AreEqual("The user signed in. Their full name: Sara Ahmadi", told);
     }
 
+    /// <summary>What the app's tools answer when the user closes a form, or the app has nothing to change, is told as it happened.</summary>
+    [TestMethod]
+    public async Task AToolOfTheApp_Should_TellTheModelWhatHappened()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        FunctionCallContent call = default!;
+        var chatClient = new TestChatClient
+        {
+            StreamingUpdates = (_, conversation) => conversation[^1].Role == ChatRole.User
+                ? [new ChatResponseUpdate(ChatRole.Assistant, (IList<AIContent>)[call]) { FinishReason = ChatFinishReason.ToolCalls }]
+                : [new ChatResponseUpdate(ChatRole.Assistant, "Done.")]
+        };
+
+        var device = A.Fake<ISingleClientProxy>();
+        var hubContext = A.Fake<IHubContext<AppHub>>();
+        A.CallTo(() => hubContext.Clients.Client(ConnectionId)).Returns(device);
+
+        await using var server = BuildServerWith(chatClient, services => services.Replace(ServiceDescriptor.Singleton(hubContext)));
+        await server.Start(cancellationToken);
+
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var httpContext = SetCurrentHttpContext(scope.ServiceProvider, server.WebAppAddress);
+
+        async Task<string?> WhatIsToldOf(string tool, Dictionary<string, object?> arguments)
+        {
+            call = new FunctionCallContent("call", tool, arguments);
+
+            await using var panel = new TestAiChatPanel(scope.ServiceProvider, httpContext.User, extra: new Dictionary<string, object?> { [AiChatProtocol.CultureId] = "1065" });
+            await panel.Ask("please", cancellationToken: cancellationToken);
+
+            return chatClient.ReceivedConversations[^1].SelectMany(message => message.Contents).OfType<FunctionResultContent>().Single().Result?.ToString();
+        }
+
+        A.CallTo(() => device.InvokeCoreAsync<string?>(SharedAppMessages.SHOW_SIGN_IN_MODAL, A<object?[]>._, A<CancellationToken>._)).Returns((string?)null);
+        Assert.AreEqual("The user closed the sign-in form without signing in.", await WhatIsToldOf(AiChatProtocol.Tools.ShowSignInModal, []));
+
+        foreach (var (culture, isNew, told) in new[] { ("fr-FR", true, "Culture/Language changed successfully"), ("fa-IR", false, "The app is already in fa-IR") })
+        {
+            var lcid = CultureInfoManager.GetCultureInfo(culture)!.LCID;
+            A.CallTo(() => device.InvokeCoreAsync<bool>(SharedAppMessages.CHANGE_CULTURE, A<object?[]>.That.IsSameSequenceAs(new object?[] { lcid }), A<CancellationToken>._)).Returns(isNew);
+            Assert.AreEqual(told, await WhatIsToldOf(AiChatProtocol.Tools.SetApplicationCulture, new() { ["cultureName"] = culture }));
+        }
+
+        Assert.Contains("fa-IR", await WhatIsToldOf(AiChatProtocol.Tools.SetApplicationCulture, new() { ["cultureName"] = "xx-XX" }) ?? "", "An unknown language is answered with the ones there are.");
+
+        Assert.Contains(DateTimeOffset.UtcNow.ToString("D", CultureInfoManager.GetCultureInfo("fa-IR")),
+                        await WhatIsToldOf("GetCurrentDateTime", new() { ["timeZoneId"] = "UTC" }) ?? "", "A Persian user's date is one of the Persian calendar.");
+    }
+
     /// <summary>
     /// The provider fetches it for itself, rather than the server reading the bytes and uploading them again on every turn.
     /// Only Server.Api's environment is swapped: the rest of the test server stays as it is hosted.

@@ -11,9 +11,6 @@ public partial class AiChatKeepsTheConversationTests : AiChatPanelTestBase
     private const string ContactAnswer = "Please leave your contact details in the form.";
     private const string CultureQuestion = "please change the app language to Persian";
 
-    /// <summary>fa-IR: another culture than the default, and right-to-left.</summary>
-    private const int PersianLcid = 1065;
-
     /// <summary>
     /// The conversation is kept on the device, so it outlives what rebuilds the panel. A signed-in user is greeted by name
     /// on a fresh load; a long answer scrolls within the transcript on a phone and a desktop, keeping the message box in
@@ -32,7 +29,7 @@ public partial class AiChatKeepsTheConversationTests : AiChatPanelTestBase
                 (LongStoryQuestion, _) => Answer(string.Join("\n\n", Enumerable.Range(1, 40).Select(line => $"Line {line} of a long answer."))),
                 (ContactQuestion, false) => ToolCalls(new FunctionCallContent("follow-up", "RequestHumanFollowUp", new Dictionary<string, object?> { ["conversationSummary"] = ContactSummary })),
                 (ContactQuestion, true) => Answer(ContactAnswer),
-                (CultureQuestion, false) => ToolCalls(new FunctionCallContent("culture-call", "SetApplicationCulture", new Dictionary<string, object?> { ["cultureLcid"] = PersianLcid })),
+                (CultureQuestion, false) => ToolCalls(new FunctionCallContent("culture-call", "SetApplicationCulture", new Dictionary<string, object?> { ["cultureName"] = "fa-IR" })),
                 (CultureQuestion, true) => Answer("Done, the language is changed."),
                 _ => Answer("You're welcome.")
             }
