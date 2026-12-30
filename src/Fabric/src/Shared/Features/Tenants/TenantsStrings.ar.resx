@@ -137,10 +137,13 @@
     <value>مغادرة الفريق</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>هل أنت متأكد أنك تريد مغادرة الفريق {0}؟</value>
+    <value>هل أنت متأكد أنك تريد مغادرة الفريق {0}؟ ينتهي وصولك ومجموعاتك فيه الآن. تبقى الدعوة مفتوحة، فيمكنك العودة كعضو.</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>إلغاء التنشيط</value>
+  </data>
+  <data name="TenantActiveHint" xml:space="preserve">
+    <value>إيقاف هذا يُخرج الجميع من هذا الفريق فورًا.</value>
   </data>
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
     <value>هل أنت متأكد من أنك تريد إلغاء تنشيط {0}؟ سيتم تسجيل خروج جميع من فيه الآن، ولن يتمكن أحد من فتحه حتى يصبح نشطًا مرة أخرى.</value>
@@ -167,7 +170,7 @@
     <value>مثل my-team</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>أدخل عنوان الفريق</value>
+    <value>أدخل عنوان الفريق (اختياري)</value>
   </data>
   <data name="TeamBrandHint" xml:space="preserve">
     <value>تعرض صفحات الحالة لديك شعار فريقك ولونه وموقعه. وعلى نطاقك الخاص، لا تعرض شيئًا من bit Fabric.</value>
@@ -254,7 +257,7 @@
     <value>كيف يعمل الذكاء الاصطناعي في {0}</value>
   </data>
   <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
-    <value>غيّر طريقة عمل {0}، دون نشر جديد</value>
+    <value>مظهر {0} واسمه وميزاته</value>
   </data>
   <data name="AppSettingsOfTenantHint" xml:space="preserve">
     <value>تنطبق هذه على {0} فقط، بدلًا من قيم التطبيق كله.</value>

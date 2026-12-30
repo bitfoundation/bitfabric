@@ -137,10 +137,13 @@
     <value>Team verlaten</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>Weet je zeker dat je het team {0} wilt verlaten?</value>
+    <value>Weet je zeker dat je het team {0} wilt verlaten? Je toegang en je groepen daar eindigen nu. De uitnodiging blijft open, dus je kunt als lid terugkomen.</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>Deactiveren</value>
+  </data>
+  <data name="TenantActiveHint" xml:space="preserve">
+    <value>Zet je dit uit, dan gaat iedereen meteen uit dit team.</value>
   </data>
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
     <value>Weet je zeker dat je {0} wilt deactiveren? Iedereen erin wordt nu uitgelogd en niemand kan het openen tot het weer actief is.</value>
@@ -167,7 +170,7 @@
     <value>bijv. my-team</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>Voer de teamtitel in</value>
+    <value>Voer de teamtitel in (optioneel)</value>
   </data>
   <data name="TeamBrandHint" xml:space="preserve">
     <value>Je statuspagina's tonen het logo, de kleur en de website van je team. Op je eigen domein tonen ze niets van bit Fabric.</value>
@@ -254,7 +257,7 @@
     <value>Hoe de AI werkt in {0}</value>
   </data>
   <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
-    <value>Verander hoe {0} werkt, zonder nieuwe deployment</value>
+    <value>Uiterlijk, naam en functies van {0}</value>
   </data>
   <data name="AppSettingsOfTenantHint" xml:space="preserve">
     <value>Deze gelden alleen voor {0}, in plaats van de waarden van de hele app.</value>

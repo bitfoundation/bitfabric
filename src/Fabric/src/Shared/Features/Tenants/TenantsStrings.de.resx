@@ -137,10 +137,13 @@
     <value>Team verlassen</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>Sind Sie sicher, dass Sie das Team {0} verlassen möchten?</value>
+    <value>Sind Sie sicher, dass Sie das Team {0} verlassen möchten? Ihr Zugriff und Ihre Gruppen dort enden jetzt. Die Einladung bleibt offen, Sie können also als Mitglied zurückkommen.</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>Deaktivieren</value>
+  </data>
+  <data name="TenantActiveHint" xml:space="preserve">
+    <value>Wenn Sie dies ausschalten, werden alle sofort aus diesem Team herausgenommen.</value>
   </data>
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
     <value>Sind Sie sicher, dass Sie {0} deaktivieren möchten? Alle darin werden sofort abgemeldet, und niemand kann {0} öffnen, bis es wieder aktiv ist.</value>
@@ -167,7 +170,7 @@
     <value>z. B. my-team</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>Teamtitel eingeben</value>
+    <value>Teamtitel eingeben (optional)</value>
   </data>
   <data name="TeamBrandHint" xml:space="preserve">
     <value>Deine Statusseiten zeigen das Logo, die Farbe und die Website deines Teams. Auf deiner eigenen Domain zeigen sie nichts von bit Fabric.</value>
@@ -254,7 +257,7 @@
     <value>So arbeitet die KI in {0}</value>
   </data>
   <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
-    <value>Ändern Sie, wie {0} arbeitet, ohne neues Deployment</value>
+    <value>Aussehen, Name und Funktionen von {0}</value>
   </data>
   <data name="AppSettingsOfTenantHint" xml:space="preserve">
     <value>Diese gelten nur für {0}, anstelle der Werte der ganzen App.</value>

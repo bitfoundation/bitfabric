@@ -139,9 +139,6 @@ public partial class TenantController : AppControllerBase, ITenantController
     [Authorize(Policy = AppFeatures.Management.Tenant_Invite), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task InviteUser(InviteUserToTenantRequestDto request, CancellationToken cancellationToken)
     {
-        if (string.IsNullOrWhiteSpace(request.Email) && string.IsNullOrWhiteSpace(request.PhoneNumber))
-            throw new BadRequestException(Localizer[nameof(AppStrings.EitherProvideEmailOrPhoneNumber)]);
-
         request.PhoneNumber = phoneService.NormalizePhoneNumber(request.PhoneNumber);
 
         var tenantId = User.GetTenantId() ?? throw new InvalidOperationException("TenantId is required for inviting a user.");
@@ -173,9 +170,7 @@ public partial class TenantController : AppControllerBase, ITenantController
         var inviterDisplayName = User.GetDisplayName();
         var tenantTitle = tenant.Title ?? tenant.Name!;
 
-        // Only where the inviter typed: with both typed, the account found may have just one of them.
-        var byEmail = user.Email is not null && userManager.NormalizeEmail(request.Email) == user.NormalizedEmail;
-        var bySms = user.PhoneNumber is not null && request.PhoneNumber == user.PhoneNumber;
+        var byEmail = string.IsNullOrWhiteSpace(request.Email) is false;
 
         if (membership is null)
         {
@@ -189,22 +184,17 @@ public partial class TenantController : AppControllerBase, ITenantController
 
         await DbContext.SaveChangesAsync(cancellationToken);
 
-        List<Task> sendMessagesTasks = [];
-
         if (byEmail)
         {
             // The sign-in form is filled with the address that was invited, which may be one of several they have.
             var emailedLink = new Uri(invitationLink, $"?email={Uri.EscapeDataString(user.Email!)}");
-            sendMessagesTasks.Add(emailService.SendTenantInvitation(user, inviterDisplayName, tenantTitle, emailedLink, cancellationToken));
+            await emailService.SendTenantInvitation(user, inviterDisplayName, tenantTitle, emailedLink, cancellationToken);
         }
-
-        if (bySms)
+        else
         {
-            var smsMessage = Localizer[nameof(AppStrings.TenantInvitationShortText), inviterDisplayName, tenantTitle, invitationLink.ToString()].ToString();
-            sendMessagesTasks.Add(phoneService.SendSms(smsMessage, user.PhoneNumber!));
+            await emailService.InRecipientCulture(user, () => phoneService.SendSms(
+                Localizer[nameof(AppStrings.TenantInvitationShortText), inviterDisplayName, tenantTitle, invitationLink.ToString()], user.PhoneNumber!), cancellationToken);
         }
-
-        await Task.WhenAll(sendMessagesTasks);
     }
 
     [HttpGet, Authorize(Policy = AppFeatures.Management.Tenant_Invite)]

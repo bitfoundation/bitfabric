@@ -137,10 +137,13 @@
     <value>टीम छोड़ें</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>क्या आप वाकई {0} टीम छोड़ना चाहते हैं?</value>
+    <value>क्या आप वाकई {0} टीम छोड़ना चाहते हैं? वहाँ आपकी पहुँच और आपके समूह अभी समाप्त हो जाएँगे। आमंत्रण खुला रहेगा, इसलिए आप सदस्य के रूप में वापस आ सकते हैं।</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>निष्क्रिय करें</value>
+  </data>
+  <data name="TenantActiveHint" xml:space="preserve">
+    <value>इसे बंद करने पर सभी तुरंत इस टीम से बाहर हो जाते हैं।</value>
   </data>
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
     <value>क्या आप वाकई {0} को निष्क्रिय करना चाहते हैं? इसमें मौजूद सभी लोग अभी साइन आउट हो जाएंगे, और इसके फिर से सक्रिय होने तक कोई इसे नहीं खोल पाएगा।</value>
@@ -167,7 +170,7 @@
     <value>जैसे my-team</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>टीम का शीर्षक दर्ज करें</value>
+    <value>टीम का शीर्षक दर्ज करें (वैकल्पिक)</value>
   </data>
   <data name="TeamBrandHint" xml:space="preserve">
     <value>आपके स्टेटस पेज आपकी टीम का लोगो, रंग और वेबसाइट दिखाते हैं। आपके अपने डोमेन पर उनमें bit Fabric का कुछ भी नहीं दिखता।</value>
@@ -188,7 +191,7 @@
     <value>{0} ने आपको {1} में शामिल होने के लिए आमंत्रित किया है। {2} खोलें और साइन इन करें, फिर "स्वीकार करें" दबाएँ।</value>
   </data>
   <data name="Switch" xml:space="preserve">
-    <value>बदलें</value>
+    <value>इस टीम में जाएँ</value>
   </data>
   <data name="AcceptInvitation" xml:space="preserve">
     <value>स्वीकार करें</value>
@@ -254,7 +257,7 @@
     <value>{0} में AI कैसे काम करता है</value>
   </data>
   <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
-    <value>बिना नए डिप्लॉयमेंट के बदलें कि {0} कैसे काम करता है</value>
+    <value>{0} का रूप, नाम और सुविधाएँ</value>
   </data>
   <data name="AppSettingsOfTenantHint" xml:space="preserve">
     <value>ये पूरे ऐप के मानों की जगह, सिर्फ़ {0} पर लागू होती हैं।</value>

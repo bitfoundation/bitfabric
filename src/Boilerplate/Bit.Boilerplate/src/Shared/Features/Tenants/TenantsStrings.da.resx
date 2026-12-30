@@ -137,10 +137,13 @@
     <value>Forlad virksomhed</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>Er du sikker på, at du vil forlade virksomheden {0}?</value>
+    <value>Er du sikker på, at du vil forlade virksomheden {0}? Din adgang og dine grupper der ophører nu. Invitationen forbliver åben, så du kan vende tilbage som medlem.</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>Deaktiver</value>
+  </data>
+  <data name="TenantActiveHint" xml:space="preserve">
+    <value>Slår du dette fra, bliver alle straks sendt ud af virksomheden, og dens adresse lukkes.</value>
   </data>
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
     <value>Er du sikker på, at du vil deaktivere {0}? Alle i den logges ud nu, og ingen kan åbne den, før den er aktiv igen.</value>
@@ -176,10 +179,10 @@
     <value>Også webadressen, f.eks. my-company</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>Indtast virksomhedstitel</value>
+    <value>Indtast virksomhedstitel (valgfrit)</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
-    <value>f.eks. myapp.com</value>
+    <value>f.eks. myapp.com (valgfrit)</value>
   </data>
   <data name="TenantDomainRegexPatternError" xml:space="preserve">
     <value>{0} skal være et gyldigt domænenavn uden skema eller sti (f.eks. myapp.com).</value>
@@ -197,7 +200,7 @@
     <value>Bekræftet</value>
   </data>
   <data name="TenantDomainAddTxtRecord" xml:space="preserve">
-    <value>For at bevise, at {0} er dit, skal du tilføje denne TXT-post til dets DNS og derefter bekræfte den. Indtil da åbner domænet ikke denne virksomhed.</value>
+    <value>For at bevise, at {0} er dit, skal du tilføje denne TXT-post til dets DNS og derefter bekræfte den. Indtil da åbner domænet ikke denne virksomhed. Hvis din DNS-udbyder selv føjer domænet til navnet, skal du kun angive _app-verification som navn.</value>
   </data>
   <data name="TenantDomainRecordName" xml:space="preserve">
     <value>Navn på TXT-post</value>
@@ -344,7 +347,7 @@
     <value>Det, folk har bedt {0} om i AI-chatten. De læser dit svar der med henvendelsens kode.</value>
   </data>
   <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
-    <value>Skift hvordan {0} fungerer, uden en ny udrulning</value>
+    <value>Udseende, navn og funktioner for {0}</value>
   </data>
   <data name="AppSettingsOfTenantHint" xml:space="preserve">
     <value>De gælder kun for {0}, i stedet for hele appens værdier.</value>

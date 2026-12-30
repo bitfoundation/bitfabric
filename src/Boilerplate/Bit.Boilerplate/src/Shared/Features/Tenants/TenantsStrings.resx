@@ -137,10 +137,13 @@
     <value>Leave business</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>Are you sure you want to leave {0}?</value>
+    <value>Are you sure you want to leave {0}? Your access and your groups there end now. The invitation stays open, so you can come back as a member.</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>Deactivate</value>
+  </data>
+  <data name="TenantActiveHint" xml:space="preserve">
+    <value>Turning this off takes everyone out of this business at once and closes its address.</value>
   </data>
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
     <value>Are you sure you want to deactivate {0}? Everyone in it is signed out now, and nobody can open it until it is active again.</value>
@@ -176,10 +179,10 @@
     <value>Also its web address, e.g. my-company</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>Enter business title</value>
+    <value>Enter business title (optional)</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
-    <value>e.g. myapp.com</value>
+    <value>e.g. myapp.com (optional)</value>
   </data>
   <data name="TenantDomainRegexPatternError" xml:space="preserve">
     <value>{0} must be a valid domain name with no scheme or path (e.g. myapp.com).</value>
@@ -197,7 +200,7 @@
     <value>Verified</value>
   </data>
   <data name="TenantDomainAddTxtRecord" xml:space="preserve">
-    <value>To prove {0} is yours, add this TXT record to its DNS, then verify it. Until then, the domain doesn't open this business.</value>
+    <value>To prove {0} is yours, add this TXT record to its DNS, then verify it. Until then, the domain doesn't open this business. If your DNS provider adds the domain to the name by itself, enter only _app-verification as the name.</value>
   </data>
   <data name="TenantDomainRecordName" xml:space="preserve">
     <value>TXT record name</value>
@@ -344,7 +347,7 @@
     <value>What people asked {0} for in the AI chat. They read your answer there, with the request's code.</value>
   </data>
   <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
-    <value>Change how {0} works, without a deployment</value>
+    <value>The look, name and features of {0}</value>
   </data>
   <data name="AppSettingsOfTenantHint" xml:space="preserve">
     <value>These apply to {0} only, over the whole app's values.</value>

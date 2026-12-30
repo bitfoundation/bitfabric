@@ -1,5 +1,6 @@
 using Boilerplate.Shared.Features.Audit;
 using Boilerplate.Shared.Features.Tenants;
+using Boilerplate.Shared.Features.Tenants.Dtos;
 
 namespace Boilerplate.Tests.Features.Tenants;
 
@@ -8,11 +9,9 @@ public class AnInvitationGoesWhereItWasSentTests
 {
     public Microsoft.VisualStudio.TestTools.UnitTesting.TestContext TestContext { get; set; } = default!;
 
-    /// <summary>Someone found by her email isn't texted too, whether the inviter typed no number or one that isn't hers.</summary>
+    /// <summary>An email and a number typed together can be two people's, so the form and the api take one of them.</summary>
     [TestMethod]
-    [DataRow(false)]
-    [DataRow(true)]
-    public async Task AnInvitationByEmail_Should_NotBeTextedToo(bool typesAnotherNumber)
+    public async Task AnInvitation_Should_NameItsInviteeByAnEmailOrANumberAlone()
     {
         var cancellationToken = TestContext.CancellationToken;
 
@@ -21,27 +20,75 @@ public class AnInvitationGoesWhereItWasSentTests
 
         await using var inviteeClient = server.CreateAppClient();
         var (inviteeEmail, inviteeId) = await TestAccountUtils.CreateAndSignIn(inviteeClient, cancellationToken);
-        var phoneNumber = $"+1{Random.Shared.Next(200, 1000)}{Random.Shared.Next(200, 1000)}{Random.Shared.Next(1000, 9000)}";
-        var typedNumber = typesAnotherNumber ? $"+1{Random.Shared.Next(200, 1000)}{Random.Shared.Next(200, 1000)}{Random.Shared.Next(1000, 9000)}" : null;
-
-        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
-        {
-            await scope.ServiceProvider.GetRequiredService<AppDbContext>().Users.Where(user => user.Id == inviteeId)
-                .ExecuteUpdateAsync(user => user.SetProperty(u => u.PhoneNumber, phoneNumber), cancellationToken);
-        }
+        var phoneNumber = await GiveAPhoneNumber(server, inviteeId, cancellationToken);
 
         await using var adminClient = server.CreateAppClient();
-        var (adminEmail, _) = await TestAccountUtils.CreateAndSignIn(adminClient, cancellationToken);
-        await TestAccountUtils.Elevate(adminClient, adminEmail, cancellationToken);
-        var tenants = adminClient.GetController<ITenantController>();
-        var tenant = await tenants.Create(new() { Name = $"t{Guid.NewGuid():N}" }, cancellationToken);
-        Assert.IsTrue(await adminClient.AuthManager.SwitchTenant(tenant.Id, cancellationToken));
-        await TestAccountUtils.Elevate(adminClient, adminEmail, cancellationToken);
+        var tenants = await EnterATenantOfTheirOwn(adminClient, cancellationToken);
 
-        await tenants.InviteUser(new() { Email = inviteeEmail, PhoneNumber = typedNumber }, cancellationToken);
+        foreach (var request in new InviteUserToTenantRequestDto[] { new(), new() { Email = inviteeEmail, PhoneNumber = phoneNumber } })
+        {
+            var refused = await Assert.ThrowsExactlyAsync<ResourceValidationException>(() => tenants.InviteUser(request, cancellationToken));
+            Assert.Contains(nameof(InviteUserToTenantRequestDto.Email), refused.Payload.Details.Select(detail => detail.Name), "The refusal has to stand at the fields.");
+        }
+
+        await tenants.InviteUser(new() { Email = inviteeEmail }, cancellationToken);
 
         await server.WaitForCapturedEmail(inviteeEmail, email => email.Kind is CapturedEmailKind.TenantInvitation, cancellationToken);
-        Assert.IsEmpty(server.ApiApp.Services.GetRequiredService<SmsCaptureStore>().Captured.Where(sms => sms.PhoneNumber == phoneNumber || sms.PhoneNumber == typedNumber));
+        Assert.IsEmpty(server.ApiApp.Services.GetRequiredService<SmsCaptureStore>().Captured.Where(sms => sms.PhoneNumber == phoneNumber), "Someone invited by email isn't texted too.");
+    }
+
+    [TestMethod]
+    public async Task AnInvitationByText_Should_BeInItsInviteesLanguage()
+    {
+        // Only where there is more than one language to be in.
+        if (CultureInfoManager.InvariantGlobalization) return;
+
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        await using var inviteeClient = server.CreateAppClient();
+        var (_, inviteeId) = await TestAccountUtils.CreateAndSignIn(inviteeClient, cancellationToken);
+        var phoneNumber = await GiveAPhoneNumber(server, inviteeId, cancellationToken);
+
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        await scope.ServiceProvider.GetRequiredService<AppDbContext>().UserSessions.Where(session => session.UserId == inviteeId)
+            .ExecuteUpdateAsync(session => session.SetProperty(s => s.CultureName, "nl-NL"), cancellationToken);
+
+        await using var adminClient = server.CreateAppClient();
+        var tenants = await EnterATenantOfTheirOwn(adminClient, cancellationToken);
+
+        await tenants.InviteUser(new() { PhoneNumber = phoneNumber }, cancellationToken);
+
+        var text = server.ApiApp.Services.GetRequiredService<SmsCaptureStore>().Captured.Single(sms => sms.PhoneNumber == phoneNumber).MessageText;
+
+        CultureInfo.CurrentUICulture = new("nl-NL");
+        var inDutch = scope.ServiceProvider.GetRequiredService<IStringLocalizer<AppStrings>>()[nameof(AppStrings.TenantInvitationShortText)].Value;
+        Assert.EndsWith(inDutch[(inDutch.IndexOf("{1}", StringComparison.Ordinal) + 3)..inDutch.IndexOf("{2}", StringComparison.Ordinal)].Trim(), text[..text.IndexOf("http", StringComparison.Ordinal)].Trim());
+    }
+
+    private static async Task<string> GiveAPhoneNumber(AppTestServer server, Guid userId, CancellationToken cancellationToken)
+    {
+        var phoneNumber = $"+1{Random.Shared.Next(200, 1000)}{Random.Shared.Next(200, 1000)}{Random.Shared.Next(1000, 9000)}";
+
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        await scope.ServiceProvider.GetRequiredService<AppDbContext>().Users.Where(user => user.Id == userId)
+            .ExecuteUpdateAsync(user => user.SetProperty(u => u.PhoneNumber, phoneNumber), cancellationToken);
+
+        return phoneNumber;
+    }
+
+    private static async Task<ITenantController> EnterATenantOfTheirOwn(AppClient client, CancellationToken cancellationToken)
+    {
+        var (email, _) = await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
+        await TestAccountUtils.Elevate(client, email, cancellationToken);
+        var tenants = client.GetController<ITenantController>();
+        var tenant = await tenants.Create(new() { Name = $"t{Guid.NewGuid():N}" }, cancellationToken);
+        Assert.IsTrue(await client.AuthManager.SwitchTenant(tenant.Id, cancellationToken));
+        await TestAccountUtils.Elevate(client, email, cancellationToken);
+
+        return tenants;
     }
 
     /// <summary>

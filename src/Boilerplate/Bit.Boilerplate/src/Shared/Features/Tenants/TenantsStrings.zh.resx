@@ -137,10 +137,13 @@
     <value>离开公司</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>您确定要离开 {0} 公司吗？</value>
+    <value>您确定要离开 {0} 公司吗？您在其中的访问权限和群组会立即终止。邀请仍然有效，您可以作为成员回来。</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>停用</value>
+  </data>
+  <data name="TenantActiveHint" xml:space="preserve">
+    <value>关闭后，所有人会立即退出此公司，其地址也会关闭。</value>
   </data>
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
     <value>确定要停用 {0} 吗？其中的所有人会立即退出登录，重新启用之前任何人都无法打开它。</value>
@@ -176,10 +179,10 @@
     <value>也是其网址，例如 my-company</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>输入公司标题</value>
+    <value>输入公司标题（可选）</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
-    <value>例如 myapp.com</value>
+    <value>例如 myapp.com（可选）</value>
   </data>
   <data name="TenantDomainRegexPatternError" xml:space="preserve">
     <value>{0} 必须是不含协议或路径的有效域名（例如 myapp.com）。</value>
@@ -197,7 +200,7 @@
     <value>已验证</value>
   </data>
   <data name="TenantDomainAddTxtRecord" xml:space="preserve">
-    <value>要证明 {0} 属于您，请将此 TXT 记录添加到其 DNS，然后进行验证。在此之前，该域名不会打开此公司。</value>
+    <value>要证明 {0} 属于您，请将此 TXT 记录添加到其 DNS，然后进行验证。在此之前，该域名不会打开此公司。如果您的 DNS 服务商会自动在名称后添加域名，名称只需填写 _app-verification。</value>
   </data>
   <data name="TenantDomainRecordName" xml:space="preserve">
     <value>TXT 记录名称</value>
@@ -344,7 +347,7 @@
     <value>用户在 AI 聊天中向 {0} 提出的请求。他们凭请求代码在聊天中查看您的答复。</value>
   </data>
   <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
-    <value>无需重新部署，即可改变 {0} 的运作方式</value>
+    <value>{0} 的外观、名称和功能</value>
   </data>
   <data name="AppSettingsOfTenantHint" xml:space="preserve">
     <value>这些设置只适用于 {0}，取代整个应用的值。</value>

@@ -137,10 +137,13 @@
     <value>ترک تیم</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>آیا مطمئن هستید که می‌خواهید تیم {0} را ترک کنید؟</value>
+    <value>آیا مطمئن هستید که می‌خواهید تیم {0} را ترک کنید؟ دسترسی و گروه‌های شما در آن همین حالا تمام می‌شود. دعوت باز می‌ماند و می‌توانید به‌عنوان عضو برگردید.</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>غیرفعال کردن</value>
+  </data>
+  <data name="TenantActiveHint" xml:space="preserve">
+    <value>با خاموش کردن این، همه فوراً از این تیم خارج می‌شوند.</value>
   </data>
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
     <value>آیا مطمئن هستید که می‌خواهید {0} را غیرفعال کنید؟ همهٔ اعضای آن همین حالا خارج می‌شوند و تا دوباره فعال نشود کسی نمی‌تواند بازش کند.</value>
@@ -167,7 +170,7 @@
     <value>مثلا my-team</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>عنوان تیم را وارد کنید</value>
+    <value>عنوان تیم را وارد کنید (اختیاری)</value>
   </data>
   <data name="TeamBrandHint" xml:space="preserve">
     <value>صفحه‌های وضعیت شما لوگو، رنگ و وب‌سایت تیمتان را نشان می‌دهند. روی دامنه‌ی خودتان، هیچ نشانی از bit Fabric در آن‌ها نیست.</value>
@@ -188,7 +191,7 @@
     <value>{0} شما را برای پیوستن به {1} دعوت کرده است. {2} را باز کنید و وارد شوید، بعد «پذیرفتن» را بزنید.</value>
   </data>
   <data name="Switch" xml:space="preserve">
-    <value>تغییر</value>
+    <value>ورود به این تیم</value>
   </data>
   <data name="AcceptInvitation" xml:space="preserve">
     <value>پذیرفتن</value>
@@ -254,7 +257,7 @@
     <value>AI در {0} چطور کار می‌کند</value>
   </data>
   <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
-    <value>نحوه‌ی کار {0} را بدون deploy عوض کنید</value>
+    <value>ظاهر، نام و قابلیت‌های {0}</value>
   </data>
   <data name="AppSettingsOfTenantHint" xml:space="preserve">
     <value>این‌ها فقط برای {0}، به‌جای مقادیر کل اپ، اعمال می‌شوند.</value>

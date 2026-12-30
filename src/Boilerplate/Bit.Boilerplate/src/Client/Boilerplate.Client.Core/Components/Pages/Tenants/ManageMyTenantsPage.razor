@@ -78,8 +78,7 @@
                                 {
                                     <BitIcon IconName="@BitIconName.SkypeCircleCheck"
                                              Color="BitColor.Success"
-                                             FontSize="1.75rem"
-                                             Title="@Localizer[nameof(AppStrings.CurrentTenant)]" />
+                                             FontSize="1.75rem" />
                                 }
                                 else if (IsPendingInvitation(tenant))
                                 {
@@ -115,14 +114,13 @@
                                     }
                                 </BitStack>
 
-                                @* IsActive is read-only here; it can only be toggled from the tenant management page. *@
-                                @if (IsDisabledIn(tenant) is false)
+                                @if (IsSelected(tenant) || (tenant.IsActive is false && IsDisabledIn(tenant) is false))
                                 {
                                     <BitTag Variant="BitVariant.Outline"
                                             Size="BitSize.Small"
                                             Style="flex-shrink:0"
-                                            Color="@(tenant.IsActive ? BitColor.Success : BitColor.Error)"
-                                            Text="@Localizer[tenant.IsActive ? nameof(AppStrings.Active) : nameof(AppStrings.Inactive)]" />
+                                            Color="@(IsSelected(tenant) ? BitColor.Success : BitColor.Error)"
+                                            Text="@Localizer[IsSelected(tenant) ? nameof(AppStrings.CurrentTenant) : nameof(AppStrings.Inactive)]" />
                                 }
                             </BitStack>
 
@@ -131,6 +129,7 @@
                                 {
                                     <BitButton Variant="BitVariant.Outline"
                                                IconName="@(IsPendingInvitation(tenant) ? BitIconName.Accept : BitIconName.Switch)"
+                                               Loading="switchingTenantId == tenant.Id"
                                                AriaLabel="@($"{Localizer[IsPendingInvitation(tenant) ? nameof(AppStrings.AcceptInvitation) : nameof(AppStrings.Switch)]}: {tenant.DisplayName}")"
                                                OnClick="WrapHandled(() => SwitchTo(tenant))">
                                         @Localizer[IsPendingInvitation(tenant) ? nameof(AppStrings.AcceptInvitation) : nameof(AppStrings.Switch)]
