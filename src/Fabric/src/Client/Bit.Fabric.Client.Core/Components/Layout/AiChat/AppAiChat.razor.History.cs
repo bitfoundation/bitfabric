@@ -44,7 +44,15 @@ public partial class AppAiChat
     {
         var user = (await AuthenticationStateTask).User;
 
-        return user.IsAuthenticated() ? user.GetUserId().ToString() : AnonymousOwner;
+        if (user.IsAuthenticated() is false) return AnonymousOwner;
+
+        return user.GetTenantId() is Guid tenantId ? $"{user.GetUserId()}/{tenantId}" : user.GetUserId().ToString();
+    }
+
+    /// <summary>Whether it is the same person going on: signing in part way through, or getting a first team.</summary>
+    private static bool CarriesOn(string previousOwner, string owner)
+    {
+        return previousOwner is AnonymousOwner || owner.StartsWith($"{previousOwner}/", StringComparison.Ordinal);
     }
 
     /// <summary>The conversation kept on this device, when it's the current user's; a new one otherwise.</summary>
@@ -62,21 +70,30 @@ public partial class AppAiChat
 
             if (historyOwner is null)
             {
-                await ClaimHistory();
+                await ClaimHistory(conversationJson: null);
                 return;
             }
 
+            var isSameOwner = historyOwner == await CurrentHistoryOwner();
+
             // Only the writer is shown it; anyone else at this device - including nobody, after a sign out - gets a
             // fresh one.
-            if (historyOwner != await CurrentHistoryOwner())
+            if (isSameOwner is false && CarriesOn(historyOwner, await CurrentHistoryOwner()) is false)
             {
                 await ForgetHistory();
                 return;
             }
 
-            if (await historyDb.Get<string>(ConversationStore, historyOwner) is { Length: > 0 } json)
+            var json = await historyDb.Get<string>(ConversationStore, historyOwner);
+
+            if (json is { Length: > 0 })
             {
                 conversation = BitAiConversationSerializer.FromJson(json);
+            }
+
+            if (isSameOwner is false)
+            {
+                await ClaimHistory(json);
             }
         });
 
@@ -110,11 +127,11 @@ public partial class AppAiChat
         var previousOwner = conversationOwner;
         conversationOwner = owner;
 
-        if (previousOwner is AnonymousOwner)
+        if (CarriesOn(previousOwner, owner))
         {
             if (historyDb is not null)
             {
-                await ClaimHistory();
+                await ClaimHistory(session is null ? null : ConversationJson());
             }
 
             return;
@@ -193,13 +210,13 @@ public partial class AppAiChat
     /// Makes whoever is at the device now the owner of what is stored. Signing in part way through carries the conversation
     /// on, so it moves to the new owner's id in the same batch, and a reload finds it there.
     /// </summary>
-    private async Task ClaimHistory()
+    private async Task ClaimHistory(string? conversationJson)
     {
         historyOwner = await CurrentHistoryOwner();
 
         await historyDb!.Transact([IndexedDbOperation.Clear(ConversationStore),
                                    IndexedDbOperation.Put(OwnerStore, historyOwner, OwnerKey),
-                                   .. session is null ? [] : new[] { IndexedDbOperation.Put(ConversationStore, ConversationJson(), historyOwner) }]);
+                                   .. string.IsNullOrEmpty(conversationJson) ? [] : new[] { IndexedDbOperation.Put(ConversationStore, conversationJson, historyOwner) }]);
     }
 
     /// <summary>

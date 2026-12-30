@@ -136,7 +136,7 @@ public partial class DiagnosticReport
             // Capped: subscribing raises the notification prompt, and safari leaves that pending until someone
             // answers it - taking the whole report below with it, for one line of it.
             pushNotificationSubscriptionDeviceId = (await pushNotificationService.GetSubscription(CurrentCancellationToken)
-                .WaitAsync(PushSubscriptionPatience, CurrentCancellationToken))!.DeviceId;
+                .WaitAsync(PushSubscriptionPatience, CurrentCancellationToken))?.DeviceId;
         }
         catch (Exception exp)
         {

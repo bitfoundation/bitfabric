@@ -1,3 +1,6 @@
+using Bit.Fabric.Client.Core.Infrastructure.Services.DiagnosticLog;
+using Microsoft.Extensions.Logging;
+
 namespace Bit.Fabric.Tests.Features.Identity;
 
 /// <summary>
@@ -30,9 +33,12 @@ public class DeviceAccountsApiTests
             var firstSessionId = (await CurrentUser(device)).GetSessionId();
             var firstUserName = (await device.GetController<IUserController>().GetCurrentUser(cancellationToken)).UserName;
             Assert.AreEqual(firstUserName, (await CurrentUser(device)).Identity!.Name);
+            var firstAccountsError = $"The first account's error {Guid.NewGuid():N}";
+            new DiagnosticLogger(TimeProvider.System).LogError("{Error}", firstAccountsError);
             var (_, secondUserId) = await TestAccountUtils.CreateAndAddAccount(device, cancellationToken);
 
             Assert.AreEqual(secondUserId, (await CurrentUser(device)).GetUserId());
+            Assert.DoesNotContain(log => log.Message == firstAccountsError, DiagnosticLogger.Store, "The next account reads what the last one left in the device's log.");
             Assert.AreSequenceEqual(new[] { firstUserId }, await OtherAccountIds(device));
             Assert.AreEqual(firstUserName, (await authManager.GetOtherUserSessions()).Single().UserName, "An account kept before the app loaded its profile keeps its user name.");
             Assert.AreEqual(1, await CountSessions(server, firstUserId));

@@ -9,8 +9,9 @@ namespace Boilerplate.Tests.Features.Diagnostics;
 /// <summary>
 /// Nothing of BevTools runs until someone opens it, usually because something went wrong before: it has to show what the app
 /// logged until then. Rendered in memory on the app's own client services, so it needs no server and no browser.
+/// <c>DoNotParallelize</c>: the log is one for the whole process, and another test's change of account empties it.
 /// </summary>
-[TestClass]
+[TestClass, DoNotParallelize]
 public class AppBevToolsTests
 {
     [TestMethod, TestCategory("FastTest")]
