@@ -386,7 +386,7 @@ public static class MessagingFacts
                 // The browser hands a click on a notification the page showed back to the page, not to the service worker's
                 // notificationclick, so its pageUrl is opened here, through the same NAVIGATE_TO.
                 var pageUrl = data?.GetValueOrDefault("pageUrl");
-                await notification.ShowTracked("Boilerplate SignalR", new()
+                await notification.ShowTracked("Boilerplate", new()
                 {
                     Icon = "/images/icons/bit-icon-512.png",
                     Body = message,

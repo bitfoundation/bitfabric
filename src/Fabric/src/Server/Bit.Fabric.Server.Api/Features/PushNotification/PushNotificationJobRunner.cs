@@ -40,7 +40,7 @@ public partial class PushNotificationJobRunner
 
         AdsPushBasicSendPayload CreatePayload(User? account)
         {
-            var title = request.Title ?? "Bit.Fabric push";
+            var title = request.Title ?? "bit Fabric";
             var pageUrl = request.PageUrl;
 
             if (account is not null)
