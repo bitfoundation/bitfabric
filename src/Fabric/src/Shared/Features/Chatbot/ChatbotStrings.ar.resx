@@ -242,7 +242,7 @@
     <value>إيقاف الإملاء</value>
   </data>
   <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
-    <value>تم حظر الوصول إلى الميكروفون. اسمح به من الإعدادات لكي تتمكن من الإملاء.</value>
+    <value>تم حظر الوصول إلى الميكروفون. اسمح به من الإعدادات.</value>
   </data>
   <data name="AiChatPanelDictationStopped" xml:space="preserve">
     <value>توقف الإملاء: {0}</value>
@@ -260,7 +260,7 @@
     <value>الميزات الصوتية تتطلب حساباً</value>
   </data>
   <data name="AiChatPanelSpeechSignInMessage" xml:space="preserve">
-    <value>الإملاء والقراءة بصوت عالٍ يعملان على الخادم. سجّل الدخول مرة واحدة لتتمكن من إملاء رسائلك وسماع الردود.</value>
+    <value>سجّل الدخول لتتحدث إلى المساعد وتسمع إجاباته.</value>
   </data>
   <data name="AiChatPanelAttachImage" xml:space="preserve">
     <value>إرفاق صورة</value>

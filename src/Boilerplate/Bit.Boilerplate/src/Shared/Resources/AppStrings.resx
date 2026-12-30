@@ -141,7 +141,10 @@
     <value>Your request lacks valid authentication credentials</value>
   </data>
     <data name="UnknownException" xml:space="preserve">
-    <value>Unknown error has occurred</value>
+    <value>Something went wrong on our side. If you were saving something, check whether it was saved, then try again.</value>
+  </data>
+    <data name="ErrorNumber" xml:space="preserve">
+    <value>Error number: {0}</value>
   </data>
     <data name="ExternalSignInUnknownError" xml:space="preserve">
     <value>Unknown error has occurred during external sign-in</value>
@@ -444,6 +447,15 @@
     <data name="Online" xml:space="preserve">
     <value>Online</value>
   </data>
+    <data name="Away" xml:space="preserve">
+    <value>Away</value>
+  </data>
+    <data name="Offline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+    <data name="OtpInputBoxName" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
     <data name="Recently" xml:space="preserve">
     <value>Recently</value>
   </data>
@@ -529,7 +541,7 @@
     <value>The assistant couldn't answer. Try again.</value>
   </data>
     <data name="AiChatTooManyRequests" xml:space="preserve">
-    <value>You are chatting too fast. Please wait a minute and try again.</value>
+    <value>You are chatting too fast.</value>
   </data>
     <data name="AiChatApprovalClearAppFilesDescription" xml:space="preserve">
     <value>Starting fresh fixes most problems caused by broken local data.</value>

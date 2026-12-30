@@ -72,6 +72,12 @@ public abstract partial class ClientExceptionHandlerBase : SharedExceptionHandle
 
         string exceptionMessageToShow = GetExceptionMessageToShow(exception);
 
+        // The number the server's log entry of the failed request carries. "?" stands for a request no answer came to.
+        if (exception is not KnownException && isDevEnv is false && parameters.GetValueOrDefault("RequestId") is string requestId && requestId is not "?")
+        {
+            exceptionMessageToShow += $" {Localizer[nameof(AppStrings.ErrorNumber), requestId]}";
+        }
+
         if (displayKind is ExceptionDisplayKind.Default)
         {
             displayKind = GetDisplayKind(exception);
@@ -79,7 +85,7 @@ public abstract partial class ClientExceptionHandlerBase : SharedExceptionHandle
 
         if (displayKind is ExceptionDisplayKind.NonInterrupting)
         {
-            SnackBarService.Error("bit Fabric", exceptionMessageToShow);
+            SnackBarService.Error(Localizer[nameof(AppStrings.Error)], exceptionMessageToShow);
         }
         else if (displayKind is ExceptionDisplayKind.Interrupting)
         {

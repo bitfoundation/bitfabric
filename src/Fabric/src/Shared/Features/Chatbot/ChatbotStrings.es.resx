@@ -242,7 +242,7 @@
     <value>Detener el dictado</value>
   </data>
   <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
-    <value>El acceso al micrófono está bloqueado. Permítelo en tu configuración para poder dictar.</value>
+    <value>El acceso al micrófono está bloqueado. Permítelo en tu configuración.</value>
   </data>
   <data name="AiChatPanelDictationStopped" xml:space="preserve">
     <value>Dictado detenido: {0}</value>
@@ -260,7 +260,7 @@
     <value>La voz necesita una cuenta</value>
   </data>
   <data name="AiChatPanelSpeechSignInMessage" xml:space="preserve">
-    <value>El dictado y la lectura en voz alta funcionan en el servidor. Inicia sesión una vez y podrás hablarle al chat y escuchar su respuesta.</value>
+    <value>Inicia sesión para hablar con el asistente y escuchar sus respuestas.</value>
   </data>
   <data name="AiChatPanelAttachImage" xml:space="preserve">
     <value>Adjuntar una imagen</value>

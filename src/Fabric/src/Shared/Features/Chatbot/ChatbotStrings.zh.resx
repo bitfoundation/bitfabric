@@ -242,7 +242,7 @@
     <value>停止语音输入</value>
   </data>
   <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
-    <value>麦克风访问已被阻止。请在设置中允许访问后再使用语音输入。</value>
+    <value>麦克风访问已被阻止。请在设置中允许访问。</value>
   </data>
   <data name="AiChatPanelDictationStopped" xml:space="preserve">
     <value>语音输入已停止：{0}</value>
@@ -260,7 +260,7 @@
     <value>语音功能需要账户</value>
   </data>
   <data name="AiChatPanelSpeechSignInMessage" xml:space="preserve">
-    <value>语音输入和朗读都在服务器上运行。登录一次，你就可以对聊天说话，并让它朗读回复。</value>
+    <value>登录后即可与助手对话并听取回答。</value>
   </data>
   <data name="AiChatPanelAttachImage" xml:space="preserve">
     <value>添加图片</value>

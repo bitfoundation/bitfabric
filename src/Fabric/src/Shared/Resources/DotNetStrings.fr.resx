@@ -128,10 +128,10 @@
     <value>MaxLengthAttribute doit avoir une valeur Length supérieure à zéro. Utilisez MaxLength() sans paramètres pour indiquer que la chaîne ou le tableau peut avoir la longueur maximale autorisée.</value>
   </data>
   <data name="MaxLengthAttribute_ValidationError" xml:space="preserve">
-    <value>Le champ {0} doit être de type chaîne ou tableau avec une longueur maximale de « {1} ».</value>
+    <value>{0} peut contenir au maximum {1} caractères.</value>
   </data>
   <data name="MinLengthAttribute_ValidationError" xml:space="preserve">
-    <value>Le champ {0} doit être de type chaîne ou tableau avec une longueur minimale de « {1} ».</value>
+    <value>{0} doit contenir au moins {1} caractères.</value>
   </data>
   <data name="RangeAttribute_ValidationError" xml:space="preserve">
     <value>Le champ {0} doit être compris entre {1} et {2}.</value>

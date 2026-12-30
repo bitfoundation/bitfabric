@@ -260,7 +260,7 @@
     <value>Arrêter la dictée</value>
   </data>
   <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
-    <value>L'accès au microphone est bloqué. Autorisez-le dans vos paramètres afin de pouvoir dicter.</value>
+    <value>L’accès au microphone est bloqué. Autorisez-le dans vos paramètres.</value>
   </data>
   <data name="AiChatPanelDictationStopped" xml:space="preserve">
     <value>Dictée interrompue : {0}</value>
@@ -278,7 +278,7 @@
     <value>La voix nécessite un compte</value>
   </data>
   <data name="AiChatPanelSpeechSignInMessage" xml:space="preserve">
-    <value>La dictée et la lecture à voix haute fonctionnent toutes deux sur le serveur. Connectez-vous une fois et vous pourrez dicter vos messages et écouter les réponses.</value>
+    <value>Connectez-vous pour parler à l’assistant et écouter ses réponses.</value>
   </data>
   <data name="AiChatPanelAttachImage" xml:space="preserve">
     <value>Joindre une image</value>

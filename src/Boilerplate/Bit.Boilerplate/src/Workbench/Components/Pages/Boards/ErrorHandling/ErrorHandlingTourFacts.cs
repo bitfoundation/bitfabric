@@ -25,7 +25,7 @@ public static class ErrorHandlingTourFacts
             new GuideText("The client's handler logs on the same ladder, so a level means the same on both sides."),
             new GuideText("Outside Development, the telemetry the project exports keeps every unknown error and samples the known and transient ones, 5% of them, so the expected ones don't fill your storage (`AppBelemetryProcessor`). The Logging, OpenTelemetry and health checks board (`/boards/logging-telemetry-health`) has the rest.")
         ],
-        new("unknown", "A user in Production sees a message box saying \"Unknown error has occurred\". What do you know?",
+        new("unknown", "A user in Production sees a message box saying \"Something went wrong on our side\". What do you know?",
         [
             new("down", "The server is down", false, "A server the app can't reach comes back as a TransientException, \"Unable to connect to server.\", in a snack bar."),
             new("bug", "The code hit an exception nobody threw on purpose: its details are in the logs, as Critical", true, "Outside Development only an exception that isn't a KnownException shows that line; the logs have the rest."),
@@ -43,7 +43,7 @@ public static class ErrorHandlingTourFacts
             new GuideCode(ErrorHandlingFacts.ConfirmEmail),
             new GuideList(
                 "`nameof(AppStrings.ExpiredToken)` makes the message and `Key` the same key; the api's handler sees they match and translates it into the user's language as it answers.",
-                "`Localizer[nameof(AppStrings.UserLockedOut), tryAgainIn.Humanize(...)]` is already translated, with its values filled in; `Key` is still `UserLockedOut`.",
+                "`Localizer[nameof(AppStrings.UserLockedOut), tryAgainIn.HumanizeWait()]` is already translated, with its values filled in; `Key` is still `UserLockedOut`.",
                 "`new ResourceNotFoundException()`, with no message, uses its type's own key, `ResourceNotFoundException`, which reads \"Resource not found\"."),
             //#if (module == "Admin")
             new GuideText("A business rule the api checks is a `BadRequestException` too, like deleting a category that still has products:"),
@@ -53,7 +53,7 @@ public static class ErrorHandlingTourFacts
         ],
         new("delete", "A user tries to delete a brand that still has products. What does the api throw?",
         [
-            new("invalid", "throw new InvalidOperationException(\"Brand has products\");", false, "That's unknown: the user reads \"Unknown error has occurred\" and the logs call it Critical, a bug.", IsCode: true),
+            new("invalid", "throw new InvalidOperationException(\"Brand has products\");", false, "That's unknown: the user reads \"Something went wrong on our side\" and the logs call it Critical, a bug.", IsCode: true),
             new("domain", "throw new DomainLogicException(Localizer[nameof(AppStrings.BrandHasProducts)]);", false, "The message shows, but the api answers 500: a server failure to anything else that calls it.", IsCode: true),
             new("bad", "throw new BadRequestException(Localizer[nameof(AppStrings.BrandHasProducts)]);", true, "A 400 with a translated message the user reads as it is.", IsCode: true)
         ]));
@@ -67,7 +67,7 @@ public static class ErrorHandlingTourFacts
             new GuideCode(ErrorHandlingFacts.ProblemJson),
             new GuideList(
                 "`type` is the exception's class, in full, and `key` its resx key. An unknown exception comes back as `UnknownException`, which is unknown on the client too, its `title` the generic line, or the whole exception in Development.",
-                "`traceId` is ASP.NET Core's id for the request (`HttpContext.TraceIdentifier`), not an OpenTelemetry trace id. It's the same as `Request-Id`, and it's what finds the server's log entry for this error.",
+                "`traceId` is the OpenTelemetry trace the request belongs to, which holds everything the server did for it. The request's own number is in the `Request-Id` header; for an unknown error the message box shows it as *Error number*, and it finds the server's log entry.",
                 "A `ResourceValidationException` adds `payload`, the messages for each field. On the client they are its `Message` too, so a page that has no form shows them as it shows any other error.",
                 "Extra members, here `TryAgainIn`, come from `WithExtensionData` (next stop). They sit at the top level, not in an `extensions` object: a client in another language reads `body.traceId`, not `body.extensions.traceId`."),
             new GuideText("On the client, `ExceptionDelegatingHandler` reads that body and throws the same exception type again, with the translated message, the `Key`, and the extra members and the request's id in its `Data`. The client's log entry for it carries that `RequestId` too, which ties it to the server's. So the client catches what the server threw:"),
@@ -220,7 +220,7 @@ public static class ErrorHandlingTourFacts
     /// <summary>The guide on one screen.</summary>
     public static readonly GuideRecap[] Recap =
     [
-        new(BitIconName.ErrorBadge, "A KnownException's message reaches the user as written; any other exception is a bug, shown as \"Unknown error has occurred\" outside Development."),
+        new(BitIconName.ErrorBadge, "A KnownException's message reaches the user as written; any other exception is a bug, shown as \"Something went wrong on our side\" outside Development."),
         new(BitIconName.Error, "Throw the RestException that names the case, with an AppStrings key or a translated message; DomainLogicException answers 500."),
         new(BitIconName.Send, "The api writes problem details; the client throws the same exception again, so catch it by type, or by Key."),
         new(BitIconName.Database, "WithData stays in the logs; WithExtensionData reaches the client too, read with TryGetExtensionDataValue."),

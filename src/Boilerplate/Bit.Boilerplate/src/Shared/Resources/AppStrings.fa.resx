@@ -141,7 +141,10 @@
     <value>درخواست شما فاقد اعتبارنامه معتبر احراز هویت است</value>
   </data>
     <data name="UnknownException" xml:space="preserve">
-    <value>خطای ناشناخته رخ داده است</value>
+    <value>مشکلی از سمت ما پیش آمد. اگر چیزی را ذخیره می‌کردید، ببینید ذخیره شده یا نه و دوباره امتحان کنید.</value>
+  </data>
+    <data name="ErrorNumber" xml:space="preserve">
+    <value>شماره‌ی خطا: {0}</value>
   </data>
     <data name="ExternalSignInUnknownError" xml:space="preserve">
     <value>هنگام ورود از طریق سرویس خارجی خطای ناشناخته رخ داده است</value>
@@ -444,6 +447,15 @@
     <data name="Online" xml:space="preserve">
     <value>آنلاین</value>
   </data>
+    <data name="Away" xml:space="preserve">
+    <value>غایب</value>
+  </data>
+    <data name="Offline" xml:space="preserve">
+    <value>آفلاین</value>
+  </data>
+    <data name="OtpInputBoxName" xml:space="preserve">
+    <value>{0} از {1}</value>
+  </data>
     <data name="Recently" xml:space="preserve">
     <value>اخیراً</value>
   </data>
@@ -529,7 +541,7 @@
     <value>دستیار نتوانست پاسخ دهد. دوباره تلاش کنید.</value>
   </data>
     <data name="AiChatTooManyRequests" xml:space="preserve">
-    <value>خیلی سریع پیام می‌فرستید. لطفاً یک دقیقه صبر کنید و دوباره امتحان کنید.</value>
+    <value>خیلی سریع پیام می‌فرستید.</value>
   </data>
     <data name="AiChatApprovalClearAppFilesDescription" xml:space="preserve">
     <value>شروع دوباره بیشتر مشکلاتی را که داده‌های محلی خراب ایجاد می‌کنند برطرف می‌کند.</value>

@@ -242,7 +242,7 @@
     <value>Diktat beenden</value>
   </data>
   <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
-    <value>Der Zugriff auf das Mikrofon ist blockiert. Erlauben Sie ihn in Ihren Einstellungen, um zu diktieren.</value>
+    <value>Der Zugriff auf das Mikrofon ist blockiert. Erlauben Sie ihn in Ihren Einstellungen.</value>
   </data>
   <data name="AiChatPanelDictationStopped" xml:space="preserve">
     <value>Diktat beendet: {0}</value>
@@ -260,7 +260,7 @@
     <value>Sprachfunktionen erfordern ein Konto</value>
   </data>
   <data name="AiChatPanelSpeechSignInMessage" xml:space="preserve">
-    <value>Diktieren und Vorlesen laufen beide auf dem Server. Melden Sie sich einmal an, dann können Sie mit dem Chat sprechen und sich von ihm antworten lassen.</value>
+    <value>Melden Sie sich an, um mit dem Assistenten zu sprechen und seine Antworten zu hören.</value>
   </data>
   <data name="AiChatPanelAttachImage" xml:space="preserve">
     <value>Bild anhängen</value>

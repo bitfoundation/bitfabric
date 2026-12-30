@@ -141,7 +141,10 @@
     <value>Din anmodning mangler gyldige loginoplysninger</value>
   </data>
     <data name="UnknownException" xml:space="preserve">
-    <value>Der opstod en ukendt fejl</value>
+    <value>Noget gik galt hos os. Hvis du var ved at gemme noget, så tjek, om det blev gemt, og prøv igen.</value>
+  </data>
+    <data name="ErrorNumber" xml:space="preserve">
+    <value>Fejlnummer: {0}</value>
   </data>
     <data name="ExternalSignInUnknownError" xml:space="preserve">
     <value>Der opstod en ukendt fejl under eksternt login</value>
@@ -428,6 +431,15 @@
     <data name="Online" xml:space="preserve">
     <value>Online</value>
   </data>
+    <data name="Away" xml:space="preserve">
+    <value>Ikke til stede</value>
+  </data>
+    <data name="Offline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+    <data name="OtpInputBoxName" xml:space="preserve">
+    <value>{0} af {1}</value>
+  </data>
     <data name="Recently" xml:space="preserve">
     <value>For nylig</value>
   </data>
@@ -471,7 +483,7 @@
     <value>Assistenten kunne ikke svare. Prøv igen.</value>
   </data>
     <data name="AiChatTooManyRequests" xml:space="preserve">
-    <value>Du chatter for hurtigt. Vent et minut, og prøv igen.</value>
+    <value>Du chatter for hurtigt.</value>
   </data>
     <data name="AiChatApprovalClearAppFilesDescription" xml:space="preserve">
     <value>En frisk start løser de fleste problemer, der skyldes beskadigede lokale data.</value>

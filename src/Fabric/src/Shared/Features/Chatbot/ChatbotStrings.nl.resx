@@ -242,7 +242,7 @@
     <value>Dicteren stoppen</value>
   </data>
   <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
-    <value>Toegang tot de microfoon is geblokkeerd. Sta deze toe in je instellingen om te kunnen dicteren.</value>
+    <value>Toegang tot de microfoon is geblokkeerd. Sta deze toe in je instellingen.</value>
   </data>
   <data name="AiChatPanelDictationStopped" xml:space="preserve">
     <value>Dicteren gestopt: {0}</value>
@@ -260,7 +260,7 @@
     <value>Spraak vereist een account</value>
   </data>
   <data name="AiChatPanelSpeechSignInMessage" xml:space="preserve">
-    <value>Dicteren en voorlezen draaien allebei op de server. Meld u één keer aan en u kunt tegen de chat praten en de antwoorden laten voorlezen.</value>
+    <value>Meld je aan om met de assistent te praten en de antwoorden te horen.</value>
   </data>
   <data name="AiChatPanelAttachImage" xml:space="preserve">
     <value>Een afbeelding bijvoegen</value>

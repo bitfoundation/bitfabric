@@ -141,7 +141,10 @@
     <value>Uw verzoek mist geldige authenticatiegegevens</value>
   </data>
   <data name="UnknownException" xml:space="preserve">
-    <value>Onbekende fout is opgetreden</value>
+    <value>Er ging iets mis aan onze kant. Was je iets aan het opslaan? Kijk dan of het is opgeslagen en probeer het opnieuw.</value>
+  </data>
+  <data name="ErrorNumber" xml:space="preserve">
+    <value>Foutnummer: {0}</value>
   </data>
   <data name="ExternalSignInUnknownError" xml:space="preserve">
     <value>Onbekende fout is opgetreden bij het aanmelden met een extern account</value>
@@ -444,6 +447,15 @@
   <data name="Online" xml:space="preserve">
     <value>Online</value>
   </data>
+  <data name="Away" xml:space="preserve">
+    <value>Afwezig</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="OtpInputBoxName" xml:space="preserve">
+    <value>{0} van {1}</value>
+  </data>
   <data name="Recently" xml:space="preserve">
     <value>Recent</value>
   </data>
@@ -529,7 +541,7 @@
     <value>De assistent kon niet antwoorden. Probeer het opnieuw.</value>
   </data>
   <data name="AiChatTooManyRequests" xml:space="preserve">
-    <value>Je chat te snel. Wacht een minuut en probeer het opnieuw.</value>
+    <value>Je chat te snel.</value>
   </data>
   <data name="AiChatApprovalClearAppFilesDescription" xml:space="preserve">
     <value>Opnieuw beginnen lost de meeste problemen door beschadigde lokale gegevens op.</value>

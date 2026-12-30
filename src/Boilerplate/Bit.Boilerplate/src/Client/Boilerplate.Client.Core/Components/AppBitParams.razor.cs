@@ -32,7 +32,8 @@ public partial class AppBitParams
                 NormalizeDigits = true,
                 Size = BitSize.Large,
                 Type = BitInputType.Number,
-                InputMode = BitInputMode.Tel
+                InputMode = BitInputMode.Tel,
+                InputAriaLabelFormat = bitBlazorUILocalizer[nameof(AppStrings.OtpInputBoxName)]
             }),
             new BitDeferredParams(BitNumberFieldParams.ParamName, () => new BitNumberFieldParams
             {
@@ -108,7 +109,13 @@ public partial class AppBitParams
             new BitDeferredParams(BitPersonaParams.ParamName, () => new BitPersonaParams
             {
                 ActionButtonTitle = bitBlazorUILocalizer[nameof(AppStrings.PersonaActionButtonTitle)],
-                ImageOverlayText = bitBlazorUILocalizer[nameof(AppStrings.PersonaImageOverlayText)]
+                ImageOverlayText = bitBlazorUILocalizer[nameof(AppStrings.PersonaImageOverlayText)],
+                PresenceTitles = new()
+                {
+                    [BitPersonaPresence.Online] = bitBlazorUILocalizer[nameof(AppStrings.Online)],
+                    [BitPersonaPresence.Away] = bitBlazorUILocalizer[nameof(AppStrings.Away)],
+                    [BitPersonaPresence.Offline] = bitBlazorUILocalizer[nameof(AppStrings.Offline)]
+                }
             }),
             new BitDeferredParams(BitBasicListParams.ParamName, () => new BitBasicListParams
             {

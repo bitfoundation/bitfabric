@@ -295,7 +295,7 @@ public partial class AppClientCoordinator : AppComponentBase
         }
         catch (Exception exp)
         {
-            ExceptionHandler.Handle(exp);
+            ExceptionHandler.Handle(exp, ExceptionDisplayKind.NonInterrupting); // Nobody pressed anything, so no box to close.
         }
         finally
         {

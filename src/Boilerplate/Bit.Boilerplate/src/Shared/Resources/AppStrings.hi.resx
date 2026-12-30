@@ -141,7 +141,10 @@
     <value>आपके अनुरोध में वैध प्रमाणीकरण क्रेडेंशियल्स की कमी है</value>
   </data>
   <data name="UnknownException" xml:space="preserve">
-    <value>अज्ञात त्रुटि हुई है</value>
+    <value>हमारी ओर से कुछ गड़बड़ हो गई। अगर आप कुछ सहेज रहे थे, तो देखें कि वह सहेजा गया या नहीं, फिर दोबारा कोशिश करें।</value>
+  </data>
+  <data name="ErrorNumber" xml:space="preserve">
+    <value>त्रुटि संख्या: {0}</value>
   </data>
   <data name="ExternalSignInUnknownError" xml:space="preserve">
     <value>बाहरी अकाउंट से साइन इन करते समय अज्ञात त्रुटि हुई है</value>
@@ -444,6 +447,15 @@
   <data name="Online" xml:space="preserve">
     <value>ऑनलाइन</value>
   </data>
+  <data name="Away" xml:space="preserve">
+    <value>दूर</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>ऑफ़लाइन</value>
+  </data>
+  <data name="OtpInputBoxName" xml:space="preserve">
+    <value>{1} में से {0}</value>
+  </data>
   <data name="Recently" xml:space="preserve">
     <value>हाल ही में</value>
   </data>
@@ -529,7 +541,7 @@
     <value>सहायक उत्तर नहीं दे सका। फिर से प्रयास करें।</value>
   </data>
   <data name="AiChatTooManyRequests" xml:space="preserve">
-    <value>आप बहुत तेज़ी से चैट कर रहे हैं। कृपया एक मिनट रुककर फिर से कोशिश करें।</value>
+    <value>आप बहुत तेज़ी से चैट कर रहे हैं।</value>
   </data>
   <data name="AiChatApprovalClearAppFilesDescription" xml:space="preserve">
     <value>नए सिरे से शुरू करने से खराब स्थानीय डेटा के कारण होने वाली अधिकांश समस्याएँ ठीक हो जाती हैं।</value>

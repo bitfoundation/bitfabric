@@ -242,7 +242,7 @@
     <value>Sluta diktera</value>
   </data>
   <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
-    <value>Åtkomsten till mikrofonen är blockerad. Tillåt den i dina inställningar för att kunna diktera.</value>
+    <value>Åtkomsten till mikrofonen är blockerad. Tillåt den i dina inställningar.</value>
   </data>
   <data name="AiChatPanelDictationStopped" xml:space="preserve">
     <value>Dikteringen stoppades: {0}</value>
@@ -260,7 +260,7 @@
     <value>Rösten kräver ett konto</value>
   </data>
   <data name="AiChatPanelSpeechSignInMessage" xml:space="preserve">
-    <value>Diktering och uppläsning körs båda på servern. Logga in en gång så kan du diktera dina meddelanden och lyssna på svaren.</value>
+    <value>Logga in för att prata med assistenten och höra dess svar.</value>
   </data>
   <data name="AiChatPanelAttachImage" xml:space="preserve">
     <value>Bifoga en bild</value>

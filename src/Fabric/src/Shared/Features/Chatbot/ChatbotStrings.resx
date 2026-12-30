@@ -242,7 +242,7 @@
     <value>Stop dictation</value>
   </data>
   <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
-    <value>Microphone access is blocked. Allow it in your settings to dictate.</value>
+    <value>Microphone access is blocked. Allow it in your settings.</value>
   </data>
   <data name="AiChatPanelDictationStopped" xml:space="preserve">
     <value>Dictation stopped: {0}</value>
@@ -260,7 +260,7 @@
     <value>Voice needs an account</value>
   </data>
   <data name="AiChatPanelSpeechSignInMessage" xml:space="preserve">
-    <value>Dictation and read aloud both run on the server. Sign in once and you can talk to the chat and have it talk back.</value>
+    <value>Sign in to talk to the assistant and hear its answers.</value>
   </data>
   <data name="AiChatPanelAttachImage" xml:space="preserve">
     <value>Attach an image</value>
