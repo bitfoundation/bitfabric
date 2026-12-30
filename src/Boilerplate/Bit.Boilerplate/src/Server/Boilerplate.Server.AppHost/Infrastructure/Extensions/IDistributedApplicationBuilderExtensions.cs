@@ -137,7 +137,8 @@ public static class IDistributedApplicationBuilderExtensions
             if (builder.ExecutionContext.IsPublishMode)
                 return builder.AddConnectionString("sqlite", ReferenceExpression.Create($"Data Source=/container_volume/App_Data/BoilerplateDb.db;"));
 
-            var databasePath = Path.GetTempPath();
+            // Each clone and worktree has a database of its own, as each has a volume of its own with the other databases.
+            var databasePath = Directory.CreateDirectory(Path.Combine(builder.AppHostDirectory, "App_Data")).FullName;
 
             // DbGate's Aspire integration has no WithDbGate for SQLite, so the database's folder is mounted into it and the
             // connection is added the way WithDbGate adds the others.

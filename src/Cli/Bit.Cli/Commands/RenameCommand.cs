@@ -68,7 +68,7 @@ public static class RenameCommand
             }
 
             var renamer = new ProjectRenamer(oldName, newName);
-            var databaseIsInProject = new ProjectDatabase(cli, project) is { HasAppHost: false, SqliteFiles.Count: > 0 };
+            var databaseIsInProject = new ProjectDatabase(cli, project).SqliteFiles.Count > 0;
 
             var git = await cli.Runner.RunAsync(new ProcessSpec { FileName = "git", Arguments = ["rev-parse", "--show-toplevel"], WorkingDirectory = folder, Timeout = TimeSpan.FromMinutes(1) }, cancellationToken);
             var inGit = git.Succeeded || ProjectCleaner.IsInRepository(folder);

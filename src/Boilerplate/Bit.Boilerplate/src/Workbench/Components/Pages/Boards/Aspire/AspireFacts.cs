@@ -185,7 +185,7 @@ public static class AspireFacts
 
     public static readonly AspireResource[] DatabaseResources =
     [
-        new("sqlite", "SQLite: the file BoilerplateDb.db in your temp folder, not a container", AspireResourceKind.File)
+        new("sqlite", "SQLite: the file BoilerplateDb.db in the app host's App_Data folder, not a container", AspireResourceKind.File)
     ];
 
     public static readonly string[] DatabaseSettings = [];
@@ -197,7 +197,7 @@ public static class AspireFacts
 
     public static readonly string[] DatabaseConnect =
     [
-        "The database is the file `BoilerplateDb.db` in your temp folder (`Path.GetTempPath()`), which DbGate mounts. Any SQLite tool opens it too, and it needs no password."
+        "The database is the file `BoilerplateDb.db` in the app host's `App_Data` folder, which git ignores and DbGate mounts, so every clone and worktree has its own. Any SQLite tool opens it too, and it needs no password."
     ];
     //#elif (database == "Other")
     //#if (IsInsideProjectTemplate == true)
@@ -477,7 +477,7 @@ public static class AspireFacts
         */
         //#endif
         //#elif (database == "Sqlite")
-        ["The SQLite file", "in your temp folder", "in the app's `/container_volume` volume"],
+        ["The SQLite file", "in the app host's `App_Data` folder", "in the app's `/container_volume` volume"],
         //#endif
         //#if (redis == true)
         ["Both Redis instances", "containers", "the same containers, with a health check"],
