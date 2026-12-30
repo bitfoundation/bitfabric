@@ -238,6 +238,7 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
         configureTestConfiguration?.Invoke(webAppBuilder.Configuration);
 
         webAppBuilder.AddTestWebProjectServices();
+        webAppBuilder.Services.Replace(ServiceDescriptor.Singleton<TimeProvider, TestTimeProvider>());
 
         //#if (api == "Standalone")
         //#if (IsInsideProjectTemplate)
@@ -291,6 +292,8 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
         //#endif
 
         configureTestEndpoints?.Invoke(app);
+
+        TrackRateLimiters(app);
 
         return app;
     }
@@ -354,6 +357,7 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
         apiAppBuilder.Services.AddSharedProjectServices(apiAppBuilder.Configuration);
         Server.Api.Program.AddServerApiProjectServices(apiAppBuilder);
         apiAppBuilder.AddTestApiProjectServices();
+        apiAppBuilder.Services.Replace(ServiceDescriptor.Singleton<TimeProvider, TestTimeProvider>());
 
         configureTestServices?.Invoke(apiAppBuilder.Services);
         configureTestApiAppServices?.Invoke(apiAppBuilder.Services);
@@ -363,6 +367,8 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
         InitializeDatabase(app);
 
         Server.Api.Program.ConfigureMiddlewares(app);
+
+        TrackRateLimiters(app);
 
         return app;
     }
@@ -595,6 +601,8 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
         */
         //#endif
         //#endif
+
+        await ReleaseLeftovers();
     }
 
     private static async Task StopAndDispose(WebApplication? app)
