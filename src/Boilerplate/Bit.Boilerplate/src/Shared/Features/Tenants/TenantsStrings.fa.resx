@@ -173,7 +173,7 @@
     <value>{0} باید یک نام ساب دامین معتبر شامل حروف کوچک، اعداد و خط تیره باشد (مثلا my-business).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>نام شرکت را وارد کنید</value>
+    <value>نشانی وب آن هم هست، مثلا my-company</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
     <value>عنوان شرکت را وارد کنید</value>
@@ -224,7 +224,7 @@
     <value>نام شرکت زیردامنه‌ای از دامنهٔ خودتان می‌سازد که کنترلش دست شماست. ولی کنترل دامنهٔ اختصاصی دست مشتری شماست، و لینک‌های ورود و بازنشانی رمز عبور که اپ شما برای کاربران ایمیل می‌کند، روی همان دامنه باز می‌شوند. پس در پروژهٔ خودتان محدودش کنید، مثلاً فقط برای مشتریان پلن پولی. این پروژه تصمیمش را به شما سپرده است، چون به کسب‌وکار شما بستگی دارد.</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} شما را برای پیوستن به {1} دعوت کرده است. {2} را باز کنید و وارد شوید تا در آن شرکت باشید.</value>
+    <value>{0} شما را برای پیوستن به {1} دعوت کرده است. {2} را باز کنید و وارد شوید، بعد «پذیرفتن» را بزنید.</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>تغییر</value>
@@ -300,6 +300,9 @@
   </data>
   <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
     <value>این صفحه داده‌های یک شرکت را نشان می‌دهد. مال خودتان را انتخاب کنید تا همین‌جا باز شود.</value>
+  </data>
+  <data name="NoTenantMessage" xml:space="preserve">
+    <value>همین‌جا یکی بسازید، یا از شرکتتان بخواهید شما را دعوت کند.</value>
   </data>
   <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
     <value>این صفحه داده‌های یک شرکت را نشان می‌دهد. یک شرکت بسازید یا بخواهید شما را دعوت کنند، بعد برگردید.</value>

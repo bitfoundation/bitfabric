@@ -164,7 +164,7 @@
     <value>{0} must consist of lowercase letters, digits and hyphens (e.g. my-team).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>Enter team name</value>
+    <value>e.g. my-team</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
     <value>Enter team title</value>
@@ -185,7 +185,7 @@
     <value>Use the default color</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} has invited you to join {1}. Open {2} and sign in to be in that team.</value>
+    <value>{0} has invited you to join {1}. Open {2} and sign in, then press Accept.</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>Switch</value>

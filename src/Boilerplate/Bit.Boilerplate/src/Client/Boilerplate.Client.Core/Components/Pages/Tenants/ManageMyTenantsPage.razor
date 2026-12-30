@@ -67,7 +67,7 @@
 
             <BitBasicList Items="tenants" FullWidth FitHeight Style="overflow:visible">
                 <EmptyTemplate>
-                    <BitEmptyState IconName="@BitIconName.Org" Description="@Localizer[nameof(AppStrings.SelectTenantMessage)]" Styles="@(new() { Title = "display:none" })" />
+                    <BitEmptyState IconName="@BitIconName.Org" Title="@Localizer[nameof(AppStrings.NotAuthorizedNoTenantTitle)]" Description="@Localizer[nameof(AppStrings.NoTenantMessage)]" />
                 </EmptyTemplate>
                 <RowTemplate Context="tenant">
                     <BitCard role="listitem" FullWidth Class="tenant-card" @key="tenant.Id">

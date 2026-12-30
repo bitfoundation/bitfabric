@@ -164,7 +164,7 @@
     <value>{0} 必须由小写字母、数字和连字符组成（例如 my-team）。</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>输入团队名称</value>
+    <value>例如 my-team</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
     <value>输入团队标题</value>
@@ -185,7 +185,7 @@
     <value>使用默认颜色</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} 邀请您加入 {1}。打开 {2} 并登录即可加入该团队。</value>
+    <value>{0} 邀请您加入 {1}。打开 {2} 并登录，然后点按“接受”。</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>切换</value>

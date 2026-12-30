@@ -623,8 +623,8 @@
   <data name="NoUserSelectedMessage" xml:space="preserve">
     <value>कृपया पहले एक उपयोगकर्ता चुनें</value>
   </data>
-  <data name="YouAreNotAuthorized" xml:space="preserve">
-    <value>आप अधिकृत नहीं हैं</value>
+  <data name="NotAuthorizedSignedOutTitle" xml:space="preserve">
+    <value>आपने साइन इन नहीं किया है</value>
   </data>
   <data name="ImageTooSmall" xml:space="preserve">
     <value>छवि बहुत छोटी है। न्यूनतम आवश्यक आयाम {0}x{1} हैं, लेकिन वर्तमान आयाम {2}x{3} हैं।</value>

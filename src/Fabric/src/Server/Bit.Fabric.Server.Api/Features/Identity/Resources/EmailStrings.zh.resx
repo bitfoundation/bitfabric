@@ -287,13 +287,13 @@
     <value>加入 bit Fabric 上的 {0}</value>
   </data>
   <data name="TeamInvitationPreheader" xml:space="preserve">
-    <value>打开邀请并登录即可加入。</value>
+    <value>打开邀请并登录，然后点按“接受”。</value>
   </data>
   <data name="TeamInvitationBody" xml:space="preserve">
-    <value>{0} 邀请您加入 {1} 团队。打开邀请并登录即可加入。</value>
+    <value>{0} 邀请您加入 {1} 团队。打开邀请并登录，然后点按“接受”。</value>
   </data>
   <data name="TeamInvitationButton" xml:space="preserve">
-    <value>加入团队</value>
+    <value>打开邀请</value>
   </data>
   <data name="TeamInvitationWhy" xml:space="preserve">
     <value>您收到此邮件，是因为 {0} 输入了您的电子邮件地址。如果您不认识对方，可以忽略此邮件。</value>

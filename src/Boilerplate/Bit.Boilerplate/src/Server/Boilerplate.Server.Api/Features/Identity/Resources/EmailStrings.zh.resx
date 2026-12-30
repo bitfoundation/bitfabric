@@ -287,13 +287,13 @@
     <value>加入 Boilerplate 上的 {0}</value>
   </data>
   <data name="TenantInvitationPreheader" xml:space="preserve">
-    <value>打开邀请并登录即可加入。</value>
+    <value>打开邀请并登录，然后点按“接受”。</value>
   </data>
   <data name="TenantInvitationBody" xml:space="preserve">
-    <value>{0} 邀请您加入 {1}。打开邀请并登录即可加入。</value>
+    <value>{0} 邀请您加入 {1}。打开邀请并登录，然后点按“接受”。</value>
   </data>
   <data name="TenantInvitationButton" xml:space="preserve">
-    <value>接受邀请</value>
+    <value>打开邀请</value>
   </data>
   <data name="TenantInvitationWhy" xml:space="preserve">
     <value>您收到此邮件，是因为 {0} 输入了您的邮箱地址。如果您不认识对方，可以忽略此邮件。</value>

@@ -164,7 +164,7 @@
     <value>{0} moet bestaan uit kleine letters, cijfers en koppeltekens (bijv. my-team).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>Voer de teamnaam in</value>
+    <value>bijv. my-team</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
     <value>Voer de teamtitel in</value>
@@ -185,7 +185,7 @@
     <value>Standaardkleur gebruiken</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} heeft je uitgenodigd om deel te nemen aan {1}. Open {2} en meld je aan om in dat team te zijn.</value>
+    <value>{0} heeft je uitgenodigd om deel te nemen aan {1}. Open {2} en meld je aan, en tik dan op Accepteren.</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>Wisselen</value>

@@ -173,7 +173,7 @@
     <value>{0} 必须是由小写字母、数字和连字符组成的有效子域名（例如 my-business）。</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>输入公司名称</value>
+    <value>也是其网址，例如 my-company</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
     <value>输入公司标题</value>
@@ -224,7 +224,7 @@
     <value>公司的名称会生成您自己域名下的子域名，由您掌控。自定义域名则由您的客户掌控，您的应用通过邮件发给用户的登录链接和密码重置链接都会在该域名上打开。因此请在您的项目中加以限制，例如仅限付费方案的客户使用。此项目将这一决定留给您，因为它取决于您的业务。</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} 邀请您加入 {1}。打开 {2} 并登录即可进入该公司。</value>
+    <value>{0} 邀请您加入 {1}。打开 {2} 并登录，然后点按“接受”。</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>切换</value>
@@ -300,6 +300,9 @@
   </data>
   <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
     <value>此页面显示某家公司的数据。选择你的公司，它会直接在这里打开。</value>
+  </data>
+  <data name="NoTenantMessage" xml:space="preserve">
+    <value>在这里创建一家，或请你的公司邀请你。</value>
   </data>
   <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
     <value>此页面显示某家公司的数据。请创建公司，或请你的公司邀请你，然后再回来。</value>

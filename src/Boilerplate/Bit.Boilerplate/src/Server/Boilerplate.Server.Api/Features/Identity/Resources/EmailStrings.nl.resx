@@ -287,13 +287,13 @@
     <value>Word lid van {0} op Boilerplate</value>
   </data>
   <data name="TenantInvitationPreheader" xml:space="preserve">
-    <value>Open de uitnodiging en meld je aan om lid te worden.</value>
+    <value>Open de uitnodiging en meld je aan, en tik dan op Accepteren.</value>
   </data>
   <data name="TenantInvitationBody" xml:space="preserve">
-    <value>{0} heeft je uitgenodigd om lid te worden van {1}. Open de uitnodiging en meld je aan om lid te worden.</value>
+    <value>{0} heeft je uitgenodigd om lid te worden van {1}. Open de uitnodiging en meld je aan, en tik dan op Accepteren.</value>
   </data>
   <data name="TenantInvitationButton" xml:space="preserve">
-    <value>Uitnodiging accepteren</value>
+    <value>Uitnodiging openen</value>
   </data>
   <data name="TenantInvitationWhy" xml:space="preserve">
     <value>Je krijgt deze e-mail omdat {0} je e-mailadres heeft ingevoerd. Als je deze persoon niet kent, kun je deze e-mail negeren.</value>

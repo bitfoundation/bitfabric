@@ -173,7 +173,7 @@
     <value>{0} måste vara ett giltigt subdomännamn som består av små bokstäver, siffror och bindestreck (t.ex. my-business).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>Ange företagsnamn</value>
+    <value>Även webbadressen, t.ex. my-company</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
     <value>Ange företagstitel</value>
@@ -224,7 +224,7 @@
     <value>Ett företags namn ger en underdomän till din egen domän, som du själv styr. En egen domän styrs av din kund, och de länkar för inloggning och återställning av lösenord som din app mejlar till folk öppnas där. Begränsa det därför i ditt projekt, till exempel till kunder med din betalda plan. Det här projektet lämnar beslutet till dig, eftersom det beror på din verksamhet.</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} har bjudit in dig att gå med i {1}. Öppna {2} och logga in för att vara i det företaget.</value>
+    <value>{0} har bjudit in dig att gå med i {1}. Öppna {2} och logga in, och tryck sedan på Acceptera.</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>Byt</value>
@@ -300,6 +300,9 @@
   </data>
   <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
     <value>Sidan visar ett företags data. Välj ditt så öppnas den direkt.</value>
+  </data>
+  <data name="NoTenantMessage" xml:space="preserve">
+    <value>Skapa ett här, eller be ditt företag att bjuda in dig.</value>
   </data>
   <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
     <value>Sidan visar ett företags data. Skapa ett företag, eller be ditt att bjuda in dig, och kom sedan tillbaka.</value>

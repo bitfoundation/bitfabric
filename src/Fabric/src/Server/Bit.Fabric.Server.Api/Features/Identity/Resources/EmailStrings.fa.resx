@@ -287,13 +287,13 @@
     <value>به تیم {0} در bit Fabric بپیوندید</value>
   </data>
   <data name="TeamInvitationPreheader" xml:space="preserve">
-    <value>دعوت را باز کنید و برای پیوستن وارد شوید.</value>
+    <value>دعوت را باز کنید و وارد شوید، بعد «پذیرفتن» را بزنید.</value>
   </data>
   <data name="TeamInvitationBody" xml:space="preserve">
-    <value>{0} شما را به پیوستن به تیم {1} دعوت کرده است. دعوت را باز کنید و برای پیوستن وارد شوید.</value>
+    <value>{0} شما را به پیوستن به تیم {1} دعوت کرده است. دعوت را باز کنید و وارد شوید، بعد «پذیرفتن» را بزنید.</value>
   </data>
   <data name="TeamInvitationButton" xml:space="preserve">
-    <value>پیوستن به تیم</value>
+    <value>باز کردن دعوت</value>
   </data>
   <data name="TeamInvitationWhy" xml:space="preserve">
     <value>این ایمیل را دریافت کرده‌اید چون {0} آدرس ایمیل شما را وارد کرده است. اگر ایشان را نمی‌شناسید، می‌توانید این ایمیل را نادیده بگیرید.</value>

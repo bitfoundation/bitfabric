@@ -173,7 +173,7 @@
     <value>{0} skal være et gyldigt underdomænenavn, der består af små bogstaver, cifre og bindestreger (f.eks. my-business).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>Indtast virksomhedsnavn</value>
+    <value>Også webadressen, f.eks. my-company</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
     <value>Indtast virksomhedstitel</value>
@@ -224,7 +224,7 @@
     <value>En virksomheds navn giver et underdomæne til dit eget domæne, som du selv styrer. Et eget domæne styres af din kunde, og de links til login og nulstilling af adgangskode, som din app sender til folk på e-mail, åbner dér. Begræns det derfor i dit projekt, for eksempel til kunder på dit betalte abonnement. Dette projekt overlader beslutningen til dig, fordi den afhænger af din forretning.</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} har inviteret dig til at blive medlem af {1}. Åbn {2}, og log ind for at blive en del af virksomheden.</value>
+    <value>{0} har inviteret dig til at blive medlem af {1}. Åbn {2} og log ind, og tryk så på Acceptér.</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>Skift</value>
@@ -300,6 +300,9 @@
   </data>
   <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
     <value>Siden viser én virksomheds data. Vælg din, så åbner den lige her.</value>
+  </data>
+  <data name="NoTenantMessage" xml:space="preserve">
+    <value>Opret en her, eller bed din virksomhed om at invitere dig.</value>
   </data>
   <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
     <value>Siden viser én virksomheds data. Opret en virksomhed, eller bed din om at invitere dig, og kom så tilbage.</value>

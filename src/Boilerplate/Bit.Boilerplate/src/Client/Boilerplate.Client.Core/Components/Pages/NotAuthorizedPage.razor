@@ -8,7 +8,14 @@
 @*#endif*@
 @inherits AppPageBase
 
-<AppPageData Title="@Localizer[nameof(AppStrings.NotAuthorizedPageTitle)]" />
+<AuthorizeView>
+    <Authorized>
+        <AppPageData Title="@Localizer[nameof(AppStrings.NotAuthorizedPageTitle)]" />
+    </Authorized>
+    <NotAuthorized>
+        <AppPageData Title="@Localizer[nameof(AppStrings.SignIn)]" />
+    </NotAuthorized>
+</AuthorizeView>
 
 @if (isUpdatingAuthState)
 {
@@ -37,7 +44,10 @@ else
                         }
 
                         <BitText Typography="BitTypography.H5" Element="h2" Align="BitTextAlign.Center">@NeedTitle</BitText>
-                        <BitText Typography="BitTypography.Body1" Color="BitColor.SecondaryForeground" Align="BitTextAlign.Center">@NeedMessage</BitText>
+                        @if (NeedMessage is not null)
+                        {
+                            <BitText Typography="BitTypography.Body1" Color="BitColor.SecondaryForeground" Align="BitTextAlign.Center">@NeedMessage</BitText>
+                        }
                     </div>
 
                     @switch (need)
@@ -104,20 +114,19 @@ else
         </Authorized>
         <NotAuthorized>
             <section>
-                <BitStack Alignment="BitAlignment.Center">
-                    <BitImage Alt="" Src="_content/Boilerplate.Client.Core/images/401.svg" Width="100%" Style="max-width:240px" />
-                    <BitText Typography="BitTypography.H5" Element="h2" Align="BitTextAlign.Center">
-                        @Localizer[nameof(AppStrings.YouAreNotAuthorized)]
-                    </BitText>
-                    <BitText Typography="BitTypography.Body1" Align="BitTextAlign.Center" Gutter>
-                        @Localizer[nameof(AppStrings.NotAuthorizedSignInMessage)]
-                    </BitText>
-                    <BitButton AutoLoading
+                <div class="panel">
+                    <div class="intro">
+                        <div class="badge"><BitIcon IconName="@BitIconName.Signin" FontSize="1.5rem" Color="BitColor.Primary" /></div>
+                        <BitText Typography="BitTypography.H5" Element="h2" Align="BitTextAlign.Center">@Localizer[nameof(AppStrings.NotAuthorizedSignedOutTitle)]</BitText>
+                        <BitText Typography="BitTypography.Body1" Color="BitColor.SecondaryForeground" Align="BitTextAlign.Center">@Localizer[nameof(AppStrings.NotAuthorizedSignInMessage)]</BitText>
+                    </div>
+
+                    <BitButton AutoLoading FullWidth
                                OnClick="WrapHandled(SignIn)"
                                IconName="@BitIconName.Signin">
                         @Localizer[nameof(AppStrings.SignIn)]
                     </BitButton>
-                </BitStack>
+                </div>
             </section>
             <!-- Alternatively, you can redirect the user to the sign-in page. -->
             @* <RedirectToSignIn ReturnUrl="@GetSafeReturnUrl()" /> *@

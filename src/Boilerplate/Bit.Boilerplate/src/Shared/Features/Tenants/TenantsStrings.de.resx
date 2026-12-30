@@ -173,7 +173,7 @@
     <value>{0} muss ein gültiger Subdomain-Name sein, der aus Kleinbuchstaben, Ziffern und Bindestrichen besteht (z. B. my-business).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>Unternehmensnamen eingeben</value>
+    <value>Auch die Webadresse, z. B. my-company</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
     <value>Unternehmenstitel eingeben</value>
@@ -224,7 +224,7 @@
     <value>Der Name eines Unternehmens ergibt eine Subdomain Ihrer eigenen Domain, die in Ihrer Hand bleibt. Eine eigene Domain liegt in der Hand Ihres Kunden, und die Links zum Anmelden und zum Zurücksetzen des Passworts, die Ihre App per E-Mail verschickt, öffnen sich dort. Begrenzen Sie das deshalb in Ihrem Projekt, zum Beispiel auf Kunden mit Ihrem kostenpflichtigen Tarif. Dieses Projekt überlässt Ihnen die Entscheidung, weil sie von Ihrem Geschäft abhängt.</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} hat Sie eingeladen, {1} beizutreten. Öffnen Sie {2} und melden Sie sich an, um in diesem Unternehmen zu sein.</value>
+    <value>{0} hat Sie eingeladen, {1} beizutreten. Öffnen Sie {2} und melden Sie sich an, dann tippen Sie auf „Annehmen“.</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>Wechseln</value>
@@ -300,6 +300,9 @@
   </data>
   <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
     <value>Diese Seite zeigt die Daten eines Unternehmens. Wählen Sie Ihres aus, und sie öffnet sich gleich hier.</value>
+  </data>
+  <data name="NoTenantMessage" xml:space="preserve">
+    <value>Erstellen Sie hier eines, oder lassen Sie sich von Ihrem Unternehmen einladen.</value>
   </data>
   <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
     <value>Diese Seite zeigt die Daten eines Unternehmens. Erstellen Sie ein Unternehmen oder lassen Sie sich von Ihrem einladen, und kommen Sie dann zurück.</value>

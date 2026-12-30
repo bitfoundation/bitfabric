@@ -7,7 +7,7 @@ public class SignInStateUITests : AppViewPageTest
 {
     private ILocator State(string name) => SignInTools.GetByRole(AriaRole.Button, new() { Name = name, Exact = true });
 
-    private ILocator NotAuthorized => View().GetByRole(AriaRole.Heading, new() { Name = AppStrings.YouAreNotAuthorized, Exact = true });
+    private ILocator NotAuthorized => View().GetByRole(AriaRole.Heading, new() { Name = AppStrings.NotAuthorizedSignedOutTitle, Exact = true });
 
     private async Task PressState(string name)
     {

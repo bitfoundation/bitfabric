@@ -182,7 +182,7 @@ public class AccountSectionUITests : SettingsPageTest
         await Press(ButtonIn(Panel(AppStrings.Delete), AppStrings.DeleteAccount));
         await Press(DeleteDialog.GetByRole(AriaRole.Button, new() { Name = AppStrings.Delete, Exact = true }));
 
-        await Expect(View().GetByText(AppStrings.YouAreNotAuthorized)).ToBeVisibleAsync();
+        await Expect(View().GetByText(AppStrings.NotAuthorizedSignedOutTitle)).ToBeVisibleAsync();
         await Expect(AccountButton(AppStrings.AccountMenuTitle)).ToBeVisibleAsync();
         await Expect(Page).ToHaveURLAsync(new Regex(@"\?auth=signedout(&|$)"));
     }

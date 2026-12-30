@@ -287,13 +287,13 @@
     <value>Boilerplate पर {0} से जुड़ें</value>
   </data>
   <data name="TenantInvitationPreheader" xml:space="preserve">
-    <value>आमंत्रण खोलें और जुड़ने के लिए साइन इन करें।</value>
+    <value>आमंत्रण खोलें और साइन इन करें, फिर "स्वीकार करें" दबाएँ।</value>
   </data>
   <data name="TenantInvitationBody" xml:space="preserve">
-    <value>{0} ने आपको {1} से जुड़ने के लिए आमंत्रित किया है। आमंत्रण खोलें और जुड़ने के लिए साइन इन करें।</value>
+    <value>{0} ने आपको {1} से जुड़ने के लिए आमंत्रित किया है। आमंत्रण खोलें और साइन इन करें, फिर "स्वीकार करें" दबाएँ।</value>
   </data>
   <data name="TenantInvitationButton" xml:space="preserve">
-    <value>आमंत्रण स्वीकार करें</value>
+    <value>आमंत्रण खोलें</value>
   </data>
   <data name="TenantInvitationWhy" xml:space="preserve">
     <value>आपको यह ईमेल इसलिए मिला है क्योंकि {0} ने आपका ईमेल पता दर्ज किया है। अगर आप उन्हें नहीं जानते, तो आप इस ईमेल को अनदेखा कर सकते हैं।</value>

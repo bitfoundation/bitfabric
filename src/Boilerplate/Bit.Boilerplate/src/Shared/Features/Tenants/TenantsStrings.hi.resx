@@ -173,7 +173,7 @@
     <value>{0} एक मान्य सब-डोमेन नाम होना चाहिए जिसमें छोटे अक्षर, अंक और हाइफ़न हों (जैसे my-business)।</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>कंपनी का नाम दर्ज करें</value>
+    <value>यही उसका वेब पता भी है, जैसे my-company</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
     <value>कंपनी का शीर्षक दर्ज करें</value>
@@ -224,7 +224,7 @@
     <value>कंपनी का नाम आपके अपने डोमेन का सब-डोमेन बनाता है, जो आपके नियंत्रण में रहता है। कस्टम डोमेन आपके ग्राहक के नियंत्रण में होता है, और साइन इन तथा पासवर्ड रीसेट के जो लिंक आपका ऐप लोगों को ईमेल करता है, वे वहीं खुलते हैं। इसलिए अपने प्रोजेक्ट में इसे सीमित करें, जैसे केवल आपके सशुल्क प्लान के ग्राहकों के लिए। यह प्रोजेक्ट यह निर्णय आप पर छोड़ता है, क्योंकि यह आपके व्यवसाय पर निर्भर है।</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} ने आपको {1} में शामिल होने के लिए आमंत्रित किया है। {2} खोलें और उस कंपनी में रहने के लिए साइन इन करें।</value>
+    <value>{0} ने आपको {1} में शामिल होने के लिए आमंत्रित किया है। {2} खोलें और साइन इन करें, फिर "स्वीकार करें" दबाएँ।</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>बदलें</value>
@@ -300,6 +300,9 @@
   </data>
   <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
     <value>यह पेज एक कंपनी का डेटा दिखाता है। अपनी चुनें और यह यहीं खुल जाएगा।</value>
+  </data>
+  <data name="NoTenantMessage" xml:space="preserve">
+    <value>यहीं एक बनाएँ, या अपनी कंपनी से आमंत्रण माँगें।</value>
   </data>
   <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
     <value>यह पेज एक कंपनी का डेटा दिखाता है। एक कंपनी बनाएँ, या अपनी कंपनी से आमंत्रण माँगें, फिर वापस आएँ।</value>

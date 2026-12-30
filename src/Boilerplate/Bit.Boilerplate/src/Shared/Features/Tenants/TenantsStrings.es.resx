@@ -173,7 +173,7 @@
     <value>{0} debe ser un nombre de subdominio válido compuesto por letras minúsculas, dígitos y guiones (p. ej. my-business).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>Introduce el nombre de la empresa</value>
+    <value>También su dirección web, p. ej. my-company</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
     <value>Introduce el título de la empresa</value>
@@ -224,7 +224,7 @@
     <value>El nombre de una empresa crea un subdominio de tu propio dominio, que sigue en tus manos. Un dominio personalizado lo controla tu cliente, y los enlaces para iniciar sesión y restablecer la contraseña que tu app envía por correo se abren en él. Por eso, limítalo en tu proyecto, por ejemplo a los clientes de tu plan de pago. Este proyecto te deja esa decisión, porque depende de tu negocio.</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} te ha invitado a unirte a {1}. Abre {2} e inicia sesión para estar en esa empresa.</value>
+    <value>{0} te ha invitado a unirte a {1}. Abre {2} e inicia sesión, y luego pulsa «Aceptar».</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>Cambiar</value>
@@ -300,6 +300,9 @@
   </data>
   <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
     <value>Esta página muestra los datos de una empresa. Elige la tuya y se abrirá aquí mismo.</value>
+  </data>
+  <data name="NoTenantMessage" xml:space="preserve">
+    <value>Crea una aquí, o pide a tu empresa que te invite.</value>
   </data>
   <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
     <value>Esta página muestra los datos de una empresa. Crea una, o pide a la tuya que te invite, y vuelve después.</value>

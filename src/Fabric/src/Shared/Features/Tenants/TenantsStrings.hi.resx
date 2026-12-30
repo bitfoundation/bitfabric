@@ -164,7 +164,7 @@
     <value>{0} में केवल छोटे अक्षर, अंक और हाइफ़न होने चाहिए (जैसे my-team)।</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>टीम का नाम दर्ज करें</value>
+    <value>जैसे my-team</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
     <value>टीम का शीर्षक दर्ज करें</value>
@@ -185,7 +185,7 @@
     <value>डिफ़ॉल्ट रंग का उपयोग करें</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} ने आपको {1} में शामिल होने के लिए आमंत्रित किया है। उस टीम में रहने के लिए {2} खोलें और साइन इन करें।</value>
+    <value>{0} ने आपको {1} में शामिल होने के लिए आमंत्रित किया है। {2} खोलें और साइन इन करें, फिर "स्वीकार करें" दबाएँ।</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>बदलें</value>

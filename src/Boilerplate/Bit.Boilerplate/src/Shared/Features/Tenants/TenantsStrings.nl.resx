@@ -173,7 +173,7 @@
     <value>{0} moet een geldige subdomeinnaam zijn die bestaat uit kleine letters, cijfers en koppeltekens (bijv. my-business).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>Voer de bedrijfsnaam in</value>
+    <value>Ook het webadres, bijv. my-company</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
     <value>Voer de bedrijfstitel in</value>
@@ -224,7 +224,7 @@
     <value>De naam van een bedrijf geeft een subdomein van je eigen domein, dat in jouw handen blijft. Een eigen domein is in handen van je klant, en de links om aan te melden en het wachtwoord opnieuw in te stellen die je app mailt, openen daar. Beperk het daarom in je project, bijvoorbeeld tot klanten met je betaalde abonnement. Dit project laat die beslissing aan jou over, omdat ze afhangt van hoe je verkoopt.</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} heeft je uitgenodigd om deel te nemen aan {1}. Open {2} en meld je aan om in dat bedrijf te zijn.</value>
+    <value>{0} heeft je uitgenodigd om deel te nemen aan {1}. Open {2} en meld je aan, en tik dan op Accepteren.</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>Wisselen</value>
@@ -300,6 +300,9 @@
   </data>
   <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
     <value>Deze pagina toont de gegevens van één bedrijf. Kies het jouwe en ze opent hier meteen.</value>
+  </data>
+  <data name="NoTenantMessage" xml:space="preserve">
+    <value>Maak er hier een aan, of vraag je bedrijf om je uit te nodigen.</value>
   </data>
   <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
     <value>Deze pagina toont de gegevens van één bedrijf. Maak een bedrijf aan of vraag het jouwe om je uit te nodigen, en kom dan terug.</value>

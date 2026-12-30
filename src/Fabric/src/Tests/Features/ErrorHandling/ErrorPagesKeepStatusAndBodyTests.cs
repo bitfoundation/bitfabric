@@ -30,7 +30,7 @@ public class ErrorPagesKeepStatusAndBodyTests : AppPageTest
 
             var landedOn = notAuthorized.RequestMessage!.RequestUri!;
             Assert.AreEqual(PageUrls.NotAuthorized, PathWithoutCulture(landedOn));
-            Assert.Contains($"<title>{AppStrings.NotAuthorizedPageTitle}</title>", WebUtility.HtmlDecode(await notAuthorized.Content.ReadAsStringAsync(TestContext.CancellationToken)), "The 401 carries no page.");
+            Assert.Contains($"<title>{AppStrings.SignIn}</title>", WebUtility.HtmlDecode(await notAuthorized.Content.ReadAsStringAsync(TestContext.CancellationToken)), "The 401 carries no page.");
 
             var query = System.Web.HttpUtility.ParseQueryString(landedOn.Query);
             Assert.AreEqual(PageUrls.Settings, PathWithoutCulture(new Uri(server.WebAppAddress, query["return-url"])), "Signing in from there doesn't come back to the page asked for.");
@@ -67,7 +67,7 @@ public class ErrorPagesKeepStatusAndBodyTests : AppPageTest
         await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Settings).ToString());
 
         // The page decides between "sign in" and "not allowed" only once its token refresh has run in the browser.
-        await Expect(Page.GetByText(AppStrings.YouAreNotAuthorized, new() { Exact = true })).ToBeVisibleAsync();
+        await Expect(Page.GetByText(AppStrings.NotAuthorizedSignedOutTitle, new() { Exact = true })).ToBeVisibleAsync();
         await Expect(Page.Locator("main section").GetByRole(AriaRole.Button, new() { Name = AppStrings.SignIn })).ToBeVisibleAsync();
     }
 

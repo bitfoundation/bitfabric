@@ -548,8 +548,8 @@
   <data name="NoUserSelectedMessage" xml:space="preserve">
     <value>Por favor selecciona un usuario primero</value>
   </data>
-  <data name="YouAreNotAuthorized" xml:space="preserve">
-    <value>No estás autorizado</value>
+  <data name="NotAuthorizedSignedOutTitle" xml:space="preserve">
+    <value>No has iniciado sesión</value>
   </data>
   <data name="ImageTooSmall" xml:space="preserve">
     <value>La imagen es demasiado pequeña. Las dimensiones mínimas requeridas son {0}x{1}, pero las dimensiones actuales son {2}x{3}.</value>
@@ -605,8 +605,8 @@
     <data name="TeamAccentColor" xml:space="preserve">
     <value>Color de acento</value>
   </data>
-    <data name="SelectTenantMessage" xml:space="preserve">
-    <value>Aún no has seleccionado ningún equipo. Cambia a uno de tus equipos o crea uno nuevo para comenzar.</value>
+    <data name="NoTenantMessage" xml:space="preserve">
+    <value>Crea uno aquí, o pide a tu equipo que te invite.</value>
   </data>
     <data name="PendingInvitation" xml:space="preserve">
     <value>Invitación pendiente</value>

@@ -287,13 +287,13 @@
     <value>Únete a {0} en Boilerplate</value>
   </data>
   <data name="TenantInvitationPreheader" xml:space="preserve">
-    <value>Abre la invitación e inicia sesión para unirte.</value>
+    <value>Abre la invitación e inicia sesión, y luego pulsa «Aceptar».</value>
   </data>
   <data name="TenantInvitationBody" xml:space="preserve">
-    <value>{0} te invitó a unirte a {1}. Abre la invitación e inicia sesión para unirte.</value>
+    <value>{0} te invitó a unirte a {1}. Abre la invitación e inicia sesión, y luego pulsa «Aceptar».</value>
   </data>
   <data name="TenantInvitationButton" xml:space="preserve">
-    <value>Aceptar la invitación</value>
+    <value>Abrir la invitación</value>
   </data>
   <data name="TenantInvitationWhy" xml:space="preserve">
     <value>Recibes este correo porque {0} ingresó tu dirección de correo. Si no conoces a esta persona, puedes ignorar este correo.</value>

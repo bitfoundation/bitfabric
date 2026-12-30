@@ -6,7 +6,7 @@ namespace Bit.Fabric.WorkbenchTests.Features.AppPages;
 [TestClass, TestCategory("UITest")]
 public class NotAuthorizedUITests : AppViewPageTest
 {
-    private ILocator Title => View().GetByRole(AriaRole.Heading, new() { Name = AppStrings.YouAreNotAuthorized, Exact = true });
+    private ILocator Title => View().GetByRole(AriaRole.Heading, new() { Name = AppStrings.NotAuthorizedSignedOutTitle, Exact = true });
 
     private ILocator SignIn => View().Locator(".body").GetByRole(AriaRole.Button, new() { Name = AppStrings.SignIn, Exact = true });
 

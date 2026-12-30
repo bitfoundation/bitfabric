@@ -164,7 +164,7 @@
     <value>{0} doit être composé de lettres minuscules, de chiffres et de tirets (par ex. my-team).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>Saisissez le nom de l’équipe</value>
+    <value>par ex. my-team</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
     <value>Saisissez le titre de l’équipe</value>
@@ -185,7 +185,7 @@
     <value>Utiliser la couleur par défaut</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} vous a invité à rejoindre {1}. Ouvrez {2} et connectez-vous pour faire partie de cette équipe.</value>
+    <value>{0} vous a invité à rejoindre {1}. Ouvrez {2} et connectez-vous, puis appuyez sur « Accepter ».</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>Changer</value>

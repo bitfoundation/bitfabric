@@ -287,13 +287,13 @@
     <value>bit Fabric पर {0} से जुड़ें</value>
   </data>
   <data name="TeamInvitationPreheader" xml:space="preserve">
-    <value>आमंत्रण खोलें और जुड़ने के लिए साइन इन करें।</value>
+    <value>आमंत्रण खोलें और साइन इन करें, फिर "स्वीकार करें" दबाएँ।</value>
   </data>
   <data name="TeamInvitationBody" xml:space="preserve">
-    <value>{0} ने आपको {1} टीम से जुड़ने के लिए आमंत्रित किया है। आमंत्रण खोलें और जुड़ने के लिए साइन इन करें।</value>
+    <value>{0} ने आपको {1} टीम से जुड़ने के लिए आमंत्रित किया है। आमंत्रण खोलें और साइन इन करें, फिर "स्वीकार करें" दबाएँ।</value>
   </data>
   <data name="TeamInvitationButton" xml:space="preserve">
-    <value>टीम से जुड़ें</value>
+    <value>आमंत्रण खोलें</value>
   </data>
   <data name="TeamInvitationWhy" xml:space="preserve">
     <value>आपको यह इसलिए मिला क्योंकि {0} ने आपका ईमेल पता डाला। अगर आप उन्हें नहीं जानते, तो आप इस ईमेल को अनदेखा कर सकते हैं।</value>

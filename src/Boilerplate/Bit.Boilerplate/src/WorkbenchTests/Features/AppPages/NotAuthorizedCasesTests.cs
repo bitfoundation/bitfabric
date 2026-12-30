@@ -82,8 +82,8 @@ public class NotAuthorizedCasesTests
     {
         await using var page = await CasePage.Open(NotAuthorizedHost.DisabledCase);
 
-        page.Shows(string.Format(CultureInfo.CurrentCulture, AppStrings.UserDisabledInTenant, "Leiden shop"));
-        page.DoesNotShow(AppStrings.PendingInvitations, AppStrings.YourTenants);
+        page.Shows(AppStrings.TenantAccessDisabled, string.Format(CultureInfo.CurrentCulture, AppStrings.UserDisabledInTenant, "Leiden shop"));
+        page.DoesNotShow(AppStrings.PendingInvitations, AppStrings.YourTenants, AppStrings.NotAuthorizedNoTenantTitle);
 
         Assert.HasCount(1, page.Links(AppStrings.ManageMyTenants));
     }
@@ -205,7 +205,7 @@ public class NotAuthorizedCasesTests
         {
             await using var page = await CasePage.Open(NotAuthorizedHost.SignedOutCase, new() { Auth = auth });
 
-            page.Shows(AppStrings.YouAreNotAuthorized, AppStrings.SignIn);
+            page.Shows(AppStrings.NotAuthorizedSignedOutTitle, AppStrings.SignIn);
             page.DoesNotShow(AppStrings.NotAuthorizedAccessTitle, AppStrings.SignInAsDifferentUser);
         }
     }

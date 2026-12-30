@@ -548,8 +548,8 @@
   <data name="NoUserSelectedMessage" xml:space="preserve">
     <value>Selecteer eerst een gebruiker</value>
   </data>
-  <data name="YouAreNotAuthorized" xml:space="preserve">
-    <value>Je bent niet geautoriseerd</value>
+  <data name="NotAuthorizedSignedOutTitle" xml:space="preserve">
+    <value>Je bent niet aangemeld</value>
   </data>
   <data name="ImageTooSmall" xml:space="preserve">
     <value>Afbeelding is te klein. Minimale vereiste afmetingen zijn {0}x{1}, maar de huidige afmetingen zijn {2}x{3}.</value>
@@ -605,8 +605,8 @@
     <data name="TeamAccentColor" xml:space="preserve">
     <value>Accentkleur</value>
   </data>
-    <data name="SelectTenantMessage" xml:space="preserve">
-    <value>Je hebt nog geen team geselecteerd. Wissel naar een van je teams of maak een nieuw team aan om te beginnen.</value>
+    <data name="NoTenantMessage" xml:space="preserve">
+    <value>Maak er hier een aan, of vraag je team om je uit te nodigen.</value>
   </data>
     <data name="PendingInvitation" xml:space="preserve">
     <value>Openstaande uitnodiging</value>

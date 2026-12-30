@@ -623,8 +623,8 @@
   <data name="NoUserSelectedMessage" xml:space="preserve">
     <value>Vælg først en bruger</value>
   </data>
-  <data name="YouAreNotAuthorized" xml:space="preserve">
-    <value>Du har ikke adgang</value>
+  <data name="NotAuthorizedSignedOutTitle" xml:space="preserve">
+    <value>Du er ikke logget ind</value>
   </data>
   <data name="ImageTooSmall" xml:space="preserve">
     <value>Billedet er for lille. De mindste tilladte dimensioner er {0}x{1}, men de aktuelle dimensioner er {2}x{3}.</value>

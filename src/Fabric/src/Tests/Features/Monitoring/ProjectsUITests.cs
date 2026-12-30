@@ -17,7 +17,7 @@ public partial class ProjectsUITests : AppPageTest
         {
             await Page.GotoAsync(new Uri(server.WebAppAddress, page).ToString());
 
-            await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = AppStrings.YouAreNotAuthorized })).ToBeVisibleAsync();
+            await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = AppStrings.NotAuthorizedSignedOutTitle })).ToBeVisibleAsync();
             await Expect(Page).ToHaveURLAsync(new Regex($"{Regex.Escape(page)}$"));
         }
     }

@@ -548,8 +548,8 @@
   <data name="NoUserSelectedMessage" xml:space="preserve">
     <value>Välj en användare först</value>
   </data>
-  <data name="YouAreNotAuthorized" xml:space="preserve">
-    <value>Du är inte behörig</value>
+  <data name="NotAuthorizedSignedOutTitle" xml:space="preserve">
+    <value>Du är inte inloggad</value>
   </data>
   <data name="ImageTooSmall" xml:space="preserve">
     <value>Bilden är för liten. Minsta tillåtna dimensioner är {0}x{1}, men nuvarande dimensioner är {2}x{3}.</value>
@@ -605,8 +605,8 @@
     <data name="TeamAccentColor" xml:space="preserve">
     <value>Accentfärg</value>
   </data>
-    <data name="SelectTenantMessage" xml:space="preserve">
-    <value>Du har inte valt något team ännu. Byt till ett av dina team eller skapa ett nytt för att komma igång.</value>
+    <data name="NoTenantMessage" xml:space="preserve">
+    <value>Skapa ett här, eller be ditt team att bjuda in dig.</value>
   </data>
     <data name="PendingInvitation" xml:space="preserve">
     <value>Väntande inbjudan</value>

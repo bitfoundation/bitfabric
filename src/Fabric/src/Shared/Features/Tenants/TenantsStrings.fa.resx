@@ -164,7 +164,7 @@
     <value>{0} باید از حروف کوچک، اعداد و خط تیره تشکیل شود (مثلا my-team).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>نام تیم را وارد کنید</value>
+    <value>مثلا my-team</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
     <value>عنوان تیم را وارد کنید</value>
@@ -185,7 +185,7 @@
     <value>استفاده از رنگ پیش‌فرض</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} شما را برای پیوستن به {1} دعوت کرده است. {2} را باز کنید و وارد شوید تا در آن تیم باشید.</value>
+    <value>{0} شما را برای پیوستن به {1} دعوت کرده است. {2} را باز کنید و وارد شوید، بعد «پذیرفتن» را بزنید.</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>تغییر</value>

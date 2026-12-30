@@ -287,13 +287,13 @@
     <value>Bliv medlem af {0} på Boilerplate</value>
   </data>
   <data name="TenantInvitationPreheader" xml:space="preserve">
-    <value>Åbn invitationen, og log ind for at blive medlem.</value>
+    <value>Åbn invitationen og log ind, og tryk så på Acceptér.</value>
   </data>
   <data name="TenantInvitationBody" xml:space="preserve">
-    <value>{0} har inviteret dig til at blive medlem af {1}. Åbn invitationen, og log ind for at blive medlem.</value>
+    <value>{0} har inviteret dig til at blive medlem af {1}. Åbn invitationen og log ind, og tryk så på Acceptér.</value>
   </data>
   <data name="TenantInvitationButton" xml:space="preserve">
-    <value>Accepter invitationen</value>
+    <value>Åbn invitationen</value>
   </data>
   <data name="TenantInvitationWhy" xml:space="preserve">
     <value>Du får denne e-mail, fordi {0} har indtastet din e-mailadresse. Hvis du ikke kender vedkommende, kan du ignorere denne e-mail.</value>

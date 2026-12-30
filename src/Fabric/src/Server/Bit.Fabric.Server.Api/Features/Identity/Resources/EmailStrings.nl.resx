@@ -287,13 +287,13 @@
     <value>Word lid van {0} op bit Fabric</value>
   </data>
   <data name="TeamInvitationPreheader" xml:space="preserve">
-    <value>Open de uitnodiging en meld je aan om lid te worden.</value>
+    <value>Open de uitnodiging en meld je aan, en tik dan op Accepteren.</value>
   </data>
   <data name="TeamInvitationBody" xml:space="preserve">
-    <value>{0} heeft je uitgenodigd om lid te worden van het team {1}. Open de uitnodiging en meld je aan om lid te worden.</value>
+    <value>{0} heeft je uitgenodigd om lid te worden van het team {1}. Open de uitnodiging en meld je aan, en tik dan op Accepteren.</value>
   </data>
   <data name="TeamInvitationButton" xml:space="preserve">
-    <value>Word lid van het team</value>
+    <value>Uitnodiging openen</value>
   </data>
   <data name="TeamInvitationWhy" xml:space="preserve">
     <value>Je krijgt dit omdat {0} je e-mailadres heeft ingevoerd. Als je die persoon niet kent, kun je deze e-mail negeren.</value>

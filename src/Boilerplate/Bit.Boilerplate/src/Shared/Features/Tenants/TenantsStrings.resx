@@ -173,7 +173,7 @@
     <value>{0} must be a valid sub domain name consisting of lowercase letters, digits and hyphens (e.g. my-business).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>Enter business name</value>
+    <value>Also its web address, e.g. my-company</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
     <value>Enter business title</value>
@@ -224,7 +224,7 @@
     <value>A business's name makes a sub-domain of your own domain, which stays in your hands. Your customer controls a custom domain, and the sign-in and password reset links your app emails to people open there. So limit it in your project, for example to customers on your paid plan. This project leaves that decision to you, because it depends on how you sell.</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} has invited you to join {1}. Open {2} and sign in to be in that business.</value>
+    <value>{0} has invited you to join {1}. Open {2} and sign in, then press Accept.</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>Switch</value>
@@ -300,6 +300,9 @@
   </data>
   <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
     <value>This page shows one business's data. Pick yours and it opens right here.</value>
+  </data>
+  <data name="NoTenantMessage" xml:space="preserve">
+    <value>Create one here, or ask your company to invite you.</value>
   </data>
   <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
     <value>This page shows one business's data. Create a business, or ask yours to invite you, then come back.</value>

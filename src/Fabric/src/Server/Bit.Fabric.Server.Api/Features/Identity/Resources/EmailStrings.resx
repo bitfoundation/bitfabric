@@ -287,13 +287,13 @@
     <value>Join {0} on bit Fabric</value>
   </data>
   <data name="TeamInvitationPreheader" xml:space="preserve">
-    <value>Open the invitation and sign in to join.</value>
+    <value>Open the invitation and sign in, then press Accept.</value>
   </data>
   <data name="TeamInvitationBody" xml:space="preserve">
-    <value>{0} invited you to join the {1} team. Open the invitation and sign in to join.</value>
+    <value>{0} invited you to join the {1} team. Open the invitation and sign in, then press Accept.</value>
   </data>
   <data name="TeamInvitationButton" xml:space="preserve">
-    <value>Join the team</value>
+    <value>Open the invitation</value>
   </data>
   <data name="TeamInvitationWhy" xml:space="preserve">
     <value>You got this because {0} entered your email address. If you don't know them, you can ignore this email.</value>
