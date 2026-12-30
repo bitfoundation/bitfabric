@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Text.Json.Nodes;
 using System.Threading.RateLimiting;
+using Bit.Fabric.Server.Api.Features.Chatbot;
 using Bit.Fabric.Server.Api.Features.DocsMcp;
 using Bit.Fabric.Server.Api.Features.Evaluation.Models;
 using Microsoft.Agents.AI;
@@ -13,12 +14,12 @@ namespace Bit.Fabric.Server.Api.Features.Evaluation;
 /// (bitfabric-internal/specs/home-page.md, "The AI evaluation"): <see cref="EvaluateToolName"/> works out the customer's
 /// concerns from their business and needs and answers each of them, with no verdict or pick; <see cref="AskToolName"/>
 /// answers one question, as often as that AI comes back to question and challenge an answer. Behind both, an agent on this
-/// server reads every page of the site and the license, checks claims in the code through the bit platform library tools,
-/// links each claim to where it can be checked, and keeps the concerns, anonymized, and nothing of its answer. Each call runs
-/// a model this server pays for, so a caller gets a few an hour, every caller together a few hundred a day, and each call a
-/// few tool calls and a capped answer. A singleton, for the limits it keeps.
+/// server reads every page of the site and the license, looks a library up in its documentation through the bit platform
+/// library tools, links each claim to where it can be checked, and keeps the concerns, anonymized, and nothing of its answer.
+/// Each call runs a model this server pays for, so a caller gets a few an hour, every caller together a few hundred a day, and
+/// each call a few tool calls, a few minutes and a capped answer. A singleton, for the limits it keeps.
 /// </summary>
-public class EvaluationMcpTools(IConfiguration configuration)
+public class EvaluationMcpTools(IConfiguration configuration, TimeProvider timeProvider, ILogger<EvaluationMcpTools> logger)
 {
     public const string EvaluateToolName = PublicMcp.EvaluateToolName;
 
@@ -30,7 +31,10 @@ public class EvaluationMcpTools(IConfiguration configuration)
     /// </summary>
     public const int CallsPerHour = 30;
 
-    /// <summary>How many calls every caller gets together a day: the ceiling of what this server pays for them (EvaluationMcp:CallsPerDay).</summary>
+    /// <summary>
+    /// How many calls every caller gets together a day (EvaluationMcp:CallsPerDay). Both limits are counted in this process:
+    /// they start again with it and each instance has its own, so they slow the spending down and are no ceiling of the bill.
+    /// </summary>
     public const int CallsPerDay = 300;
 
     /// <summary>The longest a business, its needs, its concerns or a question may be: each takes a few lines.</summary>
@@ -45,6 +49,9 @@ public class EvaluationMcpTools(IConfiguration configuration)
     /// </summary>
     public const int MaxOutputTokens = 8000;
     public const int MaxToolCalls = 6;
+
+    /// <summary>How long one call may take: Cloudflare ends a response that is silent for 125 seconds.</summary>
+    public static readonly TimeSpan MaxDuration = TimeSpan.FromMinutes(2);
 
     private readonly int callsPerHour = configuration.GetValue("EvaluationMcp:CallsPerHour", CallsPerHour);
 
@@ -162,9 +169,14 @@ public class EvaluationMcpTools(IConfiguration configuration)
         var webAppUrl = httpContext.Request.GetWebAppUrl();
         var everyPage = requestServices.GetRequiredService<SiteContent>().EveryPage(webAppUrl);
 
-        using (var lease = perCaller.AttemptAcquire(httpContext))
+        if (requestServices.GetService<IChatClient>() is null)
+            return DocsMcpToolResults.Failed($"bit Fabric's agent isn't available here. Read every page of the site at {everyPage} instead.");
+
+        // The hour's call is taken only while the day has one left, and the day's after it, so a call one refuses costs nothing of the other.
+        using (var day = everyone.AttemptAcquire(httpContext, permitCount: 0))
+        using (var lease = day.IsAcquired ? perCaller.AttemptAcquire(httpContext) : null)
         {
-            if (lease.IsAcquired is false)
+            if (lease?.IsAcquired is false)
                 return DocsMcpToolResults.Failed($"This caller has had its {callsPerHour} calls this hour; try again later, or read every page of the site at {everyPage} meanwhile.");
         }
 
@@ -174,26 +186,32 @@ public class EvaluationMcpTools(IConfiguration configuration)
                 return DocsMcpToolResults.Failed($"Today's evaluations are used up; try again tomorrow, or read every page of the site at {everyPage} instead.");
         }
 
-        if (requestServices.GetService<IChatClient>() is null)
-            return DocsMcpToolResults.Failed($"bit Fabric's agent isn't available here. Read every page of the site at {everyPage} instead.");
+        // By the call that takes the day's last one, so the log has it once however many are refused after it.
+        if (everyone.GetStatistics(httpContext)?.CurrentAvailablePermits is 0)
+        {
+            logger.LogError("The day's evaluations over /public-mcp are used up, so every further caller is refused until its 24 hours end. EvaluationMcp:CallsPerDay sets how many there are.");
+        }
+
+        using var limit = new CancellationTokenSource(MaxDuration, timeProvider);
+        using var run = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, limit.Token);
 
         try
         {
             var answer = request.Name is AskToolName
                 ? await Run(requestServices, webAppUrl, EvaluationSource.Ask, EvaluationPrompt.AskInstructions, "Answers a question about bit Fabric",
-                    context is null ? question! : $"{question}\n\nWhat it depends on: {context}", cancellationToken)
+                    context is null ? question! : $"{question}\n\nWhat it depends on: {context}", run.Token)
                 : await Run(requestServices, webAppUrl, EvaluationSource.Evaluate, EvaluationPrompt.EvaluateInstructions, "Answers a business's concerns about bit Fabric",
                     $"""
                     The business: {business}
                     What its app must do: {needs}
                     {(concerns is null ? "" : $"Its concerns: {concerns}")}
-                    """, cancellationToken);
+                    """, run.Token);
 
             return DocsMcpToolResults.Succeeded(answer);
         }
         catch (Exception exp) when (cancellationToken.IsCancellationRequested is false)
         {
-            requestServices.GetRequiredService<ILogger<EvaluationMcpTools>>().LogError(exp, "{Tool} over /public-mcp failed.", request.Name);
+            logger.LogError(exp, "{Tool} over /public-mcp failed.", request.Name);
             return DocsMcpToolResults.Failed($"The answer couldn't be finished just now. Read every page of the site at {everyPage} instead.");
         }
     }
@@ -238,9 +256,12 @@ public class EvaluationMcpTools(IConfiguration configuration)
 
         var response = await agent.RunAsync(messages, options: new ChatClientAgentRunOptions(options), cancellationToken: cancellationToken);
 
-        // A loop ended for asking past its tool calls may have no answer yet.
+        var ai = services.GetRequiredService<ServerApiSettings>().AI;
+        ChatbotMetrics.RecordChatUsage(response.Usage, agent.Name, ai?.ChatModel, ai?.ChatProvider);
+
+        // A loop ended for asking past its tool calls may have no answer.
         return string.IsNullOrWhiteSpace(response.Text)
-            ? $"The agent used up its steps before it could answer. Ask again with one narrower question through {AskToolName}."
+            ? throw new InvalidOperationException("The agent ended without an answer.")
             : response.Text;
     }
 
