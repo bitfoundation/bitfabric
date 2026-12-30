@@ -13,7 +13,7 @@ Who did what, and when. Every change to the app's data, and every sign-in and se
   Also creating, editing and deleting a tenant, inviting someone into it and taking a member out.
 <!--#endif-->
   - Acceptance: opening a page or a product writes no row, and neither does adding a to-do item.
-- **What is read through `/dev-mcp`** (`connected-apps.md`) is in the log before the answer goes out. A query or an aggregate: the table, the columns it returned or filtered by, and how many rows it read. A job's arguments: the job, or, for a list, one row with the ids of the jobs in it. A value that was read, or that a filter names, is never in the row.
+- **What is read through `/dev-mcp`** (`connected-apps.md`) is in the log before the answer goes out. A query or an aggregate: the table, the columns it returned or filtered by, and how many rows it read. Background jobs: the one job, or, for a list, one row with the ids of the jobs in it. A value that was read, or that a filter names, is never in the row.
   - Acceptance: a query for one user by email writes one row without that email. A refused query writes none.
 <!--#if (multitenant == true)-->
   - The rows belong to no tenant, whichever the reader is signed into: a tenant's admin doesn't see them.

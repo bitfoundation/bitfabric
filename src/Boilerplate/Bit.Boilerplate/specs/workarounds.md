@@ -92,3 +92,11 @@ Code that works around a defect in a library, a tool or the platform this app bu
 - **Workaround:** the project trims only in the Native AOT build, whose compiler doesn't have the defect: the Windows 7 build (`-p:PublishAot=false`) isn't trimmed, so it is bigger, and .NET's own assemblies keep their precompiled code and Microsoft's signatures.
 - **Upstream:** https://github.com/dotnet/runtime/issues/136766, with the fix in https://github.com/dotnet/runtime/pull/136767.
 - **Remove when:** an ILLink release has the fix; the Windows 7 build may then trim again (`PublishTrimmed` with `TrimMode` `partial`). To check, publish it with `-p:PublishTrimmed=true -p:TrimMode=partial`: the trimmer must finish in a few minutes.
+
+## The list of waiting jobs of a database storage holds other jobs
+
+- **Symptom:** where Hangfire keeps its jobs in a database (a project made without Redis, or `Hangfire:UseIsolatedStorage`), the list of enqueued jobs holds jobs that finished or are scheduled, and misses ones that wait, once a job was scheduled or retried. Their count is right.
+- **Cause:** `GetJobIdsExpression` in `EFCoreJobQueueMonitoringApi` of Hangfire.EntityFrameworkCore 0.9.0 returns the queue row's `Id` as the job's, and the two differ from the first job on that doesn't go straight into a queue.
+- **Workaround:** `DevMcpHangfireReader` (`src/Server/Boilerplate.Server.Api/Infrastructure/DevMcp`) leaves out the listed jobs that have no time of queueing, and the description of dev-mcp's `ListHangfireJobs` says that waiting ones can be missing. The Background jobs page shows the list as it comes.
+- **Upstream:** not reported yet.
+- **Remove when:** a release of the package returns `JobId` there. To check, remove the `Where` in `DevMcpHangfireReader`: `DevMcpAnswersReadAsMeantTests` must still pass.

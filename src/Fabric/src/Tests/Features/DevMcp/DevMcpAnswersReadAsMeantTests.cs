@@ -1,0 +1,67 @@
+using System.Text.Json.Nodes;
+using Bit.Fabric.Server.Api.Infrastructure.Services;
+using Bit.Fabric.Shared.Features.Identity.Dtos;
+using Hangfire;
+using ModelContextProtocol.Client;
+
+namespace Bit.Fabric.Tests.Features.DevMcp;
+
+/// <summary>What /dev-mcp answers an AI agent is short, and says what it means without the app's source code next to it.</summary>
+[TestClass]
+public class DevMcpAnswersReadAsMeantTests
+{
+    public TestContext TestContext { get; set; } = default!;
+
+    [TestMethod]
+    public async Task DevMcpAnswers_Should_BeShortAndReadAsMeant()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var (email, globalAdminGrant) = await DevMcpTestUtils.SignInAsGlobalAdmin(client, cancellationToken);
+        await using var _ = globalAdminGrant;
+
+        await using var mcp = await DevMcpTestUtils.Connect(server, await DevMcpTestUtils.AccessToken(client), "dev-mcp", cancellationToken);
+
+        // ---- An enum is its name, and a filter takes that name back ----
+        await client.GetController<IUserController>().Update(new() { FullName = "Maya", Gender = Gender.Female }, cancellationToken);
+
+        var user = await Call(mcp, "QueryEntity", new() { ["entity"] = "User", ["select"] = new[] { "FullName", "Gender" }, ["filter"] = $"Email == \"{email}\" && Gender == \"{nameof(Gender.Female)}\"" });
+        Assert.Contains($"\"{nameof(Gender.Female)}\"", user.ToJsonString(), "A number says nothing of what it stands for.");
+
+        // ---- The tables' names come without their columns, and one entity's description with them ----
+        var names = await DevMcpTestUtils.CallText(mcp, "GetDatabaseSchema", [], cancellationToken);
+        Assert.IsLessThan(8 * 1024, names.Length, "Looking up a table's name costs the whole model.");
+        Assert.DoesNotContain("\n", names, "Only an AI reads it, and pays for the line breaks and the spaces.");
+        Assert.Contains(entity => entity!["entity"]!.GetValue<string>() is "User" && entity["table"] is not null, JsonNode.Parse(names)!["entities"]!.AsArray());
+
+        // ---- A filter finds a part of a text, and only of a column that may be read ----
+        foreach (var filter in new[] { $"Email.Contains(\"{email[2..^2]}\")", $"it.Email.StartsWith(\"{email[..^2]}\")", $"Email.EndsWith(\"{email[2..]}\")" })
+        {
+            var found = await Call(mcp, "QueryEntity", new() { ["entity"] = "User", ["select"] = new[] { "Email" }, ["filter"] = filter });
+            Assert.IsNull(found["error"], $"{filter}: {found}");
+            Assert.AreEqual(1, found["count"]!.GetValue<int>(), $"{filter}: {found}");
+        }
+
+        foreach (var filter in new[] { "PasswordHash.Contains(\"A\")", "it.PasswordHash.StartsWith(\"A\")", "Email.Contains(PasswordHash)", "Email.ToLower() == \"a\"" })
+        {
+            Assert.IsNotNull((await Call(mcp, "QueryEntity", new() { ["entity"] = "User", ["select"] = new[] { "Email" }, ["filter"] = filter }))["error"], $"{filter} was run.");
+        }
+
+        // ---- A list of jobs leaves out what each of them carries, and one job shows it ----
+        var recipient = $"dev-mcp-{Guid.NewGuid():N}@example.com";
+        var hangfire = server.ApiApp.Services.GetRequiredService<IBackgroundJobClient>();
+        var jobId = hangfire.Schedule<EmailServiceJobsRunner>(runner => runner.SendEmailJob(recipient, "Maya", "Your sign-in code", "Your code is 482910", null!, default), TimeSpan.FromDays(1));
+
+        var listed = await Call(mcp, "ListHangfireJobs", new() { ["state"] = "any", ["argumentContains"] = recipient });
+        Assert.AreEqual(jobId, listed["jobs"]!.AsArray().Single()!["id"]!.GetValue<string>());
+        Assert.DoesNotContain("482910", listed.ToJsonString());
+        Assert.Contains("482910", (await Call(mcp, "GetHangfireJob", new() { ["jobId"] = jobId })).ToJsonString());
+    }
+
+    private async Task<JsonNode> Call(McpClient mcp, string tool, Dictionary<string, object?> arguments)
+        => JsonNode.Parse(await DevMcpTestUtils.CallText(mcp, tool, arguments, TestContext.CancellationToken))!;
+}

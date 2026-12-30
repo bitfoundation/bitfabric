@@ -54,8 +54,9 @@ For the app itself:
 - A flow that sends a code or a link (sign-up, a one-time code, a password reset) delivers it to the server of the
   `smtp` connection string in the server's `appsettings.Development.json`. Read it in that server's inbox.
 <!--#endif-->
-- On Test or Production, read a code sent to an inbox you can't open from its mail job, with dev-mcp's
-  `ListHangfireJobs` (`dev-mcp-test` or `dev-mcp-production`), rather than asking for it.
+- On Test or Production, read a code sent to an inbox you can't open from its mail job, with dev-mcp
+  (`dev-mcp-test` or `dev-mcp-production`), rather than asking for it: find the job by the address with
+  `ListHangfireJobs`, then read it with `GetHangfireJob`.
 
 ## 4. Use it like a user
 

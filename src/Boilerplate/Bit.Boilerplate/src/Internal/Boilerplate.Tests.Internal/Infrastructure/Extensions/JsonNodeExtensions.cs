@@ -1,7 +1,7 @@
 namespace System.Text.Json.Nodes;
 
 /// <summary>
-/// Reading one Hangfire job row of what <c>ListHangfireJobs</c> returned.
+/// Reading one Hangfire job of what <c>ListHangfireJobs</c>, its id, or <c>GetHangfireJob</c>, its arguments, returned.
 /// </summary>
 public static class JsonNodeExtensions
 {

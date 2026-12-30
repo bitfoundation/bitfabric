@@ -22,6 +22,7 @@ internal static class DevMcpHangfireReader
             "processing" => monitoring.ProcessingJobs(from, count).Select(pair => new HangfireJobRow(pair.Key, pair.Value.Job, HangfireText.Utc(pair.Value.StartedAt), null, "processing")),
             "deleted" => monitoring.DeletedJobs(from, count).Select(pair => new HangfireJobRow(pair.Key, pair.Value.Job, HangfireText.Utc(pair.Value.DeletedAt), null, "deleted")),
             "enqueued" => monitoring.EnqueuedJobs(string.IsNullOrWhiteSpace(queue) ? "default" : queue, from, count)
+                .Where(pair => pair.Value.EnqueuedAt is not null) // See specs/workarounds.md
                 .Select(pair => new HangfireJobRow(pair.Key, pair.Value.Job, HangfireText.Utc(pair.Value.EnqueuedAt), null, "enqueued")),
             _ => throw new InvalidOperationException("State must be succeeded, failed, scheduled, processing, enqueued, deleted or any.")
         };

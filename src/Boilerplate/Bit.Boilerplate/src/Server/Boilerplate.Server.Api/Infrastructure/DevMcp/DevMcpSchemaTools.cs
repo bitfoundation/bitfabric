@@ -10,7 +10,7 @@ public partial class DevMcpSchemaTools
     [AutoInject] private AppDbContext db = default!;
 
     [McpServerTool(Name = nameof(GetDatabaseSchema), Title = "Describe the database model", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
-    [Description("Describes the EF Core model this process is running, not information_schema. Includes entity CLR names, table and schema, properties (CLR and column types, nullability, keys), indexes, foreign keys, navigations and query filters. The queryFilters listed for an entity are what QueryEntity and AggregateEntity bypass, since they read with IgnoreQueryFilters - they tell you which column (TenantId, usually) the rows would otherwise have been narrowed by. hangfireStorage marks the entities backing Hangfire's own tables: they are queryable, but GetHangfireStats and ListHangfireJobs read them through Hangfire's monitoring API and stay correct on isolated storage. Optional entityName limits the result to one CLR type.")]
+    [Description("Describes the EF Core model this process is running, not information_schema. Without entityName it lists every entity's CLR name and table. With one it describes that entity: table and schema, properties (CLR and column types, nullability, keys), indexes, foreign keys, navigations and query filters. The queryFilters listed for an entity are what QueryEntity and AggregateEntity bypass, since they read with IgnoreQueryFilters - they tell you which column (TenantId, usually) the rows would otherwise have been narrowed by. hangfireStorage marks the entities backing Hangfire's own tables, which hold the jobs only when this database is Hangfire's storage and are empty otherwise: read jobs with GetHangfireStats, ListHangfireJobs and GetHangfireJob.")]
     // Synchronous because it reads the EF model rather than information_schema, so it opens no connection at all.
     public string GetDatabaseSchema(
         [Description("Optional CLR type name, e.g. User or Product")] string? entityName = null)
@@ -18,7 +18,7 @@ public partial class DevMcpSchemaTools
         var entities = db.Model.GetEntityTypes()
             .Where(entity => entity.ClrType is not null && entity.IsOwned() is false)
             .Where(entity => string.IsNullOrWhiteSpace(entityName) || string.Equals(entity.ClrType.Name, entityName, StringComparison.OrdinalIgnoreCase))
-            .Select(Describe)
+            .Select(entity => string.IsNullOrWhiteSpace(entityName) ? Summarize(entity) : Describe(entity))
             .ToArray();
 
         if (string.IsNullOrWhiteSpace(entityName) is false && entities.Length == 0)
@@ -66,6 +66,13 @@ public partial class DevMcpSchemaTools
             });
         }, cancellationToken);
     }
+
+    private static object Summarize(IEntityType entity) => new
+    {
+        Entity = entity.ClrType.Name,
+        Table = entity.GetTableName(),
+        HangfireStorage = DevMcpForbiddenColumns.IsHangfireStorage(entity) ? true : (bool?)null
+    };
 
     private static object Describe(IEntityType entity)
     {

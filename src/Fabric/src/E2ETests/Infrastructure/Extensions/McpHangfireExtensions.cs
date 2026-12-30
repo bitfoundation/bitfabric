@@ -23,7 +23,7 @@ public static class McpHangfireExtensions
         public async Task<JsonNode?> NewestHangfireJob(string argumentContains, CancellationToken cancellationToken)
         {
             var payload = await mcp.ListHangfireJobs(argumentContains, cancellationToken);
-            return payload?["jobs"]?.AsArray().FirstOrDefault();
+            return payload?["jobs"]?.AsArray().FirstOrDefault() is { } job ? await mcp.GetHangfireJob(job.JobId(), cancellationToken) : null;
         }
 
         /// <summary>
@@ -42,12 +42,18 @@ public static class McpHangfireExtensions
                 last = await mcp.ListHangfireJobs(argumentContains, cancellationToken);
                 var job = last?["jobs"]?.AsArray().FirstOrDefault(item => exceptJobIds.Contains(item.JobId()) is false);
                 if (job is not null)
-                    return job;
+                    return await mcp.GetHangfireJob(job.JobId(), cancellationToken);
 
                 await Task.Delay(250, cancellationToken);
             }
 
             throw new TimeoutException($"No new Hangfire job whose arguments contain '{argumentContains}'. Already seen: [{string.Join(", ", exceptJobIds)}]. Last payload: {last}");
+        }
+
+        /// <summary>One job with its arguments, which the list leaves out.</summary>
+        private async Task<JsonNode> GetHangfireJob(string jobId, CancellationToken cancellationToken)
+        {
+            return JsonNode.Parse(await mcp.CallText("GetHangfireJob", new Dictionary<string, object?> { ["jobId"] = jobId }, cancellationToken))!;
         }
 
         private async Task<JsonNode?> ListHangfireJobs(string argumentContains, CancellationToken cancellationToken)
