@@ -612,7 +612,7 @@
     <value>معلومات الجهاز</value>
   </data>
   <data name="Privileged" xml:space="preserve">
-    <value>مميز</value>
+    <value>وصول كامل</value>
   </data>
   <data name="RenewedOn" xml:space="preserve">
     <value>تم التجديد في</value>
@@ -835,6 +835,9 @@
     <data name="LockAccountTitle" xml:space="preserve">
     <value>قفل هذا الحساب</value>
   </data>
+    <data name="LockedWithPin" xml:space="preserve">
+      <value>مقفل برمز PIN</value>
+    </data>
     <data name="LockNeedsPin" xml:space="preserve">
     <value>قفل هذا الحساب لأول مرة يحتاج إلى رمز PIN. ستدخله للعودة إلى هذا الحساب على هذا الجهاز، ولا يغادر هذا الجهاز أبدًا.</value>
   </data>

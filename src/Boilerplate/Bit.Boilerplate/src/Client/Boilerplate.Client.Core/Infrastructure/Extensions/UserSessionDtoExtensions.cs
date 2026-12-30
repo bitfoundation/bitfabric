@@ -47,6 +47,14 @@ public static partial class UserSessionDtoExtensions
         }
         //#endif
 
+        /// <summary>What ends the session, with the device's or the application's name, as a list has many of them.</summary>
+        public string GetRevokeTitle(IStringLocalizer<AppStrings> localizer)
+        {
+            return session.IsAuthorizedApplication
+                ? $"{localizer[nameof(AppStrings.OAuthClientRevokeAccess)]}: {session.ApplicationName}"
+                : localizer[nameof(AppStrings.SignOutOfDevice), session.DeviceInfo ?? session.DisplayAddress ?? ""];
+        }
+
         /// <summary>What the authorized application may do, from the scopes it was granted.</summary>
         public IEnumerable<string> ScopeDescriptions(IStringLocalizer<AppStrings> localizer)
         {

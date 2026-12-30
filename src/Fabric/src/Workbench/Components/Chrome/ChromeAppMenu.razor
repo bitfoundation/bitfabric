@@ -106,7 +106,7 @@
                             @foreach (var account in Shell.OtherAccounts)
                             {
                                 <BitActionButton FullWidth Class="account-button" OnClick="async () => { chromeStore.OpenMenu(false); await Shell.SwitchAccount(account); }">
-                                    <BitPersona Size="BitPersonaSize.Size32"
+                                    <BitPersona Size="BitPersonaSize.Size40"
                                                 ImageUrl="@WorkbenchPhotos.Find(account.NameKey)"
                                                 PrimaryText="@Localizer[account.NameKey]"
                                                 SecondaryText="@account.Email"
@@ -215,8 +215,7 @@
 </section>
 
 @* Saying yes only changes the view's scenario, which the shell then shows as signed out *@
-<BitDialog Blocking
-           @bind-IsOpen="isSignOutConfirmOpen"
+<BitDialog @bind-IsOpen="isSignOutConfirmOpen"
            OnOk="SignOut"
            Title="@AppLocalizer[nameof(AppStrings.SignOut)]"
            OkText="@AppLocalizer[nameof(AppStrings.SignOut)]"

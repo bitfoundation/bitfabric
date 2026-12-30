@@ -6,8 +6,7 @@
     <NavigationLock OnBeforeInternalNavigation="HandleNavigation" />
 }
 
-<BitDialog Blocking
-           CloseOnBack="false"
+<BitDialog CloseOnBack="false"
            @bind-IsOpen="IsOpen"
            OnDismiss="CloseModal"
            OnOk="WrapHandled(SignOut)"

@@ -612,7 +612,7 @@
     <value>DeviceInfo</value>
   </data>
     <data name="Privileged" xml:space="preserve">
-    <value>Privileged</value>
+    <value>Full access</value>
   </data>
     <data name="RenewedOn" xml:space="preserve">
     <value>Renewed on</value>
@@ -835,6 +835,9 @@
     <data name="LockAccountTitle" xml:space="preserve">
     <value>Lock this account</value>
   </data>
+    <data name="LockedWithPin" xml:space="preserve">
+      <value>Locked with a PIN</value>
+    </data>
     <data name="LockNeedsPin" xml:space="preserve">
     <value>Locking this account for the first time needs a PIN. You will enter it to come back to this account on this device, and it never leaves this device.</value>
   </data>

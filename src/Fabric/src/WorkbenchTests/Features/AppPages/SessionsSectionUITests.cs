@@ -13,27 +13,40 @@ public class SessionsSectionUITests : SettingsPageTest
 
     private ILocator Applications => Sessions.GetByRole(AriaRole.List, new() { Name = AppStrings.OAuthSessionsTitle, Exact = true }).GetByRole(AriaRole.Listitem);
 
-    private ILocator RevokeAccess => Sessions.GetByRole(AriaRole.Button, new() { Name = AppStrings.OAuthClientRevokeAccess, Exact = true });
+    private static readonly string revokeAccessTitle = $"{AppStrings.OAuthClientRevokeAccess}: Claude";
 
-    private ILocator RevokeAccessDialog => View().GetByRole(AriaRole.Dialog, new() { Name = AppStrings.OAuthClientRevokeAccess, Exact = true });
+    private ILocator RevokeAccess => Sessions.GetByRole(AriaRole.Button, new() { Name = revokeAccessTitle, Exact = true });
+
+    private ILocator RevokeAccessDialog => View().GetByRole(AriaRole.Dialog, new() { Name = revokeAccessTitle, Exact = true });
+
+    private static string SignOutOf(string device) => string.Format(CultureInfo.CurrentCulture, AppStrings.SignOutOfDevice, device);
 
     /// <summary>The sample account's devices other than the current one, apart from the applications it authorized.</summary>
-    private static readonly (Guid Id, string Address)[] otherDevices = [.. SettingsSampleAccount.Sample(0, string.Empty, DateTimeOffset.UtcNow).Sessions
+    private static readonly (Guid Id, string Device)[] otherDevices = [.. SettingsSampleAccount.Sample(0, string.Empty, DateTimeOffset.UtcNow).Sessions
         .Where(session => session.Id != WorkbenchClaims.CurrentSessionId && session.OAuthClientId is null)
-        .Select(session => (session.Id, session.Address!))];
+        .Select(session => (session.Id, session.DeviceInfo!))];
 
     [TestMethod]
-    public async Task Revoking_Should_RemoveTheSessionAndStayAfterAReload()
+    public async Task Revoking_Should_AskAndRemoveTheSessionAndStayAfterAReload()
     {
         await OpenSection(AppStrings.SessionsTitle);
 
         await Expect(Sessions.GetByText(AppStrings.CurrentSession, new() { Exact = true })).ToBeVisibleAsync();
         await Expect(OtherSessions).ToHaveCountAsync(otherDevices.Length);
 
-        var (revokedId, revokedAddress) = otherDevices[0];
-        var revoked = OtherSessions.Filter(new() { HasText = revokedAddress });
+        var (revokedId, device) = otherDevices[0];
+        var revoked = OtherSessions.Filter(new() { HasText = device });
+        var revoke = revoked.GetByRole(AriaRole.Button, new() { Name = SignOutOf(device), Exact = true });
+        var dialog = View().GetByRole(AriaRole.Dialog, new() { Name = SignOutOf(device), Exact = true });
 
-        await Press(revoked.GetByRole(AriaRole.Button, new() { Name = AppStrings.RevokeSessionTitle, Exact = true }));
+        await Press(revoke);
+        await Press(dialog.GetByRole(AriaRole.Button, new() { Name = AppStrings.Cancel, Exact = true }));
+
+        await Expect(dialog).ToHaveCountAsync(0);
+        await Expect(OtherSessions).ToHaveCountAsync(otherDevices.Length);
+
+        await Press(revoke);
+        await Press(dialog.GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true }));
 
         await Expect(Snack(AppStrings.RemoveSessionSuccessMessage)).ToBeVisibleAsync();
         await Expect(revoked).ToHaveCountAsync(0);

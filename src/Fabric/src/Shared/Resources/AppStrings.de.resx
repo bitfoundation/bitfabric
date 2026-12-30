@@ -537,7 +537,7 @@
     <value>Geräteinfo</value>
   </data>
   <data name="Privileged" xml:space="preserve">
-    <value>Privilegiert</value>
+    <value>Voller Zugriff</value>
   </data>
   <data name="RenewedOn" xml:space="preserve">
     <value>Erneuert am</value>
@@ -887,6 +887,9 @@
     <data name="Lock" xml:space="preserve">
     <value>Sperren</value>
   </data>
+    <data name="LockedWithPin" xml:space="preserve">
+      <value>Mit PIN gesperrt</value>
+    </data>
     <data name="LockAccountTitle" xml:space="preserve">
     <value>Dieses Konto sperren</value>
   </data>

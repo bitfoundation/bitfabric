@@ -391,7 +391,7 @@
 
     // Each code cell is a Fluent input: its strokes and underline are drawn by .fluent2-input, so no ring.
     // Six boxes fill the identity pages' column.
-    --bit-OtpInput-gap: 0.8rem;
+    --bit-OtpInput-gap: min(0.8rem, 3.2vw); // Larger text would leave the fields no room.
     --bit-OtpInput-label-font-size: 0.875rem;
     --bit-OtpInput-border-color: var(--bit-clr-brd-sec);
     --bit-OtpInput-hover-border-color: var(--bit-clr-brd-sec-hover);

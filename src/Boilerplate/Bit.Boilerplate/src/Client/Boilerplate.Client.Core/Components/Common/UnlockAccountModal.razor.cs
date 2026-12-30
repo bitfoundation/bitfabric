@@ -14,6 +14,7 @@ public partial class UnlockAccountModal
     private bool isForgotten;
     private bool isUnlocking;
     private PinInput pinInput = default!;
+    private BitButton signInButton = default!;
 
 
     private bool CanUnlock => isUnlocking is false && pin?.Length == AccountPinCipher.PinLength;
@@ -42,6 +43,8 @@ public partial class UnlockAccountModal
         if (userSession is null)
         {
             isForgotten = true;
+            StateHasChanged();
+            await signInButton.FocusAsync(); // The PIN's boxes, which had the focus, are gone.
             return;
         }
 

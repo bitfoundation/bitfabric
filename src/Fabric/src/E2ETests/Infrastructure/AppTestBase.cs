@@ -235,7 +235,7 @@ public abstract class AppTestBase : AppPageTest
     {
         await ClickAppMenuItem(page, AppStrings.SignOut);
 
-        await page.GetByRole(AriaRole.Alertdialog, new() { Name = AppStrings.SignOut })
+        await page.GetByRole(AriaRole.Dialog, new() { Name = AppStrings.SignOut })
                   .GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true }).ClickAsync();
 
         await Assertions.Expect(AppShellPage.AccountMenuButton(page, AppStrings.AccountMenuTitle)).ToBeVisibleAsync();

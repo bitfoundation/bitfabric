@@ -537,7 +537,7 @@
     <value>डिवाइस जानकारी</value>
   </data>
   <data name="Privileged" xml:space="preserve">
-    <value>विशेषाधिकार प्राप्त</value>
+    <value>पूर्ण पहुँच</value>
   </data>
   <data name="RenewedOn" xml:space="preserve">
     <value>नवीनीकृत पर</value>
@@ -887,6 +887,9 @@
     <data name="Lock" xml:space="preserve">
     <value>लॉक करें</value>
   </data>
+    <data name="LockedWithPin" xml:space="preserve">
+      <value>PIN से लॉक किया गया</value>
+    </data>
     <data name="LockAccountTitle" xml:space="preserve">
     <value>इस खाते को लॉक करें</value>
   </data>

@@ -60,7 +60,7 @@ public class SettingsStatesUITests : SettingsPageTest
 
         await Expect(sessions.GetByText(AppStrings.CurrentSession, new() { Exact = true })).ToBeVisibleAsync();
         await Expect(sessions.GetByText(AppStrings.OtherSessions, new() { Exact = true })).ToHaveCountAsync(0);
-        await Expect(sessions.GetByRole(AriaRole.Button, new() { Name = AppStrings.RevokeSessionTitle, Exact = true })).ToHaveCountAsync(0);
+        await Expect(sessions.GetByRole(AriaRole.Listitem)).ToHaveCountAsync(0);
     }
 
     [TestMethod]

@@ -225,7 +225,7 @@ p {
     --bit-TextField-min-height: #{$bit-size-control-lg};
     --bit-PhoneInput-min-height: #{$bit-size-control-lg};
     // The code's six boxes end on the column's edge.
-    --bit-OtpInput-gap: 0.8rem;
+    --bit-OtpInput-gap: min(0.8rem, 3.2vw); // Larger text would leave the fields no room.
 
     form, .identity-column {
         width: 304px;

@@ -612,7 +612,7 @@
     <value>اطلاعات دستگاه</value>
   </data>
     <data name="Privileged" xml:space="preserve">
-    <value>دسترسی ممتاز</value>
+    <value>دسترسی کامل</value>
   </data>
     <data name="RenewedOn" xml:space="preserve">
     <value>بازسازی در</value>
@@ -835,6 +835,9 @@
     <data name="LockAccountTitle" xml:space="preserve">
     <value>قفل کردن این حساب</value>
   </data>
+    <data name="LockedWithPin" xml:space="preserve">
+      <value>قفل‌شده با PIN</value>
+    </data>
     <data name="LockNeedsPin" xml:space="preserve">
     <value>برای اولین بار قفل کردن این حساب به یک PIN نیاز دارد. برای برگشتن به این حساب روی این دستگاه آن را وارد می‌کنید، و هیچ‌وقت از این دستگاه بیرون نمی‌رود.</value>
   </data>

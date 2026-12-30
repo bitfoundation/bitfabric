@@ -28,7 +28,7 @@
 
             @if (isForgotten)
             {
-                <BitText Typography="BitTypography.Body2" Color="BitColor.Error" Align="BitTextAlign.Center">
+                <BitText role="alert" Typography="BitTypography.Body2" Color="BitColor.Error" Align="BitTextAlign.Center">
                     @Localizer[nameof(AppStrings.TooManyWrongPins)]
                 </BitText>
             }
@@ -44,7 +44,8 @@
             }
 
             <BitStack Horizontal Wrap Gap="0.5rem" AutoHeight VerticalAlign="BitAlignment.Center" Class="actions-stack">
-                <BitButton Variant="@(isForgotten ? BitVariant.Fill : BitVariant.Text)"
+                <BitButton @ref="signInButton"
+                           Variant="@(isForgotten ? BitVariant.Fill : BitVariant.Text)"
                            Disabled="isUnlocking"
                            ButtonType="BitButtonType.Button"
                            OnClick="() => OnSignInAgain?.Invoke()">

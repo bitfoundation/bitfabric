@@ -115,7 +115,7 @@ public static class AppShellPage
         await OpenAccountMenu(page, accountMenuButtonName);
         await AccountMenuButtonNamed(page, AppStrings.SignOut).ClickAsync();
 
-        var confirmation = page.GetByRole(AriaRole.Alertdialog, new() { Name = AppStrings.SignOut });
+        var confirmation = page.GetByRole(AriaRole.Dialog, new() { Name = AppStrings.SignOut });
         await confirmation.GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true }).ClickAsync();
     }
 

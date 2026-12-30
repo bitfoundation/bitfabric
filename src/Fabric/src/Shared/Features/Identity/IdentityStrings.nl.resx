@@ -758,9 +758,6 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
   <data name="DeleteUser" xml:space="preserve">
     <value>Gebruiker verwijderen</value>
   </data>
-  <data name="DeleteSession" xml:space="preserve">
-    <value>Sessie verwijderen</value>
-  </data>
   <data name="NoUserMessage" xml:space="preserve">
     <value>Geen gebruikers</value>
   </data>
@@ -844,9 +841,6 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
   </data>
   <data name="SessionNoLongerValidMessage" xml:space="preserve">
     <value>Deze sessie is niet langer geldig. Meld u opnieuw aan.</value>
-  </data>
-  <data name="RevokeSessionTitle" xml:space="preserve">
-    <value>Deze sessie intrekken</value>
   </data>
   <data name="SamePhoneNumberErrorMessage" xml:space="preserve">
     <value>Dat is al uw telefoonnummer. Voer een ander nummer in.</value>

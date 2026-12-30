@@ -17,7 +17,7 @@ public partial class SignOutConfirmDialog
     {
         if (isSigningOut) return;
 
-        IsOpen = false;
+        IsOpen = signOutOfAllAccounts = false;
         await IsOpenChanged.InvokeAsync(false);
     }
 
@@ -50,9 +50,6 @@ public partial class SignOutConfirmDialog
     {
         context.PreventNavigation();
 
-        if (isSigningOut) return;
-
-        IsOpen = false;
-        await IsOpenChanged.InvokeAsync(false);
+        await CloseModal();
     }
 }

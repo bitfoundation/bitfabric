@@ -33,6 +33,7 @@ public partial class AppMenu
 
     private bool isOpen;
     private bool showCultures;
+    private BitDropMenu dropMenu = default!;
     private bool isPinSupported;
     private bool isSignOutConfirmOpen;
     private bool isSignOutConfirmRendered;
@@ -299,25 +300,31 @@ public partial class AppMenu
 
     private async Task ModalSignIn()
     {
-        CloseMenu();
+        await dropMenu.Close(); // Gives the focus back to the menu's button, where the dialog leaves it too. The same below.
         await signInModalService.SignIn();
     }
 
     private async Task SwitchAccount(DeviceUserSessionDto userSession)
     {
-        CloseMenu();
+        await dropMenu.Close();
         await accountSwitchService.Switch(userSession);
     }
 
     private async Task Lock()
     {
-        CloseMenu();
+        await dropMenu.Close();
         await accountSwitchService.Lock(CurrentCancellationToken);
+    }
+
+    private async Task AskToSignOut()
+    {
+        await dropMenu.Close();
+        isSignOutConfirmRendered = isSignOutConfirmOpen = true;
     }
 
     private async Task AddAccount()
     {
-        CloseMenu();
+        await dropMenu.Close();
 
         if (await signInModalService.SignIn())
         {

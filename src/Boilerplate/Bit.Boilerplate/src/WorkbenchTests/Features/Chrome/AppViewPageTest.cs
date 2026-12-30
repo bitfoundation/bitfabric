@@ -14,6 +14,9 @@ public abstract class AppViewPageTest : WorkbenchPageTest
 
     protected ILocator MenuItem(string name) => AccountMenu.GetByRole(AriaRole.Button, new() { Name = name, Exact = true });
 
+    /// <summary>Another account of the device in the account menu, which shows its email under its name.</summary>
+    protected ILocator OtherAccount(string name) => AccountMenu.Locator(".account-button").Filter(new() { HasText = name });
+
     protected ILocator SideMenu => View().Locator(".nav-panel");
 
     protected ILocator SideMenuLink(string name) => SideMenu.GetByRole(AriaRole.Navigation).GetByRole(AriaRole.Link, new() { Name = name, Exact = true });

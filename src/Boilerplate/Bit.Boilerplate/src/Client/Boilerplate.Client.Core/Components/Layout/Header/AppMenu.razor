@@ -4,7 +4,7 @@
 @inherits AppComponentBase
 
 <section class="app-menu">
-    <BitDropMenu Transparent @bind-IsOpen="isOpen" Responsive LazyRender
+    <BitDropMenu @ref="dropMenu" Transparent @bind-IsOpen="isOpen" Responsive LazyRender
                  Width="20rem"
                  Alignment="BitPlacement.End"
                  MaxWidth="calc(100vw - 1rem)"
@@ -70,14 +70,14 @@
                         @foreach (var userSession in otherUserSessions)
                         {
                             <BitActionButton FullWidth Class="account-button" OnClick="WrapHandled(() => SwitchAccount(userSession))">
-                                <BitPersona Size="BitPersonaSize.Size32"
+                                <BitPersona Size="BitPersonaSize.Size40"
                                             ImageUrl="@userSession.GetProfileImageUrl(AbsoluteServerAddress)"
                                             PrimaryText="@userSession.DisplayName"
                                             SecondaryText="@(userSession.Email ?? userSession.PhoneNumber)"
                                             Classes="@(new() { PrimaryTextContainer = "account-text app-latin-digits", SecondaryTextContainer = "account-text app-latin-digits" })" />
                                 @if (userSession.HasPin)
                                 {
-                                    <BitIcon IconName="@BitIconName.Lock" Size="BitSize.Small" Color="BitColor.SecondaryForeground" />
+                                    <BitIcon IconName="@BitIconName.Lock" Size="BitSize.Small" Color="BitColor.SecondaryForeground" Title="@Localizer[nameof(AppStrings.LockedWithPin)]" />
                                 }
                             </BitActionButton>
                         }
@@ -192,7 +192,7 @@
                             <BitActionButton FullWidth
                                              Class="sign-out"
                                              IconName="@BitIconName.SignOut"
-                                             OnClick="() => { isSignOutConfirmRendered = isSignOutConfirmOpen = true; CloseMenu(); }">
+                                             OnClick="WrapHandled(AskToSignOut)">
                                 @Localizer[nameof(AppStrings.SignOut)]
                             </BitActionButton>
                         </AuthorizeView>

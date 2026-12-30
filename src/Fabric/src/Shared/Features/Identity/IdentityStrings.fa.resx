@@ -758,9 +758,6 @@
   <data name="DeleteUser" xml:space="preserve">
     <value>حذف کاربر</value>
   </data>
-  <data name="DeleteSession" xml:space="preserve">
-    <value>حذف نشست</value>
-  </data>
   <data name="NoUserMessage" xml:space="preserve">
     <value>کاربری وجود ندارد</value>
   </data>
@@ -844,9 +841,6 @@
   </data>
   <data name="SessionNoLongerValidMessage" xml:space="preserve">
     <value>این نشست دیگر معتبر نیست. لطفاً دوباره وارد شوید.</value>
-  </data>
-  <data name="RevokeSessionTitle" xml:space="preserve">
-    <value>ابطال این نشست</value>
   </data>
   <data name="SamePhoneNumberErrorMessage" xml:space="preserve">
     <value>این همان شمارهٔ تلفن فعلی شماست. شمارهٔ دیگری وارد کنید.</value>

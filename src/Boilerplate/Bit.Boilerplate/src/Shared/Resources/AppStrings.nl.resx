@@ -612,7 +612,7 @@
     <value>Apparaatinfo</value>
   </data>
   <data name="Privileged" xml:space="preserve">
-    <value>Geprivilegieerd</value>
+    <value>Volledige toegang</value>
   </data>
   <data name="RenewedOn" xml:space="preserve">
     <value>Vernieuwd op</value>
@@ -835,6 +835,9 @@
     <data name="LockAccountTitle" xml:space="preserve">
     <value>Dit account vergrendelen</value>
   </data>
+    <data name="LockedWithPin" xml:space="preserve">
+      <value>Vergrendeld met een pincode</value>
+    </data>
     <data name="LockNeedsPin" xml:space="preserve">
     <value>Om dit account voor het eerst te vergrendelen is een pincode nodig. Je voert die in om op dit apparaat naar dit account terug te gaan, en hij verlaat dit apparaat nooit.</value>
   </data>

@@ -2,9 +2,11 @@
 
 // A device's or an app's session, on its owner's Settings and on the Users page.
 ::deep {
-    // Without this the persona refuses to shrink below its texts and pushes the card into a horizontal scroll.
+    // Without this the persona refuses to shrink below its texts and pushes the card into a horizontal scroll. What stands
+    // beside it wraps under it once larger text leaves it less than the basis.
     .session-persona {
         min-width: 0;
+        flex: 1 1 14rem;
     }
 
     .session-text,

@@ -30,10 +30,10 @@ public class AccountUITests : AppViewPageTest
         await OpenAccountMenu();
 
         await Expect(AccountMenu.GetByText(WorkbenchDemoUsers.All[0].Email)).ToBeVisibleAsync();
-        await Expect(MenuItem(WorkbenchStrings.DemoUserZahra)).ToBeVisibleAsync();
-        await Expect(MenuItem(WorkbenchStrings.DemoUserYas)).ToHaveCountAsync(0);
+        await Expect(OtherAccount(WorkbenchStrings.DemoUserZahra)).ToContainTextAsync(WorkbenchDemoUsers.All[2].Email);
+        await Expect(OtherAccount(WorkbenchStrings.DemoUserYas)).ToHaveCountAsync(0);
 
-        await Press(MenuItem(WorkbenchStrings.DemoUserSaleh));
+        await Press(OtherAccount(WorkbenchStrings.DemoUserSaleh));
 
         await WaitForTheViewToReloadWith("user=1");
         await Expect(AccountButton(WorkbenchStrings.DemoUserSaleh)).ToBeVisibleAsync();
@@ -43,9 +43,9 @@ public class AccountUITests : AppViewPageTest
         await OpenAccountMenu();
 
         await Expect(AccountMenu.GetByText(WorkbenchDemoUsers.All[1].Email)).ToBeVisibleAsync();
-        await Expect(MenuItem(WorkbenchStrings.DemoUserYas)).ToBeVisibleAsync();
-        await Expect(MenuItem(WorkbenchStrings.DemoUserZahra)).ToBeVisibleAsync();
-        await Expect(MenuItem(WorkbenchStrings.DemoUserSaleh)).ToHaveCountAsync(0);
+        await Expect(OtherAccount(WorkbenchStrings.DemoUserYas)).ToBeVisibleAsync();
+        await Expect(OtherAccount(WorkbenchStrings.DemoUserZahra)).ToBeVisibleAsync();
+        await Expect(OtherAccount(WorkbenchStrings.DemoUserSaleh)).ToHaveCountAsync(0);
 
         await ReloadTheView();
 
@@ -91,7 +91,7 @@ public class AccountUITests : AppViewPageTest
         await OpenAccountMenu();
         await Press(MenuItem(AppStrings.SignOut));
 
-        var dialog = View().GetByRole(AriaRole.Alertdialog);
+        var dialog = View().GetByRole(AriaRole.Dialog, new() { Name = AppStrings.SignOut, Exact = true });
 
         await ExpectTheAccountMenuClosed();
         await Expect(dialog.GetByText(AppStrings.SignOutPrompt)).ToBeVisibleAsync();

@@ -27,6 +27,7 @@
                                 SecondaryText="@session.DisplayAddress"
                                 Classes="@(new() { SecondaryTextContainer = "session-text" })"
                                 Size="BitPersonaSize.Size56"
+                                CoinSize="56"
                                 CoinIcon="@BitIconInfo.Css("session-os")"
                                 Styles="@(new() { CoinIcon = $"--session-os:url({session.ImageUrl})" })">
                         <PrimaryTextTemplate>
@@ -41,7 +42,7 @@
                                Variant="BitVariant.Outline"
                                Loading="removingSessionId == session.Id"
                                Disabled="removingSessionId is not null && removingSessionId != session.Id"
-                               AriaLabel="@Localizer[nameof(AppStrings.SignOutOfDevice), session.DeviceInfo ?? session.DisplayAddress ?? ""]"
+                               AriaLabel="@session.GetRevokeTitle(Localizer)"
                                OnClick="WrapHandled(() => Remove(session))">
                         @Localizer[nameof(AppStrings.SignOut)]
                     </BitButton>

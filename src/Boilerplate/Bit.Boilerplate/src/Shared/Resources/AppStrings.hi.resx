@@ -612,7 +612,7 @@
     <value>डिवाइस जानकारी</value>
   </data>
   <data name="Privileged" xml:space="preserve">
-    <value>विशेषाधिकार प्राप्त</value>
+    <value>पूर्ण पहुँच</value>
   </data>
   <data name="RenewedOn" xml:space="preserve">
     <value>नवीनीकृत पर</value>
@@ -835,6 +835,9 @@
     <data name="LockAccountTitle" xml:space="preserve">
     <value>इस खाते को लॉक करें</value>
   </data>
+    <data name="LockedWithPin" xml:space="preserve">
+      <value>PIN से लॉक किया गया</value>
+    </data>
     <data name="LockNeedsPin" xml:space="preserve">
     <value>इस खाते को पहली बार लॉक करने के लिए एक PIN चाहिए। इस डिवाइस पर इस खाते में लौटने के लिए आप इसे दर्ज करेंगे, और यह कभी इस डिवाइस से बाहर नहीं जाता।</value>
   </data>
