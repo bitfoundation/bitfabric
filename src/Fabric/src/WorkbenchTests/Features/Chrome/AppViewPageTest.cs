@@ -16,6 +16,9 @@ public abstract class AppViewPageTest : WorkbenchPageTest
     /// <summary>An entry of the account menu: a button, or a link when it opens a page.</summary>
     protected ILocator MenuItem(string name) => AccountMenu.GetByRole(AriaRole.Button, new() { Name = name, Exact = true }).Or(AccountMenu.GetByRole(AriaRole.Link, new() { Name = name, Exact = true }));
 
+    /// <summary>Another account of the device in the account menu, which shows its email under its name.</summary>
+    protected ILocator OtherAccount(string name) => AccountMenu.Locator(".account-button").Filter(new() { HasText = name });
+
     /// <summary>The bar's sections in a wide view, which a narrow one keeps in a sheet behind the menu's button.</summary>
     protected ILocator BarSection(string name) => Header.Locator("nav.sections").GetByRole(AriaRole.Button, new() { Name = name, Exact = true });
 

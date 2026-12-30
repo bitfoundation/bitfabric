@@ -537,7 +537,7 @@
     <value>Enhedsoplysninger</value>
   </data>
     <data name="Privileged" xml:space="preserve">
-    <value>Privilegeret</value>
+    <value>Fuld adgang</value>
   </data>
     <data name="RenewedOn" xml:space="preserve">
     <value>Fornyet den</value>
@@ -908,6 +908,9 @@
     <data name="Lock" xml:space="preserve">
     <value>Lås</value>
   </data>
+    <data name="LockedWithPin" xml:space="preserve">
+      <value>Låst med en PIN-kode</value>
+    </data>
     <data name="LockAccountTitle" xml:space="preserve">
     <value>Lås denne konto</value>
   </data>

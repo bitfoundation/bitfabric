@@ -612,7 +612,7 @@
     <value>Enhedsoplysninger</value>
   </data>
   <data name="Privileged" xml:space="preserve">
-    <value>Privilegeret</value>
+    <value>Fuld adgang</value>
   </data>
   <data name="RenewedOn" xml:space="preserve">
     <value>Fornyet den</value>
@@ -835,6 +835,9 @@
     <data name="LockAccountTitle" xml:space="preserve">
     <value>Lås denne konto</value>
   </data>
+    <data name="LockedWithPin" xml:space="preserve">
+      <value>Låst med en PIN-kode</value>
+    </data>
     <data name="LockNeedsPin" xml:space="preserve">
     <value>Første gang du låser denne konto, skal du bruge en PIN-kode. Du indtaster den for at vende tilbage til denne konto på denne enhed, og den forlader aldrig enheden.</value>
   </data>

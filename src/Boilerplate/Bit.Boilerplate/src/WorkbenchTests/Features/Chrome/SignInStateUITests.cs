@@ -59,8 +59,8 @@ public class SignInStateUITests : AppViewPageTest
         await Expect(AccountMenu.GetByText(WorkbenchDemoUsers.All[0].Email)).ToBeVisibleAsync();
         await Expect(MenuItem(AppStrings.SignOut)).ToBeVisibleAsync();
         await Expect(MenuItem(AppStrings.AddAnotherAccount)).ToBeVisibleAsync();
-        await Expect(MenuItem(WorkbenchStrings.DemoUserSaleh)).ToHaveCountAsync(0);
-        await Expect(MenuItem(WorkbenchStrings.DemoUserZahra)).ToHaveCountAsync(0);
+        await Expect(OtherAccount(WorkbenchStrings.DemoUserSaleh)).ToHaveCountAsync(0);
+        await Expect(OtherAccount(WorkbenchStrings.DemoUserZahra)).ToHaveCountAsync(0);
 
         await CloseAccountMenu();
         await PressState(WorkbenchStrings.MultiAccount);
@@ -70,8 +70,8 @@ public class SignInStateUITests : AppViewPageTest
 
         await OpenAccountMenu();
 
-        await Expect(MenuItem(WorkbenchStrings.DemoUserSaleh)).ToBeVisibleAsync();
-        await Expect(MenuItem(WorkbenchStrings.DemoUserZahra)).ToBeVisibleAsync();
+        await Expect(OtherAccount(WorkbenchStrings.DemoUserSaleh)).ToBeVisibleAsync();
+        await Expect(OtherAccount(WorkbenchStrings.DemoUserZahra)).ToBeVisibleAsync();
 
         await Press(MenuItem(AppStrings.AddAnotherAccount));
 

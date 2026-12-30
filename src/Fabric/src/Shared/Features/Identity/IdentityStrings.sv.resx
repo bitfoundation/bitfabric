@@ -758,9 +758,6 @@ Enheter utöver det loggar in med färre funktioner.</value>
   <data name="DeleteUser" xml:space="preserve">
     <value>Ta bort användare</value>
   </data>
-  <data name="DeleteSession" xml:space="preserve">
-    <value>Ta bort session</value>
-  </data>
   <data name="NoUserMessage" xml:space="preserve">
     <value>Inga användare</value>
   </data>
@@ -844,9 +841,6 @@ Enheter utöver det loggar in med färre funktioner.</value>
   </data>
   <data name="SessionNoLongerValidMessage" xml:space="preserve">
     <value>Den här sessionen är inte längre giltig. Logga in igen.</value>
-  </data>
-  <data name="RevokeSessionTitle" xml:space="preserve">
-    <value>Återkalla den här sessionen</value>
   </data>
   <data name="SamePhoneNumberErrorMessage" xml:space="preserve">
     <value>Det är redan ditt telefonnummer. Ange ett annat.</value>

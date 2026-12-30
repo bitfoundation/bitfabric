@@ -17,6 +17,9 @@ public abstract class AppViewPageTest : WorkbenchPageTest
     /// <summary>An entry of the account menu: a button, or a link when it opens a page.</summary>
     protected ILocator MenuItem(string name) => ButtonOrLink(AccountMenu, name);
 
+    /// <summary>Another account of the device in the account menu, which shows its email under its name.</summary>
+    protected ILocator OtherAccount(string name) => AccountMenu.Locator(".account-button").Filter(new() { HasText = name });
+
     protected ILocator SideMenu => View().Locator(".nav-panel");
 
     protected ILocator SideMenuLink(string name) => SideMenu.GetByRole(AriaRole.Navigation).GetByRole(AriaRole.Link, new() { Name = name, Exact = true });

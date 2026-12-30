@@ -806,9 +806,6 @@
   <data name="AppVersion" xml:space="preserve">
     <value>ऐप संस्करण</value>
   </data>
-  <data name="DeleteSession" xml:space="preserve">
-    <value>सत्र हटाएं</value>
-  </data>
   <data name="NoUserMessage" xml:space="preserve">
     <value>कोई उपयोगकर्ता नहीं</value>
   </data>
@@ -892,9 +889,6 @@
   </data>
   <data name="SessionNoLongerValidMessage" xml:space="preserve">
     <value>यह सत्र अब मान्य नहीं है। कृपया फिर से साइन इन करें।</value>
-  </data>
-  <data name="RevokeSessionTitle" xml:space="preserve">
-    <value>इस सत्र को रद्द करें</value>
   </data>
   <data name="SamePhoneNumberErrorMessage" xml:space="preserve">
     <value>यह पहले से ही आपका फ़ोन नंबर है। कोई दूसरा दर्ज करें।</value>

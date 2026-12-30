@@ -612,7 +612,7 @@
     <value>Geräteinfo</value>
   </data>
   <data name="Privileged" xml:space="preserve">
-    <value>Privilegiert</value>
+    <value>Voller Zugriff</value>
   </data>
   <data name="RenewedOn" xml:space="preserve">
     <value>Erneuert am</value>
@@ -835,6 +835,9 @@
     <data name="LockAccountTitle" xml:space="preserve">
     <value>Dieses Konto sperren</value>
   </data>
+    <data name="LockedWithPin" xml:space="preserve">
+      <value>Mit PIN gesperrt</value>
+    </data>
     <data name="LockNeedsPin" xml:space="preserve">
     <value>Zum ersten Sperren dieses Kontos ist eine PIN nötig. Sie geben sie ein, um auf diesem Gerät zu diesem Konto zurückzukehren, und sie verlässt dieses Gerät nie.</value>
   </data>

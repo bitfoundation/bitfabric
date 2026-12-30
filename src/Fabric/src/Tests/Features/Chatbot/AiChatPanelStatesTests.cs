@@ -151,7 +151,7 @@ public class AiChatPanelStatesTests : AiChatPanelTestBase
     private async Task SignOut()
     {
         await AppMenuUtils.ClickItem(Page, AppStrings.SignOut);
-        await Page.GetByRole(AriaRole.Alertdialog, new() { Name = AppStrings.SignOut }).GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true }).ClickAsync();
+        await Page.GetByRole(AriaRole.Dialog, new() { Name = AppStrings.SignOut }).GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true }).ClickAsync();
     }
 
     private async Task WaitUntilErasedFromTheDevice()

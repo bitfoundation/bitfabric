@@ -612,7 +612,7 @@
     <value>设备信息</value>
   </data>
   <data name="Privileged" xml:space="preserve">
-    <value>特权</value>
+    <value>完整权限</value>
   </data>
   <data name="RenewedOn" xml:space="preserve">
     <value>续订于</value>
@@ -835,6 +835,9 @@
     <data name="LockAccountTitle" xml:space="preserve">
     <value>锁定此账户</value>
   </data>
+    <data name="LockedWithPin" xml:space="preserve">
+      <value>已用 PIN 码锁定</value>
+    </data>
     <data name="LockNeedsPin" xml:space="preserve">
     <value>首次锁定此账户需要设置 PIN 码。在此设备上返回此账户时需要输入它，且它永远不会离开此设备。</value>
   </data>

@@ -537,7 +537,7 @@
     <value>اطلاعات دستگاه</value>
   </data>
     <data name="Privileged" xml:space="preserve">
-    <value>دسترسی ممتاز</value>
+    <value>دسترسی کامل</value>
   </data>
     <data name="RenewedOn" xml:space="preserve">
     <value>بازسازی در</value>
@@ -909,6 +909,9 @@
     <data name="Lock" xml:space="preserve">
     <value>قفل کردن</value>
   </data>
+    <data name="LockedWithPin" xml:space="preserve">
+      <value>قفل‌شده با PIN</value>
+    </data>
     <data name="LockAccountTitle" xml:space="preserve">
     <value>قفل کردن این حساب</value>
   </data>

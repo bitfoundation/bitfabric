@@ -806,9 +806,6 @@ Any device past {0} signs in with fewer features.</value>
   <data name="AppVersion" xml:space="preserve">
     <value>App version</value>
   </data>
-  <data name="DeleteSession" xml:space="preserve">
-    <value>Delete session</value>
-  </data>
   <data name="NoUserMessage" xml:space="preserve">
     <value>No users</value>
   </data>
@@ -892,9 +889,6 @@ Any device past {0} signs in with fewer features.</value>
   </data>
   <data name="SessionNoLongerValidMessage" xml:space="preserve">
     <value>This session is no longer valid. Please sign in again.</value>
-  </data>
-  <data name="RevokeSessionTitle" xml:space="preserve">
-    <value>Revoke this session</value>
   </data>
   <data name="SamePhoneNumberErrorMessage" xml:space="preserve">
     <value>That is already your phone number. Enter a different one.</value>

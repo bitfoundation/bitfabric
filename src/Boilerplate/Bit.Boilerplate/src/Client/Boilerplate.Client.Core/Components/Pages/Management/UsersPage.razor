@@ -247,13 +247,14 @@
                                     </EmptyTemplate>
                                     <RowTemplate Context="session">
                                         <BitCard role="listitem" NoShadow FullWidth Background="BitColorKind.Tertiary">
-                                            <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.5rem">
+                                            <BitStack Horizontal Wrap VerticalAlign="BitAlignment.Center" Gap="0.5rem">
                                                 <BitPersona PrimaryText="@session.DisplayAddress"
                                                             SecondaryText="@session.GetLastSeenOn(TimeProvider.GetUtcNow(), Localizer, TimeZoneService)"
                                                             TertiaryText="@session.DeviceInfo"
                                                             FullWidth
                                                             Classes="@(new() { SecondaryTextContainer = "session-text", TertiaryTextContainer = "session-text app-latin-digits" })"
                                                             Size="BitPersonaSize.Size72"
+                                                            CoinSize="72"
                                                             CoinIcon="@BitIconInfo.Css("session-os")"
                                                             Class="session-persona"
                                                             Styles="@(new() { CoinIcon = $"--session-os:url({session.ImageUrl})" })"
@@ -281,8 +282,8 @@
                                                                IconName="@BitIconName.Delete"
                                                                Disabled="selectedUser is null"
                                                                OnClick="WrapHandled(() => RevokeUserSession(session))"
-                                                               Title="@Localizer[nameof(AppStrings.DeleteSession)]"
-                                                               AriaLabel="@Localizer[nameof(AppStrings.DeleteSession)]" />
+                                                               Title="@session.GetRevokeTitle(Localizer)"
+                                                               AriaLabel="@session.GetRevokeTitle(Localizer)" />
                                                 }
                                             </BitStack>
                                             <BitStack Gap="0.25rem" Class="session-details">
@@ -335,13 +336,14 @@
                                         @foreach (var session in filteredApplicationSessions)
                                         {
                                             <BitCard role="listitem" NoShadow FullWidth Background="BitColorKind.Tertiary">
-                                                <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.5rem">
+                                                <BitStack Horizontal Wrap VerticalAlign="BitAlignment.Center" Gap="0.5rem">
                                                     <BitPersona PrimaryText="@session.ApplicationName"
                                                                 SecondaryText="@session.GetLastSeenOn(TimeProvider.GetUtcNow(), Localizer, TimeZoneService)"
                                                                 TertiaryText="@session.DisplayAddress"
                                                                 FullWidth
                                                                 Classes="@(new() { SecondaryTextContainer = "session-text", TertiaryTextContainer = "session-text app-latin-digits" })"
                                                                 Size="BitPersonaSize.Size72"
+                                                                CoinSize="72"
                                                                 CoinIcon="@BitIconInfo.Css("session-os")"
                                                                 Class="session-persona"
                                                                 Styles="@(new() { CoinIcon = $"--session-os:url({session.ImageUrl})" })"
@@ -359,8 +361,8 @@
                                                                    IconName="@BitIconName.PlugDisconnected"
                                                                    Disabled="selectedUser is null"
                                                                    OnClick="WrapHandled(() => AskToRevokeApplication(session))"
-                                                                   Title="@Localizer[nameof(AppStrings.OAuthClientRevokeAccess)]"
-                                                                   AriaLabel="@Localizer[nameof(AppStrings.OAuthClientRevokeAccess)]" />
+                                                                   Title="@session.GetRevokeTitle(Localizer)"
+                                                                   AriaLabel="@session.GetRevokeTitle(Localizer)" />
                                                     }
                                                 </BitStack>
                                                 <BitStack Gap="0.25rem" Class="session-details">

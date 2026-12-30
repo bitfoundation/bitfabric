@@ -138,7 +138,7 @@ public partial class UserController : AppControllerBase, IUserController
                 .SetProperty(x => x.CultureName, request.CultureName), cancellationToken);
 
         if (affectedRows == 0)
-            throw new ResourceNotFoundException();
+            throw new UnauthorizedException().WithData("Reason", "The session has ended.");
 
         // access_token's value must be set to cookies for pre-rendering scenarios.
         // But during SignIn/Refresh calls, the cookie can't be set because the access_token value is not available yet.

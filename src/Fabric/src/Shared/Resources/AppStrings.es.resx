@@ -537,7 +537,7 @@
     <value>Información del dispositivo</value>
   </data>
   <data name="Privileged" xml:space="preserve">
-    <value>Privilegiado</value>
+    <value>Acceso completo</value>
   </data>
   <data name="RenewedOn" xml:space="preserve">
     <value>Renovado en</value>
@@ -887,6 +887,9 @@
     <data name="Lock" xml:space="preserve">
     <value>Bloquear</value>
   </data>
+    <data name="LockedWithPin" xml:space="preserve">
+      <value>Bloqueada con PIN</value>
+    </data>
     <data name="LockAccountTitle" xml:space="preserve">
     <value>Bloquear esta cuenta</value>
   </data>

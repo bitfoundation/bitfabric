@@ -104,7 +104,7 @@ public partial class WebAccountSecurityJourneyTests : AppTestBase
 
         // SignOutConfirmDialog's OK, looked up in the dialog: on Blazor Server the menu's own "Sign out" is still there until
         // the round trip that closes the menu, and the dialog only after the one that opens it.
-        await page.GetByRole(AriaRole.Alertdialog, new() { Name = AppStrings.SignOut })
+        await page.GetByRole(AriaRole.Dialog, new() { Name = AppStrings.SignOut })
                   .GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true }).ClickAsync();
 
         // Signed out, the account menu's button shows its signed-out icon in place of the user's picture.

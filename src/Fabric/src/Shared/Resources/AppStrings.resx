@@ -537,7 +537,7 @@
     <value>DeviceInfo</value>
   </data>
     <data name="Privileged" xml:space="preserve">
-    <value>Privileged</value>
+    <value>Full access</value>
   </data>
     <data name="RenewedOn" xml:space="preserve">
     <value>Renewed on</value>
@@ -909,6 +909,9 @@
     <data name="Lock" xml:space="preserve">
     <value>Lock</value>
   </data>
+    <data name="LockedWithPin" xml:space="preserve">
+      <value>Locked with a PIN</value>
+    </data>
     <data name="LockAccountTitle" xml:space="preserve">
     <value>Lock this account</value>
   </data>

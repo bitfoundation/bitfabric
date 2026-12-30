@@ -1,5 +1,6 @@
 using Bit.Fabric.Shared.Features.Identity.Dtos;
 using Microsoft.Extensions.Time.Testing;
+using Microsoft.JSInterop;
 
 namespace Bit.Fabric.Tests.Features.Identity;
 
@@ -139,6 +140,31 @@ public class SessionLifetimeTests
                 await device.DisposeAsync();
             }
         }
+    }
+
+    /// <summary>
+    /// The app reports its device as it starts. When the session was ended from another device, that signs this one out,
+    /// instead of telling the person that a resource wasn't found.
+    /// </summary>
+    [TestMethod]
+    public async Task ReportingAnEndedSession_Should_SignItsDeviceOut()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        // A device's app, whose JavaScript runs: without it the app never refreshes a token (See AuthDelegatingHandler).
+        await server.Build(configureTestWebAppServices: services => services.Replace(ServiceDescriptor.Scoped(_ => A.Fake<IJSRuntime>()))).Start(cancellationToken);
+
+        await using var device = server.CreateAppClient();
+        var (_, userId) = await TestAccountUtils.CreateAndSignIn(device, cancellationToken);
+
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            await scope.ServiceProvider.GetRequiredService<AppDbContext>().UserSessions.Where(session => session.UserId == userId).ExecuteDeleteAsync(cancellationToken);
+        }
+
+        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => device.GetController<IUserController>().UpdateSession(new(), cancellationToken));
+        Assert.IsNull(await device.Services.GetRequiredService<IStorageService>().GetItem("access_token"), "The device still holds the ended session's token.");
     }
 
     private Task<TokenResponseDto> Refresh(AppClient device, string refreshToken)

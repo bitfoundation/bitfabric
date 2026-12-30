@@ -44,7 +44,7 @@ public class PreRenderingSignInTests : AppPageTest
 
         // Signing out removes the cookie, so the pages render for nobody again.
         await AppMenuUtils.ClickItem(Page, AppStrings.SignOut);
-        await Page.GetByRole(AriaRole.Alertdialog, new() { Name = AppStrings.SignOut }).GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true }).ClickAsync();
+        await Page.GetByRole(AriaRole.Dialog, new() { Name = AppStrings.SignOut }).GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true }).ClickAsync();
 
         await AccessTokenCookie(server, expected: false);
         Assert.Contains(PageUrls.NotAuthorized, (await Context.APIRequest.GetAsync(protectedPage)).Url, "After signing out, a page rendered as her.");

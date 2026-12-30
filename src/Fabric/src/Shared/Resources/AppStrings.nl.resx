@@ -537,7 +537,7 @@
     <value>Apparaatinfo</value>
   </data>
   <data name="Privileged" xml:space="preserve">
-    <value>Geprivilegieerd</value>
+    <value>Volledige toegang</value>
   </data>
   <data name="RenewedOn" xml:space="preserve">
     <value>Vernieuwd op</value>
@@ -887,6 +887,9 @@
     <data name="Lock" xml:space="preserve">
     <value>Vergrendelen</value>
   </data>
+    <data name="LockedWithPin" xml:space="preserve">
+      <value>Vergrendeld met een pincode</value>
+    </data>
     <data name="LockAccountTitle" xml:space="preserve">
     <value>Dit account vergrendelen</value>
   </data>

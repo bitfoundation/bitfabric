@@ -758,9 +758,6 @@
   <data name="DeleteUser" xml:space="preserve">
     <value>删除用户</value>
   </data>
-  <data name="DeleteSession" xml:space="preserve">
-    <value>删除会话</value>
-  </data>
   <data name="NoUserMessage" xml:space="preserve">
     <value>暂无用户</value>
   </data>
@@ -844,9 +841,6 @@
   </data>
   <data name="SessionNoLongerValidMessage" xml:space="preserve">
     <value>此会话已失效，请重新登录。</value>
-  </data>
-  <data name="RevokeSessionTitle" xml:space="preserve">
-    <value>撤销此会话</value>
   </data>
   <data name="SamePhoneNumberErrorMessage" xml:space="preserve">
     <value>这已经是您的电话号码，请输入其他号码。</value>

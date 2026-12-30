@@ -25,6 +25,7 @@ public partial class PrivilegedSessionsList
     /// <summary>Reads the devices and, once there is room for this one, takes the place, which opens the page that asked for it.</summary>
     private async Task Load()
     {
+        isLoading |= loadFailed;
         loadFailed = false;
 
         try
@@ -39,7 +40,10 @@ public partial class PrivilegedSessionsList
 
             if (RemoveCount <= 0)
             {
-                await AuthManager.RefreshToken(requestedBy: nameof(PrivilegedSessionsList));
+                var accessToken = await AuthManager.RefreshToken(requestedBy: nameof(PrivilegedSessionsList));
+
+                // The renewal failed, or another device took the place meanwhile
+                loadFailed = IAuthTokenProvider.ParseAccessToken(accessToken, validateExpiry: false).HasClaim(AppClaimTypes.PRIVILEGED_SESSION, "true") is false;
             }
         }
         catch (Exception exp) when (exp is not OperationCanceledException)
@@ -63,7 +67,11 @@ public partial class PrivilegedSessionsList
         {
             if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-            await userController.RevokeSession(session.Id, CurrentCancellationToken);
+            try
+            {
+                await userController.RevokeSession(session.Id, CurrentCancellationToken);
+            }
+            catch (ResourceNotFoundException) { } // It has ended already
 
             await Load();
         }

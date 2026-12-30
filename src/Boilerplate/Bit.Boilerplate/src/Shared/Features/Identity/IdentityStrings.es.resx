@@ -806,9 +806,6 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
   <data name="AppVersion" xml:space="preserve">
     <value>Versión de la app</value>
   </data>
-  <data name="DeleteSession" xml:space="preserve">
-    <value>Eliminar sesión</value>
-  </data>
   <data name="NoUserMessage" xml:space="preserve">
     <value>No hay usuarios</value>
   </data>
@@ -892,9 +889,6 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
   </data>
   <data name="SessionNoLongerValidMessage" xml:space="preserve">
     <value>Esta sesión ya no es válida. Inicia sesión de nuevo.</value>
-  </data>
-  <data name="RevokeSessionTitle" xml:space="preserve">
-    <value>Revocar esta sesión</value>
   </data>
   <data name="SamePhoneNumberErrorMessage" xml:space="preserve">
     <value>Ese ya es tu número de teléfono. Introduce uno diferente.</value>

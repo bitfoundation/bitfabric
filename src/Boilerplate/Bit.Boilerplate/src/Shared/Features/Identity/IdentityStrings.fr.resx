@@ -806,9 +806,6 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
   <data name="AppVersion" xml:space="preserve">
     <value>Version de l'application</value>
   </data>
-  <data name="DeleteSession" xml:space="preserve">
-    <value>Supprimer la session</value>
-  </data>
   <data name="NoUserMessage" xml:space="preserve">
     <value>Aucun utilisateur</value>
   </data>
@@ -892,9 +889,6 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
   </data>
   <data name="SessionNoLongerValidMessage" xml:space="preserve">
     <value>Cette session n'est plus valide. Veuillez vous reconnecter.</value>
-  </data>
-  <data name="RevokeSessionTitle" xml:space="preserve">
-    <value>Révoquer cette session</value>
   </data>
   <data name="SamePhoneNumberErrorMessage" xml:space="preserve">
     <value>C'est déjà votre numéro de téléphone. Saisissez-en un autre.</value>

@@ -19,8 +19,8 @@ public partial class SessionsSection
     private List<Guid> revokingSessionIds = [];
     private UserSessionDto[] otherSessions = [];
     private UserSessionDto[] applicationSessions = [];
-    private UserSessionDto? applicationToRevoke;
-    private bool isRevokeApplicationDialogOpen;
+    private UserSessionDto? sessionToRevoke;
+    private bool isRevokeDialogOpen;
     private bool isRevokeOthersDialogOpen;
 
     [AutoInject] private IUserController userController = default!;
@@ -78,14 +78,7 @@ public partial class SessionsSection
         }
     }
 
-    private void AskToRevokeApplication(UserSessionDto session) => (applicationToRevoke, isRevokeApplicationDialogOpen) = (session, true);
-
-    private async Task RevokeApplication()
-    {
-        if (applicationToRevoke is null) return;
-
-        await RevokeSession(applicationToRevoke);
-    }
+    private void AskToRevoke(UserSessionDto session) => (sessionToRevoke, isRevokeDialogOpen) = (session, true);
 
     private async Task RevokeOtherSessions()
     {
@@ -93,12 +86,12 @@ public partial class SessionsSection
 
         await userController.RevokeOtherSessions(CurrentCancellationToken);
 
-        await LoadSessions();
+        await LoadSessions(showLoading: false);
     }
 
-    private async Task RevokeSession(UserSessionDto session)
+    private async Task RevokeSession()
     {
-        if (revokingSessionIds.Contains(session.Id) || session.Id == currentSessionId) return;
+        if (sessionToRevoke is not { } session || revokingSessionIds.Contains(session.Id) || session.Id == currentSessionId) return;
 
         revokingSessionIds.Add(session.Id);
 
@@ -106,9 +99,14 @@ public partial class SessionsSection
         {
             if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken))
             {
-                await userController.RevokeSession(session.Id, CurrentCancellationToken);
+                try
+                {
+                    await userController.RevokeSession(session.Id, CurrentCancellationToken);
+                }
+                catch (ResourceNotFoundException) { } // It has ended already
+
                 SnackBarService.Success(Localizer[nameof(AppStrings.RemoveSessionSuccessMessage)]);
-                await LoadSessions();
+                await LoadSessions(showLoading: false);
             }
         }
         catch (KnownException e)
