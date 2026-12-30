@@ -1,5 +1,85 @@
 [
     {
+        "version": "12.0.0-pre-04",
+        "releasedOn": "2026-12-30",
+        "groups": [
+            {
+                "title": { "en": "In your app", "fa": "در اپ شما" },
+                "highlights": [
+                    {
+                        "icon": "Rocket",
+                        "title": { "en": "Updates your visitors don't notice", "fa": "به‌روزرسانی‌هایی که کاربران متوجهش نمی‌شوند" },
+                        "text": {
+                            "en": "When you publish a new version, people reach it only after it has started and passed its checks. Until then the old one answers them. If something goes wrong, what ran before is put back, and what people saved stays.",
+                            "fa": "وقتی نسخهٔ تازه را منتشر می‌کنید، کاربران فقط وقتی به آن می‌رسند که بالا آمده و همهٔ بررسی‌هایش را رد کرده باشد. تا آن موقع نسخهٔ قبلی جواب می‌دهد. اگر مشکلی پیش بیاید، همان که قبلاً اجرا می‌شد برمی‌گردد و چیزهایی که کاربران ذخیره کرده‌اند می‌ماند."
+                        }
+                    },
+                    {
+                        "icon": "Signin",
+                        "title": { "en": "A sign-in that keeps people going", "fa": "ورودی که کسی را معطل نمی‌کند" },
+                        "text": {
+                            "en": "Someone locked out after wrong passwords still comes in with the link in their email, a passkey or their Google account. They can also sign out of all their other devices at once.",
+                            "fa": "کسی که بعد از چند رمز اشتباه قفل شده، هنوز با لینک ایمیلش، passkey یا حساب Google وارد می‌شود. از همهٔ دستگاه‌های دیگرش هم یک‌جا خارج می‌شود."
+                        }
+                    },
+                    {
+                        "icon": "CityNext",
+                        "title": { "en": "More for the companies you serve", "fa": "امکانات بیشتر برای شرکت‌هایی که به آن‌ها سرویس می‌دهید" },
+                        "text": {
+                            "en": "In an app that serves several companies, a company's admin sees who was invited and hasn't come yet, and can take an invitation back. A company's brand color stays easy to read in light and dark, even a bright yellow.",
+                            "fa": "در اپی که به چند شرکت سرویس می‌دهد، ادمین هر شرکت می‌بیند چه کسی دعوت شده و هنوز نیامده، و می‌تواند دعوت را پس بگیرد. رنگ شرکت هم در حالت روشن و تیره خوانا می‌ماند، حتی اگر زرد روشن باشد."
+                        }
+                    },
+                    {
+                        "icon": "Search",
+                        "title": { "en": "Find a name however it is typed", "fa": "اسم را هر طور بنویسند، پیدا می‌شود" },
+                        "text": {
+                            "en": "Typing jose finds José, and a name typed on a Persian keyboard finds the same name typed on an Arabic one. It works for people, products and categories.",
+                            "fa": "با نوشتن jose، نام José پیدا می‌شود، و علی با کیبورد فارسی، علي با کیبورد عربی را پیدا می‌کند. برای کاربران، محصول‌ها و دسته‌بندی‌ها کار می‌کند."
+                        }
+                    },
+                    {
+                        "icon": "Robot",
+                        "title": { "en": "When the AI chat can't help, your team can", "fa": "وقتی چت AI از پسش برنمی‌آید، تیم شما جواب می‌دهد" },
+                        "text": {
+                            "en": "Someone asks for a person in the chat and gets a short code. Your team answers on a page of the app, the person gets an email that the answer is ready, and the chat reads it to them.",
+                            "fa": "کاربر در چت می‌گوید با یک آدم کار دارد و یک کد کوتاه می‌گیرد. تیم شما در یکی از صفحه‌های اپ جواب می‌دهد، برای کاربر ایمیل می‌رود که جوابش آماده است، و چت جواب را به او می‌گوید."
+                        }
+                    },
+                    {
+                        "icon": "NetworkTower",
+                        "title": { "en": "Works on stricter networks", "fa": "روی شبکه‌های محدود هم کار می‌کند" },
+                        "text": {
+                            "en": "Some offices and hotels block the kind of connection live updates use. The app now finds another way there, so messages and changes keep arriving.",
+                            "fa": "بعضی اداره‌ها و هتل‌ها اتصالی را که به‌روزرسانی زنده لازم دارد می‌بندند. حالا اپ آنجا راه دیگری پیدا می‌کند و پیام‌ها و تغییرها همچنان می‌رسند."
+                        }
+                    }
+                ]
+            },
+            {
+                "title": { "en": "Starting and building", "fa": "شروع و ساختن" },
+                "highlights": [
+                    {
+                        "icon": "Copy",
+                        "title": { "en": "Start your next app from your last one", "fa": "اپ بعدی را از روی اپ قبلی شروع کنید" },
+                        "text": {
+                            "en": "bit copy makes a new project from the bit Fabric project you have, under a new name and with its own keys and history. The first one stays as it was.",
+                            "fa": "bit copy از روی پروژهٔ bit Fabric شما یک پروژهٔ تازه می‌سازد، با اسم تازه و کلیدها و تاریخچهٔ خودش. پروژهٔ اول همان‌طور که بود می‌ماند."
+                        }
+                    },
+                    {
+                        "icon": "Broom",
+                        "title": { "en": "It says what goes before it deletes", "fa": "قبل از پاک کردن می‌گوید چه چیزی می‌رود" },
+                        "text": {
+                            "en": "The commands that delete a project, a copy of its code or its test data now name what would be lost before they ask you.",
+                            "fa": "دستورهایی که پروژه، یک نسخه از کد آن یا داده‌های آزمایشی را پاک می‌کنند، حالا قبل از پرسیدن می‌گویند چه چیزی از دست می‌رود."
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
         "version": "12.0.0-pre-01",
         "releasedOn": "2026-12-24",
         "groups": [
