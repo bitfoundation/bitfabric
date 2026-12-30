@@ -946,6 +946,7 @@
                         "src/Server/Boilerplate.Server.Api/Features/Todo/TodoMapper.cs",
                         "src/Server/Boilerplate.Server.Api/Features/Todo/TodoItemController.cs",
                         "src/Tests/Features/Todo/TodoPageTests.cs",
+                        "src/Tests/Features/Todo/DeletingATodoItemUITests.cs",
                         "src/Tests/Features/Todo/ATodoItemStaysItsOwnersTests.cs",
                         "src/Tests/Features/ServerWeb/SlowDeviceStaysOnBlazorServerTests.cs",
                         "src/Tests/Features/Layout/ACircuitThatCantStartReloadsOnWebAssemblyTests.cs"

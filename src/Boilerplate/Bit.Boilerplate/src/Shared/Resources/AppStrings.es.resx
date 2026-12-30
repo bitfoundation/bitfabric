@@ -1187,8 +1187,8 @@
   <data name="AuditFilterSecurity" xml:space="preserve">
     <value>Inicios de sesión y seguridad</value>
   </data>
-  <data name="AuditCheckConnection" xml:space="preserve">
-    <value>Revisa tu conexión e inténtalo de nuevo.</value>
+  <data name="Loading" xml:space="preserve">
+    <value>Cargando</value>
   </data>
   <data name="AuditLogTitle" xml:space="preserve">
     <value>Registro de actividad</value>

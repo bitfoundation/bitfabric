@@ -6,7 +6,7 @@ using Boilerplate.Tests.Features.Diagnostics;
 
 namespace Boilerplate.Tests.Features.Chatbot;
 
-/// <summary>The AI chat's floating button draws a voice call's time in dots, so no text of the page says what it reads.</summary>
+/// <summary>The AI chat's floating button draws a voice call's time in dots and an answer's state in a ring, so no text of the page says what it reads.</summary>
 [TestClass]
 public class AiChatButtonTests
 {
@@ -31,6 +31,20 @@ public class AiChatButtonTests
             .#..#...#.#.#...#
             ###.###...###.###
             """.ReplaceLineEndings("\n"), LitDots(button.Find("svg path:not(.unlit)").GetAttribute("d")!));
+    }
+
+    [TestMethod, TestCategory("FastTest")]
+    [DataRow(true, nameof(AppStrings.AiChatApprovalWaiting))]
+    [DataRow(false, nameof(AppStrings.AiChatInProgress))]
+    public async Task TheButton_Should_SayInWordsWhatItsLookShows(bool needsAnswer, string state)
+    {
+        await using var ctx = AppFeaturesPanelTests.CreateContext(_ => { });
+
+        var button = ctx.Render<AppAiChatButton>(parameters => parameters
+            .Add(b => b.AssistantName, "Ava")
+            .Add(b => b.Status, new AppAiChatStatus(IsAnswering: true, NeedsAnswer: needsAnswer)));
+
+        Assert.EndsWith(AppStrings.ResourceManager.GetString(state)!, button.Find("button").GetAttribute("aria-label"));
     }
 
     private static string LitDots(string path)

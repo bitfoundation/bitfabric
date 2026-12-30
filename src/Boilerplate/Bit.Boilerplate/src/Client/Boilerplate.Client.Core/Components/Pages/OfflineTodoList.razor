@@ -3,7 +3,7 @@
 @using Boilerplate.Shared.Features.Attachments
 @inherits AppComponentBase
 
-<section class="app-fill-page">
+<section @ref="page" class="app-fill-page" tabindex="-1">
     <BitStack Class="stack app-fill">
         <BitStack Horizontal AutoHeight VerticalAlign="BitAlignment.Center" Class="app-field-row">
             <BitTextField @ref="newTodoInput"
@@ -39,6 +39,7 @@
                               Placeholder="@Localizer[nameof(AppStrings.TodoSearchPlaceholder)]" />
                 <BitStack Gap="2px" Horizontal AutoSize VerticalAlign="BitAlignment.Center">
                     <BitDropdown NoBorder FitWidth Transparent
+                                 AriaLabel="@Localizer[nameof(AppStrings.SortBy)]"
                                  DefaultValue="nameof(AppStrings.Alphabetical)"
                                  TItem="BitDropdownOption<string>" TValue="string"
                                  OnSelectItem="(BitDropdownOption<string> item) => SortTodoItems(item.Value)">
@@ -136,21 +137,21 @@
                                                            Color="BitColor.SecondaryForeground"
                                                            Loading="todo.Id == addingPhotosToId"
                                                            Title="@Localizer[nameof(AppStrings.OfflineTodoAddPhotos)]"
-                                                           AriaLabel="@Localizer[nameof(AppStrings.OfflineTodoAddPhotos)]"
+                                                           AriaLabel="@($"{Localizer[nameof(AppStrings.OfflineTodoAddPhotos)]}: {todo.Title}")"
                                                            OnClick="WrapHandled(() => BrowsePhotos(todo))" />
 
                                                 <BitButton Variant="BitVariant.Text"
                                                            IconName="@BitIconName.Edit"
                                                            Color="BitColor.SecondaryForeground"
                                                            Title="@Localizer[nameof(AppStrings.Edit)]"
-                                                           AriaLabel="@Localizer[nameof(AppStrings.Edit)]"
+                                                           AriaLabel="@($"{Localizer[nameof(AppStrings.Edit)]}: {todo.Title}")"
                                                            OnClick="WrapHandled(() => EnterEditMode(todo))" />
 
                                                 <BitButton Color="BitColor.Error"
                                                            Variant="BitVariant.Text"
                                                            IconName="@BitIconName.Delete"
-                                                           Title="@Localizer[nameof(AppStrings.Remove)]"
-                                                           AriaLabel="@Localizer[nameof(AppStrings.Remove)]"
+                                                           Title="@Localizer[nameof(AppStrings.Delete)]"
+                                                           AriaLabel="@($"{Localizer[nameof(AppStrings.Delete)]}: {todo.Title}")"
                                                            OnClick="WrapHandled(() => { isDeleteDialogOpen = true; deletingTodoItem = todo; })" />
                                             </BitStack>
                                         }

@@ -45,6 +45,15 @@ public partial class AppAiChatButton
     [Parameter] public EventCallback OnClick { get; set; }
 
 
+    /// <summary>What the button's look says, in words.</summary>
+    private string Label => Status switch
+    {
+        { IsInVoiceCall: true } => Localizer[nameof(AppStrings.AiChatPanelBackToVoiceCall)],
+        { NeedsAnswer: true } => $"{Localizer[nameof(AppStrings.AiChatPanelTitle)]}: {Localizer[nameof(AppStrings.AiChatApprovalWaiting)]}",
+        { IsAnswering: true } => $"{Localizer[nameof(AppStrings.AiChatPanelTitle)]}: {Localizer[nameof(AppStrings.AiChatInProgress)]}",
+        _ => Localizer[nameof(AppStrings.AiChatPanelTitle)]
+    };
+
     private string CallTime => $"{(int)Status.VoiceCallTime!.Value.TotalMinutes}:{Status.VoiceCallTime.Value.Seconds:00}";
 
     private int CallColumns => TimeStartColumn + CallTime.Sum(ColumnsOf);

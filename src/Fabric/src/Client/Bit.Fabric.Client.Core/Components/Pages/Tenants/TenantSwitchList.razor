@@ -19,6 +19,7 @@
                                    IconName="@BitIconName.Accept"
                                    Loading="IsSwitching(tenant)"
                                    Disabled="IsWaiting(tenant)"
+                                   AriaLabel="@($"{Localizer[nameof(AppStrings.AcceptInvitation)]}: {GetDisplayName(tenant)}")"
                                    OnClick="WrapHandled(() => SwitchTo(tenant))">
                             @Localizer[nameof(AppStrings.AcceptInvitation)]
                         </BitButton>

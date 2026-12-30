@@ -111,7 +111,7 @@
                                 <BitText Typography="BitTypography.Body2" Weight="BitFontWeight.Semibold" Element="span">@window.Title</BitText>
                                 <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Element="span">@WhenOf(window)</BitText>
                             </span>
-                            <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Delete" AriaLabel="@Localizer[nameof(AppStrings.Delete)]"
+                            <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Delete" AriaLabel="@($"{Localizer[nameof(AppStrings.Delete)]}: {window.Title}")"
                                        Title="@Localizer[nameof(AppStrings.Delete)]" OnClick="WrapHandled(() => DeleteWindow(window))" />
                         </li>
                     }

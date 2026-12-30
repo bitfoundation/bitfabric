@@ -19,7 +19,7 @@ public class ARenamedTeamTests : AppPageTest
         var name = $"t{Guid.NewGuid():N}";
         await Page.GetByPlaceholder(AppStrings.EnterTenantName).First.FillEnsuringStable(name);
         await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Save, Exact = true }).Filter(new() { Visible = true }).First.ClickAsync();
-        await Page.Locator(".tenant-card").Filter(new() { HasText = name }).GetByRole(AriaRole.Button, new() { Name = AppStrings.Edit, Exact = true }).ClickAsync();
+        await Page.Locator(".tenant-card").Filter(new() { HasText = name }).GetByRole(AriaRole.Button, new() { Name = $"{AppStrings.Edit}: {name}", Exact = true }).ClickAsync();
         await Expect(AppShellPage.CurrentTenant(Page)).ToHaveTextAsync(name);
 
         var title = Page.GetByPlaceholder(AppStrings.EnterTenantTitle);

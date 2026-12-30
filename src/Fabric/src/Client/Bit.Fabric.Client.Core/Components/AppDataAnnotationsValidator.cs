@@ -40,7 +40,7 @@ public partial class AppDataAnnotationsValidator : AppComponentBase
         validationMessageStore = new ValidationMessageStore(EditContext);
     }
 
-    // Tells FocusInvalidField which form it's in.
+    // Tells App.focusInvalidField which form it's in.
     protected override void BuildRenderTree(RenderTreeBuilder builder)
     {
         builder.OpenElement(0, "span");
@@ -57,7 +57,7 @@ public partial class AppDataAnnotationsValidator : AppComponentBase
 
         focusInvalidField = false;
 
-        await WrapHandled(FocusInvalidField)();
+        await WrapHandled(async () => await JSRuntime.InvokeVoidAsync("App.focusInvalidField", markerId))();
     }
 
     private void OnFieldChanged(object? sender, FieldChangedEventArgs eventArgs)
@@ -266,23 +266,6 @@ public partial class AppDataAnnotationsValidator : AppComponentBase
 
         focusInvalidField = true;
         StateHasChanged();
-    }
-
-    private async Task FocusInvalidField()
-    {
-        string[] fields = ["input", "textarea", "button", "[tabindex]", "[contenteditable]"];
-
-        // A group of choices is marked invalid as a whole, so the focus goes to the first of them.
-        // Neither :has() nor :is(), which the oldest web views the apps run on don't have.
-        string[] places = [$"#{markerId} ~ ", $"#{markerId} ~ * "];
-        var selector = string.Join(", ", places.SelectMany(place => fields.SelectMany(field => new[] { $"{place}{field}[aria-invalid=true]", $"{place}[aria-invalid=true] {field}" })));
-
-        await using var field = await JSRuntime.InvokeAsync<IJSObjectReference?>("document.querySelector", selector);
-
-        if (field is not null)
-        {
-            await field.InvokeVoidAsync("focus");
-        }
     }
 
     public void ClearErrors()

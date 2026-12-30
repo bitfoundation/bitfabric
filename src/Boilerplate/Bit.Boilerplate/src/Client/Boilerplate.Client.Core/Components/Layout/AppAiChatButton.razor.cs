@@ -44,6 +44,15 @@ public partial class AppAiChatButton
     [Parameter, EditorRequired] public string AssistantName { get; set; } = default!;
 
 
+    /// <summary>What the button's look says, in words.</summary>
+    private string Label => Status switch
+    {
+        { IsInVoiceCall: true } => Localizer[nameof(AppStrings.AiChatPanelBackToVoiceCall)],
+        { NeedsAnswer: true } => $"{Localizer[nameof(AppStrings.AskAssistant), AssistantName]}: {Localizer[nameof(AppStrings.AiChatApprovalWaiting)]}",
+        { IsAnswering: true } => $"{Localizer[nameof(AppStrings.AskAssistant), AssistantName]}: {Localizer[nameof(AppStrings.AiChatInProgress)]}",
+        _ => Localizer[nameof(AppStrings.AskAssistant), AssistantName]
+    };
+
     private string CallTime => $"{(int)Status.VoiceCallTime!.Value.TotalMinutes}:{Status.VoiceCallTime.Value.Seconds:00}";
 
     private int CallColumns => TimeStartColumn + CallTime.Sum(ColumnsOf);
