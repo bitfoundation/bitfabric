@@ -25,8 +25,8 @@ public partial class DocsMcpReleasesTool
             brings, newest first. bit Boilerplate, bit CLI, bit BlazorUI and every other bit library ship together under one
             version number, so one answer covers all of them, and a stable version, such as 11.0.0, comes after every prerelease of it, such
             as 11.0.0-pre-26. Pass the version a project is on as its bit.json records it. Each version comes with its
-            highlights in plain words, grouped, as Markdown, the address of its page on bitfabric.co and of its full release
-            notes on GitHub. Without a version, it lists every version with release notes and gives the newest one's
+            page on bitfabric.co, its highlights as Markdown and its full release notes on GitHub, or with its page alone when
+            a newer stable version repeats them. Without a version, it lists every version with release notes and gives the newest one's
             highlights. The highlights are in English, or in Persian with language fa; tell them to the user in the user's own
             language.
             """,
@@ -94,14 +94,19 @@ public partial class DocsMcpReleasesTool
 
         foreach (var notes in newer)
         {
-            text.Append("\n\n").Append(Highlights(notes, language));
+            // The newest stable version's notes say again what the prereleases before it brought.
+            var isRepeated = notes.IsPrerelease && ReleaseNotesCatalog.VersionComparer.Instance.Compare(notes.Version, ReleaseNotesCatalog.Latest.Version) < 0;
+
+            text.Append("\n\n").Append(isRepeated ? Heading(notes, language) : Highlights(notes, language));
         }
 
         return DocsMcpToolResults.Succeeded(text.ToString());
     }
 
+    private static string Heading(VersionNotes notes, string language) => $"# {Name(notes)}, released {Day(notes)}: {ReleaseNotesCatalog.PageUrlOf(notes, language)}";
+
     private static string Highlights(VersionNotes notes, string language)
-        => $"# {Name(notes)}, released {Day(notes)}: {ReleaseNotesCatalog.PageUrlOf(notes, language)}\nFull release notes: https://github.com/bitfoundation/bitfabric/releases/tag/v-{notes.Version}\n\n{ReleaseNotesCatalog.Markdown(notes, language)}";
+        => $"{Heading(notes, language)}\nFull release notes: https://github.com/bitfoundation/bitfabric/releases/tag/v-{notes.Version}\n\n{ReleaseNotesCatalog.Markdown(notes, language)}";
 
     private static string Name(VersionNotes notes) => notes.IsPrerelease ? $"{notes.Version} (a prerelease)" : notes.Version;
 

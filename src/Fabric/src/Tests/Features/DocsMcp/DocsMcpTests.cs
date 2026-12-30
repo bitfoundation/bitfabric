@@ -180,8 +180,8 @@ public partial class DocsMcpTests
 
     /// <summary>
     /// One tool for bit platform's one version line (bitfabric-internal/specs/home-page.md, "The release notes"): every
-    /// version with release notes newer than the project's counts, prereleases included, newest first, each with its
-    /// highlights from the source bitfabric.co's release notes api reads, its page and its full notes on GitHub. A version may
+    /// version with release notes newer than the project's counts, prereleases included, newest first, each with its page and,
+    /// unless a newer stable version repeats them, its highlights and its full notes on GitHub. A version may
     /// be passed as its tag; without one, the tool lists the versions with the newest one's highlights. It only reads.
     /// </summary>
     [TestMethod]
@@ -203,6 +203,7 @@ public partial class DocsMcpTests
         Assert.StartsWith($"11.0.0-pre-22 is behind: {ReleaseNotesCatalog.All.Length} newer versions with release notes, the newest being {newest.Version}", behind);
         Assert.Contains("# 11.0.0, released 2026-12-02: https://bitfabric.co/en-US/releases/11.0.0\nFull release notes: https://github.com/bitfoundation/bitfabric/releases/tag/v-11.0.0\n\n### Starting and building\n\n- **See every page before it's built**: ", behind);
         Assert.Contains("# 11.0.0-pre-26 (a prerelease), released 2026-11-30: https://bitfabric.co/en-US/releases/11.0.0-pre-26", behind, "Prereleases count.");
+        Assert.DoesNotContain("# 11.0.0-pre-26 (a prerelease), released 2026-11-30: https://bitfabric.co/en-US/releases/11.0.0-pre-26\nFull release notes", behind, "11.0.0 brings all of it.");
         Assert.IsLessThan(behind.IndexOf("# 11.0.0-pre-26", StringComparison.Ordinal), behind.IndexOf("# 11.0.0,", StringComparison.Ordinal), "Newest first.");
 
         // Only the versions newer than the project's, which may be passed as its tag
