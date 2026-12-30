@@ -978,6 +978,7 @@
                         "src/Tests/Features/Products/ProductPageTakesASecondTryTests.cs",
                         "src/Tests/Features/Products/ProductListAnswersODataQueriesTests.cs",
                         "src/Tests/Features/Products/ShoppersRateAndReviewProductsTests.cs",
+                        "src/Tests/Features/Products/AProductCardRendersForItsProductTests.cs",
                         "src/Tests/Features/Products/TheStoreHomeShowsTheCatalogTests.cs",
                         "src/Tests/Features/Products/TheStoresListTakesAProductTwiceTests.cs",
                         "src/Tests/Features/Products/TheStoresListsTests.cs",

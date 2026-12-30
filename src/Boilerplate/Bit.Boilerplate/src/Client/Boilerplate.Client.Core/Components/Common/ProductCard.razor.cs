@@ -18,6 +18,9 @@ public partial class ProductCard
 
     [Parameter] public string? Class { get; set; }
 
+    /// <summary>A product is a class instance, which would re-render the card on each render of the list around it.</summary>
+    protected override object? GetParametersRenderKey() => (Product, HeadingLevel, Class);
+
     private bool IsSoldOut => Product is { StockQuantity: <= 0 };
 
     /// <summary>The one thing about it that matters most, on its picture.</summary>
