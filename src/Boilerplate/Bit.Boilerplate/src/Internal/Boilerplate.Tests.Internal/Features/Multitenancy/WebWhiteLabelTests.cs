@@ -31,8 +31,10 @@ public partial class WebWhiteLabelTests : AppTestBase
 
         await Page.GotoAsync(address);
 
-        var html = await (await LoadOn(Page, renderer, address)).TextAsync();
-        AssertHtmlShows(html, store, otherStore);
+        await LoadOn(Page, renderer, address);
+
+        // Asked for apart from the page: Playwright's Firefox can't read a page that came from its cache compressed with zstd.
+        AssertHtmlShows(await (await Page.APIRequest.GetAsync(address)).TextAsync(), store, otherStore);
 
         await AssertAppShows(store, otherStore);
         await AssertChatbotIs(store, otherStore);
@@ -177,7 +179,10 @@ public partial class WebWhiteLabelTests : AppTestBase
                 .Select(product => product.Name!)
                 .ToArrayAsync(TestContext.CancellationToken);
 
-            return new(tenantId, tenant.Title!, address, tenant.LogoId!.Value, tenant.AccentColor, assistantName, products);
+            // The app darkens a color that text in it wouldn't read well in.
+            var color = tenant.AccentColor is null ? null : TenantAccentStyle.CreateTheme(tenant.AccentColor, AppThemePresets.LightBackground, isDark: false).Color.Primary.Main!.ToLowerInvariant();
+
+            return new(tenantId, tenant.Title!, address, tenant.LogoId!.Value, color, assistantName, products);
         }
     }
 
