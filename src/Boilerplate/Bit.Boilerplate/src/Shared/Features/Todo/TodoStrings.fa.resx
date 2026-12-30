@@ -142,6 +142,9 @@
   <data name="DeleteTodoItem" xml:space="preserve">
     <value>حذف کار</value>
   </data>
+  <data name="SortBy" xml:space="preserve">
+    <value>مرتب‌سازی بر اساس</value>
+  </data>
   <data name="SortAscending" xml:space="preserve">
     <value>مرتب‌سازی صعودی</value>
   </data>

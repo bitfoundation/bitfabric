@@ -34,6 +34,7 @@ public partial class OfflineTodoList
     private string? selectedSort = nameof(AppStrings.Alphabetical);
 
     private string newTodoTitle = string.Empty;
+    private ElementReference page;
     private BitTextField newTodoInput = default!;
 
     private string? editingTitle;
@@ -230,6 +231,7 @@ public partial class OfflineTodoList
         await account!.TodoItems.DeleteAsync(deletingTodoItem.Id, CurrentCancellationToken);
 
         await Refresh();
+        await page.FocusAsync(preventScroll: true); // The pressed button is gone, and a field would open a phone's keyboard.
     }
 
     private async Task SaveTodoItem()

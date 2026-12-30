@@ -105,7 +105,8 @@
     }
 </style>
 
-<div class="@(FullScreen ? "bit-lds-wrapper-fs" : "bit-lds-wrapper-nfs")" style="@(FullScreen ? null : $"z-index:{zIndex}")">
+<div role="@(IsLeftInPage ? null : "status")" aria-label="@(IsLeftInPage ? null : localizer[nameof(AppStrings.Loading)])"
+     class="@(FullScreen ? "bit-lds-wrapper-fs" : "bit-lds-wrapper-nfs")" style="@(FullScreen ? null : $"z-index:{(IsLeftInPage ? -1 : 999)}")">
     <div class="bit-lds-grid">
         <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
     </div>

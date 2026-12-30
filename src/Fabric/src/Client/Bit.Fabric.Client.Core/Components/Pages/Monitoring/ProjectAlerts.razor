@@ -55,7 +55,7 @@
                                         }
                                     </span>
                                     <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Delete" Title="@Localizer[nameof(AppStrings.Delete)]"
-                                               AriaLabel="@Localizer[nameof(AppStrings.Delete)]" OnClick="WrapHandled(() => Remove(route))" />
+                                               AriaLabel="@($"{Localizer[nameof(AppStrings.Delete)]}: {ChannelText(route.Channel)}, {(route.Channel is ProjectAlertChannel.Webhook ? Host(route.Address) : route.UserName ?? MemberOf(route.UserId)?.Name)}")" OnClick="WrapHandled(() => Remove(route))" />
                                 </li>
                             }
                         </ul>

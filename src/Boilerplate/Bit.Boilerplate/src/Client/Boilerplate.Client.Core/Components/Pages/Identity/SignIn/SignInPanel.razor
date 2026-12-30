@@ -18,7 +18,7 @@
                     {
                         <BitStack HorizontalAlign="BitAlignment.Center" FillContent Size="BitSize.Medium">
                             <BitStack Size="BitSize.Small">
-                                <BitText Typography="BitTypography.H4">@Localizer[nameof(AppStrings.SignInPanelTitle)]</BitText>
+                                <BitText Typography="BitTypography.H4" Element="h1">@Localizer[nameof(AppStrings.SignInPanelTitle)]</BitText>
 
                                 @* With sign-up closed the code signs in only the accounts there are, so the page says no more than sign in. *@
                                 @if (FeatureSwitches.SignUp)
@@ -91,14 +91,10 @@
 
                                 <BitStack Horizontal Wrap HorizontalAlign="BitAlignment.SpaceBetween" VerticalAlign="BitAlignment.Center" Size="BitSize.Small" Class="sign-in-options">
                                     <BitCheckbox @bind-Value="model.RememberMe" OnChange="WrapHandled((bool rememberMe) => AuthManager.SetRememberMe(rememberMe))" Label="@Localizer[nameof(AppStrings.RememberMe)]" Classes="@(new() { Label = "sign-in-option" })" />
-                                    @if (internalSignInPanelType is SignInPanelType.Otp)
-                                    {
-                                        <BitLink Class="sign-in-option" OnClick="() => ChangeSignInPanelType(SignInPanelType.Password)">@Localizer[nameof(AppStrings.SignInByPassword)]</BitLink>
-                                    }
-                                    else
-                                    {
-                                        <BitLink Class="sign-in-option" OnClick="() => ChangeSignInPanelType(SignInPanelType.Otp)">@Localizer[nameof(AppStrings.SignInByOtp)]</BitLink>
-                                    }
+                                    @* One link, so the focus stays on it. *@
+                                    <BitLink Class="sign-in-option" OnClick="() => ChangeSignInPanelType(internalSignInPanelType is SignInPanelType.Otp ? SignInPanelType.Password : SignInPanelType.Otp)">
+                                        @Localizer[internalSignInPanelType is SignInPanelType.Otp ? nameof(AppStrings.SignInByPassword) : nameof(AppStrings.SignInByOtp)]
+                                    </BitLink>
                                 </BitStack>
 
                                 <BitStack Horizontal Size="BitSize.Small" VerticalAlign="BitAlignment.Center">

@@ -48,7 +48,7 @@ public class ATenantsAdminBrandsTheAppTests : AppPageTest
         await CreateTenant($"t{Guid.NewGuid():N}");
 
         // In the second one now, and the first has nothing of its own yet.
-        await Page.Locator(".tenant-card").Filter(new() { HasText = tenantName }).GetByRole(AriaRole.Button, new() { Name = AppStrings.Edit, Exact = true }).ClickAsync();
+        await Page.Locator(".tenant-card").Filter(new() { HasText = tenantName }).GetByRole(AriaRole.Button, new() { Name = $"{AppStrings.Edit}: {tenantName}", Exact = true }).ClickAsync();
         await Expect(Page.GetByText(string.Format(AppStrings.AppSettingsOfTenantSubtitle, tenantName)).First).ToBeVisibleAsync();
 
         var color = Setting(AppStrings.TenantAccentColorHint);
