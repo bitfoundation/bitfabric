@@ -70,25 +70,33 @@ public class SessionLifetimeTests
             Assert.AreNotEqual(rotating.RefreshToken, rotated.RefreshToken, "The refresh token wasn't replaced.");
             Assert.AreEqual(clock.GetUtcNow().ToUnixTimeSeconds(), (await ReadSession(server, rotating.SessionId))!.RenewedOn);
 
-            // A refresh token used again after it was replaced is a stolen copy: refused, and the session ends for the thief too.
+            // A refresh token used again after its replacement was used is a stolen copy: refused, and the session ends for the thief too.
             var replayed = await SignInOnANewDevice();
             clock.Advance(RefreshInterval);
-            await Refresh(replayed.Device, replayed.RefreshToken);
+            var replacement = await Refresh(replayed.Device, replayed.RefreshToken);
             clock.Advance(RefreshInterval);
+            await Refresh(replayed.Device, replacement.RefreshToken);
 
             var refused = await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => Refresh(replayed.Device, replayed.RefreshToken));
             Assert.AreEqual(AppStrings.SessionNoLongerValidMessage, refused.Message);
             Assert.IsNull(await ReadSession(server, replayed.SessionId), "A replayed refresh token left its session alive.");
 
-            // A device whose answer to a refresh was lost retries a few seconds later with the token it still has, and stays signed in...
+            // A device whose answer to a refresh was lost tries again with the token it still has, seconds or an hour later, and stays signed in...
             var flaky = await SignInOnANewDevice();
             clock.Advance(RefreshInterval);
-            await Refresh(flaky.Device, flaky.RefreshToken);
+            var lost = await Refresh(flaky.Device, flaky.RefreshToken);
             clock.Advance(TimeSpan.FromSeconds(3));
+            await Refresh(flaky.Device, flaky.RefreshToken);
+            clock.Advance(TimeSpan.FromHours(1));
 
-            Assert.IsNotNull((await Refresh(flaky.Device, flaky.RefreshToken)).AccessToken, "A retry after a lost answer signed the device out.");
+            var arrived = await Refresh(flaky.Device, flaky.RefreshToken);
+            clock.Advance(RefreshInterval);
+            Assert.IsNotNull((await Refresh(flaky.Device, arrived.RefreshToken)).AccessToken, "A retry after a lost answer signed the device out.");
 
-            // ...but only with the token the last refresh replaced, not an older one.
+            // ...while the token in the answer that was lost is no longer good for anything...
+            await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => Refresh(flaky.Device, lost.RefreshToken));
+
+            // ...and only the token the last refresh replaced is accepted, not an older one.
             var older = await SignInOnANewDevice();
             clock.Advance(RefreshInterval);
             var firstRotation = await Refresh(older.Device, older.RefreshToken);
