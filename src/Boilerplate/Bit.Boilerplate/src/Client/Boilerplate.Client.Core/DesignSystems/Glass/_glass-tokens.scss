@@ -95,9 +95,10 @@
         --glass-shade: #000000;
         --glass-elevated: #FFFFFF;
         --glass-segment-selected: #FFFFFF;
-        // A field on its own, as macOS 27 draws it, its line opaque so it shows on a white card too.
+        // What alone tells a field, an empty checkbox or a switch that is off from the page or its card stands 3:1 from it.
+        --glass-edge: #8A8A8E;
+        // A field on its own, as macOS 27 draws it.
         --glass-field: #FFFFFF;
-        --glass-field-border: var(--glass-separator-opaque);
     }
     @else {
         --glass-bg: #000000;
@@ -121,8 +122,8 @@
         --glass-elevated: #2C2C2E;
         // Apple's Gray 3, a step darker than the kit's #636366, so a colored label on it reads 4.5:1 too.
         --glass-segment-selected: #48484A;
+        --glass-edge: #7C7C80;
         --glass-field: rgb(255 255 255 / 0.05);
-        --glass-field-border: rgb(255 255 255 / 0.1);
     }
 }
 
@@ -162,7 +163,7 @@
     --bit-clr-#{$name}-text: #{$on} !important;
     --bit-clr-#{$name}-dis: #{glass(fill-4)} !important;
     --bit-clr-#{$name}-dis-text: #{glass(label-3)} !important;
-    --bit-clr-#{$name}-focus: color-mix(in srgb, #{glass(tint)} 50%, transparent) !important;
+    --bit-clr-#{$name}-focus: color-mix(in srgb, #{glass(tint)} 70%, transparent) !important;
     --bit-clr-#{$name}-fg: #{$fg} !important;
     --bit-clr-#{$name}-tint: color-mix(in srgb, #{$fill} 15%, #{glass(bg-2)}) !important;
 }
@@ -173,7 +174,7 @@
     --bit-clr-#{$name}-active: #{$active} !important;
     --bit-clr-#{$name}-dis: #{glass(fill-4)} !important;
     --bit-clr-#{$name}-dis-text: #{glass(label-3)} !important;
-    --bit-clr-#{$name}-focus: color-mix(in srgb, #{glass(tint)} 50%, transparent) !important;
+    --bit-clr-#{$name}-focus: color-mix(in srgb, #{glass(tint)} 70%, transparent) !important;
 }
 
 // The system colors for the status roles, each filling under a label that reads at 4.5:1, its text on a surface read at
@@ -296,7 +297,7 @@ $glass-spring-bouncy: linear(0, 0.075, 0.241, 0.436, 0.62, 0.772, 0.887, 0.965, 
     --bit-shp-radius-tab-indicator-base: 9999px;
     --bit-shp-radius-sheet: 2.375rem;
     --bit-shp-radius-progress: 9999px;
-    // The focus ring: the tint at 50%, 3.5pt.
+    // The focus ring: the tint at 70%, where Apple's 50% stands 2.3:1 from a light page, 3.5pt.
     --bit-shp-focus-ring-width: 0.21875rem;
     --bit-shp-focus-ring-offset: 0.0625rem;
 

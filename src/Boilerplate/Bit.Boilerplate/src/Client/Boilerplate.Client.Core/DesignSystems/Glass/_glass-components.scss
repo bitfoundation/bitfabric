@@ -35,7 +35,7 @@
     --bit-Button-text-active-background: #{glass(fill-3)};
     --bit-Button-text-active-color: #{glass(tint)};
     --bit-Button-text-disabled-color: #{glass(label-3)};
-    --bit-Button-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-Button-focus-color: var(--bit-clr-pri-focus);
     --bit-Button-float-shadow: var(--glass-sm-shadow), 0 4px 12px rgb(0 0 0 / 0.15);
 
     --bit-ActionButton-color: #{glass(tint)};
@@ -117,7 +117,7 @@
     --bit-ScrollToTop-active-color: var(--glass-on-glass);
     --bit-ScrollToTop-border-width: 0;
     --bit-ScrollToTop-float-shadow: var(--glass-sm-shadow);
-    --bit-ScrollToTop-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-ScrollToTop-focus-color: var(--bit-clr-pri-focus);
 
     --bit-MenuButton-font-size: #{glass-pt(17)};
     --bit-MenuButton-fill-background: #{glass(tint-fill)};
@@ -204,8 +204,8 @@
     --bit-TextField-line-height: 1.375rem;
     --bit-TextField-background: #{glass(field)};
     --bit-TextField-hover-background: #{glass(field)};
-    --bit-TextField-border-color: #{glass(field-border)};
-    --bit-TextField-hover-border-color: #{glass(field-border)};
+    --bit-TextField-border-color: #{glass(edge)};
+    --bit-TextField-hover-border-color: #{glass(edge)};
     --bit-TextField-focus-border-color: #{glass(tint)};
     --bit-TextField-radius: var(--bit-shp-radius-control);
     --bit-TextField-placeholder-color: #{glass(label-2)};
@@ -223,8 +223,8 @@
     --bit-NumberField-font-size: #{glass-pt(17)};
     --bit-NumberField-label-font-size: #{glass-pt(15)};
     --bit-NumberField-background: #{glass(field)};
-    --bit-NumberField-border-color: #{glass(field-border)};
-    --bit-NumberField-hover-border-color: #{glass(field-border)};
+    --bit-NumberField-border-color: #{glass(edge)};
+    --bit-NumberField-hover-border-color: #{glass(edge)};
     --bit-NumberField-radius: var(--bit-shp-radius-control);
     --bit-NumberField-disabled-background: #{glass(fill-4)};
     --bit-NumberField-affix-background: transparent;
@@ -232,15 +232,14 @@
     --bit-NumberField-button-active-background: var(--glass-pressed);
     --bit-PhoneInput-min-height: 2.75rem;
     --bit-PhoneInput-background: #{glass(field)};
-    --bit-PhoneInput-border-color: #{glass(field-border)};
-    --bit-PhoneInput-hover-border-color: #{glass(field-border)};
+    --bit-PhoneInput-border-color: #{glass(edge)};
+    --bit-PhoneInput-hover-border-color: #{glass(edge)};
     --bit-PhoneInput-radius: var(--bit-shp-radius-control);
     --bit-PhoneInput-disabled-background: #{glass(fill-4)};
     --bit-PhoneInput-dropdown-background: transparent;
     --bit-OtpInput-input-height: 2.75rem;
     --bit-OtpInput-background: #{glass(field)};
-    // Nothing but its line tells an empty cell from the page, so it stands 3:1 from it.
-    --bit-OtpInput-border-color: #{glass(gray)};
+    --bit-OtpInput-border-color: #{glass(edge)};
     --bit-OtpInput-hover-background: #{glass(field)};
     --bit-OtpInput-hover-border-color: #{glass(gray)};
     --bit-OtpInput-filled-background: #{glass(field)};
@@ -253,8 +252,8 @@
     --bit-TagsInput-font-size: #{glass-pt(17)};
     --bit-TagsInput-tag-font-size: #{glass-pt(15)};
     --bit-TagsInput-background: #{glass(field)};
-    --bit-TagsInput-border-color: #{glass(field-border)};
-    --bit-TagsInput-hover-border-color: #{glass(field-border)};
+    --bit-TagsInput-border-color: #{glass(edge)};
+    --bit-TagsInput-hover-border-color: #{glass(edge)};
     --bit-TagsInput-focus-border-color: #{glass(tint)};
     --bit-TagsInput-radius: var(--bit-shp-radius-control);
     --bit-TagsInput-disabled-background: #{glass(fill-4)};
@@ -273,8 +272,8 @@
     --bit-TimePicker-label-font-size: #{glass-pt(15)};
     --bit-TimePicker-label-color: #{glass(label-2)};
     --bit-TimePicker-background: #{glass(field)};
-    --bit-TimePicker-border-color: #{glass(field-border)};
-    --bit-TimePicker-hover-border-color: #{glass(field-border)};
+    --bit-TimePicker-border-color: #{glass(edge)};
+    --bit-TimePicker-hover-border-color: #{glass(edge)};
     --bit-TimePicker-radius: var(--bit-shp-radius-control);
     --bit-TimePicker-callout-background: transparent;
     --bit-TimePicker-callout-radius: var(--glass-radius-menu);
@@ -286,7 +285,7 @@
     --bit-CircularTimePicker-label-font-size: #{glass-pt(15)};
     --bit-CircularTimePicker-label-color: #{glass(label-2)};
     --bit-CircularTimePicker-input-background: #{glass(field)};
-    --bit-CircularTimePicker-border-color: #{glass(field-border)};
+    --bit-CircularTimePicker-border-color: #{glass(edge)};
     --bit-CircularTimePicker-border-radius: var(--bit-shp-radius-control);
     --bit-CircularTimePicker-callout-background: transparent;
     --bit-CircularTimePicker-callout-radius: var(--glass-radius-menu);
@@ -299,7 +298,7 @@
     --bit-DatePicker-input-font-size: #{glass-pt(17)};
     --bit-DatePicker-description-font-size: #{glass-pt(13)};
     --bit-DatePicker-input-background: #{glass(field)};
-    --bit-DatePicker-input-border-color: #{glass(field-border)};
+    --bit-DatePicker-input-border-color: #{glass(edge)};
     --bit-DatePicker-input-radius: var(--bit-shp-radius-control);
     --bit-DatePicker-callout-background: transparent;
     --bit-DatePicker-callout-radius: var(--glass-radius-menu);
@@ -322,7 +321,7 @@
     --bit-DateRangePicker-error-font-size: #{glass-pt(13)};
     --bit-DateRangePicker-input-font-size: #{glass-pt(17)};
     --bit-DateRangePicker-input-background: #{glass(field)};
-    --bit-DateRangePicker-input-border-color: #{glass(field-border)};
+    --bit-DateRangePicker-input-border-color: #{glass(edge)};
     --bit-DateRangePicker-input-radius: var(--bit-shp-radius-control);
     --bit-DateRangePicker-callout-background: transparent;
     --bit-DateRangePicker-callout-radius: var(--glass-radius-menu);
@@ -372,15 +371,15 @@
     --bit-Dropdown-min-height: 2.75rem;
     --bit-Dropdown-font-size: #{glass-pt(17)};
     --bit-Dropdown-radius: var(--bit-shp-radius-control);
-    --bit-Dropdown-border-color: #{glass(field-border)};
-    --bit-Dropdown-hover-border-color: #{glass(field-border)};
+    --bit-Dropdown-border-color: #{glass(edge)};
+    --bit-Dropdown-hover-border-color: #{glass(edge)};
     --bit-Dropdown-background: #{glass(field)};
     --bit-Dropdown-label-color: #{glass(label-2)};
     --bit-Dropdown-label-font-size: #{glass-pt(15)};
     --bit-Dropdown-description-font-size: #{glass-pt(13)};
     --bit-Dropdown-placeholder-color: #{glass(label-2)};
     --bit-Dropdown-icon-color: #{glass(label-2)};
-    --bit-Dropdown-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-Dropdown-focus-color: var(--bit-clr-pri-focus);
 
     // The tab bar: a 62pt Small glass capsule, items 54 tall 4 inside it, the selected one a capsule of the secondary
     // fill with its icon and label in the tint, labels Semibold 10.
@@ -401,7 +400,7 @@
     --bit-NavBar-selected-background: rgb(120 120 128 / 0.16);
     --bit-NavBar-selected-font-weight: 600;
     --bit-NavBar-indicator-color: transparent;
-    --bit-NavBar-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-NavBar-focus-color: var(--bit-clr-pri-focus);
 
     // The sidebar (iPadOS and macOS 27): 44pt rows, the selected one a capsule of the tertiary fill, icons in the tint.
     --bit-Nav-item-radius: 9999px;
@@ -442,13 +441,13 @@
     --bit-Pivot-item-padding-inline: clamp(0.5rem, 2vw, 0.875rem);
     --bit-Pivot-gap: 0;
 
-    // The switch: a 64x28 track, green when on and the tertiary label while off, around a white 38x24 capsule knob.
+    // The switch: a 64x28 track, green when on and gray while off, around a white 38x24 capsule knob.
     --bit-Toggle-track-width: 4rem;
     --bit-Toggle-track-height: 1.75rem;
     --bit-Toggle-border-width: 0;
-    --bit-Toggle-track-background: #{glass(label-3)};
+    --bit-Toggle-track-background: #{glass(edge)};
     --bit-Toggle-track-border-color: transparent;
-    --bit-Toggle-hover-track-background: #{glass(label-3)};
+    --bit-Toggle-hover-track-background: #{glass(edge)};
     --bit-Toggle-hover-track-border-color: transparent;
     --bit-Toggle-thumb-color: #{glass(knob)};
     --bit-Toggle-hover-thumb-color: #{glass(knob)};
@@ -461,16 +460,16 @@
     --bit-Toggle-thumb-shadow: 0 3px 8px rgb(0 0 0 / 0.15), 0 3px 1px rgb(0 0 0 / 0.06);
     --bit-Toggle-thumb-active-scale: 1;
     --bit-Toggle-label-font-size: #{glass-pt(17)};
-    --bit-Toggle-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-Toggle-focus-color: var(--bit-clr-pri-focus);
     --bit-Toggle-transition-duration: var(--glass-spring-snappy-duration);
 
     // A macOS checkbox and radio at iPad size: the tint under a white mark.
-    --bit-Checkbox-border-color: #{glass(label-3)};
+    --bit-Checkbox-border-color: #{glass(edge)};
     --bit-Checkbox-hover-border-color: #{glass(label-2)};
     --bit-Checkbox-border-width: 0.0625rem;
     --bit-Checkbox-radius: 0.375rem;
     --bit-Checkbox-box-size: 1.25rem;
-    --bit-ChoiceGroup-circle-color: #{glass(label-3)};
+    --bit-ChoiceGroup-circle-color: #{glass(edge)};
     --bit-ChoiceGroup-circle-hover-color: #{glass(label-2)};
     --bit-ChoiceGroup-circle-border-width: 0.0625rem;
     --bit-ChoiceGroup-padding: 0;
@@ -592,7 +591,7 @@
     --bit-Card-active-shadow: none;
     --bit-Card-selected-color: #{glass(tint)};
     --bit-Card-divider-color: #{glass(separator)};
-    --bit-Card-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-Card-focus-color: var(--bit-clr-pri-focus);
     --bit-Card-title-font-size: #{glass-pt(17)};
     --bit-Card-title-font-weight: 600;
     --bit-Card-subtitle-color: #{glass(label-2)};
@@ -616,7 +615,7 @@
     --bit-Link-active-color: color-mix(in srgb, #{glass(tint)} 70%, #{glass(label)});
     --bit-Link-visited-color: #{glass(tint)};
     --bit-Link-disabled-color: #{glass(label-3)};
-    --bit-Link-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-Link-focus-color: var(--bit-clr-pri-focus);
     --bit-Text-code-background: #{glass(fill-4)};
     --bit-Text-code-radius: 0.375rem;
     --bit-Label-color: #{glass(label-2)};
@@ -674,7 +673,7 @@
     --bit-DataGrid-detail-background: #{glass(bg)};
     --bit-DataGrid-footer-background: #{glass(bg-2)};
     --bit-DataGrid-accent-color: #{glass(tint)};
-    --bit-DataGrid-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-DataGrid-focus-color: var(--bit-clr-pri-focus);
     --bit-DataGrid-placeholder-color: #{glass(label-2)};
     --bit-DataGrid-disabled-color: #{glass(label-3)};
 
@@ -692,22 +691,22 @@
     --bit-Chart-loading-color: #{glass(label-2)};
     --bit-Chart-loading-spinner-color: #{glass(label-2)};
     --bit-Chart-inactive-opacity: 0.3;
-    --bit-Chart-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-Chart-focus-color: var(--bit-clr-pri-focus);
 
     --bit-CodeEditor-background: #{glass(field)};
-    --bit-CodeEditor-border-color: #{glass(field-border)};
+    --bit-CodeEditor-border-color: #{glass(edge)};
     --bit-CodeEditor-label-color: #{glass(label-2)};
-    --bit-CodeEditor-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-CodeEditor-focus-color: var(--bit-clr-pri-focus);
 
     // No iOS control: an editor is a text view in a card, its toolbar borderless buttons in the label color, the one that is on in the tint over its 15%.
     @each $editor in MarkdownEditor, RichTextEditor {
         --bit-#{$editor}-background: #{glass(field)};
         --bit-#{$editor}-color: #{glass(label)};
-        --bit-#{$editor}-border-color: #{glass(field-border)};
+        --bit-#{$editor}-border-color: #{glass(edge)};
         --bit-#{$editor}-border-radius: 0.8125rem;
         --bit-#{$editor}-divider-color: #{glass(separator)};
         --bit-#{$editor}-error-color: #{glass(red-text)};
-        --bit-#{$editor}-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+        --bit-#{$editor}-focus-color: var(--bit-clr-pri-focus);
         --bit-#{$editor}-placeholder-color: #{glass(label-2)};
         --bit-#{$editor}-toolbar-background: transparent;
         --bit-#{$editor}-button-size: 2.25rem;
@@ -743,13 +742,13 @@
     --bit-AiChatMessage-system-border-color: transparent;
     --bit-AiChatMessage-system-color: #{glass(label-2)};
     --bit-AiPromptInput-background: #{glass(field)};
-    --bit-AiPromptInput-border-color: #{glass(field-border)};
+    --bit-AiPromptInput-border-color: #{glass(edge)};
     --bit-AiPromptInput-radius: 1.375rem;
     --bit-AiPromptInput-color: #{glass(label)};
     --bit-AiPromptInput-font-size: #{glass-pt(17)};
     --bit-AiPromptInput-placeholder-color: #{glass(label-2)};
     --bit-AiPromptInput-hint-color: #{glass(label-2)};
-    --bit-AiPromptInput-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-AiPromptInput-focus-color: var(--bit-clr-pri-focus);
     --bit-AiPromptInput-disabled-background: #{glass(fill-4)};
     --bit-AiPromptInput-disabled-color: #{glass(label-3)};
     --bit-AiPromptInput-menu-background: #{glass(elevated)};
@@ -805,7 +804,7 @@
     --bit-Accordion-divider-color: #{glass(separator)};
     --bit-Accordion-disabled-background: #{glass(bg-2)};
     --bit-Accordion-disabled-color: #{glass(label-3)};
-    --bit-Accordion-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-Accordion-focus-color: var(--bit-clr-pri-focus);
     --bit-AccordionList-divider-color: #{glass(separator)};
     --bit-AccordionList-empty-color: #{glass(label-2)};
 
@@ -826,14 +825,14 @@
     --bit-TextField-required-color: #{glass(red-text)};
     --bit-TextField-error-color: #{glass(red-text)};
     --bit-TextField-invalid-border-color: #{glass(red-text)};
-    --bit-TextField-invalid-focus-color: color-mix(in srgb, #{glass(red)} 50%, transparent);
-    --bit-TextField-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-TextField-invalid-focus-color: color-mix(in srgb, #{glass(red-text)} 70%, transparent);
+    --bit-TextField-focus-color: var(--bit-clr-pri-focus);
     --bit-TextField-disabled-color: #{glass(label-3)};
     --bit-TextField-spinner-color: #{glass(label-2)};
     --bit-TextField-spinner-track-color: transparent;
     --bit-NumberField-color: #{glass(label)};
     --bit-NumberField-placeholder-color: #{glass(label-2)};
-    --bit-NumberField-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-NumberField-focus-color: var(--bit-clr-pri-focus);
     --bit-NumberField-label-color: #{glass(label-2)};
     --bit-NumberField-description-color: #{glass(label-2)};
     --bit-NumberField-description-font-size: #{glass-pt(13)};
@@ -852,9 +851,9 @@
     --bit-OtpInput-color: #{glass(label)};
     --bit-OtpInput-font-size: #{glass-pt(22)};
     --bit-OtpInput-font-weight: 600;
-    --bit-OtpInput-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-OtpInput-focus-color: var(--bit-clr-pri-focus);
     --bit-OtpInput-invalid-color: #{glass(red-text)};
-    --bit-OtpInput-invalid-focus-color: color-mix(in srgb, #{glass(red)} 50%, transparent);
+    --bit-OtpInput-invalid-focus-color: color-mix(in srgb, #{glass(red-text)} 70%, transparent);
     --bit-OtpInput-separator-color: #{glass(label-3)};
     --bit-OtpInput-label-color: #{glass(label-2)};
     --bit-OtpInput-label-font-size: #{glass-pt(15)};
@@ -871,7 +870,7 @@
     --bit-SearchBox-clear-button-hover-color: #{glass(label)};
     --bit-SearchBox-clear-button-hover-background: transparent;
     --bit-SearchBox-clear-button-active-background: transparent;
-    --bit-SearchBox-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-SearchBox-focus-color: var(--bit-clr-pri-focus);
     --bit-SearchBox-invalid-color: #{glass(red-text)};
     --bit-SearchBox-disabled-background: #{glass(fill-4)};
     --bit-SearchBox-disabled-color: #{glass(label-3)};
@@ -911,7 +910,7 @@
     --bit-PhoneInput-footer-font-size: #{glass-pt(13)};
     --bit-PhoneInput-required-color: #{glass(red-text)};
     --bit-PhoneInput-invalid-color: #{glass(red-text)};
-    --bit-PhoneInput-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-PhoneInput-focus-color: var(--bit-clr-pri-focus);
     --bit-PhoneInput-disabled-color: #{glass(label-3)};
     --bit-PhoneInput-disabled-border-color: transparent;
     --bit-PhoneInput-caret-color: #{glass(tint)};
@@ -936,8 +935,8 @@
         --bit-#{$picker}-font-size: #{glass-pt(17)};
         --bit-#{$picker}-color: #{glass(label)};
         --bit-#{$picker}-background: #{glass(field)};
-        --bit-#{$picker}-border-color: #{glass(field-border)};
-        --bit-#{$picker}-hover-border-color: #{glass(field-border)};
+        --bit-#{$picker}-border-color: #{glass(edge)};
+        --bit-#{$picker}-hover-border-color: #{glass(edge)};
         --bit-#{$picker}-radius: var(--bit-shp-radius-control);
         --bit-#{$picker}-label-color: #{glass(label-2)};
         --bit-#{$picker}-label-font-size: #{glass-pt(15)};
@@ -948,7 +947,7 @@
         --bit-#{$picker}-footer-font-size: #{glass-pt(13)};
         --bit-#{$picker}-required-color: #{glass(red-text)};
         --bit-#{$picker}-invalid-color: #{glass(red-text)};
-        --bit-#{$picker}-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+        --bit-#{$picker}-focus-color: var(--bit-clr-pri-focus);
         --bit-#{$picker}-disabled-background: #{glass(fill-4)};
         --bit-#{$picker}-disabled-border-color: transparent;
         --bit-#{$picker}-disabled-color: #{glass(label-3)};
@@ -981,7 +980,7 @@
     --bit-Checkbox-required-color: #{glass(red-text)};
     --bit-Checkbox-disabled-color: #{glass(fill-3)};
     --bit-Checkbox-disabled-text-color: #{glass(label-3)};
-    --bit-Checkbox-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-Checkbox-focus-color: var(--bit-clr-pri-focus);
     --bit-Checkbox-icon-size: 0.875rem;
     --bit-ChoiceGroup-circle-size: 1.25rem;
     --bit-ChoiceGroup-dot-size: 0.5rem;
@@ -1002,7 +1001,7 @@
     --bit-ChoiceGroup-required-color: #{glass(red-text)};
     --bit-ChoiceGroup-disabled-color: #{glass(label-3)};
     --bit-ChoiceGroup-disabled-text-color: #{glass(label-3)};
-    --bit-ChoiceGroup-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-ChoiceGroup-focus-color: var(--bit-clr-pri-focus);
     // Its Outline and Fill items are the rows of an inset grouped card, a checked one in the tint.
     --bit-ChoiceGroup-item-radius: 0.8125rem;
     --bit-ChoiceGroup-item-background: #{glass(bg-2)};
@@ -1063,7 +1062,7 @@
         --bit-#{$component}-error-color: #{glass(red-text)};
     }
     --bit-FileUpload-success-color: #{glass(green-text)};
-    --bit-FileUpload-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-FileUpload-focus-color: var(--bit-clr-pri-focus);
     --bit-FileUpload-disabled-background: #{glass(fill-4)};
     --bit-FileUpload-disabled-border-color: transparent;
     --bit-FileUpload-disabled-color: #{glass(label-3)};
@@ -1113,7 +1112,7 @@
     --bit-ColorPicker-swatch-ring-color: #{glass(label)};
     --bit-ColorPicker-invalid-color: #{glass(red-text)};
     --bit-ColorPicker-required-color: #{glass(red-text)};
-    --bit-ColorPicker-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-ColorPicker-focus-color: var(--bit-clr-pri-focus);
     --bit-ColorPicker-button-color: #{glass(tint)};
     --bit-ColorPicker-button-radius: 9999px;
     --bit-ColorPicker-button-hover-background: #{glass(fill-4)};
@@ -1123,7 +1122,7 @@
     --bit-BasicList-loading-color: #{glass(label-2)};
     --bit-BasicList-spinner-color: #{glass(label-2)};
     --bit-BasicList-empty-color: #{glass(label-2)};
-    --bit-BasicList-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-BasicList-focus-color: var(--bit-clr-pri-focus);
     --bit-BasicList-load-more-background: transparent;
     --bit-BasicList-load-more-color: #{glass(tint)};
     --bit-BasicList-load-more-font-size: #{glass-pt(17)};
@@ -1150,7 +1149,7 @@
     --bit-Carousel-dot-current-color: #{glass(label)};
     --bit-Carousel-dot-current-hover-color: #{glass(label)};
     --bit-Carousel-dot-current-length: 0.5rem;
-    --bit-Carousel-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-Carousel-focus-color: var(--bit-clr-pri-focus);
 
     // A contact's monogram: white initials on the system gray, its name in Body and its detail in the secondary label.
     --bit-Persona-coin-background: #{glass(gray-fill)};
@@ -1165,7 +1164,7 @@
     --bit-Persona-presence-busy-color: #{glass(red)};
     --bit-Persona-presence-dnd-color: #{glass(red)};
     --bit-Persona-presence-offline-color: #{glass(gray)};
-    --bit-Persona-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-Persona-focus-color: var(--bit-clr-pri-focus);
     --bit-Persona-action-color: #{glass(tint)};
     --bit-Persona-action-background: #{glass(fill-3)};
     --bit-Persona-action-hover-background: #{glass(fill-2)};
@@ -1194,7 +1193,7 @@
     --bit-Tag-disabled-color: #{glass(label-3)};
     --bit-Tag-icon-color: currentcolor;
     --bit-Tag-padding-x: 0.75rem;
-    --bit-Tag-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-Tag-focus-color: var(--bit-clr-pri-focus);
 }
 
 $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg stroke='black' stroke-width='4.4' stroke-linecap='round'%3E%3Cline x1='20' y1='10.8' x2='20' y2='2.4' transform='rotate(0 20 20)' opacity='1'/%3E%3Cline x1='20' y1='10.8' x2='20' y2='2.4' transform='rotate(45 20 20)' opacity='0.3'/%3E%3Cline x1='20' y1='10.8' x2='20' y2='2.4' transform='rotate(90 20 20)' opacity='0.35'/%3E%3Cline x1='20' y1='10.8' x2='20' y2='2.4' transform='rotate(135 20 20)' opacity='0.42'/%3E%3Cline x1='20' y1='10.8' x2='20' y2='2.4' transform='rotate(180 20 20)' opacity='0.5'/%3E%3Cline x1='20' y1='10.8' x2='20' y2='2.4' transform='rotate(225 20 20)' opacity='0.6'/%3E%3Cline x1='20' y1='10.8' x2='20' y2='2.4' transform='rotate(270 20 20)' opacity='0.72'/%3E%3Cline x1='20' y1='10.8' x2='20' y2='2.4' transform='rotate(315 20 20)' opacity='0.86'/%3E%3C/g%3E%3C/svg%3E");
@@ -1244,7 +1243,7 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
         }
 
         &:focus-visible {
-            outline: 0.21875rem solid color-mix(in srgb, #{glass(tint)} 50%, transparent);
+            outline: 0.21875rem solid var(--bit-clr-pri-focus);
         }
     }
 
@@ -1299,7 +1298,7 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
     }
 
     .glass-field:focus-within {
-        box-shadow: 0 0 0 0.21875rem color-mix(in srgb, #{glass(tint)} 50%, transparent);
+        box-shadow: 0 0 0 0.21875rem var(--bit-clr-pri-focus);
     }
 
     // Some fields fill their box, some the text in it and a picker both, and the fill is translucent.
@@ -1327,7 +1326,7 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
     }
 
     .glass-search:focus-within {
-        box-shadow: 0 0 0 0.21875rem color-mix(in srgb, #{glass(tint)} 50%, transparent);
+        box-shadow: 0 0 0 0.21875rem var(--bit-clr-pri-focus);
     }
 
     // Menus and popovers: 32 corners concentric with their 20-corner rows, 10 inside.
@@ -1789,7 +1788,7 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
         transition: box-shadow var(--bit-mot-duration-short) var(--bit-mot-easing);
 
         &:focus-within {
-            box-shadow: 0 0 0 0.21875rem color-mix(in srgb, #{glass(tint)} 50%, transparent);
+            box-shadow: 0 0 0 0.21875rem var(--bit-clr-pri-focus);
         }
     }
 
@@ -1817,7 +1816,7 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
     // A tool panel's fields are fields and its buttons bordered: the tertiary fill under the tint.
     .glass-editor-panel {
         input:not([type="checkbox"], [type="radio"], [type="color"]) {
-            border-color: #{glass(field-border)};
+            border-color: #{glass(edge)};
             background-color: #{glass(field)};
             color: #{glass(label)};
         }
