@@ -189,7 +189,7 @@ public partial class AppShellUITests : AppPageTest
         await AppShellPage.AiChatLauncher(Page).ClickAsync();
 
         var panel = Page.GetByRole(AriaRole.Dialog, new() { Name = AppStrings.AiChatPanelTitle });
-        await Expect(panel).ToContainTextAsync(string.Format(AppStrings.AiChatPanelInitialResponse, $" {TestData.DefaultTestFullName}"));
+        await Expect(panel).ToContainTextAsync(string.Format(AppStrings.AiChatPanelInitialResponse, $" {TestData.DefaultTestFullName}", "Ava"));
     }
 
     [TestMethod]

@@ -149,7 +149,10 @@
     <value>De assistent is bezet. Probeer het over {0} seconden opnieuw.</value>
   </data>
   <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
-    <value>Laat uw contactgegevens achter, dan neemt een medewerker contact met u op.</value>
+    <value>Iemand neemt contact met u op.</value>
+  </data>
+  <data name="AiChatHumanFollowUpVisitorPrompt" xml:space="preserve">
+    <value>Laat uw e-mailadres of telefoonnummer achter, dan neemt iemand contact met u op.</value>
   </data>
   <data name="AiChatHumanFollowUpConversationSummary" xml:space="preserve">
     <value>Samenvatting van het gesprek</value>
@@ -284,7 +287,7 @@
     <value>Het antwoord werd te lang en stopt hier. Vraag om de rest.</value>
   </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>Hallo{0}! Ik ben hier om je app-ervaring geweldig te maken! Heb je een vraag of heb je hulp nodig?</value>
+    <value>Hallo{0}! Ik ben {1}. Waarmee kan ik je helpen?</value>
   </data>
   <data name="AiChatNoModelAnswer" xml:space="preserve">
     <value>Deze assistent is nog niet ingesteld en kan dus geen vragen beantwoorden. Dat kan zodra de AI-sleutel is toegevoegd.</value>

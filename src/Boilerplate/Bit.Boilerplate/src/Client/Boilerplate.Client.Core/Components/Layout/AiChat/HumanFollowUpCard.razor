@@ -13,7 +13,7 @@ else
             <AppDataAnnotationsValidator />
             <BitStack Gap="0.75rem">
                 <BitText Typography="BitTypography.Subtitle1">
-                    @Localizer[nameof(AppStrings.AiChatHumanFollowUpPrompt)]
+                    @Localizer[CurrentUser is null ? nameof(AppStrings.AiChatHumanFollowUpVisitorPrompt) : nameof(AppStrings.AiChatHumanFollowUpPrompt)]
                 </BitText>
 
                 @* Drafted by the model, so the user gets the last word on it. *@
@@ -34,7 +34,7 @@ else
                 {
                     <BitTextField ReadOnly
                                   FullWidth
-                                  Value="@CurrentUser.DisplayName"
+                                  Value="@SignedInAs"
                                   Label="@Localizer[nameof(AppStrings.AiChatHumanFollowUpSignedInAs)]" />
                 }
                 else
@@ -42,6 +42,7 @@ else
                     <BitStack Gap="0">
                         <BitTextField @bind-Value="request.Email"
                                       FullWidth Type="BitInputType.Email"
+                                      AutoComplete="@BitAutoCompleteValue.Email"
                                       Immediate DebounceTime="500"
                                       Label="@Localizer[nameof(AppStrings.Email)]"
                                       Placeholder="@Localizer[nameof(AppStrings.EmailPlaceholder)]" />

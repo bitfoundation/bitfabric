@@ -149,7 +149,10 @@
     <value>Assistenten är upptagen. Försök igen om {0} sekunder.</value>
   </data>
   <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
-    <value>Lämna dina kontaktuppgifter så hör en handläggare av sig till dig.</value>
+    <value>Någon hör av sig till dig.</value>
+  </data>
+  <data name="AiChatHumanFollowUpVisitorPrompt" xml:space="preserve">
+    <value>Lämna din e-postadress eller ditt telefonnummer så hör någon av sig till dig.</value>
   </data>
   <data name="AiChatHumanFollowUpConversationSummary" xml:space="preserve">
     <value>Sammanfattning av konversationen</value>
@@ -284,7 +287,7 @@
     <value>Svaret blev för långt och slutar här. Be om resten.</value>
   </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>Hej{0}! Jag är här för att göra din app-upplevelse fantastisk! Har du en fråga eller behöver du hjälp?</value>
+    <value>Hej{0}! Jag är {1}. Vad kan jag hjälpa dig med?</value>
   </data>
   <data name="AiChatNoModelAnswer" xml:space="preserve">
     <value>Den här assistenten är inte konfigurerad än, så den kan inte svara på frågor. Det kan den när dess AI-nyckel har lagts till.</value>

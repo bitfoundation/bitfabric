@@ -149,7 +149,10 @@
     <value>सहायक व्यस्त है। {0} सेकंड में फिर से प्रयास करें।</value>
   </data>
   <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
-    <value>अपनी संपर्क जानकारी छोड़ें, एक सहायता प्रतिनिधि आपसे संपर्क करेगा।</value>
+    <value>हमारी टीम से कोई आपसे संपर्क करेगा।</value>
+  </data>
+  <data name="AiChatHumanFollowUpVisitorPrompt" xml:space="preserve">
+    <value>अपना ईमेल या फ़ोन नंबर छोड़ें, हमारी टीम से कोई आपसे संपर्क करेगा।</value>
   </data>
   <data name="AiChatHumanFollowUpConversationSummary" xml:space="preserve">
     <value>बातचीत का सारांश</value>
@@ -284,7 +287,7 @@
     <value>उत्तर बहुत लंबा हो गया और यहीं रुक गया। बाकी हिस्सा पूछें।</value>
   </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>नमस्ते{0}! मैं यहां आपके ऐप अनुभव को शानदार बनाने के लिए हूं! कोई प्रश्न है या मदद चाहिए?</value>
+    <value>नमस्ते{0}! मैं {1} हूँ। आपको किस चीज़ में मदद चाहिए?</value>
   </data>
   <data name="AiChatNoModelAnswer" xml:space="preserve">
     <value>यह असिस्टेंट अभी सेट अप नहीं है, इसलिए सवालों के जवाब नहीं दे सकता। इसकी AI कुंजी जुड़ते ही यह जवाब देने लगेगा।</value>

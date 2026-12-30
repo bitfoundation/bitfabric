@@ -152,7 +152,10 @@
     <value>{0} er optaget. Prøv igen om {1} sekunder.</value>
   </data>
   <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
-    <value>Efterlad dine kontaktoplysninger, så vender en medarbejder tilbage til dig.</value>
+    <value>En medarbejder vender tilbage til dig.</value>
+  </data>
+  <data name="AiChatHumanFollowUpVisitorPrompt" xml:space="preserve">
+    <value>Skriv din e-mail eller dit telefonnummer, så vender en medarbejder tilbage til dig.</value>
   </data>
   <data name="AiChatHumanFollowUpConversationSummary" xml:space="preserve">
     <value>Opsummering af samtalen</value>

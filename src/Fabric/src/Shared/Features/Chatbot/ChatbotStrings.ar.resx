@@ -149,7 +149,10 @@
     <value>المساعد مشغول. حاول مرة أخرى بعد {0} ثانية.</value>
   </data>
   <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
-    <value>اترك بيانات التواصل الخاصة بك وسيتواصل معك أحد موظفي الدعم.</value>
+    <value>سيتواصل معك أحد أفراد فريقنا.</value>
+  </data>
+  <data name="AiChatHumanFollowUpVisitorPrompt" xml:space="preserve">
+    <value>اترك بريدك الإلكتروني أو رقم هاتفك وسيتواصل معك أحد أفراد فريقنا.</value>
   </data>
   <data name="AiChatHumanFollowUpConversationSummary" xml:space="preserve">
     <value>ملخص المحادثة</value>
@@ -284,7 +287,7 @@
     <value>أصبحت الإجابة طويلة جدًا وتوقفت هنا. اطلب بقيتها.</value>
   </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>مرحبًا{0}! أنا هنا لجعل تجربة التطبيق رائعة! هل لديك سؤال أو تحتاج مساعدة؟</value>
+    <value>مرحبًا{0}! أنا {1}. كيف يمكنني مساعدتك؟</value>
   </data>
   <data name="AiChatNoModelAnswer" xml:space="preserve">
     <value>لم يتم إعداد هذا المساعد بعد، لذلك لا يمكنه الإجابة عن الأسئلة. سيجيب بعد إضافة مفتاح الذكاء الاصطناعي الخاص به.</value>

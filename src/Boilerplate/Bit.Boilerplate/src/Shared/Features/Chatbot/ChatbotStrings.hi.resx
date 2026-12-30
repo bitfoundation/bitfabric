@@ -152,7 +152,10 @@
     <value>{0} अभी व्यस्त है। {1} सेकंड में फिर से प्रयास करें।</value>
   </data>
   <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
-    <value>अपनी संपर्क जानकारी छोड़ें, एक सहायता प्रतिनिधि आपसे संपर्क करेगा।</value>
+    <value>हमारी टीम से कोई आपसे संपर्क करेगा।</value>
+  </data>
+  <data name="AiChatHumanFollowUpVisitorPrompt" xml:space="preserve">
+    <value>अपना ईमेल या फ़ोन नंबर छोड़ें, हमारी टीम से कोई आपसे संपर्क करेगा।</value>
   </data>
   <data name="AiChatHumanFollowUpConversationSummary" xml:space="preserve">
     <value>बातचीत का सारांश</value>

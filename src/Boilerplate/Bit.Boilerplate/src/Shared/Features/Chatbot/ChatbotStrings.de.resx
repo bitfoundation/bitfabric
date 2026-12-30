@@ -152,7 +152,10 @@
     <value>{0} ist gerade ausgelastet. Versuchen Sie es in {1} Sekunden erneut.</value>
   </data>
   <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
-    <value>Hinterlassen Sie Ihre Kontaktdaten, und ein Mitarbeiter meldet sich bei Ihnen.</value>
+    <value>Jemand meldet sich bei Ihnen.</value>
+  </data>
+  <data name="AiChatHumanFollowUpVisitorPrompt" xml:space="preserve">
+    <value>Hinterlassen Sie Ihre E-Mail-Adresse oder Telefonnummer, und jemand meldet sich bei Ihnen.</value>
   </data>
   <data name="AiChatHumanFollowUpConversationSummary" xml:space="preserve">
     <value>Zusammenfassung des Gesprächs</value>

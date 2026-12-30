@@ -29,6 +29,11 @@ public partial class HumanFollowUpCard
 
     private bool isSending;
 
+    /// <summary>The name with where the answer goes: the account's email, or else its phone number.</summary>
+    private string? SignedInAs => (CurrentUser?.Email ?? CurrentUser?.PhoneNumber) is { } contact && string.IsNullOrWhiteSpace(CurrentUser?.FullName) is false
+        ? $"{CurrentUser.FullName} ({contact})"
+        : CurrentUser?.DisplayName;
+
     protected override async Task OnInitAsync()
     {
         request.ConversationSummary = ConversationSummary;
@@ -70,7 +75,8 @@ public partial class HumanFollowUpCard
     [DtoResourceType(typeof(AppStrings))]
     public class FollowUpRequest : IValidatableObject
     {
-        /// <summary>Checked in <see cref="Validate"/> rather than with [Required], whose message would need a new resx key.</summary>
+        [Required(ErrorMessage = nameof(AppStrings.RequiredAttribute_ValidationError))]
+        [Display(Name = nameof(AppStrings.AiChatHumanFollowUpConversationSummary))]
         public string? ConversationSummary { get; set; }
 
         [EmailAddress(ErrorMessage = nameof(AppStrings.EmailAddressAttribute_ValidationError))]
@@ -86,12 +92,6 @@ public partial class HumanFollowUpCard
 
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
-            if (string.IsNullOrWhiteSpace(ConversationSummary))
-                yield return new ValidationResult(
-                    errorMessage: "The conversation summary is required.",
-                    memberNames: [nameof(ConversationSummary)]
-                );
-
             if (IsSignedIn is false && string.IsNullOrWhiteSpace(Email) && string.IsNullOrWhiteSpace(PhoneNumber))
                 yield return new ValidationResult(
                     errorMessage: nameof(AppStrings.EitherProvideEmailOrPhoneNumber),

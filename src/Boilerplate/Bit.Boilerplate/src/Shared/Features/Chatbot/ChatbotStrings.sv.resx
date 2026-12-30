@@ -152,7 +152,10 @@
     <value>{0} är upptagen. Försök igen om {1} sekunder.</value>
   </data>
   <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
-    <value>Lämna dina kontaktuppgifter så hör en handläggare av sig till dig.</value>
+    <value>Någon hör av sig till dig.</value>
+  </data>
+  <data name="AiChatHumanFollowUpVisitorPrompt" xml:space="preserve">
+    <value>Lämna din e-postadress eller ditt telefonnummer så hör någon av sig till dig.</value>
   </data>
   <data name="AiChatHumanFollowUpConversationSummary" xml:space="preserve">
     <value>Sammanfattning av konversationen</value>

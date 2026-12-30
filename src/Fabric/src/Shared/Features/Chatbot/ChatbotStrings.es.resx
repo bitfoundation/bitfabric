@@ -149,7 +149,10 @@
     <value>El asistente está ocupado. Inténtalo de nuevo en {0} segundos.</value>
   </data>
   <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
-    <value>Deja tus datos de contacto y un operador se pondrá en contacto contigo.</value>
+    <value>Alguien se pondrá en contacto contigo.</value>
+  </data>
+  <data name="AiChatHumanFollowUpVisitorPrompt" xml:space="preserve">
+    <value>Deja tu correo electrónico o tu número de teléfono y alguien se pondrá en contacto contigo.</value>
   </data>
   <data name="AiChatHumanFollowUpConversationSummary" xml:space="preserve">
     <value>Resumen de la conversación</value>
@@ -284,7 +287,7 @@
     <value>La respuesta era demasiado larga y termina aquí. Pide el resto.</value>
   </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>¡Saludos{0}! Estoy aquí para hacer que tu experiencia en la app sea genial. ¿Tienes una pregunta o necesitas ayuda?</value>
+    <value>¡Hola{0}! Soy {1}. ¿En qué puedo ayudarte?</value>
   </data>
   <data name="AiChatNoModelAnswer" xml:space="preserve">
     <value>Este asistente aún no está configurado, así que no puede responder a preguntas. Lo hará en cuanto se añada su clave de IA.</value>

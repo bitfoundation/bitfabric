@@ -152,7 +152,10 @@
     <value>{0} 正忙。请在 {1} 秒后重试。</value>
   </data>
   <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
-    <value>留下你的联系方式，人工客服会与你联系。</value>
+    <value>会有专人与你联系。</value>
+  </data>
+  <data name="AiChatHumanFollowUpVisitorPrompt" xml:space="preserve">
+    <value>留下你的电子邮件或电话号码，会有专人与你联系。</value>
   </data>
   <data name="AiChatHumanFollowUpConversationSummary" xml:space="preserve">
     <value>对话摘要</value>

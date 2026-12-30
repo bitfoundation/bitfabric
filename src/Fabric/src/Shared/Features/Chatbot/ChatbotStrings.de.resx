@@ -149,7 +149,10 @@
     <value>Der Assistent ist gerade ausgelastet. Versuchen Sie es in {0} Sekunden erneut.</value>
   </data>
   <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
-    <value>Hinterlassen Sie Ihre Kontaktdaten, und ein Mitarbeiter meldet sich bei Ihnen.</value>
+    <value>Jemand meldet sich bei Ihnen.</value>
+  </data>
+  <data name="AiChatHumanFollowUpVisitorPrompt" xml:space="preserve">
+    <value>Hinterlassen Sie Ihre E-Mail-Adresse oder Telefonnummer, und jemand meldet sich bei Ihnen.</value>
   </data>
   <data name="AiChatHumanFollowUpConversationSummary" xml:space="preserve">
     <value>Zusammenfassung des Gesprächs</value>
@@ -284,7 +287,7 @@
     <value>Die Antwort wurde zu lang und endet hier. Fragen Sie nach dem Rest.</value>
   </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>Hallo{0}! Ich bin hier, um Ihr App-Erlebnis fantastisch zu machen! Haben Sie eine Frage oder brauchen Sie Hilfe?</value>
+    <value>Hallo{0}! Ich bin {1}. Wobei kann ich Ihnen helfen?</value>
   </data>
   <data name="AiChatNoModelAnswer" xml:space="preserve">
     <value>Dieser Assistent ist noch nicht eingerichtet und kann daher keine Fragen beantworten. Er antwortet, sobald sein KI-Schlüssel hinterlegt ist.</value>

@@ -61,7 +61,7 @@ public partial class AppAiChat : IAppAiChat
     private AppAiChatStatus status = new();
 
     private string GreetingText
-        => Localizer[nameof(AppStrings.AiChatPanelInitialResponse), string.IsNullOrWhiteSpace(CurrentUser?.DisplayName) ? string.Empty : $" {CurrentUser.DisplayName}"];
+        => Localizer[nameof(AppStrings.AiChatPanelInitialResponse), string.IsNullOrWhiteSpace(CurrentUser?.DisplayName) ? string.Empty : $" {CurrentUser.DisplayName}", "Ava"]; // The name its instructions give it (See SystemPromptConfiguration)
 
     protected override async Task OnInitAsync()
     {

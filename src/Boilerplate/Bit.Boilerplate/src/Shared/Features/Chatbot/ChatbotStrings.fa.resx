@@ -152,7 +152,10 @@
     <value>{0} مشغول است. {1} ثانیه دیگر دوباره تلاش کنید.</value>
   </data>
   <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
-    <value>اطلاعات تماس خود را وارد کنید تا یک اپراتور با شما تماس بگیرد.</value>
+    <value>یک نفر از تیم ما به شما پاسخ می‌دهد.</value>
+  </data>
+  <data name="AiChatHumanFollowUpVisitorPrompt" xml:space="preserve">
+    <value>ایمیل یا شماره تلفن خود را بنویسید تا یک نفر از تیم ما به شما پاسخ دهد.</value>
   </data>
   <data name="AiChatHumanFollowUpConversationSummary" xml:space="preserve">
     <value>خلاصهٔ گفتگو</value>
