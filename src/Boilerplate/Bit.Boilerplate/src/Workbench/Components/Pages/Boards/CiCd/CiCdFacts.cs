@@ -140,16 +140,16 @@ public static class CiCdFacts
     [
         new(BitIconName.Package, "Build and push the images", "build_server, on a GitHub-hosted runner, tags them with the environment and the commit", CiCdServing.Old),
         new(BitIconName.Settings, "Write the Compose project", "its .env, each app's settings file and the AppCertificate, from the environment's secrets", CiCdServing.Old),
+        new(BitIconName.Broom, "Remove old images", "older than 72 hours; the running ones stay", CiCdServing.Old),
         new(BitIconName.CloudDownload, "Pull the images", "up to three tries", CiCdServing.Old),
-        new(BitIconName.Database, "Migrate the database", "a one-shot migrations container, while the old version still serves", CiCdServing.Old),
+        new(BitIconName.Database, "Migrate the database", "a one-shot migrations container checks the settings first, while the old version still serves", CiCdServing.Old),
         new(BitIconName.Play, "Start everything but the apps", "the database and the other services the Compose project has", CiCdServing.Old),
         new(BitIconName.Sync, "Replace the apps", "each new container starts beside the old one; once every new one is healthy, they take over together and the old ones stop", CiCdServing.OldThenNew),
         new(BitIconName.Undo, "Undo what this version lacks", "on Test, deploying an older commit: the Down of the migrations it doesn't have, with the image that was running", CiCdServing.New),
-        new(BitIconName.Broom, "Remove old images", "older than 72 hours; the running ones stay", CiCdServing.New),
-        new(BitIconName.Globe, "Check the public addresses", "once the swap is done, each address's /alive must answer within five minutes; /health is reported", CiCdServing.New),
         //#if (cloudflare == true)
-        new(BitIconName.Cloud, "Purge Cloudflare's cache", "so users get the new version at once", CiCdServing.New)
+        new(BitIconName.Cloud, "Purge Cloudflare's cache", "so users get the new version at once", CiCdServing.New),
         //#endif
+        new(BitIconName.Globe, "Check the public addresses", "once the swap is done, each address's /alive must answer within five minutes; /health is reported", CiCdServing.New)
     ];
 
     /// <summary>Settings set one each, as the guide's examples have them.</summary>
