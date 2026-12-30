@@ -227,7 +227,7 @@ public static class IDistributedApplicationBuilderExtensions
         public IResourceBuilder<ContainerResource> AddTextEmbeddingsInference()
         {
             return builder.AddContainer("embedding", "ghcr.io/huggingface/text-embeddings-inference", "cpu-1.10")
-                .WithArgs("--model-id", "BAAI/bge-small-en-v1.5")
+                .WithArgs("--model-id", "Alibaba-NLP/gte-multilingual-base")
                 .WithVolume("tei-data", "/data")
                 .WithHttpEndpoint(targetPort: 80)
                 .WithExplicitStart();

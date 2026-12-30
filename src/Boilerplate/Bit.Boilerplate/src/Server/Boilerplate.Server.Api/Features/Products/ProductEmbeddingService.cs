@@ -16,7 +16,8 @@ namespace Boilerplate.Server.Api.Features.Products;
 /// </summary>
 public partial class ProductEmbeddingService
 {
-    private const float DISTANCE_THRESHOLD = 0.65f;
+    // Each model spreads its distances differently: this suits the two models the settings name.
+    private const float DISTANCE_THRESHOLD = 0.45f;
 
     [AutoInject] private IHostEnvironment env = default!;
     [AutoInject] private AppDbContext dbContext = default!;

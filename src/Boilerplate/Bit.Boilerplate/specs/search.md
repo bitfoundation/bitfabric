@@ -13,7 +13,7 @@ Finding the app's data from what someone types, and giving an AI the data it ans
 - **Hybrid search: keywords first.** Where both kinds of search matter, a full-text search runs first, and the vector search only when it finds too few. It isn't built yet.
 - **RAG.** An AI searches through a tool, narrows the results with its own filters, keeps the closest ten, and only picks and orders them. The names, prices and links it shows come from the data.
 <!--#if ((database == "PostgreSQL" || database == "SqlServer") && module == "Sales" && signalR == true)-->
-  - The AI chat's product recommendations work this way (`GetProductRecommendations`, `ai-chat.md`). The assistant searches in English and adds the shopper's own language after it, so a model that learned English only still finds the products.
+  - The AI chat's product recommendations work this way (`GetProductRecommendations`, `ai-chat.md`). The assistant searches in English, with the shopper's own words after it: the first finds products by their words where embeddings are off, the second keeps what a translation loses.
 <!--#endif-->
   - Acceptance: an answer names only rows the search returned.
 <!--#if (database == "PostgreSQL" || database == "SqlServer")-->
@@ -21,16 +21,16 @@ Finding the app's data from what someone types, and giving an AI the data it ans
 - **Built so far: search by meaning over products** (`ProductEmbeddingService`, `products.md`).
   - It's off as shipped. `AppDbContext.IsEmbeddingEnabled` and a migration turn it on.
   - Each product saved then gets a vector blended from its short number, name, summary, highlights, specifications, description, pictures' alt texts and category.
-  - A search returns the products closer than 0.65 in cosine distance, closest first, whatever order the list asks for.
+  - A search returns the products closer than 0.45 in cosine distance, closest first, whatever order the list asks for.
 <!--#if (module == "Admin")-->
   - The Products page's search box uses it.
 <!--#endif-->
   - It needs an embedding generator. An OpenAI-compatible one is used once `AI:OpenAI:EmbeddingApiKey` is set, and otherwise the Hugging Face endpoint `AI:HuggingFace:EmbeddingEndpoint`.
-  - The vector column's size matches the model: 384 for the local `BAAI/bge-small-en-v1.5`, 1536 for `text-embedding-3-small`.
-  - The local model learned English only. Searching across languages takes a multilingual model such as `text-embedding-3-small`.
+  - Both models the settings name are multilingual, so a shopper finds the products in their own language, whatever language the products are written in: `Alibaba-NLP/gte-multilingual-base` runs beside the app without a key, and `google/gemini-embedding-2` through Open Router answers better once it has one.
+  - The vector column holds 768 numbers, what the first returns and what the second is asked for. The two models' vectors don't compare: after changing the model, every product is embedded again, and the distance is chosen again.
   - With it off, a search in Development finds the products whose name or category holds any of the words, however they are typed, those that hold the most first, and a search anywhere else fails, and the log names the setting.
   - Acceptance:
-    - With it on, a saved product is found by a search worded unlike its name.
+    - With it on, a saved product is found by a search worded unlike its name, and by one in another language than its texts.
     - A save fails while the generator doesn't answer.
     - The sample products are seeded without vectors, so they're found only once they're saved again.
 <!--#else-->

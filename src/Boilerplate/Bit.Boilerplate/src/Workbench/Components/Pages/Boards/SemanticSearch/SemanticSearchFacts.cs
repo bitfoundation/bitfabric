@@ -42,7 +42,7 @@ public static class SemanticSearchFacts
     public const string AppHostProgramFile = "src/Server/Boilerplate.Server.AppHost/Program.cs";
     public const string AppHostExtensionsFile = "src/Server/Boilerplate.Server.AppHost/Infrastructure/Extensions/IDistributedApplicationBuilderExtensions.cs";
 
-    public const string DistanceThreshold = "0.65";
+    public const string DistanceThreshold = "0.45";
 
     public static readonly GuideExcerpt ServiceSummary = new(ServiceFile, """
         /// <summary>
@@ -55,17 +55,18 @@ public static class SemanticSearchFacts
         /// </summary>
         public partial class ProductEmbeddingService
         {
-            private const float DISTANCE_THRESHOLD = 0.65f;
+            // Each model spreads its distances differently: this suits the two models the settings name.
+            private const float DISTANCE_THRESHOLD = 0.45f;
 
             [AutoInject] private IHostEnvironment env = default!;
             [AutoInject] private AppDbContext dbContext = default!;
             [AutoInject] private IEmbeddingGenerator<string, Embedding<float>> embeddingGenerator = default!;
-        """, [5, 7, 15]);
+        """, [5, 7, 16]);
 
     public static readonly GuideExcerpt EmbeddingSample = new("Embeddings, for illustration", """
-        "laptop computer" → [0.23, -0.45, 0.78, ..., 0.12]  (384 dimensions)
-        "notebook PC"     → [0.25, -0.43, 0.80, ..., 0.14]  (384 dimensions)
-        "apple fruit"     → [-0.67, 0.34, -0.21, ..., 0.89] (384 dimensions)
+        "laptop computer" → [0.23, -0.45, 0.78, ..., 0.12]  (768 dimensions)
+        "notebook PC"     → [0.25, -0.43, 0.80, ..., 0.14]  (768 dimensions)
+        "apple fruit"     → [-0.67, 0.34, -0.21, ..., 0.89] (768 dimensions)
         """, [1, 2]);
 
     /// <summary>The searches the distance visual offers.</summary>
@@ -118,7 +119,7 @@ public static class SemanticSearchFacts
             {
                 Endpoint = appSettings.AI.OpenAI.EmbeddingEndpoint,
                 Transport = new HttpClientPipelineTransport(sp.GetRequiredService<IHttpClientFactory>().CreateClient("AI"))
-            }).AsIEmbeddingGenerator())
+            }).AsIEmbeddingGenerator(defaultModelDimensions: 768))
             .UseLogging()
             .UseOpenTelemetry(configure: c => c.EnableSensitiveData = env.IsDevelopment());
         }
@@ -135,9 +136,9 @@ public static class SemanticSearchFacts
 
     public static readonly GuideExcerpt OpenAiSettings = new(AppSettingsFile, """
         "OpenAI": {
-            "EmbeddingModel": "text-embedding-3-small",
+            "EmbeddingModel": "google/gemini-embedding-2",
             "EmbeddingApiKey": null,
-            "EmbeddingEndpoint": "https://api.openai.com/v1",
+            "EmbeddingEndpoint": "https://openrouter.ai/api/v1",
             "OpenAI_Comment": "Chat, embedding and speech are separate deployments: each might carry its own model, endpoint and key."
         },
         """, [2, 3, 4]);
@@ -146,12 +147,12 @@ public static class SemanticSearchFacts
     /// <summary>Where the Hugging Face endpoint runs on a developer's machine: the app host's embedding resource.</summary>
     public static readonly GuidePart[] LocalEndpoint =
     [
-        new GuideText("Out of the box the OpenAI key is empty and the Hugging Face endpoint is set, so the Hugging Face generator is the one you get. In development the AppHost runs that endpoint as its `embedding` resource, a Text Embeddings Inference container (Hugging Face's server for embedding models) with `BAAI/bge-small-en-v1.5`, and points the server at it, replacing the shipped `http://localhost:7000` with the container's own address:"),
+        new GuideText("Out of the box `AI:OpenAI:EmbeddingApiKey` is empty and the Hugging Face endpoint is set, so the Hugging Face generator is the one you get. In development the AppHost runs that endpoint as its `embedding` resource, a Text Embeddings Inference container (Hugging Face's server for embedding models) with `Alibaba-NLP/gte-multilingual-base`, and points the server at it, replacing the shipped `http://localhost:7000` with the container's own address:"),
         new GuideCode(new(AppHostExtensionsFile, """
             public IResourceBuilder<ContainerResource> AddTextEmbeddingsInference()
             {
                 return builder.AddContainer("embedding", "ghcr.io/huggingface/text-embeddings-inference", "cpu-1.10")
-                    .WithArgs("--model-id", "BAAI/bge-small-en-v1.5")
+                    .WithArgs("--model-id", "Alibaba-NLP/gte-multilingual-base")
                     .WithVolume("tei-data", "/data")
                     .WithHttpEndpoint(targetPort: 80)
                     .WithExplicitStart();
@@ -175,7 +176,7 @@ public static class SemanticSearchFacts
         }
         """, [3]);
 
-    public const string StartEndpointStep = "Start the generator: the `embedding` resource in the Aspire dashboard, or set an OpenAI key. `Embed` and every search call it.";
+    public const string StartEndpointStep = "Start the generator: the `embedding` resource in the Aspire dashboard, or set `AI:OpenAI:EmbeddingApiKey`. `Embed` and every search call it.";
     //#else
     //#if (IsInsideProjectTemplate == true)
     /*
@@ -183,19 +184,19 @@ public static class SemanticSearchFacts
     /// <summary>Where the Hugging Face endpoint runs on a developer's machine: a container started by hand.</summary>
     public static readonly GuidePart[] LocalEndpoint =
     [
-        new GuideText("Out of the box the OpenAI key is empty and the Hugging Face endpoint is set, so the Hugging Face generator is the one you get. The shipped endpoint, `http://localhost:7000`, is the Text Embeddings Inference container (Hugging Face's server for embedding models) that the comment beside it runs, with `BAAI/bge-small-en-v1.5`:"),
+        new GuideText("Out of the box `AI:OpenAI:EmbeddingApiKey` is empty and the Hugging Face endpoint is set, so the Hugging Face generator is the one you get. The shipped endpoint, `http://localhost:7000`, is the Text Embeddings Inference container (Hugging Face's server for embedding models) that the comment beside it runs, with `Alibaba-NLP/gte-multilingual-base`:"),
         new GuideCallout(true, "Nothing listens until you start it", "Run the command in the comment once; until that container answers, every call to the generator fails.")
     ];
 
     public static readonly GuideExcerpt HuggingFaceSettings = new(AppSettingsFile, """
         "HuggingFace": {
             "EmbeddingApiKey": null,
-            "EmbeddingModel_Comment": "Run locally using `docker run -d --restart unless-stopped --name tei-embedding -p 7000:80 -v tei_data:/data ghcr.io/huggingface/text-embeddings-inference:cpu-1.10 --model-id BAAI/bge-small-en-v1.5`",
+            "EmbeddingModel_Comment": "Run locally using `docker run -d --restart unless-stopped --name tei-embedding -p 7000:80 -v tei_data:/data ghcr.io/huggingface/text-embeddings-inference:cpu-1.10 --model-id Alibaba-NLP/gte-multilingual-base`",
             "EmbeddingEndpoint": "http://localhost:7000"
         }
         """, [3, 4]);
 
-    public const string StartEndpointStep = "Start the generator: the container from the comment in `appsettings.json`, or set an OpenAI key. `Embed` and every search call it.";
+    public const string StartEndpointStep = "Start the generator: the container from the comment in `appsettings.json`, or set `AI:OpenAI:EmbeddingApiKey`. `Embed` and every search call it.";
     //#if (IsInsideProjectTemplate == true)
     */
     //#endif
@@ -204,7 +205,7 @@ public static class SemanticSearchFacts
     public static readonly GuideExcerpt ColumnConfiguration = new(ConfigurationFile, """
         if (AppDbContext.IsEmbeddingEnabled)
         {
-            builder.Property(p => p.Embedding).HasColumnType("vector(384)"); // Dimensions depend on the embedding model configured under `AI` - 384 suits a small local model; text-embedding-3-small produces 1536.
+            builder.Property(p => p.Embedding).HasColumnType("vector(768)"); // What gte-multilingual-base returns, and what Program.Services.cs asks a hosted model for.
         }
         else
         {
@@ -281,7 +282,7 @@ public static class SemanticSearchFacts
             public void Configure(EntityTypeBuilder<Product> builder)
             {
                 builder.Property(p => p.Embedding)
-                       .HasColumnType("vector(384)");
+                       .HasColumnType("vector(768)");
 
                 builder.HasIndex(p => p.Embedding)
                        .HasMethod("diskann")
