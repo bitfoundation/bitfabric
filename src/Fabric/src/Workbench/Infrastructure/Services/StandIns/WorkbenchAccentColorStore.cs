@@ -1,23 +1,22 @@
-namespace Bit.Fabric.Workbench.Components.Chrome;
+namespace Bit.Fabric.Workbench.Infrastructure.Services.StandIns;
 
 /// <summary>
 /// The store behind bit's accent switcher in a view: the view's accent setting comes first, and an accent picked on
-/// the page is kept in the chrome store, so it survives reloads and reaches screenshots.
+/// the page is kept with what the view's device keeps, so it survives reloads and reaches screenshots.
 /// </summary>
-public partial class ChromeAccentStore : IBitAccentColorStore
+public sealed class WorkbenchAccentColorStore(WorkbenchDeviceStore deviceStore, WorkbenchScenarioState scenarioState) : IBitAccentColorStore
 {
-    [AutoInject] private ChromeStore chromeStore = default!;
-    [AutoInject] private WorkbenchScenarioState scenarioState = default!;
+    private const string AccentItem = "accent";
 
     /// <summary>The view's accent setting when it has one, otherwise the accent last picked on the page.</summary>
-    public Task<string?> GetAccentAsync() => Task.FromResult(scenarioState.Scenario.Accent ?? chromeStore.Accent);
+    public Task<string?> GetAccentAsync() => Task.FromResult(scenarioState.Scenario.Accent ?? deviceStore.Items.GetValueOrDefault(AccentItem));
 
     public Task SetAccentAsync(string accent)
     {
         // The view's own accent setting is not a pick, so it isn't stored.
         if (string.Equals(accent, scenarioState.Scenario.Accent, StringComparison.OrdinalIgnoreCase) is false)
         {
-            chromeStore.PickAccent(accent);
+            deviceStore.SetItem(AccentItem, accent);
         }
 
         return Task.CompletedTask;
@@ -25,7 +24,7 @@ public partial class ChromeAccentStore : IBitAccentColorStore
 
     public Task RemoveAccentAsync()
     {
-        chromeStore.PickAccent(null);
+        deviceStore.SetItem(AccentItem, null);
 
         return Task.CompletedTask;
     }

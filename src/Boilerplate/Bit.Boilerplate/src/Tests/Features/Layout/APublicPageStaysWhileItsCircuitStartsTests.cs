@@ -22,7 +22,13 @@ public class APublicPageStaysWhileItsCircuitStartsTests : AppPageTest
         // The menu's items: the nav panel's links, or with the Sales module the top bar's sections.
         var menuItems = ".nav-panel a:not(.footer-stack a)";
         //#if (module == "Sales")
+        //#if (IsInsideProjectTemplate == true)
+        /*
+        //#endif
         menuItems = ".top-bar .section";
+        //#if (IsInsideProjectTemplate == true)
+        */
+        //#endif
         //#endif
 
         // From the moment the prerendered page is parsed: the least text the page's article holds, and the fewest of the menu's items.

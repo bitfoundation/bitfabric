@@ -39,18 +39,12 @@ public class SideMenuUITests : AppViewPageTest
 
         await OpenSideMenu();
 
-        await Expect(SideMenuLink(WorkbenchStrings.ThemePageTitle)).ToBeVisibleAsync();
-
         foreach (var title in new[] { AppStrings.Home, AppStrings.Terms, AppStrings.About })
         {
             await Expect(SideMenuLink(title)).ToBeVisibleAsync();
         }
 
-        foreach (var title in new[] { WorkbenchStrings.AssistantTitle, AppStrings.Settings })
-        {
-            await Expect(SideMenuLink(title)).ToHaveCountAsync(0);
-        }
-
+        await Expect(SideMenuLink(AppStrings.Settings)).ToHaveCountAsync(0);
         await Expect(SideMenuGroup(AppStrings.Management)).ToHaveCountAsync(0);
 
         //#if (module == "Admin")
@@ -69,10 +63,7 @@ public class SideMenuUITests : AppViewPageTest
 
         await OpenSideMenu();
 
-        foreach (var title in new[] { WorkbenchStrings.AssistantTitle, AppStrings.Settings })
-        {
-            await Expect(SideMenuLink(title)).ToBeVisibleAsync();
-        }
+        await Expect(SideMenuLink(AppStrings.Settings)).ToBeVisibleAsync();
 
         //#if (module == "Admin")
         await Press(SideMenuGroup(AppStrings.AdminPanel));
@@ -143,44 +134,35 @@ public class SideMenuUITests : AppViewPageTest
     {
         await OpenWorkbench("theme");
 
-        await OpenSideMenu();
-        await Press(SideMenuLink(WorkbenchStrings.AssistantTitle));
+        await Expect(PageTitle).ToHaveTextAsync(WorkbenchStrings.ThemePageTitle);
 
-        await Expect(PageTitle).ToHaveTextAsync(WorkbenchStrings.AssistantTitle);
-        await Expect(View().GetByRole(AriaRole.Textbox, new() { Name = WorkbenchStrings.AssistantPromptPlaceholder })).ToBeVisibleAsync();
-        await Expect(Search).Not.ToBeInViewportAsync();
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/assistant"));
-        await Expect(TitleInTheHeader).ToHaveTextAsync(WorkbenchStrings.AssistantTitle);
-        await Expect(CurrentPageInTheShell).ToContainTextAsync(WorkbenchStrings.AssistantTitle);
-
-        foreach (var (link, title) in new[]
-        {
-            (AppStrings.Settings, WorkbenchStrings.SettingsTitle),
-            (AppStrings.Home, WorkbenchStrings.AppHomeTitle),
-            (WorkbenchStrings.ThemePageTitle, WorkbenchStrings.ThemePageTitle)
-        })
+        foreach (var (title, pageKey) in new[] { (AppStrings.Settings, "settings"), (AppStrings.Home, "home"), (AppStrings.Terms, "terms") })
         {
             await OpenSideMenu();
-            await Press(SideMenuLink(link));
+            await Press(SideMenuLink(title));
 
+            await ExpectTheViewOn(pageKey);
             await Expect(PageTitle).ToHaveTextAsync(title);
-            await WaitForViews();
+            await Expect(Search).Not.ToBeInViewportAsync();
+            await Expect(SideMenu.Locator("[aria-current='page']")).ToHaveTextAsync(title);
+            await Expect(TitleInTheHeader).ToHaveTextAsync(title);
+            await Expect(CurrentPageInTheShell).ToContainTextAsync(title);
         }
 
         // Each page is one step in the browser's history.
         await Page.GoBackAsync();
-        await Expect(PageTitle).ToHaveTextAsync(WorkbenchStrings.AppHomeTitle);
-        await Expect(TitleInTheHeader).ToHaveTextAsync(WorkbenchStrings.AppHomeTitle);
-        await WaitForViews();
+        await ExpectTheViewOn("home");
+        await Expect(PageTitle).ToHaveTextAsync(AppStrings.Home);
+        await Expect(TitleInTheHeader).ToHaveTextAsync(AppStrings.Home);
 
         //#if (module == "Admin")
         await OpenSideMenu();
         await Press(SideMenuGroup(AppStrings.AdminPanel));
         await Press(SideMenuLink(AppStrings.Dashboard));
 
-        await Expect(PageTitle).ToHaveTextAsync(WorkbenchStrings.AppDashboardTitle);
+        await ExpectTheViewOn("dashboard");
+        await Expect(PageTitle).ToHaveTextAsync(AppStrings.Dashboard);
         await Expect(View().GetByRole(AriaRole.Heading, new() { Name = AppStrings.DashboardRevenueByMonth, Exact = true })).ToBeVisibleAsync();
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/dashboard"));
         //#endif
     }
 
@@ -190,20 +172,18 @@ public class SideMenuUITests : AppViewPageTest
         await OpenWorkbench("theme", "?theme=dark&auth=signedin&user=1");
 
         await OpenSideMenu();
-        await Press(SideMenuLink(WorkbenchStrings.AssistantTitle));
+        await Press(SideMenuLink(AppStrings.Settings));
 
-        await Expect(PageTitle).ToHaveTextAsync(WorkbenchStrings.AssistantTitle);
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/assistant"));
+        await ExpectTheViewOn("settings");
         await Expect(Page).ToHaveURLAsync(new Regex("theme=dark"));
         await Expect(Page).ToHaveURLAsync(new Regex("auth=signedin"));
         await Expect(Page).ToHaveURLAsync(new Regex("user=1"));
-        await WaitForViews();
         await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
         await Expect(AccountButton(WorkbenchStrings.DemoUserSaleh)).ToBeVisibleAsync();
     }
 
     [TestMethod]
-    public async Task ALinkToAPageThatIsNotHereOrTheLogo_Should_LeaveTheViewOnItsPage()
+    public async Task ALinkToAPageThatIsNotHere_Should_LeaveTheViewOnItsPageAndTheLogoShouldOpenHome()
     {
         await OpenWorkbench("settings");
 
@@ -211,14 +191,13 @@ public class SideMenuUITests : AppViewPageTest
         await Press(SideMenuLink(AppStrings.About));
 
         await Expect(Search).Not.ToBeInViewportAsync();
-        await ExpectTheViewStillOn("settings", WorkbenchStrings.SettingsTitle);
+        await ExpectTheViewStillOn("settings", AppStrings.Settings);
         await Expect(View().GetByRole(AriaRole.Textbox, new() { Name = AppStrings.FullName, Exact = true })).ToBeVisibleAsync();
 
         await OpenSideMenu();
         await Press(SideMenu.Locator(".bit-npn-hln"));
-        await CloseSideMenu();
 
-        await ExpectTheViewStillOn("settings", WorkbenchStrings.SettingsTitle);
+        await ExpectTheViewOn("home");
     }
 
     [TestMethod]
@@ -236,7 +215,7 @@ public class SideMenuUITests : AppViewPageTest
             await OpenWorkbench("theme", "?auth=signedout");
 
             await OpenSideMenu();
-            await Press(SideMenu.GetByRole(AriaRole.Button, new() { Name = name, Exact = true }));
+            await Press(ButtonOrLink(SideMenu, name));
 
             await ExpectTheViewOn(pageKey);
         }
@@ -247,16 +226,16 @@ public class SideMenuUITests : AppViewPageTest
     {
         await OpenWorkbench("theme", Wide);
 
-        await Expect(SideMenuLink(WorkbenchStrings.ThemePageTitle)).ToBeVisibleAsync();
+        await Expect(SideMenuLink(AppStrings.Home)).ToBeVisibleAsync();
         await Expect(Header.GetByRole(AriaRole.Button, new() { Name = AppStrings.OpenNavigationMenuTitle, Exact = true })).ToHaveCountAsync(0);
         await Expect(Overlay).ToHaveCountAsync(0);
         await Expect(BottomBar).Not.ToBeVisibleAsync();
 
-        await Press(SideMenuLink(WorkbenchStrings.AssistantTitle));
+        await Press(SideMenuLink(AppStrings.Settings));
 
-        await Expect(PageTitle).ToHaveTextAsync(WorkbenchStrings.AssistantTitle);
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/assistant"));
-        await Expect(CurrentPageInTheShell).ToContainTextAsync(WorkbenchStrings.AssistantTitle);
+        await ExpectTheViewOn("settings");
+        await Expect(PageTitle).ToHaveTextAsync(AppStrings.Settings);
+        await Expect(CurrentPageInTheShell).ToContainTextAsync(AppStrings.Settings);
     }
 
     // A tablet-sized view is wider than a phone's screen.
@@ -265,7 +244,7 @@ public class SideMenuUITests : AppViewPageTest
     {
         await OpenWorkbench("theme", "?device=ipad-mini");
 
-        var link = SideMenuLink(WorkbenchStrings.AssistantTitle);
+        var link = SideMenuLink(AppStrings.Settings);
 
         if (await Header.GetByRole(AriaRole.Button, new() { Name = AppStrings.OpenNavigationMenuTitle, Exact = true }).IsVisibleAsync())
         {
@@ -276,6 +255,6 @@ public class SideMenuUITests : AppViewPageTest
 
         await Press(link);
 
-        await Expect(PageTitle).ToHaveTextAsync(WorkbenchStrings.AssistantTitle);
+        await Expect(PageTitle).ToHaveTextAsync(AppStrings.Settings);
     }
 }

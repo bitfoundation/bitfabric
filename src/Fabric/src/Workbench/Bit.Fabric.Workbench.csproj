@@ -48,7 +48,6 @@
         <Using Include="Bit.Fabric.Workbench.Components" />
         <Using Include="Bit.Fabric.Workbench.Components.Layout" />
         <Using Include="Bit.Fabric.Workbench.Components.Shell" />
-        <Using Include="Bit.Fabric.Workbench.Components.Chrome" />
         <Using Include="Bit.Fabric.Workbench.Components.Preview" />
         <Using Include="Bit.Fabric.Workbench.Components.Progress" />
         <Using Include="Bit.Fabric.Workbench.Components.Boards" />

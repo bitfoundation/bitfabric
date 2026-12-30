@@ -17,43 +17,50 @@ public sealed class WorkbenchAuthenticationStateProvider : AuthenticationStatePr
     private readonly WorkbenchScenarioState scenarioState;
     //#if (multitenant == true)
     private readonly WorkbenchTenants tenants;
+    private readonly WorkbenchDeviceStore deviceStore;
     //#endif
-    private (WorkbenchAuthState Auth, int User) shown;
+    private object shown;
+
+    /// <summary>What the user's claims come from.</summary>
+    private object Current => (scenarioState.Scenario.Auth, scenarioState.Scenario.User
+        //#if (multitenant == true)
+        , tenants.Current?.Id
+        //#endif
+        );
 
     public WorkbenchAuthenticationStateProvider(WorkbenchScenarioState scenarioState, WorkbenchElevation elevation
         //#if (multitenant == true)
-        , WorkbenchTenants tenants
+        , WorkbenchTenants tenants, WorkbenchDeviceStore deviceStore
         //#endif
         )
     {
         //#if (multitenant == true)
         this.tenants = tenants;
-        tenants.Changed += OnTenantChanged;
+        this.deviceStore = deviceStore;
+        tenants.Changed += OnChanged;
+        // The tenant is saved with the view, so it's known once the store is restored.
+        deviceStore.StateChanged += OnChanged;
         //#endif
         this.elevation = elevation;
         this.scenarioState = scenarioState;
-        shown = (scenarioState.Scenario.Auth, scenarioState.Scenario.User);
-        scenarioState.Changed += OnScenarioChanged;
+        shown = Current;
+        scenarioState.Changed += OnChanged;
     }
 
     public override Task<AuthenticationState> GetAuthenticationStateAsync() => Task.FromResult(new AuthenticationState(CreateUser(scenarioState.Scenario)));
 
-    private void OnScenarioChanged()
+    private void OnChanged()
     {
-        var current = (scenarioState.Scenario.Auth, scenarioState.Scenario.User);
+        var current = Current;
 
-        // Other scenario changes leave the user as is, so they don't re-run the page's authorization.
-        if (current == shown)
+        // Other changes leave the user as is, so they don't re-run the page's authorization.
+        if (current.Equals(shown))
             return;
 
         shown = current;
         NotifyAuthenticationStateChanged(GetAuthenticationStateAsync());
     }
 
-    //#if (multitenant == true)
-    private void OnTenantChanged() => NotifyAuthenticationStateChanged(GetAuthenticationStateAsync());
-
-    //#endif
     private ClaimsPrincipal CreateUser(WorkbenchScenario scenario)
     {
         var claims = WorkbenchClaims.Of(scenario
@@ -74,9 +81,10 @@ public sealed class WorkbenchAuthenticationStateProvider : AuthenticationStatePr
 
     public void Dispose()
     {
-        scenarioState.Changed -= OnScenarioChanged;
+        scenarioState.Changed -= OnChanged;
         //#if (multitenant == true)
-        tenants.Changed -= OnTenantChanged;
+        tenants.Changed -= OnChanged;
+        deviceStore.StateChanged -= OnChanged;
         //#endif
     }
 }

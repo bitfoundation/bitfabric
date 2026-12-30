@@ -73,7 +73,7 @@
     @extend %card;
 }
 
-// On a phone the app's bottom bar (NavBar, and ChromeShell's in the Workbench) runs along the bottom: the card sits just
+// On a phone the app's bottom bar (NavBar) runs along the bottom: the card sits just
 // above it, never over it (--app-bottom-bar-lift), and goes down to its corner with the bar as the bar slides away; it sits above
 // a page's own bar along the bottom too (--app-bottom-dock, See app.scss).
 @supports (animation-timeline: scroll()) and (timeline-scope: --app-scroll) {

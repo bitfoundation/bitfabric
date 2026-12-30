@@ -19,7 +19,6 @@ namespace Boilerplate.Workbench.Components.Pages.AppPages.Settings.Data;
 /// </summary>
 public sealed class WorkbenchUserController(WorkbenchScenarioState scenarioState,
                                             SettingsSampleAccount account,
-                                            WorkbenchScenarioSignOut signOut,
                                             WorkbenchElevation elevation,
                                             WorkbenchAccess access,
                                             IStringLocalizer<AppStrings> localizer
@@ -93,11 +92,8 @@ public sealed class WorkbenchUserController(WorkbenchScenarioState scenarioState
     /// <summary>The account is gone: the app signs the device out next, which here signs the view out.</summary>
     public Task Delete(CancellationToken cancellationToken) => Save(() => { }, cancellationToken);
 
-    public async Task SignOut(CancellationToken cancellationToken)
-    {
-        await ScenarioState.Save(cancellationToken);
-        signOut.SignOut();
-    }
+    /// <summary>The app removes the view's tokens next, which signs it out (See WorkbenchViewStorage).</summary>
+    public Task SignOut(CancellationToken cancellationToken) => ScenarioState.Save(cancellationToken);
 
     /// <summary>The server's two-factor endpoint (UserController.TwoFactorAuth): the empty request is a read.</summary>
     public async Task<TwoFactorAuthResponseDto> TwoFactorAuth(TwoFactorAuthRequestDto request, CancellationToken cancellationToken)
@@ -174,7 +170,7 @@ public sealed class WorkbenchUserController(WorkbenchScenarioState scenarioState
 
     public Task UpdateSession(UpdateUserSessionRequestDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
 
-    public Task DeleteAccessTokenCookie(CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
+    public Task DeleteAccessTokenCookie(CancellationToken cancellationToken) => Task.CompletedTask;
 
     public Task ChangeUserName(ChangeUserNameRequestDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
 

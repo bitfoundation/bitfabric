@@ -1,3 +1,4 @@
+using Bit.Fabric.Client.Core.Components.Layout.Header;
 using Bit.Fabric.Client.Core.Components.Pages.Status;
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Tenants;
@@ -27,6 +28,8 @@ public partial class MainLayout : IAsyncDisposable
     [AutoInject] private ClientExceptionHandlerBase exceptionHandler = default!;
     [AutoInject] private ITelemetryContext telemetryContext = default!;
     [AutoInject] private JsonSerializerOptions jsonSerializerOptions = default!;
+    [AutoInject] private IStringLocalizer<AppStrings> localizer = default!;
+    [AutoInject] private IAuthorizationService authorizationService = default!;
 
 
     /// <summary>
@@ -69,6 +72,7 @@ public partial class MainLayout : IAsyncDisposable
     /// <summary>The status page the address names, known before the router finds it; null on every other page.</summary>
     private string? statusPageSlug;
     private AppThemeType? currentTheme;
+    private AppMenuSection[] menuSections = [];
     private RouteData? currentRouteData;
     private List<Action> unsubscribers = [];
     private CancellationTokenSource getCurrentUserCts = new();
@@ -329,12 +333,13 @@ public partial class MainLayout : IAsyncDisposable
         // A circuit reads the sign-in state from the browser's storage after its first render, which shows the signed-out sections meanwhile.
         if (task.IsCompleted is false && menuSections.Length is 0)
         {
-            await SetMenuItems(IAuthTokenProvider.Anonymous());
+            menuSections = await AppMenuSections.Create(localizer, authorizationService, clientCoreSettings, IAuthTokenProvider.Anonymous());
         }
 
         var authUser = (await task).User;
 
-        await SetMenuItems(authUser);
+        // Assigned once complete: a render can happen while it's built, and AppShell compares the sections by reference.
+        menuSections = await AppMenuSections.Create(localizer, authorizationService, clientCoreSettings, authUser);
 
         using var currentCts = getCurrentUserCts;
         getCurrentUserCts = new();

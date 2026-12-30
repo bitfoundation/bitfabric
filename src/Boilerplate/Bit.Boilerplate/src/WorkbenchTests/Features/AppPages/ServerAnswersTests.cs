@@ -14,7 +14,6 @@ using System.Reflection;
 using Microsoft.AspNetCore.Components.Authorization;
 using Boilerplate.Shared.Features.Tenants;
 using Boilerplate.Shared.Features.Tenants.Dtos;
-using Boilerplate.Workbench.Components.Chrome;
 using Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
 //#endif
 //#if (module == "Admin")
@@ -283,7 +282,7 @@ public class ServerAnswersTests
     public async Task AVisitor_Should_SeeTheBrandOfTheTenantTheViewWasIn()
     {
         await using var view = View(plain);
-        view.Services.GetRequiredService<ChromeStore>().SwitchTenant(nameof(WorkbenchStrings.DemoTenantSummit));
+        view.Services.GetRequiredService<WorkbenchTenants>().Enter(WorkbenchTenantLogos.BrandedTenantId);
 
         var controller = view.Services.GetRequiredService<ITenantController>();
         var signedIn = await controller.GetProfile(TestContext.CancellationToken);

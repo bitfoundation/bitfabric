@@ -309,12 +309,6 @@
     <data name="HomeCtaPromptLabel" xml:space="preserve">
         <value>Fråga till exempel</value>
     </data>
-    <data name="NavShowcases" xml:space="preserve">
-        <value>Exempelsidor</value>
-    </data>
-    <data name="NavShowcasesGives" xml:space="preserve">
-        <value>Arbetsbänkens egna sidor</value>
-    </data>
     <data name="RoleGlobalAdmin" xml:space="preserve">
         <value>G-Admin</value>
     </data>

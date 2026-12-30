@@ -885,7 +885,8 @@
                     // The menu of every other module, the nav panel at the side.
                     "condition": "(module == Sales)",
                     "exclude": [
-                        "src/Client/Boilerplate.Client.Core/Components/Layout/NavMenu/AppNavPanel.*"
+                        "src/Client/Boilerplate.Client.Core/Components/Layout/NavMenu/AppNavPanel.*",
+                        "src/WorkbenchTests/Features/Chrome/SideMenuUITests.cs"
                     ]
                 },
                 {

@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Components.RenderTree;
 namespace Boilerplate.Client.Core.Components.Layout.NavMenu;
 
 /// <summary>
-/// The app's menu, declared in razor (MainLayout.razor) as <see cref="AppNavItem"/>s and <see cref="AppNavGroup"/>s, each
+/// The app's menu, declared in razor (AppMainMenu.razor) as <see cref="AppNavItem"/>s and <see cref="AppNavGroup"/>s, each
 /// shown or hidden by wrapping it in <c>AuthorizeView</c> and able to take a template of its own. It draws them as the
 /// project's module calls for: the nav panel (AppNavPanel), or with the Sales module a bar at the top (AppTopBar).
 /// </summary>
@@ -27,7 +27,7 @@ public partial class AppNavMenu
     /// </summary>
     private bool entriesDeferred;
 
-    /// <summary>MainLayout's declaration is the same delegate on each of its renders (See AppShell.GetParametersRenderKey).</summary>
+    /// <summary>AppMainMenu's declaration is the same delegate on each of its renders.</summary>
     protected override object? GetParametersRenderKey() => ChildContent;
 
     protected override async Task OnInitAsync()

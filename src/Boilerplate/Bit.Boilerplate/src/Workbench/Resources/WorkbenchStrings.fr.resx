@@ -455,9 +455,6 @@
     <data name="HomeCtaPromptLabel" xml:space="preserve">
         <value>Essayez de demander</value>
     </data>
-    <data name="NavShowcases" xml:space="preserve">
-        <value>Vitrines</value>
-    </data>
     <data name="RoleGlobalAdmin" xml:space="preserve">
         <value>G-Admin</value>
     </data>

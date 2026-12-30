@@ -37,11 +37,6 @@ public class TopBarUITests : AppViewPageTest
         }
 
         await Expect(SheetCard(AppStrings.Management)).ToHaveCountAsync(0);
-
-        await Press(SheetCard(WorkbenchStrings.NavShowcases));
-
-        await Expect(SheetCard(WorkbenchStrings.ThemePageTitle)).ToBeVisibleAsync();
-        await Expect(SheetCard(WorkbenchStrings.AssistantTitle)).ToHaveCountAsync(0);
     }
 
     [TestMethod]
@@ -69,7 +64,7 @@ public class TopBarUITests : AppViewPageTest
 
         await OpenSheet();
 
-        await Expect(SheetCard(WorkbenchStrings.NavShowcases)).ToBeVisibleAsync();
+        await Expect(SheetCard(AppStrings.AppMenuProduct)).ToBeVisibleAsync();
         await Expect(SheetCard(AppStrings.Management)).ToHaveCountAsync(0);
     }
 
@@ -99,16 +94,6 @@ public class TopBarUITests : AppViewPageTest
     {
         await OpenWorkbench("theme");
 
-        await OpenSheet(WorkbenchStrings.NavShowcases);
-        await Press(SheetCard(WorkbenchStrings.AssistantTitle));
-
-        await Expect(PageTitle).ToHaveTextAsync(WorkbenchStrings.AssistantTitle);
-        await Expect(View().GetByRole(AriaRole.Textbox, new() { Name = WorkbenchStrings.AssistantPromptPlaceholder })).ToBeVisibleAsync();
-        await Expect(Sheet).ToHaveCountAsync(0);
-        await ExpectTheViewOn("assistant");
-        await Expect(TitleInTheShellsHeader).ToHaveTextAsync(WorkbenchStrings.AssistantTitle);
-        await Expect(CurrentPageInTheShell).ToContainTextAsync(WorkbenchStrings.AssistantTitle);
-
         foreach (var (section, name, pageKey) in new[]
         {
             (AppStrings.AppMenuProduct, AppStrings.MonitoringProjects, "projects"),
@@ -120,6 +105,14 @@ public class TopBarUITests : AppViewPageTest
             await Press(SheetCard(name));
 
             await ExpectTheViewOn(pageKey);
+
+            var titleKey = WorkbenchPageCatalog.Find(pageKey)!.TitleKey;
+            // The catalog writes some titles as they are, with no key.
+            var title = InCulture(CultureInfoManager.DefaultCulture.Name, titleKey) ?? titleKey;
+
+            await Expect(Sheet).ToHaveCountAsync(0);
+            await Expect(TitleInTheShellsHeader).ToHaveTextAsync(title);
+            await Expect(CurrentPageInTheShell).ToContainTextAsync(title);
         }
 
         await OpenSheet();
@@ -133,11 +126,10 @@ public class TopBarUITests : AppViewPageTest
     {
         await OpenWorkbench("theme", "?theme=dark&auth=signedin&user=1");
 
-        await OpenSheet(WorkbenchStrings.NavShowcases);
-        await Press(SheetCard(WorkbenchStrings.AssistantTitle));
+        await OpenSheet(AppStrings.Management);
+        await Press(SheetCard(AppStrings.Users));
 
-        await Expect(PageTitle).ToHaveTextAsync(WorkbenchStrings.AssistantTitle);
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/assistant"));
+        await ExpectTheViewOn("users");
         await Expect(Page).ToHaveURLAsync(new Regex("theme=dark"));
         await Expect(Page).ToHaveURLAsync(new Regex("auth=signedin"));
         await Expect(Page).ToHaveURLAsync(new Regex("user=1"));
@@ -181,12 +173,11 @@ public class TopBarUITests : AppViewPageTest
         await Expect(MenuButton).Not.ToBeVisibleAsync();
         await Expect(BottomBar).Not.ToBeVisibleAsync();
 
-        await BarSection(WorkbenchStrings.NavShowcases).HoverAsync();
-        await Press(View().Locator(".section-callout").Filter(new() { Visible = true }).GetByRole(AriaRole.Link).Filter(new() { Has = View().GetByText(WorkbenchStrings.AssistantTitle, new() { Exact = true }) }));
+        await BarSection(AppStrings.AppMenuProduct).HoverAsync();
+        await Press(View().Locator(".section-callout").Filter(new() { Visible = true }).GetByRole(AriaRole.Link).Filter(new() { Has = View().GetByText(AppStrings.MonitoringProjects, new() { Exact = true }) }));
 
-        await Expect(PageTitle).ToHaveTextAsync(WorkbenchStrings.AssistantTitle);
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/assistant"));
-        await Expect(CurrentPageInTheShell).ToContainTextAsync(WorkbenchStrings.AssistantTitle);
+        await ExpectTheViewOn("projects");
+        await Expect(BarSection(AppStrings.AppMenuProduct)).ToHaveClassAsync(new Regex("current"));
     }
 
     // A tablet-sized view is wider than a phone's screen.
@@ -195,9 +186,9 @@ public class TopBarUITests : AppViewPageTest
     {
         await OpenWorkbench("theme", "?device=ipad-mini");
 
-        await OpenSheet(WorkbenchStrings.NavShowcases);
-        await Press(SheetCard(WorkbenchStrings.AssistantTitle));
+        await OpenSheet(AppStrings.AppMenuProduct);
+        await Press(SheetCard(AppStrings.MonitoringProjects));
 
-        await Expect(PageTitle).ToHaveTextAsync(WorkbenchStrings.AssistantTitle);
+        await ExpectTheViewOn("projects");
     }
 }

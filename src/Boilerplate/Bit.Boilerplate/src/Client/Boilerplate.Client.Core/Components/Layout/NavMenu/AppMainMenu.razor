@@ -1,0 +1,154 @@
+@*+:cnd:noEmit*@
+@inherits AppComponentBase
+
+@* The app's menu: each item in the order it shows, inside an AuthorizeView with the policy its page asks for,
+   so it shows only to someone who may open the page. A group none of whose items shows isn't shown either. *@
+@*#if (module == "Sales")*@
+@*#if (IsInsideProjectTemplate == true)*@
+@* The template's own tree holds both menus, and shows the nav panel's. *@
+@if (false)
+{
+    @*#endif*@
+<AppNavMenu>
+    @* Coming soon: the store's own pages, each of which opens ComingSoonPage for now. As your app gets one
+       of them, point its item at the page; remove an item, or this whole group, along with its PageUrls
+       constant and the route in ComingSoonPage. *@
+    <AppNavGroup Text="@Localizer[nameof(AppStrings.NavMenuStore)]" IconName="@BitIconName.Shop" Line="@Localizer[nameof(AppStrings.NavMenuStoreLine)]">
+        <AppNavItem Text="@Localizer[nameof(AppStrings.NavMenuOrders)]" IconName="@BitIconName.ShoppingCart" Url="@PageUrls.Orders" Line="@Localizer[nameof(AppStrings.NavMenuOrdersLine)]">
+            <BitTag Text="@Localizer[nameof(AppStrings.NavMenuSoon)]" Size="BitSize.Small" Variant="BitVariant.Outline" />
+        </AppNavItem>
+        <AppNavItem Text="@Localizer[nameof(AppStrings.NavMenuCustomers)]" IconName="@BitIconName.People" Url="@PageUrls.Customers" Line="@Localizer[nameof(AppStrings.NavMenuCustomersLine)]">
+            <BitTag Text="@Localizer[nameof(AppStrings.NavMenuSoon)]" Size="BitSize.Small" Variant="BitVariant.Outline" />
+        </AppNavItem>
+        <AppNavItem Text="@Localizer[nameof(AppStrings.NavMenuPayments)]" IconName="@BitIconName.PaymentCard" Url="@PageUrls.Payments" Line="@Localizer[nameof(AppStrings.NavMenuPaymentsLine)]">
+            <BitTag Text="@Localizer[nameof(AppStrings.NavMenuSoon)]" Size="BitSize.Small" Variant="BitVariant.Outline" />
+        </AppNavItem>
+        <AppNavItem Text="@Localizer[nameof(AppStrings.NavMenuDiscounts)]" IconName="@BitIconName.Tag" Url="@PageUrls.Discounts" Line="@Localizer[nameof(AppStrings.NavMenuDiscountsLine)]">
+            <BitTag Text="@Localizer[nameof(AppStrings.NavMenuSoon)]" Size="BitSize.Small" Variant="BitVariant.Outline" />
+        </AppNavItem>
+        <AppNavItem Text="@Localizer[nameof(AppStrings.NavMenuReports)]" IconName="@BitIconName.AnalyticsReport" Url="@PageUrls.Reports" Line="@Localizer[nameof(AppStrings.NavMenuReportsLine)]">
+            <BitTag Text="@Localizer[nameof(AppStrings.NavMenuSoon)]" Size="BitSize.Small" Variant="BitVariant.Outline" />
+        </AppNavItem>
+    </AppNavGroup>
+    @* End of coming soon *@
+
+    @*#if (offlineDb == true)*@
+    <AuthorizeView Policy="@AppFeatures.Todo.Todo_Manage_Self">
+        <AppNavItem Text="@Localizer[nameof(AppStrings.OfflineTodoTitle)]" IconName="@BitIconName.ToDoLogoOutline" Url="@PageUrls.OfflineTodo" />
+    </AuthorizeView>
+    @*#elseif (sample == true)*@
+    <AuthorizeView Policy="@AppFeatures.Todo.Todo_Manage_Self">
+        <AppNavItem Text="@Localizer[nameof(AppStrings.Todo)]" IconName="@BitIconName.ToDoLogoOutline" Url="@PageUrls.Todo" />
+    </AuthorizeView>
+    @*#endif*@
+
+    <AppNavGroup Text="@Localizer[nameof(AppStrings.NavMenuCompany)]" IconName="@BitIconName.CompanyDirectory" Line="@Localizer[nameof(AppStrings.NavMenuCompanyLine)]">
+        <AppNavItem Text="@Localizer[nameof(AppStrings.About)]" IconName="@BitIconName.Info" Url="@PageUrls.About" Line="@Localizer[nameof(AppStrings.NavMenuAboutLine)]" />
+        <AppNavItem Text="@Localizer[nameof(AppStrings.Terms)]" IconName="@BitIconName.EntityExtraction" Url="@PageUrls.Terms" Line="@Localizer[nameof(AppStrings.NavMenuTermsLine)]" />
+    </AppNavGroup>
+
+    <AppNavGroup Text="@Localizer[nameof(AppStrings.Management)]" IconName="@BitIconName.SettingsSecure" Line="@Localizer[nameof(AppStrings.NavMenuManagementLine)]">
+        <AuthorizeView Policy="@AppFeatures.UserGroupsPage">
+            <AppNavItem Text="@Localizer[nameof(AppStrings.UserGroups)]" IconName="@BitIconName.WorkforceManagement" Url="@PageUrls.Roles" Line="@Localizer[nameof(AppStrings.NavMenuUserGroupsLine)]" />
+        </AuthorizeView>
+        <AuthorizeView Policy="@AppFeatures.Management.Users_View">
+            <AppNavItem Text="@Localizer[nameof(AppStrings.Users)]" IconName="@BitIconName.SecurityGroup" Url="@PageUrls.Users" Line="@Localizer[nameof(AppStrings.NavMenuUsersLine)]" />
+        </AuthorizeView>
+        <AuthorizeView Policy="@AuthPolicies.APP_SETTINGS_PAGE">
+            <AppNavItem Text="@Localizer[nameof(AppStrings.AppSettingsTitle)]" IconName="@BitIconName.Settings" Url="@PageUrls.AppSettings" Line="@Localizer[nameof(AppStrings.NavMenuAppSettingsLine)]" />
+        </AuthorizeView>
+        <AuthorizeView Policy="@AppFeatures.Management.Audit_View">
+            <AppNavItem Text="@Localizer[nameof(AppStrings.AuditLogTitle)]" IconName="@BitIconName.FullHistory" Url="@PageUrls.ActivityLog" Line="@Localizer[nameof(AppStrings.NavMenuActivityLogLine)]" />
+        </AuthorizeView>
+        <AuthorizeView Policy="@AppFeatures.System.OAuthClients_Manage">
+            <AppNavItem Text="@Localizer[nameof(AppStrings.OAuthClients)]" IconName="@BitIconName.PlugConnected" Url="@PageUrls.OAuthClients" Line="@Localizer[nameof(AppStrings.NavMenuOAuthClientsLine)]" />
+        </AuthorizeView>
+        <AuthorizeView Policy="@AppFeatures.System.Jobs_Manage">
+            <AppNavItem Text="@Localizer[nameof(AppStrings.BackgroundJobsTitle)]" IconName="@BitIconName.TaskManager" Url="@PageUrls.BackgroundJobs" Line="@Localizer[nameof(AppStrings.NavMenuBackgroundJobsLine)]" />
+        </AuthorizeView>
+        @*#if (signalR == true)*@
+        <AuthorizeView Policy="@AppFeatures.Management.SystemPrompts_Write">
+            <AppNavItem Text="@Localizer[nameof(AppStrings.SystemPromptsTitle)]" IconName="@BitIconName.TextDocumentSettings" Url="@PageUrls.SystemPrompts" Line="@Localizer[nameof(AppStrings.NavMenuSystemPromptsLine)]" />
+        </AuthorizeView>
+        <AuthorizeView Policy="@AppFeatures.Management.SupportRequests_Manage">
+            <AppNavItem Text="@Localizer[nameof(AppStrings.SupportRequestsTitle)]" IconName="@BitIconName.Contact" Url="@PageUrls.SupportRequests" Line="@Localizer[nameof(AppStrings.NavMenuSupportRequestsLine)]" />
+        </AuthorizeView>
+        @*#endif*@
+        @*#if (multitenant == true)*@
+        <AuthorizeView Policy="@AppFeatures.Management.Tenant_Manage_Global">
+            <AppNavItem Text="@Localizer[nameof(AppStrings.ManageAllTenants)]" IconName="@BitIconName.Org" Url="@PageUrls.ManageAllTenants" Line="@Localizer[nameof(AppStrings.NavMenuManageAllTenantsLine)]" />
+        </AuthorizeView>
+        @*#endif*@
+    </AppNavGroup>
+</AppNavMenu>
+    @*#if (IsInsideProjectTemplate == true)*@
+}
+@*#endif*@
+@*#else*@
+<AppNavMenu>
+    <AppNavItem Text="@Localizer[nameof(AppStrings.Home)]" IconName="@BitIconName.Home" Url="@PageUrls.Home" />
+
+    @*#if (module == "Admin")*@
+    <AppNavGroup Text="@Localizer[nameof(AppStrings.AdminPanel)]" IconName="@BitIconName.Admin">
+        <AuthorizeView Policy="@AppFeatures.AdminPanel.Dashboard_View">
+            <AppNavItem Text="@Localizer[nameof(AppStrings.Dashboard)]" IconName="@BitIconName.BarChartVerticalFill" Url="@PageUrls.Dashboard" />
+        </AuthorizeView>
+        <AuthorizeView Policy="@AppFeatures.AdminPanel.ProductCatalog_View">
+            <AppNavItem Text="@Localizer[nameof(AppStrings.Categories)]" IconName="@BitIconName.BuildQueue" Url="@PageUrls.Categories" />
+            <AppNavItem Text="@Localizer[nameof(AppStrings.Products)]" IconName="@BitIconName.Product" Url="@PageUrls.Products" />
+        </AuthorizeView>
+    </AppNavGroup>
+    @*#endif*@
+
+    @*#if (offlineDb == true)*@
+    <AuthorizeView Policy="@AppFeatures.Todo.Todo_Manage_Self">
+        <AppNavItem Text="@Localizer[nameof(AppStrings.OfflineTodoTitle)]" IconName="@BitIconName.ToDoLogoOutline" Url="@PageUrls.OfflineTodo" />
+    </AuthorizeView>
+    @*#elseif (sample == true)*@
+    <AuthorizeView Policy="@AppFeatures.Todo.Todo_Manage_Self">
+        <AppNavItem Text="@Localizer[nameof(AppStrings.Todo)]" IconName="@BitIconName.ToDoLogoOutline" Url="@PageUrls.Todo" />
+    </AuthorizeView>
+    @*#endif*@
+
+    <AppNavItem Text="@Localizer[nameof(AppStrings.Terms)]" IconName="@BitIconName.EntityExtraction" Url="@PageUrls.Terms" />
+    <AppNavItem Text="@Localizer[nameof(AppStrings.About)]" IconName="@BitIconName.Info" Url="@PageUrls.About" />
+
+    <AppNavGroup Text="@Localizer[nameof(AppStrings.Management)]" IconName="@BitIconName.SettingsSecure">
+        <AuthorizeView Policy="@AppFeatures.UserGroupsPage">
+            <AppNavItem Text="@Localizer[nameof(AppStrings.UserGroups)]" IconName="@BitIconName.WorkforceManagement" Url="@PageUrls.Roles" />
+        </AuthorizeView>
+        <AuthorizeView Policy="@AppFeatures.Management.Users_View">
+            <AppNavItem Text="@Localizer[nameof(AppStrings.Users)]" IconName="@BitIconName.SecurityGroup" Url="@PageUrls.Users" />
+        </AuthorizeView>
+        <AuthorizeView Policy="@AuthPolicies.APP_SETTINGS_PAGE">
+            <AppNavItem Text="@Localizer[nameof(AppStrings.AppSettingsTitle)]" IconName="@BitIconName.Settings" Url="@PageUrls.AppSettings" />
+        </AuthorizeView>
+        <AuthorizeView Policy="@AppFeatures.Management.Audit_View">
+            <AppNavItem Text="@Localizer[nameof(AppStrings.AuditLogTitle)]" IconName="@BitIconName.FullHistory" Url="@PageUrls.ActivityLog" />
+        </AuthorizeView>
+        <AuthorizeView Policy="@AppFeatures.System.OAuthClients_Manage">
+            <AppNavItem Text="@Localizer[nameof(AppStrings.OAuthClients)]" IconName="@BitIconName.PlugConnected" Url="@PageUrls.OAuthClients" />
+        </AuthorizeView>
+        <AuthorizeView Policy="@AppFeatures.System.Jobs_Manage">
+            <AppNavItem Text="@Localizer[nameof(AppStrings.BackgroundJobsTitle)]" IconName="@BitIconName.TaskManager" Url="@PageUrls.BackgroundJobs" />
+        </AuthorizeView>
+        @*#if (signalR == true)*@
+        <AuthorizeView Policy="@AppFeatures.Management.SystemPrompts_Write">
+            <AppNavItem Text="@Localizer[nameof(AppStrings.SystemPromptsTitle)]" IconName="@BitIconName.TextDocumentSettings" Url="@PageUrls.SystemPrompts" />
+        </AuthorizeView>
+        <AuthorizeView Policy="@AppFeatures.Management.SupportRequests_Manage">
+            <AppNavItem Text="@Localizer[nameof(AppStrings.SupportRequestsTitle)]" IconName="@BitIconName.Contact" Url="@PageUrls.SupportRequests" />
+        </AuthorizeView>
+        @*#endif*@
+        @*#if (multitenant == true)*@
+        <AuthorizeView Policy="@AppFeatures.Management.Tenant_Manage_Global">
+            <AppNavItem Text="@Localizer[nameof(AppStrings.ManageAllTenants)]" IconName="@BitIconName.Org" Url="@PageUrls.ManageAllTenants" />
+        </AuthorizeView>
+        @*#endif*@
+    </AppNavGroup>
+
+    <AuthorizeView>
+        <AppNavItem Text="@Localizer[nameof(AppStrings.Settings)]" IconName="@BitIconName.Equalizer" Url="@PageUrls.Settings" Match="BitNavMatch.Prefix" />
+    </AuthorizeView>
+</AppNavMenu>
+@*#endif*@
