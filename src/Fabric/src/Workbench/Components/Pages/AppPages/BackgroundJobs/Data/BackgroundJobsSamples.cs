@@ -52,7 +52,7 @@ public sealed class BackgroundJobsSamples
     private static readonly Kind ScanDue = new("ProjectScanWeeklyJobRunner", "ScheduleDue", _ => ["<CancellationToken>"], 260);
     private static readonly Kind ImagesRetention = new("AiChatImagesRetentionJobRunner", "EnforceRetention", _ => ["<CancellationToken>"], 95);
     private static readonly Kind Scan = new("ProjectScanJobRunner", "Run", seed => [$"\"{new Guid(seed, 0x4a1b, 0x4c2d, [0x9e, 0x13, 0x5f, 0x60, 0x7a, 0x8b, 0x9c, 0x0d]):D}\"", "<CancellationToken>"], 14_300);
-    private static readonly Kind Purge = new("ResponseCacheService", "PurgeCacheTags", _ => ["[\n  \"all-responses\"\n]"], 60);
+    private static readonly Kind Purge = new("ResponseCacheService", "PurgeCacheTags", _ => ["[\n  \"all-responses-production\"\n]"], 60);
     private static readonly Kind PurgePending = new("CachePurgeJobRunner", "PurgePending", _ => ["<CancellationToken>"], 380);
 
     private static readonly Kind Email = new("EmailServiceJobsRunner", "SendEmailJob", seed =>

@@ -28,9 +28,10 @@ public partial class AppResponseCachePolicy(IHostEnvironment env, ServerSharedSe
 
     /// <summary>
     /// The second tag of every cached response, which purges them all at once, such as after a setting every page may
-    /// show changed on the App settings page. A path tag starts with a slash, so none is ever the same.
+    /// show changed on the App settings page. Each environment has its own, since Test and Production usually share a
+    /// Cloudflare zone. A path tag starts with a slash, so none is ever the same.
     /// </summary>
-    public const string AllResponsesCacheTag = "all-responses";
+    public static string AllResponsesCacheTag => $"all-responses-{AppEnvironment.Current.ToLowerInvariant()}";
 
     /// <summary>The version of this build, which a Release build ends with its commit (See Directory.Build.props).</summary>
     private static readonly string appVersion = typeof(AppResponseCachePolicy).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion;

@@ -785,22 +785,39 @@ jobs:
 
 #if (cloudflare == true)
       # Before the checks of the public addresses, which can end the job while the new version is already the one that answers.
+      # Only this environment's own pages and files, since Test and Production usually share a zone.
       - name: Purge Cloudflare cache
         timeout-minutes: 10
         env:
+          #if (multitenant == true)
+          ENV_NAME: ${{ inputs.ENV_NAME }}
+          #endif
           CLOUDFLARE_ZONE: ${{ secrets.CLOUDFLARE_ZONE }}
           CLOUDFLARE_TOKEN: ${{ secrets.CLOUDFLARE_TOKEN }}
+          SERVER_ADDRESS: ${{ vars.SERVER_ADDRESS }}
+          LANDING_PAGE_ADDRESS: ${{ vars.LANDING_PAGE_ADDRESS }}
+#if (api == "Standalone")
+          SERVER_API_ADDRESS: ${{ vars.SERVER_API_ADDRESS }}
+#endif
         run: |
           if [[ -z "$CLOUDFLARE_ZONE" || -z "$CLOUDFLARE_TOKEN" ]]; then
             echo "::warning::CLOUDFLARE_ZONE or CLOUDFLARE_TOKEN is not set, so the pages Cloudflare keeps stay as they are until they expire."
             exit 0
           fi
-          response="$(curl --silent --show-error --max-time 30 --retry 3 --retry-all-errors -X POST "https://api.cloudflare.com/client/v4/zones/$CLOUDFLARE_ZONE/purge_cache" \
-            -H "Authorization: Bearer $CLOUDFLARE_TOKEN" -H "Content-Type: application/json" --data '{"purge_everything":true}' || true)"
-          if [[ "$response" != *'"success":true'* ]]; then
-            echo "::error::Cloudflare didn't purge its cache: $response"
-            exit 1
-          fi
+          hosts="$(printf '%s\n' "$SERVER_ADDRESS" "$LANDING_PAGE_ADDRESS" ${SERVER_API_ADDRESS:+"$SERVER_API_ADDRESS"} | sed -nE 's#^https?://([^/:]+).*#"\1"#p' | sort -u | paste -sd, -)"
+          purges=("{\"hosts\":[$hosts]}")
+          #if (multitenant == true)
+          # The tenants' own hosts, by the tag of all this environment's responses (AppResponseCachePolicy.AllResponsesCacheTag).
+          purges+=("{\"tags\":[\"all-responses-${ENV_NAME,,}\"]}")
+          #endif
+          for purge in "${purges[@]}"; do
+            response="$(curl --silent --show-error --max-time 30 --retry 3 --retry-all-errors -X POST "https://api.cloudflare.com/client/v4/zones/$CLOUDFLARE_ZONE/purge_cache" \
+              -H "Authorization: Bearer $CLOUDFLARE_TOKEN" -H "Content-Type: application/json" --data "$purge" || true)"
+            if [[ "$response" != *'"success":true'* ]]; then
+              echo "::error::Cloudflare didn't purge $purge: $response"
+              exit 1
+            fi
+          done
 
 #endif
       - name: Check the public address

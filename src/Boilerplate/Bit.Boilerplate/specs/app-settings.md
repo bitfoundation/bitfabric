@@ -55,7 +55,7 @@ Technical settings, such as connection strings, keys and the email and SMS servi
   - What a client reads of a tenant's own values it asks for each time it opens and after a switch of tenants (`tenants.md`), so the tenant's change needs no restart.
 <!--#endif-->
   - Acceptance: after a change to a code's lifetime, the next email says the new lifetime, without a restart.
-- **A change to a whole app's value purges every cached response**, on the server and on the CDN's edge, and again once every instance has loaded it, since a page cached in between may carry the old value. What is to be purged is saved with the change, and a job purges it at once; a purge that Redis or the CDN refuses is sent again every 5 minutes until it is confirmed, so an old copy doesn't outlive the change.
+- **A change to a whole app's value purges every cached response of its environment**, on the server and on the CDN's edge, and again once every instance has loaded it, since a page cached in between may carry the old value. What is to be purged is saved with the change, and a job purges it at once; a purge that Redis or the CDN refuses is sent again every 5 minutes until it is confirmed, so an old copy doesn't outlive the change.
 <!--#if (multitenant == true)-->
   - A tenant's value purges that tenant's cached responses alone, at the same two moments (`tenants.md`).
 <!--#endif-->
