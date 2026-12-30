@@ -20,7 +20,7 @@ public partial class AppShell
         => (IsIdentityPage, ChildContent, NavMenu);
 
 
-    private string GetMainCssClass()
+    private string GetShellCssClass()
     {
         return IsIdentityPage is true ? "identity"
              : IsIdentityPage is false ? "non-identity"

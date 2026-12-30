@@ -21,7 +21,7 @@ public partial class AppShell
     protected override object? GetParametersRenderKey()
         => (IsIdentityPage, ShowBars, ChildContent, MenuSections);
 
-    private string GetMainCssClass()
+    private string GetShellCssClass()
     {
         return ShowBars is false ? "bare"
              : IsIdentityPage is true ? "identity"

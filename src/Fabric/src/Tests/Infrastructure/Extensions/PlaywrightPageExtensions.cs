@@ -31,7 +31,7 @@ public static class PlaywrightPageExtensions
             var target = new Uri(new Uri(page.Url), route).ToString();
 
             // The message goes nowhere until the app has started; a cold first visit waits for the WebAssembly boot.
-            await page.Locator("main .main-container").First
+            await page.Locator(".main-container").First
                 .WaitForAsync(new() { Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds });
 
             await page.EvaluateAsync(publishNavigateToScript, route);

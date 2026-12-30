@@ -51,7 +51,7 @@ public abstract class AppTestBase : AppPageTest
     /// <summary>Generous: a first visit includes the WebAssembly boot / bswup precache on a cold cache.</summary>
     protected async Task WaitUntilInteractive(IPage page)
     {
-        await Expect(page.Locator("main .main-container").First)
+        await Expect(page.Locator(".main-container").First)
             .ToBeVisibleAsync(new() { Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds });
     }
 
@@ -108,7 +108,7 @@ public abstract class AppTestBase : AppPageTest
 
         // Signing in swaps the identity layout for the main one, where the menu below lives; without waiting, the
         // click resolves against a header on its way out.
-        await Expect(page.Locator("main.non-identity")).ToBeVisibleAsync();
+        await Expect(page.Locator(".app-shell.non-identity")).ToBeVisibleAsync();
 
         await ClickAppMenuItem(page, AppStrings.ResourceManager.GetString(nameof(AppStrings.Language), currentCulture)!);
         await Expect(page.GetByText(AppStrings.ResourceManager.GetString(nameof(AppStrings.SelectLanguage), currentCulture)!)).ToBeVisibleAsync();
