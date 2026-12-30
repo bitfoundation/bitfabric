@@ -17,7 +17,7 @@
                           OnSearch="WrapHandled((string text) => Search(text))"
                           OnClear="WrapHandled(ClearSearch)" />
             <BitStack Horizontal Wrap FitHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem">
-                <BitButton OnClick="WrapHandled(ShopNow)">
+                <BitButton Href="@($"{NavigationManager.Uri.Split('#')[0]}#{ProductsSection.ElementId}")">
                     @Localizer[nameof(AppStrings.StoreShopNow)]
                 </BitButton>
                 @*#if (signalR == true)*@
@@ -41,8 +41,7 @@
         }
     </ul>
 
-    <ProductsSection @ref="productsSection"
-                     CategoryId="CategoryId"
+    <ProductsSection CategoryId="CategoryId"
                      CategoryIdChanged="WrapHandled((Guid? categoryId) => ShowInAddress(categoryId, AppliedSearchText, Sort))"
                      SearchText="@AppliedSearchText"
                      SearchTextChanged="WrapHandled((string? text) => Search(text))"

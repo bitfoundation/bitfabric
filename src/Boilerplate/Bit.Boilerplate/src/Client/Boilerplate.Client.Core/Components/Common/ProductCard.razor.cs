@@ -8,6 +8,9 @@ namespace Boilerplate.Client.Core.Components.Common;
 /// </summary>
 public partial class ProductCard
 {
+    /// <summary>What a list of products asks for: all a card shows, without the descriptions, which would be most of the answer. The pictures are asked for with Expand.</summary>
+    public const string Select = $"{nameof(ProductDto.Id)},{nameof(ProductDto.ShortId)},{nameof(ProductDto.Name)},{nameof(ProductDto.CategoryName)},{nameof(ProductDto.Price)},{nameof(ProductDto.PreviousPrice)},{nameof(ProductDto.CurrencyIso)},{nameof(ProductDto.CurrencySymbol)},{nameof(ProductDto.StockQuantity)},{nameof(ProductDto.CreatedOn)},{nameof(ProductDto.AverageRating)},{nameof(ProductDto.RatingsCount)}";
+
     [Parameter] public ProductDto? Product { get; set; }
 
     /// <summary>The heading level of the product's name, so it fits the outline of the page around it.</summary>

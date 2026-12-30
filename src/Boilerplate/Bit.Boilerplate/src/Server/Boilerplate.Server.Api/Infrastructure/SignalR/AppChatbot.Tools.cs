@@ -339,7 +339,7 @@ public partial class AppChatbot
     [Description("This tool searches for and recommends products based on a detailed description of the user's needs and preferences and returns recommended products. Show the ones worth recommending with the ShowProducts tool.")]
     [McpServerTool(Name = nameof(GetProductRecommendations), Title = "Recommend products", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     private async Task<object?> GetProductRecommendations(
-        [Required, Description("Concise summary of user requirements")] string userNeeds,
+        [Required, Description("What the user is looking for and nothing they didn't say, always in English first. When they write in another language, their own words after it")] string userNeeds,
         [Description("The kind of product, such as a category's name (Optional)")] string? category,
         [Description("Price below this value (Optional)")] decimal? maxPrice,
         [Description("Price above this value (Optional)")] decimal? minPrice)
@@ -348,7 +348,7 @@ public partial class AppChatbot
         var productEmbeddingService = scope.ServiceProvider.GetRequiredService<ProductEmbeddingService>();
         var searchQuery = string.IsNullOrWhiteSpace(category)
             ? userNeeds
-            : $"**{category}** {userNeeds}";
+            : $"{category} {userNeeds}";
 
         // Get serverApiAddress from current context
         var httpContextAccessor = scope.ServiceProvider.GetService<IHttpContextAccessor>();
@@ -375,7 +375,7 @@ public partial class AppChatbot
             p.Summary,
             p.Highlights,
             Specifications = p.Specifications.Select(specification => specification.ToString()),
-            Description = p.DescriptionText,
+            Description = p.DescriptionText is { Length: > 500 } text ? $"{text[..500]}..." : p.DescriptionText,
             InStock = p.StockQuantity > 0,
             Rating = p.AverageRating is { } rating ? string.Create(CultureInfo.InvariantCulture, $"{rating:0.0} of 5, {p.RatingsCount} ratings") : null,
             PreviewImageUrl = p.GetPrimaryMediumImageUrl(serverApiAddress!) ?? "_content/Boilerplate.Client.Core/images/product_placeholder.png"

@@ -737,7 +737,7 @@ public static partial class Program
                 Endpoint = appSettings.AI.OpenAI.EmbeddingEndpoint,
                 Transport = new HttpClientPipelineTransport(sp.GetRequiredService<IHttpClientFactory>().CreateClient("AI")),
                 RetryPolicy = aiRetryPolicy
-            }).AsIEmbeddingGenerator())
+            }).AsIEmbeddingGenerator(defaultModelDimensions: 768))
             .UseLogging()
             .UseOpenTelemetry(configure: c => c.EnableSensitiveData = env.IsDevelopment());
             // .UseDistributedCache()

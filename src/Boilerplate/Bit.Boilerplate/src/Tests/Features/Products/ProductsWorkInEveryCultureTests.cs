@@ -62,8 +62,10 @@ public class ProductsWorkInEveryCultureTests
 
         Under("en-US", () => Assert.Contains("19", cents.FormattedPrice));
         Under("ar-SA", () => Assert.Contains("19", cents.FormattedPrice, "Arabic viewers see the cents rounded away."));
-        // The Rial has no currency decimals, so there rounding is the culture's own.
-        Under("fa-IR", () => Assert.Contains("20", cents.FormattedPrice));
+        // The Rial and the Yen have no decimals, but this price isn't in them.
+        Under("fa-IR", () => Assert.Contains(19.99M.ToString("N2"), cents.FormattedPrice, "Persian viewers see the cents rounded away."));
+        Under("ja-JP", () => Assert.Contains("19.99", cents.FormattedPrice, "Japanese viewers see the cents rounded away."));
+        Under("fa-IR", () => Assert.DoesNotContain(NumberFormatInfo.CurrentInfo.NumberDecimalSeparator, product.FormattedPrice, "A whole price has decimals."));
     }
 
     private static void Under(string cultureName, Action action)

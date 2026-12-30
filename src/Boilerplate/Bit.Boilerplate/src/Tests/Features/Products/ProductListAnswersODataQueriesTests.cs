@@ -134,13 +134,13 @@ public class ProductListAnswersODataQueriesTests
 
     private static string Literal(string value) => Uri.EscapeDataString(value.Replace("'", "''"));
 
-    /// <summary>What an anonymous visitor's list shows: the host's store where there are stores.</summary>
+    /// <summary>What an anonymous visitor's list shows, published only: the host's store where there are stores.</summary>
     private static IQueryable<Product> StoreProducts(AppDbContext dbContext)
     {
         //#if (multitenant == true)
-        return dbContext.Products.IgnoreQueryFilters().Where(p => p.TenantId == TenantConfiguration.FallbackTenantId);
+        return dbContext.Products.IgnoreQueryFilters().Where(p => p.IsPublished && p.TenantId == TenantConfiguration.FallbackTenantId);
         //#else
-        return dbContext.Products.IgnoreQueryFilters();
+        return dbContext.Products.IgnoreQueryFilters().Where(p => p.IsPublished);
         //#endif
     }
 }

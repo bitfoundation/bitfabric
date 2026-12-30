@@ -78,7 +78,7 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
         await ProductNames(allProducts).Last.ScrollIntoViewIfNeededAsync();
         await Expect(ProductNames(allProducts)).ToHaveTextAsync(twoPages);
 
-        var categories = Page.GetByRole(AriaRole.Group, new() { Name = AppStrings.StoreShopByCategory, Exact = true }).GetByRole(AriaRole.Button);
+        var categories = Page.GetByRole(AriaRole.Group, new() { Name = AppStrings.StoreShopByCategory, Exact = true }).GetByRole(AriaRole.Link);
         await Expect(categories).ToHaveTextAsync([AppStrings.All, .. categoryNames]);
 
         // ---- Another order, in the address too ----
@@ -91,15 +91,18 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
         await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Home).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
-        // ---- A category narrows the products down to its own, and is in the address without a step for Back ----
-        var steps = await Page.EvaluateAsync<int>("history.length");
+        // ---- A category narrows the products down to its own, is in the address, and Back brings every product again ----
         await categories.Filter(new() { HasText = category.Name }).ClickAsync();
 
         var categorysProducts = Page.GetByRole(AriaRole.Region, new() { Name = category.Name, Exact = true });
         await Expect(ProductNames(categorysProducts)).ToHaveTextAsync(category.FirstPage);
         await Expect(categorysProducts).ToContainTextAsync(category.Count is 1 ? AppStrings.StoreOneProduct : string.Format(AppStrings.StoreProductsCount, category.Count));
         await Expect(Page).ToHaveURLAsync(new Regex($"[?&]{HomePage.CategoryQueryKey}={category.Id}(&|$)", RegexOptions.IgnoreCase));
-        Assert.AreEqual(steps, await Page.EvaluateAsync<int>("history.length"), "Picking a category adds a step to Back.");
+
+        await Page.GoBackAsync();
+        await Expect(ProductNames(allProducts).First).ToHaveTextAsync(firstPage[0]);
+        await Page.GoForwardAsync();
+        await Expect(ProductNames(categorysProducts)).ToHaveTextAsync(category.FirstPage);
 
         // ---- A search from the top of the page finds the product in the whole store ----
         var searchBox = Page.GetByRole(AriaRole.Searchbox, new() { Name = AppStrings.SearchProducts, Exact = true });
@@ -143,15 +146,51 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
         */
         //#endif
 
-        var categoryButtons = Page.GetByRole(AriaRole.Group, new() { Name = AppStrings.StoreShopByCategory, Exact = true });
-        await Expect(categoryButtons.GetByRole(AriaRole.Button, new() { Name = category.Name, Exact = true })).ToHaveAttributeAsync("aria-pressed", "true");
-        await Expect(categoryButtons.GetByRole(AriaRole.Button, new() { Name = AppStrings.All, Exact = true })).ToHaveAttributeAsync("aria-pressed", "false");
+        await Expect(categories.And(Page.Locator("[aria-current=true]"))).ToHaveTextAsync([category.Name]);
 
         await Page.GotoAsync(new Uri(server.WebAppAddress, $"{PageUrls.Home}?{HomePage.SearchQueryKey}={Uri.EscapeDataString(searchedFor.Name)}").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
         await Expect(ProductNames(results).Filter(new() { HasText = searchedFor.Name })).ToHaveCountAsync(1);
         await Expect(searchBox).ToHaveValueAsync(searchedFor.Name);
+
+        // ---- An old link to a category the store no longer has shows every product ----
+        await Page.GotoAsync(new Uri(server.WebAppAddress, $"{PageUrls.Home}?{HomePage.CategoryQueryKey}={Guid.NewGuid()}").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Expect(ProductNames(allProducts).First).ToHaveTextAsync(firstPage[0]);
+    }
+
+    /// <summary>On a slow connection the store is there to read well before the app starts: its categories and Shop now work already.</summary>
+    [TestMethod]
+    public async Task TheStoreHome_Should_WorkBeforeTheAppStarts()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer(Context);
+        await server.Build(configureTestConfiguration: configuration =>
+        {
+            configuration["WebAppRender:PrerenderEnabled"] = "true";
+            // A kept page is sent whole, while the parts a streamed one sends later need Blazor's script.
+            configuration["ResponseCaching:EnableOutputCaching"] = "true";
+        }).Start(cancellationToken);
+
+        Category category;
+
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            category = await StoreCategories(scope.ServiceProvider.GetRequiredService<AppDbContext>()).OrderByDescending(c => c.Name).FirstAsync(cancellationToken);
+        }
+
+        await Page.RouteAsync(new Regex(@"/_framework/.*blazor\.web.*\.js"), route => route.AbortAsync());
+
+        var home = new Uri(server.WebAppAddress, PageUrls.Home).ToString();
+        await Page.GotoAsync(home);
+        await Page.GetByRole(AriaRole.Link, new() { Name = category.Name, Exact = true }).First.ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"[?&]{HomePage.CategoryQueryKey}={category.Id}(&|$)", RegexOptions.IgnoreCase));
+        await Expect(Page.GetByRole(AriaRole.Region, new() { Name = category.Name, Exact = true }).GetByRole(AriaRole.Article).First).ToBeVisibleAsync();
+
+        await Page.GotoAsync(home);
+        await Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.StoreShopNow, Exact = true }).ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"{Regex.Escape(PageUrls.Home)}#{ProductsSection.ElementId}$"));
     }
 
     /// <summary>
@@ -203,7 +242,7 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
         var name = card.GetByRole(AriaRole.Heading);
         var price = card.Locator(".prices").GetByText(new Regex("1.?234"));
         var category = Page.GetByRole(AriaRole.Group, new() { Name = InPersian(nameof(AppStrings.StoreShopByCategory)), Exact = true })
-                           .GetByRole(AriaRole.Button, new() { Name = categoryName, Exact = true }).Locator(".category-name");
+                           .GetByRole(AriaRole.Link, new() { Name = categoryName, Exact = true }).Locator(".category-name");
 
         await AssertDrawnAsTyped(name);
         await AssertDrawnAsTyped(category);

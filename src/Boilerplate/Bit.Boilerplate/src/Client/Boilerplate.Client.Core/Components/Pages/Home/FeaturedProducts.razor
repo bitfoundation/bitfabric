@@ -32,9 +32,11 @@
                 {
                     <li @key="product.Id" class="tile">
                         <BitLink Href="@CultureInfoManager.GetCurrentCultureUrl(product.PageUrl)" NoUnderline Class="tile-link">
-                            <img src="@(product.Images.FirstOrDefault()?.GetLargeUrl(AbsoluteServerAddress) ?? ProductImage.PlaceholderSrc)"
-                                 alt=""
-                                 fetchpriority="@(product == products[0] ? "high" : null)" />
+                            @* loading before src: Safari starts the download as soon as an img has its src. *@
+                            <img loading="@(product == products[0] ? "eager" : "lazy")"
+                                 fetchpriority="@(product == products[0] ? "high" : null)"
+                                 src="@(product.Images.FirstOrDefault()?.GetLargeUrl(AbsoluteServerAddress) ?? ProductImage.PlaceholderSrc)"
+                                 alt="" />
                             <span class="tile-text">
                                 <span class="tile-name app-latin-digits"><bdi>@product.Name</bdi></span>
                                 <span class="tile-price">@product.FormattedPrice</span>

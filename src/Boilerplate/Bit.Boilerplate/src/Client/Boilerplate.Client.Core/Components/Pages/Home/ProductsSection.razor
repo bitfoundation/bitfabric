@@ -2,7 +2,7 @@
 @using Boilerplate.Shared.Features.Products
 @inherits AppComponentBase
 
-<section @ref="sectionRef" class="products-section" aria-labelledby="products-section-title">
+<section @ref="sectionRef" id="@ElementId" class="products-section" aria-labelledby="products-section-title">
     @if (categories is null && categoriesFailed is false)
     {
         <div class="categories" aria-hidden="true">
@@ -18,19 +18,19 @@
     else if (categories is { Count: > 0 })
     {
         <div class="categories" role="group" aria-label="@Localizer[nameof(AppStrings.StoreShopByCategory)]">
-            <button type="button" class="category" aria-pressed="@(CategoryId is null ? "true" : "false")" @onclick="WrapHandled(() => SelectCategory(null))">
+            <a class="category" href="@HrefOf(null)" aria-current="@(SelectedCategory is null ? "true" : null)" @onclick:preventDefault @onclick="WrapHandled(() => SelectCategory(null))">
                 <span class="category-picture category-all"><BitIcon IconName="@BitIconName.Shop" Color="BitColor.Primary" Class="category-icon" /></span>
                 <span class="category-name">@Localizer[nameof(AppStrings.All)]</span>
-            </button>
+            </a>
             @foreach (var category in categories)
             {
-                <button @key="category.Id" type="button" class="category" aria-pressed="@(CategoryId == category.Id ? "true" : "false")"
-                        @onclick="WrapHandled(() => SelectCategory(CategoryId == category.Id ? null : category))">
+                <a @key="category.Id" class="category" href="@HrefOf(category)" aria-current="@(CategoryId == category.Id ? "true" : null)"
+                   @onclick:preventDefault @onclick="WrapHandled(() => SelectCategory(CategoryId == category.Id ? null : category))">
                     <span class="category-picture">
-                        <img src="@(category.CoverImageId is { } coverId ? new ProductImageDto { Id = coverId }.GetMediumUrl(AbsoluteServerAddress) : ProductImage.PlaceholderSrc)" alt="" loading="lazy" />
+                        <img loading="lazy" src="@(category.CoverImageId is { } coverId ? new ProductImageDto { Id = coverId }.GetMediumUrl(AbsoluteServerAddress) : ProductImage.PlaceholderSrc)" class="@(category.CoverImageId is null ? "placeholder" : null)" alt="" />
                     </span>
                     <span class="category-name app-latin-digits"><bdi>@category.Name</bdi></span>
-                </button>
+                </a>
             }
         </div>
     }

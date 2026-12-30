@@ -52,7 +52,7 @@ public partial class ProductConfiguration : IEntityTypeConfiguration<Product>
         //#if (database == "PostgreSQL" || database == "SqlServer")
         if (AppDbContext.IsEmbeddingEnabled)
         {
-            builder.Property(p => p.Embedding).HasColumnType("vector(384)"); // Dimensions depend on the embedding model configured under `AI` - 384 suits a small local model; text-embedding-3-small produces 1536.
+            builder.Property(p => p.Embedding).HasColumnType("vector(768)"); // What gte-multilingual-base returns, and what Program.Services.cs asks a hosted model for.
         }
         else
         {

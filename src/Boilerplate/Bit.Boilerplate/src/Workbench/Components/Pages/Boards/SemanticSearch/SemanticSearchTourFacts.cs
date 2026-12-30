@@ -41,11 +41,11 @@ public static class SemanticSearchTourFacts
             new GuideText($"Cosine distance measures the angle between two vectors: 0 is the same direction, the same meaning, and it grows as they part. `SearchProducts` keeps the products closer than `{SemanticSearchFacts.DistanceThreshold}` to the search's vector, closest first. Try three searches on a few of the seeded products:"),
             new GuideVisual(SemanticSearchVisuals.Distances),
             new GuideText("A keyword search for \"laptop computer\" finds only products with those words. A vector search also finds \"notebook\", \"PC\" and \"portable workstation\", and products described in other related terms. And as a vector stands for the meaning, not the words, an English search can find text in other languages: \"Portable notebook PC\", but also \"Ordinateur portable\", \"Computadora portátil\" and \"Tragbarer Computer\"."),
-            new GuideCallout(true, "Across languages takes a multilingual model", "`text-embedding-3-small` maps many languages into one space. `BAAI/bge-small-en-v1.5`, the small Hugging Face model the project runs locally, learned English: it's fine for English text, not for searching across languages.")
+            new GuideCallout(true, "Across languages takes a multilingual model", "Both models the settings name map many languages into one space: `google/gemini-embedding-2`, and `Alibaba-NLP/gte-multilingual-base`, which the project runs locally. A model that learned English only, such as `BAAI/bge-small-en-v1.5`, is smaller, and finds little for a search in another language.")
         ],
         new("french", "A user searches in French, and your products are described in English. When can vector search find them?",
         [
-            new("multilingual", "With a multilingual model, such as text-embedding-3-small", true, "Its vector for the French query lands near the English text that means the same."),
+            new("multilingual", "With a multilingual model, such as gte-multilingual-base", true, "Its vector for the French query lands near the English text that means the same."),
             new("any", "With any model: vectors have no language", false, "Only as far as the model learned the language; bge-small-en-v1.5 learned English."),
             new("translate", "Always: SearchProducts translates the query first", false, "Nothing in it translates. The model does that work, or doesn't.")
         ]));
@@ -63,14 +63,14 @@ public static class SemanticSearchTourFacts
             ]),
             .. SemanticSearchFacts.LocalEndpoint,
             new GuideCode(SemanticSearchFacts.HuggingFaceSettings),
-            new GuideText("A published server must name a real one: `http://localhost:7000` answers nothing there. For production, use a more accurate model. Any OpenAI-compatible provider works: set its endpoint, model and key under `AI:OpenAI`, such as `https://models.inference.ai.azure.com` as the endpoint. Or point `AI:HuggingFace:EmbeddingEndpoint` at a hosted model, such as `https://api-inference.huggingface.co/models/...`, with its `EmbeddingApiKey`."),
+            new GuideText("A published server must name a real one: `http://localhost:7400` answers nothing there. For production, use a more accurate model: an Open Router key in `AI:OpenAI:EmbeddingApiKey` is all the shipped `google/gemini-embedding-2` needs. Any other OpenAI-compatible provider works too, with its endpoint and model beside its key. Or point `AI:HuggingFace:EmbeddingEndpoint` at a hosted model, such as `https://api-inference.huggingface.co/models/...`, with its `EmbeddingApiKey`."),
             new GuideCode(SemanticSearchFacts.OpenAiSettings),
             new GuideCallout(false, "Is it answering?", "The `aiEmbedding` health check embeds the word \"ping\" with the app's own generator, whichever it is, and reports its vector's `Dimensions`, the number the next stop needs. It runs with the app's other health checks (the Logging, OpenTelemetry and health checks board, `/boards/logging-telemetry-health`). The dev MCP server's (`/dev-mcp`) `GetDeploymentInfo` tool shows which embedding settings are set, and whether `IsEmbeddingEnabled` is on.")
         ],
         new("both", "You set AI:OpenAI:EmbeddingApiKey and leave AI:HuggingFace:EmbeddingEndpoint as shipped. Which generator does the server use?",
         [
             new("openai", "The OpenAI-compatible one", true, "The key is checked first; the Hugging Face endpoint is only the fallback."),
-            new("huggingface", "Hugging Face, as its endpoint is set", false, "An endpoint counts only when no OpenAI key is set."),
+            new("huggingface", "Hugging Face, as its endpoint is set", false, "An endpoint counts only when `AI:OpenAI:EmbeddingApiKey` is empty."),
             new("both", "Both, taking turns", false, "Exactly one generator is registered.")
         ]));
 
@@ -79,19 +79,19 @@ public static class SemanticSearchTourFacts
         [
             new GuideText($"`Product.Embedding` is the vector of each product, a nullable vector type on {SemanticSearchFacts.DatabaseName}:"),
             new GuideCode(SemanticSearchFacts.EmbeddingProperty),
-            new GuideText("Its column is `vector(384)`, set in `ProductConfiguration`. That fits the local Hugging Face model you get out of the box, but not `text-embedding-3-small`, the shipped `AI:OpenAI:EmbeddingModel` you get as soon as you set an OpenAI key, which returns 1536 numbers:"),
+            new GuideText("Its column is `vector(768)`, set in `ProductConfiguration`. It fits both models the settings name: the local Hugging Face model you get out of the box returns 768 numbers, and `Program.Services.cs` asks the hosted one for as many (`defaultModelDimensions`):"),
             new GuideCode(SemanticSearchFacts.ColumnConfiguration),
             new GuideTable(["Model", "Vector size", "Where it comes from"],
             [
-                ["`BAAI/bge-small-en-v1.5`", "384", "the small Hugging Face model the project runs locally"],
-                ["`text-embedding-3-small`", "1536", "the shipped `AI:OpenAI:EmbeddingModel`"]
+                ["`Alibaba-NLP/gte-multilingual-base`", "768", "the Hugging Face model the project runs locally"],
+                ["`google/gemini-embedding-2`", "768, as asked; 3072 unless asked", "the shipped `AI:OpenAI:EmbeddingModel`"]
             ]),
-            new GuideCallout(true, "Pick the model before the migration", "Change `vector(384)` to your model's size before you add the migration that creates the column. Changing models later changes the size and the meaning of every stored vector: another migration, and every product embedded again.")
+            new GuideCallout(true, "Pick the model before the migration", "For a model of another size, change `vector(768)` and `defaultModelDimensions` before you add the migration that creates the column. Changing models later changes the meaning of every stored vector, even at the same size: every product is embedded again, and `DISTANCE_THRESHOLD` is chosen again.")
         ],
-        new("mismatch", "You switch to text-embedding-3-small and leave vector(384). What happens when a product is embedded and saved?",
+        new("mismatch", "You switch to a model that returns 1024 numbers and leave vector(768). What happens when a product is embedded and saved?",
         [
-            new("fails", "The save fails: 1536 numbers don't fit a 384 column", true, "The size is part of the column's type, so the database refuses the vector."),
-            new("trim", "The vector is cut to 384 numbers", false, "Nothing trims it, and a cut vector wouldn't mean the same."),
+            new("fails", "The save fails: 1024 numbers don't fit a 768 column", true, "The size is part of the column's type, so the database refuses the vector."),
+            new("trim", "The vector is cut to 768 numbers", false, "Nothing trims it, and a cut vector wouldn't mean the same."),
             new("accuracy", "It saves, and search is a little less accurate", false, "It never gets saved: the database checks the size.")
         ]));
 
@@ -108,8 +108,8 @@ public static class SemanticSearchTourFacts
             new GuideText("Mind what the flag does when it's `false`. `SearchProducts` falls back to a plain name match only in Development:"),
             new GuideTable(["`IsEmbeddingEnabled`", "Environment", "SearchProducts", "Embed"],
             [
-                ["`false`, as shipped", "Development", "a name match: `Like '%query%'`", "returns at once: no call, no vector"],
-                ["`false`", "Staging or Production", "asks the generator for the query's vector, then fails: the vector query reaches a property the model ignores", "returns at once: no call, no vector"],
+                ["`false`, as shipped", "Development", "a match of names and categories, by words", "returns at once: no call, no vector"],
+                ["`false`", "Staging or Production", "fails at once, and the log names the setting", "returns at once: no call, no vector"],
                 ["`true`", "any", "the query's vector against every product's", "asks the generator and sets the vector"]
             ]),
             new GuideText("That's deliberate. A Staging or Production server with the flag off, or with no generator configured, is a misconfiguration, and it's meant to fail loudly rather than quietly serve worse results that nobody notices. So outside Development, treat \"embeddings on\" and \"a generator configured\" as requirements, not options."),
@@ -120,7 +120,7 @@ public static class SemanticSearchTourFacts
         [
             new("error", "The search fails with an error", true, "Outside Development there's no fallback, on purpose: the misconfiguration shows at once."),
             new("like", "It falls back to a name match", false, "Only in Development."),
-            new("empty", "It returns no products", false, "It doesn't get that far: the vector query reaches a property the model ignores.")
+            new("empty", "It returns no products", false, "It doesn't get that far: `SearchProducts` fails before it searches.")
         ]));
 
     public static readonly GuideStop Embed = new("embed", "Embed()", BitIconName.Processing, "Embed(): a product becomes one vector",
@@ -147,16 +147,18 @@ public static class SemanticSearchTourFacts
         ]));
 
     public static readonly GuideStop Search = new("search", "SearchProducts()", BitIconName.SearchData, "SearchProducts(): closest in meaning first",
-        "The query becomes a vector too, and the database keeps the products close to it, closest first.",
+        "The query becomes a vector too: the database keeps the products it names and the ones close to it, closest first.",
         [
             new GuideText("A search turns the user's words into a vector with the same generator, then lets the database compare it with every product's:"),
             new GuideCode(SemanticSearchFacts.SearchQuery),
             new GuideList(
-                $"Only products closer than `DISTANCE_THRESHOLD`, `{SemanticSearchFacts.DistanceThreshold}`, come back, ordered by distance: the closest match first.",
+                "A number finds the product it belongs to, and products whose name holds what was typed come first: a number and half a word have no meaning to be close to.",
+                $"The rest are the products closer than `DISTANCE_THRESHOLD`, `{SemanticSearchFacts.DistanceThreshold}`, ordered by distance: the closest match first.",
+                "With `clearlyCloserOnly`, for a list that somebody reads to its end, they are also closer than the average product by `AVERAGE_MARGIN`: anything typed is a bit close to every product.",
                 SemanticSearchFacts.DistanceFunction,
-                "The threshold is one number for every model, while each model spreads its distances differently: after changing models, try a few real searches and tune `DISTANCE_THRESHOLD`.",
+                "The threshold is one number for every model, while each model spreads its distances differently: after changing models, try a few real searches and tune `DISTANCE_THRESHOLD` and `AVERAGE_MARGIN`.",
                 "It returns an `IQueryable`: the caller adds its filters and paging, and all of it runs as one query.",
-                "In Development with the flag off, it's `p.SearchText.Contains(searchQuery.ToSearchText())`: products whose name contains the words."),
+                "In Development with the flag off, it matches the words with each product's name and category, and the products that hold most of them come first."),
             .. SemanticSearchFacts.SearchCallers
         ],
         new("orderby", "You add .OrderBy(p => p.Name) to what SearchProducts returns. What do users lose?",
@@ -169,11 +171,11 @@ public static class SemanticSearchTourFacts
     public static readonly GuideStop TryIt = new("try", "Try it", BitIconName.ProcessingRun, "Try it: from the switch to the first match",
         "Seeded products have no vectors; a product saved through the api has one.",
         [
-            new GuideCallout(true, "Seeded products have no embeddings", "The products the project seeds go into the database through `HasData`, EF Core's seed data, never through `Embed`, so they have no vector and a vector search never finds them. Only products created or updated through the api get one."),
+            new GuideCallout(true, "Seeded products have no embeddings", "The products the project seeds go into the database through `HasData`, EF Core's seed data, never through `Embed`, so they have no vector and only their names and numbers find them. Only products created or updated through the api get one."),
             new GuideText("To see it work end to end, each step and why:"),
             new GuideList(
                 SemanticSearchFacts.StartEndpointStep,
-                "Match the column to the model: `vector(384)` for bge-small-en-v1.5, `vector(1536)` for text-embedding-3-small.",
+                "Match the column to the model: `vector(768)` fits both models the settings name.",
                 "Set `IsEmbeddingEnabled` to `true`: the column exists, and the Development fallback is off.",
                 $"Add a migration with `bit migration add <MigrationName>` and run the app, which applies it in Development{SemanticSearchFacts.ExtensionStep}.",
                 SemanticSearchFacts.SaveProductStep,
@@ -182,7 +184,7 @@ public static class SemanticSearchTourFacts
         ],
         new("seeded", "Everything is on and the generator answers, but a search for the Reading floor lamp in other words finds nothing. Why?",
         [
-            new("seeded", "It's seeded: it has no vector until it's saved through the api", true, "HasData never calls Embed, and a product with no vector is never close to anything."),
+            new("seeded", "It's seeded: it has no vector until it's saved through the api", true, "HasData never calls Embed, and a product with no vector is never close to anything: only its name or its number finds it."),
             new("threshold", "The threshold is too strict: raise it", false, "No distance helps a product with no vector."),
             new("migration", "The migration didn't run", false, "Then the search would fail on a missing column, not find nothing.")
         ]));
@@ -217,8 +219,8 @@ public static class SemanticSearchTourFacts
     [
         new(BitIconName.Search, "Vector search finds by meaning; it's overkill for plain catalogs, worth it for large, multilingual or fuzzy text."),
         new(BitIconName.Globe, $"Close vectors mean close meanings; SearchProducts keeps cosine distances under {SemanticSearchFacts.DistanceThreshold}, closest first."),
-        new(BitIconName.Plug, "One generator from the AI settings: an OpenAI key first, else the Hugging Face endpoint, else none."),
-        new(BitIconName.Database, "The vector column's size must match the model: 384 for bge-small-en-v1.5, 1536 for text-embedding-3-small."),
+        new(BitIconName.Plug, "One generator from the AI settings: `AI:OpenAI:EmbeddingApiKey` first, else the Hugging Face endpoint, else none."),
+        new(BitIconName.Database, "The vector column's size must match the model: 768 for both models the settings name."),
         new(BitIconName.PowerButton, "IsEmbeddingEnabled turns the column on; add a migration. Off, only Development falls back to a name match."),
         new(BitIconName.Processing, "Embed blends a product's texts by weight into one normalized vector, before the product is saved."),
         new(BitIconName.SearchData, "SearchProducts returns an IQueryable ordered by relevance; don't reorder it."),

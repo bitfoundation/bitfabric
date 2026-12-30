@@ -29,7 +29,7 @@ public sealed class WorkbenchProductViewController(WorkbenchScenarioState scenar
         => Load("similar", () => Paged(products.Where(product => product.ShortId != id && product.CategoryName != Find(id).CategoryName)).Items.ToList(), () => [], cancellationToken);
 
     public Task<List<ProductDto>> GetSiblings(int id, CancellationToken cancellationToken)
-        => Load("siblings", () => products.Where(product => product.ShortId != id && product.CategoryName == Find(id).CategoryName).ToList(), () => [], cancellationToken);
+        => Load("siblings", () => products.Where(product => product.ShortId != id && product.CategoryName == Find(id).CategoryName).OrderBy(product => Math.Abs(product.ShortId - id)).ToList(), () => [], cancellationToken);
 
     public Task<List<CategoryDto>> GetCategories(CancellationToken cancellationToken)
         => Load("categories", () => SampleCatalog.Categories.Select(category => new CategoryDto
@@ -53,16 +53,19 @@ public sealed class WorkbenchProductViewController(WorkbenchScenarioState scenar
         }, NoRows<ProductReviewDto>, cancellationToken);
 
     public Task<ProductDto> Rate(int id, ProductRatingDto dto, CancellationToken cancellationToken)
-        => Save(() =>
-        {
-            var product = Find(id);
-            product.RatingCounts[dto.Stars - 1]++;
-            product.RatingsCount++;
-            product.AverageRating = product.RatingCounts.Select((count, index) => count * (index + 1d)).Sum() / product.RatingsCount;
-            return product;
-        }, cancellationToken);
+        => Save(() => WithRating(id, dto.Stars), cancellationToken);
 
-    public Task AddReview(int id, Guid visitorId, ProductReviewDto dto, CancellationToken cancellationToken) => Save(() => { }, cancellationToken);
+    public Task<ProductDto> AddReview(int id, Guid visitorId, ProductReviewDto dto, CancellationToken cancellationToken)
+        => Save(() => WithRating(id, dto.Rating), cancellationToken);
+
+    private ProductDto WithRating(int id, int stars)
+    {
+        var product = Find(id);
+        product.RatingCounts[stars - 1]++;
+        product.RatingsCount++;
+        product.AverageRating = product.RatingCounts.Select((count, index) => count * (index + 1d)).Sum() / product.RatingsCount;
+        return product;
+    }
 
     private static List<ProductDto> Store(WorkbenchScenario scenario)
     {

@@ -7,7 +7,7 @@
 
 <AppPageData ShowGoBackButton="true"
              Title="@product?.Name"
-             Description="@product?.DescriptionText"
+             Description="@(string.IsNullOrWhiteSpace(product?.Summary) ? product?.DescriptionText : product.Summary)"
              Image="@ShareImageUrl"
              OpenGraphType="product">
     <Head>
@@ -61,7 +61,7 @@
                     <BitLink Href="@($"#{ProductReviews.ElementId}")" NoUnderline Class="rating-link">
                         <BitRating ReadOnly Value="rating" Size="BitSize.Small" Color="BitColor.Warning" GetAriaLabel="GetRatingAriaLabel" />
                         <BitText Typography="BitTypography.Body2" Element="span">
-                            @Localizer[nameof(AppStrings.ProductRatingAndReviews), FormatRating(rating), product.ReviewsCount.ToString("N0")]
+                            @FormatRating(rating) (@(product.RatingsCount is 1 ? Localizer[nameof(AppStrings.ProductOneRating)] : Localizer[nameof(AppStrings.ProductRatingsCount), product.RatingsCount.ToString("N0")]))
                         </BitText>
                     </BitLink>
                 }
@@ -78,6 +78,11 @@
                     }
                 </div>
 
+                <div class="stock">
+                    <BitIcon IconName="@Stock.IconName" Color="Stock.Color" Size="BitSize.Small" />
+                    <BitText Typography="BitTypography.Subtitle2" Element="span">@Stock.Text</BitText>
+                </div>
+
                 @if (string.IsNullOrWhiteSpace(product.Summary) is false)
                 {
                     <BitText Typography="BitTypography.Body1" Dir="BitDir.Auto" Color="BitColor.SecondaryForeground" Class="summary app-latin-digits">@product.Summary</BitText>
@@ -90,16 +95,11 @@
                         {
                             <li>
                                 <BitIcon IconName="@BitIconName.Accept" Size="BitSize.Small" Color="BitColor.Primary" />
-                                <BitText Typography="BitTypography.Body1" Element="span" Dir="BitDir.Auto">@highlight</BitText>
+                                <BitText Typography="BitTypography.Body1" Element="span" Dir="BitDir.Auto" Class="app-latin-digits">@highlight</BitText>
                             </li>
                         }
                     </ul>
                 }
-
-                <div class="stock">
-                    <BitIcon IconName="@Stock.IconName" Color="Stock.Color" Size="BitSize.Small" />
-                    <BitText Typography="BitTypography.Subtitle2" Element="span">@Stock.Text</BitText>
-                </div>
 
                 @*#if (signalR == true)*@
                 <AskAssistantButton Variant="BitVariant.Outline" Text="@Localizer[nameof(AppStrings.AskAssistantAboutProduct)]" OnClick="WrapHandled(AskAiAssistant)" Class="ask" />
@@ -121,11 +121,11 @@
         </div>
 
         <div class="about">
-            @if (string.IsNullOrWhiteSpace(product.DescriptionText) is false || string.IsNullOrWhiteSpace(product.DescriptionHTML) is false)
+            @if (string.IsNullOrWhiteSpace(product.DescriptionHTML) is false)
             {
                 <section class="block" aria-labelledby="description-title">
                     <BitText Typography="BitTypography.H5" Element="h2" Id="description-title">@Localizer[nameof(AppStrings.Description)]</BitText>
-                    <BitText Typography="BitTypography.Body1" Element="div" Dir="BitDir.Auto" Class="description app-latin-digits">@((MarkupString)(product.DescriptionHTML ?? string.Empty))</BitText>
+                    <BitText Typography="BitTypography.Body1" Element="div" Dir="BitDir.Auto" Class="description app-latin-digits">@((MarkupString)product.DescriptionHTML)</BitText>
                 </section>
             }
 
@@ -135,7 +135,7 @@
                     @foreach (var (label, value) in Specifications)
                     {
                         <div class="specification">
-                            <dt>@label</dt>
+                            <dt class="app-latin-digits">@label</dt>
                             <dd class="app-latin-digits"><bdi>@value</bdi></dd>
                         </div>
                     }
@@ -146,7 +146,7 @@
         <ProductReviews @key="product.ShortId" Product="product" OnRated="(ProductDto rated) => product = rated" />
     }
 
-    @if (isLoadingSiblingProducts || isLoadingSimilarProducts)
+    @if (siblingProducts is null || similarProducts is null)
     {
         <div class="block">
             <BitShimmer Height="1.5rem" Width="12rem" Background="BitColor.PrimaryBackground" />
@@ -163,7 +163,7 @@
         @foreach (var shelf in Shelves)
         {
             <section class="block" aria-labelledby="@shelf.Id">
-                <BitText Typography="BitTypography.H5" Element="h2" Id="@shelf.Id">@shelf.Title</BitText>
+                <BitText Typography="BitTypography.H5" Element="h2" Id="@shelf.Id" Class="app-latin-digits">@shelf.Title</BitText>
                 <ul class="shelf">
                     @foreach (var prd in shelf.Products)
                     {

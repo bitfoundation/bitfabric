@@ -76,6 +76,7 @@ public class ProductPageTests : AppPageTest
 
         await viewer.GetByRole(AriaRole.Button, new() { Name = AppStrings.Close, Exact = true }).ClickAsync();
         await Expect(viewer).ToBeHiddenAsync();
+        await Expect(Page.GetByRole(AriaRole.Button, new() { Name = string.Format(AppStrings.ProductPictureSeeLarger, firstPicture), Exact = true })).ToBeFocusedAsync();
 
         // ---- What shoppers think of it: a visitor's stars count at once, and only the approved review shows ----
         var reviews = Page.GetByRole(AriaRole.Region, new() { Name = AppStrings.ProductReviews, Exact = true });

@@ -13,6 +13,8 @@ public partial class ProductsSection
     /// <summary>Divides by the two, three and four columns the grid has on a phone, a tablet and a desktop.</summary>
     public const int PageSize = 12;
 
+    public const string ElementId = "products";
+
     [AutoInject] private IProductViewController productViewController = default!;
 
     /// <summary>What the products are searched for: words of their name or of their category's.</summary>
@@ -29,6 +31,7 @@ public partial class ProductsSection
     [Parameter] public EventCallback<ProductsSort> SortChanged { get; set; }
 
     private bool categoriesFailed;
+    private Task loadingCategories = Task.CompletedTask;
     private ElementReference sectionRef;
     private List<CategoryDto>? categories;
     private List<BitDropdownItem<ProductsSort>> sorts = [];
@@ -75,7 +78,7 @@ public partial class ProductsSection
             new() { Value = ProductsSort.BestRated, Text = Localizer[nameof(AppStrings.StoreBestRatedFirst)] }
         ];
 
-        await LoadCategories();
+        await (loadingCategories = LoadCategories());
     }
 
     protected override async Task OnAfterFirstRenderAsync()
@@ -104,12 +107,12 @@ public partial class ProductsSection
         }
     }
 
-    public async Task ScrollIntoView(bool smoothly = true)
+    private async Task ScrollIntoView(bool smoothly = true)
     {
         await sectionRef.ScrollIntoView(new ScrollIntoViewOptions
         {
             Behavior = smoothly ? ScrollBehavior.Smooth : ScrollBehavior.Instant,
-            Block = ScrollLogicalPosition.Start
+            Block = ScrollLogicalPosition.Nearest // Whoever is among the products already, such as after Back, stays where they are.
         });
     }
 
@@ -117,6 +120,7 @@ public partial class ProductsSection
     {
         try
         {
+            categoriesFailed = false;
             categories = await productViewController.GetCategories(CurrentCancellationToken);
         }
         catch (Exception exp)
@@ -126,6 +130,8 @@ public partial class ProductsSection
             ExceptionHandler.Handle(exp, displayKind: ExceptionDisplayKind.None);
         }
     }
+
+    private string HrefOf(CategoryDto? category) => NavigationManager.GetUriWithQueryParameter(HomePage.CategoryQueryKey, category?.Id);
 
     private async Task SelectCategory(CategoryDto? category)
     {
@@ -145,6 +151,8 @@ public partial class ProductsSection
         {
             Top = request.Count,
             Skip = request.Skip,
+            Select = ProductCard.Select,
+            Expand = nameof(ProductDto.Images),
             // By the number last, so products that tie keep their places from one page to the next.
             OrderBy = Sort switch
             {
@@ -158,7 +166,10 @@ public partial class ProductsSection
 
         if (CategoryId is not null)
         {
-            query.AndFilter = $"{nameof(ProductDto.CategoryId)} eq {CategoryId}";
+            await loadingCategories;
+
+            // An old link to a category the store no longer has shows every product.
+            if (SelectedCategory is not null || categoriesFailed) query.AndFilter = $"{nameof(ProductDto.CategoryId)} eq {CategoryId}";
         }
 
         if (string.IsNullOrWhiteSpace(SearchText) is false)
@@ -173,7 +184,7 @@ public partial class ProductsSection
     /// <summary>The list says so in its place and offers Try again.</summary>
     private void HandleLoadError(Exception exp) => ExceptionHandler.Handle(exp, displayKind: ExceptionDisplayKind.None);
 
-    private Task TryAgain() => productsList!.LoadMoreAsync();
+    private Task TryAgain() => Task.WhenAll(categories is null ? loadingCategories = LoadCategories() : Task.CompletedTask, productsList!.LoadMoreAsync());
     //#if (signalR == true)
 
     private void AskAiAssistant()

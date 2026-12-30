@@ -377,7 +377,7 @@ there, and the setting or secret that carries it. Every environment gets its own
 - **AI**: an OpenAI-compatible endpoint for chat and embeddings, with its key. That can be OpenAI itself or any
   compatible provider; `appsettings.json` lists samples. Each model has a key setting of its own under `AI:OpenAI`, and
   one fills none of the others: an empty `EmbeddingApiKey` sends embeddings to `AI:HuggingFace:EmbeddingEndpoint`,
-  whose default, `http://localhost:7000`, is a local server a deployment doesn't have.
+  whose default, `http://localhost:7400`, is a local server a deployment doesn't have.
 <!--#endif-->
 <!--#if (signalR == true)-->
 - **Speech**: dictation needs a speech-to-text model, read-aloud a text-to-speech model, and the voice call a Realtime

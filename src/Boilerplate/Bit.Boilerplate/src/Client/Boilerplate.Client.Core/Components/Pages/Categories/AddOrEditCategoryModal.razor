@@ -2,7 +2,7 @@
 
 <BitModal @bind-IsOpen="isOpen"
           TitleAriaId="category-modal-title"
-          CanClose="() => Task.FromResult(isChanged is false)"
+          CanClose="() => Task.FromResult(isChanged is false && isSaving is false)"
           Draggable DragElementSelector=".header-stack"
           Classes="@(new() { Root = "modal", Overlay = "modal-overlay" })">
     <section>

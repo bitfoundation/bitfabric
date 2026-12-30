@@ -53,6 +53,7 @@ public partial class Product
     public string? CurrencySymbol { get; set; }
 
     /// <summary>The activity log records <see cref="DescriptionText"/> instead: a change of words reads there, one of markup doesn't.</summary>
+    /// <remarks>The product's page draws it as it is, so whatever saves it runs it through <c>HtmlSanitizer</c> first.</remarks>
     [MaxLength(4096), NotAudited]
     public string? DescriptionHTML { get; set; }
 

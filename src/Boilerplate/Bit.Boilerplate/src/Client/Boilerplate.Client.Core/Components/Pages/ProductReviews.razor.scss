@@ -7,6 +7,7 @@
     min-width: 0;
     flex-direction: column;
     scroll-margin-top: 5rem;
+    outline: none; // It takes the focus only as the place the rating's link leads to.
     // Stars that are only read take their own size, so they start where the texts around them do.
     --bit-Rating-gap: 0.25rem;
     --bit-Rating-padding: 0;
@@ -37,7 +38,7 @@
     min-width: 0;
 
     // The ratings and the card that asks for one side by side on a tablet.
-    @media screen and (min-width: 600px) and (max-width: 959px) {
+    @include sm {
         align-items: start;
         grid-template-columns: repeat(2, minmax(0, 1fr));
 
@@ -131,6 +132,7 @@
 }
 
 ::deep .review-text {
+    white-space: pre-line;
     overflow-wrap: anywhere;
     text-align: -webkit-match-parent;
     text-align: match-parent;
