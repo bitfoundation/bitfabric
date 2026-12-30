@@ -5,9 +5,7 @@ using Boilerplate.Server.Api.Features.PersonalData;
 
 namespace Boilerplate.Server.Api.Features.Todo;
 
-/// <summary>
-/// Content the user wrote. The only section of the export whose rows are not about the account but authored through it.
-/// </summary>
+/// <summary>Content the user wrote.</summary>
 public partial class TodoItemsPersonalDataSource : IPersonalDataSource
 {
     [AutoInject] private AppDbContext dbContext = default!;

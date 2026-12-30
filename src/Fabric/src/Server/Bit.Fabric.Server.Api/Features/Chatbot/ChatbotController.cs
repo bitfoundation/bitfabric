@@ -98,8 +98,8 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
     /// <summary>
     /// Reads a whole assistant answer out loud, answering with audio the AI chat panel plays through Butil.
     /// <para>
-    /// It accepts the text itself rather than the id of a message because nothing stores the conversation -
-    /// <c>AppChatbot</c> holds it in memory for the lifetime of one SignalR connection - so there is no id that
+    /// It accepts the text itself rather than the id of a message because the server stores nothing of the
+    /// conversation - the panel keeps it on the device and sends it with each question - so there is no id that
     /// would name an answer. The signature <c>AppChatbot</c> sent with the answer stands in for that id; without it
     /// this endpoint reads out whatever it is sent, which is a text to speech api billed to whoever runs the app.
     /// </para>
@@ -165,7 +165,7 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
     [HttpPost]
     [AllowAnonymous]
     [EnableRateLimiting(RateLimitOptionsExtensions.SPEECH)]
-    // A call is the chat's, so turning the chat off ends calls too.
+    // A call is the chat's, so turning the chat off starts no new ones. One under way ends at its time limit.
     [FeatureSwitch(nameof(FeatureSwitches.AiChat))]
     [FeatureSwitch(nameof(FeatureSwitches.VoiceCalls))]
     public async Task<StartVoiceCallResponseDto> StartVoiceCall(StartVoiceCallRequestDto request, CancellationToken cancellationToken)

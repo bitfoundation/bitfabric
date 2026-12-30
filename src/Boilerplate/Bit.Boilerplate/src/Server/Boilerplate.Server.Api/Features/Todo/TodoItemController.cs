@@ -69,7 +69,9 @@ public partial class TodoItemController : AppControllerBase, ITodoItemController
     {
         var userId = User.GetUserId();
 
-        // The UserId term is what scopes the delete to the caller; one round trip, same shape as CategoryController.Delete.
+        // The UserId term is what scopes the delete to the caller. One statement straight in the database is enough, as a to-do
+        // is its owner's alone and isn't recorded. An entity that is recorded, or whose delete is refused on an old copy, is
+        // deleted as CategoryController.Delete does.
         if (await DbContext.TodoItems
             .Where(t => t.Id == id && t.UserId == userId)
             .ExecuteDeleteAsync(cancellationToken) == 0)

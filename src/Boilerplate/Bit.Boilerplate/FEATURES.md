@@ -82,9 +82,9 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Change email or phone** (`specs/profile-and-privacy.md`): Users switch to a new email or number after confirming it.
 - **Delete my account** (`specs/profile-and-privacy.md`): Users delete their own account from inside the app, as the app stores require.
 <!--#if (multitenant == true)-->
-- **Invitations** (`specs/tenants.md`): Users invite others by email or link to join them.
+- **Invitations** (`specs/tenants.md`): Users invite others by email or text message to join them.
 <!--#else-->
-- **Invitations**: Users invite others by email or link to join them. This project was created without it: the `template-diff` skill brings it in with `multitenant == true`.
+- **Invitations**: Users invite others by email or text message to join them. This project was created without it: the `template-diff` skill brings it in with `multitenant == true`.
 <!--#endif-->
 - **Your app as an OAuth provider** (`specs/connected-apps.md`): Other apps and AI assistants sign in to your app to act for a user.
 - **Connected apps** (`specs/connected-apps.md`): Users see which apps and AI assistants they gave access, and revoke them.
@@ -411,7 +411,7 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Open redirect protection**: Links that send users back after sign-in can't point to another site.
 - **Development keys refused in production**: The app won't start in production with the development signing key.
 - **Locked-down repository**: Only collaborators run the pipelines, tokens are read-only, and outsiders need approval.
-- **Build provenance**: Each release is attested, so anyone can check where it was built.
+- **Build provenance**: In a public repository, the apps and images the pipeline builds are attested, so anyone can check where they were built.
 
 ## Privacy & compliance
 
@@ -551,13 +551,13 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Enforced formatting**: One code style, checked automatically.
 - **Static analysis**: The compiler or a linter stops common mistakes, with warnings treated as errors.
 - **Type-checked code**: Types and null checks catch mistakes before the code runs.
-- **Checks before merging**: A change can't merge while its build or tests fail.
+- **Checks before a release**: Nothing is deployed while its build or tests fail.
 - **Every change reviewed**: Each change is reviewed before it's merged.
 - **Developer documentation**: How the project is built, and why, is written down in the repository.
 
 ## DevOps & delivery
 
-- **CI pipeline**: Every change is built and tested automatically.
+- **CI pipeline**: Every deployment, to Test and to Production, is built and tested automatically first.
 - **CD pipeline**: Releases deploy automatically, with nothing copied by hand.
 - **Separate test environment**: Changes are seen in a test environment before users get them.
 - **Infrastructure as code**: Servers and services are described in files, so they can be rebuilt.
@@ -574,7 +574,7 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **CDN purged on deploy**: Cached pages are refreshed when a release goes out. This project was created without it: the `template-diff` skill brings it in with `cloudflare == true`.
 <!--#endif-->
 - **Secrets in the pipeline**: Deployments read keys from encrypted secrets, never from files.
-- **Mobile and desktop builds in CI**: Android, iOS and desktop apps are built and signed by the pipeline.
+- **Mobile and desktop builds in CI**: The pipeline builds and signs the Android, iOS and desktop apps once you turn their jobs on.
 - **Keys and certificates made for you** (bit CLI): Signing keys and certificates are generated and stored safely.
 - **One-command setup** (bit CLI): A new machine runs the project after one command.
 <!--#if (aspire == true)-->

@@ -1,8 +1,8 @@
 namespace Bit.Fabric.Client.Core.Infrastructure.Services;
 
 /// <summary>
-/// Hands a produced file to the user through the one mechanism every head shares: a blob URL on a hidden
-/// <c>&lt;a download&gt;</c> that gets clicked - the hybrid heads render in a WebView, so they take the same path.
+/// Hands a produced file to the user in the browser and in the Windows app: a blob URL on a hidden
+/// <c>&lt;a download&gt;</c> that gets clicked. The other apps can't save that way, so Client.Maui registers its own.
 /// A service rather than a helper because an authenticated download cannot be a plain link: the token travels in a
 /// header, so the bytes arrive over HttpClient.
 /// </summary>

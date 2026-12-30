@@ -17,7 +17,7 @@ The product catalog: categories and the products in them. A project has one of t
 - **Ratings and reviews.** A rating is 1 to 5 stars, one for each shopper and product. A review is a rating with up to 1000 characters under its author's name, one for each user and product, and shows in the store only once an admin approved it. A product's average and counts are of all its ratings, with a review or without.
   - Both are in their author's data export and are deleted with the account (`profile-and-privacy.md`).
 <!--#if (module == "Admin")-->
-- **The Admin panel** group of the menu holds the Dashboard (`Dashboard_View`) and the Categories and Products pages (`ProductCatalog_Manage`), each shown to whoever has its feature. Both features are in the `members` group everyone who signs up joins (`users-and-groups.md`), and the pages need a privileged session (`sessions.md`).
+- **The Admin panel** group of the menu holds the Dashboard (`Dashboard_View`) and the Categories and Products pages (`ProductCatalog_View`), each shown to whoever has its feature. Adding, changing and deleting there takes `ProductCatalog_Manage`. All three features are in the `members` group everyone who signs up joins (`users-and-groups.md`), and the pages need a privileged session (`sessions.md`).
 <!--#if (multitenant == true)-->
   - They also need a tenant selected.
 <!--#endif-->
