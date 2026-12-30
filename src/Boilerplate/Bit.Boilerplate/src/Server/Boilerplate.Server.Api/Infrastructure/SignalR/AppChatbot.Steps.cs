@@ -74,8 +74,8 @@ public partial class AppChatbot
         private BitAiAgentStepCompletedEvent Completed(BitAiToolResultEvent result)
             => new(runId, result.ToolCallId, result.Outcome.IsSuccess ? BitAiAgentStepStatus.Completed : BitAiAgentStepStatus.Failed);
 
-        /// <summary>The words the panel shows the call's line with (See AppAiChatTools.Describe), or the tool's own name.</summary>
+        /// <summary>The words the panel shows the call's line with (See AppAiChatTools.Describe).</summary>
         private string Title(BitAiToolCallStartedEvent call)
-            => AiChatProtocol.Tools.TitleKey(call.ToolName) is { } key ? localizer[key] : call.ToolName;
+            => localizer[AiChatProtocol.Tools.TitleKey(call.ToolName)!];
     }
 }

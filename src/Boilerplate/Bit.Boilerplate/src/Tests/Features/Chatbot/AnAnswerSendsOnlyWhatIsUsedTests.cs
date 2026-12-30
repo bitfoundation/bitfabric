@@ -85,6 +85,15 @@ public class AnAnswerSendsOnlyWhatIsUsedTests
         }
     }
 
+    /// <summary>A tool a team adds has no text at first, and its name in the code tells the user nothing.</summary>
+    [TestMethod]
+    [TestCategory("FastTest")]
+    public void AToolWithoutAText_Should_ShowNothing()
+    {
+        Assert.IsFalse(AiChatProtocol.Tools.IsStep("LookUpAnOrder"));
+        Assert.IsTrue(AiChatProtocol.Tools.IsStep(AiChatProtocol.Tools.NavigateToPage));
+    }
+
     [TestMethod]
     public async Task AProviderOverItsLimit_Should_BeAskedAgainWithAPause()
     {
