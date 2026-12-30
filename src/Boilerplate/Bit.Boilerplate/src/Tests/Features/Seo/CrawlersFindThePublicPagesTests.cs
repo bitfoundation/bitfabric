@@ -80,6 +80,13 @@ public partial class CrawlersFindThePublicPagesTests
             }
         }
 
+        foreach (var file in sitemaps.Select(sitemap => sitemap.AbsolutePath).Concat(["/robots.txt", "/sitemap_index.xml", "/llms.txt"]))
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Head, file);
+            using var response = await httpClient.SendAsync(request, TestContext.CancellationToken);
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, $"A tool that only asks for its headers takes {file} for missing.");
+        }
+
         var llms = await GetText(httpClient, "llms.txt");
         Assert.StartsWith("# Contoso Bikes\n\n> Contoso Bikes rents bikes by the hour.\n", llms, "llms.txt doesn't name the app as configured (https://llmstxt.org).");
 

@@ -10,6 +10,9 @@ public static class SeoEndpoints
     private static readonly XNamespace sitemapNamespace = "http://www.sitemaps.org/schemas/sitemap/0.9";
     private static readonly XNamespace xhtmlNamespace = "http://www.w3.org/1999/xhtml";
 
+    /// <summary>How the crawler files are asked for: some tools send HEAD, which only asks whether a file is there.</summary>
+    private static readonly string[] getAndHead = [HttpMethods.Get, HttpMethods.Head];
+
     // Every page with a fixed route, so a new page needs no entry here, except the pages marked [NoIndex]
     public static string[] Pages => field ??= [.. typeof(Client.Program).Assembly.ExportedTypes
         .Where(type => type.GetCustomAttribute<NoIndexAttribute>() is null)
@@ -38,7 +41,7 @@ public static class SeoEndpoints
 
     public static void MapLandingSeo(this WebApplication app)
     {
-        app.MapGet("/robots.txt", (HttpContext context) =>
+        app.MapMethods("/robots.txt", getAndHead, (HttpContext context) =>
         {
             var siteUrl = context.GetSiteUrl();
 
@@ -53,7 +56,7 @@ public static class SeoEndpoints
             return Results.Text(robots, "text/plain; charset=utf-8");
         }).ExcludeFromDescription().CacheOutput(LandingOutputCaches.SeoFiles);
 
-        app.MapGet("/sitemap.xml", (HttpContext context) =>
+        app.MapMethods("/sitemap.xml", getAndHead, (HttpContext context) =>
         {
             var siteUrl = context.GetSiteUrl();
 
@@ -74,7 +77,7 @@ public static class SeoEndpoints
             return Results.Text($"{document.Declaration}{document.ToString(SaveOptions.DisableFormatting)}", "application/xml; charset=utf-8");
         }).ExcludeFromDescription().CacheOutput(LandingOutputCaches.SeoFiles);
 
-        app.MapGet("/llms.txt", (HttpContext context) =>
+        app.MapMethods("/llms.txt", getAndHead, (HttpContext context) =>
         {
             var siteUrl = context.GetSiteUrl();
 

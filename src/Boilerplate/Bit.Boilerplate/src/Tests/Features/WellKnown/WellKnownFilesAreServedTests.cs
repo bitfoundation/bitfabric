@@ -85,6 +85,12 @@ public class WellKnownFilesAreServedTests
             using var response = await httpClient.GetAsync(".well-known/security.txt", TestContext.CancellationToken);
 
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, "A researcher can't find the customer's security contact.");
+            using (var headRequest = new HttpRequestMessage(HttpMethod.Head, ".well-known/security.txt"))
+            using (var head = await httpClient.SendAsync(headRequest, TestContext.CancellationToken))
+            {
+                Assert.AreEqual(HttpStatusCode.OK, head.StatusCode, "A tool that only asks for headers takes it for missing.");
+            }
+
             Assert.IsNotNull(response.Content.Headers.ContentType);
             Assert.AreEqual("text/plain", response.Content.Headers.ContentType.MediaType);
 
