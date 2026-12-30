@@ -98,7 +98,7 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Users reach only their own data**: Every query is limited to the records the user may see.
 <!--#if (multitenant == true)-->
 - **Multi-tenancy** (`specs/tenants.md`): Several customer companies share one app, each seeing only its own data.
-- **Tenant isolation by default** (`specs/tenants.md`): Every query is filtered by tenant automatically, so a forgotten filter leaks nothing.
+- **Tenant isolation by default** (`specs/tenants.md`): Data that implements `ITenantAware` is filtered by tenant automatically, so a forgotten filter on it leaks nothing. A query on users, user groups, sessions, memberships, push subscriptions, settings or the activity log names the tenant itself.
 - **Self-service organization sign-up** (`specs/tenants.md`): A new company creates its organization and starts without your help.
 - **Organization members** (`specs/tenants.md`): An organization's admins invite, manage and remove its members.
 - **Several organizations per user** (`specs/tenants.md`): One person works in several organizations and switches between them.
@@ -107,7 +107,7 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Custom domain per customer** (`specs/tenants.md`): Each customer reaches the app on a domain of its own, once a DNS record proves it is theirs.
 <!--#else-->
 - **Multi-tenancy**: Several customer companies share one app, each seeing only its own data. This project was created without it: the `template-diff` skill brings it in with `multitenant == true`.
-- **Tenant isolation by default**: Every query is filtered by tenant automatically, so a forgotten filter leaks nothing. This project was created without it: the `template-diff` skill brings it in with `multitenant == true`.
+- **Tenant isolation by default**: Data that implements `ITenantAware` is filtered by tenant automatically, so a forgotten filter on it leaks nothing. A query on users, user groups, sessions, memberships, push subscriptions, settings or the activity log names the tenant itself. This project was created without it: the `template-diff` skill brings it in with `multitenant == true`.
 - **Self-service organization sign-up**: A new company creates its organization and starts without your help. This project was created without it: the `template-diff` skill brings it in with `multitenant == true`.
 - **Organization members**: An organization's admins invite, manage and remove its members. This project was created without it: the `template-diff` skill brings it in with `multitenant == true`.
 - **Several organizations per user**: One person works in several organizations and switches between them. This project was created without it: the `template-diff` skill brings it in with `multitenant == true`.
