@@ -44,7 +44,7 @@ public static class StoreSwitches
             new("few-left", nameof(WorkbenchStrings.StoreProductFewLeft)) { RouteValues = Number(3) },
             new("sold-out", nameof(WorkbenchStrings.StoreProductSoldOut)) { RouteValues = Number(12) },
             new("plain", nameof(WorkbenchStrings.StoreProductPlain)) { RouteValues = Number(11) }
-        ]),
+        ]) { ReadValue = value => int.TryParse(value, CultureInfo.InvariantCulture, out var number) ? Number(number) : null },
         .. Both
     ];
 
@@ -67,5 +67,9 @@ public static class StoreSwitches
     private static Dictionary<string, string?> Search(string text) => new() { [Boilerplate.Client.Core.Components.Pages.Home.HomePage.SearchQueryKey] = text };
 
     /// <summary>A product of SampleCatalog, by its number there.</summary>
+    /// <summary>The product a link to its page names, by its number.</summary>
+    public static WorkbenchScenario ReadProductAddress(WorkbenchScenario scenario, Uri address)
+        => scenario.WithSwitch("product", address.Segments.Select(segment => segment.Trim('/')).FirstOrDefault(segment => int.TryParse(segment, CultureInfo.InvariantCulture, out _)));
+
     private static Dictionary<string, object?> Number(int number) => new() { [nameof(Boilerplate.Client.Core.Components.Pages.ProductPage.Id)] = number };
 }

@@ -585,15 +585,20 @@ public partial class WorkbenchViewPage
         store.ResizePane(paneId, width, height);
     }
 
-    /// <summary>A view whose page navigated to another catalog page: the shell, and so every view, follows it.</summary>
+    /// <summary>
+    /// A view whose page navigated to another catalog page: the shell, and so every view, follows it, with the switches the
+    /// view's page opened it with, such as the product one of the app's links named.
+    /// </summary>
     [JSInvokable]
-    public void ReportPage(string pageKey)
+    public void ReportPage(string pageKey, string? query = null)
     {
         if (WorkbenchPageCatalog.Find(pageKey) is not { } page || page.Key == pageInfo?.Key)
             return;
 
+        var switches = string.IsNullOrEmpty(query) ? null : WorkbenchScenario.Parse(query).Switches;
+
         // The view has added the step to the browser's history already, and closes what was open over its page by going back one.
-        NavigationManager.NavigateTo($"{WorkbenchUrls.Page(page.Key)}{store.OtherPageQueryString}", replace: true);
+        NavigationManager.NavigateTo($"{WorkbenchUrls.Page(page.Key)}{store.PageQueryString(switches)}", replace: true);
     }
 
     /// <summary>

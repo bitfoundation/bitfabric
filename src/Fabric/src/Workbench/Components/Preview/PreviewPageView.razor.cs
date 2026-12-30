@@ -74,7 +74,7 @@ public partial class PreviewPageView
         {
             await JSRuntime.InvokeVoidAsync("workbench.markReady");
         }
-        catch (Exception exception) when (exception is JSDisconnectedException or JSException)
+        catch (Exception exception) when (exception is JSDisconnectedException or JSException or OperationCanceledException)
         {
         }
     }

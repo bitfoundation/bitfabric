@@ -28,6 +28,9 @@ public sealed record WorkbenchPageInfo(string Key,
     /// <summary>What the app's router would read from the address, such as a product's Id.</summary>
     public IReadOnlyDictionary<string, object?> RouteValues { get; init; } = new Dictionary<string, object?>();
 
+    /// <summary>The scenario with the switches that stand for what an address of the app's page names, such as its section, for a link of the app that opens this page.</summary>
+    public Func<WorkbenchScenario, Uri, WorkbenchScenario>? ReadAddress { get; init; }
+
     /// <summary>The app's page a host of the Workbench shows; the page itself when the catalog names it directly.</summary>
     public Type? AppPageType
     {

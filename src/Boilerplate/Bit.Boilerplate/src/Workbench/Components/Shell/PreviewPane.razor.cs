@@ -182,7 +182,7 @@ public partial class PreviewPane
 
         foreach (var pageSwitch in Page.Switches)
         {
-            if (pageSwitch.Resolve(scenario) is var option && option != pageSwitch.Default)
+            if (pageSwitch.Resolve(scenario) is var option && option.Value != pageSwitch.Default.Value)
                 yield return (Localizer[option.TextKey], false);
         }
 

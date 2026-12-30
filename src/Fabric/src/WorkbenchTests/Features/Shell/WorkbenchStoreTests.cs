@@ -198,6 +198,18 @@ public class WorkbenchStoreTests
     }
 
     [TestMethod]
+    [DataRow("consent=ask")]
+    [DataRow("contrast=more")]
+    public void OpenUrl_Should_TakeALinkThatOnlySetsOneSetting(string setting)
+    {
+        var store = NewStore();
+
+        store.OpenUrl($"?{setting}");
+
+        Assert.Contains(setting, store.QueryString);
+    }
+
+    [TestMethod]
     public void OpenUrl_Should_TakeALinkThatOnlySetsASwitch()
     {
         var store = NewStore();

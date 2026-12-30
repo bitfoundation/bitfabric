@@ -10,7 +10,7 @@ namespace Boilerplate.Workbench.Components.Shell;
 public partial class WorkbenchStore
 {
     // The query keys that carry a scenario; an address without any of them leaves the saved views as they are.
-    private static readonly string[] scenarioKeys = ["data", "theme", "design", "culture", "chrome", "auth", "user", "device", "size", "rotated", "frame", "browser", "backdrop", "caption", "variant", "accent", "text", "motion", "vision", "panes"];
+    private static readonly string[] scenarioKeys = ["data", "theme", "design", "culture", "chrome", "consent", "auth", "user", "device", "size", "rotated", "frame", "browser", "backdrop", "caption", "variant", "accent", "text", "motion", "contrast", "transparency", "vision", "panes"];
 
     [BlexState] private WorkbenchPane[] _panes = [new("1", new())];
     [BlexState] private string _selectedPaneId = "1";
@@ -49,7 +49,10 @@ public partial class WorkbenchStore
     /// The address query for a link to another page: the same views without the current page's design option and
     /// switches, which mean nothing there.
     /// </summary>
-    public string OtherPageQueryString => BuildQueryString([.. Panes.Select(p => p.Scenario with { Variant = null, Switches = null })]);
+    public string OtherPageQueryString => PageQueryString(null);
+
+    /// <summary>The views' address for another page: their settings, with that page's own switches and none of this one's design options.</summary>
+    public string PageQueryString(string? switches) => BuildQueryString([.. Panes.Select(p => p.Scenario with { Variant = null, Switches = switches })]);
 
     private string BuildQueryString(WorkbenchScenario[] scenarios)
     {

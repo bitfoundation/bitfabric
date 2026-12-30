@@ -227,6 +227,7 @@ public static class WorkbenchPageCatalog
             nameof(WorkbenchStrings.SettingsCaption))
         {
             AppPageType = typeof(SettingsPage),
+            ReadAddress = SettingsHost.ReadAddress,
             Switches =
             [
                 new(SettingsHost.SectionSwitch, nameof(WorkbenchStrings.SettingsSwitchSection),
