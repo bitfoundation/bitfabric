@@ -41,31 +41,4 @@ public class AFailedEmailKeepsItsCodeOutOfTheLogTests
         Assert.Contains("4021", entry, "The log doesn't lead to the job.");
         Assert.DoesNotContain("482910", entry, "Whoever reads the log can sign in with the code.");
     }
-
-    /// <summary>Each entry with what its scopes carry.</summary>
-    private sealed class KeptLog : ILoggerProvider, ISupportExternalScope, ILogger
-    {
-        private IExternalScopeProvider scopes = new LoggerExternalScopeProvider();
-
-        public System.Collections.Concurrent.ConcurrentQueue<string> Entries { get; } = [];
-
-        public ILogger CreateLogger(string categoryName) => this;
-
-        public void SetScopeProvider(IExternalScopeProvider scopeProvider) => scopes = scopeProvider;
-
-        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => scopes.Push(state);
-
-        public bool IsEnabled(LogLevel logLevel) => logLevel >= LogLevel.Warning;
-
-        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
-        {
-            List<string> entry = [formatter(state, exception), $"{exception}"];
-
-            scopes.ForEachScope((scope, lines) => lines.Add(scope is IEnumerable<KeyValuePair<string, object?>> values ? string.Join(", ", values) : $"{scope}"), entry);
-
-            Entries.Enqueue(string.Join(Environment.NewLine, entry));
-        }
-
-        public void Dispose() { }
-    }
 }

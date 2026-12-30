@@ -68,7 +68,11 @@ public partial class AuthDelegatingHandler(IJSRuntime jsRuntime,
             var authManager = serviceProvider.GetRequiredService<AuthManager>();
 
             logScopeData["RefreshTokenRequested"] = true;
-            var accessToken = await authManager.RefreshToken(requestedBy: nameof(AuthDelegatingHandler));
+            var accessToken = await authManager.RefreshToken(requestedBy: nameof(AuthDelegatingHandler), ignoreTransientException: true);
+
+            // The renewal couldn't reach the server. Sent without a token now, the request would be a visitor's.
+            if (accessToken is null && await storageService.GetItem("refresh_token") == refreshToken)
+                throw new TransientException(localizer[nameof(AppStrings.TransientException)]);
 
             if (requestSessionId is not null && accessToken is not null && GetSessionId(accessToken) != requestSessionId) throw;
 

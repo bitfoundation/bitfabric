@@ -105,6 +105,19 @@ public class ConcurrentTokenRefreshTests
             Assert.IsNotNull(await client.AuthManager.RefreshToken(requestedBy: nameof(ConcurrentTokenRefresh)).WaitAsync(timeout, cancellationToken), "The refresh wasn't sent again.");
         }
 
+        // A request whose token can't be renewed for now fails like any other without a connection. Sent without a token, it
+        // would tell someone signed in to sign in.
+        answerRefresh = (_, _) => throw new TransientException("The server can't be reached.");
+        await using (var context = server.CreateBunitContext()) // Only an app that runs in a browser renews its token.
+        {
+            var storage = context.Services.GetRequiredService<IStorageService>();
+            await storage.SetItem("refresh_token", "her-refresh-token");
+            await storage.SetItem("access_token", FakeAccessToken(Guid.NewGuid(), "a token that ran out"));
+
+            await Assert.ThrowsExactlyAsync<TransientException>(() => context.Services.GetRequiredService<IUserController>().GetCurrentUser(cancellationToken));
+            Assert.IsNotNull(await storage.GetItem("refresh_token"));
+        }
+
         // A refresh answered after she signed out doesn't sign her back in.
         await using (var client = await ClientWithARefreshToken(server))
         {
