@@ -3,6 +3,7 @@
 @attribute [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
 @attribute [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
 @attribute [Authorize(Policy = AppFeatures.System.SystemPrompts_Write)]
+@using Bit.Fabric.Shared.Features.Chatbot
 @inherits AppPageBase
 
 
@@ -31,7 +32,10 @@
                         </BitButton>
                     </BitSticky>
 
-                    <BitMarkdownEditor @bind-Value="systemPrompt.Markdown" Class="prompt-editor app-fill" />
+                    <BitMarkdownEditor @bind-Value="systemPrompt.Markdown"
+                                       AriaLabel="@GetPromptKindText(systemPrompt.PromptKind)"
+                                       MaxLength="SystemPromptDto.MarkdownMaxLength"
+                                       Class="prompt-editor app-fill" />
                 </BitPivotItem>
             }
 

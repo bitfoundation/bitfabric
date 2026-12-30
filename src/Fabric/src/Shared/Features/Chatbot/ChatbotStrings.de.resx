@@ -121,6 +121,9 @@
   <data name="SystemPromptsSubTitle" xml:space="preserve">
     <value>Hier können Sie die Systemprompts für den Chatbot ansehen.</value>
   </data>
+  <data name="SystemPromptSaved" xml:space="preserve">
+    <value>Gespeichert.</value>
+  </data>
   <data name="PromptKindAnalyzeProductImage" xml:space="preserve">
     <value>Produktbild analysieren</value>
   </data>

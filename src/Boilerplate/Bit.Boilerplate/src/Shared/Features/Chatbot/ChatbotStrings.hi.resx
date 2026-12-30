@@ -121,6 +121,9 @@
   <data name="SystemPromptsSubTitle" xml:space="preserve">
     <value>यहाँ चैटबॉट के लिए सिस्टम प्रॉम्प्ट्स देखें।</value>
   </data>
+  <data name="SystemPromptSaved" xml:space="preserve">
+    <value>सहेज लिया गया।</value>
+  </data>
   <data name="PromptKindSupport" xml:space="preserve">
     <value>सहायता</value>
   </data>

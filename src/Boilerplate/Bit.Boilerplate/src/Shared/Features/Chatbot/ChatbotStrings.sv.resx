@@ -121,6 +121,9 @@
   <data name="SystemPromptsSubTitle" xml:space="preserve">
     <value>Visa systemprompts för chattboten här.</value>
   </data>
+  <data name="SystemPromptSaved" xml:space="preserve">
+    <value>Sparat.</value>
+  </data>
   <data name="PromptKindSupport" xml:space="preserve">
     <value>Support</value>
   </data>

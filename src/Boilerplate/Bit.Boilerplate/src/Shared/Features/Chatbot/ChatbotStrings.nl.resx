@@ -121,6 +121,9 @@
   <data name="SystemPromptsSubTitle" xml:space="preserve">
     <value>Bekijk hier de systeem prompts voor de chatbot.</value>
   </data>
+  <data name="SystemPromptSaved" xml:space="preserve">
+    <value>Opgeslagen.</value>
+  </data>
   <data name="PromptKindSupport" xml:space="preserve">
     <value>Ondersteuning</value>
   </data>

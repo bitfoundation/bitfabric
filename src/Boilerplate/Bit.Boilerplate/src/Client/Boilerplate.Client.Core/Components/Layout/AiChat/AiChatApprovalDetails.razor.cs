@@ -18,14 +18,12 @@ public partial class AiChatApprovalDetails
     [AutoInject] private OfflineDb offlineDb = default!;
 
     //#endif
-    private string? description;
     private (string IconName, string Text)[] consequences = [];
 
     protected override async Task OnParamsSetAsync()
     {
         if (ToolName is AiChatProtocol.Tools.ClearAppFiles)
         {
-            description = Localizer[nameof(AppStrings.AiChatApprovalClearAppFilesDescription)];
             consequences =
             [
                 (BitIconName.SignOut, Localizer[nameof(AppStrings.AiChatApprovalClearAppFilesSignOut)]),
@@ -39,7 +37,6 @@ public partial class AiChatApprovalDetails
         }
         else
         {
-            description = null;
             consequences = [];
         }
 

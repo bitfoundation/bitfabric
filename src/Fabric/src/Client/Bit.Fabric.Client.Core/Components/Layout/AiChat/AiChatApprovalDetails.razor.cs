@@ -10,14 +10,12 @@ public partial class AiChatApprovalDetails
     /// <summary>A voice call ends too, which the user should know before they agree.</summary>
     [Parameter] public bool IsInVoiceCall { get; set; }
 
-    private string? description;
     private (string IconName, string Text)[] consequences = [];
 
     protected override async Task OnParamsSetAsync()
     {
         if (ToolName is AiChatProtocol.Tools.ClearAppFiles)
         {
-            description = Localizer[nameof(AppStrings.AiChatApprovalClearAppFilesDescription)];
             consequences =
             [
                 (BitIconName.SignOut, Localizer[nameof(AppStrings.AiChatApprovalClearAppFilesSignOut)]),
@@ -28,7 +26,6 @@ public partial class AiChatApprovalDetails
         }
         else
         {
-            description = null;
             consequences = [];
         }
 

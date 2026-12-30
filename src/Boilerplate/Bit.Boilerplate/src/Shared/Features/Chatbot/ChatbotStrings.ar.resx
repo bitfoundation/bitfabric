@@ -121,6 +121,9 @@
   <data name="SystemPromptsSubTitle" xml:space="preserve">
     <value>عرض تلقينات النظام للدردشة الآلية هنا</value>
   </data>
+  <data name="SystemPromptSaved" xml:space="preserve">
+    <value>تم الحفظ.</value>
+  </data>
   <data name="PromptKindSupport" xml:space="preserve">
     <value>الدعم</value>
   </data>

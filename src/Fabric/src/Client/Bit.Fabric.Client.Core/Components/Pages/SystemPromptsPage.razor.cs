@@ -75,9 +75,11 @@ public partial class SystemPromptsPage
 
     private async Task SaveChanges(SystemPromptDto systemPrompt)
     {
-        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken))
-        {
-            (await chatbotController.UpdateSystemPrompt(systemPrompt!, CurrentCancellationToken)).Patch(systemPrompt);
-        }
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false)
+            return;
+
+        (await chatbotController.UpdateSystemPrompt(systemPrompt, CurrentCancellationToken)).Patch(systemPrompt);
+
+        SnackBarService.Success(Localizer[nameof(AppStrings.SystemPromptSaved)]);
     }
 }

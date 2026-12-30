@@ -7,6 +7,7 @@
 @attribute [Authorize(Policy = AuthPolicies.TENANT_SELECTED)]
 @*#endif*@
 @attribute [Authorize(Policy = AppFeatures.Management.SystemPrompts_Write)]
+@using Boilerplate.Shared.Features.Chatbot
 @inherits AppPageBase
 
 
@@ -35,7 +36,10 @@
                         </BitButton>
                     </BitSticky>
 
-                    <BitMarkdownEditor @bind-Value="systemPrompt.Markdown" Class="prompt-editor app-fill" />
+                    <BitMarkdownEditor @bind-Value="systemPrompt.Markdown"
+                                       AriaLabel="@GetPromptKindText(systemPrompt.PromptKind)"
+                                       MaxLength="SystemPromptDto.MarkdownMaxLength"
+                                       Class="prompt-editor app-fill" />
                 </BitPivotItem>
             }
 
