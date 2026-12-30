@@ -88,7 +88,7 @@ public partial class DevMcpSchemaTools
             Properties = entity.GetProperties().Select(property => new
             {
                 property.Name,
-                ClrType = property.ClrType.Name,
+                ClrType = (Nullable.GetUnderlyingType(property.ClrType) ?? property.ClrType).Name,
                 Column = property.GetColumnName(),
                 ColumnType = property.GetColumnType(),
                 property.IsNullable,
