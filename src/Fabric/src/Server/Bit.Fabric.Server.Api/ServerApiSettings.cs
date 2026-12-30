@@ -287,6 +287,9 @@ public partial class AIOptions
     /// <summary>The chat's model, whichever provider answers.</summary>
     public string? ChatModel => ChatUsesAnthropic ? Anthropic!.ChatModel : OpenAI?.ChatModel;
 
+    /// <summary>The provider <see cref="ChatModel"/> runs on, as OpenTelemetry names it.</summary>
+    public string ChatProvider => ChatUsesAnthropic ? "anthropic" : "openai";
+
     /// <summary>Whether the chat has a model to answer with.</summary>
     public bool ChatConfigured => ChatUsesAnthropic || string.IsNullOrWhiteSpace(OpenAI?.ChatApiKey) is false;
 }

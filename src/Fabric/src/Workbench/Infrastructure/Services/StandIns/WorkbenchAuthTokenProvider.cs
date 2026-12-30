@@ -1,3 +1,5 @@
+using Bit.Fabric.Workbench.Components.Pages.AppPages.Tenants.Data;
+
 namespace Bit.Fabric.Workbench.Infrastructure.Services.StandIns;
 
 /// <summary>
@@ -5,11 +7,11 @@ namespace Bit.Fabric.Workbench.Infrastructure.Services.StandIns;
 /// session is elevated (AuthManager's TryEnterElevatedAccessMode) or which token goes with an upload: one of the view's own
 /// claims (See <see cref="WorkbenchClaims"/>), made afresh on every read, so it follows the inspector's sign-in.
 /// </summary>
-public sealed class WorkbenchAuthTokenProvider(WorkbenchScenarioState scenarioState, WorkbenchElevation elevation) : IAuthTokenProvider
+public sealed class WorkbenchAuthTokenProvider(WorkbenchScenarioState scenarioState, WorkbenchElevation elevation, WorkbenchTenants tenants) : IAuthTokenProvider
 {
     public Task<string?> GetAccessToken()
     {
-        var claims = WorkbenchClaims.Of(scenarioState.Scenario);
+        var claims = WorkbenchClaims.Of(scenarioState.Scenario, tenants.Current.Id);
 
         return Task.FromResult(claims.Count is 0 ? null : WorkbenchClaims.AccessToken(claims, DateTimeOffset.UtcNow, elevation.ElevatedUntil));
     }

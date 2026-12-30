@@ -406,4 +406,13 @@
   <data name="AiChatToolReadingDocs" xml:space="preserve">
     <value>Reading the docs</value>
   </data>
+  <data name="AiChatMessageTooLong" xml:space="preserve">
+    <value>A message can have {0:N0} characters at most. Shorten it, or send it in parts.</value>
+  </data>
+  <data name="AiChatVoiceNotSetUp" xml:space="preserve">
+    <value>Voice isn't set up yet. It will work once its AI key is added.</value>
+  </data>
+  <data name="AiChatReadAloudFailed" xml:space="preserve">
+    <value>The answer couldn't be read aloud.</value>
+  </data>
 </root>

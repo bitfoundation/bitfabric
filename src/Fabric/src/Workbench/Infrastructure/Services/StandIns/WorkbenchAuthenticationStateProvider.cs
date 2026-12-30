@@ -1,33 +1,41 @@
 using System.Security.Claims;
+using Bit.Fabric.Workbench.Components.Pages.AppPages.Tenants.Data;
 using Microsoft.AspNetCore.Components.Authorization;
 
 namespace Bit.Fabric.Workbench.Infrastructure.Services.StandIns;
 
 /// <summary>
 /// Signs the view in as the scenario's demo user, with the claims the app's server would issue (See WorkbenchClaims and
-/// WorkbenchElevation), and tells the page when the scenario's sign-in changes.
+/// WorkbenchElevation), and tells the page when the scenario's sign-in changes, or the tenant it's in.
 /// </summary>
 public sealed class WorkbenchAuthenticationStateProvider : AuthenticationStateProvider, IDisposable
 {
     private readonly WorkbenchElevation elevation;
     private readonly WorkbenchScenarioState scenarioState;
-    private (WorkbenchAuthState Auth, int User) shown;
+    private readonly WorkbenchDeviceStore deviceStore;
+    private readonly WorkbenchTenants tenants;
+    private (WorkbenchAuthState, int, Guid) shown;
 
-    public WorkbenchAuthenticationStateProvider(WorkbenchScenarioState scenarioState, WorkbenchElevation elevation)
+    private (WorkbenchAuthState, int, Guid) Current => (scenarioState.Scenario.Auth, scenarioState.Scenario.User, tenants.Current.Id);
+
+    public WorkbenchAuthenticationStateProvider(WorkbenchScenarioState scenarioState, WorkbenchElevation elevation, WorkbenchDeviceStore deviceStore, WorkbenchTenants tenants)
     {
         this.elevation = elevation;
         this.scenarioState = scenarioState;
-        shown = (scenarioState.Scenario.Auth, scenarioState.Scenario.User);
-        scenarioState.Changed += OnScenarioChanged;
+        this.deviceStore = deviceStore;
+        this.tenants = tenants;
+        shown = Current;
+        scenarioState.Changed += OnChanged;
+        deviceStore.StateChanged += OnChanged;
     }
 
     public override Task<AuthenticationState> GetAuthenticationStateAsync() => Task.FromResult(new AuthenticationState(CreateUser(scenarioState.Scenario)));
 
-    private void OnScenarioChanged()
+    private void OnChanged()
     {
-        var current = (scenarioState.Scenario.Auth, scenarioState.Scenario.User);
+        var current = Current;
 
-        // Other scenario changes leave the user as is, so they don't re-run the page's authorization.
+        // Other changes leave the user as is, so they don't re-run the page's authorization.
         if (current == shown)
             return;
 
@@ -37,7 +45,7 @@ public sealed class WorkbenchAuthenticationStateProvider : AuthenticationStatePr
 
     private ClaimsPrincipal CreateUser(WorkbenchScenario scenario)
     {
-        var claims = WorkbenchClaims.Of(scenario);
+        var claims = WorkbenchClaims.Of(scenario, tenants.Current.Id);
 
         if (claims is [])
             return new(new ClaimsIdentity());
@@ -49,5 +57,9 @@ public sealed class WorkbenchAuthenticationStateProvider : AuthenticationStatePr
         ? [new(AppClaimTypes.ELEVATED_SESSION, until.ToUnixTimeSeconds().ToString(CultureInfo.InvariantCulture))]
         : [];
 
-    public void Dispose() => scenarioState.Changed -= OnScenarioChanged;
+    public void Dispose()
+    {
+        scenarioState.Changed -= OnChanged;
+        deviceStore.StateChanged -= OnChanged;
+    }
 }

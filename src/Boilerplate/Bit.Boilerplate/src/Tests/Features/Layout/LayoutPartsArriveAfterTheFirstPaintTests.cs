@@ -50,8 +50,14 @@ public class LayoutPartsArriveAfterTheFirstPaintTests : AppPageTest
         await Expect(Page.Locator("a[hidden][tabindex='-1']")).ToBeAttachedAsync();
 
         //#if (module == "Sales")
+        //#if (IsInsideProjectTemplate == true)
+        /*
+        //#endif
         await Page.Locator(".top-bar").GetByRole(AriaRole.Button, new() { Name = AppStrings.OpenNavigationMenuTitle, Exact = true }).ClickAsync();
         await Expect(Page.Locator(".sheet").GetByText(AppStrings.NavMenuStore, new() { Exact = true })).ToBeVisibleAsync();
+        //#if (IsInsideProjectTemplate == true)
+        */
+        //#endif
         //#else
         await Page.Locator("header.app-header").GetByRole(AriaRole.Button, new() { Name = AppStrings.OpenNavigationMenuTitle, Exact = true }).ClickAsync();
         await Expect(Page.Locator(".nav-panel").GetByRole(AriaRole.Link, new() { Name = AppStrings.About, Exact = true })).ToBeVisibleAsync();

@@ -1,6 +1,10 @@
 @*+:cnd:noEmit*@
 @* [mirror] what the app's layout puts around a page - keep in sync with: *@
 @* - src/Client/Boilerplate.Client.Core/Components/Layout/MainLayout.razor *@
+@using global::Boilerplate.Client.Core.Components
+@using global::Boilerplate.Client.Core.Components.Common
+@using global::Boilerplate.Client.Core.Components.Layout
+@using global::Boilerplate.Client.Core.Components.Layout.NavMenu
 @inherits WorkbenchComponentBase
 
 @{ FollowTheUser(); }
@@ -9,7 +13,7 @@
 @tenantAccentStyle
 <CascadingValue Value="currentTenant"><CascadingValue Value="tenantProfile">
 @*#endif*@
-<CascadingValue Value="currentUser">
+<CascadingValue Value="currentUser"><CascadingValue Value="currentTheme"><CascadingValue Name="@Parameters.IsOnline" Value="(bool?)true">
 @if (ShowStatusBar && Scenario.BrowserBars == (0, 0) && Scenario.DevicePreset.IsHandheld && Scenario.DevicePreset.GetSafeArea(Scenario.Rotated).Top > 0)
 {
     <DeviceStatusBar Device="Scenario.DevicePreset" />
@@ -21,31 +25,25 @@
         <PreviewPageView @key="restarts" Page="Page" />
     </div>
 }
-else if (Scenario.Chrome && Page.IsIdentityPage)
-{
-    @* As MainLayout's: the app's own shell, without its menu, around a sign-in page. *@
-    <Boilerplate.Client.Core.Components.Layout.AppShell IsIdentityPage="true">
-        <PreviewPageView @key="restarts" Page="Page" />
-    </Boilerplate.Client.Core.Components.Layout.AppShell>
-
-    @* The AI chat's floating button, which the app shows over its sign-in pages too. *@
-    @*#if (signalR == true)*@
-    <Boilerplate.Client.Core.Components.Common.FeatureView Access="switches => switches.AiChat">
-        <Boilerplate.Client.Core.Components.Layout.AppAiChatPanel />
-    </Boilerplate.Client.Core.Components.Common.FeatureView>
-    @*#endif*@
-}
 else if (Scenario.Chrome)
 {
-    <ChromeShell Page="Page">
-        <PreviewPageView @key="restarts" Page="Page" />
-    </ChromeShell>
+    // Read here rather than in the content below: AppShell renders again only for a content that holds another value.
+    var page = Page;
+
+    <AppShell @key="restarts" IsIdentityPage="page.IsIdentityPage">
+        <NavMenu>
+            <AppMainMenu />
+        </NavMenu>
+        <ChildContent>
+            <PreviewPageView Page="page" />
+        </ChildContent>
+    </AppShell>
 
     @* The AI chat's floating button, as the app shows it over every page; it opens on the app's own chat. *@
     @*#if (signalR == true)*@
-    <Boilerplate.Client.Core.Components.Common.FeatureView Access="switches => switches.AiChat">
-        <Boilerplate.Client.Core.Components.Layout.AppAiChatPanel />
-    </Boilerplate.Client.Core.Components.Common.FeatureView>
+    <FeatureView Access="switches => switches.AiChat">
+        <AppAiChatPanel />
+    </FeatureView>
     @*#endif*@
 }
 else
@@ -61,9 +59,9 @@ else
 }
 
 @* The app's snack bars, which the page's messages show in, and the anchor its downloads go through (See FileSaveService). *@
-<ChromeSnackBar />
-<Boilerplate.Client.Core.Components.Layout.AppFileSaveAnchor />
-</CascadingValue>
+<AppSnackBar />
+<AppFileSaveAnchor />
+</CascadingValue></CascadingValue></CascadingValue>
 @*#if (multitenant == true)*@
 </CascadingValue></CascadingValue>
 @*#endif*@

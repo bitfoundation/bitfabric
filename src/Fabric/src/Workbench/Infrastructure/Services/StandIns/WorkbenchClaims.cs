@@ -17,7 +17,7 @@ public static class WorkbenchClaims
     /// <summary>The session of the device the view stands for: the settings page's current session, which can't be revoked.</summary>
     public static readonly Guid CurrentSessionId = new(1, 0, 0, new byte[8]);
 
-    /// <summary>The team every demo user is signed into.</summary>
+    /// <summary>The team every demo user is signed into at first.</summary>
     public static readonly Guid TenantId = new(1, 0, 0, new byte[8]);
 
     /// <summary>The id of the demo user at this index.</summary>
@@ -26,8 +26,16 @@ public static class WorkbenchClaims
     /// <summary>The demo user an id belongs to, or null.</summary>
     public static WorkbenchDemoUser? UserOf(Guid id) => Enumerable.Range(0, WorkbenchDemoUsers.All.Count).Where(index => UserIdOf(index) == id).Select(WorkbenchDemoUsers.Find).FirstOrDefault();
 
+    /// <summary>The index of the demo user an access token is of; null without one.</summary>
+    public static int? UserIndexOf(string? accessToken)
+    {
+        var user = IAuthTokenProvider.ParseAccessToken(accessToken, validateExpiry: false);
+
+        return user.IsAuthenticated() ? Enumerable.Range(0, WorkbenchDemoUsers.All.Count).First(index => UserIdOf(index) == user.GetUserId()) : null;
+    }
+
     /// <summary>The scenario's user's claims; none when the view is signed out.</summary>
-    public static IReadOnlyList<Claim> Of(WorkbenchScenario scenario)
+    public static IReadOnlyList<Claim> Of(WorkbenchScenario scenario, Guid? tenantId = null)
     {
         if (scenario.Auth is WorkbenchAuthState.SignedOut)
             return [];
@@ -50,7 +58,7 @@ public static class WorkbenchClaims
             .. scenario.GetSwitch(SettingsSampleAccount.TwoFactorSwitch) is SettingsSampleAccount.On or SettingsSampleAccount.OneCodeLeft ? [new(AppClaimTypes.AMR, "mfa")] : Array.Empty<Claim>(),
             new(AppClaimTypes.PRIVILEGED_SESSION, "true"),
             new(AppClaimTypes.MAX_PRIVILEGED_SESSIONS, maxPrivilegedSessions.ToString(CultureInfo.InvariantCulture)),
-            new(AppClaimTypes.TENANT_ID, TenantId.ToString()),
+            new(AppClaimTypes.TENANT_ID, (tenantId ?? TenantId).ToString()),
             .. features.Select(feature => new Claim(AppClaimTypes.FEATURES, feature))
         ];
     }

@@ -23,7 +23,7 @@ public class LandingPageUITests : ShowcaseUITest
         await OpenWorkbench(PageKey);
 
         await Expect(Heading).ToBeVisibleAsync();
-        await Expect(View().Locator(".main-container, .nav-bar")).ToHaveCountAsync(0);
+        await Expect(View().Locator(".main-container, .app-bottom-bar")).ToHaveCountAsync(0);
         await Expect(Consent).ToHaveCountAsync(0);
     }
 

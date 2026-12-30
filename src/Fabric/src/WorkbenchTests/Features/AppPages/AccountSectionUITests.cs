@@ -138,7 +138,7 @@ public class AccountSectionUITests : SettingsPageTest
     [TestMethod]
     public async Task DeletingTheAccount_Should_SignTheViewOut()
     {
-        await OpenSection(AppStrings.AccountTitle);
+        await OpenSection(AppStrings.AccountTitle, "?auth=signedin");
         await OpenAccountTab(AppStrings.Delete);
 
         await Press(ButtonIn(Panel(AppStrings.Delete), AppStrings.DeleteAccount));

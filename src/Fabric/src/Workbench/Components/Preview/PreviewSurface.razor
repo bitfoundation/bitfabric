@@ -1,9 +1,12 @@
 @* [mirror] what the app's layout puts around a page - keep in sync with: *@
 @* - src/Client/Bit.Fabric.Client.Core/Components/Layout/MainLayout.razor *@
+@using global::Bit.Fabric.Client.Core.Components
+@using global::Bit.Fabric.Client.Core.Components.Common
+@using global::Bit.Fabric.Client.Core.Components.Layout
 @inherits WorkbenchComponentBase
 
 @{ FollowTheUser(); }
-<CascadingValue Value="CurrentTenant" IsFixed><CascadingValue Value="TenantProfile" IsFixed><CascadingValue Value="currentUser">
+<CascadingValue Value="tenants.Current"><CascadingValue Value="TenantProfile"><CascadingValue Value="currentUser"><CascadingValue Value="currentTheme"><CascadingValue Name="@Parameters.IsOnline" Value="(bool?)true">
 @if (ShowStatusBar && Page.HasDeviceStatusBar && Scenario.BrowserBars == (0, 0) && Scenario.DevicePreset.IsHandheld && Scenario.DevicePreset.GetSafeArea(Scenario.Rotated).Top > 0)
 {
     <DeviceStatusBar Device="Scenario.DevicePreset" />
@@ -12,36 +15,27 @@
 @if (Page.HasAppShell is false)
 {
     <div class="wb-no-shell">
-        <PreviewPageView Page="Page" />
+        <PreviewPageView @key="restarts" Page="Page" />
     </div>
-}
-else if (Scenario.Chrome && Page.IsIdentityPage)
-{
-    @* As MainLayout's: the app's own shell, without its menu, around a sign-in page. *@
-    <Bit.Fabric.Client.Core.Components.Layout.AppShell IsIdentityPage="true">
-        <PreviewPageView Page="Page" />
-    </Bit.Fabric.Client.Core.Components.Layout.AppShell>
-
-    @* The AI chat's floating button, which the app shows over its sign-in pages too. *@
-    <Bit.Fabric.Client.Core.Components.Common.FeatureView Access="switches => switches.AiChat">
-        <Bit.Fabric.Client.Core.Components.Layout.AppAiChatPanel />
-    </Bit.Fabric.Client.Core.Components.Common.FeatureView>
 }
 else if (Scenario.Chrome)
 {
-    <ChromeShell Page="Page">
-        <PreviewPageView Page="Page" />
-    </ChromeShell>
+    // Read here rather than in the content below: AppShell renders again only for a content that holds another value.
+    var page = Page;
+
+    <AppShell @key="restarts" IsIdentityPage="page.IsIdentityPage" MenuSections="menuSections">
+        <PreviewPageView Page="page" />
+    </AppShell>
 
     @* The AI chat's floating button, as the app shows it over every page; it opens on the app's own chat. *@
-    <Bit.Fabric.Client.Core.Components.Common.FeatureView Access="switches => switches.AiChat">
-        <Bit.Fabric.Client.Core.Components.Layout.AppAiChatPanel />
-    </Bit.Fabric.Client.Core.Components.Common.FeatureView>
+    <FeatureView Access="switches => switches.AiChat">
+        <AppAiChatPanel />
+    </FeatureView>
 }
 else
 {
     <div class="bare-surface wb-no-shell">
-        <PreviewPageView Page="Page" />
+        <PreviewPageView @key="restarts" Page="Page" />
     </div>
 }
 
@@ -51,6 +45,6 @@ else
 }
 
 @* The app's snack bars, which the page's messages show in, and the anchor its downloads go through (See FileSaveService). *@
-<ChromeSnackBar />
-<Bit.Fabric.Client.Core.Components.Layout.AppFileSaveAnchor />
-</CascadingValue></CascadingValue></CascadingValue>
+<AppSnackBar />
+<AppFileSaveAnchor />
+</CascadingValue></CascadingValue></CascadingValue></CascadingValue></CascadingValue>

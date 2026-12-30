@@ -120,6 +120,7 @@ public static class IDistributedApplicationBuilderExtensions
             return builder.AddMySql("mysqlserver")
                 .WithDbGate()
                 .WithDataVolume()
+                .WithImageTag("9.7") // An older version can't open the files a newer one has changed, so going back needs a backup.
                 .WithOtlpExporter()
                 .PublishAsHealthyComposeService("mysqladmin ping -h 127.0.0.1 -u root -p\"$$MYSQL_ROOT_PASSWORD\" --silent")
                 .AddDatabase("mysqldb");

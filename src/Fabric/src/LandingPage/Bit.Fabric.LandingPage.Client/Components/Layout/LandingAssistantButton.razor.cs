@@ -45,13 +45,18 @@ public partial class LandingAssistantButton
     [Parameter] public EventCallback OnClick { get; set; }
 
 
-    /// <summary>What the button's look says, in words.</summary>
-    private string Label => Status switch
+    /// <summary>What the display shows, in words: a screen reader and a tooltip have nothing else of it.</summary>
+    private string Label
     {
-        { IsInVoiceCall: true } => Localizer[nameof(LandingStrings.AiChatPanelBackToVoiceCall)],
-        { IsAnswering: true } => $"{Localizer[nameof(LandingStrings.AiChatPanelTitle)]}: {Localizer[nameof(LandingStrings.AiChatInProgress)]}",
-        _ => Localizer[nameof(LandingStrings.AiChatPanelTitle)]
-    };
+        get
+        {
+            if (Status.IsInVoiceCall) return Localizer[nameof(LandingStrings.AiChatPanelBackToVoiceCall)];
+
+            string label = Localizer[nameof(LandingStrings.AiChatPanelTitle)];
+
+            return Status.IsAnswering ? $"{label}: {Localizer[nameof(LandingStrings.AiChatInProgress)]}" : label;
+        }
+    }
 
     private string CallTime => $"{(int)Status.VoiceCallTime!.Value.TotalMinutes}:{Status.VoiceCallTime.Value.Seconds:00}";
 

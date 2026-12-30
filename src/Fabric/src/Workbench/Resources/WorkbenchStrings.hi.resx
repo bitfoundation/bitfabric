@@ -309,12 +309,6 @@
     <data name="HomeCtaPromptLabel" xml:space="preserve">
         <value>पूछकर देखें</value>
     </data>
-    <data name="NavShowcases" xml:space="preserve">
-        <value>शोकेस</value>
-    </data>
-    <data name="NavShowcasesGives" xml:space="preserve">
-        <value>वर्कबेंच के अपने पेज</value>
-    </data>
     <data name="RoleGlobalAdmin" xml:space="preserve">
         <value>G-Admin</value>
     </data>

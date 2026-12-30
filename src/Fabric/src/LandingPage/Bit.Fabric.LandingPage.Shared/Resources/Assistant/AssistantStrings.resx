@@ -322,4 +322,7 @@
     <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
     <value>Back to the voice call</value>
   </data>
+  <data name="AiChatReadAloudFailed" xml:space="preserve">
+    <value>The answer couldn't be read aloud.</value>
+  </data>
 </root>

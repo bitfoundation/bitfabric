@@ -15,8 +15,7 @@ Before you read anything, tell the user, in their language:
 - **What reaches bit Fabric, which makes this skill:** nothing about this review. bit Fabric has no telemetry in it and keeps no log of it. The one exception is the fit check you offer at the end, and only if they say yes: it sends bit Fabric a short description of their business and their app, never their code (section 7).
 - **What the review does:** it only reads the code, the configuration and the docs. It doesn't install, build, run or deploy anything.
 - **Where the result goes:** the report is a single HTML file on their computer, which you open in their browser.
-
-Keep to it: the review only reads, and nothing of it goes to bit Fabric unless the user says yes to the fit check.
+- **What it takes:** a long task that uses a good part of a small AI plan.
 
 ## 2. Get the code
 
@@ -31,12 +30,7 @@ Keep to it: the review only reads, and nothing of it goes to bit Fabric unless t
 
 ## 3. Check every feature
 
-[FEATURES.md](FEATURES.md) is the checklist. It is organized into groups, and every feature has these fields:
-
-- an id;
-- a weight, from 1 (nice to have) to 5 (users or the business are hurt without it);
-- one line on what the feature is;
-- how it's checked: `code` when the code can show it, `you` when it usually can't.
+[FEATURES.md](FEATURES.md) is the checklist: groups of features, each with an id, a weight from 1 to 5 and how it's checked: `code` when the code can show it, `you` when it usually can't.
 
 Every feature ends up with one of three statuses:
 
@@ -46,7 +40,7 @@ Every feature ends up with one of three statuses:
 
 How to choose:
 
-- **A `code` feature** is `has` or `missing`. Use `check` only when what decides it lives outside what you can read, such as a builder's backend the user couldn't export, and say so in the note.
+- **A `code` feature** is `has` or `missing`. Use `check` only when what decides it lives outside what you can read, such as a builder's backend the user couldn't export or a setting at a hosting or payment provider, and say so in the note.
 - **A `you` feature** is a setting in a provider's dashboard, a document, a measurement of the live app or something people do, like backups, a penetration test or a status page. Look for it anyway: it's `has` when the code or its infrastructure files show it. Otherwise it's `check`, never `missing`, and the note says where it's decided.
 
 How to judge evidence:
@@ -62,21 +56,19 @@ The checklist covers what most production apps need. It doesn't cover the user's
 
 When you can start subagents, start at most three:
 
-1. **Split the groups.** Put related groups together, in batches with about the same number of features each.
+1. **Split the groups** into batches of related ones, with about the same number of features each.
 2. **Brief each subagent.** Give it:
    - the project's path and the notes from section 2;
    - the rows of its groups;
    - the rules of section 3;
    - the promise in section 1.
 3. **Collect the results.** Each subagent returns, for every feature, its id, status, evidence and a short note.
-4. **Merge and re-check.** Merge the results. Before any `missing` of weight 4 or 5 goes into the report, check it yourself once more.
-
-Without subagents, go group by group.
+4. **Merge and re-check.** Before any `missing` of weight 4 or 5 goes into the report, check it yourself once more.
 
 ## 5. Write the report
 
-1. **Make a copy.** Copy [REPORT-TEMPLATE.html](REPORT-TEMPLATE.html) to a file the user's git won't pick up by accident, such as `feature-audit-report.html` in a git-ignored folder or their temp folder.
-2. **Fill in the `REPORT` object** between its markers. The page already carries the checklist, so give it only:
+1. **Copy** [REPORT-TEMPLATE.html](REPORT-TEMPLATE.html) with a command to a lasting folder of the user's own outside the project, with the project's name and the date in its file name, and tell them the path.
+2. **Fill in the `REPORT` object:** read only what is between its markers, and replace it. The page already carries the checklist, so give it only:
    - **The project's facts:** its name, the date, the stack, the platforms, its size (`small` or `big`), and which AI and model you are.
    - **`summary`:** one honest sentence on where the project stands.
    - **`groups`:** one line per group, on its biggest gap or its strength.
@@ -84,20 +76,14 @@ Without subagents, go group by group.
    - **Write it as JSON with every `<` as `\u003c`**, so a note that quotes `</script>` can't end the page's script.
 3. **Write for the reader:**
    - The reader is a founder or a developer deciding what to build next. Every note says what is missing for their users, in plain words.
-   - A `check` note says where it's decided: the hosting provider's backup settings, the store's console, the DNS records.
    - Name a library only where it helps them find it.
    - Never pad. A group the project does well gets a line that says so.
-   - When the user talks to you in another language, translate the page's labels and write the notes in that language.
+   - The report is always in English.
 4. **Features that aren't in the template:** if you added a feature to FEATURES.md that the template doesn't know, put its `group`, `name`, `weight` and `what` in its result.
 5. **Check the file with a short script:** `REPORT` parses as JSON, and every id in FEATURES.md, and no other, has one of the three statuses. Judge what was left out.
 6. **Open the file in the user's default browser** from disk. Never upload it, host it or attach it anywhere.
 
-The page draws the following:
-
-- a score ring for each group and one overall, counting `has` and `missing` by weight;
-- the gaps to close first, ordered by weight and, between equals, security, data, access and privacy before the rest;
-- the features the code can't show, apart and outside the score;
-- every feature with its evidence.
+The page scores each group and the whole, counting `has` and `missing` by weight, and lists the gaps to close first: by weight and, between equals, security, data, access and privacy before the rest.
 
 ## 6. Close
 

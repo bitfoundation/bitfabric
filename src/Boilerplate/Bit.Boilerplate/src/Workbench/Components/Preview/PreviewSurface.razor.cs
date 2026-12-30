@@ -9,15 +9,17 @@ using Boilerplate.Workbench.Components.Pages.AppPages.Settings.Data;
 namespace Boilerplate.Workbench.Components.Preview;
 
 /// <summary>
-/// A page as the app shows it: inside the app's chrome, or bare when the scenario turns the chrome off. A page that isn't the app's has no chrome at all.
+/// A page as the app shows it: inside the app's own shell, on stand-ins of its server, or bare when the scenario turns the shell off. A page that isn't the app's has no shell at all.
 /// </summary>
 public partial class PreviewSurface
 {
-    /// <summary>Bumped by the app's SOFT_RESTART, which makes the page anew, as the app's Routes does.</summary>
+    /// <summary>Bumped by the app's SOFT_RESTART, which makes the shell and the page anew, as the app's Routes does.</summary>
     private int restarts;
     private readonly List<Action> unsubscribers = [];
 
+    [AutoInject] private ThemeService themeService = default!;
     [AutoInject] private PubSubService pubSubService = default!;
+    [AutoInject] private TimeZoneService timeZoneService = default!;
 
     [Parameter] public WorkbenchPageInfo Page { get; set; } = default!;
 
@@ -28,10 +30,12 @@ public partial class PreviewSurface
 
     private bool isStateRestored;
     private UserDto? currentUser;
+    private AppThemeType? currentTheme;
     private (WorkbenchAuthState, int)? followedUser;
     //#if (multitenant == true)
 
-    [AutoInject] private ChromeStore chromeStore = default!;
+    [AutoInject] private AuthManager authManager = default!;
+    [AutoInject] private WorkbenchDeviceStore deviceStore = default!;
     [AutoInject] private WorkbenchTenants tenants = default!;
 
     private TenantDto? currentTenant;
@@ -52,9 +56,20 @@ public partial class PreviewSurface
             restarts++;
             StateHasChanged();
         })));
+        unsubscribers.Add(pubSubService.Subscribe(ClientAppMessages.THEME_CHANGED, theme => InvokeAsync(async () =>
+        {
+            currentTheme = (AppThemeType?)theme;
+            StateHasChanged();
+            await ReportScenario(Scenario with { Theme = currentTheme is AppThemeType.Dark ? WorkbenchThemeMode.Dark : WorkbenchThemeMode.Light });
+        })));
+        unsubscribers.Add(pubSubService.Subscribe(ClientAppMessages.PROFILE_UPDATED, _ => InvokeAsync(() =>
+        {
+            followedUser = null;
+            StateHasChanged();
+        })));
         //#if (multitenant == true)
 
-        Subscribe(chromeStore);
+        Subscribe(deviceStore);
         unsubscribers.Add(pubSubService.Subscribe(ClientAppMessages.TENANT_UPDATED, _ => InvokeAsync(StateHasChanged)));
         //#endif
     }
@@ -64,7 +79,18 @@ public partial class PreviewSurface
         await base.OnInitializedAsync();
         await WhenStateRestored();
 
-        isStateRestored = IsPrerendering is false;
+        if (IsPrerendering)
+            return;
+
+        await timeZoneService.ApplyPreferredTimeZone();
+        //#if (multitenant == true)
+        // As in the app, it knows the tenant the view starts in, so it can tell a switch to another one, which restarts the page.
+        await authManager.GetAuthenticationStateAsync();
+        //#endif
+        isStateRestored = true;
+        StateHasChanged();
+
+        currentTheme = await themeService.GetCurrentTheme();
     }
 
     /// <summary>The view's own user, whom the app's layout hands down too; read again once somebody else is signed in, or nobody.</summary>

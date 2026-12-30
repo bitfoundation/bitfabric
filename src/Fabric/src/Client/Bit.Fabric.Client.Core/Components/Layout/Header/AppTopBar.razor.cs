@@ -5,8 +5,7 @@ namespace Bit.Fabric.Client.Core.Components.Layout.Header;
 /// <summary>
 /// Horizon, the bar at the top of every page but the identity pages (bitfabric-internal/specs/app-shell.md): the logo, the
 /// site's sections, whose menus open as the pointer reaches them, then Sign in or Projects, Get started and the account
-/// menu. On a phone a button at its start opens the sections in a sheet from the bottom (AppTopBarSheet). It draws only
-/// what it is given, so the Workbench's chrome draws the same bar on its own pages.
+/// menu. On a phone a button at its start opens the sections in a sheet from the bottom (AppTopBarSheet).
 /// </summary>
 public partial class AppTopBar
 {

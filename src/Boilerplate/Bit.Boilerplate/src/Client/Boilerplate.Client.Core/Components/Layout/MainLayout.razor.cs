@@ -19,7 +19,6 @@ public partial class MainLayout : IAsyncDisposable
 
 
     [AutoInject] private Dom dom = default!;
-    [AutoInject] private IStringLocalizer<AppStrings> localizer = default!;
     [AutoInject] private Document document = default!;
     [AutoInject] private AuthManager authManager = default!;
     [AutoInject] private ThemeService themeService = default!;
@@ -28,6 +27,7 @@ public partial class MainLayout : IAsyncDisposable
     [AutoInject] private IUserController userController = default!;
     //#if (multitenant == true)
     [AutoInject] private ITenantController tenantController = default!;
+    [AutoInject] private IStringLocalizer<AppStrings> localizer = default!;
     //#endif
     [AutoInject] private BitExtraServices bitExtraServices = default!;
     [AutoInject] private ClientExceptionHandlerBase exceptionHandler = default!;

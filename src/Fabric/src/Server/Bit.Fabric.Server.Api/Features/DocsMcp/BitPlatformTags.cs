@@ -1,33 +1,19 @@
 using System.Text.RegularExpressions;
-using Bit.Fabric.Server.Api.Features.DocsMcp.CodeIndex;
 
 namespace Bit.Fabric.Server.Api.Features.DocsMcp;
 
 /// <summary>
 /// The version tags of bit platform, prereleases included, read from the git refs of bitfoundation/bitplatform and
-/// bitfoundation/bitfabric on GitHub and kept for a quarter of an hour: the newest is the code the source code index serves
-/// (See DocsMcpCodeIndexer).
+/// bitfoundation/bitfabric on GitHub: the newest is the code the source code index serves (See DocsMcpCodeIndexer).
 /// </summary>
-public class BitPlatformTags(IHttpClientFactory httpClientFactory, TimeProvider timeProvider, ILogger<BitPlatformTags> logger)
+public class BitPlatformTags(IHttpClientFactory httpClientFactory)
 {
-    private readonly GitHubCache<BitPlatformTag[]> bitPlatformTags = new(timeProvider, logger, "the bit platform tags", cancellationToken => Read(httpClientFactory, "bitplatform", cancellationToken));
-
-    private readonly GitHubCache<BitPlatformTag[]> bitFabricTags = new(timeProvider, logger, "the bitfabric tags", cancellationToken => Read(httpClientFactory, "bitfabric", cancellationToken));
-
     /// <summary>
-    /// The tags of bitplatform that every repository <see cref="BitPlatformSources.ArchivesOf"/> reads a tag from has too:
-    /// bitfabric tags a version after bitplatform does. Newest first. Null when GitHub could not be read and nothing was read
-    /// before.
+    /// The newest tag both repositories have, since the index reads its sources from both: bitfabric tags a version after
+    /// bitplatform does.
     /// </summary>
-    public async Task<BitPlatformTag[]?> GetTags(CancellationToken cancellationToken)
-    {
-        if (await bitPlatformTags.Get(cancellationToken) is not { } bitPlatform || await bitFabricTags.Get(cancellationToken) is not { } bitFabric) return null;
-
-        return [.. bitPlatform.Where(tag => BitPlatformSources.ArchivesOf(tag).All(archive => (archive.Repository is "bitfabric" ? bitFabric : bitPlatform).Contains(tag)))];
-    }
-
-    /// <summary>Null when GitHub could not be read and nothing was read before.</summary>
-    public async Task<BitPlatformTag?> GetNewest(CancellationToken cancellationToken) => (await GetTags(cancellationToken))?.FirstOrDefault();
+    public async Task<BitPlatformTag> GetNewest(CancellationToken cancellationToken)
+        => (await Read(httpClientFactory, "bitplatform", cancellationToken)).Intersect(await Read(httpClientFactory, "bitfabric", cancellationToken)).First();
 
     private static async Task<BitPlatformTag[]> Read(IHttpClientFactory httpClientFactory, string repository, CancellationToken cancellationToken)
     {

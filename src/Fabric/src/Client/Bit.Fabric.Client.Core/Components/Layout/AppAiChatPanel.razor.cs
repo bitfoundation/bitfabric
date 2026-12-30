@@ -32,6 +32,7 @@ public partial class AppAiChatPanel
     private bool hasFailed;
     private bool isSmallScreen;
     private Task<bool>? loading;
+    private Task<bool>? signingIn;
     private IAppAiChat? chat;
     private AppAiChatStatus status = new();
 
@@ -117,9 +118,12 @@ public partial class AppAiChatPanel
     /// The conversation is open to anyone, but dictation, read aloud and attaching an image each reach an endpoint that
     /// requires a signed-in user. The modal turns a request that would come back 401 into one the user can complete
     /// without leaving the conversation, and the snack bar says why it appeared - landing on top of a conversation, the
-    /// modal explains nothing on its own.
+    /// modal explains nothing on its own. Pictures attached together each ask, and share one sign-in.
     /// </summary>
-    private async Task<bool> EnsureSignedIn(string title, string message)
+    private Task<bool> EnsureSignedIn(string title, string message)
+        => signingIn is { IsCompleted: false } ? signingIn : signingIn = SignIn(title, message);
+
+    private async Task<bool> SignIn(string title, string message)
     {
         if ((await AuthenticationStateTask).User.IsAuthenticated()) return true;
 

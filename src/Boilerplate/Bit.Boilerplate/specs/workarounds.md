@@ -66,6 +66,17 @@ Code that works around a defect in a library, a tool or the platform this app bu
 - **Remove when:** the Aspire CLI runs its own `dotnet run` hand-off with watch on. To check, remove the property and run `dotnet run` in the app host's folder: the dashboard must start.
 <!--#endif-->
 
+<!--#if (signalR == true)-->
+
+## A declined approval of the AI chat would read as done
+
+- **Symptom:** after the user declines to clear the app's files, the call's line in the AI chat reads "Clear files", as if they had been cleared, instead of "Clear files declined".
+- **Cause:** bit BlazorUI's `BitAiChat` takes the result the server sends for a declined call as the call's outcome, so its status goes from `Rejected` to `Completed`.
+- **Workaround:** the server doesn't send the panel the result of a call the user declined: `TurnUi.DeclinedCallId` in `AppChatbot.Ui.cs`, read by `AppChatbot.cs`.
+- **Upstream:** https://github.com/bitfoundation/bitplatform/issues/16224.
+- **Remove when:** the project's bit packages have that fix. To check, remove `DeclinedCallId` and run `AiChatAnswersAndActsTests`: the declined line must still show.
+<!--#endif-->
+
 ## Microsoft's WinForms BlazorWebView shows an empty window on Native AOT
 
 - **Symptom:** a Windows app on Microsoft's WinForms BlazorWebView, published with Native AOT, opens an empty window and logs `NotSupportedException: COM Interop requires ComWrapper instance registered for marshalling` from `CoreWebView2Environment.CreateAsync`.

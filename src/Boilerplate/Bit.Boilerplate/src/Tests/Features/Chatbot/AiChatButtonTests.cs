@@ -6,7 +6,7 @@ using Boilerplate.Tests.Features.Diagnostics;
 
 namespace Boilerplate.Tests.Features.Chatbot;
 
-/// <summary>The AI chat's floating button draws a voice call's time in dots and an answer's state in a ring, so no text of the page says what it reads.</summary>
+/// <summary>The AI chat's floating button says what the chat is doing in dots, which no text of the page repeats but its name.</summary>
 [TestClass]
 public class AiChatButtonTests
 {
@@ -34,17 +34,20 @@ public class AiChatButtonTests
     }
 
     [TestMethod, TestCategory("FastTest")]
-    [DataRow(true, nameof(AppStrings.AiChatApprovalWaiting))]
-    [DataRow(false, nameof(AppStrings.AiChatInProgress))]
-    public async Task TheButton_Should_SayInWordsWhatItsLookShows(bool needsAnswer, string state)
+    public async Task ItsName_Should_SayWhatTheChatIsDoing()
     {
         await using var ctx = AppFeaturesPanelTests.CreateContext(_ => { });
 
-        var button = ctx.Render<AppAiChatButton>(parameters => parameters
+        string NameOf(AppAiChatStatus status) => ctx.Render<AppAiChatButton>(parameters => parameters
             .Add(b => b.AssistantName, "Ava")
-            .Add(b => b.Status, new AppAiChatStatus(IsAnswering: true, NeedsAnswer: needsAnswer)));
+            .Add(b => b.Status, status)).Find("button").GetAttribute("aria-label")!;
 
-        Assert.EndsWith(AppStrings.ResourceManager.GetString(state)!, button.Find("button").GetAttribute("aria-label"));
+        var atRest = string.Format(AppStrings.AskAssistant, "Ava");
+
+        Assert.AreEqual(atRest, NameOf(new()));
+        Assert.AreEqual($"{atRest}: {AppStrings.AiChatInProgress}", NameOf(new(IsAnswering: true)));
+        Assert.AreEqual($"{atRest}: {AppStrings.AiChatApprovalWaiting}", NameOf(new(IsAnswering: true, NeedsAnswer: true)));
+        Assert.AreEqual(AppStrings.AiChatPanelBackToVoiceCall, NameOf(new(VoiceCallTime: TimeSpan.FromSeconds(5))));
     }
 
     private static string LitDots(string path)

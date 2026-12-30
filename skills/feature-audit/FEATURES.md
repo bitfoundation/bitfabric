@@ -37,7 +37,7 @@ What today's apps are expected to have, whatever they're built with. Your own bu
 | device-files | Device files | 2 | Opens and saves files on the device. | code |
 | share-sheet | Share to other apps | 2 | Shares links, text or files through the system's share menu. | code |
 | share-target | Receive shared content | 1 | The app appears in the share menu, so other apps can send content into it. | code |
-| biometric-lock | Biometric app lock | 2 | Face or fingerprint unlocks the app or confirms a sensitive action. | code |
+| biometric-lock | Face or fingerprint confirmation | 2 | The user's face or fingerprint confirms a sensitive action. | code |
 | local-notifications | Local reminders | 1 | Reminders scheduled on the device, without a server. | code |
 | background-work-device | Background work on devices | 2 | Mobile and desktop apps keep syncing or uploading when they aren't in front. | code |
 | app-shortcuts | App shortcuts | 1 | Long-press menus or jump lists open common actions directly. | code |
@@ -57,7 +57,7 @@ What today's apps are expected to have, whatever they're built with. Your own bu
 | code-autofill | Code autofill from SMS | 3 | The browser or the Android app fills in the texted code by itself. | code |
 | code-on-other-devices | Sign-in code on your other devices | 1 | The code also appears on devices where the user is already signed in. | code |
 | social-sign-in | Social sign-in | 4 | Sign in with Google, Microsoft, GitHub or another account the user already has. | code |
-| apple-sign-in | Sign in with Apple | 3 | Apple's sign-in, which the App Store requires when an iOS app offers other social sign-ins. | code |
+| apple-sign-in | Sign in with Apple | 3 | Apple's sign-in, the usual way to meet the App Store's rule for iOS apps that offer other social sign-ins. | code |
 | enterprise-sso | Enterprise single sign-on | 3 | Companies sign in through Entra ID, Keycloak, Okta or any OpenID Connect provider. | code |
 | idp-groups-to-roles | Identity provider groups as roles | 1 | Groups from the company's identity provider become roles in the app. | code |
 | saml-sso | SAML single sign-on | 1 | Sign-in for companies whose identity provider only speaks SAML. | code |
@@ -344,7 +344,7 @@ What today's apps are expected to have, whatever they're built with. Your own bu
 | no-account-enumeration | No account enumeration | 2 | Sign-in and reset answers don't reveal which emails have accounts. | code |
 | security-log | Security event log | 3 | Sign-ins, failures and permission changes are recorded. | code |
 | required-2fa | Two-factor required where it matters | 3 | Staff areas and sensitive actions can demand a second factor. | code |
-| vulnerable-packages | Vulnerable package alerts | 4 | Packages with known vulnerabilities are flagged automatically. | code |
+| vulnerable-packages | Vulnerable package alerts | 4 | Packages with known vulnerabilities are flagged automatically. | you |
 | secret-scanning | Secret scanning | 3 | A key committed by mistake is caught. | you |
 | code-scanning | Static security analysis | 3 | The code is scanned for insecure patterns on each change. | you |
 | live-app-scans | Scans of the live app | 2 | The deployed app is checked regularly for weaknesses visitors could find. | you |
@@ -402,7 +402,7 @@ What today's apps are expected to have, whatever they're built with. Your own bu
 | real-user-performance | Real user performance | 2 | Load and response times are measured on real users' devices. | code |
 | request-correlation | Client and server correlated | 2 | An error a user hits links to the server's logs for the same request. | code |
 | health-checks | Health checks | 4 | An endpoint says whether the app and what it depends on are healthy. | code |
-| uptime-monitoring | Uptime monitoring | 4 | An outside service checks the app every minute. | you |
+| uptime-monitoring | Uptime monitoring | 4 | An outside service checks the app every minute and tells you when it's down. | you |
 | dependency-health | Health of every dependency | 2 | The database, email, SMS, push, AI and the rest each report their own health. | code |
 | incidents | Incidents | 2 | An outage is opened, updated and closed with a timeline. | you |
 | status-page | Public status page | 3 | Customers see whether the app is up and what's being fixed. | you |
@@ -410,7 +410,7 @@ What today's apps are expected to have, whatever they're built with. Your own bu
 | status-followers | Status page followers | 1 | Visitors follow the status page by push or RSS. | you |
 | outage-notice | Outage notice in the app | 2 | Users see a notice inside the app during an incident or maintenance. | code |
 | sla-reports | SLA reports | 2 | Monthly uptime reports to show business customers. | you |
-| deployment-history | Deployment history | 2 | Each release is recorded, so an incident can be tied to what changed. | code |
+| deployment-history | Deployment history | 2 | Each release is recorded, so an incident can be tied to what changed. | you |
 | cert-expiry | Certificate and domain expiry alerts | 3 | You're warned before the TLS certificate or the domain runs out. | you |
 | readable-stack-traces | Readable release stack traces | 1 | Stack traces from release builds are turned back into readable ones. | code |
 | ops-dashboard | Operations dashboard | 2 | Traffic, errors and response times on one screen. | code |
@@ -567,7 +567,7 @@ What today's apps are expected to have, whatever they're built with. Your own bu
 | upgrade-skill | Upgrade skill | 2 | A skill brings in new versions of the base the project started from. | code |
 | localize-skill | Localization skill | 2 | A skill moves texts into translation files and translates them. | code |
 | parallel-tasks | Parallel tasks in worktrees | 2 | Several AI tasks run side by side, each on a branch and folder of its own. | code |
-| fix-prompts | Ready prompts to fix problems | 2 | Monitoring and scan findings hand your AI a prompt that fixes them. | code |
+| fix-prompts | Ready prompts to fix problems | 2 | Monitoring and scan findings hand your AI a prompt that fixes them. | you |
 | docs-for-ai | Current docs for the AI | 3 | The AI reads up-to-date docs of the libraries the project uses (MCP). | code |
 | environments-for-ai | Your environments readable by the AI | 3 | The AI reads the logs, traces, jobs and data of Test and Production, without changing them. | code |
 | design-sandbox | Design before building | 3 | Pages are designed on sample data in every device, theme and language before they're built. | code |

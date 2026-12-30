@@ -28,7 +28,8 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Device files**: Opens and saves files on the device.
 - **Clipboard**: Copies and pastes text and images.
 - **QR and barcode scanning** (Bit.BbScanner): Scans QR codes and barcodes with the camera.
-- **Biometric app lock** (`specs/sign-in.md`): Face or fingerprint unlocks the app or confirms a sensitive action.
+- **Face or fingerprint confirmation** (`specs/sign-in.md`): The user's face or fingerprint confirms a sensitive action.
+- **App shortcuts**: Long-press menus or jump lists open common actions directly. The installed web app has them, the phone and desktop apps don't.
 
 ## Identity
 
@@ -44,7 +45,7 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Sign-in code on your other devices**: The code also appears on devices where the user is already signed in. This project was created without it: the `template-diff` skill brings it in with `signalR == true || notification == true`.
 <!--#endif-->
 - **Social sign-in** (`specs/sign-in.md`): Sign in with Google, Microsoft, GitHub or another account the user already has.
-- **Sign in with Apple** (`specs/sign-in.md`): Apple's sign-in, which the App Store requires when an iOS app offers other social sign-ins.
+- **Sign in with Apple** (`specs/sign-in.md`): Apple's sign-in, the usual way to meet the App Store's rule for iOS apps that offer other social sign-ins.
 - **Enterprise single sign-on** (`specs/sign-in.md`): Companies sign in through Entra ID, Keycloak, Okta or any OpenID Connect provider.
 - **Identity provider groups as roles** (`specs/sign-in.md`): Groups from the company's identity provider become roles in the app.
 - **Passkeys** (`specs/sign-in.md`): Sign in with a fingerprint, face or device PIN instead of a password.
@@ -87,7 +88,6 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 <!--#endif-->
 - **Your app as an OAuth provider** (`specs/connected-apps.md`): Other apps and AI assistants sign in to your app to act for a user.
 - **Connected apps** (`specs/connected-apps.md`): Users see which apps and AI assistants they gave access, and revoke them.
-- **Access for scripts and integrations** (`specs/connected-apps.md`): Users let their own scripts and integrations into their account, through OAuth or API keys.
 
 ## Access & tenants
 
@@ -103,6 +103,7 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Organization members** (`specs/tenants.md`): An organization's admins invite, manage and remove its members.
 - **Several organizations per user** (`specs/tenants.md`): One person works in several organizations and switches between them.
 - **Roles per organization** (`specs/users-and-groups.md`): A person can be an admin in one organization and a member in another.
+- **Branding per organization** (`specs/tenants.md`): Each customer sees its own logo and colors.
 - **Custom domain per customer** (`specs/tenants.md`): Each customer reaches the app on a domain of its own, once a DNS record proves it is theirs.
 <!--#else-->
 - **Multi-tenancy**: Several customer companies share one app, each seeing only its own data. This project was created without it: the `template-diff` skill brings it in with `multitenant == true`.
@@ -111,6 +112,7 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Organization members**: An organization's admins invite, manage and remove its members. This project was created without it: the `template-diff` skill brings it in with `multitenant == true`.
 - **Several organizations per user**: One person works in several organizations and switches between them. This project was created without it: the `template-diff` skill brings it in with `multitenant == true`.
 - **Roles per organization**: A person can be an admin in one organization and a member in another. This project was created without it: the `template-diff` skill brings it in with `multitenant == true`.
+- **Branding per organization**: Each customer sees its own logo and colors. This project was created without it: the `template-diff` skill brings it in with `multitenant == true`.
 - **Custom domain per customer**: Each customer reaches the app on a domain of its own. This project was created without it: the `template-diff` skill brings it in with `multitenant == true`.
 <!--#endif-->
 - **Teams and groups** (`specs/users-and-groups.md`): Users are grouped into teams that share access.
@@ -222,8 +224,8 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 <!--#endif-->
 <!--#if (signalR == true)-->
 - **Assistant limited to the user's rights** (`specs/ai-chat.md`): The assistant can only do what the signed-in user may do, whatever a prompt says.
-- **AI usage limits** (`specs/ai-chat.md`): Caps per user or plan keep the AI bill predictable.
-- **AI cost tracking** (`specs/ai-chat.md`): Tokens and cost are recorded per user and per feature.
+- **AI usage limits** (`specs/ai-chat.md`): Each user's questions a minute are capped. What caps the bill is a spend limit you set on the AI provider's key.
+- **AI cost tracking** (`specs/ai-chat.md`): Tokens are recorded per model and agent.
 - **Feedback on answers** (`specs/ai-chat.md`): Users rate answers, so you see where the assistant fails.
 - **Suggested follow-up questions** (`specs/ai-chat.md`): The assistant offers the next questions to ask.
 - **Regenerate an answer** (`specs/ai-chat.md`): Users ask for another answer to the same question.
@@ -231,8 +233,8 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Tamper-proof chat history** (`specs/ai-chat.md`): Answers are signed, so a history sent back can't put words in the assistant's mouth.
 <!--#else-->
 - **Assistant limited to the user's rights**: The assistant can only do what the signed-in user may do, whatever a prompt says. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
-- **AI usage limits**: Caps per user or plan keep the AI bill predictable. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
-- **AI cost tracking**: Tokens and cost are recorded per user and per feature. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
+- **AI usage limits**: Each user's questions a minute are capped. What caps the bill is a spend limit you set on the AI provider's key. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
+- **AI cost tracking**: Tokens are recorded per model and agent. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
 - **Feedback on answers**: Users rate answers, so you see where the assistant fails. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
 - **Suggested follow-up questions**: The assistant offers the next questions to ask. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
 - **Regenerate an answer**: Users ask for another answer to the same question. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
@@ -299,7 +301,7 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Transactional emails** (`specs/sign-in.md`): The app emails codes, confirmations and receipts.
 - **Branded email templates**: Emails share one designed layout.
 - **Emails in the user's language** (`specs/languages.md`): Each email is written in its reader's language.
-- **Email deliverability**: SPF, DKIM and DMARC are set, so emails don't land in spam.
+- **Email deliverability**: A health check warns when your domain's SPF or DMARC record is missing.
 - **Text messages** (`specs/sign-in.md`): The app sends SMS for codes and alerts.
 - **WhatsApp messages**: The app sends codes or notifications over WhatsApp.
 - **Telegram messages**: The app sends codes or notifications through Telegram.
@@ -456,7 +458,7 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Real user performance**: Load and response times are measured on real users' devices.
 - **Client and server correlated**: An error a user hits links to the server's logs for the same request.
 - **Health checks**: An endpoint says whether the app and what it depends on are healthy.
-- **Uptime monitoring** (bit Fabric): An outside service checks the app every minute.
+- **Uptime monitoring** (bit Fabric): An outside service checks the app every minute and tells you when it's down.
 - **Checks from several regions** (bit Fabric): The app is checked from several parts of the world, so a regional outage shows.
 - **Health of every dependency**: The database, email, SMS, push, AI and the rest each report their own health.
 - **Alerts** (bit Fabric): The team is told by email, SMS or chat the moment something breaks.
@@ -526,8 +528,8 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Structured data**: Pages describe themselves to search engines with schema.org.
 - **Readable by AI search**: AI assistants get a clean, complete text of your site, such as through llms.txt.
 - **Language versions linked** (`specs/languages.md`): Search engines know each page's translations (hreflang).
-- **Waitlist** (`specs/landing-page.md`): Collects emails before launch.
-- **Launch email to the waitlist** (`specs/landing-page.md`): Everyone on the waitlist hears the day you launch.
+- **Waitlist** (`specs/landing-page.md`): Collects emails before launch. Connect a store first: as shipped, the list is kept in memory and every restart empties it.
+- **Launch email to the waitlist** (`specs/landing-page.md`): Everyone on the waitlist hears the day you launch. The email is ready; the project has to send it.
 - **Store rating on the site** (`specs/landing-page.md`): The site shows the app's live rating from the stores.
 - **AI chat on the landing page** (`specs/landing-page.md`): Visitors ask an assistant about the product before signing up.
 - **Product analytics**: Shows which features people use and where they drop off.

@@ -5,27 +5,18 @@ namespace Bit.Fabric.Server.Api.Features.DocsMcp.CodeIndex;
 
 /// <summary>
 /// The sources of one bit platform version, read from the archives GitHub serves for its tag: no git, no clone, only the
-/// parts that get indexed written to disk. They come from bitfoundation/bitplatform, and from <see cref="TemplateMovedIn"/>
-/// on the project template comes from bitfoundation/bitfabric, under the same tag.
+/// parts that get indexed written to disk. They come from bitfoundation/bitplatform, and the project template from
+/// bitfoundation/bitfabric, under the same tag.
 /// </summary>
 public class BitPlatformSources(IHttpClientFactory httpClientFactory, ILogger<BitPlatformSources> logger)
 {
-    /// <summary>
-    /// Where the bit Boilerplate project template is in the index of every version, wherever its repository keeps it, so a
-    /// search narrowed to it (path_filter src/Templates) reads the same for every version.
-    /// </summary>
+    /// <summary>Where the bit Boilerplate project template is in the index, which its agents narrow a search to (path_filter src/Templates).</summary>
     internal const string TemplatePath = "src/Templates/Boilerplate/Bit.Boilerplate/";
 
     /// <summary>
-    /// The template and bit CLI left bitfoundation/bitplatform for bitfoundation/bitfabric after 11.0.0-pre-23, so the first
-    /// tag that has the template in bitfabric's tag and not in bitplatform's is 11.0.0-pre-24.
-    /// </summary>
-    internal static readonly BitPlatformTag TemplateMovedIn = BitPlatformTag.TryParse("v-11.0.0-pre-24")!;
-
-    /// <summary>
     /// The parts of bitfoundation/bitplatform that get indexed, and so the only code the source tools reach besides the
-    /// template. What is left out answers for itself elsewhere on /public-mcp: each of <see cref="BitLibraries.All"/> has MCP
-    /// tools of its own, written for the library rather than grepped out of it.
+    /// template. The libraries left out answer for themselves elsewhere on /public-mcp: each of <see cref="BitLibraries.All"/>
+    /// has MCP tools of its own, written for the library rather than grepped out of it. Bmail and BevTools have none.
     /// </summary>
     private static readonly string[] bitPlatformPaths =
     [
@@ -34,24 +25,19 @@ public class BitPlatformSources(IHttpClientFactory httpClientFactory, ILogger<Bi
         "src/Toolings/CodeAnalyzers/",
         "src/Toolings/Minifier/",
         "src/Toolings/SourceGenerators/",
+        "src/Utilities/BevTools/",
+        "src/Utilities/Bmail/",
         "src/Websites/"
     ];
 
     /// <summary>
     /// The archives a version is read from, each with the folders taken out of it and where each lands in the index.
     /// </summary>
-    internal static SourceArchive[] ArchivesOf(BitPlatformTag tag)
-    {
-        var bitPlatform = bitPlatformPaths.ToDictionary(path => path, path => path);
-
-        if (tag.CompareTo(TemplateMovedIn) < 0)
-        {
-            bitPlatform[TemplatePath] = TemplatePath;
-            return [new("bitplatform", bitPlatform)];
-        }
-
-        return [new("bitplatform", bitPlatform), new("bitfabric", new() { ["src/Boilerplate/Bit.Boilerplate/"] = TemplatePath })];
-    }
+    private static readonly SourceArchive[] archives =
+    [
+        new("bitplatform", bitPlatformPaths.ToDictionary(path => path, path => path)),
+        new("bitfabric", new() { ["src/Boilerplate/Bit.Boilerplate/"] = TemplatePath })
+    ];
 
     /// <summary>
     /// Writes the indexed parts of <paramref name="tag"/> into <paramref name="directory"/>, unless an earlier run finished
@@ -73,7 +59,7 @@ public class BitPlatformSources(IHttpClientFactory httpClientFactory, ILogger<Bi
 
             var root = Directory.CreateDirectory(directory).FullName + Path.DirectorySeparatorChar;
 
-            foreach (var archive in ArchivesOf(tag))
+            foreach (var archive in archives)
             {
                 var written = await Extract(archive, tag.Tag, root, cancellationToken);
 
@@ -162,5 +148,5 @@ public class BitPlatformSources(IHttpClientFactory httpClientFactory, ILogger<Bi
 
     /// <param name="Repository">A repository of bitfoundation on GitHub.</param>
     /// <param name="Paths">The folders taken out of it, each with the folder it lands in within the index.</param>
-    internal sealed record SourceArchive(string Repository, Dictionary<string, string> Paths);
+    private sealed record SourceArchive(string Repository, Dictionary<string, string> Paths);
 }

@@ -52,6 +52,7 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddScoped<IProjectSlaController, SampleProjectSlaController>();
             services.AddScoped<IStatusPagesController, SampleStatusPagesController>();
             services.AddScoped<IPublicStatusController, SamplePublicStatusController>();
+            services.AddScoped<WorkbenchTenants>();
             services.AddScoped<ITenantController, WorkbenchTenantController>();
 
             // The app's growth page, on the sample worlds of Components/Pages/Growth/Data.
@@ -76,7 +77,6 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddScoped<IUserController, WorkbenchUserController>();
             services.AddScoped<IAttachmentController, WorkbenchAttachmentController>();
             services.AddScoped<IWebAuthnService, WorkbenchWebAuthnService>();
-            services.AddScoped<WorkbenchScenarioSignOut>();
 
             // The settings page's Your activity and the activity log, on the activity log's sample rows.
             services.AddScoped<IAuditController, WorkbenchAuditController>();
@@ -101,7 +101,6 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddScoped<IUserController, WorkbenchUserController>();
             services.AddScoped<IAttachmentController, WorkbenchAttachmentController>();
             services.AddScoped<IWebAuthnService, WorkbenchWebAuthnService>();
-            services.AddScoped<WorkbenchScenarioSignOut>();
 
             // The assistant page's chat runs on the sample replies of AssistantService.
             services.AddBitBlazorUIAIServices(ai =>
@@ -129,7 +128,6 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddBitBlexServices(options => options.DevToolsName = "bit Workbench");
             services.AddBitBlexStore<WorkbenchStore>();
             services.AddBitBlexStore<WorkbenchDraftStore>();
-            services.AddBitBlexStore<ChromeStore>();
             services.AddBitBlexStore<AssistantStore>();
             services.AddBitBlexStore<SettingsStore>();
             services.AddBitBlexStore<NewProjectAddressStore>();
@@ -140,7 +138,7 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddBitBlexPersistence();
             // What the reader picks on a board goes to a file of the board's too, where the agent that built it reads it.
             services.AddSingleton<WorkbenchBoardFiles>();
-            services.AddScoped<IBitAccentColorStore, ChromeAccentStore>();
+            services.AddScoped<IBitAccentColorStore, WorkbenchAccentColorStore>();
 
             // Every localizer records the texts it shows, so Edit text mode can trace a text on the page to its resource entry.
             services.AddSingleton<WorkbenchTextRecorder>();

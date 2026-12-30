@@ -436,4 +436,13 @@
   <data name="AssistantCouldNotAnswer" xml:space="preserve">
     <value>تعذّر على {0} الرد. حاول مرة أخرى.</value>
   </data>
+  <data name="AiChatMessageTooLong" xml:space="preserve">
+    <value>يمكن أن تحتوي الرسالة على {0:N0} حرف كحد أقصى. اختصرها أو أرسلها على أجزاء.</value>
+  </data>
+  <data name="AiChatVoiceNotSetUp" xml:space="preserve">
+    <value>لم يتم إعداد الصوت بعد. سيعمل بعد إضافة مفتاح الذكاء الاصطناعي الخاص به.</value>
+  </data>
+  <data name="AiChatReadAloudFailed" xml:space="preserve">
+    <value>تعذّرت قراءة الإجابة بصوت عالٍ.</value>
+  </data>
 </root>

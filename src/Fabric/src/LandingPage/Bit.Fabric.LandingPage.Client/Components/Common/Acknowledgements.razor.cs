@@ -136,6 +136,5 @@ public partial class Acknowledgements
         new("base64-to-file", "https://github.com/timheuer/base64-to-file", "https://github.com/timheuer/base64-to-file", "MIT"),
         new("variable-substitution", "https://github.com/devops-actions/variable-substitution", "https://github.com/devops-actions/variable-substitution", "MIT"),
         new("Cloudflare", "https://www.cloudflare.com", null, "Proprietary"),
-        new("cloudflare-purge-action", "https://github.com/jakejarvis/cloudflare-purge-action", "https://github.com/jakejarvis/cloudflare-purge-action", "MIT"),
     ];
 }

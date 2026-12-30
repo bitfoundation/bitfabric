@@ -176,7 +176,6 @@ public partial class Acknowledgements
         new("variable-substitution", "https://github.com/devops-actions/variable-substitution", "https://github.com/devops-actions/variable-substitution", "MIT"),
         //#if (cloudflare == true)
         new("Cloudflare", "https://www.cloudflare.com", null, "Proprietary"),
-        new("cloudflare-purge-action", "https://github.com/jakejarvis/cloudflare-purge-action", "https://github.com/jakejarvis/cloudflare-purge-action", "MIT"),
         //#endif
     ];
 }

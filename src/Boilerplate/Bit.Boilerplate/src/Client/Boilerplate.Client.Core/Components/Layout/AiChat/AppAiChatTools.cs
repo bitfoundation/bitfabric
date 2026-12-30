@@ -12,9 +12,11 @@ internal static class AppAiChatTools
     /// <summary>
     /// The calls the user sees: as a line saying what the assistant did, a card of their own (products, a form, an
     /// approval), or nothing at all - the ones that only feed the model, and the suggestions, which show under the answer.
+    /// Once answered, an approval is a line too: its card would show the note the model got.
     /// </summary>
     public static BitAiToolCallDisplay Display(BitAiToolCallPart call) =>
         AiChatProtocol.Tools.Hidden.Contains(call.ToolName) ? BitAiToolCallDisplay.Hidden :
+        call is { ToolName: AiChatProtocol.Tools.ClearAppFiles, Status: not BitAiToolCallStatus.AwaitingApproval } ? BitAiToolCallDisplay.Status :
         AiChatProtocol.Tools.Cards.Contains(call.ToolName) ? BitAiToolCallDisplay.Card :
         BitAiToolCallDisplay.Status;
 

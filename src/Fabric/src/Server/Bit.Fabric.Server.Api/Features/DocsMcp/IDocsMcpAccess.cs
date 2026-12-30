@@ -4,8 +4,8 @@ namespace Bit.Fabric.Server.Api.Features.DocsMcp;
 
 /// <summary>
 /// Decides whether /public-mcp answers the project an agent connected for: the <c>project</c> query of its address,
-/// <c>https://api.bitfabric.co/public-mcp?project=&lt;projectId&gt;</c>. Asked on every tool call and when a session starts,
-/// from the request's own scope, so an implementation may read the database: <see cref="DocsMcpLicenseAccess"/> asks the
+/// <c>https://api.bitfabric.co/public-mcp?project=&lt;projectId&gt;</c>. Asked once on every request,
+/// from its own scope, so an implementation may read the database: <see cref="DocsMcpLicenseAccess"/> asks the
 /// project's license.
 /// </summary>
 public interface IDocsMcpAccess
@@ -32,9 +32,9 @@ public sealed class DocsMcpLicenseAccess(IProjectLicenseStatus licenses) : IDocs
     public async ValueTask<DocsMcpAccessDecision> Decide(string? projectId, CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(projectId))
-            return new("This documentation server answers bit Fabric projects, and its address names none. Add the project's id from bit.json " +
-                       "to the address in the project's MCP settings as &project=<projectId>, or run `bit license` in the project: it gives the " +
-                       "project its id and the link that gets it a license, free.");
+            return new("The documentation tools of this server answer bit Fabric projects, and its address names none. Put the project's id from " +
+                       $"bit.json into the address in the project's MCP settings, {PublicMcp.Path}?project=<projectId>, or run `bit license` in the " +
+                       "project: it gives the project its id and the link that gets it a license, free.");
 
         if (await licenses.IsLicensed(projectId, cancellationToken))
             return DocsMcpAccessDecision.Allowed;

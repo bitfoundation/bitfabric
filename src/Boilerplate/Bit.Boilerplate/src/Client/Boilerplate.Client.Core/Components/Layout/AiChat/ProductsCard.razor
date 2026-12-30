@@ -108,7 +108,7 @@
                                Variant="BitVariant.Text"
                                IconName="@BitIconName.Chat"
                                Title="@Localizer[nameof(AppStrings.AiChatProductsAsk)]"
-                               AriaLabel="@Localizer[nameof(AppStrings.AiChatProductsAsk)]"
+                               AriaLabel="@Localizer[nameof(AppStrings.AiChatProductsTellMeMore), product.Name!]"
                                OnClick="WrapHandled(() => Ask(product))" />
                 </Actions>
             </BitCard>

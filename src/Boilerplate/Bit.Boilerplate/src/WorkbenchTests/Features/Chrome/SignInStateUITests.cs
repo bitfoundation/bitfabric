@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 namespace Boilerplate.WorkbenchTests.Features.Chrome;
 
 /// <summary>The sign-in state in the tools: signed out, signed in, several accounts and the user picker, and what they change in the view.</summary>
@@ -83,15 +84,13 @@ public class SignInStateUITests : AppViewPageTest
     {
         await OpenWorkbench("theme");
 
+        //#if (module != "Sales")
         await OpenSideMenu();
 
         await Expect(SideMenuGroup(AppStrings.Management)).ToHaveCountAsync(1);
 
-        // The view remembers whether its side menu is open, so the user's reload waits until the menu's closing is saved after its opening.
-        await WaitUntilSaved("\"IsNavPanelOpen\":true");
         await CloseSideMenu();
-        await WaitUntilSaved("\"IsNavPanelOpen\":false");
-
+        //#endif
         await OpenTools();
 
         await Expect(UserPicker).ToContainTextAsync(WorkbenchStrings.DemoUserYas);
@@ -106,8 +105,10 @@ public class SignInStateUITests : AppViewPageTest
         await WaitForTheViewToReloadWith("user=2");
         await Expect(AccountButton(WorkbenchStrings.DemoUserZahra)).ToBeVisibleAsync();
 
+        //#if (module != "Sales")
         await OpenSideMenu();
 
         await Expect(SideMenuGroup(AppStrings.Management)).ToHaveCountAsync(0);
+        //#endif
     }
 }
