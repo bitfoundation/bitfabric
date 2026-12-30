@@ -191,7 +191,7 @@
     <value>你团队的许可证</value>
   </data>
   <data name="LicensesEveryLicenseHelp" xml:space="preserve">
-    <value>你的团队持有的所有许可证，最新的在前。bit 会将每个许可证保存在其项目的 bit.json 中。</value>
+    <value>你的团队持有的许可证，最新的在前。bit 会将每个许可证保存在其项目的 bit.json 中。</value>
   </data>
   <data name="LicensesLoading" xml:space="preserve">
     <value>正在加载你的许可证</value>
@@ -209,7 +209,7 @@
     <value>获取人</value>
   </data>
   <data name="LicensePrivacyLine" xml:space="preserve">
-    <value>我们只知道你项目的名称以及它是否有许可证。它的源代码、提示词和数据我们永远无法获取。</value>
+    <value>我们没有你项目的源代码、提示词、数据或用户。</value>
   </data>
   <data name="LicenseEnds" xml:space="preserve">
     <value>许可证将于 {0} 到期</value>

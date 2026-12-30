@@ -49,6 +49,36 @@ public partial class ProjectMonitoringTests
     }
 
     /// <summary>
+    /// An AI app is told of a renewed license once, as the one in force, so it doesn't ask to renew a project that was
+    /// (bitfabric-internal/specs/product.md, Seeing licenses).
+    /// </summary>
+    [TestMethod]
+    public async Task ARenewedLicense_Should_ComeOnceToAnAIApp_InForce()
+    {
+        await using var server = await StartServer(new FakeCustomerApp());
+        await using var client = await SignInWithATeamOfTheirOwn(server);
+        var licenses = client.GetController<ILicenseController>();
+        var team = (await licenses.GetTeams(null, TestContext.CancellationToken)).Single().Id;
+        var bitProjectId = Guid.NewGuid();
+        var commit = new string('b', 40);
+
+        await licenses.Issue(new() { Project = bitProjectId, Name = "Contoso", Commit = commit, TeamId = team }, TestContext.CancellationToken);
+
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            await scope.ServiceProvider.GetRequiredService<AppDbContext>().IssuedLicenses.IgnoreQueryFilters()
+                .Where(license => license.TenantId == team)
+                .ExecuteUpdateAsync(setters => setters.SetProperty(license => license.IssuedOn, DateTimeOffset.UtcNow.AddDays(-350)).SetProperty(license => license.ExpiresOn, DateTimeOffset.UtcNow.AddDays(15)), TestContext.CancellationToken);
+        }
+
+        await licenses.Issue(new() { Project = bitProjectId, Name = "Contoso", Commit = commit, TeamId = team }, TestContext.CancellationToken);
+
+        await using var mcp = await ConnectToMcp(server, await AccessTokenOf(client));
+        var listed = (await Call(mcp, "GetLicenses")).GetProperty("licenses").EnumerateArray().Select(license => license.GetProperty("state").GetString()).ToArray();
+        Assert.AreSequenceEqual(new[] { "InForce" }, listed);
+    }
+
+    /// <summary>
     /// A team licenses Todo on the license page, then adds it on the page of its AdminPanel. It moves to its own project on
     /// the first round, and AdminPanel stays where it is with its name, so Todo's project keeps its own.
     /// </summary>

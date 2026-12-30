@@ -191,7 +191,7 @@
     <value>Your teams' licenses</value>
   </data>
   <data name="LicensesEveryLicenseHelp" xml:space="preserve">
-    <value>Every license your teams hold, newest first. bit keeps each in its project's bit.json.</value>
+    <value>The licenses your teams hold, newest first. bit keeps each in its project's bit.json.</value>
   </data>
   <data name="LicensesLoading" xml:space="preserve">
     <value>Loading your licenses</value>
@@ -209,7 +209,7 @@
     <value>Got by</value>
   </data>
   <data name="LicensePrivacyLine" xml:space="preserve">
-    <value>Your project's name and whether it has a license are all we know about it. Its source code, prompts and data are never available to us.</value>
+    <value>We don't have your project's source code, prompts, data or users.</value>
   </data>
   <data name="LicenseEnds" xml:space="preserve">
     <value>License ends {0}</value>

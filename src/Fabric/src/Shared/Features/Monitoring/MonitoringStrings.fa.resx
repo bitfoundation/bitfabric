@@ -2744,9 +2744,6 @@
   <data name="MonitoringEachProjectsLicense" xml:space="preserve">
     <value>لایسنس هر پروژه. bit یک ماه پیش از پایان هر لایسنس، لینک تمدید رایگانش را نشان می‌دهد.</value>
   </data>
-  <data name="MonitoringEveryLicenseOfYourTeams" xml:space="preserve">
-    <value>همهٔ لایسنس‌های تیم‌های شما</value>
-  </data>
   <data name="MonitoringNoEnvironmentYet" xml:space="preserve">
     <value>هنوز محیطی ندارد</value>
   </data>

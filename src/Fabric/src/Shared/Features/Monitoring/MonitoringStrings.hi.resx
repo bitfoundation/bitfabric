@@ -2743,9 +2743,6 @@
   <data name="MonitoringEachProjectsLicense" xml:space="preserve">
     <value>हर प्रोजेक्ट का लाइसेंस। bit समाप्त होने से एक महीने पहले वह लिंक प्रिंट करता है जो उसे मुफ़्त में रिन्यू करता है।</value>
   </data>
-  <data name="MonitoringEveryLicenseOfYourTeams" xml:space="preserve">
-    <value>आपकी टीमों का हर लाइसेंस</value>
-  </data>
   <data name="MonitoringNoEnvironmentYet" xml:space="preserve">
     <value>अभी तक कोई environment नहीं</value>
   </data>

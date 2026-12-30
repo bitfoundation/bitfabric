@@ -191,7 +191,7 @@
     <value>Die Lizenzen deiner Teams</value>
   </data>
   <data name="LicensesEveryLicenseHelp" xml:space="preserve">
-    <value>Alle Lizenzen deiner Teams, die neuesten zuerst. bit bewahrt jede in der bit.json ihres Projekts auf.</value>
+    <value>Die Lizenzen deiner Teams, die neuesten zuerst. bit bewahrt jede in der bit.json ihres Projekts auf.</value>
   </data>
   <data name="LicensesLoading" xml:space="preserve">
     <value>Deine Lizenzen werden geladen</value>
@@ -209,7 +209,7 @@
     <value>Geholt von</value>
   </data>
   <data name="LicensePrivacyLine" xml:space="preserve">
-    <value>Der Name deines Projekts und ob es eine Lizenz hat, ist alles, was wir darüber wissen. Sein Quellcode, seine Prompts und seine Daten sind für uns nie zugänglich.</value>
+    <value>Wir haben weder den Quellcode noch die Prompts, die Daten oder die Benutzer deines Projekts.</value>
   </data>
   <data name="LicenseEnds" xml:space="preserve">
     <value>Lizenz endet {0}</value>

@@ -85,7 +85,7 @@ public class ProjectsPageTests
 
     /// <summary>
     /// The Licenses tab (bitfabric-internal/specs/monitoring.md, A card per project, its environments on it, and a Licenses
-    /// tab): each project's license, the ones that need something first, and the way to every license of the user's teams.
+    /// tab): each project's license, the ones that need something first, and the way to the licenses of the user's teams.
     /// </summary>
     [TestMethod]
     public async Task TheLicensesTab_Should_ShowEachProjectsLicense_TheEndedFirst()

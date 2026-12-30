@@ -202,6 +202,7 @@ public partial class LicenseController : AppControllerBase, ILicenseController
         var licenses = await DbContext.IssuedLicenses.IgnoreQueryFilters().AsNoTracking()
             .Where(license => teamIds.Contains(license.TenantId))
             .OrderByDescending(license => license.IssuedOn)
+            .ThenByDescending(license => license.Id)
             .Select(license => new
             {
                 license.Id,
@@ -218,7 +219,8 @@ public partial class LicenseController : AppControllerBase, ILicenseController
             })
             .ToListAsync(cancellationToken);
 
-        return [.. licenses.Select(license => new LicenseDto
+        // A renewal takes the place of the license before it; another repository of the project has a first commit, and a license, of its own.
+        return [.. licenses.DistinctBy(license => (license.ProjectId, license.FirstCommit)).Select(license => new LicenseDto
         {
             Id = license.Id,
             TeamId = license.TenantId,

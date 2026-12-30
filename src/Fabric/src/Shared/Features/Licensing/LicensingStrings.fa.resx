@@ -191,7 +191,7 @@
     <value>License های Team های شما</value>
   </data>
   <data name="LicensesEveryLicenseHelp" xml:space="preserve">
-    <value>همه‌ی License هایی که Team های شما دارند، تازه‌ترین اول. bit هر کدام را در bit.json پروژه‌اش نگه می‌دارد.</value>
+    <value>License هایی که Team های شما دارند، تازه‌ترین اول. bit هر کدام را در bit.json پروژه‌اش نگه می‌دارد.</value>
   </data>
   <data name="LicensesLoading" xml:space="preserve">
     <value>در حال بارگذاری License های شما</value>
@@ -209,7 +209,7 @@
     <value>گرفته‌شده توسط</value>
   </data>
   <data name="LicensePrivacyLine" xml:space="preserve">
-    <value>نام پروژه‌ی شما و این‌که License دارد یا نه، تنها چیزی است که از آن می‌دانیم. کد منبع، prompt ها و داده‌های آن هیچ‌گاه در دسترس ما نیست.</value>
+    <value>کد منبع، prompt ها، داده‌ها و کاربران پروژه‌ی شما را نداریم.</value>
   </data>
   <data name="LicenseEnds" xml:space="preserve">
     <value>License در {0} تمام می‌شود</value>
