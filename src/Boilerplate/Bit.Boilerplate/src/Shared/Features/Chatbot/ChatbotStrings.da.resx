@@ -223,6 +223,9 @@
   <data name="AiChatApprovalClearAppFilesSignOut" xml:space="preserve">
     <value>Du bliver logget ud</value>
   </data>
+  <data name="AiChatApprovalClearAppFilesLoseChanges" xml:space="preserve">
+    <value>Ændringer, der ikke er synkroniseret endnu, kan gå tabt</value>
+  </data>
   <data name="AiChatApprovalClearAppFilesDeleteConversation" xml:space="preserve">
     <value>Denne samtale bliver slettet</value>
   </data>

@@ -223,6 +223,9 @@
   <data name="AiChatApprovalClearAppFilesSignOut" xml:space="preserve">
     <value>Du loggas ut</value>
   </data>
+  <data name="AiChatApprovalClearAppFilesLoseChanges" xml:space="preserve">
+    <value>Ändringar som inte har synkroniserats än kan gå förlorade</value>
+  </data>
   <data name="AiChatApprovalClearAppFilesDeleteConversation" xml:space="preserve">
     <value>Den här konversationen raderas</value>
   </data>

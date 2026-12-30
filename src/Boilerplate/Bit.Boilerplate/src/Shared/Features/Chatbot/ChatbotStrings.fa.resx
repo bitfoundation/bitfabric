@@ -223,6 +223,9 @@
   <data name="AiChatApprovalClearAppFilesSignOut" xml:space="preserve">
     <value>از حساب خود خارج می‌شوید</value>
   </data>
+  <data name="AiChatApprovalClearAppFilesLoseChanges" xml:space="preserve">
+    <value>تغییرهایی که هنوز همگام نشده‌اند شاید از بین بروند</value>
+  </data>
   <data name="AiChatApprovalClearAppFilesDeleteConversation" xml:space="preserve">
     <value>این گفتگو حذف می‌شود</value>
   </data>
