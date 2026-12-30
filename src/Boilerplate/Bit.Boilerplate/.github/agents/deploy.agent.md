@@ -148,6 +148,9 @@ domain and the services of section 5. Then go through the steps with them.
   for the runner that can use Docker. Nothing else: the VM gets no SDK and no source code, only images.
 - Install curl, openssl and jq too: the deploy job checks the public address with curl, reads the app certificate with
   openssl, and picks the apps' settings out of the environment's variables and secrets with jq.
+- Turn on the distribution's automatic security updates, Docker's repository included, with a reboot at a quiet hour.
+- To move an environment to another VM, stop everything on the old one, its runner included, before you copy its volumes.
+  Two servers answering at once save to two databases that nobody can merge.
 - Point the VM at public DNS resolvers (`1.1.1.1` and `9.9.9.9`, through `systemd-resolved`) when the provider's own
   time out, which shows up as image pulls and `curl` failing now and then.
 - Never retry a failing SSH sign-in in a loop: fail2ban or the provider bans your address after a few, often for longer
