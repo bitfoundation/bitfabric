@@ -373,6 +373,12 @@ When you can't resolve an issue, or the user asks for a person, give them this a
     {
         List<ChatMessage> messages = [];
 
+        // A picture the provider can't open fails its whole request, so the pictures of a question that failed aren't sent again with a later one.
+        var failedQuestions = request.Messages.Zip(request.Messages.Skip(1))
+                                              .Where(pair => pair.Second.Status is BitAiMessageStatus.Failed)
+                                              .Select(pair => pair.First.MessageId)
+                                              .ToHashSet();
+
         // A stopped or failed answer is kept on screen, but never replayed: the model would read its own unfinished
         // sentence as something it completed.
         foreach (var message in request.Messages.Where(m => m.Status is not (BitAiMessageStatus.Cancelled or BitAiMessageStatus.Failed)).TakeLast(MaxMessagesInHistory))
@@ -382,7 +388,7 @@ When you can't resolve an issue, or the user asks for a person, give them this a
             // Nothing of the panel's is that long (See Refusal), so it would only grow the prompt - and the bill.
             if (text?.Length > AiChatMessage.MaxContentLength) continue;
 
-            var images = message.Role.IsUser ? message.Attachments.Select(AttachedImageId).OfType<Guid>().ToArray() : [];
+            var images = message.Role.IsUser && failedQuestions.Contains(message.MessageId) is false ? message.Attachments.Select(AttachedImageId).OfType<Guid>().ToArray() : [];
 
             if (string.IsNullOrWhiteSpace(text) && images.Length is 0) continue;
 

@@ -152,6 +152,24 @@ public class WhatReachesTheModelTests
             Assert.Contains(message => message.Text?.Contains("what is in this picture?", StringComparison.Ordinal) is true, afterTheDeletion, "What was said about it stays.");
         }
 
+        // ---- The picture of a question that failed isn't sent with the next one, which the provider would refuse for it too ----
+        var refusedPicture = Guid.NewGuid();
+        await StoreAiChatImage(scope.ServiceProvider, refusedPicture, picture);
+
+        await using (var panel = new TestAiChatPanel(scope.ServiceProvider, httpContext.User))
+        {
+            chatClient.StreamingUpdates = (_, _) => throw new InvalidOperationException("Failed to download file.");
+            Assert.AreEqual(BitAiMessageStatus.Failed, (await panel.Ask("what is this?", [Image(refusedPicture)], cancellationToken)).Status);
+
+            chatClient.StreamingUpdates = null;
+            await panel.Ask("what are your opening hours?", cancellationToken: cancellationToken);
+
+            var afterTheRefusal = chatClient.ReceivedConversations[^1];
+
+            Assert.IsEmpty(afterTheRefusal.SelectMany(message => message.Contents).Where(content => content is DataContent or UriContent));
+            Assert.Contains(message => message.Text == "what is this?", afterTheRefusal, "Its words stay.");
+        }
+
         // ---- Of a conversation of pictures only the newest go up, which bounds what each question costs ----
         const int turns = 5;
 
