@@ -21,6 +21,7 @@
                                 <BitText Typography="BitTypography.Body1" Color="BitColor.SecondaryForeground">
                                     @Localizer[nameof(AppStrings.ConfirmEmailSubtitle)]
                                     @Localizer[nameof(AppStrings.ConfirmEmailMessage)]
+                                    @Localizer[nameof(AppStrings.ConfirmEmailHaveAccount)]
                                 </BitText>
 
                                 <EditForm Model="emailModel" OnValidSubmit="WrapHandled(ConfirmEmail)" novalidate>
@@ -84,6 +85,7 @@
                                 <BitText Typography="BitTypography.Body1" Color="BitColor.SecondaryForeground">
                                     @Localizer[nameof(AppStrings.ConfirmPhoneSubtitle)]
                                     @Localizer[nameof(AppStrings.ConfirmPhoneMessage)]
+                                    @Localizer[nameof(AppStrings.ConfirmPhoneHaveAccount)]
                                 </BitText>
 
                                 <EditForm Model="phoneModel" OnValidSubmit="WrapHandled(ConfirmPhone)" novalidate>

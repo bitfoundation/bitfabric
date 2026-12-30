@@ -701,6 +701,15 @@ public partial class IdentityController : AppControllerBase, IIdentityController
         if (tryAgainIn > TimeSpan.Zero)
             throw new TooManyRequestsException(Localizer[nameof(AppStrings.WaitForCodeRequestResendDelay), tryAgainIn.Value.Humanize(culture: CultureInfo.CurrentUICulture)]).WithData("UserId", user.Id).WithExtensionData("TryAgainIn", tryAgainIn.Value);
 
+        var byEmail = firstStepAuthenticationMethod != "Email" && await userManager.IsEmailConfirmedAsync(user);
+        var bySms = firstStepAuthenticationMethod != "Sms" && await userManager.IsPhoneNumberConfirmedAsync(user);
+        var byPush = firstStepAuthenticationMethod != "Push" && await DbContext.UserSessions
+            .AnyAsync(us => us.UserId == user.Id && us.Trusted && us.NotificationStatus == UserSessionNotificationStatus.Allowed, cancellationToken);
+
+        // Before the wait for another code starts, since none is sent.
+        if (byEmail is false && bySms is false && byPush is false)
+            throw new BadRequestException(Localizer[nameof(AppStrings.NoOtherWayForTwoFactorToken)]).WithData("UserId", user.Id);
+
         user.TwoFactorTokenRequestedOn = TimeProvider.GetUtcNow();
         var result = await userManager.UpdateAsync(user);
         if (result.Succeeded is false)
@@ -710,20 +719,20 @@ public partial class IdentityController : AppControllerBase, IIdentityController
 
         List<Task> sendMessagesTasks = [];
 
-        if (firstStepAuthenticationMethod != "Email" && await userManager.IsEmailConfirmedAsync(user))
+        if (byEmail)
         {
             sendMessagesTasks.Add(emailService.SendTwoFactorToken(user, token, cancellationToken));
         }
 
         var message = Localizer[nameof(AppStrings.TwoFactorTokenShortText), token].ToString();
 
-        if (firstStepAuthenticationMethod != "Sms" && await userManager.IsPhoneNumberConfirmedAsync(user))
+        if (bySms)
         {
             var smsMessage = $"{message}{Environment.NewLine}@{HttpContext.Request.GetWebAppUrl().Host} #{token}" /* Web OTP */;
             sendMessagesTasks.Add(phoneService.SendCode(token, smsMessage, user.PhoneNumber!, PhoneCodePurpose.TwoFactor, user.Id));
         }
 
-        if (firstStepAuthenticationMethod != "Push")
+        if (byPush)
         {
             var userConnectionIds = await DbContext.UserSessions
                 .Where(us => us.NotificationStatus == UserSessionNotificationStatus.Allowed && us.UserId == user.Id && us.Trusted && us.SignalRConnectionId != null)

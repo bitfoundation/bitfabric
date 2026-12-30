@@ -320,6 +320,9 @@
   <data name="ConfirmEmailMessage" xml:space="preserve">
     <value>کد را اینجا وارد کنید، یا لینک داخل ایمیل را بزنید.</value>
   </data>
+  <data name="ConfirmEmailHaveAccount" xml:space="preserve">
+    <value>از قبل با این آدرس حساب دارید؟ پس در پیام لینکی برای ورود هست.</value>
+  </data>
   <data name="EmailTokenConfirmButtonText" xml:space="preserve">
     <value>تایید آدرس ایمیل</value>
   </data>
@@ -337,6 +340,9 @@
   </data>
   <data name="ConfirmPhoneMessage" xml:space="preserve">
     <value>برای تایید شماره تلفن خود، کد را اینجا وارد کنید.</value>
+  </data>
+  <data name="ConfirmPhoneHaveAccount" xml:space="preserve">
+    <value>از قبل با این شماره حساب دارید؟ پس به‌جای آن وارد شوید.</value>
   </data>
   <data name="PhoneTokenConfirmButtonText" xml:space="preserve">
     <value>تایید شماره تلفن</value>
@@ -598,6 +604,9 @@
   </data>
   <data name="TfaDisable2faButtonText" xml:space="preserve">
     <value>2FA را غیرفعال کنید</value>
+  </data>
+  <data name="NoOtherWayForTwoFactorToken" xml:space="preserve">
+    <value>راه دیگری برای فرستادن کد به شما نیست. از برنامه احراز هویت یا یک کد بازیابی استفاده کنید.</value>
   </data>
   <data name="ElevatedAccessTokenShortText" xml:space="preserve">
     <value>{0} کد شماست در bit Fabric</value>

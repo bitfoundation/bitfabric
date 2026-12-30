@@ -320,6 +320,9 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
   <data name="ConfirmEmailMessage" xml:space="preserve">
     <value>Geben Sie den Code hier ein oder öffnen Sie den Link in der E-Mail.</value>
   </data>
+  <data name="ConfirmEmailHaveAccount" xml:space="preserve">
+    <value>Sie haben bereits ein Konto mit dieser Adresse? Dann enthält die Nachricht einen Link zum Anmelden.</value>
+  </data>
   <data name="EmailTokenConfirmButtonText" xml:space="preserve">
     <value>E-Mail-Adresse bestätigen</value>
   </data>
@@ -337,6 +340,9 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
   </data>
   <data name="ConfirmPhoneMessage" xml:space="preserve">
     <value>Geben Sie den Code hier ein, um Ihre Telefonnummer zu bestätigen.</value>
+  </data>
+  <data name="ConfirmPhoneHaveAccount" xml:space="preserve">
+    <value>Sie haben bereits ein Konto mit dieser Nummer? Dann melden Sie sich stattdessen an.</value>
   </data>
   <data name="PhoneTokenConfirmButtonText" xml:space="preserve">
     <value>Telefonnummer bestätigen</value>
@@ -598,6 +604,9 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
   </data>
   <data name="TfaDisable2faButtonText" xml:space="preserve">
     <value>2FA deaktivieren</value>
+  </data>
+  <data name="NoOtherWayForTwoFactorToken" xml:space="preserve">
+    <value>Es gibt keinen anderen Weg, Ihnen einen Code zu senden. Verwenden Sie Ihre Authentifizierungs-App oder einen Wiederherstellungscode.</value>
   </data>
   <data name="ElevatedAccessTokenShortText" xml:space="preserve">
     <value>{0} ist Ihr Code in bit Fabric.</value>
