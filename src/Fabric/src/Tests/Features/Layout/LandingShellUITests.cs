@@ -87,6 +87,8 @@ public partial class LandingShellUITests : AppPageTest
         await Expect(AppShellPage.Tile(LandingShellPage.Sheet(Page), LandingStrings.About)).ToBeVisibleAsync();
         await Page.GoBackAsync();
         await Expect(LandingShellPage.SheetCard(Page, LandingStrings.AppMenuCompanyGives)).ToBeVisibleAsync();
+        // The panel gives the browser its step for the next Back a moment after it has answered this one
+        await Page.WaitForTimeoutAsync(1_000);
         await Page.GoBackAsync();
         await Expect(LandingShellPage.Sheet(Page)).ToHaveCountAsync(0);
         await Expect(Page).ToHaveURLAsync(home);

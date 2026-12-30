@@ -13,7 +13,8 @@ public abstract class AppViewPageTest : WorkbenchPageTest
 
     protected ILocator AccountMenu => View().Locator(".app-menu-card");
 
-    protected ILocator MenuItem(string name) => AccountMenu.GetByRole(AriaRole.Button, new() { Name = name, Exact = true });
+    /// <summary>An entry of the account menu: a button, or a link when it opens a page.</summary>
+    protected ILocator MenuItem(string name) => AccountMenu.GetByRole(AriaRole.Button, new() { Name = name, Exact = true }).Or(AccountMenu.GetByRole(AriaRole.Link, new() { Name = name, Exact = true }));
 
     /// <summary>Another account of the device in the account menu, which shows its email under its name.</summary>
     protected ILocator OtherAccount(string name) => AccountMenu.Locator(".account-button").Filter(new() { HasText = name });
@@ -28,7 +29,7 @@ public abstract class AppViewPageTest : WorkbenchPageTest
     /// <summary>A section or a page in the sheet by its name, which the card's own name goes on from with a line on what it gives.</summary>
     protected ILocator SheetCard(string name) => Sheet.GetByRole(AriaRole.Button).Or(Sheet.GetByRole(AriaRole.Link)).Filter(new() { Has = View().GetByText(name, new() { Exact = true }) });
 
-    protected ILocator BottomBar => View().Locator("section.nav-bar");
+    protected ILocator BottomBar => View().Locator(".app-bottom-bar");
 
     protected ILocator SignInTools => Tools.Locator("div.sign-in");
 
@@ -41,9 +42,8 @@ public abstract class AppViewPageTest : WorkbenchPageTest
     protected async Task ExpectTheViewOn(string pageKey)
     {
         await Expect(Page).ToHaveURLAsync(new Regex($"/pages/{pageKey}([?#]|$)"));
+        await WorkbenchTestReviewer.WaitFor(() => Task.FromResult(Page.Frames.Any(frame => Regex.IsMatch(frame.Url, $"/preview/{pageKey}([?#]|$)"))), isThere => isThere);
         await WaitForViews();
-
-        Assert.AreEqual($"/preview/{pageKey}", await View().Locator("html").EvaluateAsync<string>("() => location.pathname"));
     }
 
     /// <summary>A message on the view's snack bar.</summary>
@@ -57,6 +57,9 @@ public abstract class AppViewPageTest : WorkbenchPageTest
 
     /// <summary>Waits until the account menu has closed: once opened, it stays in the page out of sight.</summary>
     protected Task ExpectTheAccountMenuClosed() => Expect(Header.GetByRole(AriaRole.Button, new() { Expanded = true })).ToHaveCountAsync(0);
+
+    /// <summary>Waits until the app started over, as it does in another tenant or time zone: its menu isn't there until it's opened again.</summary>
+    protected Task ExpectTheAppStartedOver() => Expect(AccountMenu).ToHaveCountAsync(0);
 
     /// <summary>Closes the account menu by pressing beside it, on the overlay it draws over the page.</summary>
     protected async Task CloseAccountMenu()

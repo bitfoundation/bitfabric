@@ -322,4 +322,7 @@
   <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
     <value>वॉइस कॉल पर वापस जाएँ</value>
   </data>
+  <data name="AiChatReadAloudFailed" xml:space="preserve">
+    <value>उत्तर ज़ोर से नहीं पढ़ा जा सका।</value>
+  </data>
 </root>

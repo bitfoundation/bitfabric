@@ -3,16 +3,19 @@ namespace Boilerplate.WorkbenchTests.Features.Chrome;
 /// <summary>What the tests of the app inside a view share: its header, account menu, side menu, sign-in dialog and snack bars.</summary>
 public abstract class AppViewPageTest : WorkbenchPageTest
 {
-    protected ILocator Header => View().Locator(".main-body > header:not([data-bit-callout-link])");
+    /// <summary>The app's header, or the bar the Sales module's menu is in.</summary>
+    protected ILocator Header => View().Locator(".main-body > header:not([data-bit-callout-link]), header.top-bar");
 
-    protected ILocator PageTitle => Header.GetByRole(AriaRole.Heading, new() { Level = 1 });
+    /// <summary>In the header, or under the Sales module's bar.</summary>
+    protected ILocator PageTitle => View().Locator(".main-body > header:not([data-bit-callout-link]), .page-title").GetByRole(AriaRole.Heading, new() { Level = 1 });
 
     /// <summary>The account menu's button, named after the signed-in user, or after the menu when signed out.</summary>
     protected ILocator AccountButton(string name) => Header.GetByRole(AriaRole.Button, new() { Name = name, Exact = true });
 
     protected ILocator AccountMenu => View().Locator(".app-menu-card");
 
-    protected ILocator MenuItem(string name) => AccountMenu.GetByRole(AriaRole.Button, new() { Name = name, Exact = true });
+    /// <summary>An entry of the account menu: a button, or a link when it opens a page.</summary>
+    protected ILocator MenuItem(string name) => ButtonOrLink(AccountMenu, name);
 
     /// <summary>Another account of the device in the account menu, which shows its email under its name.</summary>
     protected ILocator OtherAccount(string name) => AccountMenu.Locator(".account-button").Filter(new() { HasText = name });
@@ -23,7 +26,10 @@ public abstract class AppViewPageTest : WorkbenchPageTest
 
     protected ILocator SideMenuGroup(string name) => SideMenu.GetByRole(AriaRole.Button, new() { Name = name, Exact = true });
 
-    protected ILocator BottomBar => View().Locator("section.nav-bar");
+    protected ILocator BottomBar => View().Locator(".app-bottom-bar");
+
+    protected static ILocator ButtonOrLink(ILocator area, string name)
+        => area.GetByRole(AriaRole.Button, new() { Name = name, Exact = true }).Or(area.GetByRole(AriaRole.Link, new() { Name = name, Exact = true }));
 
     protected ILocator SignInTools => Tools.Locator("div.sign-in");
 
@@ -36,9 +42,8 @@ public abstract class AppViewPageTest : WorkbenchPageTest
     protected async Task ExpectTheViewOn(string pageKey)
     {
         await Expect(Page).ToHaveURLAsync(new Regex($"/pages/{pageKey}([?#]|$)"));
+        await WorkbenchTestReviewer.WaitFor(() => Task.FromResult(Page.Frames.Any(frame => Regex.IsMatch(frame.Url, $"/preview/{pageKey}([?#]|$)"))), isThere => isThere);
         await WaitForViews();
-
-        Assert.AreEqual($"/preview/{pageKey}", await View().Locator("html").EvaluateAsync<string>("() => location.pathname"));
     }
 
     /// <summary>A message on the view's snack bar.</summary>
@@ -64,6 +69,9 @@ public abstract class AppViewPageTest : WorkbenchPageTest
 
     /// <summary>Waits until the account menu has closed: once opened, it stays in the page out of sight.</summary>
     protected Task ExpectTheAccountMenuClosed() => Expect(Header.GetByRole(AriaRole.Button, new() { Expanded = true })).ToHaveCountAsync(0);
+
+    /// <summary>Waits until the app started over, as it does in another tenant or time zone: its menu isn't there until it's opened again.</summary>
+    protected Task ExpectTheAppStartedOver() => Expect(AccountMenu).ToHaveCountAsync(0);
 
     /// <summary>Closes the account menu by pressing beside it, on the overlay it draws over the page.</summary>
     protected async Task CloseAccountMenu()

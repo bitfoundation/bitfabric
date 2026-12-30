@@ -406,4 +406,13 @@
   <data name="AiChatToolReadingDocs" xml:space="preserve">
     <value>दस्तावेज़ पढ़ना</value>
   </data>
+  <data name="AiChatMessageTooLong" xml:space="preserve">
+    <value>एक संदेश में अधिकतम {0:N0} अक्षर हो सकते हैं। इसे छोटा करें या कई हिस्सों में भेजें।</value>
+  </data>
+  <data name="AiChatVoiceNotSetUp" xml:space="preserve">
+    <value>आवाज़ की सुविधा अभी सेट अप नहीं है। इसकी AI कुंजी जुड़ते ही यह काम करने लगेगी।</value>
+  </data>
+  <data name="AiChatReadAloudFailed" xml:space="preserve">
+    <value>उत्तर ज़ोर से नहीं पढ़ा जा सका।</value>
+  </data>
 </root>

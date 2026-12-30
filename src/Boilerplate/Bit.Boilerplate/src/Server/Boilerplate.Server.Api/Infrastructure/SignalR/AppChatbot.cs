@@ -136,8 +136,12 @@ public partial class AppChatbot
             var updates = supportAgent.RunStreamingAsync(conversation, options: new ChatClientAgentRunOptions(CreateChatOptions()), cancellationToken: cancellationToken)
                                       .AsChatResponseUpdatesAsync();
 
-            await foreach (var evt in Metered(updates, cancellationToken).ToBitAiEventsAsync(cancellationToken))
+            await foreach (var update in Metered(updates, cancellationToken).ToBitAiEventsAsync(cancellationToken))
             {
+                // What a tool told the model stays here: the panel shows only that the call succeeded, and would keep the
+                // rest on the device and send it back with each question.
+                var evt = update is BitAiToolResultEvent { Outcome.IsSuccess: true } told ? new BitAiToolResultEvent(told.ToolCallId, BitAiToolOutcome.FromText("")) : update;
+
                 switch (evt)
                 {
                     case BitAiTextDeltaEvent delta:
@@ -147,16 +151,22 @@ public partial class AppChatbot
                             answer.Append("\n\n");
                         }
                         turn.ToolRanSinceText = false;
+                        turn.Answered = true;
                         answer.Append(delta.Delta);
                         break;
 
-                    case BitAiToolCallStartedEvent:
+                    case BitAiToolCallStartedEvent call:
                         turn.ToolRanSinceText = true;
+                        turn.Answered &= call.ToolName is AiChatProtocol.Tools.ShowFollowUpSuggestions;
                         break;
 
                     // What the panel draws of a call (ShownProductsDto) rather than what the model was told (See ChatbotUi.Show).
                     case BitAiToolResultEvent result when turn.TakeShown(result.ToolCallId) is { } shown:
                         await events.WriteAsync(new BitAiToolResultEvent(result.ToolCallId, BitAiToolOutcome.Success(shown)), cancellationToken);
+                        continue;
+
+                    // The panel shows it declined already, and would show it done with the note the model got.
+                    case BitAiToolResultEvent result when result.ToolCallId == turn.DeclinedCallId:
                         continue;
 
                     case BitAiMessageCompletedEvent when string.IsNullOrWhiteSpace(answer.ToString()) && turn.ToolRanSinceText is false:
@@ -260,8 +270,11 @@ public partial class AppChatbot
             return turnedOff;
 
         // The question is the last message, the user's; anything else is a request this panel never sends.
-        if (request.Messages is not [.., { Role.IsUser: true } question] || question.GetText().Length > AiChatMessage.MaxContentLength)
+        if (request.Messages is not [.., { Role.IsUser: true } question])
             return new BadRequestException();
+
+        if (question.GetText().Length > AiChatMessage.MaxContentLength)
+            return new BadRequestException(localizer[nameof(AppStrings.AiChatMessageTooLong), AiChatMessage.MaxContentLength]);
 
         if (rateLimiter.TryProcessMessage(httpContextAccessor.HttpContext!, out retryAfter) is false)
             return new TooManyRequestsException(localizer[nameof(AppStrings.AiChatTooManyRequests)]);

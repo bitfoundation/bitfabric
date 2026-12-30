@@ -57,6 +57,19 @@ public class TodoPageTests
     }
 
     [TestMethod, TestCategory("FastTest")]
+    public async Task TheButtonsOfAnItem_Should_SayWhichItemTheyAreFor()
+    {
+        var todoItemController = A.Fake<ITodoItemController>();
+        A.CallTo(() => todoItemController.Get(A<CancellationToken>._)).Returns([new() { Id = "1", Title = "Buy milk", UpdatedAt = DateTimeOffset.UtcNow }]);
+
+        await using var ctx = AppFeaturesPanelTests.CreateContext(_ => { }, services => services.AddSingleton(todoItemController));
+
+        var page = ctx.Render<CascadingAuthenticationState>(parameters => parameters.AddChildContent<TodoPage>());
+
+        page.WaitForAssertion(() => Assert.AreSequenceEqual([$"{AppStrings.Edit}: Buy milk", $"{AppStrings.Delete}: Buy milk"], [.. page.FindAll(".todo-item button").Select(button => button.GetAttribute("aria-label")!)]));
+    }
+
+    [TestMethod, TestCategory("FastTest")]
     public async Task ATickThatCouldntBeSaved_Should_BeTakenBack()
     {
         var todoItemController = A.Fake<ITodoItemController>();

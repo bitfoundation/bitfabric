@@ -13,10 +13,10 @@ namespace Bit.Fabric.Workbench.Components.Pages.Monitoring.Data;
 /// The stand-in for the app's <see cref="ITenantController"/>: for the projects page's first step, creating a team, whose new
 /// team has no project yet and which the page's host shows; the app would then switch into it with a new token, which the
 /// Workbench has no server to issue, so the call ends when the host replaces the page. The license page, which creates one
-/// too, goes on with the new team. For the My tenants and App settings pages, the team of <see cref="TenantSamples"/> the
+/// too, goes on with the new team. For the My tenants and App settings pages, the team of <see cref="WorkbenchTenants"/> the
 /// view is in, changed and invited to without sending anything.
 /// </summary>
-public sealed class WorkbenchTenantController(IMonitoringSampleScenario scenario, MonitoringSampleWorld world, AuthenticationStateProvider authenticationStateProvider, IStringLocalizer<WorkbenchStrings> localizer)
+public sealed class WorkbenchTenantController(IMonitoringSampleScenario scenario, MonitoringSampleWorld world, AuthenticationStateProvider authenticationStateProvider, WorkbenchTenants tenants)
     : MonitoringSampleController(scenario, world, authenticationStateProvider), ITenantController
 {
     public async Task<TenantDto> Create(TenantDto request, CancellationToken cancellationToken)
@@ -33,22 +33,21 @@ public sealed class WorkbenchTenantController(IMonitoringSampleScenario scenario
     }
 
     public Task<TenantDto?> GetCurrentTenant(CancellationToken cancellationToken)
-        => Task.FromResult<TenantDto?>(Copy(currentTeam ??= TenantSamples.All(key => localizer[key])[0]));
-
-    private TenantDto? currentTeam;
+        => Task.FromResult<TenantDto?>(Copy(tenants.Current));
 
     /// <summary>The sample teams narrow no feature.</summary>
     public Task<TenantProfileDto> GetProfile(CancellationToken cancellationToken)
-        => Task.FromResult(new TenantProfileDto { Id = WorkbenchClaims.TenantId });
+        => Task.FromResult(new TenantProfileDto { Id = tenants.Current.Id });
 
     public async Task<TenantDto> Update(TenantDto request, CancellationToken cancellationToken)
     {
         await Scenario.Save(cancellationToken);
 
-        currentTeam = Copy(request);
-        currentTeam.Version++;
+        var updated = Copy(request);
+        updated.Version++;
+        tenants.Replace(updated);
 
-        return Copy(currentTeam);
+        return Copy(updated);
     }
 
     public Task InviteUser(InviteUserToTenantRequestDto request, CancellationToken cancellationToken)

@@ -10,17 +10,22 @@ namespace Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
 /// changes or leaves stays that way in the view until it reloads, and which sample tenant it's in is saved with it.
 /// </summary>
 public sealed class WorkbenchTenants(WorkbenchScenarioState scenarioState,
-                                     ChromeStore chromeStore,
+                                     WorkbenchDeviceStore deviceStore,
                                      Boilerplate.Client.Core.ClientCoreSettings settings,
                                      IStringLocalizer<AppStrings> appLocalizer,
                                      IStringLocalizer<WorkbenchStrings> localizer)
 {
+    private const string TenantItem = "tenant";
+
+    /// <summary>The sample tenant the view is in, kept with what its device keeps.</summary>
+    private string TenantKey => deviceStore.Items.GetValueOrDefault(TenantItem) ?? WorkbenchDemoUsers.TenantKeys[0];
+
     private List<TenantDto>? all;
 
     /// <summary>The switch's value <see cref="all"/> was made for: a view reads its sign-in, and so its tenant, before its scenario is set.</summary>
     private string? tenantsCase;
 
-    /// <summary>The tenant a page entered, one the view created included, which <see cref="ChromeStore.TenantKey"/> can't name.</summary>
+    /// <summary>The tenant a page entered, one the view created included, which <see cref="TenantKey"/> can't name.</summary>
     private Guid? entered;
 
     private readonly HashSet<Guid> left = [];
@@ -73,7 +78,7 @@ public sealed class WorkbenchTenants(WorkbenchScenarioState scenarioState,
     /// <summary>The tenant the session is in; null when signed out, or once the user left every tenant.</summary>
     public TenantDto? Current => scenarioState.Scenario.Auth is WorkbenchAuthState.SignedOut
         ? null
-        : Members.FirstOrDefault(tenant => tenant.Id == (entered ?? SampleOf(chromeStore.TenantKey))) ?? Members.FirstOrDefault();
+        : Members.FirstOrDefault(tenant => tenant.Id == (entered ?? SampleOf(TenantKey))) ?? Members.FirstOrDefault();
 
     public IEnumerable<TenantDto> Members => Mine.Where(tenant => tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Member);
 
@@ -86,7 +91,7 @@ public sealed class WorkbenchTenants(WorkbenchScenarioState scenarioState,
         get
         {
             var current = scenarioState.Scenario.Auth is WorkbenchAuthState.SignedOut
-                ? All.Find(tenant => tenant.Id == SampleOf(chromeStore.TenantKey))
+                ? All.Find(tenant => tenant.Id == SampleOf(TenantKey))
                 : Current;
 
             return new()
@@ -120,7 +125,7 @@ public sealed class WorkbenchTenants(WorkbenchScenarioState scenarioState,
 
         if (WorkbenchDemoUsers.TenantKeys.FirstOrDefault(key => SampleOf(key) == tenantId) is { } key)
         {
-            chromeStore.SwitchTenant(key);
+            deviceStore.SetItem(TenantItem, key);
         }
 
         Changed?.Invoke();

@@ -130,9 +130,6 @@
   <data name="Hide" xml:space="preserve">
     <value>Masquer</value>
   </data>
-  <data name="Loading" xml:space="preserve">
-    <value>Chargement</value>
-  </data>
   <data name="DashboardKeyFigures" xml:space="preserve">
     <value>Chiffres clés</value>
   </data>

@@ -60,6 +60,12 @@ public partial class AppChatbot
         /// <summary>A tool was called since the model last wrote, so what it writes next is a paragraph of its own.</summary>
         public bool ToolRanSinceText { get; set; }
 
+        /// <summary>The model wrote since the last tool whose result it answers from, which the suggestions' isn't.</summary>
+        public bool Answered { get; set; }
+
+        /// <summary>The call the user declined last.</summary>
+        public string? DeclinedCallId { get; private set; }
+
         /// <summary>What the model reads of everything the tools showed, in the order they showed it (See <see cref="AiChatProtocol.Replay"/>).</summary>
         public IReadOnlyList<string> Shown
         {
@@ -100,7 +106,14 @@ public partial class AppChatbot
                 // One that clears the user's files is confirmed every time, so the panel offers no "always allow"
                 await events.WriteAsync(new BitAiToolApprovalRequestedEvent(callId) { Reason = reason, AllowApproveAlways = false }, cancellationToken);
 
-                return await approvalBroker.WaitAsync(callId, cancellationToken);
+                var decision = await approvalBroker.WaitAsync(callId, cancellationToken);
+
+                if (decision is BitAiApprovalDecision.Rejected)
+                {
+                    DeclinedCallId = callId;
+                }
+
+                return decision;
             }
             catch (OperationCanceledException)
             {

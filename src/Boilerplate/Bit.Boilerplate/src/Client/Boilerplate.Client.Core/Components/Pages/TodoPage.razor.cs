@@ -9,6 +9,7 @@ public partial class TodoPage
     [AutoInject] private Keyboard keyboard = default!;
     private ButilSubscription? searchShortcut;
 
+    private bool isSaving;
     private bool isLoading;
     private bool loadFailed;
     private string? searchText;
@@ -22,6 +23,7 @@ public partial class TodoPage
     private string newTodoTitle = string.Empty;
     private List<TodoItemDto> allTodoItems = [];
     private List<TodoItemDto> viewTodoItems = [];
+    private ElementReference page;
     private BitTextField newTodoInput = default!;
 
     protected override async Task OnInitAsync()
@@ -166,28 +168,22 @@ public partial class TodoPage
 
     private async Task DeleteTodoItem()
     {
-        if (isLoading || deletingTodoItem is null) return;
+        if (deletingTodoItem is null) return;
 
-        isLoading = true;
+        await todoItemController.Delete(deletingTodoItem.Id, CancellationToken.None);
 
-        try
-        {
-            await todoItemController.Delete(deletingTodoItem.Id, CancellationToken.None);
+        allTodoItems.Remove(deletingTodoItem);
+        viewTodoItems.Remove(deletingTodoItem);
 
-            allTodoItems.Remove(deletingTodoItem);
-            viewTodoItems.Remove(deletingTodoItem);
-        }
-        finally
-        {
-            isLoading = false;
-        }
+        CurrentCancellationToken.ThrowIfCancellationRequested(); // The page may be left by now.
+        await page.FocusAsync(preventScroll: true); // The pressed button is gone, and a field would open a phone's keyboard.
     }
 
     private async Task SaveTodoItem(TodoItemDto todoItem)
     {
-        if (isLoading) return;
+        if (isSaving) return;
 
-        isLoading = true;
+        isSaving = true;
 
         // todoItem is the very instance the list renders, so a rejected save would otherwise leave the row showing
         // a value the server refused - and Cancel only flips IsInEditMode, it does not put the old title back.
@@ -213,7 +209,7 @@ public partial class TodoPage
         }
         finally
         {
-            isLoading = false;
+            isSaving = false;
         }
     }
 

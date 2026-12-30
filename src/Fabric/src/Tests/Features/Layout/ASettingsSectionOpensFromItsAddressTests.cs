@@ -37,6 +37,8 @@ public class ASettingsSectionOpensFromItsAddressTests : AppPageTest
         await Expect(AppShellPage.Tile(AppShellPage.Sheet(Page), AppStrings.About)).ToBeVisibleAsync();
         await Page.GoBackAsync();
         await Expect(AppShellPage.SheetCard(Page, AppStrings.AppMenuCompanyGives)).ToBeVisibleAsync();
+        // The panel gives the browser its step for the next Back a moment after it has answered this one
+        await Page.WaitForTimeoutAsync(1_000);
         await Page.GoBackAsync();
         await Expect(AppShellPage.Sheet(Page)).ToHaveCountAsync(0);
         await Page.WaitForTimeoutAsync(1_000);

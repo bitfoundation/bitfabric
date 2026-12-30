@@ -1415,8 +1415,8 @@
   <data name="AuditFilterSecurity" xml:space="preserve">
     <value>साइन-इन और सुरक्षा</value>
   </data>
-  <data name="AuditCheckConnection" xml:space="preserve">
-    <value>अपना कनेक्शन जाँचें और फिर से कोशिश करें।</value>
+  <data name="Loading" xml:space="preserve">
+    <value>लोड हो रहा है</value>
   </data>
   <data name="AuditLogTitle" xml:space="preserve">
     <value>गतिविधि लॉग</value>

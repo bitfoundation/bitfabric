@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Diagnostics;
 using Bit.Fabric.Server.Api.Features.Evaluation;
 using Bit.Fabric.Tests.Features.Chatbot;
@@ -68,6 +69,41 @@ public class SiteContentTests
         Assert.IsGreaterThan(1, site.Requests, "The control: the site wasn't asked again.");
 
         Assert.IsNull(await siteContent.Page(address, "/never-read", cancellationToken), "A page never read has no copy.");
+    }
+
+    [TestMethod]
+    public async Task AVersionsReleaseNotes_Should_BeRead_AndNothingButAPageOfTheSiteAskedFor()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+        var asked = new ConcurrentQueue<Uri>();
+
+        await using var server = new LandingTestServer();
+        await server.Build(configureTestAppServices: services => services.AddHttpClient(SiteContent.HttpClientName).AddHttpMessageHandler(() => new AskedFor(asked))).Start(cancellationToken);
+
+        var siteContent = server.AppServer.ApiApp.Services.GetRequiredService<SiteContent>();
+
+        Assert.Contains("What's new in bit Fabric 11.0.0-pre-26", await siteContent.Page(server.Address, "/releases/11.0.0-pre-26", cancellationToken) ?? "", "The assistant reads what a version brought.");
+        Assert.AreSequenceEqual(new[] { new Uri(server.Address, "/releases/11.0.0-pre-26.txt") }, asked.ToArray());
+
+        foreach (var address in new[] { "/../features", "/releases/../features", "/releases/11.0.0/..", "/.env", "/releases/11..0", "https://example.com/", "/features?x=1", "/features#x", "/%2e%2e/features", "/\\example.com" })
+        {
+            Assert.IsNull(await siteContent.Page(server.Address, address, cancellationToken), address);
+        }
+
+        Assert.HasCount(1, asked, "None of them was asked for.");
+
+        Assert.IsNull(await siteContent.Page(server.Address, "//example.com/", cancellationToken));
+        Assert.AreEqual(new Uri(server.Address, "/example.com.txt"), asked.Last(), "Two slashes name no other host.");
+    }
+
+    /// <summary>Keeps each address it passes on.</summary>
+    private sealed class AskedFor(ConcurrentQueue<Uri> addresses) : DelegatingHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            addresses.Enqueue(request.RequestUri!);
+            return base.SendAsync(request, cancellationToken);
+        }
     }
 
     private sealed class NeverAnswers : HttpMessageHandler

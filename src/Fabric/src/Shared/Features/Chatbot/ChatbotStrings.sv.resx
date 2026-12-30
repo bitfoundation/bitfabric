@@ -406,4 +406,13 @@
   <data name="AiChatToolReadingDocs" xml:space="preserve">
     <value>Läsning av dokumentationen</value>
   </data>
+  <data name="AiChatMessageTooLong" xml:space="preserve">
+    <value>Ett meddelande kan ha högst {0:N0} tecken. Korta ner det eller skicka det i delar.</value>
+  </data>
+  <data name="AiChatVoiceNotSetUp" xml:space="preserve">
+    <value>Rösten är inte konfigurerad än. Den fungerar när dess AI-nyckel har lagts till.</value>
+  </data>
+  <data name="AiChatReadAloudFailed" xml:space="preserve">
+    <value>Svaret kunde inte läsas upp.</value>
+  </data>
 </root>

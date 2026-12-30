@@ -8,12 +8,15 @@ public static class TimeProviderExtensions
     /// </summary>
     public static TimeProvider Instance { get; set; } = TimeProvider.System;
 
+    /// <summary>How far the server's clock is ahead of this device's, learned by AuthManager from each new token.</summary>
+    public static TimeSpan ServerTimeDifference { get; set; }
+
     extension(TimeProvider timeProvider)
     {
         /// <summary>
         /// <inheritdoc cref="TimeProvider.GetUtcNow"/>
         /// </summary>
         /// <returns></returns>
-        public static DateTimeOffset GetUtcNow() => Instance.GetUtcNow();
+        public static DateTimeOffset GetUtcNow() => Instance.GetUtcNow() + ServerTimeDifference;
     }
 }

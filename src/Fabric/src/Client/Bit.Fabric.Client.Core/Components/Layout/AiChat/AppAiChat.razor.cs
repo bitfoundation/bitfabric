@@ -355,11 +355,20 @@ public partial class AppAiChat : IAppAiChat
 
         using MultipartFormDataContent form = new() { { audio, "file", "recording" } };
 
-        using var response = await httpClient.PostAsync("api/v1/Chatbot/TranscribeSpeech", form, cancellationToken);
+        try
+        {
+            using var response = await httpClient.PostAsync("api/v1/Chatbot/TranscribeSpeech", form, cancellationToken);
 
-        var transcription = await response.Content.ReadFromJsonAsync(JsonSerializerOptions.GetTypeInfo<TranscribeSpeechResponseDto>(), cancellationToken);
+            var transcription = await response.Content.ReadFromJsonAsync(JsonSerializerOptions.GetTypeInfo<TranscribeSpeechResponseDto>(), cancellationToken);
 
-        return transcription?.Text;
+            return transcription?.Text;
+        }
+        catch (KnownException exp)
+        {
+            // The composer would only name the step that failed
+            ExceptionHandler.Handle(exp);
+            return null;
+        }
     }
 
     /// <summary>
@@ -374,16 +383,25 @@ public partial class AppAiChat : IAppAiChat
 
         if (await IsAllowedForSpeech(FeatureSwitches.AiChatReadAloud) is false) return null;
 
-        using var response = await httpClient.PostAsJsonAsync("api/v1/Chatbot/SynthesizeSpeech",
-                                                              new SynthesizeSpeechRequestDto { Text = answer, Signature = signature },
-                                                              JsonSerializerOptions.GetTypeInfo<SynthesizeSpeechRequestDto>(),
-                                                              cancellationToken);
+        try
+        {
+            using var response = await httpClient.PostAsJsonAsync("api/v1/Chatbot/SynthesizeSpeech",
+                                                                  new SynthesizeSpeechRequestDto { Text = answer, Signature = signature },
+                                                                  JsonSerializerOptions.GetTypeInfo<SynthesizeSpeechRequestDto>(),
+                                                                  cancellationToken);
 
-        // Nothing but a code block or a picture leaves no words once the server has stripped the markdown
-        if (response.StatusCode is HttpStatusCode.NoContent) return null;
+            // Nothing but a code block or a picture leaves no words once the server has stripped the markdown
+            if (response.StatusCode is HttpStatusCode.NoContent) return null;
 
-        return BitAiSpeechAudio.FromBytes(await response.Content.ReadAsByteArrayAsync(cancellationToken),
-                                          response.Content.Headers.ContentType?.MediaType ?? "audio/mpeg");
+            return BitAiSpeechAudio.FromBytes(await response.Content.ReadAsByteArrayAsync(cancellationToken),
+                                              response.Content.Headers.ContentType?.MediaType ?? "audio/mpeg");
+        }
+        catch (KnownException exp)
+        {
+            // Thrown on, so the answer is marked as unread and the next ones aren't tried
+            ExceptionHandler.Handle(exp);
+            throw;
+        }
     }
 
     /// <summary>Whether the switch lets the user in, asking a visitor to sign in where it is for signed-in users.</summary>

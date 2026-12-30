@@ -12,7 +12,7 @@
 @attribute [AppResponseCache(SharedMaxAge = 3600 * 24 * 7, MaxAge = 60 * 5)]
 @inherits AppPageBase
 
-@* The pages of the store's menu that are still to come (MainLayout.razor, "Coming soon"). As one of them gets a page of its
+@* The pages of the store's menu that are still to come (AppMainMenu.razor, "Coming soon"). As one of them gets a page of its
    own, take its two routes off this page. *@
 <AppPageData Title="@title" SubTitle="@Localizer[nameof(AppStrings.ComingSoonOnItsWay), title ?? string.Empty]" />
 

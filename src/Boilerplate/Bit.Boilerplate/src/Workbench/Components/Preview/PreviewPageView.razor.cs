@@ -13,6 +13,7 @@ public partial class PreviewPageView
     private bool isReady;
 
     [AutoInject] private BlexManager blexManager = default!;
+    [AutoInject] private PubSubService pubSubService = default!;
 
     [Parameter] public WorkbenchPageInfo Page { get; set; } = default!;
 
@@ -49,6 +50,12 @@ public partial class PreviewPageView
             }
 
             routeData = new(Page.ComponentType, routeValues);
+
+            // A page of the app gives the header its own title (See AppPageData), a design gets the catalog's.
+            if (Page.AppPageType is null)
+            {
+                pubSubService.Publish(ClientAppMessages.PAGE_DATA_CHANGED, ((string?)Localizer[Page.TitleKey], (string?)null, false), keepLatest: true);
+            }
         }
     }
 

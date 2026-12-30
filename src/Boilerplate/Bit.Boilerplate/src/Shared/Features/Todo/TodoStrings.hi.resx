@@ -142,6 +142,9 @@
   <data name="DeleteTodoItem" xml:space="preserve">
     <value>कार्य आइटम हटाएं</value>
   </data>
+  <data name="SortBy" xml:space="preserve">
+    <value>इसके अनुसार क्रमबद्ध करें</value>
+  </data>
   <data name="SortAscending" xml:space="preserve">
     <value>आरोही क्रम में क्रमबद्ध करें</value>
   </data>

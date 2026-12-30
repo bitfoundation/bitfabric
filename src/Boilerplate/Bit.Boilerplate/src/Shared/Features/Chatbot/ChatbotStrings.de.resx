@@ -436,4 +436,13 @@
   <data name="AssistantCouldNotAnswer" xml:space="preserve">
     <value>{0} konnte nicht antworten. Versuchen Sie es erneut.</value>
   </data>
+  <data name="AiChatMessageTooLong" xml:space="preserve">
+    <value>Eine Nachricht kann höchstens {0:N0} Zeichen haben. Kürzen Sie sie oder senden Sie sie in Teilen.</value>
+  </data>
+  <data name="AiChatVoiceNotSetUp" xml:space="preserve">
+    <value>Die Sprachfunktionen sind noch nicht eingerichtet. Sie funktionieren, sobald ihr KI-Schlüssel hinterlegt ist.</value>
+  </data>
+  <data name="AiChatReadAloudFailed" xml:space="preserve">
+    <value>Die Antwort konnte nicht vorgelesen werden.</value>
+  </data>
 </root>
