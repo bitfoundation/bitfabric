@@ -63,7 +63,7 @@ public static class SemanticSearchTourFacts
             ]),
             .. SemanticSearchFacts.LocalEndpoint,
             new GuideCode(SemanticSearchFacts.HuggingFaceSettings),
-            new GuideText("A published server must name a real one: `http://localhost:7000` answers nothing there. For production, use a more accurate model: an Open Router key in `AI:OpenAI:EmbeddingApiKey` is all the shipped `google/gemini-embedding-2` needs. Any other OpenAI-compatible provider works too, with its endpoint and model beside its key. Or point `AI:HuggingFace:EmbeddingEndpoint` at a hosted model, such as `https://api-inference.huggingface.co/models/...`, with its `EmbeddingApiKey`."),
+            new GuideText("A published server must name a real one: `http://localhost:7400` answers nothing there. For production, use a more accurate model: an Open Router key in `AI:OpenAI:EmbeddingApiKey` is all the shipped `google/gemini-embedding-2` needs. Any other OpenAI-compatible provider works too, with its endpoint and model beside its key. Or point `AI:HuggingFace:EmbeddingEndpoint` at a hosted model, such as `https://api-inference.huggingface.co/models/...`, with its `EmbeddingApiKey`."),
             new GuideCode(SemanticSearchFacts.OpenAiSettings),
             new GuideCallout(false, "Is it answering?", "The `aiEmbedding` health check embeds the word \"ping\" with the app's own generator, whichever it is, and reports its vector's `Dimensions`, the number the next stop needs. It runs with the app's other health checks (the Logging, OpenTelemetry and health checks board, `/boards/logging-telemetry-health`). The dev MCP server's (`/dev-mcp`) `GetDeploymentInfo` tool shows which embedding settings are set, and whether `IsEmbeddingEnabled` is on.")
         ],
@@ -147,14 +147,16 @@ public static class SemanticSearchTourFacts
         ]));
 
     public static readonly GuideStop Search = new("search", "SearchProducts()", BitIconName.SearchData, "SearchProducts(): closest in meaning first",
-        "The query becomes a vector too, and the database keeps the products close to it, closest first.",
+        "The query becomes a vector too: the database keeps the products it names and the ones close to it, closest first.",
         [
             new GuideText("A search turns the user's words into a vector with the same generator, then lets the database compare it with every product's:"),
             new GuideCode(SemanticSearchFacts.SearchQuery),
             new GuideList(
-                $"Only products closer than `DISTANCE_THRESHOLD`, `{SemanticSearchFacts.DistanceThreshold}`, come back, ordered by distance: the closest match first.",
+                "A number finds the product it belongs to, and products whose name holds what was typed come first: a number and half a word have no meaning to be close to.",
+                $"The rest are the products closer than `DISTANCE_THRESHOLD`, `{SemanticSearchFacts.DistanceThreshold}`, ordered by distance: the closest match first.",
+                "With `clearlyCloserOnly`, for a list that somebody reads to its end, they are also closer than the average product by `AVERAGE_MARGIN`: anything typed is a bit close to every product.",
                 SemanticSearchFacts.DistanceFunction,
-                "The threshold is one number for every model, while each model spreads its distances differently: after changing models, try a few real searches and tune `DISTANCE_THRESHOLD`.",
+                "The threshold is one number for every model, while each model spreads its distances differently: after changing models, try a few real searches and tune `DISTANCE_THRESHOLD` and `AVERAGE_MARGIN`.",
                 "It returns an `IQueryable`: the caller adds its filters and paging, and all of it runs as one query.",
                 "In Development with the flag off, it matches the words with each product's name and category, and the products that hold most of them come first."),
             .. SemanticSearchFacts.SearchCallers
@@ -169,7 +171,7 @@ public static class SemanticSearchTourFacts
     public static readonly GuideStop TryIt = new("try", "Try it", BitIconName.ProcessingRun, "Try it: from the switch to the first match",
         "Seeded products have no vectors; a product saved through the api has one.",
         [
-            new GuideCallout(true, "Seeded products have no embeddings", "The products the project seeds go into the database through `HasData`, EF Core's seed data, never through `Embed`, so they have no vector and a vector search never finds them. Only products created or updated through the api get one."),
+            new GuideCallout(true, "Seeded products have no embeddings", "The products the project seeds go into the database through `HasData`, EF Core's seed data, never through `Embed`, so they have no vector and only their names and numbers find them. Only products created or updated through the api get one."),
             new GuideText("To see it work end to end, each step and why:"),
             new GuideList(
                 SemanticSearchFacts.StartEndpointStep,
@@ -182,7 +184,7 @@ public static class SemanticSearchTourFacts
         ],
         new("seeded", "Everything is on and the generator answers, but a search for the Reading floor lamp in other words finds nothing. Why?",
         [
-            new("seeded", "It's seeded: it has no vector until it's saved through the api", true, "HasData never calls Embed, and a product with no vector is never close to anything."),
+            new("seeded", "It's seeded: it has no vector until it's saved through the api", true, "HasData never calls Embed, and a product with no vector is never close to anything: only its name or its number finds it."),
             new("threshold", "The threshold is too strict: raise it", false, "No distance helps a product with no vector."),
             new("migration", "The migration didn't run", false, "Then the search would fail on a missing column, not find nothing.")
         ]));

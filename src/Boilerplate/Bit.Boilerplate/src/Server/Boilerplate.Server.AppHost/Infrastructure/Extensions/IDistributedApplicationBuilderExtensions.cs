@@ -1,4 +1,7 @@
 //+:cnd:noEmit
+//#if (signalR == true || database == "PostgreSQL" || database == "SqlServer")
+using System.Runtime.InteropServices;
+//#endif
 //#if (filesStorage == "AzureBlobStorage")
 using Aspire.Hosting.Azure;
 //#endif
@@ -226,7 +229,7 @@ public static class IDistributedApplicationBuilderExtensions
         //#if (signalR == true || database == "PostgreSQL" || database == "SqlServer")
         public IResourceBuilder<ContainerResource> AddTextEmbeddingsInference()
         {
-            return builder.AddContainer("embedding", "ghcr.io/huggingface/text-embeddings-inference", "cpu-1.10")
+            return builder.AddContainer("embedding", "ghcr.io/huggingface/text-embeddings-inference", RuntimeInformation.OSArchitecture is Architecture.Arm64 ? "cpu-arm64-1.10" : "cpu-1.10")
                 .WithArgs("--model-id", "Alibaba-NLP/gte-multilingual-base")
                 .WithVolume("tei-data", "/data")
                 .WithHttpEndpoint(targetPort: 80)

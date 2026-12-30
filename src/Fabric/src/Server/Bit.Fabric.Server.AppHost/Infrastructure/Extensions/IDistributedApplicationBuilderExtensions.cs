@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using Bit.Fabric.Server.AppHost.Infrastructure.Services;
 
 namespace Aspire.Hosting;
@@ -127,7 +128,7 @@ public static class IDistributedApplicationBuilderExtensions
 
         public IResourceBuilder<ContainerResource> AddTextEmbeddingsInference()
         {
-            return builder.AddContainer("embedding", "ghcr.io/huggingface/text-embeddings-inference", "cpu-1.10")
+            return builder.AddContainer("embedding", "ghcr.io/huggingface/text-embeddings-inference", RuntimeInformation.OSArchitecture is Architecture.Arm64 ? "cpu-arm64-1.10" : "cpu-1.10")
                 .WithArgs("--model-id", "Alibaba-NLP/gte-multilingual-base")
                 .WithVolume("tei-data", "/data")
                 .WithHttpEndpoint(targetPort: 80)

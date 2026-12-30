@@ -55,13 +55,14 @@ public static class SemanticSearchFacts
         /// </summary>
         public partial class ProductEmbeddingService
         {
-            // Each model spreads its distances differently: this suits the two models the settings name.
+            // Each model spreads its distances differently: these suit the two models the settings name.
             private const float DISTANCE_THRESHOLD = 0.45f;
+            private const float AVERAGE_MARGIN = 0.03f;
 
             [AutoInject] private IHostEnvironment env = default!;
             [AutoInject] private AppDbContext dbContext = default!;
             [AutoInject] private IEmbeddingGenerator<string, Embedding<float>> embeddingGenerator = default!;
-        """, [5, 7, 16]);
+        """, [5, 7, 17]);
 
     public static readonly GuideExcerpt EmbeddingSample = new("Embeddings, for illustration", """
         "laptop computer" → [0.23, -0.45, 0.78, ..., 0.12]  (768 dimensions)
@@ -147,11 +148,11 @@ public static class SemanticSearchFacts
     /// <summary>Where the Hugging Face endpoint runs on a developer's machine: the app host's embedding resource.</summary>
     public static readonly GuidePart[] LocalEndpoint =
     [
-        new GuideText("Out of the box `AI:OpenAI:EmbeddingApiKey` is empty and the Hugging Face endpoint is set, so the Hugging Face generator is the one you get. In development the AppHost runs that endpoint as its `embedding` resource, a Text Embeddings Inference container (Hugging Face's server for embedding models) with `Alibaba-NLP/gte-multilingual-base`, and points the server at it, replacing the shipped `http://localhost:7000` with the container's own address:"),
+        new GuideText("Out of the box `AI:OpenAI:EmbeddingApiKey` is empty and the Hugging Face endpoint is set, so the Hugging Face generator is the one you get. In development the AppHost runs that endpoint as its `embedding` resource, a Text Embeddings Inference container (Hugging Face's server for embedding models) with `Alibaba-NLP/gte-multilingual-base`, and points the server at it, replacing the shipped `http://localhost:7400` with the container's own address:"),
         new GuideCode(new(AppHostExtensionsFile, """
             public IResourceBuilder<ContainerResource> AddTextEmbeddingsInference()
             {
-                return builder.AddContainer("embedding", "ghcr.io/huggingface/text-embeddings-inference", "cpu-1.10")
+                return builder.AddContainer("embedding", "ghcr.io/huggingface/text-embeddings-inference", RuntimeInformation.OSArchitecture is Architecture.Arm64 ? "cpu-arm64-1.10" : "cpu-1.10")
                     .WithArgs("--model-id", "Alibaba-NLP/gte-multilingual-base")
                     .WithVolume("tei-data", "/data")
                     .WithHttpEndpoint(targetPort: 80)
@@ -172,7 +173,7 @@ public static class SemanticSearchFacts
     public static readonly GuideExcerpt HuggingFaceSettings = new(AppSettingsFile, """
         "HuggingFace": {
             "EmbeddingApiKey": null,
-            "EmbeddingEndpoint": "http://localhost:7000"
+            "EmbeddingEndpoint": "http://localhost:7400"
         }
         """, [3]);
 
@@ -184,15 +185,15 @@ public static class SemanticSearchFacts
     /// <summary>Where the Hugging Face endpoint runs on a developer's machine: a container started by hand.</summary>
     public static readonly GuidePart[] LocalEndpoint =
     [
-        new GuideText("Out of the box `AI:OpenAI:EmbeddingApiKey` is empty and the Hugging Face endpoint is set, so the Hugging Face generator is the one you get. The shipped endpoint, `http://localhost:7000`, is the Text Embeddings Inference container (Hugging Face's server for embedding models) that the comment beside it runs, with `Alibaba-NLP/gte-multilingual-base`:"),
+        new GuideText("Out of the box `AI:OpenAI:EmbeddingApiKey` is empty and the Hugging Face endpoint is set, so the Hugging Face generator is the one you get. The shipped endpoint, `http://localhost:7400`, is the Text Embeddings Inference container (Hugging Face's server for embedding models) that the comment beside it runs, with `Alibaba-NLP/gte-multilingual-base`:"),
         new GuideCallout(true, "Nothing listens until you start it", "Run the command in the comment once; until that container answers, every call to the generator fails.")
     ];
 
     public static readonly GuideExcerpt HuggingFaceSettings = new(AppSettingsFile, """
         "HuggingFace": {
             "EmbeddingApiKey": null,
-            "EmbeddingModel_Comment": "Run locally using `docker run -d --restart unless-stopped --name tei-embedding -p 7000:80 -v tei_data:/data ghcr.io/huggingface/text-embeddings-inference:cpu-1.10 --model-id Alibaba-NLP/gte-multilingual-base`",
-            "EmbeddingEndpoint": "http://localhost:7000"
+            "EmbeddingModel_Comment": "Run locally using `docker run -d --restart unless-stopped --name tei-embedding -p 7400:80 -v tei_data:/data ghcr.io/huggingface/text-embeddings-inference:cpu-1.10 --model-id Alibaba-NLP/gte-multilingual-base`, or with the image's cpu-arm64-1.10 on an ARM computer, such as a Mac",
+            "EmbeddingEndpoint": "http://localhost:7400"
         }
         """, [3, 4]);
 
@@ -221,7 +222,7 @@ public static class SemanticSearchFacts
         """, []);
 
     public static readonly GuideExcerpt SearchQuery = new(ServiceFile, """
-        public async Task<IQueryable<Product>> SearchProducts(string searchQuery, CancellationToken cancellationToken)
+        public async Task<IQueryable<Product>> SearchProducts(string searchQuery, CancellationToken cancellationToken, bool clearlyCloserOnly = false)
         {
             if (AppDbContext.IsEmbeddingEnabled is false && env.IsDevelopment())
             {
@@ -237,13 +238,21 @@ public static class SemanticSearchFacts
                 throw new InvalidOperationException($"Searching products needs {nameof(AppDbContext)}.{nameof(AppDbContext.IsEmbeddingEnabled)} set to true, and a migration for the column it adds. (See specs/search.md)");
 
             // It would be a good idea to try finding products using full-text search first, and if not enough results are found, then use the vector-based search.
-            // Note that test products data that have been seeded do not have embeddings, so searching for them will not return any results.
+            // Note that test products data that have been seeded do not have embeddings, so only their names and numbers find them.
+
+            var text = searchQuery.ToSearchText();
+            if (int.TryParse(text, out var shortId)) // A number has no meaning to be close to.
+                return dbContext.Products.Where(p => p.ShortId == shortId || p.SearchText.Contains(text)).OrderByDescending(p => p.ShortId == shortId).ThenBy(p => p.Name);
 
             var embeddedSearchQuery = await embeddingGenerator.GenerateAsync(searchQuery, cancellationToken: cancellationToken);
 
             var value = new Pgvector.Vector(embeddedSearchQuery.Vector);
             return dbContext.Products
-                .Where(p => p.Embedding!.CosineDistance(value!) < DISTANCE_THRESHOLD).OrderBy(p => p.Embedding!.CosineDistance(value!));
+                .Where(p => p.SearchText.Contains(text)
+                    || (p.Embedding!.CosineDistance(value) < DISTANCE_THRESHOLD
+                        && (clearlyCloserOnly == false || p.Embedding!.CosineDistance(value) < dbContext.Products.Average(other => other.Embedding!.CosineDistance(value)) - AVERAGE_MARGIN)))
+                .OrderByDescending(p => p.SearchText.Contains(text)) // Half a word has no meaning to be close to.
+                .ThenBy(p => p.Embedding!.CosineDistance(value));
         }
         """, [3, 4, 9, 11, 13]);
 
@@ -323,7 +332,7 @@ public static class SemanticSearchFacts
         """, []);
 
     public static readonly GuideExcerpt SearchQuery = new(ServiceFile, """
-        public async Task<IQueryable<Product>> SearchProducts(string searchQuery, CancellationToken cancellationToken)
+        public async Task<IQueryable<Product>> SearchProducts(string searchQuery, CancellationToken cancellationToken, bool clearlyCloserOnly = false)
         {
             if (AppDbContext.IsEmbeddingEnabled is false && env.IsDevelopment())
             {
@@ -339,13 +348,21 @@ public static class SemanticSearchFacts
                 throw new InvalidOperationException($"Searching products needs {nameof(AppDbContext)}.{nameof(AppDbContext.IsEmbeddingEnabled)} set to true, and a migration for the column it adds. (See specs/search.md)");
 
             // It would be a good idea to try finding products using full-text search first, and if not enough results are found, then use the vector-based search.
-            // Note that test products data that have been seeded do not have embeddings, so searching for them will not return any results.
+            // Note that test products data that have been seeded do not have embeddings, so only their names and numbers find them.
+
+            var text = searchQuery.ToSearchText();
+            if (int.TryParse(text, out var shortId)) // A number has no meaning to be close to.
+                return dbContext.Products.Where(p => p.ShortId == shortId || p.SearchText.Contains(text)).OrderByDescending(p => p.ShortId == shortId).ThenBy(p => p.Name);
 
             var embeddedSearchQuery = await embeddingGenerator.GenerateAsync(searchQuery, cancellationToken: cancellationToken);
 
             var value = new Microsoft.Data.SqlTypes.SqlVector<float>(embeddedSearchQuery.Vector);
             return dbContext.Products
-                .Where(p => p.Embedding.HasValue && EF.Functions.VectorDistance("cosine", p.Embedding.Value, value) < DISTANCE_THRESHOLD).OrderBy(p => EF.Functions.VectorDistance("cosine", p.Embedding!.Value, value!));
+                .Where(p => p.SearchText.Contains(text)
+                    || (p.Embedding.HasValue && EF.Functions.VectorDistance("cosine", p.Embedding.Value, value) < DISTANCE_THRESHOLD
+                        && (clearlyCloserOnly == false || EF.Functions.VectorDistance("cosine", p.Embedding.Value, value) < dbContext.Products.Where(other => other.Embedding.HasValue).Average(other => EF.Functions.VectorDistance("cosine", other.Embedding!.Value, value)) - AVERAGE_MARGIN)))
+                .OrderByDescending(p => p.SearchText.Contains(text)) // Half a word has no meaning to be close to.
+                .ThenBy(p => EF.Functions.VectorDistance("cosine", p.Embedding!.Value, value));
         }
         """, [3, 4, 9, 11, 13]);
 
@@ -531,7 +548,7 @@ public static class SemanticSearchFacts
             [HttpGet("{searchQuery}")]
             public async Task<PagedResponse<ProductDto>> SearchProducts(string searchQuery, ODataQueryOptions<ProductDto> odataQuery, CancellationToken cancellationToken)
             {
-                return await (await productEmbeddingService.SearchProducts(searchQuery, cancellationToken)).Project()
+                return await (await productEmbeddingService.SearchProducts(searchQuery, cancellationToken, clearlyCloserOnly: true)).Project()
                     .ToPagedResponse(odataQuery, cancellationToken, ignoreQueryOptions: AllowedQueryOptions.OrderBy);
             }
             """, [4, 5])),

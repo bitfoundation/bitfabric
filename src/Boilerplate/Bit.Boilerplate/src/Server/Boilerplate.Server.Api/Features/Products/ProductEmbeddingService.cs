@@ -16,14 +16,19 @@ namespace Boilerplate.Server.Api.Features.Products;
 /// </summary>
 public partial class ProductEmbeddingService
 {
-    // Each model spreads its distances differently: this suits the two models the settings name.
+    // Each model spreads its distances differently: these suit the two models the settings name.
     private const float DISTANCE_THRESHOLD = 0.45f;
+    private const float AVERAGE_MARGIN = 0.03f;
 
     [AutoInject] private IHostEnvironment env = default!;
     [AutoInject] private AppDbContext dbContext = default!;
     [AutoInject] private IEmbeddingGenerator<string, Embedding<float>> embeddingGenerator = default!;
 
-    public async Task<IQueryable<Product>> SearchProducts(string searchQuery, CancellationToken cancellationToken)
+    /// <param name="clearlyCloserOnly">
+    /// For a list that somebody reads to its end: only the products clearly closer than the average one, as anything typed is a bit close to every product.
+    /// The assistant narrows the products by price afterwards and picks among them, so it takes more.
+    /// </param>
+    public async Task<IQueryable<Product>> SearchProducts(string searchQuery, CancellationToken cancellationToken, bool clearlyCloserOnly = false)
     {
         if (AppDbContext.IsEmbeddingEnabled is false && env.IsDevelopment())
         {
@@ -39,7 +44,11 @@ public partial class ProductEmbeddingService
             throw new InvalidOperationException($"Searching products needs {nameof(AppDbContext)}.{nameof(AppDbContext.IsEmbeddingEnabled)} set to true, and a migration for the column it adds. (See specs/search.md)");
 
         // It would be a good idea to try finding products using full-text search first, and if not enough results are found, then use the vector-based search.
-        // Note that test products data that have been seeded do not have embeddings, so searching for them will not return any results.
+        // Note that test products data that have been seeded do not have embeddings, so only their names and numbers find them.
+
+        var text = searchQuery.ToSearchText();
+        if (int.TryParse(text, out var shortId)) // A number has no meaning to be close to.
+            return dbContext.Products.Where(p => p.ShortId == shortId || p.SearchText.Contains(text)).OrderByDescending(p => p.ShortId == shortId).ThenBy(p => p.Name);
 
         var embeddedSearchQuery = await embeddingGenerator.GenerateAsync(searchQuery, cancellationToken: cancellationToken);
 
@@ -56,12 +65,20 @@ public partial class ProductEmbeddingService
         //#endif
         return dbContext.Products
         //#if (database == "PostgreSQL")
-            .Where(p => p.Embedding!.CosineDistance(value!) < DISTANCE_THRESHOLD).OrderBy(p => p.Embedding!.CosineDistance(value!));
+            .Where(p => p.SearchText.Contains(text)
+                || (p.Embedding!.CosineDistance(value) < DISTANCE_THRESHOLD
+                    && (clearlyCloserOnly == false || p.Embedding!.CosineDistance(value) < dbContext.Products.Average(other => other.Embedding!.CosineDistance(value)) - AVERAGE_MARGIN)))
+            .OrderByDescending(p => p.SearchText.Contains(text)) // Half a word has no meaning to be close to.
+            .ThenBy(p => p.Embedding!.CosineDistance(value));
         //#elif (database == "SqlServer")
         //#if (IsInsideProjectTemplate == true)
         /*
         //#endif
-            .Where(p => p.Embedding.HasValue && EF.Functions.VectorDistance("cosine", p.Embedding.Value, value) < DISTANCE_THRESHOLD).OrderBy(p => EF.Functions.VectorDistance("cosine", p.Embedding!.Value, value!));
+            .Where(p => p.SearchText.Contains(text)
+                || (p.Embedding.HasValue && EF.Functions.VectorDistance("cosine", p.Embedding.Value, value) < DISTANCE_THRESHOLD
+                    && (clearlyCloserOnly == false || EF.Functions.VectorDistance("cosine", p.Embedding.Value, value) < dbContext.Products.Where(other => other.Embedding.HasValue).Average(other => EF.Functions.VectorDistance("cosine", other.Embedding!.Value, value)) - AVERAGE_MARGIN)))
+            .OrderByDescending(p => p.SearchText.Contains(text)) // Half a word has no meaning to be close to.
+            .ThenBy(p => EF.Functions.VectorDistance("cosine", p.Embedding!.Value, value));
         //#if (IsInsideProjectTemplate == true)
         */
         //#endif

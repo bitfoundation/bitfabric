@@ -40,7 +40,7 @@ public partial class ProductController : AppControllerBase, IProductController
 
     //#if (database == "PostgreSQL" || database == "SqlServer")
     /// <summary>
-    /// Finds the products closest in meaning to <paramref name="searchQuery"/>, most relevant first. <c>$orderby</c> is ignored,
+    /// Finds the products whose name or number <paramref name="searchQuery"/> is, then the ones closest to it in meaning. <c>$orderby</c> is ignored,
     /// as ordering would disrupt the embedding service's relevance order.
     /// </summary>
     //#endif
@@ -48,7 +48,7 @@ public partial class ProductController : AppControllerBase, IProductController
     public async Task<PagedResponse<ProductDto>> SearchProducts(string searchQuery, ODataQueryOptions<ProductDto> odataQuery, CancellationToken cancellationToken)
     {
         //#if (database == "PostgreSQL" || database == "SqlServer")
-        return await (await productEmbeddingService.SearchProducts(searchQuery, cancellationToken)).Project()
+        return await (await productEmbeddingService.SearchProducts(searchQuery, cancellationToken, clearlyCloserOnly: true)).Project()
             .ToPagedResponse(odataQuery, cancellationToken, ignoreQueryOptions: AllowedQueryOptions.OrderBy /* Ordering can disrupt the results of the embedding service. */);
         //#else
         //#if (IsInsideProjectTemplate == true)
