@@ -30,7 +30,8 @@ $glass-scope: '[data-design-system="glass"]';
         --glass-lens-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.7), inset 0 1px 1px rgb(255 255 255 / 0.8), 0 4px 12px rgb(0 0 0 / 0.12);
     }
     @else {
-        --glass-sm-background: rgb(153 153 153 / 0.17);
+        // Darker than the kit's #999999 at 17%, so a white icon reads over a white picture.
+        --glass-sm-background: rgb(46 46 46 / 0.6);
         --glass-sm-saturate: 100%;
         --glass-sm-shadow: 0 8px 15px rgb(0 0 0 / 0.04), 0 0 0 0.5px rgb(255 255 255 / 0.25), inset 0 1px 0.5px -0.5px rgb(255 255 255 / 0.3), inset 0 -1px 0.5px -0.5px rgb(255 255 255 / 0.2);
         --glass-md-background: rgb(46 46 46 / 0.56);
@@ -101,6 +102,8 @@ $glass-surfaces: '#{$glass-sm}, #{$glass-md}, #{$glass-lg}';
 }
 
 @mixin glass-opaque {
+    --glass-edge-blur: none;
+
     :is(#{$glass-surfaces}) {
         -webkit-backdrop-filter: none;
         backdrop-filter: none;

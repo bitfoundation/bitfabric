@@ -16,6 +16,23 @@ public class GlassUITests : ShowcaseUITest
 
     private const string HeightAndColors = "button => { const style = getComputedStyle(button); return `${Math.round(button.getBoundingClientRect().height)} | ${style.backgroundColor} | ${style.color}`; }";
 
+    /// <summary>How far a color stands from the nearest surface it is drawn on, 3 being the least for what isn't text.</summary>
+    private const string ContrastWithItsSurface = """
+        (element, color) => {
+            const context = new OffscreenCanvas(1, 1).getContext('2d'), root = getComputedStyle(document.documentElement);
+            const luminance = (...colors) => {
+                for (const layer of colors) { context.fillStyle = layer; context.fillRect(0, 0, 1, 1); }
+                const [r, g, b] = [...context.getImageData(0, 0, 1, 1).data].map(value => (value /= 255) <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+                return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            };
+            const drawn = color.startsWith('--') ? root.getPropertyValue(color) : getComputedStyle(element)[color];
+            return Math.min(...['--glass-bg', '--glass-bg-2'].map(surface => {
+                const [low, high] = [luminance(root.getPropertyValue(surface)), luminance(root.getPropertyValue(surface), drawn)].sort((a, b) => a - b);
+                return (high + 0.05) / (low + 0.05);
+            }));
+        }
+        """;
+
     private ILocator StateOf(string component, string state) => Page.Locator(".component")
         .Filter(new() { Has = Page.GetByRole(AriaRole.Heading, new() { Name = component, Level = 3, Exact = true }) })
         .Locator(".state").Filter(new() { Has = Page.GetByText(state, new() { Exact = true }) });
@@ -90,6 +107,21 @@ public class GlassUITests : ShowcaseUITest
                         await knob.EvaluateAsync<string>("knob => { const box = knob.getBoundingClientRect(); return `${Math.round(box.width)} | ${Math.round(box.height)} | ${parseFloat(getComputedStyle(knob).borderTopLeftRadius) >= box.height / 2 ? 'capsule' : 'square'}`; }"));
     }
 
+    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
+    public async Task AnEmptyFieldOrControlAndTheFocusRing_Should_StandOutFromThePage(WorkbenchSurface surface)
+    {
+        foreach (var theme in new[] { "light", "dark" })
+        {
+            await OpenTheThemePage("inputs", theme);
+
+            foreach (var (selector, color) in new[] { (".glass-field", "borderTopColor"), (".glass-checkbox:not(.glass-checkbox-on, .glass-checkbox-mixed) .glass-checkbox-box", "borderTopColor"), ("html", "--bit-clr-pri-focus") })
+            {
+                var contrast = await Page.Locator(selector).First.EvaluateAsync<double>(ContrastWithItsSurface, color);
+                Assert.IsGreaterThanOrEqualTo(3, contrast, $"{selector} in {theme}");
+            }
+        }
+    }
+
     [TestMethod, Surfaces(WorkbenchSurface.PhoneWithoutAgent)]
     public async Task ReduceTransparency_Should_MakeTheGlassOpaque(WorkbenchSurface surface)
     {
@@ -99,6 +131,7 @@ public class GlassUITests : ShowcaseUITest
         await Page.EvaluateAsync("() => document.documentElement.setAttribute('data-reduce-transparency', '')");
 
         Assert.AreEqual("rgb(255, 255, 255) | none", await Page.Locator(".app-bottom-bar .glass-tab-bar").EvaluateAsync<string>(Material));
+        Assert.AreEqual("none", await Page.Locator(".app-bottom-bar").EvaluateAsync<string>("bar => getComputedStyle(bar, '::before').backdropFilter"), "The page isn't blurred above the bar either.");
 
         // And what the Workbench's own switch for it draws.
         await OpenTheThemePage("buttons", "light", query: "&transparency=reduce");
