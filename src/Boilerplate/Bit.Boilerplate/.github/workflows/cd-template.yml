@@ -234,7 +234,7 @@ jobs:
             aspire-output/docker-compose.yaml
             aspire-output/.env
           include-hidden-files: true # Required for .env, the list of values the deploy job has to supply
-          retention-days: 1
+          retention-days: 30 # "Re-run failed jobs" deploys again without building
 
       # In a public repository, also find each pushed image's digest, attest it with actions/attest-build-provenance, and push the attestation to GHCR.
 
@@ -514,24 +514,33 @@ jobs:
 
           # The environment's own AppCertificate, and the retired one it replaced while that one still validates tokens
           # (See AppCertificate.md), in the folder the api mounts. Each secret is a .crt and its .key in one PEM, which openssl
-          # splits, failing the step on one it can't read. The files are replaced in place, so a running container never
-          # finds the folder empty.
-          if [[ -z "$APP_CERTIFICATE" ]]; then
-            echo "::error::APP_CERTIFICATE is not set."
-            exit 1
-          fi
+          # splits. The files on the server are replaced once every new one could be read, as the running version needs them at
+          # its next start.
           certificates="$deploy_dir/app-certificate"
-          mkdir -p "$certificates"
-          rm -f "$certificates"/AppCertificate.*
-          printf '%s\n' "$APP_CERTIFICATE" | openssl x509 -out "$certificates/AppCertificate.crt"
-          printf '%s\n' "$APP_CERTIFICATE" | openssl pkey -out "$certificates/AppCertificate.key"
+          new_certificates="$RUNNER_TEMP/app-certificate"
+          mkdir "$new_certificates"
+          split_pem() {
+            if ! openssl x509 -out "$new_certificates/$1.crt" <<< "$2" || ! openssl pkey -out "$new_certificates/$1.key" <<< "$2"; then
+              echo "::error::$3 has to hold a certificate and its private key in one PEM."
+              exit 1
+            fi
+          }
+          split_pem AppCertificate "$APP_CERTIFICATE" APP_CERTIFICATE
           if [[ -n "$APP_CERTIFICATE_RETIRED" ]]; then
-            printf '%s\n' "$APP_CERTIFICATE_RETIRED" | openssl x509 -out "$certificates/AppCertificate.retired.crt"
-            printf '%s\n' "$APP_CERTIFICATE_RETIRED" | openssl pkey -out "$certificates/AppCertificate.retired.key"
+            split_pem AppCertificate.retired "$APP_CERTIFICATE_RETIRED" APP_CERTIFICATE_RETIRED
           fi
           # Readable by the container's non-root user; the folder around them stays private to the runner's user.
+          chmod 0444 "$new_certificates"/*
+          mkdir -p "$certificates"
           chmod 0755 "$certificates"
-          chmod 0444 "$certificates"/AppCertificate.*
+          rm -f "$certificates"/AppCertificate.*
+          mv "$new_certificates"/* "$certificates/"
+
+      # Every deployment pulls images tagged with its commit, so the old ones would fill the disk, and with less than 2 GB free
+      # no new container gets healthy. Those of the running containers stay, and a rollback pulls its images again. A failed
+      # prune isn't worth failing a deployment.
+      - name: Remove old images
+        run: docker image prune --all --force --filter "until=72h" > /dev/null || echo "::warning::The old images were not pruned."
 
       - name: Pull the images
         timeout-minutes: 20
@@ -557,6 +566,12 @@ jobs:
             fi
           done < <(docker compose config --images)
 
+#if (cloudflare != true)
+      # Caddy refuses a file with a mistake in it, such as one address given to two sites, and couldn't start again with it.
+      - name: Check Caddy's sites
+        run: docker compose run --rm --no-deps reverse-proxy caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+
+#endif
       # A failure leaves the running version alone. It keeps serving while the migrations run, so a migration has to leave
       # the database working for that version too. The run prints where the database stood, for the two undo steps below.
       # Neither this step nor the two undo steps have a time limit of their own: a migration stopped halfway, without the
@@ -757,11 +772,26 @@ jobs:
             echo "::warning::Migrations this version doesn't have that come before $ROLLBACK_TO stay applied, since going back to it undoes only those after it: $ROLLBACK_KEEPS. This version works on them, but the next deployment finds them applied."
           fi
 
-      # Every deployment pulls images tagged with its commit, so the old ones would fill the disk. Those of the running
-      # containers stay, and a rollback pulls its images again. A failed prune isn't worth failing a deployment that is up.
-      - name: Remove old images
-        run: docker image prune --all --force --filter "until=72h" > /dev/null || echo "::warning::The old images were not pruned."
+#if (cloudflare == true)
+      # Before the checks of the public addresses, which can end the job while the new version is already the one that answers.
+      - name: Purge Cloudflare cache
+        timeout-minutes: 10
+        env:
+          CLOUDFLARE_ZONE: ${{ secrets.CLOUDFLARE_ZONE }}
+          CLOUDFLARE_TOKEN: ${{ secrets.CLOUDFLARE_TOKEN }}
+        run: |
+          if [[ -z "$CLOUDFLARE_ZONE" || -z "$CLOUDFLARE_TOKEN" ]]; then
+            echo "::warning::CLOUDFLARE_ZONE or CLOUDFLARE_TOKEN is not set, so the pages Cloudflare keeps stay as they are until they expire."
+            exit 0
+          fi
+          response="$(curl --silent --show-error --max-time 30 --retry 3 --retry-all-errors -X POST "https://api.cloudflare.com/client/v4/zones/$CLOUDFLARE_ZONE/purge_cache" \
+            -H "Authorization: Bearer $CLOUDFLARE_TOKEN" -H "Content-Type: application/json" --data '{"purge_everything":true}' || true)"
+          if [[ "$response" != *'"success":true'* ]]; then
+            echo "::error::Cloudflare didn't purge its cache: $response"
+            exit 1
+          fi
 
+#endif
       - name: Check the public address
         env:
           SERVER_ADDRESS: ${{ vars.SERVER_ADDRESS }}
@@ -815,15 +845,6 @@ jobs:
           if [[ "$status" != 200 ]]; then
             echo "::warning::${LANDING_PAGE_ADDRESS%/}/v1/logs answered $status, so the landing page's browser telemetry doesn't reach the Aspire dashboard."
           fi
-#if (cloudflare == true)
-
-      - name: Purge Cloudflare cache
-        uses: jakejarvis/cloudflare-purge-action@eee6dba0236093358f25bb1581bd615dc8b3d8e3 # v0.3.0
-        timeout-minutes: 10
-        env:
-          CLOUDFLARE_ZONE: ${{ secrets.CLOUDFLARE_ZONE }}
-          CLOUDFLARE_TOKEN: ${{ secrets.CLOUDFLARE_TOKEN }}
-#endif
 
       - name: Log out of GitHub Container Registry
         if: always()
