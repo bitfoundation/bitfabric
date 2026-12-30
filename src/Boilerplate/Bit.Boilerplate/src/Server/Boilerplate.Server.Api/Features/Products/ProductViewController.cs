@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using Microsoft.AspNetCore.RateLimiting;
 using Boilerplate.Shared.Features.Products;
 using Boilerplate.Shared.Features.Categories;
@@ -41,7 +42,18 @@ public partial class ProductViewController : AppControllerBase, IProductViewCont
     public IQueryable<ProductDto> GetSimilar(int id)
     {
         var similarProducts = Get()
+                              //#if (database == "SqlServer")
+                              //#if (IsInsideProjectTemplate == true)
+                              /*
+                              //#endif
+                              // SQL Server draws RAND(), which EF.Functions.Random() becomes, once for the whole query.
+                              .OrderBy(p => Guid.NewGuid())
+                              //#if (IsInsideProjectTemplate == true)
+                              */
+                              //#endif
+                              //#else
                               .OrderBy(p => EF.Functions.Random())
+                              //#endif
                               .Where(p => p.ShortId != id);
 
         return similarProducts;
