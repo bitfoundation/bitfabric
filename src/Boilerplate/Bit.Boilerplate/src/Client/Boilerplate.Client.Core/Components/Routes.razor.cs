@@ -6,6 +6,7 @@ public partial class Routes : ComponentBase, IDisposable
     [Parameter] public Type? Layout { get; set; }
 
     [AutoInject] private PubSubService pubSubService { get; set; } = default!;
+    [AutoInject] private SnackBarService snackBarService { get; set; } = default!;
     //#if (brouter == true)
     [AutoInject] private IBrouter brouter { get; set; } = default!;
     //#endif
@@ -20,7 +21,7 @@ public partial class Routes : ComponentBase, IDisposable
 
     protected override void OnInitialized()
     {
-        unsubscribeSoftRestart = pubSubService.Subscribe(ClientAppMessages.SOFT_RESTART, _ => InvokeAsync(() =>
+        unsubscribeSoftRestart = pubSubService.Subscribe(ClientAppMessages.SOFT_RESTART, notice => InvokeAsync(() =>
         {
             //#if (brouter == true)
             brouter.ClearLoaderCache();
@@ -28,6 +29,12 @@ public partial class Routes : ComponentBase, IDisposable
 
             softRestartKey++;
             StateHasChanged();
+
+            // The old tree's snack bar is gone by now, and this waits for the new one's.
+            if (notice is string text)
+            {
+                snackBarService.Warning(text);
+            }
         }));
 
         base.OnInitialized();

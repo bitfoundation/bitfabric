@@ -6,6 +6,7 @@ namespace Boilerplate.Client.Core.Components;
 /// </summary>
 public partial class AppAuthorizeRouteView
 {
+    [AutoInject] private NavigationManager navigationManager = default!;
     [AutoInject] private IAuthorizationService authorizationService = default!;
     [AutoInject] private IAuthorizationPolicyProvider policyProvider = default!;
 
@@ -23,6 +24,10 @@ public partial class AppAuthorizeRouteView
         isAuthorized = null;
 
         var user = (await AuthenticationStateTask).User;
+
+        // The page of a link for another account waits for the switch to it (See AppClientCoordinator.SwitchToAccountInUrl).
+        if (user.IsAuthenticated() && AccountSwitchService.GetAccountInUrl(navigationManager.Uri) is Guid userId && userId != user.GetUserId())
+            return;
 
         var requirements = page.GetCustomAttributes(inherit: true)
             .OfType<IAuthorizeData>()

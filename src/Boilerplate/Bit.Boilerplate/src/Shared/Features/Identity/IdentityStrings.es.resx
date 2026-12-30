@@ -890,6 +890,12 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
   <data name="SessionNoLongerValidMessage" xml:space="preserve">
     <value>Esta sesión ya no es válida. Inicia sesión de nuevo.</value>
   </data>
+  <data name="AnotherAccountTookOver" xml:space="preserve">
+    <value>Tu sesión como {0} ha terminado. Ahora usas la aplicación como {1}.</value>
+  </data>
+  <data name="LinkIsForAnotherAccount" xml:space="preserve">
+    <value>Este enlace es para otra cuenta. Inicia sesión en esa cuenta y vuelve a abrir el enlace.</value>
+  </data>
   <data name="SamePhoneNumberErrorMessage" xml:space="preserve">
     <value>Ese ya es tu número de teléfono. Introduce uno diferente.</value>
   </data>

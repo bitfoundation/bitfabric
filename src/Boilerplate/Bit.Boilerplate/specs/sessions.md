@@ -20,6 +20,8 @@ Where a user is signed in, and how much each of those places may do. Every sign-
 <!--#endif-->
   - **Sign out of all other devices**, above the other sessions, asks first and ends them all at once. It takes elevated access too, and keeps this device and the authorized apps.
   - Acceptance: `/pages/settings?sw-section=sessions` shows the list, and `&sw-confirm=ask` the prompt that revoking opens after its question.
+- **When the active account's session ends and another account of the device takes its place** (`sign-in.md`), the app says so and names both, after the server's reason when that is another one, such as a disabled account.
+  - Acceptance: with two accounts on a device, the active one's session is ended elsewhere: the app opens as the other one and says "Your session as ... ended. You're now using the app as ...".
 - **A new password, a reset, turning two-factor on or off, a new authenticator key or a new email or phone number signs out every device.** Every other session ends at once, as if it were revoked; this one ends at its next refresh, and so do the connected apps' (`connected-apps.md`).
 - **Disabling a user ends every session of theirs** (`users-and-groups.md`), their connected apps' included. Their devices say that the account is disabled as they sign out.
 <!--#if (multitenant == true)-->

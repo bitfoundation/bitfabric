@@ -890,6 +890,12 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
   <data name="SessionNoLongerValidMessage" xml:space="preserve">
     <value>Diese Sitzung ist nicht mehr gültig. Bitte melden Sie sich erneut an.</value>
   </data>
+  <data name="AnotherAccountTookOver" xml:space="preserve">
+    <value>Ihre Sitzung als {0} ist beendet. Sie verwenden die App jetzt als {1}.</value>
+  </data>
+  <data name="LinkIsForAnotherAccount" xml:space="preserve">
+    <value>Dieser Link gehört zu einem anderen Konto. Melden Sie sich bei diesem Konto an und öffnen Sie den Link erneut.</value>
+  </data>
   <data name="SamePhoneNumberErrorMessage" xml:space="preserve">
     <value>Das ist bereits Ihre Telefonnummer. Geben Sie eine andere ein.</value>
   </data>

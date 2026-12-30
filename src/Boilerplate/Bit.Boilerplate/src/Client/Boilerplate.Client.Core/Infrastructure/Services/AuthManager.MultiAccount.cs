@@ -141,7 +141,7 @@ public partial class AuthManager
     private Guid? notifiedTenantId;
     //#endif
 
-    private async Task NotifyActiveAccountChanged(bool softRestartOnSwitch)
+    private async Task NotifyActiveAccountChanged(bool softRestartOnSwitch, string? notice = null)
     {
         var previousUserId = notifiedUserId;
         //#if (multitenant == true)
@@ -167,7 +167,7 @@ public partial class AuthManager
             if (softRestartOnSwitch && isSwitch)
             {
                 accessTokenTsc = null;
-                pubSubService.Publish(ClientAppMessages.SOFT_RESTART);
+                pubSubService.Publish(ClientAppMessages.SOFT_RESTART, notice);
             }
         }
 
@@ -176,16 +176,26 @@ public partial class AuthManager
 
     private async Task KeepActiveUserSession()
     {
-        var accessToken = await storageService.GetItem("access_token");
         var refreshToken = await storageService.GetItem("refresh_token");
-        var user = IAuthTokenProvider.ParseAccessToken(accessToken, validateExpiry: false);
 
-        if (GetUserId(user) is not Guid userId || string.IsNullOrWhiteSpace(refreshToken))
+        if (await GetActiveAccount() is not { } userSession || string.IsNullOrWhiteSpace(refreshToken))
             return;
+
+        await SetUserSessionTokens(userSession, await storageService.GetItem("access_token"), refreshToken, await ReadPinLock());
+
+        await AddUserSession(userSession, await storageService.IsPersistent("refresh_token"));
+    }
+
+    private async Task<DeviceUserSessionDto?> GetActiveAccount()
+    {
+        var user = IAuthTokenProvider.ParseAccessToken(await storageService.GetItem("access_token"), validateExpiry: false);
+
+        if (GetUserId(user) is not Guid userId)
+            return null;
 
         var profile = activeAccountProfile?.UserId == userId ? activeAccountProfile : null;
 
-        DeviceUserSessionDto userSession = new()
+        return new()
         {
             UserId = userId,
             UserName = profile is null ? user.Identity?.Name : profile.UserName,
@@ -195,10 +205,6 @@ public partial class AuthManager
             HasProfileImage = profile?.HasProfileImage ?? false,
             Version = profile?.Version
         };
-
-        await SetUserSessionTokens(userSession, accessToken, refreshToken, await ReadPinLock());
-
-        await AddUserSession(userSession, await storageService.IsPersistent("refresh_token"));
     }
 
     private async Task<bool> StoreRefreshedTokens(string? sentRefreshToken, TokenResponseDto refreshTokenResponse)

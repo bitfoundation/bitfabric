@@ -306,6 +306,15 @@ public partial class MainLayout : IAsyncDisposable
         }
         else
         {
+            if (currentUser?.Id != authUser.GetUserId())
+            {
+                // The last account's name would stay if the new one's details couldn't load.
+                currentUser = null;
+                //#if (multitenant == true)
+                currentTenant = null;
+                //#endif
+            }
+
             Task[] loads =
             [
                 LoadCurrentUser(authUser, getCurrentUserCts.Token),

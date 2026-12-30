@@ -842,6 +842,12 @@
   <data name="SessionNoLongerValidMessage" xml:space="preserve">
     <value>لم تعد هذه الجلسة صالحة. يرجى تسجيل الدخول مرة أخرى.</value>
   </data>
+  <data name="AnotherAccountTookOver" xml:space="preserve">
+    <value>انتهت جلستك باسم {0}. أنت تستخدم التطبيق الآن باسم {1}.</value>
+  </data>
+  <data name="LinkIsForAnotherAccount" xml:space="preserve">
+    <value>هذا الرابط يخص حسابًا آخر. سجّل الدخول إلى ذلك الحساب، ثم افتح الرابط مرة أخرى.</value>
+  </data>
   <data name="SamePhoneNumberErrorMessage" xml:space="preserve">
     <value>هذا هو رقم هاتفك بالفعل. أدخل رقمًا مختلفًا.</value>
   </data>

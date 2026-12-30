@@ -821,6 +821,12 @@ Enheder ud over det logger ind med færre funktioner.</value>
   <data name="SessionNoLongerValidMessage" xml:space="preserve">
     <value>Denne session er ikke længere gyldig. Log ind igen.</value>
   </data>
+  <data name="AnotherAccountTookOver" xml:space="preserve">
+    <value>Din session som {0} er afsluttet. Du bruger nu appen som {1}.</value>
+  </data>
+  <data name="LinkIsForAnotherAccount" xml:space="preserve">
+    <value>Dette link er til en anden konto. Log ind på den konto, og åbn linket igen.</value>
+  </data>
   <data name="SamePhoneNumberErrorMessage" xml:space="preserve">
     <value>Det er allerede dit telefonnummer. Indtast et andet.</value>
   </data>

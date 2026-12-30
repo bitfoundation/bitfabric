@@ -79,7 +79,8 @@ public partial class ClientAppMessages
     /// <para>
     /// SOFT: only the component tree is rebuilt, while the .NET and blazor webassembly/hybrid runtimes and every
     /// service keep running - far cheaper than a <c>forceLoad</c> navigation. <c>Routes</c> is the one subscriber,
-    /// keying the tree on a counter this message increments (See <c>Routes.razor</c>).
+    /// keying the tree on a counter this message increments (See <c>Routes.razor</c>). The payload, when given, is a text
+    /// the new tree shows in a snack bar.
     /// </para>
     /// </summary>
     public const string SOFT_RESTART = nameof(SOFT_RESTART);

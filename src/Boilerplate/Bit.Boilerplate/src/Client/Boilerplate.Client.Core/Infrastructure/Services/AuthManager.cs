@@ -284,7 +284,7 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
                     if (exp is UnauthorizedException && await storageService.GetItem("refresh_token") == refreshToken) // refresh token is also invalid
                     {
                         // Without a token there was nothing to renew, such as just after a lock, which leaves the other accounts closed.
-                        await ClearTokens(activateNextAccount: string.IsNullOrWhiteSpace(refreshToken) is false);
+                        await ClearTokens(activateNextAccount: string.IsNullOrWhiteSpace(refreshToken) is false, endedBy: exp);
                     }
                     else if (exp is UnauthorizedException)
                     {
@@ -393,9 +393,22 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
         bool IsValidFor(TimeSpan lifetime) => IAuthTokenProvider.ParseAccessToken(accessToken, validateExpiry: true, lifetime).IsAuthenticated();
     }
 
-    private async Task ClearTokens(bool activateNextAccount = true)
+    /// <param name="endedBy">The server's refusal when nobody signed out: the account that takes over is then named.</param>
+    private async Task ClearTokens(bool activateNextAccount = true, Exception? endedBy = null)
     {
         var nextUserSession = activateNextAccount ? (await GetOtherUserSessions()).FirstOrDefault(userSession => userSession.HasPin is false) : null;
+
+        string? notice = null;
+        if (nextUserSession is not null && endedBy is not null)
+        {
+            notice = localizer[nameof(AppStrings.AnotherAccountTookOver), (await GetActiveAccount())?.DisplayName!, nextUserSession.DisplayName!];
+
+            // Any other reason, such as a disabled account, is worth reading too.
+            if (endedBy is not KnownException { Key: nameof(AppStrings.SessionNoLongerValidMessage) })
+            {
+                notice = $"{endedBy.Message} {notice}";
+            }
+        }
 
         await storageService.RemoveItem("pin_lock");
 
@@ -419,7 +432,7 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
         await EraseAiChatConversation();
         //#endif
 
-        await NotifyActiveAccountChanged(softRestartOnSwitch: nextUserSession is not null);
+        await NotifyActiveAccountChanged(softRestartOnSwitch: nextUserSession is not null, notice);
 
         // Until the cookie ends, a reload is pre-rendered for whoever just left (See UserController.UpdateSession).
         if (nextUserSession is null && AppPlatform.IsBrowser && AppPlatform.IsWasmStandalone is false)
