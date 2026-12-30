@@ -5,6 +5,7 @@
     <BitText Typography="BitTypography.Subtitle2" Element="span" Class="when-starting">@localizer[nameof(AppStrings.GettingPageReady)]</BitText>
     <BitText Typography="BitTypography.Subtitle2" Element="span" Class="when-failed">@localizer[nameof(AppStrings.SomethingWentWrong)]</BitText>
     <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" Class="when-failed">@localizer[nameof(AppStrings.ReconnectReload)]</BitButton>
+    <BitText Typography="BitTypography.Subtitle2" Element="span" Class="when-too-old">@localizer[nameof(AppStrings.BrowserTooOld)]</BitText>
 </div>
 <script>
     // [mirror] keep in sync with: src/Client/Boilerplate.Client.Web/wwwroot/index.html
@@ -14,6 +15,8 @@
         const listen = e => {
             const isOwnScript = e.target.tagName === 'SCRIPT' && e.target.src.startsWith(document.baseURI);
             if (isOwnScript || e.reason?.stack?.includes('/_framework/')) card.classList.add('failed');
+            // Without one of these, the app would start only to put errors over the page the server drew.
+            if (isOwnScript && window.Blazor && e.target.src.includes('/_content/')) Blazor.start = () => Promise.resolve();
         };
         addEventListener('error', listen, true);
         addEventListener('unhandledrejection', listen);

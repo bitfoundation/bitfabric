@@ -17,10 +17,21 @@ if (start) {
         // A page that calls NotFound() after its html started streaming leaves this message, on which Blazor.start fails (See specs/workarounds.md).
         document.querySelector('blazor-ssr template[type="not-found"]')?.remove();
 
+        //#if (framework == 'net11.0')
+        // .NET's WebAssembly runtime needs exnref: Chrome and Edge 137, Firefox 131, Safari 18.4.
+        const isTooOld = BitButil.webAssembly.isFeatureSupported('exnref') === false;
+
+        // An interactive page without the reconnect card (See App.razor) runs on WebAssembly alone.
+        const card = document.getElementById('app-starting');
+        if (isTooOld && card !== null && document.getElementById('components-reconnect-modal') === null) {
+            card.classList.add('too-old');
+            return Promise.resolve();
+        }
+        //#endif
+
         if (localStorage.getItem(stayOnBlazorServerKey) !== null
             //#if (framework == 'net11.0')
-            // .NET's WebAssembly runtime needs exnref: Chrome and Edge 137, Firefox 131, Safari 18.4.
-            || BitButil.webAssembly.isFeatureSupported('exnref') === false
+            || isTooOld
             //#endif
         ) {
             keepOnBlazorServer();
