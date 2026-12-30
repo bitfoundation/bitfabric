@@ -191,7 +191,7 @@
     <value>De licenties van je teams</value>
   </data>
   <data name="LicensesEveryLicenseHelp" xml:space="preserve">
-    <value>Elke licentie die je teams hebben, de nieuwste eerst. bit bewaart elke licentie in de bit.json van het project.</value>
+    <value>De licenties die je teams hebben, de nieuwste eerst. bit bewaart elke licentie in de bit.json van het project.</value>
   </data>
   <data name="LicensesLoading" xml:space="preserve">
     <value>Je licenties laden</value>
@@ -209,7 +209,7 @@
     <value>Verkregen door</value>
   </data>
   <data name="LicensePrivacyLine" xml:space="preserve">
-    <value>De naam van je project en of het een licentie heeft, is alles wat we erover weten. De broncode, prompts en gegevens zijn nooit voor ons beschikbaar.</value>
+    <value>We hebben de broncode, prompts, gegevens en gebruikers van je project niet.</value>
   </data>
   <data name="LicenseEnds" xml:space="preserve">
     <value>Licentie eindigt {0}</value>

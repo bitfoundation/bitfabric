@@ -9,7 +9,7 @@ namespace Bit.Fabric.Tests.Features.Licensing;
 
 /// <summary>
 /// The Licenses page (bitfabric-internal/specs/product.md, Seeing licenses), rendered in memory against a stand-in of the
-/// license api: every license of each team the account is in, under its team, and the prompt that puts one into the
+/// license api: the licenses of each team the account is in, under its team, and the prompt that puts one into the
 /// project again.
 /// </summary>
 [TestClass]

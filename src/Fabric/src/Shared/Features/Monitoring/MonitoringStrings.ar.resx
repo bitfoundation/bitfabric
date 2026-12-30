@@ -2743,9 +2743,6 @@
   <data name="MonitoringEachProjectsLicense" xml:space="preserve">
     <value>ترخيص كل مشروع. يطبع bit الرابط الذي يجدده، مجانًا، قبل انتهائه بشهر.</value>
   </data>
-  <data name="MonitoringEveryLicenseOfYourTeams" xml:space="preserve">
-    <value>كل تراخيص فرقك</value>
-  </data>
   <data name="MonitoringNoEnvironmentYet" xml:space="preserve">
     <value>لا توجد بيئة بعد</value>
   </data>

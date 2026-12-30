@@ -191,7 +191,7 @@
     <value>تراخيص فرقك</value>
   </data>
   <data name="LicensesEveryLicenseHelp" xml:space="preserve">
-    <value>كل ترخيص تملكه فرقك، الأحدث أولًا. ويحتفظ bit بكل منها في bit.json الخاص بمشروعه.</value>
+    <value>التراخيص التي تملكها فرقك، الأحدث أولًا. ويحتفظ bit بكل منها في bit.json الخاص بمشروعه.</value>
   </data>
   <data name="LicensesLoading" xml:space="preserve">
     <value>جارٍ تحميل تراخيصك</value>
@@ -209,7 +209,7 @@
     <value>حصل عليه</value>
   </data>
   <data name="LicensePrivacyLine" xml:space="preserve">
-    <value>اسم مشروعك وما إذا كان لديه ترخيص هو كل ما نعرفه عنه. أما كوده المصدري ومطالباته وبياناته فلا تكون متاحة لنا أبدًا.</value>
+    <value>ليس لدينا الكود المصدري لمشروعك ولا مطالباته ولا بياناته ولا مستخدموه.</value>
   </data>
   <data name="LicenseEnds" xml:space="preserve">
     <value>ينتهي الترخيص في {0}</value>

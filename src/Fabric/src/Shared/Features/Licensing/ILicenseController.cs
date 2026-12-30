@@ -32,7 +32,10 @@ public interface ILicenseController : IAppController
     [HttpGet("{?project}"), AuthorizedApi]
     Task<List<LicenseTeamDto>> GetTeams(Guid? project, CancellationToken cancellationToken);
 
-    /// <summary>Every license of each team the signed-in account is a member of, newest first.</summary>
+    /// <summary>
+    /// The licenses of each team the signed-in account is a member of, newest first: each project's newest for each first
+    /// commit, as a renewal takes the place of the one before it.
+    /// </summary>
     [HttpGet, AuthorizedApi]
     Task<List<LicenseDto>> GetLicenses(CancellationToken cancellationToken);
 

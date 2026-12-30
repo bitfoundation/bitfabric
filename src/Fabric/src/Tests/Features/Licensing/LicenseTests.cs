@@ -375,6 +375,35 @@ public partial class LicenseTests
     }
 
     /// <summary>
+    /// A renewed license takes the place of the one before it, which asked to be renewed, while the license of another
+    /// repository of the same project stays (bitfabric-internal/specs/product.md, Seeing licenses).
+    /// </summary>
+    [TestMethod]
+    public async Task ARenewedLicense_Should_TakeThePlaceOfTheOneBefore_NotOfAnotherRepositorys()
+    {
+        await using var server = await StartServer();
+        await using var client = await SignIn(server, await TestUsers.SignUp(server, TestContext.CancellationToken));
+        var licenses = client.GetController<ILicenseController>();
+        var team = await CreateTeam(client, "Contoso");
+        var project = Guid.NewGuid();
+        var (commit, otherCommit) = (NewCommit(), NewCommit());
+
+        await licenses.Issue(new() { Project = project, Name = "Contoso", Commit = commit, TeamId = team }, TestContext.CancellationToken);
+        await licenses.Issue(new() { Project = project, Name = "Contoso", Commit = otherCommit, TeamId = team }, TestContext.CancellationToken);
+
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        await scope.ServiceProvider.GetRequiredService<AppDbContext>().IssuedLicenses.IgnoreQueryFilters()
+            .Where(license => license.TenantId == team)
+            .ExecuteUpdateAsync(setters => setters.SetProperty(license => license.IssuedOn, DateTimeOffset.UtcNow.AddDays(-350)).SetProperty(license => license.ExpiresOn, DateTimeOffset.UtcNow.AddDays(15)), TestContext.CancellationToken);
+
+        var renewed = await licenses.Issue(new() { Project = project, Name = "Contoso", Commit = commit, TeamId = team }, TestContext.CancellationToken);
+
+        var listed = await licenses.GetLicenses(TestContext.CancellationToken);
+        Assert.AreSequenceEqual(new[] { (commit, LicenseState.InForce), (otherCommit, LicenseState.EndingSoon) }, listed.Select(license => (license.FirstCommit!, license.State)).ToArray());
+        Assert.AreEqual(renewed.License, listed[0].License);
+    }
+
+    /// <summary>
     /// Trials and Licenses as business numbers (bitfabric-internal/specs/growth.md, Business metrics): each counted once, when
     /// it is saved, by whether it came from CI, the country the Trial keeps and what the License changed, never with the
     /// project's id, name or commit, its template options or the team's name.

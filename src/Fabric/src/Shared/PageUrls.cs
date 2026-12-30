@@ -189,7 +189,7 @@ public static partial class PageUrls
     [Description("Add an app to watch: its address, then an approval in the app's own sign-in page. Requires sign-in.")]
     public const string AddProject = "/projects/add";
 
-    /// <summary>Every license of each team the signed-in account is in (bitfabric-internal/specs/product.md, Seeing licenses).</summary>
+    /// <summary>The licenses of each team the signed-in account is in (bitfabric-internal/specs/product.md, Seeing licenses).</summary>
     [Description("The licenses your teams hold for their projects: until when each lasts, and the prompt that puts one into its project. Requires sign-in.")]
     public const string Licenses = "/licenses";
 

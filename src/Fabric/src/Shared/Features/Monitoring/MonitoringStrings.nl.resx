@@ -2743,9 +2743,6 @@
   <data name="MonitoringEachProjectsLicense" xml:space="preserve">
     <value>De licentie van elk project. bit toont een maand voordat een licentie afloopt de link waarmee je hem gratis verlengt.</value>
   </data>
-  <data name="MonitoringEveryLicenseOfYourTeams" xml:space="preserve">
-    <value>Elke licentie van je teams</value>
-  </data>
   <data name="MonitoringNoEnvironmentYet" xml:space="preserve">
     <value>Nog geen omgeving</value>
   </data>

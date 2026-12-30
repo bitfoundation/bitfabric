@@ -2743,9 +2743,6 @@
   <data name="MonitoringEachProjectsLicense" xml:space="preserve">
     <value>Hvert projekts licens. bit udskriver linket, der fornyer den, gratis, en måned før den udløber.</value>
   </data>
-  <data name="MonitoringEveryLicenseOfYourTeams" xml:space="preserve">
-    <value>Alle dine teams' licenser</value>
-  </data>
   <data name="MonitoringNoEnvironmentYet" xml:space="preserve">
     <value>Intet miljø endnu</value>
   </data>

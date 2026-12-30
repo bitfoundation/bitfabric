@@ -2743,9 +2743,6 @@
   <data name="MonitoringEachProjectsLicense" xml:space="preserve">
     <value>La licencia de cada proyecto. bit muestra el enlace que la renueva, gratis, un mes antes de que termine.</value>
   </data>
-  <data name="MonitoringEveryLicenseOfYourTeams" xml:space="preserve">
-    <value>Todas las licencias de tus equipos</value>
-  </data>
   <data name="MonitoringNoEnvironmentYet" xml:space="preserve">
     <value>Aún no hay ningún entorno</value>
   </data>

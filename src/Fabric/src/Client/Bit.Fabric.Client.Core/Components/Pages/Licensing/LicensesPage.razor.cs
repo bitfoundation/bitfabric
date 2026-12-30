@@ -4,7 +4,7 @@ using Bit.Fabric.Shared.Features.Licensing.Dtos;
 namespace Bit.Fabric.Client.Core.Components.Pages.Licensing;
 
 /// <summary>
-/// Every license of each team the signed-in account is in (bitfabric-internal/specs/product.md, Seeing licenses): its
+/// The licenses of each team the signed-in account is in (bitfabric-internal/specs/product.md, Seeing licenses): each one's
 /// project, until when, who got it, and the prompt that puts it into the project again, for a teammate's clone or a fresh
 /// repository of the same first commit.
 /// </summary>

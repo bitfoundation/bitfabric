@@ -450,7 +450,7 @@ public static class WorkbenchPageCatalog
         },
         new("licenses",
             "Licenses",
-            "The app's Licenses page: every license of the user's teams, one in each state, with the prompt that puts it in a project",
+            "The app's Licenses page: the licenses of the user's teams, one in each state, with the prompt that puts it in a project",
             BitIconName.Certificate,
             typeof(LicensesPage),
             nameof(WorkbenchStrings.CategoryAppPages),

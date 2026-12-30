@@ -79,7 +79,7 @@ public partial class ProjectMonitoringMcpTools(AppDbContext dbContext,
     }
 
     [McpServerTool(Name = nameof(GetLicenses), Title = "List the team's licenses", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
-    [Description("Lists the licenses the user's team holds for its projects, newest first: the project each is for, the first commit of the project's git history it names, its plan (free), when it was issued and until when it lasts, where it stands (InForce; EndingSoon, within a month, so renew it; InGrace, ended less than two weeks ago while bit CLI keeps working; Ended), and who got it. A license goes into the project's bit.json from bitfabric.co's license page, which bit CLI links to, or with bit license; this tool never gives the license itself.")]
+    [Description("Lists the licenses the user's team holds for its projects, newest first, each project's newest for each first commit: the project each is for, the first commit of the project's git history it names, its plan (free), when it was issued and until when it lasts, where it stands (InForce; EndingSoon, within a month, so renew it; InGrace, ended less than two weeks ago while bit CLI keeps working; Ended), and who got it. A license goes into the project's bit.json from bitfabric.co's license page, which bit CLI links to, or with bit license; this tool never gives the license itself.")]
     public async Task<JsonElement> GetLicenses(CancellationToken cancellationToken = default)
     {
         if (await Refusal() is { } refusal)
@@ -89,6 +89,7 @@ public partial class ProjectMonitoringMcpTools(AppDbContext dbContext,
 
         var licenses = await dbContext.IssuedLicenses.AsNoTracking()
             .OrderByDescending(license => license.IssuedOn)
+            .ThenByDescending(license => license.Id)
             .Select(license => new
             {
                 license.ProjectId,
@@ -101,7 +102,7 @@ public partial class ProjectMonitoringMcpTools(AppDbContext dbContext,
             })
             .ToListAsync(cancellationToken);
 
-        return Result(new LicenseList(await TeamName(cancellationToken), [.. licenses.Select(license => new LicenseSummary(
+        return Result(new LicenseList(await TeamName(cancellationToken), [.. licenses.DistinctBy(license => (license.ProjectId, license.FirstCommit)).Select(license => new LicenseSummary(
             new(license.ProjectId, license.ProjectName),
             license.FirstCommit,
             license.Plan,

@@ -191,7 +191,7 @@
     <value>Dine teams' licenser</value>
   </data>
   <data name="LicensesEveryLicenseHelp" xml:space="preserve">
-    <value>Alle licenser, dine teams har, nyeste først. bit gemmer hver af dem i projektets bit.json.</value>
+    <value>De licenser, dine teams har, nyeste først. bit gemmer hver af dem i projektets bit.json.</value>
   </data>
   <data name="LicensesLoading" xml:space="preserve">
     <value>Indlæser dine licenser</value>
@@ -209,7 +209,7 @@
     <value>Hentet af</value>
   </data>
   <data name="LicensePrivacyLine" xml:space="preserve">
-    <value>Dit projekts navn, og om det har en licens, er alt, hvad vi ved om det. Dets kildekode, prompts og data er aldrig tilgængelige for os.</value>
+    <value>Vi har hverken dit projekts kildekode, prompts, data eller brugere.</value>
   </data>
   <data name="LicenseEnds" xml:space="preserve">
     <value>Licensen udløber {0}</value>

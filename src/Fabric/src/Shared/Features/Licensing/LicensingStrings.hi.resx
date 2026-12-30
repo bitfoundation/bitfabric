@@ -191,7 +191,7 @@
     <value>आपकी टीमों के लाइसेंस</value>
   </data>
   <data name="LicensesEveryLicenseHelp" xml:space="preserve">
-    <value>आपकी टीमों के पास मौजूद हर लाइसेंस, सबसे नया पहले। bit हर एक को उसके प्रोजेक्ट की bit.json में रखता है।</value>
+    <value>आपकी टीमों के पास मौजूद लाइसेंस, सबसे नया पहले। bit हर एक को उसके प्रोजेक्ट की bit.json में रखता है।</value>
   </data>
   <data name="LicensesLoading" xml:space="preserve">
     <value>आपके लाइसेंस लोड हो रहे हैं</value>
@@ -209,7 +209,7 @@
     <value>किसने लिया</value>
   </data>
   <data name="LicensePrivacyLine" xml:space="preserve">
-    <value>आपके प्रोजेक्ट का नाम और उसके पास लाइसेंस है या नहीं, बस इतना ही हम उसके बारे में जानते हैं। उसका source code, प्रॉम्प्ट और डेटा कभी हमारे पास नहीं होते।</value>
+    <value>आपके प्रोजेक्ट का source code, प्रॉम्प्ट, डेटा या उपयोगकर्ता हमारे पास नहीं होते।</value>
   </data>
   <data name="LicenseEnds" xml:space="preserve">
     <value>लाइसेंस {0} को समाप्त होगा</value>
