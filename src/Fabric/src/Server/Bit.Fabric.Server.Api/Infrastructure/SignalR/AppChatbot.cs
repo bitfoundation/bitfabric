@@ -274,7 +274,7 @@ When you can't resolve an issue, or the user asks for a person, give them this a
         {
             foreach (var usage in update.Contents.OfType<UsageContent>())
             {
-                ChatbotMetrics.RecordChatUsage(usage.Details, supportAgent?.Name, appSettings.AI?.ChatModel);
+                ChatbotMetrics.RecordChatUsage(usage.Details, supportAgent?.Name, appSettings.AI?.ChatModel, appSettings.AI?.ChatProvider);
             }
 
 #pragma warning disable OPENAI001 // The Responses api's updates are still marked experimental.
