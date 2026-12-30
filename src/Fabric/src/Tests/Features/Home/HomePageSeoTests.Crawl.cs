@@ -35,6 +35,22 @@ public partial class HomePageSeoTests
         Assert.AreSequenceEqual(PublicPages.Order(StringComparer.Ordinal).ToArray(), pages.Order(StringComparer.Ordinal).ToArray());
     }
 
+    /// <summary>A link checker or a monitor often asks with HEAD, which only asks whether a file is there.</summary>
+    [TestMethod]
+    public async Task TheCrawlerFiles_Should_AnswerAHeadRequest()
+    {
+        await using var server = await StartPrerenderingServer();
+        using var client = NoRedirectClient(server);
+
+        foreach (var file in new[] { "/robots.txt", "/sitemap_index.xml", "/sitemap.xml", "/llms.txt", "/llms-full.txt", EvaluationBrief.MarkdownUrl, AppPricing.MarkdownUrl, "/.well-known/security.txt" })
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Head, file);
+            using var response = await client.SendAsync(request, TestContext.CancellationToken);
+
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, file);
+        }
+    }
+
     [TestMethod]
     public async Task TheFeaturesPagesJsonLd_Should_NameItsBands_ByTheirAddressesOnThePage()
     {

@@ -18,6 +18,9 @@ namespace Microsoft.AspNetCore.Builder;
 
 public static partial class WebApplicationExtensions
 {
+    /// <summary>How the crawler files are asked for: some tools send HEAD, which only asks whether a file is there.</summary>
+    private static readonly string[] getAndHead = [HttpMethods.Get, HttpMethods.Head];
+
     extension(WebApplication app)
     {
         /// <summary>
@@ -158,7 +161,7 @@ public static partial class WebApplicationExtensions
             const string siteMapHeader = @"<?xml version=""1.0"" encoding=""UTF-8""?>
 <urlset xmlns=""http://www.sitemaps.org/schemas/sitemap/0.9"">";
 
-            app.MapGet("/sitemap_index.xml", [AppResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (context) =>
+            app.MapMethods("/sitemap_index.xml", getAndHead, [AppResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (context) =>
             {
                 // The conditional may not live inside the xml literal below. A template directive is a line based text
                 // directive, so the engine strips it from generated projects wherever it sits - but in this repo's own
@@ -181,7 +184,7 @@ public static partial class WebApplicationExtensions
                 await context.Response.WriteAsync(sitemapIndex, context.RequestAborted);
             }).CacheOutput("AppResponseCachePolicy").WithTags("Sitemaps");
 
-            app.MapGet("/sitemap.xml", [AppResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (context) =>
+            app.MapMethods("/sitemap.xml", getAndHead, [AppResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (context) =>
             {
                 var urls = SitemapPages;
 
@@ -202,7 +205,7 @@ public static partial class WebApplicationExtensions
                 await context.Response.WriteAsync(siteMap, context.RequestAborted);
             }).CacheOutput("AppResponseCachePolicy").WithTags("Sitemaps");
 
-            app.MapGet("/robots.txt", [AppResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (context) =>
+            app.MapMethods("/robots.txt", getAndHead, [AppResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (context) =>
             {
                 var robots = "User-agent: *\nDisallow:\n";
 
@@ -221,7 +224,7 @@ public static partial class WebApplicationExtensions
             // descriptions declared in PageUrls actually belong. It lists the pages sitemap.xml lists, the public ones a
             // reader can open, under the default culture's url, which answers without a redirect; its name and summary
             // come from the LlmsTxt section of appsettings.json.
-            app.MapGet("/llms.txt", [AppResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (context) =>
+            app.MapMethods("/llms.txt", getAndHead, [AppResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (context) =>
             {
                 var llmsTxtSettings = context.RequestServices.GetRequiredService<ServerWebSettings>().LlmsTxt;
                 var baseUrl = context.Request.GetBaseUrl();
@@ -245,7 +248,7 @@ public static partial class WebApplicationExtensions
             }).CacheOutput("AppResponseCachePolicy").WithTags("Sitemaps");
 
             //#if(module == "Sales")
-            app.MapGet("/products.xml", [AppResponseCache(SharedMaxAge = 60 * 5)] async (IProductViewController controller, HttpContext context) =>
+            app.MapMethods("/products.xml", getAndHead, [AppResponseCache(SharedMaxAge = 60 * 5)] async (IProductViewController controller, HttpContext context) =>
             {
                 var baseUrl = context.Request.GetBaseUrl();
 
@@ -324,7 +327,7 @@ public static partial class WebApplicationExtensions
             if (securityTxtSettings.Contact is not { Length: > 0 })
                 return app;
 
-            app.MapGet("/.well-known/security.txt", [AppResponseCache(SharedMaxAge = 3600 * 24)] async (context) =>
+            app.MapMethods("/.well-known/security.txt", getAndHead, [AppResponseCache(SharedMaxAge = 3600 * 24)] async (context) =>
             {
                 // RFC 9116 asks for an Expires less than a year ahead. Without a configured one, the file stays current as
                 // long as the app runs; a configured one lapses unless someone checks the file again and moves it.

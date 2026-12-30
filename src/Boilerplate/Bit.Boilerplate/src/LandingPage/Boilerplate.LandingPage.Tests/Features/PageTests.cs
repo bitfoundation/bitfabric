@@ -578,6 +578,18 @@ public partial class PageTests
     }
 
     [TestMethod]
+    [DataRow("robots.txt")]
+    [DataRow("sitemap.xml")]
+    [DataRow("llms.txt")]
+    public async Task ASeoFile_Should_AnswerAHeadRequest(string file)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Head, file);
+        using var response = await client.SendAsync(request);
+
+        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+    }
+
+    [TestMethod]
     public async Task TheHealthEndpoint_Should_SayDegraded_WithoutAnSmtpServer()
     {
         using var response = await client.GetAsync("health");

@@ -5,7 +5,7 @@ public class ErrorPagesKeepStatusAndBodyTests : AppPageTest
 {
     /// <summary>
     /// A broken link answers 404 with the not-found page in it, so crawlers drop it and a visitor without the app running
-    /// still reads it; a missing script or stylesheet answers a plain 404, not a page parsed as a script; a page that needs
+    /// still reads it; a missing file answers a plain 404, not a page parsed as a script; a page that needs
     /// an account answers 401 with the page that signs the visitor in and brings her back to it, in the language its url
     /// names rather than the one of her cookie or browser. In the browser, a first
     /// visit to a broken link of any depth shows the not-found page, and a signed-out visitor is offered to sign in.
@@ -46,12 +46,12 @@ public class ErrorPagesKeepStatusAndBodyTests : AppPageTest
 
         using (var noRedirects = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { BaseAddress = server.WebAppAddress })
         {
-            foreach (var url in new[] { "/_framework/missing-file.js", "/_content/Bit.BlazorUI/missing-file.css" })
+            foreach (var url in new[] { "/_framework/missing-file.js", "/_content/Bit.BlazorUI/missing-file.css", "/images/missing-file.png", "/en-US/missing-file.php" })
             {
                 using var response = await noRedirects.GetAsync(url, TestContext.CancellationToken);
 
                 Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode, url);
-                Assert.IsNull(response.Headers.Location, $"A missing {url} is answered with the not-found page, which the browser parses as a script or a stylesheet.");
+                Assert.IsNull(response.Headers.Location, $"A missing {url} is answered with the not-found page, which no browser or program can use in its place.");
             }
         }
 

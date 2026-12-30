@@ -15,7 +15,7 @@ The app speaks to each user in their own language, in its direction, with dates 
 <!--#endif-->
 - **Picking a language**, in the app menu and in the header of the sign-in pages, switches the app in place where it can and is kept: in a cookie on the web, in the app's storage in the Android, iOS, macOS and Windows apps, which start in it, else in the device's language.
 - **Which language a web page opens in.** Every page is served at `/{culture}/...`. An address without one is redirected to the language picked before, else the browser's (a bare `fa` included), else English (US). An address that names a supported language is served in it for everyone; one that names something else is the not found page.
-  - Acceptance: a picked right-to-left language shows at once, with its `lang` and `dir`, survives a reload and outranks the browser's on an address that names none; the redirect is never cached; files, the app shell and api calls are never redirected.
+  - Acceptance: a picked right-to-left language shows at once, with its `lang` and `dir`, survives a reload and outranks the browser's on an address that names none; the redirect is never cached; files, the app shell and api calls are never redirected, and a missing one answers a plain 404, not the not found page.
   - Acceptance: a Blazor Server page keeps the language it was served in when it turns interactive.
 - **The time zone** is picked in the app menu, searchable, and kept on the device. Until one is picked, the device's zone is used. Every date and time on screen is shown in it through `TimeZoneService.ToLocalTime`, and picking another rebuilds the screen.
   - Acceptance: a first visit shows the browser's zone; a zone picked in the menu shows at once and is still picked after a reload.
@@ -25,7 +25,7 @@ The app speaks to each user in their own language, in its direction, with dates 
 <!--#if (multitenant == true)-->
   - A tenant invitation is written in the invitee's language, the one their latest session reported, else the inviter's (`tenants.md`).
 <!--#endif-->
-- **Search engines** index each language's own pages: each page names its address in every language (`hreflang`), with the address without a language as the default, and the sitemap lists the language-prefixed addresses. Each language also gets an entry of its own, so a reader of it in another region, Spanish in Mexico say, gets their language rather than the default.
+- **Search engines** index each language's own pages: each page names its address in every language (`hreflang`), with the address without a language as the default, and the sitemap lists the language-prefixed addresses. The files written for crawlers answer a HEAD request like a GET. Each language also gets an entry of its own, so a reader of it in another region, Spanish in Mexico say, gets their language rather than the default.
 - **Adding a language** takes four lists that can't share code: `CultureInfoManager.SupportedCultures`, the language paths of the Android app's links (`MainActivity`'s `DataPathPrefixes`, in both casings), the cultures in the web app's `index.html`, and `SupportedLanguages` in `Bit.ResxTranslator.json`.
   - Acceptance: a language in `SupportedCultures` but missing from any of the other three fails a test.
 - **Translations.** `bit translate` asks an AI model for every key a language lacks and keeps every translation already there, so a person's wording stays. The deploy runs it before it publishes.

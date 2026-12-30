@@ -10,6 +10,9 @@ namespace Bit.Fabric.LandingPage.Server.Features.Seo;
 /// </summary>
 public static partial class SeoEndpoints
 {
+    /// <summary>How the crawler files are asked for: some tools send HEAD, which only asks whether a file is there.</summary>
+    private static readonly string[] getAndHead = [HttpMethods.Get, HttpMethods.Head];
+
     extension(WebApplication app)
     {
         public WebApplication MapLandingSeo()
@@ -17,7 +20,7 @@ public static partial class SeoEndpoints
             const string siteMapHeader = @"<?xml version=""1.0"" encoding=""UTF-8""?>
 <urlset xmlns=""http://www.sitemaps.org/schemas/sitemap/0.9"">";
 
-            app.MapGet("/sitemap_index.xml", [LandingResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (context) =>
+            app.MapMethods("/sitemap_index.xml", getAndHead, [LandingResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (context) =>
             {
                 var sitemapIndex = @$"<?xml version=""1.0"" encoding=""UTF-8""?>
 <sitemapindex xmlns=""http://www.sitemaps.org/schemas/sitemap/0.9"">
@@ -29,7 +32,7 @@ public static partial class SeoEndpoints
                 await context.Response.WriteAsync(sitemapIndex, context.RequestAborted);
             }).CacheOutput(LandingOutputCaches.ResponseCache).ExcludeFromDescription();
 
-            app.MapGet("/sitemap.xml", [LandingResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (context) =>
+            app.MapMethods("/sitemap.xml", getAndHead, [LandingResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (context) =>
             {
                 var urls = SitemapPages.All();
 
@@ -50,7 +53,7 @@ public static partial class SeoEndpoints
                 await context.Response.WriteAsync(siteMap, context.RequestAborted);
             }).CacheOutput(LandingOutputCaches.ResponseCache).ExcludeFromDescription();
 
-            app.MapGet("/robots.txt", [LandingResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (context) =>
+            app.MapMethods("/robots.txt", getAndHead, [LandingResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (context) =>
             {
                 var robots = "User-agent: *\nDisallow:\n";
 
@@ -76,7 +79,7 @@ public static partial class SeoEndpoints
                 .Replace("{{TrialDays}}", $"{AppPricing.TrialDays}", StringComparison.Ordinal)
                 .Replace("{{Server}}", $"€{AppPricing.ServerMonthly}", StringComparison.Ordinal);
 
-            app.MapGet("/llms.txt", [LandingResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (HttpContext context, IStringLocalizer<LandingStrings> localizer, TimeProvider timeProvider, LandingAddresses addresses) =>
+            app.MapMethods("/llms.txt", getAndHead, [LandingResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (HttpContext context, IStringLocalizer<LandingStrings> localizer, TimeProvider timeProvider, LandingAddresses addresses) =>
             {
                 context.Response.Headers.ContentType = "text/plain; charset=utf-8";
 
@@ -91,7 +94,7 @@ public static partial class SeoEndpoints
             // /pricing as Markdown for AI agents, which the page links from its head. AppPricing writes it from the texts and
             // the bill the page renders, so the two can't say different things; in English, the language agents read, with
             // links that carry this host's own address.
-            app.MapGet(AppPricing.MarkdownUrl, [LandingResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, IStringLocalizer<LandingStrings> localizer) =>
+            app.MapMethods(AppPricing.MarkdownUrl, getAndHead, [LandingResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, IStringLocalizer<LandingStrings> localizer) =>
             {
                 CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = LandingCultures.Default;
 
@@ -109,7 +112,7 @@ public static partial class SeoEndpoints
             // /cost as Markdown for AI agents, which the page links from its head. AppCostCase writes it from the texts and
             // the figures the page renders, so the two can't say different things; in English, with links that carry this
             // host's own address.
-            app.MapGet(AppCostCase.MarkdownUrl, [LandingResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, IStringLocalizer<LandingStrings> localizer) =>
+            app.MapMethods(AppCostCase.MarkdownUrl, getAndHead, [LandingResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, IStringLocalizer<LandingStrings> localizer) =>
             {
                 CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = LandingCultures.Default;
 
@@ -126,7 +129,7 @@ public static partial class SeoEndpoints
 
             // /cli as Markdown for AI agents, which the page links from its head. AppCliGuide writes it from the texts the page
             // renders, so the two can't say different things; in English, with links that carry this host's own address.
-            app.MapGet(AppCliGuide.MarkdownUrl, [LandingResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, IStringLocalizer<LandingStrings> localizer, IBitCliInstallVersion installVersion) =>
+            app.MapMethods(AppCliGuide.MarkdownUrl, getAndHead, [LandingResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, IStringLocalizer<LandingStrings> localizer, IBitCliInstallVersion installVersion) =>
             {
                 CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = LandingCultures.Default;
 
@@ -148,7 +151,7 @@ public static partial class SeoEndpoints
             }).CacheOutput(LandingOutputCaches.ResponseCache).ExcludeFromDescription();
 
             // The short brief an AI evaluating bit Fabric reads first, which llms.txt points to (See EvaluationBrief).
-            app.MapGet(EvaluationBrief.MarkdownUrl, [LandingResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, IStringLocalizer<LandingStrings> localizer, TimeProvider timeProvider, LandingAddresses addresses) =>
+            app.MapMethods(EvaluationBrief.MarkdownUrl, getAndHead, [LandingResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, IStringLocalizer<LandingStrings> localizer, TimeProvider timeProvider, LandingAddresses addresses) =>
             {
                 CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = LandingCultures.Default;
 
@@ -166,7 +169,7 @@ public static partial class SeoEndpoints
 
             foreach (var page in markdownPages.Where(page => handWritten.Contains(PageMarkdown.MarkdownUrl(page)) is false))
             {
-                app.MapGet(PageMarkdown.MarkdownUrl(page), [LandingResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, PageMarkdown pageMarkdown) =>
+                app.MapMethods(PageMarkdown.MarkdownUrl(page), getAndHead, [LandingResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, PageMarkdown pageMarkdown) =>
                 {
                     if (await pageMarkdown.Of(page, context.Request.GetBaseUrl(), context.RequestAborted) is not { } markdown)
                     {
@@ -180,7 +183,7 @@ public static partial class SeoEndpoints
                 }).CacheOutput(LandingOutputCaches.ResponseCache).ExcludeFromDescription();
             }
 
-            app.MapGet("/llms-full.txt", [LandingResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, PageMarkdown pageMarkdown, LandingAddresses addresses) =>
+            app.MapMethods("/llms-full.txt", getAndHead, [LandingResponseCache(SharedMaxAge = 3600 * 24)] async (HttpContext context, PageMarkdown pageMarkdown, LandingAddresses addresses) =>
             {
                 // A page that can't be read fails the whole file rather than leaving it out: a 503 isn't cached, a partial site would be.
                 if (await pageMarkdown.All(markdownPages, context.Request.GetBaseUrl(), PublicMcp.Address(addresses.Api), context.RequestAborted) is not { } full)
@@ -198,7 +201,7 @@ public static partial class SeoEndpoints
             // renewed by hand before it passes (See HomePageSeoTests).
             var securityTxt = ReadSeoFile("security.txt");
 
-            app.MapGet("/.well-known/security.txt", [LandingResponseCache(SharedMaxAge = 3600 * 24)] async (context) =>
+            app.MapMethods("/.well-known/security.txt", getAndHead, [LandingResponseCache(SharedMaxAge = 3600 * 24)] async (context) =>
             {
                 context.Response.Headers.ContentType = "text/plain; charset=utf-8";
 
