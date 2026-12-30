@@ -61,7 +61,7 @@ public class StatusNoticeShowsTheCurrentIncidentTests
     /// During an outage or maintenance, the notice shows the worst incident and its latest news - from bit Fabric's status
     /// page and from Atlassian Statuspage's documented <c>summary.json</c> - and maintenance only while it is near or under
     /// way; nothing when all is well. A notice the user closed stays closed until there is news. The app's access token
-    /// never goes to the status page; a status page that can't be reached shows nothing and floods no log; a broken
+    /// never goes to the status page; a status page that can't be reached changes nothing and floods no log; a broken
     /// summary or a wrong setting shows nothing and is logged; with no status page set nothing is asked.
     /// </summary>
     [TestMethod, TestCategory("FastTest")]
@@ -136,6 +136,20 @@ public class StatusNoticeShowsTheCurrentIncidentTests
             Assert.IsNull(await broken.GetNotice(TestContext.CancellationToken), "A broken summary is shown as a notice.");
             Assert.HasCount(1, broken.Logger.Errors, "A status page answering junk, a misconfigured address, goes unreported.");
         }
+
+        string? current = BitFabricSummary;
+        var during = new TestStatusPageService("https://api.example.com/summary.json", _ => current is null
+            ? throw new HttpRequestException("No such host is known.")
+            : new(HttpStatusCode.OK) { Content = new StringContent(current, System.Text.Encoding.UTF8, "application/json") });
+
+        var shown = await during.GetNotice(TestContext.CancellationToken);
+        Assert.IsNotNull(shown);
+
+        current = null;
+        Assert.AreEqual(shown, await during.GetNotice(TestContext.CancellationToken), "The notice goes away when the status page can't be reached for a moment.");
+
+        current = AllClearSummary;
+        Assert.IsNull(await during.GetNotice(TestContext.CancellationToken), "The notice stays once the incident is over.");
 
         var asked = false;
 
