@@ -5,11 +5,12 @@
 @using Bit.Fabric.Client.Core.Components.Pages.Tenants
 @inherits AppPageBase
 
-<AppPageData Title="@Localizer[nameof(AppStrings.NotAuthorizedPageTitle)]" />
+<AppPageData PageTitle="@Localizer[nameof(AppStrings.NotAuthorizedPageTitle)]"
+             Title="@(isUpdatingAuthState ? null : Localizer[nameof(AppStrings.NotAuthorizedPageTitle)].Value)" />
 
 @if (isUpdatingAuthState)
 {
-    <LoadingComponent />
+    <SectionLoading />
 }
 else
 {

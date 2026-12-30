@@ -94,6 +94,8 @@
     <HeadOutlet @rendermode=renderMode />
     <Link rel="apple-touch-icon" sizes="512x512" Href="images/icons/bit-icon-512.png" />
     <Link rel="manifest" Href="manifest.json" />
+    @* Boilerplate.Server.Web.styles.css only imports this file. A plain link, as Link adds a version the import doesn't have. *@
+    <link rel="preload" as="style" href="_content/Boilerplate.Client.Core/Boilerplate.Client.Core.bundle.scp.css" />
     <Link rel="stylesheet" Href="_content/Bit.BlazorUI/styles/bit.blazorui.css" />
     <Link rel="stylesheet" Href="_content/Bit.BlazorUI.Icons/styles/bit.blazorui.icons.css" />
     @*#if (theme == "Fluent2")*@
@@ -154,7 +156,7 @@
         <Script Src="_framework/bit.blazor.web.es2019.js" autostart="false"></Script>
         @* The values saved on the App settings page, which the WebAssembly app reads as it starts (See SavedAppSettingsService.Load). *@
         <Script>@((MarkupString)SavedClientValuesScript())</Script>
-        <Script Src="_content/Bit.Bswup/bit-bswup.js" sw="@($"service-worker.js?host=server-web-project&mode={serverWebSettings.WebAppRender.ServiceWorkerMode}")" blazorScript="_framework/bit.blazor.web.es2019.js" updateInterval="60" updateOnVisibility="true"></Script>
+        <Script Src="_content/Bit.Bswup/bit-bswup.js" sw="@($"service-worker.js?host=server-web-project&mode={serverWebSettings.WebAppRender.ServiceWorkerMode}")" blazorScript="_framework/bit.blazor.web.es2019.js" updateInterval="3600" updateOnVisibility="true"></Script>
         <Script Src="_content/Bit.Bswup/bit-bswup.progress.js"></Script>
         <AppBswupProgressBar />
         <Script Src="_content/Bit.Butil/bit-butil.js"></Script>
