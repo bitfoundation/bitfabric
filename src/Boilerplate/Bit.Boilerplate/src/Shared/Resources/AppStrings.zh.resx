@@ -657,28 +657,28 @@
   <!--#endif -->
   <!--#if (multitenant == true) -->
     <data name="Tenant" xml:space="preserve">
-    <value>租户</value>
+    <value>公司</value>
   </data>
     <data name="ManageAllTenants" xml:space="preserve">
-    <value>管理所有租户</value>
+    <value>管理所有公司</value>
   </data>
     <data name="ManageMyTenants" xml:space="preserve">
-    <value>管理我的租户</value>
+    <value>管理我的公司</value>
   </data>
     <data name="SwitchTenant" xml:space="preserve">
-    <value>切换租户</value>
+    <value>切换公司</value>
   </data>
     <data name="Domain" xml:space="preserve">
     <value>域名</value>
   </data>
     <data name="SelectTenantMessage" xml:space="preserve">
-    <value>您尚未选择任何租户。切换到您的某个租户，或创建一个新租户即可开始。</value>
+    <value>您尚未选择任何公司。切换到您的某家公司，或创建一家新公司即可开始。</value>
   </data>
     <data name="PendingInvitation" xml:space="preserve">
     <value>待处理的邀请</value>
   </data>
     <data name="CurrentTenant" xml:space="preserve">
-    <value>当前租户</value>
+    <value>当前公司</value>
   </data>
   <!--#endif-->
     <data name="TimeZone" xml:space="preserve">
@@ -1114,34 +1114,34 @@
   </data>
     <!--#if (multitenant == true) -->
   <data name="FeatureTenantManage" xml:space="preserve">
-    <value>管理租户</value>
+    <value>管理公司</value>
   </data>
   <data name="FeatureTenantManageDescription" xml:space="preserve">
-    <value>更改当前租户的详细信息。包括邀请他人加入。</value>
+    <value>更改当前公司的详细信息。包括邀请他人加入。</value>
   </data>
   <data name="FeatureTenantManageGlobal" xml:space="preserve">
-    <value>管理所有租户</value>
+    <value>管理所有公司</value>
   </data>
   <data name="FeatureTenantManageGlobalDescription" xml:space="preserve">
-    <value>查看应用的所有租户，启用或停用它们，并在其中任一租户中操作。供全局管理员使用。</value>
+    <value>查看应用的所有公司，启用或停用它们，并在其中任一公司中操作。供全局管理员使用。</value>
   </data>
   <data name="FeatureUsersManageGlobal" xml:space="preserve">
-    <value>管理所有租户的用户</value>
+    <value>管理所有公司的用户</value>
   </data>
   <data name="FeatureUsersManageGlobalDescription" xml:space="preserve">
-    <value>一起查看和管理所有租户的用户。删除用户会抹去其整个账户。供全局管理员使用。</value>
+    <value>一起查看和管理所有公司的用户。删除用户会抹去其整个账户。供全局管理员使用。</value>
   </data>
   <data name="FeatureTenantInvite" xml:space="preserve">
-    <value>邀请他人加入租户</value>
+    <value>邀请他人加入公司</value>
   </data>
   <data name="FeatureTenantInviteDescription" xml:space="preserve">
-    <value>通过电子邮件或电话号码邀请他人加入当前租户。</value>
+    <value>通过电子邮件或电话号码邀请他人加入当前公司。</value>
   </data>
   <data name="MaxTenants" xml:space="preserve">
-    <value>用户可创建的租户数</value>
+    <value>用户可创建的公司数</value>
   </data>
   <data name="MaxTenantsDescription" xml:space="preserve">
-    <value>一个用户最多可担任多少个租户的管理员。达到该数量后，将拒绝再创建新租户。只有全局管理员可以设置。</value>
+    <value>一个用户最多可担任多少家公司的管理员。达到该数量后，将拒绝再创建新公司。只有全局管理员可以设置。</value>
   </data>
     <!--#endif -->
     <!--#if (notification == true || signalR == true) -->
@@ -1552,10 +1552,10 @@
   </data>
     <!--#if (multitenant == true) -->
   <data name="AppSettingMaxTenantsCount" xml:space="preserve">
-    <value>用户可创建的租户数</value>
+    <value>用户可创建的公司数</value>
   </data>
   <data name="AppSettingMaxTenantsCountDescription" xml:space="preserve">
-    <value>一个用户最多可以担任多少个租户的管理员。用户组或用户的配额优先。</value>
+    <value>一个用户最多可以担任多少家公司的管理员。用户组或用户的配额优先。</value>
   </data>
     <!--#endif -->
     <!--#if (signalR == true) -->
@@ -1771,7 +1771,7 @@
     <value>什么畅销、何时、卖给谁</value>
   </data>
     <data name="NavMenuCompany" xml:space="preserve">
-    <value>公司</value>
+    <value>关于我们</value>
   </data>
     <data name="NavMenuCompanyLine" xml:space="preserve">
     <value>关于应用及其条款</value>
@@ -1810,7 +1810,7 @@
     <!--#endif -->
     <!--#if (multitenant == true) -->
     <data name="NavMenuManageAllTenantsLine" xml:space="preserve">
-    <value>应用的所有租户</value>
+    <value>应用的所有公司</value>
   </data>
     <!--#endif -->
     <data name="ComingSoonOnItsWay" xml:space="preserve">
@@ -1830,7 +1830,7 @@
   </data>
     <!--#if (multitenant == true) -->
     <data name="ComingSoonHasTenants" xml:space="preserve">
-    <value>租户，各自拥有自己的人员和数据</value>
+    <value>公司，各自拥有自己的人员和数据</value>
   </data>
     <!--#endif -->
     <data name="ComingSoonHasAppSettings" xml:space="preserve">

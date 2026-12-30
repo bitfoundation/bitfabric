@@ -397,13 +397,13 @@
         <value>Case</value>
     </data>
     <data name="NotAuthorizedCaseNoTenant" xml:space="preserve">
-        <value>Select a tenant</value>
+        <value>Select a business</value>
     </data>
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
-        <value>No tenant at all</value>
+        <value>No business at all</value>
     </data>
     <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
-        <value>Disabled in the only tenant</value>
+        <value>Disabled in the only business</value>
     </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>One device too many</value>
@@ -1369,16 +1369,16 @@ More in [your settings](/settings).</value>
         <value>Yes, until the parcel leaves us. Send us the **new address** and we'll change it today.</value>
     </data>
     <data name="AppAllTenantsTitle" xml:space="preserve">
-        <value>All tenants</value>
+        <value>All businesses</value>
     </data>
     <data name="AppAllTenantsDescription" xml:space="preserve">
-        <value>The app's own page of every tenant, for global admins.</value>
+        <value>The app's own page of every business, for global admins.</value>
     </data>
     <data name="AppMyTenantsTitle" xml:space="preserve">
-        <value>My tenants</value>
+        <value>My businesses</value>
     </data>
     <data name="AppMyTenantsDescription" xml:space="preserve">
-        <value>The app's own page of the tenants the user belongs to or was invited to.</value>
+        <value>The app's own page of the businesses the user belongs to or was invited to.</value>
     </data>
     <data name="MyTenantsEveryKind" xml:space="preserve">
         <value>Of every kind</value>
@@ -1474,10 +1474,10 @@ More in [your settings](/settings).</value>
         <value>Only an invitation</value>
     </data>
     <data name="NotAuthorizedCaseManyTenants" xml:space="preserve">
-        <value>Many tenants</value>
+        <value>Many businesses</value>
     </data>
     <data name="NotAuthorizedCaseOtherTenant" xml:space="preserve">
-        <value>No access in this tenant</value>
+        <value>No access in this business</value>
     </data>
     <data name="NotAuthorizedCasePrivilegeTwo" xml:space="preserve">
         <value>Two devices too many</value>

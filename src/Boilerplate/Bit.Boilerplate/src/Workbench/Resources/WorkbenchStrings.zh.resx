@@ -397,13 +397,13 @@
         <value>情况</value>
     </data>
     <data name="NotAuthorizedCaseNoTenant" xml:space="preserve">
-        <value>选择租户</value>
+        <value>选择公司</value>
     </data>
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
-        <value>没有任何租户</value>
+        <value>没有任何公司</value>
     </data>
     <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
-        <value>在唯一的租户中被禁用</value>
+        <value>在唯一的公司中被禁用</value>
     </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>多了一台设备</value>
@@ -1369,16 +1369,16 @@
         <value>可以，只要包裹尚未寄出。请把**新地址**发给我们，我们今天就更改。</value>
     </data>
     <data name="AppAllTenantsTitle" xml:space="preserve">
-        <value>所有租户</value>
+        <value>所有公司</value>
     </data>
     <data name="AppAllTenantsDescription" xml:space="preserve">
-        <value>应用中列出所有租户的页面，供全局管理员使用。</value>
+        <value>应用中列出所有公司的页面，供全局管理员使用。</value>
     </data>
     <data name="AppMyTenantsTitle" xml:space="preserve">
-        <value>我的租户</value>
+        <value>我的公司</value>
     </data>
     <data name="AppMyTenantsDescription" xml:space="preserve">
-        <value>应用中列出用户所属或受邀加入的租户的页面。</value>
+        <value>应用中列出用户所属或受邀加入的公司的页面。</value>
     </data>
     <data name="MyTenantsEveryKind" xml:space="preserve">
         <value>各种都有</value>
@@ -1474,10 +1474,10 @@
         <value>只有一份邀请</value>
     </data>
     <data name="NotAuthorizedCaseManyTenants" xml:space="preserve">
-        <value>租户很多</value>
+        <value>公司很多</value>
     </data>
     <data name="NotAuthorizedCaseOtherTenant" xml:space="preserve">
-        <value>在此租户中无权访问</value>
+        <value>在此公司中无权访问</value>
     </data>
     <data name="NotAuthorizedCasePrivilegeTwo" xml:space="preserve">
         <value>多了两台设备</value>

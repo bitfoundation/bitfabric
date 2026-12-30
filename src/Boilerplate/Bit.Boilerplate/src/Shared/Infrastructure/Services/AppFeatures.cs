@@ -14,7 +14,7 @@ public class AppFeatures
     // _Self limits the action to the user's own items: Todo_Manage_Self adds, edits and deletes the user's own to-do items.
     //#if (multitenant == true)
     // No scope reaches every item of the tenant the user is signed into: Todo_Manage, given to a user or a group, would manage that tenant's to-do items.
-    // _Global is for a page that shows every tenant's items together: Tenant_Manage_Global's All tenants page and Users_Manage_Global's Users page. Everywhere
+    // _Global is for a page that shows every tenant's items together: Tenant_Manage_Global's Manage all businesses page and Users_Manage_Global's Users page. Everywhere
     // else even a global admin switches into a tenant to see its items, so a resource gets a _Global feature only once it has such a page.
     // System features act on the whole deployment, which no tenant owns, so they take no scope and tenant admins don't get them.
     //#else

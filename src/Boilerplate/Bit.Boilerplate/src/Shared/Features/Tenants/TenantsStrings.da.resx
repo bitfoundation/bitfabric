@@ -119,25 +119,25 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ManageAllTenantsPageTitle" xml:space="preserve">
-    <value>Administrer alle tenants</value>
+    <value>Administrer alle virksomheder</value>
   </data>
   <data name="ManageMyTenantsPageTitle" xml:space="preserve">
-    <value>Administrer mine tenants</value>
+    <value>Administrer mine virksomheder</value>
   </data>
   <data name="CreateNewTenant" xml:space="preserve">
-    <value>Opret ny tenant</value>
+    <value>Opret ny virksomhed</value>
   </data>
   <data name="AddTenant" xml:space="preserve">
-    <value>Tilføj tenant</value>
+    <value>Tilføj virksomhed</value>
   </data>
   <data name="EditTenant" xml:space="preserve">
-    <value>Rediger tenant</value>
+    <value>Rediger virksomhed</value>
   </data>
   <data name="LeaveTenant" xml:space="preserve">
-    <value>Forlad tenant</value>
+    <value>Forlad virksomhed</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>Er du sikker på, at du vil forlade tenanten {0}?</value>
+    <value>Er du sikker på, at du vil forlade virksomheden {0}?</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>Deaktiver</value>
@@ -158,25 +158,25 @@
     <value>Udpeg først en anden administrator, da der altid skal være mindst én aktiv administrator.</value>
   </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
-    <value>Denne bruger er allerede medlem af tenanten.</value>
+    <value>Denne bruger er allerede medlem af virksomheden.</value>
   </data>
   <data name="DuplicateTenantName" xml:space="preserve">
-    <value>Tenantnavnet '{0}' er allerede i brug.</value>
+    <value>Virksomhedsnavnet '{0}' er allerede i brug.</value>
   </data>
   <data name="ReservedTenantName" xml:space="preserve">
-    <value>Tenantnavnet '{0}' er reserveret og kan ikke bruges.</value>
+    <value>Virksomhedsnavnet '{0}' er reserveret og kan ikke bruges.</value>
   </data>
   <data name="TenantCouldNotBeFound" xml:space="preserve">
-    <value>Tenanten blev ikke fundet.</value>
+    <value>Virksomheden blev ikke fundet.</value>
   </data>
   <data name="TenantNameRegexPatternError" xml:space="preserve">
-    <value>{0} skal være et gyldigt underdomænenavn, der består af små bogstaver, cifre og bindestreger (f.eks. my-tenant).</value>
+    <value>{0} skal være et gyldigt underdomænenavn, der består af små bogstaver, cifre og bindestreger (f.eks. my-business).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>Indtast tenantnavn</value>
+    <value>Indtast virksomhedsnavn</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>Indtast tenanttitel</value>
+    <value>Indtast virksomhedstitel</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
     <value>f.eks. myapp.com</value>
@@ -191,13 +191,13 @@
     <value>Domænet '{0}' er reserveret og kan ikke bruges.</value>
   </data>
   <data name="TenantDomainRecordNotFound" xml:space="preserve">
-    <value>Ingen TXT-post på {0} indeholder endnu denne tenants værdi. DNS-ændringer kan tage et par minutter om at slå igennem, så prøv igen om lidt.</value>
+    <value>Ingen TXT-post på {0} indeholder endnu denne virksomheds værdi. DNS-ændringer kan tage et par minutter om at slå igennem, så prøv igen om lidt.</value>
   </data>
   <data name="TenantDomainVerified" xml:space="preserve">
     <value>Bekræftet</value>
   </data>
   <data name="TenantDomainAddTxtRecord" xml:space="preserve">
-    <value>For at bevise, at {0} er dit, skal du tilføje denne TXT-post til dets DNS og derefter bekræfte den. Indtil da åbner domænet ikke denne tenant.</value>
+    <value>For at bevise, at {0} er dit, skal du tilføje denne TXT-post til dets DNS og derefter bekræfte den. Indtil da åbner domænet ikke denne virksomhed.</value>
   </data>
   <data name="TenantDomainRecordName" xml:space="preserve">
     <value>Navn på TXT-post</value>
@@ -209,22 +209,22 @@
     <value>Bekræft</value>
   </data>
   <data name="TenantDomainVerifiedMessage" xml:space="preserve">
-    <value>{0} åbner nu denne tenant.</value>
+    <value>{0} åbner nu denne virksomhed.</value>
   </data>
   <data name="TenantDomainNotVerified" xml:space="preserve">
     <value>{0} (ikke bekræftet)</value>
   </data>
   <data name="TenantDomainRecordMissing" xml:space="preserve">
-    <value>TXT-posten for {0} er væk. Tilføj den igen, og bekræft den, ellers holder {0} op med at åbne denne tenant {1}.</value>
+    <value>TXT-posten for {0} er væk. Tilføj den igen, og bekræft den, ellers holder {0} op med at åbne denne virksomhed {1}.</value>
   </data>
   <data name="TenantDomainLimitTitle" xml:space="preserve">
     <value>Begræns, hvem der kan få sit eget domæne, før din app går live</value>
   </data>
   <data name="TenantDomainLimitMessage" xml:space="preserve">
-    <value>En tenants navn giver et underdomæne til dit eget domæne, som du selv styrer. Et eget domæne styres af din kunde, og de links til login og nulstilling af adgangskode, som din app sender til folk på e-mail, åbner dér. Begræns det derfor i dit projekt, for eksempel til kunder på dit betalte abonnement. Dette projekt overlader beslutningen til dig, fordi den afhænger af din forretning.</value>
+    <value>En virksomheds navn giver et underdomæne til dit eget domæne, som du selv styrer. Et eget domæne styres af din kunde, og de links til login og nulstilling af adgangskode, som din app sender til folk på e-mail, åbner dér. Begræns det derfor i dit projekt, for eksempel til kunder på dit betalte abonnement. Dette projekt overlader beslutningen til dig, fordi den afhænger af din forretning.</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} har inviteret dig til at blive medlem af {1}. Åbn {2}, og log ind for at blive en del af tenanten.</value>
+    <value>{0} har inviteret dig til at blive medlem af {1}. Åbn {2}, og log ind for at blive en del af virksomheden.</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>Skift</value>
@@ -245,7 +245,7 @@
     <value>Vil du afvise invitationen til {0}? Dette kan ikke fortrydes - du skal have en ny invitation for at blive medlem.</value>
   </data>
   <data name="MaxTenantsReached" xml:space="preserve">
-    <value>Du er allerede administrator for {0} tenants, hvilket er det højeste antal, du kan have.</value>
+    <value>Du er allerede administrator for {0} virksomheder, hvilket er det højeste antal, du kan have.</value>
   </data>
   <data name="TenantLogo" xml:space="preserve">
     <value>Logo</value>
@@ -263,10 +263,10 @@
     <value>Brug standardfarven</value>
   </data>
   <data name="DisabledInTenant" xml:space="preserve">
-    <value>Deaktiveret i denne tenant</value>
+    <value>Deaktiveret i denne virksomhed</value>
   </data>
   <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
-    <value>Er du sikker på, at du vil deaktivere {0} i denne tenant? Brugeren logges ud af den nu og kan ikke åbne den, før vedkommende aktiveres igen. Brugerens andre tenants påvirkes ikke.</value>
+    <value>Er du sikker på, at du vil deaktivere {0} i denne virksomhed? Brugeren logges ud af den nu og kan ikke åbne den, før vedkommende aktiveres igen. Brugerens andre virksomheder påvirkes ikke.</value>
   </data>
   <data name="TenantAccessDisabled" xml:space="preserve">
     <value>Din adgang er deaktiveret</value>
@@ -275,37 +275,37 @@
     <value>Din adgang til {0} er deaktiveret. Bed en af administratorerne der om at aktivere den igen.</value>
   </data>
   <data name="SelectATenant" xml:space="preserve">
-    <value>Vælg en tenant</value>
+    <value>Vælg en virksomhed</value>
   </data>
   <data name="YourTenants" xml:space="preserve">
-    <value>Dine tenants</value>
+    <value>Dine virksomheder</value>
   </data>
   <data name="SearchTenants" xml:space="preserve">
-    <value>Søg i tenants</value>
+    <value>Søg i virksomheder</value>
   </data>
   <data name="NoTenantHasThisName" xml:space="preserve">
-    <value>Ingen tenant har dette navn.</value>
+    <value>Ingen virksomhed har dette navn.</value>
   </data>
   <data name="NotAuthorizedInvitedTitle" xml:space="preserve">
     <value>Accepter din invitation</value>
   </data>
   <data name="NotAuthorizedNoTenantTitle" xml:space="preserve">
-    <value>Du er ikke i en tenant endnu</value>
+    <value>Du er ikke i en virksomhed endnu</value>
   </data>
   <data name="NotAuthorizedOtherTenantTitle" xml:space="preserve">
     <value>Du har ikke adgang til denne side i {0}</value>
   </data>
   <data name="NotAuthorizedInvitedMessage" xml:space="preserve">
-    <value>Siden viser én tenants data. Accepter invitationen, så åbner den lige her.</value>
+    <value>Siden viser én virksomheds data. Accepter invitationen, så åbner den lige her.</value>
   </data>
   <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
-    <value>Siden viser én tenants data. Vælg din, så åbner den lige her.</value>
+    <value>Siden viser én virksomheds data. Vælg din, så åbner den lige her.</value>
   </data>
   <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
-    <value>Siden viser én tenants data. Opret en tenant, eller bed din om at invitere dig, og kom så tilbage.</value>
+    <value>Siden viser én virksomheds data. Opret en virksomhed, eller bed din om at invitere dig, og kom så tilbage.</value>
   </data>
   <data name="NotAuthorizedOtherTenantMessage" xml:space="preserve">
-    <value>En af dens administratorer kan give dig den. Har du adgang i en anden tenant, så skift til den her.</value>
+    <value>En af dens administratorer kan give dig den. Har du adgang i en anden virksomhed, så skift til den her.</value>
   </data>
   <data name="OneUserGroupInTenant" xml:space="preserve">
     <value>1 brugergruppe i {0}</value>
@@ -320,10 +320,10 @@
     <value>{0} brugere i {1}</value>
   </data>
   <data name="OneUserInAllTenants" xml:space="preserve">
-    <value>1 bruger i alle tenants</value>
+    <value>1 bruger i alle virksomheder</value>
   </data>
   <data name="UsersCountInAllTenants" xml:space="preserve">
-    <value>{0} brugere i alle tenants</value>
+    <value>{0} brugere i alle virksomheder</value>
   </data>
   <data name="InTenant" xml:space="preserve">
     <value>I {0}.</value>
@@ -353,7 +353,7 @@
     <value>Gemt.</value>
   </data>
   <data name="TenantBrandCardTitle" xml:space="preserve">
-    <value>Hver tenant kan have sit eget brand</value>
+    <value>Hver virksomhed kan have sit eget brand</value>
   </data>
   <data name="TenantBrandCardText" xml:space="preserve">
     <value>Sit eget logo, farve, assistentnavn og domæne, og kun de funktioner den har brug for. Opret den først, og tryk så på Rediger på den.</value>
@@ -383,9 +383,9 @@
     <value>Skift adresse</value>
   </data>
   <data name="TenantNameChangeMessage" xml:space="preserve">
-    <value>Navnet {0} åbner ikke længere denne tenant, så snart du gemmer. Links, der er sendt med det, holder op med at virke, og en anden tenant kan tage det.</value>
+    <value>Navnet {0} åbner ikke længere denne virksomhed, så snart du gemmer. Links, der er sendt med det, holder op med at virke, og en anden virksomhed kan tage det.</value>
   </data>
   <data name="TenantDomainChangeMessage" xml:space="preserve">
-    <value>{0} åbner ikke længere denne tenant, så snart du gemmer. Et nyt domæne åbner den først, når det er bekræftet.</value>
+    <value>{0} åbner ikke længere denne virksomhed, så snart du gemmer. Et nyt domæne åbner den først, når det er bekræftet.</value>
   </data>
 </root>

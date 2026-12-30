@@ -657,28 +657,28 @@
   <!--#endif -->
   <!--#if (multitenant == true) -->
     <data name="Tenant" xml:space="preserve">
-    <value>Tenant</value>
+    <value>Företag</value>
   </data>
     <data name="ManageAllTenants" xml:space="preserve">
-    <value>Hantera alla tenants</value>
+    <value>Hantera alla företag</value>
   </data>
     <data name="ManageMyTenants" xml:space="preserve">
-    <value>Hantera mina tenants</value>
+    <value>Hantera mina företag</value>
   </data>
     <data name="SwitchTenant" xml:space="preserve">
-    <value>Byt tenant</value>
+    <value>Byt företag</value>
   </data>
     <data name="Domain" xml:space="preserve">
     <value>Domän</value>
   </data>
     <data name="SelectTenantMessage" xml:space="preserve">
-    <value>Du har inte valt någon tenant ännu. Byt till en av dina tenants eller skapa en ny för att komma igång.</value>
+    <value>Du har inte valt något företag ännu. Byt till ett av dina företag eller skapa ett nytt för att komma igång.</value>
   </data>
     <data name="PendingInvitation" xml:space="preserve">
     <value>Väntande inbjudan</value>
   </data>
     <data name="CurrentTenant" xml:space="preserve">
-    <value>Nuvarande tenant</value>
+    <value>Nuvarande företag</value>
   </data>
   <!--#endif-->
     <data name="TimeZone" xml:space="preserve">
@@ -1114,34 +1114,34 @@
   </data>
     <!--#if (multitenant == true) -->
   <data name="FeatureTenantManage" xml:space="preserve">
-    <value>Hantera tenanten</value>
+    <value>Hantera företaget</value>
   </data>
   <data name="FeatureTenantManageDescription" xml:space="preserve">
-    <value>Ändra den aktuella tenantens uppgifter. Inkluderar att bjuda in personer till den.</value>
+    <value>Ändra det aktuella företagets uppgifter. Inkluderar att bjuda in personer till det.</value>
   </data>
   <data name="FeatureTenantManageGlobal" xml:space="preserve">
-    <value>Hantera alla tenants</value>
+    <value>Hantera alla företag</value>
   </data>
   <data name="FeatureTenantManageGlobalDescription" xml:space="preserve">
-    <value>Se alla appens tenants, slå på eller av dem och agera i vilken som helst av dem. För globala administratörer.</value>
+    <value>Se alla appens företag, slå på eller av dem och agera i vilket som helst av dem. För globala administratörer.</value>
   </data>
   <data name="FeatureUsersManageGlobal" xml:space="preserve">
-    <value>Hantera användare i alla tenants</value>
+    <value>Hantera användare i alla företag</value>
   </data>
   <data name="FeatureUsersManageGlobalDescription" xml:space="preserve">
-    <value>Se och hantera användarna i alla tenants tillsammans. Att ta bort en användare raderar hela kontot. För globala administratörer.</value>
+    <value>Se och hantera användarna i alla företag tillsammans. Att ta bort en användare raderar hela kontot. För globala administratörer.</value>
   </data>
   <data name="FeatureTenantInvite" xml:space="preserve">
-    <value>Bjud in personer till tenanten</value>
+    <value>Bjud in personer till företaget</value>
   </data>
   <data name="FeatureTenantInviteDescription" xml:space="preserve">
-    <value>Bjud in någon via e-post eller telefonnummer att gå med i den aktuella tenanten.</value>
+    <value>Bjud in någon via e-post eller telefonnummer att gå med i det aktuella företaget.</value>
   </data>
   <data name="MaxTenants" xml:space="preserve">
-    <value>Tenants som en användare kan skapa</value>
+    <value>Företag som en användare kan skapa</value>
   </data>
   <data name="MaxTenantsDescription" xml:space="preserve">
-    <value>Hur många tenants en användare kan vara administratör för. När gränsen är nådd nekas det att skapa en till. Bara globala administratörer anger den.</value>
+    <value>Hur många företag en användare kan vara administratör för. När gränsen är nådd nekas det att skapa ett till. Bara globala administratörer anger den.</value>
   </data>
     <!--#endif -->
     <!--#if (notification == true || signalR == true) -->
@@ -1552,10 +1552,10 @@
   </data>
     <!--#if (multitenant == true) -->
   <data name="AppSettingMaxTenantsCount" xml:space="preserve">
-    <value>Tenants som en användare kan skapa</value>
+    <value>Företag som en användare kan skapa</value>
   </data>
   <data name="AppSettingMaxTenantsCountDescription" xml:space="preserve">
-    <value>Hur många tenants en användare kan vara administratör för. En användargrupps eller en användares kvot går före.</value>
+    <value>Hur många företag en användare kan vara administratör för. En användargrupps eller en användares kvot går före.</value>
   </data>
     <!--#endif -->
     <!--#if (signalR == true) -->
@@ -1771,7 +1771,7 @@
     <value>Vad som säljer, när och till vem</value>
   </data>
     <data name="NavMenuCompany" xml:space="preserve">
-    <value>Företag</value>
+    <value>Om oss</value>
   </data>
     <data name="NavMenuCompanyLine" xml:space="preserve">
     <value>Om appen och dess villkor</value>
@@ -1810,7 +1810,7 @@
     <!--#endif -->
     <!--#if (multitenant == true) -->
     <data name="NavMenuManageAllTenantsLine" xml:space="preserve">
-    <value>Alla tenants i appen</value>
+    <value>Alla företag i appen</value>
   </data>
     <!--#endif -->
     <data name="ComingSoonOnItsWay" xml:space="preserve">
@@ -1830,7 +1830,7 @@
   </data>
     <!--#if (multitenant == true) -->
     <data name="ComingSoonHasTenants" xml:space="preserve">
-    <value>Tenants, var och en med egna personer och data</value>
+    <value>Företag, vart och ett med egna personer och data</value>
   </data>
     <!--#endif -->
     <data name="ComingSoonHasAppSettings" xml:space="preserve">

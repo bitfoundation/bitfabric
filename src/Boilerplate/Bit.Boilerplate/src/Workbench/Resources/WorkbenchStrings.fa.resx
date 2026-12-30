@@ -397,13 +397,13 @@
         <value>حالت</value>
     </data>
     <data name="NotAuthorizedCaseNoTenant" xml:space="preserve">
-        <value>یک مستأجر انتخاب کنید</value>
+        <value>یک شرکت انتخاب کنید</value>
     </data>
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
-        <value>بدون هیچ مستأجری</value>
+        <value>بدون هیچ شرکتی</value>
     </data>
     <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
-        <value>غیرفعال در تنها مستأجرش</value>
+        <value>غیرفعال در تنها شرکتش</value>
     </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>یک دستگاه اضافه</value>
@@ -1369,16 +1369,16 @@
         <value>بله، تا وقتی بسته از پیش ما نرفته باشد. **نشانی تازه** را بفرستید تا همین امروز عوضش کنیم.</value>
     </data>
     <data name="AppAllTenantsTitle" xml:space="preserve">
-        <value>همه مستأجرها</value>
+        <value>همه شرکت‌ها</value>
     </data>
     <data name="AppAllTenantsDescription" xml:space="preserve">
-        <value>صفحه‌ای از خود اپ با همه مستأجرها، برای مدیران کل.</value>
+        <value>صفحه‌ای از خود اپ با همه شرکت‌ها، برای مدیران کل.</value>
     </data>
     <data name="AppMyTenantsTitle" xml:space="preserve">
-        <value>مستأجرهای من</value>
+        <value>شرکت‌های من</value>
     </data>
     <data name="AppMyTenantsDescription" xml:space="preserve">
-        <value>صفحه‌ای از خود اپ با مستأجرهایی که کاربر عضوشان است یا به آن‌ها دعوت شده.</value>
+        <value>صفحه‌ای از خود اپ با شرکت‌هایی که کاربر عضوشان است یا به آن‌ها دعوت شده.</value>
     </data>
     <data name="MyTenantsEveryKind" xml:space="preserve">
         <value>از هر نوع</value>
@@ -1474,10 +1474,10 @@
         <value>فقط یک دعوت</value>
     </data>
     <data name="NotAuthorizedCaseManyTenants" xml:space="preserve">
-        <value>مستأجرهای زیاد</value>
+        <value>شرکت‌های زیاد</value>
     </data>
     <data name="NotAuthorizedCaseOtherTenant" xml:space="preserve">
-        <value>بدون دسترسی در این مستأجر</value>
+        <value>بدون دسترسی در این شرکت</value>
     </data>
     <data name="NotAuthorizedCasePrivilegeTwo" xml:space="preserve">
         <value>دو دستگاه اضافه</value>

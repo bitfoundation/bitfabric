@@ -397,13 +397,13 @@
         <value>Caso</value>
     </data>
     <data name="NotAuthorizedCaseNoTenant" xml:space="preserve">
-        <value>Selecciona un inquilino</value>
+        <value>Selecciona una empresa</value>
     </data>
     <data name="NotAuthorizedCaseNoTenants" xml:space="preserve">
-        <value>Ningún inquilino</value>
+        <value>Ninguna empresa</value>
     </data>
     <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
-        <value>Deshabilitado en su único inquilino</value>
+        <value>Deshabilitado en su única empresa</value>
     </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>Un dispositivo de más</value>
@@ -1369,16 +1369,16 @@ Más en [tus ajustes](/settings).</value>
         <value>Sí, hasta que el paquete salga de aquí. Envíanos la **nueva dirección** y la cambiamos hoy.</value>
     </data>
     <data name="AppAllTenantsTitle" xml:space="preserve">
-        <value>Todos los inquilinos</value>
+        <value>Todas las empresas</value>
     </data>
     <data name="AppAllTenantsDescription" xml:space="preserve">
-        <value>La página de la app con todos los inquilinos, para administradores globales.</value>
+        <value>La página de la app con todas las empresas, para administradores globales.</value>
     </data>
     <data name="AppMyTenantsTitle" xml:space="preserve">
-        <value>Mis inquilinos</value>
+        <value>Mis empresas</value>
     </data>
     <data name="AppMyTenantsDescription" xml:space="preserve">
-        <value>La página de la app con los inquilinos a los que el usuario pertenece o fue invitado.</value>
+        <value>La página de la app con las empresas a las que el usuario pertenece o fue invitado.</value>
     </data>
     <data name="MyTenantsEveryKind" xml:space="preserve">
         <value>De cada tipo</value>
@@ -1474,10 +1474,10 @@ Más en [tus ajustes](/settings).</value>
         <value>Solo una invitación</value>
     </data>
     <data name="NotAuthorizedCaseManyTenants" xml:space="preserve">
-        <value>Muchos inquilinos</value>
+        <value>Muchas empresas</value>
     </data>
     <data name="NotAuthorizedCaseOtherTenant" xml:space="preserve">
-        <value>Sin acceso en este inquilino</value>
+        <value>Sin acceso en esta empresa</value>
     </data>
     <data name="NotAuthorizedCasePrivilegeTwo" xml:space="preserve">
         <value>Dos dispositivos de más</value>

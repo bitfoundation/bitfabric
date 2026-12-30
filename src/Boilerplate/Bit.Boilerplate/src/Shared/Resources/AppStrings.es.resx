@@ -657,28 +657,28 @@
   <!--#endif -->
   <!--#if (multitenant == true) -->
     <data name="Tenant" xml:space="preserve">
-    <value>Inquilino</value>
+    <value>Empresa</value>
   </data>
     <data name="ManageAllTenants" xml:space="preserve">
-    <value>Administrar todos los inquilinos</value>
+    <value>Administrar todas las empresas</value>
   </data>
     <data name="ManageMyTenants" xml:space="preserve">
-    <value>Administrar mis inquilinos</value>
+    <value>Administrar mis empresas</value>
   </data>
     <data name="SwitchTenant" xml:space="preserve">
-    <value>Cambiar de inquilino</value>
+    <value>Cambiar de empresa</value>
   </data>
     <data name="Domain" xml:space="preserve">
     <value>Dominio</value>
   </data>
     <data name="SelectTenantMessage" xml:space="preserve">
-    <value>Aún no has seleccionado ningún inquilino. Cambia a uno de tus inquilinos o crea uno nuevo para comenzar.</value>
+    <value>Aún no has seleccionado ninguna empresa. Cambia a una de tus empresas o crea una nueva para comenzar.</value>
   </data>
     <data name="PendingInvitation" xml:space="preserve">
     <value>Invitación pendiente</value>
   </data>
     <data name="CurrentTenant" xml:space="preserve">
-    <value>Inquilino actual</value>
+    <value>Empresa actual</value>
   </data>
   <!--#endif-->
     <data name="TimeZone" xml:space="preserve">
@@ -1114,34 +1114,34 @@
   </data>
     <!--#if (multitenant == true) -->
   <data name="FeatureTenantManage" xml:space="preserve">
-    <value>Administrar el inquilino</value>
+    <value>Administrar la empresa</value>
   </data>
   <data name="FeatureTenantManageDescription" xml:space="preserve">
-    <value>Cambiar los datos del inquilino actual. Incluye invitar a personas a él.</value>
+    <value>Cambiar los datos de la empresa actual. Incluye invitar a personas a ella.</value>
   </data>
   <data name="FeatureTenantManageGlobal" xml:space="preserve">
-    <value>Administrar todos los inquilinos</value>
+    <value>Administrar todas las empresas</value>
   </data>
   <data name="FeatureTenantManageGlobalDescription" xml:space="preserve">
-    <value>Ver todos los inquilinos de la app, activarlos o desactivarlos y actuar en cualquiera de ellos. Para administradores globales.</value>
+    <value>Ver todas las empresas de la app, activarlas o desactivarlas y actuar en cualquiera de ellas. Para administradores globales.</value>
   </data>
   <data name="FeatureUsersManageGlobal" xml:space="preserve">
-    <value>Administrar los usuarios de todos los inquilinos</value>
+    <value>Administrar los usuarios de todas las empresas</value>
   </data>
   <data name="FeatureUsersManageGlobalDescription" xml:space="preserve">
-    <value>Ver y administrar juntos los usuarios de todos los inquilinos. Eliminar uno borra toda su cuenta. Para administradores globales.</value>
+    <value>Ver y administrar juntos los usuarios de todas las empresas. Eliminar uno borra toda su cuenta. Para administradores globales.</value>
   </data>
   <data name="FeatureTenantInvite" xml:space="preserve">
-    <value>Invitar a personas al inquilino</value>
+    <value>Invitar a personas a la empresa</value>
   </data>
   <data name="FeatureTenantInviteDescription" xml:space="preserve">
-    <value>Invitar a alguien por correo electrónico o número de teléfono a unirse al inquilino actual.</value>
+    <value>Invitar a alguien por correo electrónico o número de teléfono a unirse a la empresa actual.</value>
   </data>
   <data name="MaxTenants" xml:space="preserve">
-    <value>Inquilinos que un usuario puede crear</value>
+    <value>Empresas que un usuario puede crear</value>
   </data>
   <data name="MaxTenantsDescription" xml:space="preserve">
-    <value>De cuántos inquilinos puede ser administrador un usuario. Al llegar a ese número, se rechaza crear otro. Solo los administradores globales lo establecen.</value>
+    <value>De cuántas empresas puede ser administrador un usuario. Al llegar a ese número, se rechaza crear otra. Solo los administradores globales lo establecen.</value>
   </data>
     <!--#endif -->
     <!--#if (notification == true || signalR == true) -->
@@ -1552,10 +1552,10 @@
   </data>
     <!--#if (multitenant == true) -->
   <data name="AppSettingMaxTenantsCount" xml:space="preserve">
-    <value>Inquilinos que puede crear un usuario</value>
+    <value>Empresas que puede crear un usuario</value>
   </data>
   <data name="AppSettingMaxTenantsCountDescription" xml:space="preserve">
-    <value>De cuántos inquilinos puede ser administrador un usuario. La cuota de un grupo de usuarios o de un usuario tiene prioridad.</value>
+    <value>De cuántas empresas puede ser administrador un usuario. La cuota de un grupo de usuarios o de un usuario tiene prioridad.</value>
   </data>
     <!--#endif -->
     <!--#if (signalR == true) -->
@@ -1771,7 +1771,7 @@
     <value>Qué se vende, cuándo y a quién</value>
   </data>
     <data name="NavMenuCompany" xml:space="preserve">
-    <value>Empresa</value>
+    <value>Sobre nosotros</value>
   </data>
     <data name="NavMenuCompanyLine" xml:space="preserve">
     <value>Sobre la aplicación y sus condiciones</value>
@@ -1810,7 +1810,7 @@
     <!--#endif -->
     <!--#if (multitenant == true) -->
     <data name="NavMenuManageAllTenantsLine" xml:space="preserve">
-    <value>Todos los inquilinos de la aplicación</value>
+    <value>Todas las empresas de la aplicación</value>
   </data>
     <!--#endif -->
     <data name="ComingSoonOnItsWay" xml:space="preserve">
@@ -1830,7 +1830,7 @@
   </data>
     <!--#if (multitenant == true) -->
     <data name="ComingSoonHasTenants" xml:space="preserve">
-    <value>Inquilinos, cada uno con sus propias personas y datos</value>
+    <value>Empresas, cada una con sus propias personas y datos</value>
   </data>
     <!--#endif -->
     <data name="ComingSoonHasAppSettings" xml:space="preserve">
