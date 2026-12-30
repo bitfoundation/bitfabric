@@ -677,8 +677,8 @@ version stays, the database's container, Redis' and the others go back to what i
 - Start the first deployment to Test from the branch that holds the settings change: push it and push the `test-` tag
   of its last commit (section 1), the way every later change is tried there. Watch the run.
   The deploy job already fails when a container isn't healthy or the public address doesn't answer; when it does, read
-  that container's logs (`docker compose logs` in the deploy folder) before you change anything. Then check the environment at its public
-  address: the home page, signing up with its email, and a file upload. Read whatever can't be seen from outside through that environment's
+  that container's log in the run before you change anything. Then check the environment at its public address: the home
+  page, signing up with its email, and a file upload. Read whatever can't be seen from outside through that environment's
   dev-mcp.
 - The migrations seed `test@bitfabric.co`, a global admin, and an admin and a member of each sample tenant
   (`willow-admin@`, `willow-user@`, `summit-admin@` and `summit-user@bitfabric.co`), all with a password that is in this

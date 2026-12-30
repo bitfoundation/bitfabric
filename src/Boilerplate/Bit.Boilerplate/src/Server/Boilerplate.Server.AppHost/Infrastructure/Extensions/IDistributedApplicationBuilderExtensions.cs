@@ -44,7 +44,8 @@ public static class IDistributedApplicationBuilderExtensions
                 .WithArgs(
                     "--save", "",                        // Backend API has its own L1 in-memory cache, no need to have RDB snapshots for the L2 redis cache in case of failures.
                     "--appendonly", "no",                // Disables AOF persistence as well for the same reason.
-                    "--maxmemory-policy", "allkeys-lru"  // Evicts the least recently used keys once a --maxmemory is set. Without one, nothing is evicted.
+                    "--maxmemory", "256mb",
+                    "--maxmemory-policy", "allkeys-lru"  // Evicts the least recently used keys once it is full.
                 )
                 .WithOtlpExporter()
                 .PublishAsComposeRedis();
@@ -121,6 +122,7 @@ public static class IDistributedApplicationBuilderExtensions
                 .WithDbGate()
                 .WithDataVolume()
                 .WithImageTag("9.7") // An older version can't open the files a newer one has changed, so going back needs a backup.
+                .WithArgs("--binlog-expire-logs-seconds=259200") // Three days rather than 30: nothing here reads the binary logs, and they fill the disk.
                 .WithOtlpExporter()
                 .PublishAsHealthyComposeService("mysqladmin ping -h 127.0.0.1 -u root -p\"$$MYSQL_ROOT_PASSWORD\" --silent")
                 .AddDatabase("mysqldb");
