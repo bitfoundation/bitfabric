@@ -627,6 +627,8 @@ jobs:
       - name: Replace the apps
         id: apps
         timeout-minutes: 20
+        env:
+          UNDO_TO: ${{ steps.migrate.outputs.undo_to }}
         run: |
           apps=()
           while IFS= read -r service; do
@@ -691,6 +693,15 @@ jobs:
               if [[ "$health" == unhealthy ]] || (( SECONDS > deadline )); then
                 docker logs --tail 200 "$container" || true
                 echo "::error::A new container never got healthy ($health). The running version keeps serving, on the new database schema. Undoing the migrations is left to a person, as the new version's background jobs may have saved something."
+                if [[ -n "$UNDO_TO" ]]; then
+                  #if (api == "Standalone")
+                  api=SERVERAPI
+                  #else
+                  api=SERVERWEB
+                  #endif
+                  # The image is named because the .env goes back to the running version, whose image doesn't know them.
+                  echo "::notice::To undo them, which deletes what was saved in their new columns and tables, run this on the server as the runner's user: $(grep "^${api}_IMAGE=" "$(dirname "$COMPOSE_FILE")/.env") docker compose --project-name $COMPOSE_PROJECT_NAME --file $COMPOSE_FILE run --rm --no-deps --env MigrateDatabaseTo=$UNDO_TO migrations"
+                fi
                 exit 1
               fi
               sleep 5
@@ -857,7 +868,8 @@ jobs:
   build_blazor_hybrid_windows:
     name: build blazor hybrid (windows)
     # Off until the app ships on this platform: every run spends Actions minutes. Turn it on by changing the false to the
-    # environments that build it, such as `inputs.ENV_NAME == 'Production'`, and set the secrets its steps read.
+    # environments that build it, such as `inputs.ENV_NAME == 'Production'`, set the secrets its steps read, and put its
+    # line back under `parts` in cd-production.yml.
     if: false && (inputs.PARTS == 'everything' || inputs.PARTS == 'windows')
     needs: ci
     runs-on: windows-2025
@@ -963,7 +975,8 @@ jobs:
   build_blazor_hybrid_linux:
     name: build blazor hybrid (linux)
     # Off until the app ships on this platform: every run spends Actions minutes. Turn it on by changing the false to the
-    # environments that build it, such as `inputs.ENV_NAME == 'Production'`, and set the variables its steps read.
+    # environments that build it, such as `inputs.ENV_NAME == 'Production'`, set the variables its steps read, and put its
+    # line back under `parts` in cd-production.yml.
     if: false && (inputs.PARTS == 'everything' || inputs.PARTS == 'linux')
     needs: ci
     runs-on: ubuntu-26.04
@@ -1063,7 +1076,8 @@ jobs:
   build_blazor_hybrid_android:
     name: build blazor hybrid (android)
     # Off until the app ships on this platform: every run spends Actions minutes. Turn it on by changing the false to the
-    # environments that build it, such as `inputs.ENV_NAME == 'Production'`, and set the secrets its steps read.
+    # environments that build it, such as `inputs.ENV_NAME == 'Production'`, set the secrets its steps read, and put its
+    # line back under `parts` in cd-production.yml.
     if: false && (inputs.PARTS == 'everything' || inputs.PARTS == 'android')
     needs: ci
     runs-on: ubuntu-26.04
@@ -1188,7 +1202,8 @@ jobs:
   build_blazor_hybrid_iOS:
     name: build blazor hybrid (iOS)
     # Off until the app ships on this platform: every run spends Actions minutes. Turn it on by changing the false to the
-    # environments that build it, such as `inputs.ENV_NAME == 'Production'`, and set the secrets its steps read.
+    # environments that build it, such as `inputs.ENV_NAME == 'Production'`, set the secrets its steps read, and put its
+    # line back under `parts` in cd-production.yml.
     if: false && (inputs.PARTS == 'everything' || inputs.PARTS == 'iOS')
     needs: ci
     runs-on: xcode-27

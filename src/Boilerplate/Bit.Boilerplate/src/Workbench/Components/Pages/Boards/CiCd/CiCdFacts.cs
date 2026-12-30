@@ -237,7 +237,7 @@ public static class CiCdFacts
 
     public static readonly GuideExcerpt RollBack = new(Terminal, "gh workflow run cd-production.yml --ref v1.2.2", []);
 
-    public static readonly GuideExcerpt OnePart = new(Terminal, "gh workflow run cd-production.yml --ref main -f version=v1.2.3 -f parts=android", []);
+    public static readonly GuideExcerpt OnePart = new(Terminal, "gh workflow run cd-production.yml --ref main -f version=v1.2.3 -f parts=<part>", []);
 
     public static readonly GuideExcerpt CiSteps = new(CiFile, """
         - name: Verify formatting
@@ -267,10 +267,11 @@ public static class CiCdFacts
         build_blazor_hybrid_android:
           name: build blazor hybrid (android)
           # Off until the app ships on this platform: every run spends Actions minutes. Turn it on by changing the false to the
-          # environments that build it, such as `inputs.ENV_NAME == 'Production'`, and set the secrets its steps read.
+          # environments that build it, such as `inputs.ENV_NAME == 'Production'`, set the secrets its steps read, and put its
+          # line back under `parts` in cd-production.yml.
           if: false && (inputs.PARTS == 'everything' || inputs.PARTS == 'android')
           needs: ci
-        """, [5, 6]);
+        """, [6, 7]);
 
     public static readonly GuideExcerpt AppSettingsStep = new(CdTemplateFile, """
         - name: Update core appsettings.json
