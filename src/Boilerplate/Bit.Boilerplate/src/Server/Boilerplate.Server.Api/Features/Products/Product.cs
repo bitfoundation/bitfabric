@@ -52,7 +52,11 @@ public partial class Product
     [MaxLength(8)]
     public string? CurrencySymbol { get; set; }
 
-    /// <summary>The activity log records <see cref="DescriptionText"/> instead: a change of words reads there, one of markup doesn't.</summary>
+    /// <summary>
+    /// The product page renders it as it is, so whatever saves it runs it through the HTML sanitizer first (See
+    /// ProductController). The activity log records <see cref="DescriptionText"/> instead: a change of words reads there,
+    /// one of markup doesn't.
+    /// </summary>
     [MaxLength(4096), NotAudited]
     public string? DescriptionHTML { get; set; }
 
