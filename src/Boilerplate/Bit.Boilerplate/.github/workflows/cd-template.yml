@@ -103,14 +103,6 @@ jobs:
         run: bit api check --release
         timeout-minutes: 10
 
-      - name: Translate .resx files
-        timeout-minutes: 15
-        env:
-          OpenAI__ApiKey: ${{ secrets.OPENAI_APIKEY }}
-          OpenAI__Endpoint: ${{ vars.OPENAI_ENDPOINT }}
-        run: |
-          bit translate
-
       - name: Update core appsettings.json
         uses: devops-actions/variable-substitution@2344e258b5e8b1bd83b53f14271a410f7a4f5a44 # v3.1.0
         with:
@@ -899,15 +891,6 @@ jobs:
         with:
           arguments: --platforms windows --no-build
 
-      - name: Translate .resx files
-        timeout-minutes: 15
-        env:
-          OpenAI__ApiKey: ${{ secrets.OPENAI_APIKEY }}
-          OpenAI__Endpoint: ${{ vars.OPENAI_ENDPOINT }}
-        run: |
-          $PSNativeCommandUseErrorActionPreference = $true
-          bit translate
-
       - name: Update core appsettings.json
         uses: devops-actions/variable-substitution@2344e258b5e8b1bd83b53f14271a410f7a4f5a44 # v3.1.0
         with:
@@ -1005,14 +988,6 @@ jobs:
         timeout-minutes: 20
         with:
           arguments: --platforms linux --no-build
-
-      - name: Translate .resx files
-        timeout-minutes: 15
-        env:
-          OpenAI__ApiKey: ${{ secrets.OPENAI_APIKEY }}
-          OpenAI__Endpoint: ${{ vars.OPENAI_ENDPOINT }}
-        run: |
-          bit translate
 
       - name: Update core appsettings.json
         uses: devops-actions/variable-substitution@2344e258b5e8b1bd83b53f14271a410f7a4f5a44 # v3.1.0
@@ -1150,14 +1125,6 @@ jobs:
         run: echo "::warning::GOOGLE_SERVICES_JSON_FILE_BASE64 is not set, so the Android app gets no push notifications."
 #endif
 
-      - name: Translate .resx files
-        timeout-minutes: 15
-        env:
-          OpenAI__ApiKey: ${{ secrets.OPENAI_APIKEY }}
-          OpenAI__Endpoint: ${{ vars.OPENAI_ENDPOINT }}
-        run: |
-          bit translate
-
       - name: Update core appsettings.json
         uses: devops-actions/variable-substitution@2344e258b5e8b1bd83b53f14271a410f7a4f5a44 # v3.1.0
         with:
@@ -1237,14 +1204,6 @@ jobs:
         timeout-minutes: 20
         with:
           arguments: --platforms ios --no-build
-
-      - name: Translate .resx files
-        timeout-minutes: 15
-        env:
-          OpenAI__ApiKey: ${{ secrets.OPENAI_APIKEY }}
-          OpenAI__Endpoint: ${{ vars.OPENAI_ENDPOINT }}
-        run: |
-          bit translate
 
       - name: Update core appsettings.json
         uses: devops-actions/variable-substitution@2344e258b5e8b1bd83b53f14271a410f7a4f5a44 # v3.1.0

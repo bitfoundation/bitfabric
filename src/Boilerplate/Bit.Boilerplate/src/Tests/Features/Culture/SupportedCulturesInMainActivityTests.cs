@@ -10,8 +10,8 @@ namespace Boilerplate.Tests.Features.Culture;
 /// canonical and the lowercased casing. Miss one and every <c>https://your-app/xx-XX/...</c> link - the only form the
 /// server mints for that culture (See <c>UseCultureUrlRedirection</c>) - silently opens in the phone's browser
 /// instead of the installed app. No error anywhere; it just looks like a marketing problem.</item>
-/// <item><c>Bit.ResxTranslator.json</c>'s <c>SupportedLanguages</c> - without the language there, the CD pipelines
-/// deploy that culture with untranslated resources.</item>
+/// <item><c>Bit.ResxTranslator.json</c>'s <c>SupportedLanguages</c> - without the language there, <c>bit translate</c>
+/// skips it and no test asks for its translations.</item>
 /// <item>Client.Web's <c>index.html</c> - the cultures the standalone app can start in, each with only its own ICU data
 /// (See <c>CultureService.IsCultureDataLoaded</c>).</item>
 /// </list>
@@ -79,7 +79,7 @@ public partial class SupportedCulturesInMainActivityTests
 
         Assert.IsEmpty(missingLanguages,
             $"Bit.ResxTranslator.json's SupportedLanguages is missing: {string.Join(", ", missingLanguages)}. " +
-            "Without them, the CD pipelines deploy those cultures with untranslated resources.");
+            "Without them, bit translate skips those cultures and no test asks for their translations.");
     }
 
     [TestMethod, TestCategory("FastTest"), TestCategory("Localization")]
@@ -112,7 +112,7 @@ public partial class SupportedCulturesInMainActivityTests
     /// Walks up from the test binaries to the directory holding <c>Bit.ResxTranslator.json</c> - the repository root
     /// of the template's own tree AND of every generated project, which is what lets this test run in both.
     /// </summary>
-    private static string FindRepositoryRoot()
+    internal static string FindRepositoryRoot()
     {
         for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
         {

@@ -510,10 +510,8 @@ In a pipeline:
 - name: Install the bit CLI
   run: dotnet tool install --global Bit.Cli --version 12.0.0-pre-04
 
-- name: Translate .resx files
-  env:
-    OpenAI__ApiKey: ${{ secrets.OPENAI_APIKEY }}
-  run: bit translate
+- name: Check that no translation is missing
+  run: bit translate --check
 ```
 
 ## bit decode

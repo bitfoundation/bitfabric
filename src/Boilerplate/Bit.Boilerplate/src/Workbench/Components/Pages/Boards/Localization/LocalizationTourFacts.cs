@@ -177,19 +177,23 @@ public static class LocalizationTourFacts
             new("fails", "The run fails until you update it", false, "It can't tell a reworded value from a translated one.")
         ]));
 
-    public static readonly GuideStop Deploy = new("deploy", "In CD", BitIconName.Rocket, "Translate as you deploy",
-        "Commit the languages that matter to you; the CD pipeline fills in the rest before it publishes.",
+    public static readonly GuideStop Deploy = new("deploy", "Before a release", BitIconName.Rocket, "Every language, before it ships",
+        "Add a text in every language at once: a test fails while one lacks it, and a deployment translates nothing.",
         [
-            new GuideText("You don't have to translate or commit every language. Translate by hand the keys and languages that matter to you, and leave the others missing, or leave a language out of the repository altogether. Every build that publishes runs `bit translate` first, so what ships is complete, and the source stays small."),
-            new GuideCode(LocalizationFacts.CdStep),
-            new GuideText("The server, Windows, Linux, Android and iOS builds of `.github/workflows/cd-template.yml` each run it, after bit platform's `bit-setup` action installs bit CLI."),
-            new GuideCallout(true, "The names must match", "The secret is `OPENAI_APIKEY` (no underscore between API and KEY), and the endpoint is the repository variable `OPENAI_ENDPOINT`. Without a key, `bit translate` only checks, like `--check`, and fails the deploy whenever a `.resx` key is untranslated; leave the secret blank only when every translation is committed.")
+            new GuideText("The change that adds a text brings it in every language, so somebody can read each translation before a user does. `bit translate` writes them, or your AI agent does with the `localize-strings` skill."),
+            new GuideText("`TranslationsMatchTheirNeutralFileTests` reads every `.resx` file and fails when:"),
+            new GuideList(
+                "a language of `Bit.ResxTranslator.json` lacks a text, or has no file for it at all;",
+                "a translation's `{0}` placeholders aren't those of the English;",
+                "a value is blank;",
+                "a language still has a text that the English file no longer does."),
+            new GuideText("It is one of the tests every deployment waits for (the CI/CD board, `/boards/ci-cd`), so a release never shows English in the middle of a translated page.")
         ],
-        new("nokey", "You commit only English and Persian and leave OPENAI_APIKEY blank. What does the next deploy do?",
+        new("onlyenglish", "You add a text in English only and deploy. What happens?",
         [
-            new("english", "It ships, and Swedish users see English", false, "That's what a missing key does at run time; the CD step won't let it get that far."),
-            new("skips", "It skips translating and ships what's committed", false, "Without a key it only checks, and the check fails."),
-            new("fails", "It fails at the translate step", true, "With languages missing and no key, bit translate stops the build rather than ship English to them.")
+            new("english", "It ships, and Swedish users see English", false, "That's what a missing text does while you build; the tests stop the deployment before it ships."),
+            new("filled", "The deployment translates it", false, "A deployment translates nothing: nobody would read what it wrote."),
+            new("fails", "The deployment stops at the tests", true, "TranslationsMatchTheirNeutralFileTests names the languages that lack it; run bit translate, read what it wrote and commit it.")
         ]));
 
     public static readonly GuideStop Url = new("url", "Culture in the URL", BitIconName.Link, "The culture is part of the URL",
@@ -267,7 +271,7 @@ public static class LocalizationTourFacts
         new(BitIconName.Server, "The server localizes from the request's Accept-Language, so its messages arrive translated."),
         new(BitIconName.Contact, "[DtoResourceType] on a DTO makes its rules and labels resource keys, on the client and the server."),
         new(BitIconName.Edit, "Forms use AppDataAnnotationsValidator, and DisplayErrors puts the server's errors on their fields."),
-        new(BitIconName.Translate, "bit translate fills in missing keys with an LLM and keeps the rest; the CD runs it with OPENAI_APIKEY."),
+        new(BitIconName.Translate, "bit translate fills in missing keys with an LLM and keeps the rest; a test fails while a language lacks a text."),
         new(BitIconName.Link, "Pages live at /{culture}/...: query, route, cookie, then browser decide, and a bare URL is redirected."),
         new(BitIconName.LocaleLanguage, "A new language goes in SupportedCultures, MainActivity's DataPathPrefixes, index.html's cultures and SupportedLanguages.")
     ];
