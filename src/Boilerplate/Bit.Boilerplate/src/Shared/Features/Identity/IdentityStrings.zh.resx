@@ -1242,7 +1242,7 @@
     <value>您添加、更改或删除的内容会显示在这里，您的登录和安全更改也一样。</value>
   </data>
   <data name="AuditNewIpAlerted" xml:space="preserve">
-    <value>新 IP：我们已向您发送电子邮件和短信</value>
+    <value>新 IP：我们已向您发送消息</value>
   </data>
   <data name="AuditShowOlder" xml:space="preserve">
     <value>显示更早的</value>

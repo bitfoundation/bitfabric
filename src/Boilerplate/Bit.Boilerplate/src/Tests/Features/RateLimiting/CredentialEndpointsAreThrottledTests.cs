@@ -121,6 +121,23 @@ public class CredentialEndpointsAreThrottledTests
     }
     //#endif
 
+    /// <summary>Each picture costs the server work, and one that replaces another a purge of the CDN's, which are few.</summary>
+    [TestMethod]
+    public async Task UploadingAPictureIsThrottled()
+    {
+        await using var server = new AppTestServer();
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await using var client = server.CreateAppClient();
+        await TestAccountUtils.CreateAndSignIn(client, TestContext.CancellationToken);
+
+        // Without a file, so none of them is stored.
+        var served = await SendBurst(() => client.HttpClient.PostAsync("api/v1/Attachment/UploadUserProfileImage", new MultipartFormDataContent { { new StringContent(""), "nothing" } }, TestContext.CancellationToken));
+
+        Assert.Contains(true, served, "Every picture was refused.");
+        Assert.Contains(false, served, $"None of {BurstSize} pictures was refused.");
+    }
+
     /// <summary>Makes the call <paramref name="size"/> times at once, and returns for each whether it got past the limit.</summary>
     private static Task<bool[]> SendBurst(Func<Task> call, int size = BurstSize) => Task.WhenAll(Enumerable.Range(0, size).Select(async _ =>
     {

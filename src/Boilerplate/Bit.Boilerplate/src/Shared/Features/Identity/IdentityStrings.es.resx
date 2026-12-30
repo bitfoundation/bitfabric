@@ -1242,7 +1242,7 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
     <value>Lo que añadas, cambies o elimines aparece aquí, al igual que tus inicios de sesión y cambios de seguridad.</value>
   </data>
   <data name="AuditNewIpAlerted" xml:space="preserve">
-    <value>Nueva IP: te enviamos un correo y un SMS</value>
+    <value>Nueva IP: te enviamos un mensaje</value>
   </data>
   <data name="AuditShowOlder" xml:space="preserve">
     <value>Mostrar anteriores</value>

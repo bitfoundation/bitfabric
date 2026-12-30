@@ -1242,7 +1242,7 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
     <value>Ce que vous ajoutez, modifiez ou supprimez s'affiche ici, tout comme vos connexions et vos changements de sécurité.</value>
   </data>
   <data name="AuditNewIpAlerted" xml:space="preserve">
-    <value>Nouvelle IP : nous vous avons envoyé un e-mail et un SMS</value>
+    <value>Nouvelle IP : nous vous avons envoyé un message</value>
   </data>
   <data name="AuditShowOlder" xml:space="preserve">
     <value>Afficher plus ancien</value>

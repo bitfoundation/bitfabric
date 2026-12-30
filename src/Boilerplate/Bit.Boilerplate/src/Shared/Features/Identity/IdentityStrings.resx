@@ -1242,7 +1242,7 @@ Any device past {0} signs in with fewer features.</value>
     <value>What you add, change or delete shows up here, and so do your sign-ins and security changes.</value>
   </data>
   <data name="AuditNewIpAlerted" xml:space="preserve">
-    <value>New IP: we sent you an email and a text</value>
+    <value>New IP: we sent you a message</value>
   </data>
   <data name="AuditShowOlder" xml:space="preserve">
     <value>Show older</value>

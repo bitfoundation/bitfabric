@@ -2,6 +2,7 @@
 using Bit.Bmage;
 using FluentStorage.Storage;
 using System.Diagnostics.Metrics;
+using Microsoft.AspNetCore.RateLimiting;
 using Boilerplate.Server.Api.Features.Identity;
 //#if (multitenant == true)
 using Boilerplate.Server.Api.Features.Tenants;
@@ -41,7 +42,7 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
     // For open telemetry metrics
     private static readonly Histogram<double> updateResizeDurationHistogram = Meter.Current.CreateHistogram<double>("attachment.resize_duration", "ms", "Elapsed time to resize and persist an uploaded image");
 
-    [HttpPost]
+    [HttpPost, EnableRateLimiting(RateLimitOptionsExtensions.IDENTITY)]
     [RequestSizeLimit(MaxUploadSizeBytes)]
     public async Task<IActionResult> UploadUserProfileImage(IFormFile? file, CancellationToken cancellationToken)
     {
@@ -79,7 +80,7 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
     /// Stores the logo of the tenant the user is signed into and answers with the id it was stored under. The id is new each
     /// time, so a page or a cache that still shows the old one never takes one for the other.
     /// </summary>
-    [HttpPost]
+    [HttpPost, EnableRateLimiting(RateLimitOptionsExtensions.IDENTITY)]
     [RequestSizeLimit(MaxUploadSizeBytes)]
     [Authorize(Policy = AuthPolicies.TENANT_SELECTED), Authorize(Policy = AppFeatures.Management.Tenant_Manage)]
     public async Task<IActionResult> UploadTenantLogo(IFormFile? file, CancellationToken cancellationToken)
@@ -109,7 +110,7 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
     /// their profile image included - by naming its id.
     /// </para>
     /// </summary>
-    [HttpPost]
+    [HttpPost, EnableRateLimiting(RateLimitOptionsExtensions.IDENTITY)]
     [RequestSizeLimit(MaxUploadSizeBytes)]
     [FeatureSwitch(nameof(FeatureSwitches.AiChat))]
     public async Task<IActionResult> UploadAiChatImage(IFormFile? file, CancellationToken cancellationToken)
@@ -415,7 +416,7 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
             // The replacement is stored under the very key the old bytes were (See GetFilePath), so nothing else
             // invalidates the copies already on the edge and in browsers. In the finally because a second kind that
             // fails still leaves the first one replaced, and the edge still holding what it replaced.
-            if (wroteAnyBlob)
+            if (wroteAnyBlob && existingKinds.Length > 0)
             {
                 await responseCacheService.PurgeAttachmentCache(attachmentId);
             }

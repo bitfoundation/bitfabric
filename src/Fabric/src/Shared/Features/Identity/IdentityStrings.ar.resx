@@ -1194,7 +1194,7 @@
     <value>ما تضيفه أو تغيّره أو تحذفه يظهر هنا، وكذلك عمليات تسجيل دخولك وتغييرات الأمان.</value>
   </data>
   <data name="AuditNewIpAlerted" xml:space="preserve">
-    <value>عنوان IP جديد: أرسلنا إليك بريدًا إلكترونيًا ورسالة نصية</value>
+    <value>عنوان IP جديد: أرسلنا إليك رسالة</value>
   </data>
   <data name="AuditShowOlder" xml:space="preserve">
     <value>عرض الأقدم</value>

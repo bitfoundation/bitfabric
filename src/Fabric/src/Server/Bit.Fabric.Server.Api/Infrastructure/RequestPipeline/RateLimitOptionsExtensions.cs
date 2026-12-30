@@ -7,7 +7,7 @@ public static class RateLimitOptionsExtensions
 {
     /// <summary>
     /// Applied with <c>[EnableRateLimiting(RateLimitOptionsExtensions.IDENTITY)]</c> to the endpoints that
-    /// verify a secret or send a message to a stranger.
+    /// verify a secret, send a message to a stranger or store a picture.
     /// </summary>
     public const string IDENTITY = "identity";
 

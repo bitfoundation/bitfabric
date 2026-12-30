@@ -78,8 +78,8 @@ public static partial class Program
 
         app.MapBitFabricEndpoints(OAuthEndpoints.AuthorizationFor(OAuthResources.BitFabricPath), ApiBitFabricSettings.Add);
 
-        app.MapOpenApi().CacheOutput("AppResponseCachePolicy");
-        app.MapScalarApiReference().CacheOutput("AppResponseCachePolicy");
+        app.MapOpenApi().CacheOutput("OpenApi");
+        app.MapScalarApiReference();
         app.MapGet("/", () => Results.Redirect("/scalar")).ExcludeFromDescription();
         app.MapGet("/swagger", () => Results.Redirect("/scalar")).ExcludeFromDescription();
 
