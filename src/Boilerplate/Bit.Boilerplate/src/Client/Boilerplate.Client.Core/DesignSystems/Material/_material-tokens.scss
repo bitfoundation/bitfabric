@@ -1,5 +1,6 @@
 @use "sass:list";
 @use "sass:map";
+@use "sass:math";
 @use "sass:string";
 
 // Material 3 Expressive's tokens under their own names (--md-sys-*), as Jetpack Compose Material3 1.5 ships them, and bit
@@ -20,7 +21,7 @@
 }
 
 @function md-on-surface($opacity) {
-    @return color-mix(in srgb, #{md(on-surface)} #{$opacity}, transparent);
+    @return var(--md-on-surface-#{math.div($opacity, 1%)});
 }
 
 // A spring's duration under bit's reduced motion: 0.01ms rather than 0, so a transitionend still fires.
@@ -57,6 +58,10 @@
     ) {
         --app-tenant-#{$role}: color-mix(in srgb, #{$mix});
         --md-sys-color-#{$role}: var(--app-tenant-#{$role}, #{material-seed-color($role, $theme)});
+
+        @supports not (color: color-mix(in srgb, red, red)) {
+            --md-sys-color-#{$role}: #{material-seed-color($role, $theme)};
+        }
     }
 
     --md-sys-color-primary: var(--app-tenant-accent, #{material-seed-color(primary, $theme)});
@@ -86,6 +91,12 @@
     --bit-clr-#{$name}-focus: #{md(secondary)} !important;
     --bit-clr-#{$name}-fg: #{$fg} !important;
     --bit-clr-#{$name}-tint: #{$tint} !important;
+
+    // A browser without color-mix() would draw no fill under the label.
+    @supports not (color: color-mix(in srgb, red, red)) {
+        --bit-clr-#{$name}-hover: #{$fill} !important;
+        --bit-clr-#{$name}-active: #{$fill} !important;
+    }
 }
 
 @mixin material-bit-neutral($name, $base, $hover, $active) {
@@ -120,7 +131,7 @@
     @include material-bit-neutral(bg-sec, md(surface-container-low), md-layer(md(on-surface), md(surface-container-low), 8%), md-layer(md(on-surface), md(surface-container-low), 10%));
     @include material-bit-neutral(bg-ter, md(surface-container-highest), md-layer(md(on-surface), md(surface-container-highest), 8%), md-layer(md(on-surface), md(surface-container-highest), 10%));
     --bit-clr-bg-dis: #{md-on-surface(10%)} !important;
-    --bit-clr-bg-overlay: color-mix(in srgb, #{md(scrim)} 32%, transparent) !important;
+    --bit-clr-bg-overlay: rgb(0 0 0 / 0.32) !important;
 
     @include material-bit-neutral(brd-pri, md(outline), md(on-surface), md(on-surface));
     @include material-bit-neutral(brd-sec, md(outline-variant), md(outline), md(outline));
@@ -178,6 +189,17 @@ $material-spring-slow-effects: linear(0, 0.02 2.5%, 0.08 5.5%, 0.458 18.3%, 0.62
     --md-sys-elevation-level1: #{$material-shadow-1};
     --md-sys-elevation-level2: #{$material-shadow-2};
     --md-sys-elevation-level3: #{$material-shadow-3};
+
+    @each $opacity in 4, 8, 10, 12, 38 {
+        --md-on-surface-#{$opacity}: color-mix(in srgb, #{md(on-surface)} #{$opacity * 1%}, transparent);
+    }
+
+    @supports not (color: color-mix(in srgb, red, red)) {
+        @each $opacity in 4, 8, 10, 12 {
+            --md-on-surface-#{$opacity}: #{md(surface-container-highest)};
+        }
+        --md-on-surface-38: #{md(outline)};
+    }
 }
 
 // bit's own Material preset (Bit.BlazorUI.Extras/Styles/Material/tokens.material.scss) as the base, moved to Compose

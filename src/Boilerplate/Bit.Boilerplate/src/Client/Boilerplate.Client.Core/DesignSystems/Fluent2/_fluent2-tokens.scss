@@ -154,6 +154,12 @@ $fluent2-colors: (
     --bit-clr-wrn: #{fluent2(colorStatusWarningBackground3)};
     --bit-clr-wrn-hover: color-mix(in srgb, #{fluent2(colorStatusWarningBackground3)} 90%, #000000);
     --bit-clr-wrn-active: color-mix(in srgb, #{fluent2(colorStatusWarningBackground3)} 80%, #000000);
+
+    @supports not (color: color-mix(in srgb, red, red)) {
+        --bit-clr-wrn-hover: #{fluent2(colorStatusWarningBackground3)};
+        --bit-clr-wrn-active: #{fluent2(colorStatusWarningBackground3)};
+    }
+
     --bit-clr-wrn-fg: #{fluent2(colorStatusWarningForeground1)};
     --bit-clr-wrn-tint: #{fluent2(colorStatusWarningBackground1)};
     --bit-clr-suc-fg: #{fluent2(colorStatusSuccessForeground1)};

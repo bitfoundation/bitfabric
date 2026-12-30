@@ -1878,7 +1878,7 @@ $material-button-corner: 1.75rem;
         }
 
         .app-more-overlay {
-            --bit-DropMenu-overlay-background: color-mix(in srgb, #{md(scrim)} 32%, transparent);
+            --bit-DropMenu-overlay-background: var(--bit-clr-bg-overlay);
         }
     }
 }
