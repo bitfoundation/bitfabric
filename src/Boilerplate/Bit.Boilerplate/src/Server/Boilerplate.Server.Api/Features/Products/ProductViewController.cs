@@ -10,7 +10,7 @@ namespace Boilerplate.Server.Api.Features.Products;
 public partial class ProductViewController : AppControllerBase, IProductViewController
 {
     [AllowAnonymous]
-    [HttpGet, EnableQuery(PageSize = 100), AppResponseCache(MaxAge = 60 * 5, UserAgnostic = true)]
+    [HttpGet, EnablePagedQuery, AppResponseCache(MaxAge = 60 * 5, UserAgnostic = true)]
     public IQueryable<ProductDto> Get()
     {
         return PublishedProducts.Project();
@@ -38,7 +38,7 @@ public partial class ProductViewController : AppControllerBase, IProductViewCont
     // This method needs to be implemented based on the logic required in each business.
     // EnsureStableOrdering off: OData's stable order by key would replace the random one.
     [AllowAnonymous]
-    [EnableQuery(PageSize = 100, EnsureStableOrdering = false), HttpGet("{id}"), AppResponseCache(MaxAge = 60 * 5, UserAgnostic = true, SharedCacheTag = ProductDto.OtherProductsCacheTag)]
+    [EnablePagedQuery(EnsureStableOrdering = false), HttpGet("{id}"), AppResponseCache(MaxAge = 60 * 5, UserAgnostic = true, SharedCacheTag = ProductDto.OtherProductsCacheTag)]
     public IQueryable<ProductDto> GetSimilar(int id)
     {
         var similarProducts = Get()
@@ -60,7 +60,7 @@ public partial class ProductViewController : AppControllerBase, IProductViewCont
 
     // The nearest numbers first, so neighbors lead to each other rather than every page to the same ten.
     [AllowAnonymous]
-    [EnableQuery(PageSize = 100, EnsureStableOrdering = false), HttpGet("{id}"), AppResponseCache(MaxAge = 60 * 5, UserAgnostic = true, SharedCacheTag = ProductDto.OtherProductsCacheTag)]
+    [EnablePagedQuery(EnsureStableOrdering = false), HttpGet("{id}"), AppResponseCache(MaxAge = 60 * 5, UserAgnostic = true, SharedCacheTag = ProductDto.OtherProductsCacheTag)]
     public async Task<IQueryable<ProductDto>> GetSiblings(int id, CancellationToken cancellationToken)
     {
         var categoryId = await PublishedProducts

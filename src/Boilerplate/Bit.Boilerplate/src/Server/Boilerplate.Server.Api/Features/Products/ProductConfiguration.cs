@@ -10,12 +10,20 @@ public partial class ProductConfiguration : IEntityTypeConfiguration<Product>
     {
         //#if (multitenant == true)
         builder.HasIndex(p => new { p.TenantId, p.Name }).IsUnique();
+        // The store's newest products, its featured ones and each category's picture.
+        builder.HasIndex(p => new { p.TenantId, p.IsPublished, p.CreatedOn });
+        builder.HasIndex(p => new { p.TenantId, p.IsPublished, p.IsFeatured, p.CreatedOn });
+        builder.HasIndex(p => new { p.TenantId, p.CategoryId, p.IsPublished, p.IsFeatured, p.CreatedOn }).HasDatabaseName("IX_Products_CategoryPictures"); // Its default name is too long for PostgreSQL.
         //#endif
         //#if (IsInsideProjectTemplate == true)
         /*
         //#endif
         //#if (multitenant != true)
         builder.HasIndex(p => p.Name).IsUnique();
+        // The store's newest products, its featured ones and each category's picture.
+        builder.HasIndex(p => new { p.IsPublished, p.CreatedOn });
+        builder.HasIndex(p => new { p.IsPublished, p.IsFeatured, p.CreatedOn });
+        builder.HasIndex(p => new { p.CategoryId, p.IsPublished, p.IsFeatured, p.CreatedOn });
         //#endif
         //#if (IsInsideProjectTemplate == true)
         */

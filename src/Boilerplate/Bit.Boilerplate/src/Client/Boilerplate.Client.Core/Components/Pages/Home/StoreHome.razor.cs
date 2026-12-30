@@ -73,6 +73,11 @@ public partial class StoreHome
         (Localizer[nameof(AppStrings.YoursFromTheStart)], Localizer[nameof(AppStrings.YoursFromTheStartMessage)], "https://bitfabric.co")
     ];
 
+    //#if (multitenant == true && signalR == true)
+    /// <summary>The tenant's profile is cascaded as a class instance, which would re-render the store, every card of it included, on each of MainLayout's renders.</summary>
+    protected override object? GetParametersRenderKey() => (CurrentDir, AssistantName, canAskAssistant, CategoryInUrl, SearchInUrl, SortInUrl);
+
+    //#endif
     protected override async Task OnParamsSetAsync()
     {
         await base.OnParamsSetAsync();

@@ -57,14 +57,14 @@ public static class ApiODataTourFacts
             new GuideList(
                 "`maxTopValue: 100`: a request for more than 100 rows gets 400 Bad Request, not 100 rows. Ask for pages.",
                 "`$skip` without `$orderby` pages through rows in no set order, so a row can show on two pages or none. Always sort when you page.",
-                "`[EnableQuery(PageSize = 100)]` caps an answer the other way: a request without `$top` gets at most 100 rows. The Sales module's public `ProductViewController`, which is `[AllowAnonymous]`, uses it."),
+                "`[EnablePagedQuery]` caps an answer the other way: a request without `$top` gets at most 100 rows. The Sales module's public `ProductViewController`, which is `[AllowAnonymous]`, uses it."),
             new GuideTable(["Request", "Returns"], [.. ApiODataFacts.Examples.Select(example => new[] { $"`{example.Request}`", example.Means })]),
             new GuideText("See it live: the demo's [admin panel](https://adminpanel.bitfabric.co/categories) filters, sorts and pages its categories this way, and the sales demo's public product api answers [the second page of products by name](https://sales.bitfabric.co/api/v1/ProductView/Get?$top=10&$skip=10&$orderby=Name) with no sign-in.")
         ],
         new("top", "A client asks an [EnableQuery] list for $top=500. What does it get?",
         [
             new("400", "400 Bad Request: the limit is 100", true, "EnableQueryFeatures(maxTopValue: 100) rejects a larger $top; it never trims it."),
-            new("100", "The first 100 rows", false, "That's what [EnableQuery(PageSize = 100)] does to a request with no $top; a $top over maxTopValue is refused."),
+            new("100", "The first 100 rows", false, "That's what [EnablePagedQuery] does to a request with no $top; a $top over maxTopValue is refused."),
             new("500", "500 rows", false, "The project caps $top at 100, so one request can't read a whole table.")
         ]));
 

@@ -93,8 +93,10 @@ The product catalog: categories and the products in them. A project has one of t
 - **A review without a name says "A shopper"**, never its author's email.
 - **A change reaches the store's cached pages within 5 minutes, in one batch.** A job purges what changed since its last run, every product with a new rating, review or detail, in as few requests to the CDN as it takes, instead of one for each save: ratings come at any rate, and the CDN limits the requests. Invalidate cache on the product shows its change at once.
   - What is to be purged is saved with the change itself, so no change is lost between the two, and a request the CDN refuses is sent again by the next run.
-  - A category's new name reaches the pages of its products the same way.
+  - A category's new name reaches the pages of its products the same way. They don't show its color, so a new one clears only what lists the category.
   - A product's page shows other products too, so any change but a rating or a review clears every product's page. The stars beside other products may be a day old.
+- **The newest products, the featured ones and each category's picture have an index each**, by tenant where there are several, so a big catalog opens as fast as a small one. The other orders have none: fewer shoppers pick them, and every save of a product keeps each index up.
+- **A public list gives at most 100 products at a time, each with all of its pictures**, in the order the store set.
 - **A category with products can't be deleted, by the api and by the database**, so a delete that races a new product still can't take products along.
 - **What the store typed keeps its digits.** A product's or category's name and a product's description show the digits they were typed in, in every language, so a Ridge 45 pack stays 45 on a Persian page, while prices, counts and dates take the language's own digits. They carry the `app-latin-digits` class wherever they are shown.
 <!--#if (module == "Admin")-->

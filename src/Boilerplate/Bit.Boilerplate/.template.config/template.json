@@ -982,6 +982,7 @@
                         "src/Tests/Features/Products/TheStoresListTakesAProductTwiceTests.cs",
                         "src/Tests/Features/Products/TheStoresListsTests.cs",
                         "src/Tests/Features/Products/TheProductPageFollowsTheShopperTests.cs",
+                        "src/Tests/Features/Products/TheStoreHomeRendersForWhatItShowsTests.cs",
                         "src/Tests/Features/Products/ProductPageTests.cs"
                     ]
                 },
@@ -1046,6 +1047,7 @@
                     "condition": "(multitenant != true)",
                     "exclude": [
                         "src/Tests/Features/Tenants/**",
+                        "src/Tests/Features/Products/TheStoreHomeRendersForWhatItShowsTests.cs",
                         "src/Tests/Features/Data/AnEntityOfATenantIsMarkedTests.cs",
                         "src/Tests/Features/Data/AnEntityOfATenantKeepsItsOwnFilterTests.cs",
                         "src/Tests/Features/Data/StaleEditIsRefusedTests.cs"
@@ -1055,6 +1057,7 @@
                     "condition": "(signalR != true)",
                     "exclude": [
                         "src/Tests/Features/Chatbot/**",
+                        "src/Tests/Features/Products/TheStoreHomeRendersForWhatItShowsTests.cs",
                         "src/Tests/Features/SignalR/**"
                     ]
                 },

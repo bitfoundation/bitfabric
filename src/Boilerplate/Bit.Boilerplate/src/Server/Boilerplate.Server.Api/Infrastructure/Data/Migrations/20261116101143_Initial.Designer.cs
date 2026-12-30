@@ -1546,10 +1546,15 @@ partial class _20261116101143_Initial
                 b.HasIndex("ShortId")
                     .IsUnique();
 
-                b.HasIndex("TenantId", "CategoryId");
-
                 b.HasIndex("TenantId", "Name")
                     .IsUnique();
+
+                b.HasIndex("TenantId", "IsPublished", "CreatedOn");
+
+                b.HasIndex("TenantId", "IsPublished", "IsFeatured", "CreatedOn");
+
+                b.HasIndex("TenantId", "CategoryId", "IsPublished", "IsFeatured", "CreatedOn")
+                    .HasDatabaseName("IX_Products_CategoryPictures");
 
                 b.ToTable("Products");
 
