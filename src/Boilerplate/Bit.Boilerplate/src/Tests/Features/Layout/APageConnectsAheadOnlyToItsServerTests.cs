@@ -16,7 +16,7 @@ public partial class APageConnectsAheadOnlyToItsServerTests
 
         using var visitor = new HttpClient { BaseAddress = server.WebAppAddress };
 
-        Assert.AreEqual(server.WebAppAddress.Host, await HostsOf(PageUrls.Home));
+        Assert.AreEqual(server.ApiAppAddress.Host, await HostsOf(PageUrls.Home));
 
         async Task<string> HostsOf(string pageUrl)
         {

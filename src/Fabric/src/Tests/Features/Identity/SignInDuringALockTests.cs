@@ -95,7 +95,9 @@ public class SignInDuringALockTests
         if (hasATrustedDevice)
         {
             await using var scope = server.ApiApp.Services.CreateAsyncScope();
-            await scope.ServiceProvider.GetRequiredService<AppDbContext>().UserSessions.Where(session => session.User!.PhoneNumber == phoneNumber)
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            var user = await dbContext.Users.SingleAsync(user => user.PhoneNumber == phoneNumber, cancellationToken);
+            await dbContext.UserSessions.Where(session => session.UserId == user.Id)
                 .ExecuteUpdateAsync(setters => setters.SetProperty(session => session.Trusted, true), cancellationToken);
         }
 
