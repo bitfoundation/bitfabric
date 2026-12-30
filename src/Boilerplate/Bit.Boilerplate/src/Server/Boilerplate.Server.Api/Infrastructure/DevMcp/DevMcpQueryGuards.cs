@@ -161,7 +161,8 @@ public static partial class DevMcpQueryGuards
         var withoutStrings = StripQuoted(expression);
         foreach (Match match in IdentifierPath().Matches(withoutStrings))
         {
-            var path = StripSelfReferences(match.Value);
+            // Email.Contains("x") searches inside Email, so Email is the column to judge.
+            var path = TextSearch().Replace(StripSelfReferences(match.Value), "");
 
             if (path.Length == 0 || Keywords.Contains(path.Split('.')[0]))
                 continue;
@@ -192,6 +193,9 @@ public static partial class DevMcpQueryGuards
 
     [GeneratedRegex(@"\b[_A-Za-z][_A-Za-z0-9]*(?:\.[_A-Za-z][_A-Za-z0-9]*)*")]
     private static partial Regex IdentifierPath();
+
+    [GeneratedRegex(@"\.(Contains|StartsWith|EndsWith)$")]
+    private static partial Regex TextSearch();
 
     [GeneratedRegex(@"\b(asc|desc)\b", RegexOptions.IgnoreCase)]
     private static partial Regex OrderByDirection();
