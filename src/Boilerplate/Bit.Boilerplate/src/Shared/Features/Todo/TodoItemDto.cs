@@ -7,6 +7,7 @@ public partial class TodoItemDto
     public DateTimeOffset? UpdatedAt { get; set; }
 
     [Required(ErrorMessage = nameof(AppStrings.RequiredAttribute_ValidationError))]
+    [MaxLength(256, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
     [Display(Name = nameof(AppStrings.Title))]
     public string? Title { get; set; }
 

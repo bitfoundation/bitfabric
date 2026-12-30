@@ -23,6 +23,7 @@ public partial class OfflineTodoItemDto : IBsyncEntity, IValidatableObject
     public string Id { get; set; } = BsyncIds.NewGuid("D");
 
     [Required(ErrorMessage = nameof(AppStrings.RequiredAttribute_ValidationError))]
+    [MaxLength(256, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
     [Display(Name = nameof(AppStrings.Title))]
     public string? Title { get; set; }
 

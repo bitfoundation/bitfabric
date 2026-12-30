@@ -13,6 +13,7 @@
             <BitTextField @ref="newTodoInput"
                           Style="flex-grow:1"
                           @bind-Value="newTodoTitle"
+                          MaxLength="256"
                           Immediate
                           Placeholder="@Localizer[nameof(AppStrings.TodoAddPlaceholder)]"
                           OnEnter="WrapHandled(async (KeyboardEventArgs args) => await AddTodoItem())" />
@@ -122,6 +123,7 @@
                                                   AutoFocus
                                                   Style="flex-grow:1"
                                                   @bind-Value="underEditTodoItemTitle"
+                                                  MaxLength="256"
                                                   AriaLabel="@Localizer[nameof(AppStrings.Title)]"
                                                   OnEnter="WrapHandled(() => SaveTodoItem(todo))"
                                                   OnEscape="WrapHandled(() => ExitEditMode(todo))" />

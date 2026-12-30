@@ -9670,6 +9670,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Title")
                     .IsRequired()
+                    .HasMaxLength(256)
                     .HasColumnType("TEXT");
 
                 b.Property<long?>("UpdatedAt")
