@@ -1413,8 +1413,8 @@
   <data name="AuditFilterSecurity" xml:space="preserve">
     <value>Sign-ins and security</value>
   </data>
-  <data name="AuditCheckConnection" xml:space="preserve">
-    <value>Check your connection and try again.</value>
+  <data name="Loading" xml:space="preserve">
+    <value>Loading</value>
   </data>
   <data name="AuditLogTitle" xml:space="preserve">
     <value>Activity log</value>

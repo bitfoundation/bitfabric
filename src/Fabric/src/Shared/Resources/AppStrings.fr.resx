@@ -1412,8 +1412,8 @@
   <data name="AuditFilterSecurity" xml:space="preserve">
     <value>Connexions et sécurité</value>
   </data>
-  <data name="AuditCheckConnection" xml:space="preserve">
-    <value>Vérifiez votre connexion et réessayez.</value>
+  <data name="Loading" xml:space="preserve">
+    <value>Chargement</value>
   </data>
   <data name="AuditLogTitle" xml:space="preserve">
     <value>Journal d'activité</value>

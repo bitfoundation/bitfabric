@@ -37,7 +37,7 @@
                                   AriaLabel="@(string.IsNullOrWhiteSpace(row.Name) ? Localizer[nameof(AppStrings.ProductSpecificationValue)] : row.Name)"
                                   Placeholder="@Localizer[nameof(AppStrings.ProductSpecificationValuePlaceholder)]" />
                     <BitButton ButtonType="BitButtonType.Button" IconOnly Variant="BitVariant.Text" Color="BitColor.SecondaryForeground" IconName="@BitIconName.Cancel"
-                               AriaLabel="@Localizer[nameof(AppStrings.Remove)]" Title="@Localizer[nameof(AppStrings.Remove)]"
+                               AriaLabel="@($"{Localizer[nameof(AppStrings.Remove)]}: {row.Name}")" Title="@Localizer[nameof(AppStrings.Remove)]"
                                OnClick="WrapHandled(() => Remove(row))" />
                 </ItemTemplate>
             </BitSortable>

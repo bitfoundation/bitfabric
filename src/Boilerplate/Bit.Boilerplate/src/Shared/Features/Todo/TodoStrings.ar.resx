@@ -142,6 +142,9 @@
   <data name="DeleteTodoItem" xml:space="preserve">
     <value>حذف عنصر المهمة</value>
   </data>
+  <data name="SortBy" xml:space="preserve">
+    <value>الترتيب حسب</value>
+  </data>
   <data name="SortAscending" xml:space="preserve">
     <value>ترتيب تصاعدي</value>
   </data>

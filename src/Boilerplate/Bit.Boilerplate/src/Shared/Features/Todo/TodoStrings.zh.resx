@@ -142,6 +142,9 @@
   <data name="DeleteTodoItem" xml:space="preserve">
     <value>删除待办事项</value>
   </data>
+  <data name="SortBy" xml:space="preserve">
+    <value>排序方式</value>
+  </data>
   <data name="SortAscending" xml:space="preserve">
     <value>升序排序</value>
   </data>

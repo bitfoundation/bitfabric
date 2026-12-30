@@ -39,6 +39,30 @@ export class App {
         return matchMedia('(max-width: 959px)').matches;
     }
 
+    private static messagesCount = 0;
+
+    /** Gives each invalid field its message as its description, for a screen reader, and takes the user to the first of them (See AppDataAnnotationsValidator.cs). */
+    public static focusInvalidField(validatorId: string) {
+        const form = document.getElementById(validatorId)?.closest('form');
+        if (!form) return;
+
+        for (const message of form.querySelectorAll('.validation-message')) {
+            let place = message.previousElementSibling;
+            while (place?.classList.contains('validation-message')) place = place.previousElementSibling;
+
+            const field = place?.matches('[aria-invalid=true]') ? place : place?.querySelector('[aria-invalid=true]');
+            if (!field) continue;
+
+            message.id ||= `validation-message-${++App.messagesCount}`;
+            const descriptions = (field.getAttribute('aria-describedby') ?? '').split(' ').filter(id => id !== message.id && document.getElementById(id));
+            field.setAttribute('aria-describedby', [...descriptions, message.id].join(' '));
+        }
+
+        // A group of choices is marked invalid as a whole, so the focus goes to the first of them.
+        [...form.querySelectorAll<HTMLElement>('input, textarea, button, [tabindex], [contenteditable]')]
+            .find(field => field.closest('[aria-invalid=true]'))?.focus();
+    }
+
     /** What only the next visit needs, which App.razor leaves idle in a template so it doesn't hold up this one. */
     public static prefetchNextVisit() {
         const links = document.querySelector<HTMLTemplateElement>('#next-visit');

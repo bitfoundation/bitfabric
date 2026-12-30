@@ -90,6 +90,8 @@ public class SalesTopBarTests : AppPageTest
         await Expect(Tile(Sheet(), AppStrings.NavMenuOrders)).ToBeVisibleAsync();
         await Page.GoBackAsync();
         await Expect(SheetCard(AppStrings.NavMenuCompany)).ToBeVisibleAsync();
+        // The panel gives the browser its step for the next Back a moment after it has answered this one
+        await Page.WaitForTimeoutAsync(1_000);
         await Page.GoBackAsync();
         await Expect(Sheet()).ToHaveCountAsync(0);
         await Expect(Page).ToHaveURLAsync(home);

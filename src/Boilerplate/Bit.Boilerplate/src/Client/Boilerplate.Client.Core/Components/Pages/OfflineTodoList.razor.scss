@@ -3,6 +3,7 @@
 
 section {
     align-items: center;
+    outline: none; // It takes the focus only once a deleted item leaves it nowhere to be.
 }
 
 .dialog-body {

@@ -38,7 +38,7 @@ public class NotAuthorizedCasesTests
 
         page.Shows(AppStrings.NotAuthorizedInvitedTitle, WorkbenchStrings.DemoTenantSummit);
 
-        await page.Press(AppStrings.AcceptInvitation);
+        await page.Press($"{AppStrings.AcceptInvitation}: {WorkbenchStrings.DemoTenantSummit}");
 
         page.ShowsThePageItKeptBack();
     }

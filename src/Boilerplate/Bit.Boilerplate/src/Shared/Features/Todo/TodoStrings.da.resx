@@ -142,6 +142,9 @@
   <data name="DeleteTodoItem" xml:space="preserve">
     <value>Slet opgave</value>
   </data>
+  <data name="SortBy" xml:space="preserve">
+    <value>Sorter efter</value>
+  </data>
   <data name="SortAscending" xml:space="preserve">
     <value>Sortér stigende</value>
   </data>

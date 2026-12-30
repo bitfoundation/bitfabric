@@ -141,6 +141,7 @@
                                 {
                                     <BitButton Variant="BitVariant.Outline"
                                                IconName="@(IsPendingInvitation(tenant) ? BitIconName.Accept : BitIconName.Switch)"
+                                               AriaLabel="@($"{Localizer[IsPendingInvitation(tenant) ? nameof(AppStrings.AcceptInvitation) : nameof(AppStrings.Switch)]}: {tenant.DisplayName}")"
                                                OnClick="WrapHandled(() => SwitchTo(tenant))">
                                         @Localizer[IsPendingInvitation(tenant) ? nameof(AppStrings.AcceptInvitation) : nameof(AppStrings.Switch)]
                                     </BitButton>
@@ -151,6 +152,7 @@
                                     <BitButton Variant="BitVariant.Outline"
                                                IconName="@BitIconName.Edit"
                                                Loading="editingTenantId == tenant.Id"
+                                               AriaLabel="@($"{Localizer[nameof(AppStrings.Edit)]}: {tenant.DisplayName}")"
                                                OnClick="WrapHandled(() => Edit(tenant))">
                                         @Localizer[nameof(AppStrings.Edit)]
                                     </BitButton>
@@ -164,6 +166,7 @@
                                                Variant="BitVariant.Text"
                                                IconName="@BitIconName.Leave"
                                                Loading="leavingTenantId == tenant.Id"
+                                               AriaLabel="@($"{Localizer[IsDecliningInvitation(tenant) ? nameof(AppStrings.DeclineInvitation) : nameof(AppStrings.LeaveTenant)]}: {tenant.DisplayName}")"
                                                OnClick="WrapHandled(() => ConfirmLeaveTenant(tenant))">
                                         @Localizer[IsDecliningInvitation(tenant) ? nameof(AppStrings.DeclineInvitation) : nameof(AppStrings.LeaveTenant)]
                                     </BitButton>

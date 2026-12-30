@@ -105,7 +105,7 @@
                                          Items="@([.. statusPage.Checks.Select(check => new BitDropdownItem<string> { Text = MonitoringWords.Isolated(check.Title ?? check.Key), Value = check.Key })])" />
                             <BitToggle @bind-Value="component.IsShown" Label="@Localizer[nameof(AppStrings.MonitoringShown)]" Classes="fieldToggle" />
                         </div>
-                        <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Delete" AriaLabel="@Localizer[nameof(AppStrings.Delete)]"
+                        <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Delete" AriaLabel="@($"{Localizer[nameof(AppStrings.Delete)]}: {NameIn(component, statusPage.Languages[0])}")"
                                    Title="@Localizer[nameof(AppStrings.Delete)]" OnClick="WrapHandled(() => RemoveComponent(component))" Class="remove" />
                     </li>
                 }
