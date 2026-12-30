@@ -32,7 +32,7 @@ It is also the sample of working offline: the list and its photos live on the de
   - Acceptance: two devices rename one item, one of them offline; the title the user picks reaches both, and a photo added meanwhile isn't lost.
 - **Each user of a device has data of their own on it.** It closes when they sign out and waits there, unsynced changes included, until they sign in again.
 - **The Android, iOS and macOS apps also sync in the background**: when the user leaves the app with changes waiting, the system is asked to start it once there is a connection. When, or whether, it does is the system's decision, so every app also syncs what waits as it starts, whatever page it opens on.
-- **Clearing the app's files** first tries, for up to 5 seconds, to sync what is waiting, even while the app thinks it is offline, then deletes what the device keeps of every user (`apps.md`).
+- **Clearing the app's files** first tries, for up to 5 seconds, to sync what is waiting, even while the app thinks it is offline, then deletes what the device keeps of every user (`apps.md`). When the assistant asks to do it and changes are waiting, its card says that they may be lost.
 <!--#endif-->
 
 <!--#if (offlineDb == true)-->
