@@ -1196,6 +1196,12 @@
                     ]
                 },
                 {
+                    "condition": "(database != Sqlite)",
+                    "exclude": [
+                        "src/Tests/Features/Data/AStoppedStartLeavesNoLockTests.cs"
+                    ]
+                },
+                {
                     "condition": "(database != SqlServer)",
                     "exclude": [
                         "src/Server/Boilerplate.Server.Api/Infrastructure/Data/Configurations/SqlServerPrimaryKeySequentialGuidDefaultValueConvention.cs",

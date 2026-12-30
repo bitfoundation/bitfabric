@@ -41,6 +41,10 @@ public static partial class Program
             await using var scope = app.Services.CreateAsyncScope();
             var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
+            //#if (database == "Sqlite")
+            // A start that was stopped while it migrated leaves its lock in the file, and EF Core waits for it without an end.
+            await dbContext.Database.ExecuteSqlRawAsync("DROP TABLE IF EXISTS __EFMigrationsLock;");
+            //#endif
             if (migrateDatabaseAndExit)
                 await DeploymentMigrations.Run(dbContext, app.Configuration["MigrateDatabaseTo"]);
             else

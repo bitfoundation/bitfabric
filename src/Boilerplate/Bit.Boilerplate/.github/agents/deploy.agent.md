@@ -330,6 +330,9 @@ there, and the setting or secret that carries it. Every environment gets its own
 <!--#if (database == "PostgreSQL" || database == "SqlServer" || database == "MySql")-->
 - **Database**: a container of the Compose project, next to the app, with a volume and a password of its own. A
   managed database instead takes an app host change: the database becomes a connection string rather than a container.
+  The container reads its password only as it creates that volume, so a new `DATABASE_PASSWORD` alone makes every
+  deployment stop at its migrations: change the password inside the database, then the secret, and deploy straight after,
+  since the running app still signs in with the old one. Never delete the volume for it.
 <!--#if (database == "SqlServer")-->
   It runs the free Express edition, which holds a database of up to 50 GB and uses 4 cores and 1,410 MB of memory for its
   data cache. An app that outgrows it needs an edition the user buys: `MSSQL_PID` in the app host's `AddSqlServer` names it.
