@@ -583,6 +583,14 @@ jobs:
           }
           "::notice title=Installer::https://windows-todo.bitfabric.co/$key"
 
+    - name: Send this version to WinGet
+      uses: ./.github/actions/send-to-winget
+      with:
+        package: BitPlatform.Todo
+        version: ${{ vars.APP_VERSION }}
+        installer: https://windows-todo.bitfabric.co/${{ vars.APP_VERSION }}/TodoSample.Client.Windows-win-Setup.exe
+        token: ${{ secrets.WINGET_TOKEN }}
+
   build_blazor_hybrid_android:
     name: build blazor hybrid (android)
     if: inputs.android

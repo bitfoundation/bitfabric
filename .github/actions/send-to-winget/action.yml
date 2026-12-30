@@ -1,0 +1,52 @@
+name: Send to WinGet
+description: Sends a new version of an app that WinGet already lists to microsoft/winget-pkgs, whose moderators approve it. The new manifest is the last approved one with this version, its installer and the installer's checksum.
+
+inputs:
+  package:
+    description: The app's id on WinGet, e.g. BitPlatform.Sales.
+    required: true
+  version:
+    description: The version to send.
+    required: true
+  installer:
+    description: The address of this version's installer, whose file never changes.
+    required: true
+  token:
+    description: A classic GitHub token with the public_repo scope, of the account that opens the pull request. Without one nothing is sent.
+    required: false
+    default: ''
+
+runs:
+  using: composite
+
+  steps:
+
+    - name: Send the version
+      shell: pwsh
+      env:
+        PACKAGE: ${{ inputs.package }}
+        VERSION: ${{ inputs.version }}
+        INSTALLER: ${{ inputs.installer }}
+        GH_TOKEN: ${{ github.token }}
+        WINGET_CREATE_GITHUB_TOKEN: ${{ inputs.token }}
+        # wingetcreate runs on .NET 9, and the runner may have only a newer one.
+        DOTNET_ROLL_FORWARD: Major
+      run: |
+        $PSNativeCommandUseErrorActionPreference = $true
+        if (-not $env:WINGET_CREATE_GITHUB_TOKEN) {
+            "::warning title=WinGet::WINGET_TOKEN isn't set, so $env:PACKAGE $env:VERSION isn't sent."
+            exit 0
+        }
+
+        # A run can repeat a version.
+        $sent = gh api --method GET search/issues -f "q=repo:microsoft/winget-pkgs is:pr in:title `"$env:PACKAGE`" `"$env:VERSION`"" --jq .total_count
+        if ($sent -ne '0') {
+            "$env:PACKAGE $env:VERSION was already sent."
+            exit 0
+        }
+
+        $wingetcreate = Join-Path $env:RUNNER_TEMP 'wingetcreate.exe'
+        Invoke-WebRequest https://github.com/microsoft/winget-create/releases/download/v1.28.1.0/wingetcreate.exe -OutFile $wingetcreate
+        if ((Get-FileHash $wingetcreate).Hash -ne '63D980BA79E97042395BD6EB5992C2DB9E01E9E7A8A22958A95C288F27310413') { throw "wingetcreate.exe isn't the file this step knows." }
+
+        & $wingetcreate update $env:PACKAGE --version $env:VERSION --urls $env:INSTALLER --submit --no-open
