@@ -728,6 +728,9 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
   <data name="InvalidGoogleRecaptchaChallenge" xml:space="preserve">
     <value>Vous devez passer le défi Google reCAPTCHA.</value>
   </data>
+  <data name="SignUpWithCodeInstead" xml:space="preserve">
+    <value>Vous n’arrivez pas à le résoudre ? Inscrivez-vous plutôt avec un code.</value>
+  </data>
   <data name="Passwordless" xml:space="preserve">
     <value>Sans mot de passe</value>
   </data>

@@ -8,7 +8,7 @@ How people get an account and into it on every platform the app runs on: a passw
 
 - **Sign-up** takes an email address or a phone number, never both, and a password of at least 8 characters (`Identity:Password`), and offers the outside providers too. A 6-digit code sent there, with a link in the email, confirms the account, signs the user in and takes them back to the page they started from. An account signs in only once its email or phone is confirmed or it has a provider's login (`Identity:SignIn:RequireConfirmedAccount`). Everyone who signs up joins `members` (`users-and-groups.md`) and agrees to the terms (`profile-and-privacy.md`).
 <!--#if (captcha == "reCaptcha")-->
-  - Google reCAPTCHA guards the sign-up form.
+  - Google reCAPTCHA guards the sign-up form. Whoever can't get past it, or doesn't see it because their network blocks Google, is offered a code on the sign-in page, which makes an account without it. When Google refuses the app's own key or doesn't answer, the log says so.
 <!--#endif-->
   - Acceptance: a sign-up with both an email and a phone number is refused. The mailed link confirms, signs in and lands on its `return-url`; opened again it is refused without counting as a failed attempt.
 - **Whoever owns the address owns the account.** Signing up with an address that has an account answers like any sign-up, and its owner gets an email with links to sign in or reset the password, or a text, at most once an hour. A new address's account keeps the password it was made with, by sign-up or on the sign-in page, once its code or link confirms it. While it is unconfirmed, a sign-up or sign-in with another password, or a one-time code asked for it, removes the password; confirming never touches it.

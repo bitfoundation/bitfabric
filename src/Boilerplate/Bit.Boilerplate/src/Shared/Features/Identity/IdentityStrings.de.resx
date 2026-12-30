@@ -728,6 +728,9 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
   <data name="InvalidGoogleRecaptchaChallenge" xml:space="preserve">
     <value>Sie müssen die Google reCAPTCHA-Prüfung bestehen.</value>
   </data>
+  <data name="SignUpWithCodeInstead" xml:space="preserve">
+    <value>Klappt die Prüfung nicht? Registrieren Sie sich stattdessen mit einem Code.</value>
+  </data>
   <data name="Passwordless" xml:space="preserve">
     <value>Passwortlos</value>
   </data>

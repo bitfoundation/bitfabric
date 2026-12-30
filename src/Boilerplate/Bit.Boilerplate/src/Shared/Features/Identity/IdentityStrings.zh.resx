@@ -728,6 +728,9 @@
   <data name="InvalidGoogleRecaptchaChallenge" xml:space="preserve">
     <value>您需要通过 Google reCAPTCHA 验证。</value>
   </data>
+  <data name="SignUpWithCodeInstead" xml:space="preserve">
+    <value>无法完成验证？改用代码注册。</value>
+  </data>
   <data name="Passwordless" xml:space="preserve">
     <value>无密码</value>
   </data>

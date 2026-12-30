@@ -1182,6 +1182,7 @@
                     "condition": "(captcha != reCaptcha)",
                     "exclude": [
                         "src/Tests/Features/Identity/RecaptchaStandIn.cs",
+                        "src/Tests/Features/Identity/SignUpWithoutTheCaptchaTests.cs",
                         "src/Server/Boilerplate.Server.Api/Features/Identity/Services/GoogleRecaptchaService.cs",
                         "src/Server/Boilerplate.Server.Api/Features/Identity/HealthChecks/GoogleRecaptchaHealthCheck.cs",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/Identity/SignUp/GoogleRecaptcha.razor"

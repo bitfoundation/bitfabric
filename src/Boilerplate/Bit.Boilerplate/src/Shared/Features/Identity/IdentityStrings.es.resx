@@ -728,6 +728,9 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
   <data name="InvalidGoogleRecaptchaChallenge" xml:space="preserve">
     <value>Debes pasar el desafío de Google reCAPTCHA.</value>
   </data>
+  <data name="SignUpWithCodeInstead" xml:space="preserve">
+    <value>¿No puedes resolverlo? Regístrate con un código.</value>
+  </data>
   <data name="Passwordless" xml:space="preserve">
     <value>Sin contraseña</value>
   </data>

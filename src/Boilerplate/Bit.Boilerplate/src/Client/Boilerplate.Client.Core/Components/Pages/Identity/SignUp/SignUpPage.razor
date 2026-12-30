@@ -76,6 +76,12 @@
 
                     @*#if (captcha == "reCaptcha")*@
                         <GoogleRecaptcha />
+
+                        <BitText Typography="BitTypography.Body2">
+                            <BitLink Underlined Href="@($"{PageUrls.SignIn}?email={Uri.EscapeDataString(signUpModel.Email ?? "")}&phoneNumber={Uri.EscapeDataString(signUpModel.PhoneNumber ?? "")}&return-url={Uri.EscapeDataString(ReturnUrlQueryString ?? PageUrls.Home)}")">
+                                @Localizer[nameof(AppStrings.SignUpWithCodeInstead)]
+                            </BitLink>
+                        </BitText>
                     @*#endif*@
 
                         <BitButton Loading="isWaiting" ButtonType="BitButtonType.Submit">
