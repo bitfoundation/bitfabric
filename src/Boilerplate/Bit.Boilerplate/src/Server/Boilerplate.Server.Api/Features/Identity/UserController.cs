@@ -438,11 +438,11 @@ public partial class UserController : AppControllerBase, IUserController
         if (request.Enable is true)
         {
             if (request.ResetSharedKey)
-                throw new BadRequestException(Localizer[nameof(AppStrings.TfaResetSharedKeyError)]);
+                throw new BadRequestException().WithData("Reason", "A new key keeps two factor authentication off until a code made with it is sent.");
             else if (string.IsNullOrWhiteSpace(request.TwoFactorCode))
-                throw new BadRequestException(Localizer[nameof(AppStrings.TfaEmptyCodeError)]);
+                throw new BadRequestException(Localizer[nameof(AppStrings.TfaVerificationCodeRequiredMessage)]);
             else if (await userManager.VerifyTwoFactorTokenAsync(user, userManager.Options.Tokens.AuthenticatorTokenProvider, request.TwoFactorCode) is false)
-                throw new BadRequestException(Localizer[nameof(AppStrings.TfaInvalidCodeError)]);
+                throw new BadRequestException(nameof(AppStrings.InvalidToken));
 
             if (user.TwoFactorEnabled is false)
                 DbContext.AuditAccount(AuditAction.TwoFactorEnabled, user);
@@ -529,7 +529,7 @@ public partial class UserController : AppControllerBase, IUserController
         var tryAgainIn = AppSettings.Identity.BearerTokenExpiration - (TimeProvider.GetUtcNow() - user!.ElevatedAccessTokenRequestedOn);
 
         if (tryAgainIn > TimeSpan.Zero)
-            throw new TooManyRequestsException(Localizer[nameof(AppStrings.WaitForElevatedAccessTokenRequestResendDelay), tryAgainIn.Value.Humanize(culture: CultureInfo.CurrentUICulture)]).WithExtensionData("TryAgainIn", tryAgainIn.Value);
+            throw new TooManyRequestsException(Localizer[nameof(AppStrings.WaitForCodeRequestResendDelay), tryAgainIn.Value.Humanize(culture: CultureInfo.CurrentUICulture)]).WithExtensionData("TryAgainIn", tryAgainIn.Value);
 
         user.ElevatedAccessTokenRequestedOn = TimeProvider.GetUtcNow();
         var result = await userManager.UpdateAsync(user);

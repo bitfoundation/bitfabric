@@ -293,9 +293,6 @@
   <data name="Add" xml:space="preserve">
     <value>Toevoegen</value>
   </data>
-  <data name="Token" xml:space="preserve">
-    <value>Token</value>
-  </data>
   <data name="EmailPlaceholder" xml:space="preserve">
     <value>Voer e-mailadres in</value>
   </data>
@@ -673,9 +670,6 @@
   </data>
     <data name="ElevatedAccessCodeLabel" xml:space="preserve">
     <value>Voer je 6-cijferige code in</value>
-  </data>
-    <data name="ElevatedAccessInvalidCode" xml:space="preserve">
-    <value>Die code werkte niet. Controleer hem en probeer het opnieuw.</value>
   </data>
     <data name="ElevatedAccessUseAuthenticatorApp" xml:space="preserve">
     <value>Open je authenticator-app en voer de code in die deze voor dit account toont.</value>

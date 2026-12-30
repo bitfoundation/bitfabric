@@ -208,14 +208,8 @@
   <data name="ProfileSubtitle" xml:space="preserve">
     <value>अपनी प्रोफ़ाइल डेटा संपादित करें</value>
   </data>
-  <data name="SuccessfulSendChangeEmailTokenMessage" xml:space="preserve">
-    <value>ईमेल बदलने का टोकन आपको भेज दिया गया है</value>
-  </data>
-  <data name="SuccessfulSendChangePhoneNumberTokenMessage" xml:space="preserve">
-    <value>फ़ोन नंबर बदलने का टोकन आपको भेज दिया गया है</value>
-  </data>
   <data name="SuccessfulSendTokenMessage" xml:space="preserve">
-    <value>टोकन आपको भेज दिया गया है</value>
+    <value>हमने आपको एक कोड भेजा है।</value>
   </data>
   <data name="SessionsTitle" xml:space="preserve">
     <value>सत्र</value>
@@ -282,7 +276,7 @@
     <value>जन्मतिथि भविष्य की नहीं हो सकती।</value>
   </data>
   <data name="EitherProvideUserNameOrEmailOrPhoneNumber" xml:space="preserve">
-    <value>उपयोगकर्ता नाम, ईमेल या फ़ोन नंबर प्रदान करें।</value>
+    <value>अपना ईमेल या फ़ोन नंबर डालें।</value>
   </data>
   <data name="InvalidUserCredentials" xml:space="preserve">
     <value>अमान्य उपयोगकर्ता क्रेडेंशियल्स</value>
@@ -300,22 +294,22 @@
     <value>अस्थायी ईमेल सेवाओं के पते इस्तेमाल नहीं किए जा सकते। कृपया वह ईमेल पता इस्तेमाल करें जिसे आप रखते हैं।</value>
   </data>
   <data name="InvalidToken" xml:space="preserve">
-    <value>अमान्य टोकन।</value>
+    <value>यह कोड काम नहीं आया। इसे जाँचें और फिर कोशिश करें।</value>
   </data>
   <data name="ExpiredToken" xml:space="preserve">
-    <value>समाप्त टोकन।</value>
+    <value>यह कोड समाप्त हो गया है या पहले इस्तेमाल हो चुका है। नया कोड माँगें।</value>
   </data>
   <data name="SignInMessageInSignUp" xml:space="preserve">
     <value>क्या आपके पास पहले से खाता है?</value>
   </data>
-  <data name="ConfirmMessageInProfile" xml:space="preserve">
-    <value>क्या आपके पास पहले से टोकन है?</value>
+  <data name="AlreadyHaveCode" xml:space="preserve">
+    <value>क्या आपके पास पहले से कोड है?</value>
   </data>
   <data name="ConfirmEmailHeaderText" xml:space="preserve">
     <value>ईमेल पता</value>
   </data>
   <data name="ConfirmEmailSubtitle" xml:space="preserve">
-    <value>हमने आपके ईमेल पते पर पुष्टि टोकन भेज दिया है।</value>
+    <value>हमने आपके ईमेल पते पर पुष्टि कोड भेज दिया है।</value>
   </data>
   <data name="ConfirmPageTitle" xml:space="preserve">
     <value>पुष्टि करें</value>
@@ -324,10 +318,7 @@
     <value>अपना खाता पुष्टि करें</value>
   </data>
   <data name="ConfirmEmailMessage" xml:space="preserve">
-    <value>कृपया टोकन टाइप करके अपना ईमेल पुष्टि करें।</value>
-  </data>
-  <data name="EmailToken" xml:space="preserve">
-    <value>कोड</value>
+    <value>कोड यहाँ डालें, या ईमेल में दिया लिंक दबाएँ।</value>
   </data>
   <data name="EmailTokenConfirmButtonText" xml:space="preserve">
     <value>ईमेल पता पुष्टि करें</value>
@@ -342,19 +333,13 @@
     <value>फ़ोन नंबर</value>
   </data>
   <data name="ConfirmPhoneSubtitle" xml:space="preserve">
-    <value>हमने आपके फ़ोन पर पुष्टि टोकन भेज दिया है।</value>
+    <value>हमने आपके फ़ोन पर पुष्टि कोड भेज दिया है।</value>
   </data>
   <data name="ConfirmPhoneMessage" xml:space="preserve">
-    <value>कृपया टोकन टाइप करके अपना फ़ोन नंबर पुष्टि करें।</value>
-  </data>
-  <data name="PhoneToken" xml:space="preserve">
-    <value>कोड</value>
+    <value>अपने फ़ोन नंबर की पुष्टि के लिए कोड यहाँ डालें।</value>
   </data>
   <data name="PhoneTokenConfirmButtonText" xml:space="preserve">
     <value>फ़ोन नंबर पुष्टि करें</value>
-  </data>
-  <data name="NotReceivedPhoneMessage" xml:space="preserve">
-    <value>क्या आपको फ़ोन पर टोकन प्राप्त नहीं हुआ?</value>
   </data>
   <data name="ResendPhoneTokenButtonText" xml:space="preserve">
     <value>कोड पुनः भेजें</value>
@@ -381,7 +366,7 @@
     <value>पासवर्ड भूल गए</value>
   </data>
   <data name="ForgotPasswordMessage" xml:space="preserve">
-    <value>कृपया अपना ईमेल पता या फ़ोन नंबर दर्ज करें ताकि हम आपको रीसेट पासवर्ड टोकन भेज सकें।</value>
+    <value>अपना ईमेल या फ़ोन नंबर डालें, और हम आपको पासवर्ड रीसेट करने का कोड भेजेंगे।</value>
   </data>
   <data name="GenderMale" xml:space="preserve">
     <value>पुरुष</value>
@@ -414,10 +399,10 @@
     <value>पासवर्ड रीसेट करें</value>
   </data>
   <data name="ResetPasswordSubtitle" xml:space="preserve">
-    <value>हमने आपके फ़ोन या ईमेल पर टोकन भेज दिया है।</value>
+    <value>हमने आपके फ़ोन या ईमेल पर कोड भेज दिया है।</value>
   </data>
   <data name="ResetPasswordMessage" xml:space="preserve">
-    <value>कृपया अपना नया पासवर्ड टोकन के साथ यहाँ जमा करें।</value>
+    <value>उसे यहाँ डालें और नया पासवर्ड चुनें।</value>
   </data>
   <data name="ResetPasswordButtonText" xml:space="preserve">
     <value>पासवर्ड सेट करें</value>
@@ -427,9 +412,6 @@
   </data>
   <data name="ResetPasswordSuccessBody" xml:space="preserve">
     <value>आप अब अपने पासवर्ड से साइन इन कर सकते हैं।</value>
-  </data>
-  <data name="ResetPasswordMessageInForgot" xml:space="preserve">
-    <value>क्या आपके पास रीसेट पासवर्ड टोकन है?</value>
   </data>
   <data name="SignInPageTitle" xml:space="preserve">
     <value>साइन इन करें</value>
@@ -506,9 +488,6 @@
   <data name="TfaSubtitle" xml:space="preserve">
     <value>अपने खाते के मल्टी-फ़ैक्टर प्रमाणीकरण का प्रबंधन करें</value>
   </data>
-  <data name="TwoFactorCode" xml:space="preserve">
-    <value>2FA कोड</value>
-  </data>
   <data name="TfaPanelSubtitle" xml:space="preserve">
     <value>अपने ऑथेंटिकेटर ऐप से नया कोड प्राप्त करें या अपना रिकवरी कोड उपयोग करें।</value>
   </data>
@@ -520,15 +499,6 @@
   </data>
   <data name="TfaPanelAnotherWayGetCode" xml:space="preserve">
     <value>कोड प्राप्त करें</value>
-  </data>
-  <data name="TfaResetSharedKeyError" xml:space="preserve">
-    <value>2FA साझा कुंजी रीसेट करने से 2FA नई साझा कुंजी पर आधारित 2FA टोकन सत्यापित होने तक अक्षम हो जाएगा।</value>
-  </data>
-  <data name="TfaEmptyCodeError" xml:space="preserve">
-    <value>अनुरोध द्वारा कोई 2FA टोकन प्रदान नहीं किया गया। 2FA सक्षम करने के लिए वैध 2FA टोकन आवश्यक है।</value>
-  </data>
-  <data name="TfaInvalidCodeError" xml:space="preserve">
-    <value>अनुरोध द्वारा प्रदान किया गया 2FA टोकन अमान्य था। 2FA सक्षम करने के लिए वैध 2FA टोकन आवश्यक है।</value>
   </data>
   <data name="TfaConfigureAutAppTitle" xml:space="preserve">
     <value>ऑथेंटिकेटर ऐप कॉन्फ़िगर करें</value>
@@ -629,9 +599,6 @@
   <data name="TfaDisable2faButtonText" xml:space="preserve">
     <value>2FA अक्षम करें</value>
   </data>
-  <data name="TfaTokenSentMessage" xml:space="preserve">
-    <value>2FA टोकन उत्पन्न हो गया है और आपको भेज दिया गया है।</value>
-  </data>
   <data name="ElevatedAccessTokenShortText" xml:space="preserve">
     <value>{0} आपका bit Fabric में कोड है।</value>
   </data>
@@ -641,23 +608,20 @@
   <data name="WaitForPhoneNumberTokenRequestResendDelay" xml:space="preserve">
     <value>आपने पहले ही पुष्टि SMS अनुरोध किया है। {0} में पुनः प्रयास करें</value>
   </data>
-  <data name="WaitForResetPasswordTokenRequestResendDelay" xml:space="preserve">
-    <value>आपने पहले ही रीसेट पासवर्ड टोकन अनुरोध किया है। {0} में पुनः प्रयास करें</value>
+  <data name="WaitForCodeRequestResendDelay" xml:space="preserve">
+    <value>आप पहले ही कोड का अनुरोध कर चुके हैं। {0} में पुनः प्रयास करें</value>
   </data>
-  <data name="WaitForOtpRequestResendDelay" xml:space="preserve">
-    <value>आपने पहले ही OTP अनुरोध किया है। {0} में पुनः प्रयास करें</value>
+  <data name="OtpPanelEmailTitle" xml:space="preserve">
+    <value>अपना ईमेल देखें</value>
   </data>
-  <data name="WaitForElevatedAccessTokenRequestResendDelay" xml:space="preserve">
-    <value>आपने पहले ही उन्नत पहुँच टोकन अनुरोध किया है। {0} में पुनः प्रयास करें</value>
+  <data name="OtpPanelPhoneTitle" xml:space="preserve">
+    <value>अपने SMS देखें</value>
   </data>
-  <data name="Otp" xml:space="preserve">
-    <value>OTP</value>
+  <data name="OtpPanelEmailSubtitle" xml:space="preserve">
+    <value>{0} पर भेजा गया कोड डालें, या ईमेल में दिया लिंक दबाएँ।</value>
   </data>
-  <data name="OtpPanelTitle" xml:space="preserve">
-    <value>अपना {0} जांचें</value>
-  </data>
-  <data name="OtpPanelSubtitle" xml:space="preserve">
-    <value>{1} पर भेजे गए कोड को दर्ज करके अपना {0} की पुष्टि करें</value>
+  <data name="OtpPanelPhoneSubtitle" xml:space="preserve">
+    <value>{0} पर भेजा गया कोड डालें।</value>
   </data>
   <data name="OtpResendMessage" xml:space="preserve">
     <value>कोड नहीं मिला?</value>
@@ -672,22 +636,19 @@
     <value>पुनः भेजें</value>
   </data>
   <data name="SendOtpButtonText" xml:space="preserve">
-    <value>OTP भेजें</value>
+    <value>SMS से कोड भेजें</value>
   </data>
   <data name="SendMagicLinkButtonText" xml:space="preserve">
-    <value>मैजिक लिंक और OTP भेजें</value>
+    <value>ईमेल पर लिंक और कोड भेजें</value>
   </data>
   <data name="SignInByPassword" xml:space="preserve">
     <value>पासवर्ड का उपयोग करें</value>
   </data>
   <data name="SignInByOtp" xml:space="preserve">
-    <value>OTP का उपयोग करें</value>
+    <value>कोड का उपयोग करें</value>
   </data>
   <data name="EitherProvidePasswordOrOtp" xml:space="preserve">
-    <value>या तो पासवर्ड या OTP प्रदान करें</value>
-  </data>
-  <data name="WaitForTwoFactorTokenRequestResendDelay" xml:space="preserve">
-    <value>आपने पहले ही 2FA टोकन ईमेल का अनुरोध किया है। {0} में पुनः प्रयास करें।</value>
+    <value>अपना पासवर्ड डालें।</value>
   </data>
   <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
     <value>bit Fabric में आपका कोड {0} है।</value>

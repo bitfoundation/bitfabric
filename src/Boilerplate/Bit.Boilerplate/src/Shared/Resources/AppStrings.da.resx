@@ -285,9 +285,6 @@
   <data name="Add" xml:space="preserve">
     <value>Tilføj</value>
   </data>
-  <data name="Token" xml:space="preserve">
-    <value>Kode</value>
-  </data>
   <data name="EmailPlaceholder" xml:space="preserve">
     <value>Indtast e-mailadresse</value>
   </data>
@@ -744,9 +741,6 @@
   </data>
     <data name="ElevatedAccessCodeLabel" xml:space="preserve">
     <value>Indtast din 6-cifrede kode</value>
-  </data>
-    <data name="ElevatedAccessInvalidCode" xml:space="preserve">
-    <value>Koden virkede ikke. Tjek den, og prøv igen.</value>
   </data>
     <data name="ElevatedAccessUseAuthenticatorApp" xml:space="preserve">
     <value>Åbn din godkendelsesapp, og indtast den kode, den viser for denne konto.</value>

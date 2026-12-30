@@ -71,7 +71,7 @@ public class AccountSectionUITests : SettingsPageTest
         await TextField(panel, AppStrings.NewEmail).FillAsync(NewEmail);
         await Press(ButtonIn(panel, AppStrings.Submit));
 
-        await Expect(Snack(AppStrings.SuccessfulSendChangeEmailTokenMessage)).ToBeVisibleAsync();
+        await Expect(Snack(AppStrings.SuccessfulSendTokenMessage)).ToBeVisibleAsync();
         await Expect(address).ToHaveValueAsync(NewEmail);
         await Expect(address).ToBeDisabledAsync();
 
@@ -80,7 +80,7 @@ public class AccountSectionUITests : SettingsPageTest
         // The first code's message may still show: the resent one is in once the step's buttons stop loading.
         await Expect(ButtonIn(panel, AppStrings.EmailTokenConfirmButtonText)).ToBeEnabledAsync();
 
-        await TypeCode(panel.GetByRole(AriaRole.Group, new() { Name = AppStrings.EmailToken, Exact = true }));
+        await TypeCode(panel.GetByRole(AriaRole.Group, new() { Name = AppStrings.Code, Exact = true }));
 
         await Expect(Snack(AppStrings.SignOutOfAllDevicesWarningMessage)).ToBeVisibleAsync();
         await Expect(TextField(panel, AppStrings.Email)).ToHaveValueAsync(NewEmail);
@@ -101,13 +101,13 @@ public class AccountSectionUITests : SettingsPageTest
         await panel.GetByRole(AriaRole.Group, new() { Name = AppStrings.NewPhoneNumber, Exact = true }).GetByRole(AriaRole.Textbox).FillAsync(NewPhone);
         await Press(ButtonIn(panel, AppStrings.Submit));
 
-        await Expect(Snack(AppStrings.SuccessfulSendChangePhoneNumberTokenMessage)).ToBeVisibleAsync();
+        await Expect(Snack(AppStrings.SuccessfulSendTokenMessage)).ToBeVisibleAsync();
 
         await Press(ButtonIn(panel, AppStrings.ResendPhoneTokenButtonText));
 
         await Expect(ButtonIn(panel, AppStrings.PhoneTokenConfirmButtonText)).ToBeEnabledAsync();
 
-        await TypeCode(panel.GetByRole(AriaRole.Group, new() { Name = AppStrings.PhoneToken, Exact = true }));
+        await TypeCode(panel.GetByRole(AriaRole.Group, new() { Name = AppStrings.Code, Exact = true }));
 
         await Expect(Snack(AppStrings.SignOutOfAllDevicesWarningMessage)).ToBeVisibleAsync();
         await Expect(ButtonIn(panel, AppStrings.Submit)).ToBeVisibleAsync();

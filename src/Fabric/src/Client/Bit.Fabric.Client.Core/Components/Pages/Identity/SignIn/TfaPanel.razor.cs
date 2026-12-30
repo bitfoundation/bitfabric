@@ -19,6 +19,28 @@ public partial class TfaPanel
     private string? otpCode;
     private string? recoveryCode;
 
+    protected override async Task OnParamsSetAsync()
+    {
+        await base.OnParamsSetAsync();
+
+        if (Model.TwoFactorCode is null)
+        {
+            otpCode = recoveryCode = null; // A refused code leaves its own field too.
+        }
+    }
+
+    private void SetOtpCode(string? value)
+    {
+        otpCode = value;
+        SyncTwoFactorCode();
+    }
+
+    private void SetRecoveryCode(string? value)
+    {
+        recoveryCode = value;
+        SyncTwoFactorCode();
+    }
+
     /// <summary>
     /// The recovery code wins while it has content, otherwise the authenticator code does. This runs on every
     /// change to either control so that clearing one falls back to the other instead of submitting an empty code.

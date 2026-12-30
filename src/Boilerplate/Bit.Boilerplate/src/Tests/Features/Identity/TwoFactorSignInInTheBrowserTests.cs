@@ -55,9 +55,15 @@ public class TwoFactorSignInInTheBrowserTests : AppPageTest
         await Expect(freshPage.GetByPlaceholder(AppStrings.PasswordPlaceholder)).ToBeVisibleAsync();
         await Expect(freshPage).ToHaveURLAsync(new Regex(Regex.Escape(PageUrls.SignIn), RegexOptions.IgnoreCase));
 
-        // With the code, she is in.
+        // A wrong code is refused under its box, with the cursor back at the first digit.
         await SubmitPassword(freshPage, user);
         await Expect(secondFactorStep).ToBeVisibleAsync();
+        await BitOtpInputUtils.FillOtpInputs(freshPage, "000000");
+        await Expect(freshPage.Locator(".validation-message", new() { HasText = AppStrings.InvalidToken })).ToBeVisibleAsync();
+        await Expect(freshPage.Locator(".bit-otp-inp").First).ToBeFocusedAsync();
+        await Expect(freshPage.Locator(".bit-otp-inp").First).ToHaveValueAsync("");
+
+        // With the right one, she is in.
         await BitOtpInputUtils.FillOtpInputs(freshPage, AuthenticatorCode(sharedKey));
         await Expect(freshPage).ToHaveURLAsync(server.WebAppAddress.ToString());
         await Expect(freshPage.Locator(".bit-prs.persona").First).ToContainTextAsync(user.Email);

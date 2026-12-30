@@ -285,9 +285,6 @@
   <data name="Add" xml:space="preserve">
     <value>Lägg till</value>
   </data>
-  <data name="Token" xml:space="preserve">
-    <value>Token</value>
-  </data>
   <data name="EmailPlaceholder" xml:space="preserve">
     <value>Ange e-postadress</value>
   </data>
@@ -744,9 +741,6 @@
   </data>
     <data name="ElevatedAccessCodeLabel" xml:space="preserve">
     <value>Ange din 6-siffriga kod</value>
-  </data>
-    <data name="ElevatedAccessInvalidCode" xml:space="preserve">
-    <value>Koden fungerade inte. Kontrollera den och försök igen.</value>
   </data>
     <data name="ElevatedAccessUseAuthenticatorApp" xml:space="preserve">
     <value>Öppna din autentiseringsapp och ange koden som visas för det här kontot.</value>

@@ -155,7 +155,7 @@ public class NotAuthorizedCasesTests
         page.Shows(AppStrings.ElevatedAccessCodeLabel);
 
         await page.TypeCode(WorkbenchAccess.WrongCode);
-        page.Shows(AppStrings.ElevatedAccessInvalidCode);
+        page.Shows(AppStrings.InvalidToken);
         page.DoesNotShow(WorkbenchStrings.NotAuthorizedPageOpened);
 
         await page.TypeCode("123456");

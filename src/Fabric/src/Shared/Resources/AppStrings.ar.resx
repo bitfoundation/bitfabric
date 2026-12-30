@@ -293,9 +293,6 @@
   <data name="Add" xml:space="preserve">
     <value>إضافة</value>
   </data>
-  <data name="Token" xml:space="preserve">
-    <value>الرمز</value>
-  </data>
   <data name="EmailPlaceholder" xml:space="preserve">
     <value>أدخل عنوان البريد الإلكتروني</value>
   </data>
@@ -673,9 +670,6 @@
   </data>
     <data name="ElevatedAccessCodeLabel" xml:space="preserve">
     <value>أدخل الرمز المكوّن من 6 أرقام</value>
-  </data>
-    <data name="ElevatedAccessInvalidCode" xml:space="preserve">
-    <value>هذا الرمز لم ينجح. تحقّق منه وحاول مرة أخرى.</value>
   </data>
     <data name="ElevatedAccessUseAuthenticatorApp" xml:space="preserve">
     <value>افتح تطبيق المصادقة وأدخل الرمز الذي يعرضه لهذا الحساب.</value>

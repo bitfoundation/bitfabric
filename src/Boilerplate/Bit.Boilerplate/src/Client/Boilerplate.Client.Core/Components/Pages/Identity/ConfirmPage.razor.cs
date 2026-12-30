@@ -98,7 +98,7 @@ public partial class ConfirmPage
             NavigationManager.NavigateTo(GetSafeReturnUrl(), replace: true);
 
             isEmailConfirmed = true;
-        });
+        }, () => emailValidatorRef);
     }
 
     private async Task ResendEmailToken()
@@ -108,6 +108,9 @@ public partial class ConfirmPage
         await WrapRequest(async () =>
         {
             await identityController.SendConfirmEmailToken(new() { Email = emailModel.Email, ReturnUrl = GetSafeReturnUrl() }, CurrentCancellationToken);
+
+            emailValidatorRef.EmptyCode(nameof(ConfirmEmailRequestDto.Token));
+            SnackBarService.Success(Localizer[nameof(AppStrings.SuccessfulSendTokenMessage)]);
         });
     }
 
@@ -128,7 +131,7 @@ public partial class ConfirmPage
             NavigationManager.NavigateTo(GetSafeReturnUrl(), replace: true);
 
             isPhoneConfirmed = true;
-        });
+        }, () => phoneValidatorRef);
     }
 
     private async Task ResendPhoneToken()
@@ -141,10 +144,14 @@ public partial class ConfirmPage
 
             phoneCodeSentTo = phoneModel.PhoneNumber;
             phoneCodeSentCount++;
+
+            phoneValidatorRef.EmptyCode(nameof(ConfirmPhoneRequestDto.Token));
+            SnackBarService.Success(Localizer[nameof(AppStrings.SuccessfulSendTokenMessage)]);
         });
     }
 
-    private async Task WrapRequest(Func<Task> action)
+    /// <param name="codeForm">The form whose code the action sends, once it has rendered: a link's code goes out before it.</param>
+    private async Task WrapRequest(Func<Task> action, Func<AppDataAnnotationsValidator?>? codeForm = null)
     {
         isWaiting = true;
 
@@ -154,6 +161,8 @@ public partial class ConfirmPage
         }
         catch (KnownException e)
         {
+            if (codeForm?.Invoke()?.DisplayRefusedCode(nameof(ConfirmEmailRequestDto.Token), e) is true) return;
+
             SnackBarService.Error(e.Message);
         }
         finally

@@ -37,7 +37,7 @@
                                         <BitOtpInput @bind-Value="emailModel.Token"
                                                      Loading="isWaiting"
                                                      OnFill="WrapHandled(ConfirmEmail)"
-                                                     Label="@Localizer[nameof(AppStrings.EmailToken)]" />
+                                                     Label="@Localizer[nameof(AppStrings.Code)]" />
                                         <ValidationMessage For="@(() => emailModel.Token)" />
 
                                         <BitButton Loading="isWaiting" ButtonType="BitButtonType.Submit">
@@ -99,7 +99,7 @@
                                         <BitOtpInput @bind-Value="phoneModel.Token"
                                                      Loading="isWaiting"
                                                      OnFill="WrapHandled(ConfirmPhone)"
-                                                     Label="@Localizer[nameof(AppStrings.PhoneToken)]" />
+                                                     Label="@Localizer[nameof(AppStrings.Code)]" />
                                         <ValidationMessage For="@(() => phoneModel.Token)" />
 
                                         @if (phoneCodeSentTo is not null)
@@ -114,7 +114,7 @@
                                 </EditForm>
 
                                 <BitText Typography="BitTypography.Body1">
-                                    @Localizer[nameof(AppStrings.NotReceivedPhoneMessage)]
+                                    @Localizer[nameof(AppStrings.OtpResendMessage)]
                                 </BitText>
 
                                 <BitButton Loading="isWaiting"

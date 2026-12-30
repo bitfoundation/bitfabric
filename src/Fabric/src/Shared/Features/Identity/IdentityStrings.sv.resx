@@ -208,14 +208,8 @@
   <data name="ProfileSubtitle" xml:space="preserve">
     <value>Redigera din profildata</value>
   </data>
-  <data name="SuccessfulSendChangeEmailTokenMessage" xml:space="preserve">
-    <value>Koden för att byta e-post har skickats till dig</value>
-  </data>
-  <data name="SuccessfulSendChangePhoneNumberTokenMessage" xml:space="preserve">
-    <value>Koden för att byta telefonnummer har skickats till dig</value>
-  </data>
   <data name="SuccessfulSendTokenMessage" xml:space="preserve">
-    <value>Koden har skickats till dig</value>
+    <value>Vi har skickat en kod till dig.</value>
   </data>
   <data name="SessionsTitle" xml:space="preserve">
     <value>Sessioner</value>
@@ -282,7 +276,7 @@ Enheter utöver det loggar in med färre funktioner.</value>
     <value>Födelsedatumet kan inte ligga i framtiden.</value>
   </data>
   <data name="EitherProvideUserNameOrEmailOrPhoneNumber" xml:space="preserve">
-    <value>Ange antingen användarnamn, e-post eller telefonnummer.</value>
+    <value>Ange din e-postadress eller ditt telefonnummer.</value>
   </data>
   <data name="InvalidUserCredentials" xml:space="preserve">
     <value>Ogiltiga användaruppgifter</value>
@@ -300,22 +294,22 @@ Enheter utöver det loggar in med färre funktioner.</value>
     <value>Adresser från engångstjänster för e-post kan inte användas. Använd en e-postadress som du behåller.</value>
   </data>
   <data name="InvalidToken" xml:space="preserve">
-    <value>Ogiltig token.</value>
+    <value>Koden fungerade inte. Kontrollera den och försök igen.</value>
   </data>
   <data name="ExpiredToken" xml:space="preserve">
-    <value>Utgånget token.</value>
+    <value>Koden har gått ut eller har redan använts. Be om en ny.</value>
   </data>
   <data name="SignInMessageInSignUp" xml:space="preserve">
     <value>Har du redan ett konto?</value>
   </data>
-  <data name="ConfirmMessageInProfile" xml:space="preserve">
-    <value>Har du redan en token?</value>
+  <data name="AlreadyHaveCode" xml:space="preserve">
+    <value>Har du redan en kod?</value>
   </data>
   <data name="ConfirmEmailHeaderText" xml:space="preserve">
     <value>E-postadress</value>
   </data>
   <data name="ConfirmEmailSubtitle" xml:space="preserve">
-    <value>Vi har skickat en bekräftelsetoken till din e-postadress.</value>
+    <value>Vi har skickat en bekräftelsekod till din e-postadress.</value>
   </data>
   <data name="ConfirmPageTitle" xml:space="preserve">
     <value>Bekräfta</value>
@@ -324,10 +318,7 @@ Enheter utöver det loggar in med färre funktioner.</value>
     <value>Bekräfta ditt konto</value>
   </data>
   <data name="ConfirmEmailMessage" xml:space="preserve">
-    <value>Vänligen bekräfta din e-post genom att skriva in koden här.</value>
-  </data>
-  <data name="EmailToken" xml:space="preserve">
-    <value>Kod</value>
+    <value>Skriv in koden här eller tryck på länken i e-postmeddelandet.</value>
   </data>
   <data name="EmailTokenConfirmButtonText" xml:space="preserve">
     <value>Bekräfta e-postadress</value>
@@ -345,16 +336,10 @@ Enheter utöver det loggar in med färre funktioner.</value>
     <value>Vi har skickat en bekräftelsekod till din telefon.</value>
   </data>
   <data name="ConfirmPhoneMessage" xml:space="preserve">
-    <value>Vänligen bekräfta ditt telefonnummer genom att skriva in koden här.</value>
-  </data>
-  <data name="PhoneToken" xml:space="preserve">
-    <value>Kod</value>
+    <value>Skriv in koden här för att bekräfta ditt telefonnummer.</value>
   </data>
   <data name="PhoneTokenConfirmButtonText" xml:space="preserve">
     <value>Bekräfta telefonnummer</value>
-  </data>
-  <data name="NotReceivedPhoneMessage" xml:space="preserve">
-    <value>Har du inte fått koden på din telefon?</value>
   </data>
   <data name="ResendPhoneTokenButtonText" xml:space="preserve">
     <value>Skicka kod igen</value>
@@ -417,7 +402,7 @@ Enheter utöver det loggar in med färre funktioner.</value>
     <value>Vi har skickat en kod till din telefon eller e-post.</value>
   </data>
   <data name="ResetPasswordMessage" xml:space="preserve">
-    <value>Vänligen skicka koden tillsammans med ditt nya lösenord här.</value>
+    <value>Ange den här och välj ett nytt lösenord.</value>
   </data>
   <data name="ResetPasswordButtonText" xml:space="preserve">
     <value>Ange lösenord</value>
@@ -427,9 +412,6 @@ Enheter utöver det loggar in med färre funktioner.</value>
   </data>
   <data name="ResetPasswordSuccessBody" xml:space="preserve">
     <value>Du kan nu logga in med ditt nya lösenord.</value>
-  </data>
-  <data name="ResetPasswordMessageInForgot" xml:space="preserve">
-    <value>Har du redan en kod för återställning av lösenord?</value>
   </data>
   <data name="SignInPageTitle" xml:space="preserve">
     <value>Logga in</value>
@@ -506,9 +488,6 @@ Enheter utöver det loggar in med färre funktioner.</value>
   <data name="TfaSubtitle" xml:space="preserve">
     <value>Hantera ditt kontos multifaktorautentisering</value>
   </data>
-  <data name="TwoFactorCode" xml:space="preserve">
-    <value>2FA-kod</value>
-  </data>
   <data name="TfaPanelSubtitle" xml:space="preserve">
     <value>Hämta en ny kod från din autentiseringsapp eller använd din återställningkod.</value>
   </data>
@@ -520,15 +499,6 @@ Enheter utöver det loggar in med färre funktioner.</value>
   </data>
   <data name="TfaPanelAnotherWayGetCode" xml:space="preserve">
     <value>Hämta kod</value>
-  </data>
-  <data name="TfaResetSharedKeyError" xml:space="preserve">
-    <value>Återställning av 2FA-delnyckeln måste inaktivera 2FA tills en 2FA-token baserad på den nya delnyckeln är validerad.</value>
-  </data>
-  <data name="TfaEmptyCodeError" xml:space="preserve">
-    <value>Ingen 2FA-token tillhandahölls av förfrågan. En giltig 2FA-token krävs för att aktivera 2FA.</value>
-  </data>
-  <data name="TfaInvalidCodeError" xml:space="preserve">
-    <value>2FA-token som tillhandahölls av förfrågan var ogiltig. En giltig 2FA-token krävs för att aktivera 2FA.</value>
   </data>
   <data name="TfaConfigureAutAppTitle" xml:space="preserve">
     <value>Konfigurera autentiseringsapp</value>
@@ -629,9 +599,6 @@ Enheter utöver det loggar in med färre funktioner.</value>
   <data name="TfaDisable2faButtonText" xml:space="preserve">
     <value>Inaktivera 2FA</value>
   </data>
-  <data name="TfaTokenSentMessage" xml:space="preserve">
-    <value>2FA-token har genererats och skickats till dig.</value>
-  </data>
   <data name="ElevatedAccessTokenShortText" xml:space="preserve">
     <value>{0} är din kod i bit Fabric.</value>
   </data>
@@ -641,23 +608,20 @@ Enheter utöver det loggar in med färre funktioner.</value>
   <data name="WaitForPhoneNumberTokenRequestResendDelay" xml:space="preserve">
     <value>Du har redan begärt bekräftelse-SMS:et. Försök igen om {0}</value>
   </data>
-  <data name="WaitForResetPasswordTokenRequestResendDelay" xml:space="preserve">
-    <value>Du har redan begärt kod för återställning av lösenord. Försök igen om {0}</value>
+  <data name="WaitForCodeRequestResendDelay" xml:space="preserve">
+    <value>Du har redan begärt en kod. Försök igen om {0}</value>
   </data>
-  <data name="WaitForOtpRequestResendDelay" xml:space="preserve">
-    <value>Du har redan begärt en OTP. Försök igen om {0}</value>
+  <data name="OtpPanelEmailTitle" xml:space="preserve">
+    <value>Kontrollera din e-post</value>
   </data>
-  <data name="WaitForElevatedAccessTokenRequestResendDelay" xml:space="preserve">
-    <value>Du har redan begärt en höjd åtkomstkod. Försök igen om {0}</value>
+  <data name="OtpPanelPhoneTitle" xml:space="preserve">
+    <value>Kontrollera dina sms</value>
   </data>
-  <data name="Otp" xml:space="preserve">
-    <value>OTP</value>
+  <data name="OtpPanelEmailSubtitle" xml:space="preserve">
+    <value>Ange koden vi skickade till {0} eller tryck på länken i e-postmeddelandet.</value>
   </data>
-  <data name="OtpPanelTitle" xml:space="preserve">
-    <value>Kontrollera din {0}</value>
-  </data>
-  <data name="OtpPanelSubtitle" xml:space="preserve">
-    <value>Bekräfta din {0} genom att ange koden som skickats till {1}</value>
+  <data name="OtpPanelPhoneSubtitle" xml:space="preserve">
+    <value>Ange koden vi skickade till {0}.</value>
   </data>
   <data name="OtpResendMessage" xml:space="preserve">
     <value>Fick du inte koden?</value>
@@ -672,22 +636,19 @@ Enheter utöver det loggar in med färre funktioner.</value>
     <value>Skicka igen</value>
   </data>
   <data name="SendOtpButtonText" xml:space="preserve">
-    <value>Skicka OTP</value>
+    <value>Skicka kod via sms</value>
   </data>
   <data name="SendMagicLinkButtonText" xml:space="preserve">
-    <value>Skicka magisk länk och OTP</value>
+    <value>Skicka länk och kod</value>
   </data>
   <data name="SignInByPassword" xml:space="preserve">
     <value>Använd lösenord</value>
   </data>
   <data name="SignInByOtp" xml:space="preserve">
-    <value>Använd OTP</value>
+    <value>Använd en kod</value>
   </data>
   <data name="EitherProvidePasswordOrOtp" xml:space="preserve">
-    <value>Ange antingen lösenord eller OTP</value>
-  </data>
-  <data name="WaitForTwoFactorTokenRequestResendDelay" xml:space="preserve">
-    <value>Du har redan begärt 2FA-token-e-posten. Försök igen om {0}.</value>
+    <value>Ange ditt lösenord.</value>
   </data>
   <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
     <value>{0} är din kod i bit Fabric.</value>

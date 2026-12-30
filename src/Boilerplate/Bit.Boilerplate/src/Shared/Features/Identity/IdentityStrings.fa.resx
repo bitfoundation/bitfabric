@@ -208,14 +208,8 @@
   <data name="ProfileSubtitle" xml:space="preserve">
     <value>داده‌های پروفایل خود را تغییر دهید</value>
   </data>
-  <data name="SuccessfulSendChangeEmailTokenMessage" xml:space="preserve">
-    <value>توکن تغییر ایمیل برای شما ارسال شد</value>
-  </data>
-  <data name="SuccessfulSendChangePhoneNumberTokenMessage" xml:space="preserve">
-    <value>توکن تغییر شماره تلفن برای شما ارسال شد</value>
-  </data>
   <data name="SuccessfulSendTokenMessage" xml:space="preserve">
-    <value>توکن برای شما ارسال شد</value>
+    <value>کدی برای شما فرستادیم.</value>
   </data>
   <data name="SessionsTitle" xml:space="preserve">
     <value>نشست‌ها</value>
@@ -285,7 +279,7 @@
     <value>تاریخ تولد نمی‌تواند در آینده باشد.</value>
   </data>
   <data name="EitherProvideUserNameOrEmailOrPhoneNumber" xml:space="preserve">
-    <value>یا ایمیل یا شماره تلفن یا نام کاربری را وارد کنید.</value>
+    <value>ایمیل یا شماره تلفن خود را وارد کنید.</value>
   </data>
   <data name="InvalidUserCredentials" xml:space="preserve">
     <value>اطلاعات کاربری نادرست است</value>
@@ -306,22 +300,22 @@
     <value>نشانی‌های سرویس‌های ایمیل یک‌بار مصرف پذیرفته نمی‌شوند. لطفاً نشانی ایمیلی را به کار ببرید که نگهش می‌دارید.</value>
   </data>
   <data name="InvalidToken" xml:space="preserve">
-    <value>توکن معتبر نیست.</value>
+    <value>این کد درست نبود. بررسی کنید و دوباره تلاش کنید.</value>
   </data>
   <data name="ExpiredToken" xml:space="preserve">
-    <value>توکن منقضی شده است.</value>
+    <value>این کد منقضی یا قبلاً استفاده شده است. کد تازه‌ای بخواهید.</value>
   </data>
   <data name="SignInMessageInSignUp" xml:space="preserve">
     <value>از قبل حساب کاربری دارید؟</value>
   </data>
-  <data name="ConfirmMessageInProfile" xml:space="preserve">
-    <value>توکنی از قبل دارید؟</value>
+  <data name="AlreadyHaveCode" xml:space="preserve">
+    <value>از قبل کد دارید؟</value>
   </data>
   <data name="ConfirmEmailHeaderText" xml:space="preserve">
     <value>آدرس ایمیل</value>
   </data>
   <data name="ConfirmEmailSubtitle" xml:space="preserve">
-    <value>ما یک توکن به آدرس ایمیل شما ارسال کرده‌ایم.</value>
+    <value>ما یک کد تایید به آدرس ایمیل شما ارسال کرده‌ایم.</value>
   </data>
   <data name="ConfirmPageTitle" xml:space="preserve">
     <value>تایید</value>
@@ -330,10 +324,7 @@
     <value>تایید حساب کاربری</value>
   </data>
   <data name="ConfirmEmailMessage" xml:space="preserve">
-    <value>لطفا ایمیل خود را با تایپ توکن در اینجا تایید کنید.</value>
-  </data>
-  <data name="EmailToken" xml:space="preserve">
-    <value>توکن ایمیل</value>
+    <value>کد را اینجا وارد کنید، یا لینک داخل ایمیل را بزنید.</value>
   </data>
   <data name="EmailTokenConfirmButtonText" xml:space="preserve">
     <value>تایید آدرس ایمیل</value>
@@ -348,22 +339,16 @@
     <value>شماره تلفن</value>
   </data>
   <data name="ConfirmPhoneSubtitle" xml:space="preserve">
-    <value>ما یک توکن به تلفن شما ارسال کرده‌ایم.</value>
+    <value>ما یک کد تایید به تلفن شما ارسال کرده‌ایم.</value>
   </data>
   <data name="ConfirmPhoneMessage" xml:space="preserve">
-    <value>لطفاً شماره تلفن خود را با تایپ توکن در اینجا تأیید کنید.</value>
-  </data>
-  <data name="PhoneToken" xml:space="preserve">
-    <value>توکن تلفن</value>
+    <value>برای تایید شماره تلفن خود، کد را اینجا وارد کنید.</value>
   </data>
   <data name="PhoneTokenConfirmButtonText" xml:space="preserve">
     <value>تایید شماره تلفن</value>
   </data>
-  <data name="NotReceivedPhoneMessage" xml:space="preserve">
-    <value>آیا توکن تلفن خود را دریافت نکرده‌اید؟</value>
-  </data>
   <data name="ResendPhoneTokenButtonText" xml:space="preserve">
-    <value>ارسال دوباره توکن تلفن</value>
+    <value>ارسال دوباره کد</value>
   </data>
   <data name="PhoneConfirmationSuccessTitle" xml:space="preserve">
     <value>شماره تلفن شما ({0}) تایید شد.</value>
@@ -390,7 +375,7 @@
     <value>رمز عبور را فراموش کردم</value>
   </data>
   <data name="ForgotPasswordMessage" xml:space="preserve">
-    <value>لطفا آدرس ایمیل یا شماره تلفن خود را وارد کنید تا بتوانیم توکن بازنشانی رمز عبور را برای شما ارسال کنیم.</value>
+    <value>ایمیل یا شماره تلفن خود را وارد کنید تا کد بازنشانی رمز عبور را برایتان بفرستیم.</value>
   </data>
   <data name="GenderMale" xml:space="preserve">
     <value>مرد</value>
@@ -423,10 +408,10 @@
     <value>بازنشانی رمز عبور</value>
   </data>
   <data name="ResetPasswordSubtitle" xml:space="preserve">
-    <value>ما یک توکن به تلفن یا ایمیل شما ارسال کرده‌ایم.</value>
+    <value>ما یک کد به تلفن یا ایمیل شما ارسال کرده‌ایم.</value>
   </data>
   <data name="ResetPasswordMessage" xml:space="preserve">
-    <value>لطفا توکن را همراه با رمز عبور جدید خود در اینجا ارسال کنید.</value>
+    <value>آن را اینجا وارد کنید و رمز عبور تازه‌ای انتخاب کنید.</value>
   </data>
   <data name="ResetPasswordButtonText" xml:space="preserve">
     <value>تغییر رمز عبور</value>
@@ -436,9 +421,6 @@
   </data>
   <data name="ResetPasswordSuccessBody" xml:space="preserve">
     <value>اکنون می‌توانید با رمز عبور خود وارد شوید.</value>
-  </data>
-  <data name="ResetPasswordMessageInForgot" xml:space="preserve">
-    <value>از قبل یک توکن بازنشانی رمز عبور دارید؟</value>
   </data>
   <data name="SignInPageTitle" xml:space="preserve">
     <value>ورود به برنامه</value>
@@ -504,7 +486,7 @@
     <value>تاریخ تولد خود را انتخاب کنید</value>
   </data>
   <data name="CheckSpamMailMessage" xml:space="preserve">
-    <value>اگر ایمیل را در Inbox نیافتید، فولدر اسپم / Junk خود را بررسی کنید</value>
+    <value>اگر ایمیل را در Inbox نیافتید، فولدر اسپم / Junk خود را بررسی کنید.</value>
   </data>
   <data name="ForgotPasswordLink" xml:space="preserve">
     <value>رمز عبور را فراموش کرده‌اید؟</value>
@@ -521,9 +503,6 @@
   <data name="TfaSubtitle" xml:space="preserve">
     <value>احراز هویت چند عاملی حساب کاربری خود را مدیریت کنید</value>
   </data>
-  <data name="TwoFactorCode" xml:space="preserve">
-    <value>کد 2-عاملی</value>
-  </data>
   <data name="TfaPanelTitle" xml:space="preserve">
     <value>احراز هویت 2-عاملی</value>
   </data>
@@ -538,15 +517,6 @@
   </data>
   <data name="TfaPanelAnotherWayGetCode" xml:space="preserve">
     <value>دریافت کد</value>
-  </data>
-  <data name="TfaResetSharedKeyError" xml:space="preserve">
-    <value>تنظیم مجدد کلید مشترک 2fa باید 2fa را غیرفعال کند تا زمانی که یک توکن 2fa بر اساس کلید مشترک جدید تأیید شود.</value>
-  </data>
-  <data name="TfaEmptyCodeError" xml:space="preserve">
-    <value>هیچ کد 2fa توسط درخواست ارائه نشد. یک توکن معتبر 2fa برای فعال کردن 2fa لازم است.</value>
-  </data>
-  <data name="TfaInvalidCodeError" xml:space="preserve">
-    <value>توکن 2fa ارائه شده توسط درخواست نامعتبر بود. یک توکن معتبر 2fa برای فعال کردن 2fa لازم است.</value>
   </data>
   <data name="TfaConfigureAutAppTitle" xml:space="preserve">
     <value>پیکربندی برنامه احراز هویت</value>
@@ -647,9 +617,6 @@
   <data name="TfaDisable2faButtonText" xml:space="preserve">
     <value>2FA را غیرفعال کنید</value>
   </data>
-  <data name="TfaTokenSentMessage" xml:space="preserve">
-    <value>توکن 2FA تولید و برای شما ارسال شده است.</value>
-  </data>
   <data name="ElevatedAccessTokenShortText" xml:space="preserve">
     <value>{0} کد شماست در Boilerplate</value>
   </data>
@@ -659,23 +626,20 @@
   <data name="WaitForPhoneNumberTokenRequestResendDelay" xml:space="preserve">
     <value>شما قبلا پیامک تایید را درخواست کرده‌اید. دوباره امتحان کنید در {0}</value>
   </data>
-  <data name="WaitForResetPasswordTokenRequestResendDelay" xml:space="preserve">
-    <value>شما قبلا توکن تغییر رمز عبور را درخواست کرده‌اید. دوباره امتحان کنید در {0}</value>
+  <data name="WaitForCodeRequestResendDelay" xml:space="preserve">
+    <value>شما قبلا کد را درخواست کرده‌اید. دوباره امتحان کنید در {0}</value>
   </data>
-  <data name="WaitForOtpRequestResendDelay" xml:space="preserve">
-    <value>شما قبلا رمز عبور یک‌بار مصرف را درخواست کرده‌اید. دوباره امتحان کنید در {0}</value>
+  <data name="OtpPanelEmailTitle" xml:space="preserve">
+    <value>ایمیل خود را بررسی کنید</value>
   </data>
-  <data name="WaitForElevatedAccessTokenRequestResendDelay" xml:space="preserve">
-    <value>شما قبلا توکن دسترسی ویژه را درخواست کرده‌اید. دوباره امتحان کنید در {0}</value>
+  <data name="OtpPanelPhoneTitle" xml:space="preserve">
+    <value>پیامک‌های خود را بررسی کنید</value>
   </data>
-  <data name="Otp" xml:space="preserve">
-    <value>رمز یک‌بار مصرف</value>
+  <data name="OtpPanelEmailSubtitle" xml:space="preserve">
+    <value>کدی را که به {0} فرستادیم وارد کنید، یا لینک داخل ایمیل را بزنید.</value>
   </data>
-  <data name="OtpPanelTitle" xml:space="preserve">
-    <value>{0} خود را بررسی کنید</value>
-  </data>
-  <data name="OtpPanelSubtitle" xml:space="preserve">
-    <value>{0} خود را با ورود کد ارسال شده به {1} تایید کنید</value>
+  <data name="OtpPanelPhoneSubtitle" xml:space="preserve">
+    <value>کدی را که به {0} فرستادیم وارد کنید.</value>
   </data>
   <data name="OtpResendMessage" xml:space="preserve">
     <value>آیا کدی دریافت نکردید؟</value>
@@ -690,7 +654,7 @@
     <value>ارسال دوباره</value>
   </data>
   <data name="SendOtpButtonText" xml:space="preserve">
-    <value>ارسال رمز یک‌بار مصرف</value>
+    <value>ارسال کد با پیامک</value>
   </data>
   <data name="SendMagicLinkButtonText" xml:space="preserve">
     <value>ارسال کد و لینک ورود</value>
@@ -699,13 +663,10 @@
     <value>استفاده از رمز</value>
   </data>
   <data name="SignInByOtp" xml:space="preserve">
-    <value>استفاده از رمز یک‌بار مصرف</value>
+    <value>استفاده از کد</value>
   </data>
   <data name="EitherProvidePasswordOrOtp" xml:space="preserve">
-    <value>رمز عبور اصلی یا یک‌بار مصرف را وارد کنید</value>
-  </data>
-  <data name="WaitForTwoFactorTokenRequestResendDelay" xml:space="preserve">
-    <value>شما قبلا درخواست ایمیل توکن 2FA را دارید. دوباره امتحان کنید در {0}</value>
+    <value>رمز عبور خود را وارد کنید.</value>
   </data>
   <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
     <value>{0} کد شماست در Boilerplate</value>

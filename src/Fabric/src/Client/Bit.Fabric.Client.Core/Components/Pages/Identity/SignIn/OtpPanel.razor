@@ -2,15 +2,14 @@
 
 @{
     var hasEmail = Model.Email is not null;
-    var emailOrPhone = Localizer[(hasEmail ? nameof(AppStrings.Email) : nameof(AppStrings.PhoneNumber))];
 }
 
 <section>
     <BitStack HorizontalAlign="BitAlignment.Center" FillContent Size="BitSize.Large">
         <BitStack Size="BitSize.Small">
-            <BitText Typography="BitTypography.H4" Element="h1">@(string.Format(Localizer[nameof(AppStrings.OtpPanelTitle)], emailOrPhone))</BitText>
+            <BitText Typography="BitTypography.H4" Element="h1">@Localizer[hasEmail ? nameof(AppStrings.OtpPanelEmailTitle) : nameof(AppStrings.OtpPanelPhoneTitle)]</BitText>
             <BitText Typography="BitTypography.Body1" Color="BitColor.SecondaryForeground" Class="app-latin-digits">
-                @(string.Format(Localizer[nameof(AppStrings.OtpPanelSubtitle)], emailOrPhone, hasEmail ? Model.Email : Model.PhoneNumber))
+                @(hasEmail ? Localizer[nameof(AppStrings.OtpPanelEmailSubtitle), Model.Email!] : Localizer[nameof(AppStrings.OtpPanelPhoneSubtitle), Model.PhoneNumber!])
             </BitText>
         </BitStack>
 

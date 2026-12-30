@@ -61,9 +61,10 @@ public class PasswordResetAndChangeTests : AppPageTest
         await Page.GetByPlaceholder(AppStrings.PasswordPlaceholder).FillEnsuringStable(FirstPassword);
         await Page.GetByPlaceholder(AppStrings.ConfirmPassword).FillEnsuringStable(FirstPassword);
         await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.ResetPasswordButtonText }).ClickAsync();
-        await Expect(BitSnackBarUtils.GetSnackBar(Page, AppStrings.ExpiredToken)).ToBeVisibleAsync();
 
-        // She is back at the code: Resend mails a new one, and the password she typed is still there.
+        // She is back at the code, which says so: Resend mails a new one, and the password she typed is still there.
+        await Expect(Page.Locator(".validation-message", new() { HasText = AppStrings.ExpiredToken })).ToBeVisibleAsync();
+        await Expect(Page.Locator(".bit-otp-inp").First).ToBeFocusedAsync();
         await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Resend }).ClickAsync();
         var fresh = await server.WaitForCapturedEmail(email, e => e.Kind is CapturedEmailKind.ResetPassword && ReferenceEquals(e, expired) is false, cancellationToken);
         await BitOtpInputUtils.FillOtpInputs(Page, fresh.Token!);

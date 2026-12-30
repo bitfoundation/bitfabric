@@ -141,10 +141,10 @@ public static class ErrorHandlingFacts
 
         {
           "type": "Boilerplate.Shared.Infrastructure.Exceptions.TooManyRequestsException",
-          "title": "You have already requested a elevated access token. Try again in 4 minutes",
+          "title": "You have already requested a code. Try again in 4 minutes",
           "status": 429,
           "instance": "POST /api/v1/User/SendElevatedAccessToken",
-          "key": "WaitForElevatedAccessTokenRequestResendDelay",
+          "key": "WaitForCodeRequestResendDelay",
           "traceId": "0HN8K4T2QJ7VB:00000002",
           "TryAgainIn": "00:04:12"
         }

@@ -27,7 +27,7 @@ public partial class IdentityController
         var tryAgainIn = AppSettings.Identity.ResetPasswordTokenLifetime - (TimeProvider.GetUtcNow() - user.ResetPasswordTokenRequestedOn);
 
         if (tryAgainIn > TimeSpan.Zero)
-            throw new TooManyRequestsException(Localizer[nameof(AppStrings.WaitForResetPasswordTokenRequestResendDelay), tryAgainIn.Value.Humanize(culture: CultureInfo.CurrentUICulture)]).WithData("UserId", user.Id).WithExtensionData("TryAgainIn", tryAgainIn.Value);
+            throw new TooManyRequestsException(Localizer[nameof(AppStrings.WaitForCodeRequestResendDelay), tryAgainIn.Value.Humanize(culture: CultureInfo.CurrentUICulture)]).WithData("UserId", user.Id).WithExtensionData("TryAgainIn", tryAgainIn.Value);
 
         user.ResetPasswordTokenRequestedOn = TimeProvider.GetUtcNow();
 
@@ -150,7 +150,7 @@ public partial class IdentityController
         var tryAgainIn = AppSettings.Identity.ResetPasswordTokenLifetime - (TimeProvider.GetUtcNow() - await GetUnknownAccountResetPasswordTokenRequestedOn(request, cancellationToken));
 
         if (tryAgainIn > TimeSpan.Zero)
-            throw new TooManyRequestsException(Localizer[nameof(AppStrings.WaitForResetPasswordTokenRequestResendDelay), tryAgainIn.Value.Humanize(culture: CultureInfo.CurrentUICulture)]).WithData("Identifier", request.ToString()).WithExtensionData("TryAgainIn", tryAgainIn.Value);
+            throw new TooManyRequestsException(Localizer[nameof(AppStrings.WaitForCodeRequestResendDelay), tryAgainIn.Value.Humanize(culture: CultureInfo.CurrentUICulture)]).WithData("Identifier", request.ToString()).WithExtensionData("TryAgainIn", tryAgainIn.Value);
 
         await cache.SetAsync(GetUnknownAccountResetPasswordCacheKey(request), TimeProvider.GetUtcNow(), options => options.SetDuration(AppSettings.Identity.ResetPasswordTokenLifetime), token: cancellationToken);
 

@@ -108,13 +108,13 @@ public sealed class WorkbenchUserController(WorkbenchScenarioState scenarioState
             if (request.Enable is true)
             {
                 if (request.ResetSharedKey)
-                    throw new BadRequestException(localizer[nameof(AppStrings.TfaResetSharedKeyError)]);
+                    throw new BadRequestException();
 
                 if (string.IsNullOrWhiteSpace(request.TwoFactorCode))
-                    throw new BadRequestException(localizer[nameof(AppStrings.TfaEmptyCodeError)]);
+                    throw new BadRequestException(localizer[nameof(AppStrings.TfaVerificationCodeRequiredMessage)]);
 
                 if (IsCode(request.TwoFactorCode) is false)
-                    throw new BadRequestException(localizer[nameof(AppStrings.TfaInvalidCodeError)]);
+                    throw new BadRequestException(localizer[nameof(AppStrings.InvalidToken)]);
 
                 isEnabled = true;
             }

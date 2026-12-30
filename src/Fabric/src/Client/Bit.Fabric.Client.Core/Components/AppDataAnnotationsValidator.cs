@@ -258,6 +258,40 @@ public partial class AppDataAnnotationsValidator : AppComponentBase
     }
 
     /// <summary>
+    /// Says under a code's own field that the server refused it, and empties the field for the next one.
+    /// </summary>
+    /// <returns>False when the exception isn't about the code, such as a lost connection, so the code stays typed.</returns>
+    public bool DisplayRefusedCode(string fieldName, KnownException exception)
+    {
+        var message = exception.Key switch
+        {
+            nameof(AppStrings.InvalidUserCredentials) => Localizer[nameof(AppStrings.InvalidToken)], // Signing in answers a wrong code like a wrong password.
+            nameof(AppStrings.InvalidToken) or nameof(AppStrings.ExpiredToken) or nameof(AppStrings.UserLockedOut) => exception.Message,
+            _ => null
+        };
+
+        if (message is null) return false;
+
+        EmptyCode(fieldName);
+        validationMessageStore.Add(EditContext.Field(fieldName), message);
+        EditContext.NotifyValidationStateChanged();
+
+        RequestFocusOnInvalidField();
+
+        return true;
+    }
+
+    /// <summary>
+    /// For a code that is of no use anymore, as a new one was sent.
+    /// </summary>
+    public void EmptyCode(string fieldName)
+    {
+        EditContext.Model.GetType().GetProperty(fieldName)!.SetValue(EditContext.Model, null);
+        validationMessageStore.Clear(EditContext.Field(fieldName));
+        EditContext.NotifyValidationStateChanged();
+    }
+
+    /// <summary>
     /// A form that didn't pass takes the user to its first invalid field, which can be off the screen, once the fields have rendered as invalid.
     /// </summary>
     private void RequestFocusOnInvalidField()

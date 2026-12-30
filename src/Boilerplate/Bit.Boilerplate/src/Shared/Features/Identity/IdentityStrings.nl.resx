@@ -208,14 +208,8 @@
   <data name="ProfileSubtitle" xml:space="preserve">
     <value>Bewerk uw profielgegevens</value>
   </data>
-  <data name="SuccessfulSendChangeEmailTokenMessage" xml:space="preserve">
-    <value>Token voor e-mailwijziging is naar u verzonden</value>
-  </data>
-  <data name="SuccessfulSendChangePhoneNumberTokenMessage" xml:space="preserve">
-    <value>Token voor telefoonnummerwijziging is naar u verzonden</value>
-  </data>
   <data name="SuccessfulSendTokenMessage" xml:space="preserve">
-    <value>De token is naar u verzonden</value>
+    <value>We hebben u een code gestuurd.</value>
   </data>
   <data name="SessionsTitle" xml:space="preserve">
     <value>Sessies</value>
@@ -285,7 +279,7 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>De geboortedatum kan niet in de toekomst liggen.</value>
   </data>
   <data name="EitherProvideUserNameOrEmailOrPhoneNumber" xml:space="preserve">
-    <value>Geef een gebruikersnaam, e-mail of telefoonnummer op.</value>
+    <value>Vul uw e-mailadres of telefoonnummer in.</value>
   </data>
   <data name="InvalidUserCredentials" xml:space="preserve">
     <value>Ongeldige gebruikersreferenties</value>
@@ -306,22 +300,22 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Adressen van wegwerp-e-maildiensten kunnen niet worden gebruikt. Gebruik een e-mailadres dat je houdt.</value>
   </data>
   <data name="InvalidToken" xml:space="preserve">
-    <value>Ongeldige token.</value>
+    <value>Die code werkte niet. Controleer hem en probeer het opnieuw.</value>
   </data>
   <data name="ExpiredToken" xml:space="preserve">
-    <value>Vervallen token.</value>
+    <value>Deze code is verlopen of al gebruikt. Vraag een nieuwe aan.</value>
   </data>
   <data name="SignInMessageInSignUp" xml:space="preserve">
     <value>Hebt u al een account?</value>
   </data>
-  <data name="ConfirmMessageInProfile" xml:space="preserve">
-    <value>Hebt u al een token?</value>
+  <data name="AlreadyHaveCode" xml:space="preserve">
+    <value>Hebt u al een code?</value>
   </data>
   <data name="ConfirmEmailHeaderText" xml:space="preserve">
     <value>E-mailadres</value>
   </data>
   <data name="ConfirmEmailSubtitle" xml:space="preserve">
-    <value>We hebben een bevestigingstoken naar uw e-mailadres verzonden.</value>
+    <value>We hebben een bevestigingscode naar uw e-mailadres verzonden.</value>
   </data>
   <data name="ConfirmPageTitle" xml:space="preserve">
     <value>Bevestigen</value>
@@ -330,10 +324,7 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Bevestig uw account</value>
   </data>
   <data name="ConfirmEmailMessage" xml:space="preserve">
-    <value>Bevestig uw e-mail door de token hier in te typen.</value>
-  </data>
-  <data name="EmailToken" xml:space="preserve">
-    <value>Code</value>
+    <value>Voer de code hier in of klik op de link in de e-mail.</value>
   </data>
   <data name="EmailTokenConfirmButtonText" xml:space="preserve">
     <value>Bevestig e-mailadres</value>
@@ -348,19 +339,13 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Telefoonnummer</value>
   </data>
   <data name="ConfirmPhoneSubtitle" xml:space="preserve">
-    <value>We hebben een bevestigingstoken naar uw telefoon verzonden.</value>
+    <value>We hebben een bevestigingscode naar uw telefoon verzonden.</value>
   </data>
   <data name="ConfirmPhoneMessage" xml:space="preserve">
-    <value>Bevestig uw telefoonnummer door de token hier in te typen.</value>
-  </data>
-  <data name="PhoneToken" xml:space="preserve">
-    <value>Code</value>
+    <value>Voer de code hier in om uw telefoonnummer te bevestigen.</value>
   </data>
   <data name="PhoneTokenConfirmButtonText" xml:space="preserve">
     <value>Bevestig telefoonnummer</value>
-  </data>
-  <data name="NotReceivedPhoneMessage" xml:space="preserve">
-    <value>Hebt u de token op uw telefoon niet ontvangen?</value>
   </data>
   <data name="ResendPhoneTokenButtonText" xml:space="preserve">
     <value>Code opnieuw verzenden</value>
@@ -390,7 +375,7 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Wachtwoord vergeten</value>
   </data>
   <data name="ForgotPasswordMessage" xml:space="preserve">
-    <value>Voer uw e-mailadres of telefoonnummer in zodat we een reset-wachtwoordtoken naar u kunnen verzenden.</value>
+    <value>Vul uw e-mailadres of telefoonnummer in, dan sturen we u een code om uw wachtwoord opnieuw in te stellen.</value>
   </data>
   <data name="GenderMale" xml:space="preserve">
     <value>Man</value>
@@ -423,10 +408,10 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Wachtwoord resetten</value>
   </data>
   <data name="ResetPasswordSubtitle" xml:space="preserve">
-    <value>We hebben een token naar uw telefoon of e-mail verzonden.</value>
+    <value>We hebben een code naar uw telefoon of e-mail verzonden.</value>
   </data>
   <data name="ResetPasswordMessage" xml:space="preserve">
-    <value>Dien de token samen met uw nieuwe wachtwoord hier in.</value>
+    <value>Voer hem hier in en kies een nieuw wachtwoord.</value>
   </data>
   <data name="ResetPasswordButtonText" xml:space="preserve">
     <value>Wachtwoord instellen</value>
@@ -436,9 +421,6 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
   </data>
   <data name="ResetPasswordSuccessBody" xml:space="preserve">
     <value>U kunt nu aanmelden met uw wachtwoord.</value>
-  </data>
-  <data name="ResetPasswordMessageInForgot" xml:space="preserve">
-    <value>Hebt u al een reset-wachtwoordtoken?</value>
   </data>
   <data name="SignInPageTitle" xml:space="preserve">
     <value>Aanmelden</value>
@@ -521,9 +503,6 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
   <data name="TfaSubtitle" xml:space="preserve">
     <value>Beheer de multi-factor-authenticatie van uw account</value>
   </data>
-  <data name="TwoFactorCode" xml:space="preserve">
-    <value>2FA-code</value>
-  </data>
   <data name="TfaPanelTitle" xml:space="preserve">
     <value>Twee-factor-authenticatie</value>
   </data>
@@ -538,15 +517,6 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
   </data>
   <data name="TfaPanelAnotherWayGetCode" xml:space="preserve">
     <value>Code ophalen</value>
-  </data>
-  <data name="TfaResetSharedKeyError" xml:space="preserve">
-    <value>Het resetten van de 2fa-gedeelde sleutel schakelt 2fa uit totdat een 2fa-token gebaseerd op de nieuwe gedeelde sleutel is gevalideerd.</value>
-  </data>
-  <data name="TfaEmptyCodeError" xml:space="preserve">
-    <value>Er is geen 2fa-token geleverd door het verzoek. Een geldige 2fa-token is vereist om 2fa in te schakelen.</value>
-  </data>
-  <data name="TfaInvalidCodeError" xml:space="preserve">
-    <value>De 2fa-token geleverd door het verzoek was ongeldig. Een geldige 2fa-token is vereist om 2fa in te schakelen.</value>
   </data>
   <data name="TfaConfigureAutAppTitle" xml:space="preserve">
     <value>Authenticator-app configureren</value>
@@ -647,9 +617,6 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
   <data name="TfaDisable2faButtonText" xml:space="preserve">
     <value>Schakel 2FA uit</value>
   </data>
-  <data name="TfaTokenSentMessage" xml:space="preserve">
-    <value>De 2FA-token is gegenereerd en naar u verzonden.</value>
-  </data>
   <data name="ElevatedAccessTokenShortText" xml:space="preserve">
     <value>{0} is uw code in Boilerplate.</value>
   </data>
@@ -659,23 +626,20 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
   <data name="WaitForPhoneNumberTokenRequestResendDelay" xml:space="preserve">
     <value>U hebt al een bevestigings-sms aangevraagd. Probeer het opnieuw over {0}</value>
   </data>
-  <data name="WaitForResetPasswordTokenRequestResendDelay" xml:space="preserve">
-    <value>U hebt al een reset-wachtwoordtoken aangevraagd. Probeer het opnieuw over {0}</value>
+  <data name="WaitForCodeRequestResendDelay" xml:space="preserve">
+    <value>U hebt al een code aangevraagd. Probeer het opnieuw over {0}</value>
   </data>
-  <data name="WaitForOtpRequestResendDelay" xml:space="preserve">
-    <value>U hebt al een OTP aangevraagd. Probeer het opnieuw over {0}</value>
+  <data name="OtpPanelEmailTitle" xml:space="preserve">
+    <value>Controleer uw e-mail</value>
   </data>
-  <data name="WaitForElevatedAccessTokenRequestResendDelay" xml:space="preserve">
-    <value>U hebt al een verhoogde toegangs-token aangevraagd. Probeer het opnieuw over {0}</value>
+  <data name="OtpPanelPhoneTitle" xml:space="preserve">
+    <value>Controleer uw sms-berichten</value>
   </data>
-  <data name="Otp" xml:space="preserve">
-    <value>OTP</value>
+  <data name="OtpPanelEmailSubtitle" xml:space="preserve">
+    <value>Voer de code in die we naar {0} hebben gestuurd, of klik op de link in de e-mail.</value>
   </data>
-  <data name="OtpPanelTitle" xml:space="preserve">
-    <value>Controleer je {0}</value>
-  </data>
-  <data name="OtpPanelSubtitle" xml:space="preserve">
-    <value>Bevestig je {0} door de code in te voeren die is verzonden naar {1}</value>
+  <data name="OtpPanelPhoneSubtitle" xml:space="preserve">
+    <value>Voer de code in die we naar {0} hebben gestuurd.</value>
   </data>
   <data name="OtpResendMessage" xml:space="preserve">
     <value>Geen code ontvangen?</value>
@@ -690,22 +654,19 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Opnieuw verzenden</value>
   </data>
   <data name="SendOtpButtonText" xml:space="preserve">
-    <value>OTP verzenden</value>
+    <value>Code per sms sturen</value>
   </data>
   <data name="SendMagicLinkButtonText" xml:space="preserve">
-    <value>Magic link en OTP verzenden</value>
+    <value>Link en code sturen</value>
   </data>
   <data name="SignInByPassword" xml:space="preserve">
     <value>Met wachtwoord</value>
   </data>
   <data name="SignInByOtp" xml:space="preserve">
-    <value>Met OTP</value>
+    <value>Met code</value>
   </data>
   <data name="EitherProvidePasswordOrOtp" xml:space="preserve">
-    <value>Geef een wachtwoord of OTP op</value>
-  </data>
-  <data name="WaitForTwoFactorTokenRequestResendDelay" xml:space="preserve">
-    <value>Je hebt al een e-mail voor het 2FA-token aangevraagd. Probeer het opnieuw over {0}.</value>
+    <value>Vul uw wachtwoord in.</value>
   </data>
   <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
     <value>{0} is je code in Boilerplate.</value>

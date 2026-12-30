@@ -92,7 +92,7 @@ public partial class ResetPasswordPage
     private void Continue()
     {
         if (IsIdentifierGiven() is false) return;
-        if (validatorRef.Require(nameof(ResetPasswordRequestDto.Token), model.Token, AppStrings.Token) is false) return;
+        if (validatorRef.Require(nameof(ResetPasswordRequestDto.Token), model.Token, AppStrings.Code) is false) return;
 
         HandleContinue();
     }
@@ -121,12 +121,18 @@ public partial class ResetPasswordPage
             requiresTwoFactor = true;
             SnackBarService.Info(e.Message);
         }
+        catch (BadRequestException e) when (requiresTwoFactor && e.Key == nameof(AppStrings.InvalidToken)) // The second code is asked for once the first has passed.
+        {
+            validatorRef.DisplayRefusedCode(nameof(ResetPasswordRequestDto.TwoFactorCode), e);
+        }
         catch (BadRequestException e) when (e.Key is nameof(AppStrings.ExpiredToken) or nameof(AppStrings.InvalidToken))
         {
             // Back to the code, with Resend beside it; the new password stays typed.
-            model.Token = null;
             isTokenEntered = false;
-            SnackBarService.Error(e.Message);
+            requiresTwoFactor = false;
+            model.TwoFactorCode = null;
+            StateHasChanged(); // The code's field has to be there to be marked.
+            validatorRef.DisplayRefusedCode(nameof(ResetPasswordRequestDto.Token), e);
         }
         catch (KnownException e)
         {
@@ -154,6 +160,8 @@ public partial class ResetPasswordPage
             };
 
             await identityController.SendResetPasswordToken(resendModel, CurrentCancellationToken);
+
+            validatorRef.EmptyCode(nameof(ResetPasswordRequestDto.Token));
 
             if (string.IsNullOrWhiteSpace(model.Email) && string.IsNullOrWhiteSpace(model.PhoneNumber) is false)
             {
