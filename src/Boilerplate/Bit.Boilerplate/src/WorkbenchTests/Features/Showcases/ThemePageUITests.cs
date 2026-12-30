@@ -71,6 +71,41 @@ public class ThemePageUITests : ShowcaseUITest
         }
     }
 
+    /// <summary>A browser as old as iOS 15's Safari, which has no <c>color-mix()</c>: a button keeps its plain fill while it is hovered, pressed or disabled.</summary>
+    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
+    public async Task ABrowserWithoutColorMix_Should_StillDrawEachButtonAndTheFocusRing(WorkbenchSurface surface)
+    {
+        await Page.RouteAsync(new Regex(@"\.css(\?|$)"), async route =>
+        {
+            var styles = await route.FetchAsync();
+            await route.FulfillAsync(new() { Response = styles, Body = (await styles.TextAsync()).Replace("color-mix(", "no-mix(", StringComparison.Ordinal) });
+        });
+
+        foreach (var design in AppDesignSystems.All.Select(designSystem => designSystem.Key))
+        {
+            await OpenPreview(PageKey, $"?sw-section=buttons&design={design}&theme=light");
+
+            foreach (var token in (string[])["pri-hover", "pri-active", "pri-dis", "pri-focus", "wrn-hover", "err-active", "bg-overlay"])
+            {
+                var isDrawn = await Page.EvaluateAsync<bool>("""
+                    token => {
+                        const box = document.body.appendChild(document.createElement('div'));
+                        box.style.backgroundColor = `var(--bit-clr-${token})`;
+                        const color = getComputedStyle(box).backgroundColor;
+                        box.remove();
+                        return color !== 'rgba(0, 0, 0, 0)';
+                    }
+                    """, token);
+                Assert.IsTrue(isDrawn, $"In {design}, {token} is no color.");
+            }
+
+            var button = Page.Locator(".component").Filter(new() { Has = Page.GetByRole(AriaRole.Heading, new() { Name = $"BitButton · {BitVariant.Fill}", Level = 3, Exact = true }) })
+                             .Locator(".state").Filter(new() { Has = Page.GetByText(WorkbenchStrings.ThemeStatePressed, new() { Exact = true }) })
+                             .GetByRole(AriaRole.Button);
+            Assert.AreNotEqual("rgba(0, 0, 0, 0)", await button.EvaluateAsync<string>("button => getComputedStyle(button).backgroundColor"), $"In {design}, a pressed button has no fill.");
+        }
+    }
+
     [TestMethod]
     public async Task TheColors_Should_ShowEveryTokensValueAsTheViewsAccentAndThemeChange()
     {

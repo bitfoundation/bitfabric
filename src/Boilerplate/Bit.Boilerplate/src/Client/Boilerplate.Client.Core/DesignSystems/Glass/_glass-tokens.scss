@@ -166,6 +166,14 @@
     --bit-clr-#{$name}-focus: color-mix(in srgb, #{glass(tint)} 70%, transparent) !important;
     --bit-clr-#{$name}-fg: #{$fg} !important;
     --bit-clr-#{$name}-tint: color-mix(in srgb, #{$fill} 15%, #{glass(bg-2)}) !important;
+
+    // A browser without color-mix() would draw no fill under the white label, and no focus ring.
+    @supports not (color: color-mix(in srgb, red, red)) {
+        --bit-clr-#{$name}-hover: #{$fill} !important;
+        --bit-clr-#{$name}-active: #{$fill} !important;
+        --bit-clr-#{$name}-focus: #{glass(tint)} !important;
+        --bit-clr-#{$name}-tint: #{glass(bg-2)} !important;
+    }
 }
 
 @mixin glass-bit-neutral($name, $base, $hover, $active) {
@@ -272,6 +280,13 @@ $glass-spring-bouncy: linear(0, 0.075, 0.241, 0.436, 0.62, 0.772, 0.887, 0.965, 
     --glass-radius-alert: 2.125rem;
     --glass-radius-sheet: 2.375rem;
     --glass-sheet-inset: 0.5rem;
+    --glass-tint-fill-hover: color-mix(in srgb, #{glass(tint-fill)} 92%, #000000);
+    --glass-tint-fill-active: color-mix(in srgb, #{glass(tint-fill)} 80%, #000000);
+
+    @supports not (color: color-mix(in srgb, red, red)) {
+        --glass-tint-fill-hover: #{glass(tint-fill)};
+        --glass-tint-fill-active: #{glass(tint-fill)};
+    }
 }
 
 @mixin glass-bit-tokens {

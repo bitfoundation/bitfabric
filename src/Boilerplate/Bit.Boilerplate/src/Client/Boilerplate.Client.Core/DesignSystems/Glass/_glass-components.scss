@@ -8,10 +8,10 @@
     --bit-Button-fill-background: #{glass(tint-fill)};
     --bit-Button-fill-border-color: transparent;
     --bit-Button-fill-color: #{glass(on-fill)};
-    --bit-Button-fill-hover-background: color-mix(in srgb, #{glass(tint-fill)} 92%, #000000);
+    --bit-Button-fill-hover-background: #{glass(tint-fill-hover)};
     --bit-Button-fill-hover-border-color: transparent;
     --bit-Button-fill-hover-color: #{glass(on-fill)};
-    --bit-Button-fill-active-background: color-mix(in srgb, #{glass(tint-fill)} 80%, #000000);
+    --bit-Button-fill-active-background: #{glass(tint-fill-active)};
     --bit-Button-fill-active-border-color: transparent;
     --bit-Button-fill-active-color: #{glass(on-fill)};
     --bit-Button-fill-disabled-background: #{glass(fill-4)};
@@ -84,9 +84,9 @@
     --bit-ButtonGroup-fill-background: #{glass(tint-fill)};
     --bit-ButtonGroup-fill-border-color: transparent;
     --bit-ButtonGroup-fill-color: #{glass(on-fill)};
-    --bit-ButtonGroup-fill-hover-background: color-mix(in srgb, #{glass(tint-fill)} 92%, #000000);
+    --bit-ButtonGroup-fill-hover-background: #{glass(tint-fill-hover)};
     --bit-ButtonGroup-fill-hover-color: #{glass(on-fill)};
-    --bit-ButtonGroup-fill-active-background: color-mix(in srgb, #{glass(tint-fill)} 80%, #000000);
+    --bit-ButtonGroup-fill-active-background: #{glass(tint-fill-active)};
     --bit-ButtonGroup-fill-separator-color: rgb(255 255 255 / 0.3);
     --bit-ButtonGroup-fill-disabled-background: #{glass(fill-4)};
     --bit-ButtonGroup-fill-disabled-border-color: transparent;
@@ -124,19 +124,19 @@
     --bit-MenuButton-fill-border-color: transparent;
     --bit-MenuButton-fill-color: #{glass(on-fill)};
     --bit-MenuButton-fill-divider-color: rgb(255 255 255 / 0.3);
-    --bit-MenuButton-fill-hover-background: color-mix(in srgb, #{glass(tint-fill)} 92%, #000000);
+    --bit-MenuButton-fill-hover-background: #{glass(tint-fill-hover)};
     --bit-MenuButton-fill-hover-color: #{glass(on-fill)};
-    --bit-MenuButton-fill-active-background: color-mix(in srgb, #{glass(tint-fill)} 80%, #000000);
+    --bit-MenuButton-fill-active-background: #{glass(tint-fill-active)};
     --bit-MenuButton-fill-active-color: #{glass(on-fill)};
     --bit-MenuButton-fill-disabled-background: #{glass(fill-4)};
     --bit-MenuButton-fill-disabled-border-color: transparent;
     --bit-DropMenu-fill-background: #{glass(tint-fill)};
     --bit-DropMenu-fill-border-color: transparent;
     --bit-DropMenu-fill-color: #{glass(on-fill)};
-    --bit-DropMenu-fill-hover-background: color-mix(in srgb, #{glass(tint-fill)} 92%, #000000);
+    --bit-DropMenu-fill-hover-background: #{glass(tint-fill-hover)};
     --bit-DropMenu-fill-hover-border-color: transparent;
     --bit-DropMenu-fill-hover-color: #{glass(on-fill)};
-    --bit-DropMenu-fill-active-background: color-mix(in srgb, #{glass(tint-fill)} 80%, #000000);
+    --bit-DropMenu-fill-active-background: #{glass(tint-fill-active)};
     --bit-DropMenu-fill-active-border-color: transparent;
     --bit-DropMenu-fill-active-color: #{glass(on-fill)};
     --bit-DropMenu-fill-disabled-background: #{glass(fill-4)};
@@ -335,8 +335,8 @@
     --bit-DateRangePicker-today-color: #{glass(tint)};
     --bit-DateRangePicker-day-hover-background: #{glass(fill-4)};
     --bit-DateRangePicker-color: #{glass(tint-fill)};
-    --bit-DateRangePicker-hover-color: color-mix(in srgb, #{glass(tint-fill)} 92%, #000000);
-    --bit-DateRangePicker-active-color: color-mix(in srgb, #{glass(tint-fill)} 80%, #000000);
+    --bit-DateRangePicker-hover-color: #{glass(tint-fill-hover)};
+    --bit-DateRangePicker-active-color: #{glass(tint-fill-active)};
     --bit-DateRangePicker-text-color: #{glass(on-fill)};
     --bit-DateRangePicker-range-background: color-mix(in srgb, #{glass(tint)} 16%, transparent);
     --bit-Calendar-day-radius: 50%;
@@ -354,7 +354,7 @@
     --bit-FullCalendar-background: #{glass(bg-2)};
     --bit-FullCalendar-secondary-background: #{glass(bg)};
     --bit-FullCalendar-accent-color: #{glass(tint-fill)};
-    --bit-FullCalendar-accent-hover-color: color-mix(in srgb, #{glass(tint-fill)} 92%, #000000);
+    --bit-FullCalendar-accent-hover-color: #{glass(tint-fill-hover)};
     --bit-FullCalendar-accent-text-color: #{glass(on-fill)};
     --bit-FullCalendar-now-indicator-color: #{glass(red-text)};
 
@@ -549,9 +549,9 @@
     --bit-Dialog-ok-button-background: #{glass(tint-fill)};
     --bit-Dialog-ok-button-color: #{glass(on-fill)};
     --bit-Dialog-ok-button-border-color: transparent;
-    --bit-Dialog-ok-button-hover-background: color-mix(in srgb, #{glass(tint-fill)} 92%, #000000);
+    --bit-Dialog-ok-button-hover-background: #{glass(tint-fill-hover)};
     --bit-Dialog-ok-button-hover-color: #{glass(on-fill)};
-    --bit-Dialog-ok-button-active-background: color-mix(in srgb, #{glass(tint-fill)} 80%, #000000);
+    --bit-Dialog-ok-button-active-background: #{glass(tint-fill-active)};
     --bit-Dialog-ok-button-active-color: #{glass(on-fill)};
     --bit-Dialog-cancel-button-background: #{glass(fill-3)};
     --bit-Dialog-cancel-button-color: var(--glass-on-glass);
@@ -1690,8 +1690,8 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
     // Buttons a component colors for what they mean, like a risky Allow, keep their own colors.
     .glass-own-colors {
         --bit-clr-pri: #{glass(tint-fill)};
-        --bit-clr-pri-hover: color-mix(in srgb, #{glass(tint-fill)} 92%, #000000);
-        --bit-clr-pri-active: color-mix(in srgb, #{glass(tint-fill)} 80%, #000000);
+        --bit-clr-pri-hover: #{glass(tint-fill-hover)};
+        --bit-clr-pri-active: #{glass(tint-fill-active)};
         --bit-Button-fill-background: initial;
         --bit-Button-fill-hover-background: initial;
         --bit-Button-fill-active-background: initial;
