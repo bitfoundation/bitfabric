@@ -405,18 +405,16 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             if ((refreshTicket.Properties.ExpiresUtc ?? DateTimeOffset.MinValue) < TimeProvider.GetUtcNow())
                 throw new UnauthorizedException(Localizer[nameof(AppStrings.SessionNoLongerValidMessage)]).WithData("Reason", "Refresh token is expired.");
 
-            // Refresh token rotation detection: If the refresh token is used more than once, then it means the token has been compromised, so we should reject the request.
-            // The first tolerance absorbs the gap between RenewedOn being written here and the replacement token being
-            // stamped by AppJwtSecureDataFormat.Protect afterwards. The second one covers a lost rotation response:
-            // that client still holds the superseded token, and AuthManager.RefreshToken re-sends the request within
-            // seconds, so a rotation that just happened is not yet treated as reuse.
+            // Refresh token rotation detection: a refresh token used again after its replacement was used is a stolen copy.
+            // Until then the replaced one is still accepted, as the answer that carried its replacement may never have arrived.
+            // The 30 seconds absorb the gap between RenewedOn being written here and the replacement token being stamped
+            // by AppJwtSecureDataFormat.Protect afterwards.
             long issuedAtClaimValue = refreshTicket.Principal.GetClaimValue<long>("iat");
             long lastRotatedOn = userSession.RenewedOn ?? userSession.StartedOn;
             long difference = Math.Abs(issuedAtClaimValue - lastRotatedOn);
             var isRetryOfPreviousToken = difference > 30
                 && userSession.PreviousRenewedOn is long previousRotatedOn
-                && Math.Abs(issuedAtClaimValue - previousRotatedOn) <= 30
-                && (TimeProvider.GetUtcNow().ToUnixTimeSeconds() - lastRotatedOn) <= 10;
+                && Math.Abs(issuedAtClaimValue - previousRotatedOn) <= 30;
             if (difference > 30 && isRetryOfPreviousToken is false)
                 throw new UnauthorizedException(Localizer[nameof(AppStrings.SessionNoLongerValidMessage)]).WithData("Reason", "Refresh token rotation detected.");
 
@@ -545,8 +543,8 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             if (isRetryOfPreviousToken is false)
             {
                 userSession.PreviousRenewedOn = lastRotatedOn;
-                userSession.RenewedOn = TimeProvider.GetUtcNow().ToUnixTimeSeconds();
             }
+            userSession.RenewedOn = TimeProvider.GetUtcNow().ToUnixTimeSeconds();
             (userSession.IP, userSession.Address) = (HttpContext.Connection.RemoteIpAddress?.ToString(), Request.GetVisitorLocation());
 
             userClaimsPrincipalFactory.SessionClaims.Add(new(AppClaimTypes.SESSION_ID, currentSessionId.ToString()));
