@@ -286,3 +286,11 @@ jobs:
               aws s3 cp SalesModule\src\Client\SalesModule.Client.Windows\Releases\SalesModule.Client.Windows-win-Setup.exe "s3://${{ env.R2_BUCKET }}/$key" --endpoint-url ${{ vars.R2_ENDPOINT }}
           }
           "::notice title=Installer::https://windows-sales.bitfabric.co/$key"
+
+    - name: Send this version to WinGet
+      uses: ./.github/actions/send-to-winget
+      with:
+        package: BitPlatform.Sales
+        version: ${{ vars.APP_VERSION }}
+        installer: https://windows-sales.bitfabric.co/${{ vars.APP_VERSION }}/SalesModule.Client.Windows-win-Setup.exe
+        token: ${{ secrets.WINGET_TOKEN }}

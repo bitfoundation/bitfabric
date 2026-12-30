@@ -412,6 +412,14 @@ jobs:
           }
           "::notice title=Installer::https://windows-adminpanel.bitfabric.co/$key"
 
+    - name: Send this version to WinGet
+      uses: ./.github/actions/send-to-winget
+      with:
+        package: BitPlatform.AdminPanel
+        version: ${{ vars.APP_VERSION }}
+        installer: https://windows-adminpanel.bitfabric.co/${{ vars.APP_VERSION }}/AdminPanel.Client.Windows-win-Setup.exe
+        token: ${{ secrets.WINGET_TOKEN }}
+
   build_blazor_hybrid_linux:
     name: build blazor hybrid (linux)
     if: inputs.linux
