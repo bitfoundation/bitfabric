@@ -91,6 +91,7 @@ public partial class TenantDto
 
     public long Version { get; set; }
 
+    /// <summary>The tenant's title, or its name while it has none.</summary>
     [JsonIgnore]
     public string? DisplayName => string.IsNullOrWhiteSpace(Title) ? Name : Title;
 

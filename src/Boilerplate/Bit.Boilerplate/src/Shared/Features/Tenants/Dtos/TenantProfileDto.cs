@@ -9,6 +9,9 @@ public partial class TenantProfileDto
 {
     public Guid Id { get; set; }
 
+    /// <summary><inheritdoc cref="TenantDto.DisplayName"/></summary>
+    public string? DisplayName { get; set; }
+
     /// <summary><inheritdoc cref="TenantDto.LogoId"/></summary>
     public Guid? LogoId { get; set; }
 

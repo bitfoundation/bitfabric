@@ -337,7 +337,7 @@
     <value>Alles wat u ziet werkt al, op web, Android, iOS, Windows, macOS en Linux. Maak het van uzelf en publiceer het.</value>
   </data>
   <data name="HomePageTitle" xml:space="preserve">
-    <value>Home</value>
+    <value>Boilerplate</value>
   </data>
   <data name="HomePanelTitle" xml:space="preserve">
     <value>Uw app begint compleet</value>
@@ -373,7 +373,7 @@
       <value>De code, de database en de server zijn van begin af aan van u, dus er valt niets te exporteren.</value>
     </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>Boilerplate, op web, Android, iOS, Windows, macOS en Linux, waarin alles al werkt.</value>
+    <value>De website en app van {0}.</value>
   </data>
   <data name="Or" xml:space="preserve">
     <value>of</value>

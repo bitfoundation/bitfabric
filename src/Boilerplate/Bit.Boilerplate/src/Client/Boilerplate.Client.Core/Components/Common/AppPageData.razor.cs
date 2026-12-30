@@ -1,3 +1,8 @@
+//+:cnd:noEmit
+//#if (multitenant == true)
+using Boilerplate.Shared.Features.Tenants.Dtos;
+//#endif
+
 namespace Boilerplate.Client.Core.Components.Common;
 
 public partial class AppPageData
@@ -13,6 +18,11 @@ public partial class AppPageData
     [AutoInject] private PubSubService pubSubService = default!;
     [AutoInject] private NavigationManager navigationManager = default!;
     [AutoInject] private IStringLocalizer<AppStrings> localizer = default!;
+    //#if (multitenant == true)
+    [AutoInject] private AbsoluteServerAddressProvider absoluteServerAddress = default!;
+
+    [CascadingParameter] public TenantProfileDto? TenantProfile { get; set; }
+    //#endif
 
     [Parameter] public string? PageTitle { get; set; }
     [Parameter] public string? Title { get; set; }
@@ -26,7 +36,7 @@ public partial class AppPageData
 
     /// <summary>
     /// The absolute url of the picture a link to this page shows where it is shared, such as a product's photo, which
-    /// also gets the large card. Left unset, the app's icon, in the small one.
+    /// also gets the large card. Left unset, the site's logo or icon, in the small one.
     /// </summary>
     [Parameter] public string? Image { get; set; }
 
@@ -49,13 +59,24 @@ public partial class AppPageData
     /// </summary>
     private string CanonicalUrl => new Uri(navigationManager.Uri).GetCanonicalUrl();
 
-    private string MetaDescription => Description ?? localizer[nameof(AppStrings.DescriptionMetaTagValue)];
+    private string MetaDescription => Description ?? localizer[nameof(AppStrings.DescriptionMetaTagValue), SiteName];
+
+    private string SiteName =>
+        //#if (multitenant == true)
+        TenantProfile?.DisplayName ??
+        //#endif
+        "Boilerplate";
 
     /// <summary>
     /// Absolute, because an unfurler does not resolve a relative one, and never empty, because several draw a broken
     /// image rather than none.
     /// </summary>
-    private string ShareImageUrl => Image ?? new Uri(new Uri(navigationManager.BaseUri), "images/icons/bit-icon-512.png").ToString();
+    private string ShareImageUrl =>
+        Image ??
+        //#if (multitenant == true)
+        TenantProfile?.GetLogoUrl(absoluteServerAddress) ??
+        //#endif
+        new Uri(new Uri(navigationManager.BaseUri), "images/icons/bit-icon-512.png").ToString();
 
     /// <inheritdoc cref="NoIndexAttribute"/>
     private bool NoIndex => PageUrls.IsNoIndex(new Uri(navigationManager.Uri));

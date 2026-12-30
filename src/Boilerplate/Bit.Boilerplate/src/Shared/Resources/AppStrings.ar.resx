@@ -337,7 +337,7 @@
     <value>كل ما تراه هنا يعمل بالفعل، على الويب وأندرويد وiOS وويندوز وماك ولينكس. اجعله لك وانشره.</value>
   </data>
   <data name="HomePageTitle" xml:space="preserve">
-    <value>الرئيسية</value>
+    <value>Boilerplate</value>
   </data>
   <data name="HomePanelTitle" xml:space="preserve">
     <value>تطبيقك يبدأ متكاملًا</value>
@@ -373,7 +373,7 @@
       <value>الشفرة وقاعدة البيانات والخادم ملكك من البداية، فلا شيء تحتاج إلى تصديره.</value>
     </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>Boilerplate، على الويب وأندرويد وiOS وويندوز وmacOS ولينكس، وكل شيء فيه يعمل بالفعل.</value>
+    <value>موقع وتطبيق {0}.</value>
   </data>
   <data name="Or" xml:space="preserve">
     <value>أو</value>

@@ -48,7 +48,7 @@ public class PublicPagesReachTheEdgeCacheTests
                 var html = await page.Content.ReadAsStringAsync(TestContext.CancellationToken);
 
                 //#if (module == "Sales")
-                Assert.Contains(AppStrings.ResourceManager.GetString(nameof(AppStrings.StoreHeroMessage), CultureInfo.InvariantCulture)!, html);
+                Assert.Contains(AppStrings.ResourceManager.GetString(nameof(AppStrings.StoreHeroTitle), CultureInfo.InvariantCulture)!, html);
                 //#else
                 Assert.Contains(AppStrings.ResourceManager.GetString(nameof(AppStrings.HomeMessage), CultureInfo.InvariantCulture)!, html);
                 //#endif
