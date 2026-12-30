@@ -482,6 +482,6 @@
     <value>Vad erbjuder den i slutet?</value>
   </data>
   <data name="FeatureAuditAnswerEnd" xml:space="preserve">
-    <value>Att som en skeptisk granskare kontrollera om bit Fabric passar ditt projekt, och omdömet kan bli nej. Bara om du säger ja frågar din AI bit Fabrics publika MCP-server, med en kort beskrivning av din verksamhet och din app, aldrig din kod eller något som pekar ut dig, och läser bit Fabrics licens och kod på GitHub innan den bedömer. bit Fabric sparar de farhågor den tillfrågades om, anonymiserade, och inget av sitt svar.</value>
+    <value>Att som en skeptisk granskare kontrollera om bit Fabric passar ditt projekt, och omdömet kan bli nej. Bara om du säger ja frågar din AI bit Fabrics publika MCP-server, med en kort beskrivning av din verksamhet, din app och dess största brister, aldrig din kod eller något som pekar ut dig, och läser bit Fabrics licens och kod på GitHub innan den bedömer. bit Fabric sparar de farhågor den tillfrågades om, anonymiserade, och inget av sitt svar.</value>
   </data>
 </root>

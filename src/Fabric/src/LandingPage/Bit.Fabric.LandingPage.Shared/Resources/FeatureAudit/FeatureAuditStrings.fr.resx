@@ -482,6 +482,6 @@
     <value>Que propose-t-il à la fin ?</value>
   </data>
   <data name="FeatureAuditAnswerEnd" xml:space="preserve">
-    <value>De vérifier, en relecteur sceptique, si bit Fabric convient à votre projet, et son verdict peut être non. Seulement si vous acceptez, votre IA interroge le serveur MCP public de bit Fabric, avec une courte description de votre activité et de votre application, jamais votre code ni quoi que ce soit qui vous identifie, et lit la licence et le code de bit Fabric sur GitHub avant de juger. bit Fabric conserve, anonymisées, les préoccupations sur lesquelles il a été interrogé, et rien de sa réponse.</value>
+    <value>De vérifier, en relecteur sceptique, si bit Fabric convient à votre projet, et son verdict peut être non. Seulement si vous acceptez, votre IA interroge le serveur MCP public de bit Fabric, avec une courte description de votre activité, de votre application et de ses principales lacunes, jamais votre code ni quoi que ce soit qui vous identifie, et lit la licence et le code de bit Fabric sur GitHub avant de juger. bit Fabric conserve, anonymisées, les préoccupations sur lesquelles il a été interrogé, et rien de sa réponse.</value>
   </data>
 </root>

@@ -90,11 +90,11 @@ h1 { margin: 6px 0 12px; font-size: clamp(30px, 4.2vw, 44px); line-height: 1.08;
 .notice { display: flex; gap: 12px; max-width: 64ch; margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: var(--accent-soft); text-align: left; }
 .notice .ic { margin-top: 3px; color: var(--accent); }
 .filters { display: grid; gap: 12px; padding: 0 40px 32px; }
-.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.2fr); gap: 12px; }
+.tiles { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; }
 .tile { --c: var(--na); --c-bg: var(--na-bg); position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; min-height: 102px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface-2); text-align: left; cursor: pointer; transition: background .15s, border-color .15s, box-shadow .15s, opacity .15s, transform .15s; }
 .has { --c: var(--pass); --c-bg: var(--pass-bg); }
 .missing { --c: var(--fail); --c-bg: var(--fail-bg); }
-.check { --c: var(--na); --c-bg: var(--na-bg); }
+.check, .na { --c: var(--na); --c-bg: var(--na-bg); }
 .tile .n { color: var(--c); font-size: 36px; font-weight: 700; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .tile.stat .n { color: var(--text); }
 .tile .l { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; font-weight: 550; line-height: 1.3; }
@@ -155,6 +155,7 @@ button.tile:hover { border-color: var(--line-2); background: var(--surface); tra
 .shape.average { border-radius: 2px; background: var(--avg-ic); }
 .shape.missing, .shape.fail { width: 0; height: 0; border: 0 solid transparent; border-width: 0 6px 10px; border-bottom-color: var(--fail-ic); }
 .shape.check { border: 2px solid var(--na-ic); border-radius: 50%; }
+.shape.na { background: linear-gradient(var(--na-ic), var(--na-ic)) center / 100% 2px no-repeat; }
 .wgt { display: inline-flex; align-items: center; flex: none; height: 22px; padding: 0 9px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: 12px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .wgt.w4, .wgt.w5 { border-color: var(--line-2); color: var(--text); }
 
@@ -252,7 +253,8 @@ button.tile:hover { border-color: var(--line-2); background: var(--surface); tra
   .meta { justify-content: center; }
   .summary { margin-inline: auto; }
   .filters { padding: 0 20px 20px; }
-  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tiles { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .empty .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tile.imp { grid-column: 1 / -1; min-height: 64px; }
   .privacy { justify-content: center; padding: 14px 20px; }
   .acc-list { grid-template-columns: minmax(0, 1fr); }
@@ -298,6 +300,7 @@ button.tile:hover { border-color: var(--line-2); background: var(--surface); tra
   .dock-id { display: none; }
   .seg { padding: 2px; }
   .seg button { gap: 5px; padding: 0 8px; }
+  .seg .na { display: none; }
   .seg .lbl, .dchip .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .dchip { gap: 6px; padding: 0 10px 0 8px; }
   .dchip .sw.sm { width: 28px; height: 18px; }
@@ -337,17 +340,18 @@ const CATALOG = [{"id":"platforms","name":"Platforms & devices","items":[{"id":"
 
 (function () {
   "use strict";
-  // Three answers: the project has the feature, it doesn't, or the user has to check it, because the code can't show it.
+  // Four answers: the project has the feature, it doesn't, the user has to check it, because the code can't show it, or it doesn't apply to the project.
   const STATUS = {
     has: { label: "Has it", count: "have it", short: "have it", credit: 1 },
     missing: { label: "Missing", count: "missing", short: "missing", credit: 0 },
-    check: { label: "Check it yourself", count: "to check yourself", short: "to check", credit: null }
+    check: { label: "Check it yourself", count: "to check yourself", short: "to check", credit: null },
+    na: { label: "Doesn't apply", count: "don't apply", short: "don't apply", credit: null }
   };
   const IMPORTANT = 3;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const norm = s => { s = String(s || "").toLowerCase().trim(); return s === "has" ? "has" : s === "missing" || s === "partial" ? "missing" : "check"; };
+  const norm = s => { s = String(s || "").toLowerCase().trim(); return s === "partial" ? "missing" : s in STATUS ? s : "check"; };
   const results = REPORT.results || {};
   const lines = REPORT.groups || {};
   const EMPTY = !Object.keys(results).length;
@@ -373,7 +377,7 @@ const CATALOG = [{"id":"platforms","name":"Platforms & devices","items":[{"id":"
       i.note = r.note || "";
       i.text = [i.name, i.what, i.note, i.evidence].join(" ").toLowerCase();
     }
-    g.sorted = [...g.items].sort(byWeight);
+    g.sorted = [...g.items].sort((a, b) => (a.status === "na") - (b.status === "na") || byWeight(a, b));
   }
   const all = groups.flatMap(g => g.items);
 
@@ -460,11 +464,11 @@ const CATALOG = [{"id":"platforms","name":"Platforms & devices","items":[{"id":"
     <p class="privacy">${ic("lock", 16)}${EMPTY ? "Your own AI reads your project, on your AI provider's terms. Nothing about the review is logged by or sent to bit Fabric, unless you ask for the fit check it offers at the end." : "Read by your own AI, on your AI provider's terms. Nothing about this review is logged by or sent to bit Fabric, unless you ask for the fit check it offers."}</p>
   </section>
 
-  <div class="sec"><div><h2>By group</h2><p>Each feature counts by its weight, 1 to 5. What you check yourself doesn't count.</p></div></div>
+  <div class="sec"><div><h2>By group</h2><p>Each feature counts by its weight, 1 to 5. What you check yourself or what doesn't apply isn't counted.</p></div></div>
   <section class="card">
     ${EMPTY ? `<div class="gchips">${groups.map(g => `<a class="gchip" href="#g-${esc(g.id)}" data-g="${esc(g.id)}">${esc(g.name)}<b>${g.items.length}</b></a>`).join("")}</div>`
       : `<div class="gauges">${groups.map(g => `<a class="gauge" href="#g-${esc(g.id)}" data-g="${esc(g.id)}"${lines[g.id] ? ` title="${esc(lines[g.id])}"` : ""}>${ring(score(g.items), 76)}<span>${esc(g.name)}</span></a>`).join("")}</div>
-    <div class="legend"><span>${shape("fail")}0–49</span><span>${shape("average")}50–89</span><span>${shape("pass")}90–100</span><span>${shape("check")}Check it yourself</span><span>${pips(5)}hurts without it</span><span>${pips(1)}nice to have</span></div>`}
+    <div class="legend"><span>${shape("fail")}0–49</span><span>${shape("average")}50–89</span><span>${shape("pass")}90–100</span><span>${shape("check")}Check it yourself</span><span>${shape("na")}Doesn't apply</span><span>${pips(5)}hurts without it</span><span>${pips(1)}nice to have</span></div>`}
   </section>
 
   ${first.length ? `

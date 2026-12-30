@@ -482,6 +482,6 @@
     <value>Was bietet er am Ende an?</value>
   </data>
   <data name="FeatureAuditAnswerEnd" xml:space="preserve">
-    <value>Als skeptischer Prüfer zu prüfen, ob bit Fabric zu Ihrem Projekt passt, und sein Urteil kann Nein lauten. Nur wenn Sie zustimmen, fragt Ihre KI den öffentlichen MCP-Server von bit Fabric, mit einer kurzen Beschreibung Ihres Geschäfts und Ihrer App, nie mit Ihrem Code oder etwas, das Sie identifiziert, und liest die Lizenz und den Code von bit Fabric auf GitHub, bevor sie urteilt. bit Fabric speichert die Bedenken, nach denen gefragt wurde, anonymisiert, und nichts von seiner Antwort.</value>
+    <value>Als skeptischer Prüfer zu prüfen, ob bit Fabric zu Ihrem Projekt passt, und sein Urteil kann Nein lauten. Nur wenn Sie zustimmen, fragt Ihre KI den öffentlichen MCP-Server von bit Fabric, mit einer kurzen Beschreibung Ihres Geschäfts, Ihrer App und ihrer größten Lücken, nie mit Ihrem Code oder etwas, das Sie identifiziert, und liest die Lizenz und den Code von bit Fabric auf GitHub, bevor sie urteilt. bit Fabric speichert die Bedenken, nach denen gefragt wurde, anonymisiert, und nichts von seiner Antwort.</value>
   </data>
 </root>
