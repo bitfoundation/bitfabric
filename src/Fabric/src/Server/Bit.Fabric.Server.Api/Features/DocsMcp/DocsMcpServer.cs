@@ -22,6 +22,8 @@ public class DocsMcpServer(DocsMcpProxy proxy, DocsMcpVersions versions, DocsMcp
     {
         var connection = DocsMcpConnection.Of(httpContext);
         var access = await httpContext.RequestServices.GetRequiredService<IDocsMcpAccess>().Decide(connection.ProjectId, cancellationToken);
+        // Every tool listed is one its caller's model reads, and with no project only these two answer.
+        var evaluationOnly = connection.ProjectId is null && access.IsAllowed is false;
 
         options.ServerInfo = new()
         {
@@ -29,28 +31,30 @@ public class DocsMcpServer(DocsMcpProxy proxy, DocsMcpVersions versions, DocsMcp
             Title = "bit Fabric public",
             Version = typeof(DocsMcpServer).Assembly.GetName().Version?.ToString(3) ?? "0.0.1"
         };
-        options.ServerInstructions = access.IsAllowed ? Instructions(connection) : $"{Instructions(connection)} {access.Refusal}";
+        options.ServerInstructions = $"{(evaluationOnly ? EvaluationMcpTools.Instructions : Instructions(connection))} {access.Refusal}".TrimEnd();
         options.ToolCollection = null; // The chatbot's tools are /mcp's.
-        options.Handlers.ListToolsHandler = async (request, cancellationToken) => new() { Tools = [.. EvaluationMcpTools.Definitions, .. await proxy.ListTools(connection.EveryLibrary, cancellationToken)] };
-        options.Handlers.CallToolHandler = (request, cancellationToken) => CallTool(connection, request.Services!, request.Params!, cancellationToken);
+        options.Handlers.ListToolsHandler = async (request, cancellationToken) => new()
+        {
+            Tools = evaluationOnly ? [.. EvaluationMcpTools.Definitions] : [.. EvaluationMcpTools.Definitions, .. await proxy.ListTools(connection.EveryLibrary, cancellationToken)]
+        };
+        options.Handlers.CallToolHandler = (request, cancellationToken) => CallTool(connection, access, request.Services!, request.Params!, cancellationToken);
     }
 
     private string Instructions(DocsMcpConnection connection)
-        => $"{EvaluationMcpTools.Instructions} It also provides the bit {BitLibraries.Names(BitLibraries.Listed)} documentation tools{(connection.EveryLibrary ? $", those of every other bit library ({BitLibraries.Names(BitLibraries.OnRequest)})" : "")}, a source code index of the bitfoundation/bitplatform repository and the tools of the other MCP servers the bit platform team develops against. "
-           + (connection.EveryLibrary ? "" : $"Every other bit library - {BitLibraries.Names(BitLibraries.OnRequest)} - has an MCP server of its own at https://<name in lowercase>.bitplatform.dev/mcp, such as https://bmotion.bitplatform.dev/mcp: plain HTTP with no sign-in, so when one is not in your MCP configuration, send its JSON-RPC requests (tools/list, then tools/call) to that address directly, or connect to this endpoint with libraries=all to get their tools here. ")
-           + $"Each library's tools answer from its newest documentation. {versions.Describe()}";
+        => $"{EvaluationMcpTools.Instructions} It also provides the newest documentation of the {BitLibraries.Names(connection.EveryLibrary ? BitLibraries.All : BitLibraries.Listed)} libraries, an index of the bit Boilerplate template's code, Microsoft Learn, questions about GitHub repositories (AskGitHubRepository), bit platform's newer versions ({DocsMcpReleasesTool.ToolName}) and feedback to its team ({DocsMcpFeedbackTool.ToolName}). "
+           + (connection.EveryLibrary ? "" : $"Every other bit library - {BitLibraries.Names(BitLibraries.OnRequest)} - has an MCP server of its own at https://<name in lowercase>.bitplatform.dev/mcp, plain HTTP with no sign-in: when it isn't in your MCP configuration, send it JSON-RPC requests (tools/list, then tools/call), or connect here with libraries=all. ")
+           + $"Replace keys and secrets in code before you pass it to any tool. {versions.Describe()}";
 
     /// <param name="connection">The address the agent connected with.</param>
-    /// <param name="requestServices">The request's own scope, which the access check and the feedback tool's email are resolved from.</param>
+    /// <param name="access">What was decided for the project that address names.</param>
+    /// <param name="requestServices">The request's own scope, which the feedback tool's email is resolved from.</param>
     /// <param name="request">The call.</param>
     /// <param name="cancellationToken">Ends the call.</param>
-    public async ValueTask<CallToolResult> CallTool(DocsMcpConnection connection, IServiceProvider requestServices, CallToolRequestParams request, CancellationToken cancellationToken)
+    public async ValueTask<CallToolResult> CallTool(DocsMcpConnection connection, DocsMcpAccessDecision access, IServiceProvider requestServices, CallToolRequestParams request, CancellationToken cancellationToken)
     {
         // A customer's AI evaluating bit Fabric has no project yet.
         if (EvaluationMcpTools.Answers(request.Name))
             return await evaluationTools.Call(request, requestServices, cancellationToken);
-
-        var access = await requestServices.GetRequiredService<IDocsMcpAccess>().Decide(connection.ProjectId, cancellationToken);
 
         if (access.IsAllowed is false)
             return DocsMcpToolResults.Failed(access.Refusal!);
@@ -59,7 +63,7 @@ public class DocsMcpServer(DocsMcpProxy proxy, DocsMcpVersions versions, DocsMcp
         {
             DocsMcpFeedbackTool.ToolName => await feedbackTool.Call(request, connection, requestServices, cancellationToken),
             DocsMcpReleasesTool.ToolName => await releasesTool.Call(request, cancellationToken),
-            _ => await proxy.CallTool(request.Name, request.Arguments, versions.Served, cancellationToken)
+            _ => await proxy.CallTool(request.Name, request.Arguments, cancellationToken)
         };
     }
 }

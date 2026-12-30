@@ -25,14 +25,14 @@ public static class BitLibraries
         new("Bink", "a drawing canvas"),
         new("BbScanner", "a barcode scanner"),
         new("Bdnd", "drag and drop"),
-        new("BlazeDb", "a browser database"),
+        new("BlazeDb", "an embedded database without SQL, in the browser or on a device, with EF Core"),
         new("Bsync", "syncing data and files between devices, online or not"),
         new("Blow", "a node-based editor"),
         new("Borm", "a schema-driven form"),
         new("Bcrdt", "real-time collaboration"),
         new("Bonboarding", "a product tour"),
         new("Blex", "state management"),
-        new("Bsqlite", "an EF Core database in the browser"),
+        new("Bsqlite", "SQLite in the browser, with EF Core"),
         new("Belemetry", "telemetry"),
         new("Bheadless", "accessible unstyled UI primitives")
     ];
@@ -54,19 +54,11 @@ public static class BitLibraries
     }
 
     /// <summary>The names of <paramref name="libraries"/> the way a sentence lists them: "Bmotion, Bswup and Brouter".</summary>
-    public static string Names(IEnumerable<BitLibrary> libraries) => List(libraries.Select(library => library.Name), "and");
-
-    /// <summary>Joins <paramref name="items"/> the way a sentence lists them: "a, b and c", or "a, b or c".</summary>
-    public static string List(IEnumerable<string> items, string conjunction)
-    {
-        var array = items.ToArray();
-
-        return array.Length < 2 ? string.Concat(array) : $"{string.Join(", ", array[..^1])} {conjunction} {array[^1]}";
-    }
+    public static string Names(BitLibrary[] libraries) => $"{string.Join(", ", libraries[..^1].Select(library => library.Name))} and {libraries[^1].Name}";
 }
 
 /// <param name="Name">The name its package and its MCP tools carry, without the bit prefix.</param>
-/// <param name="Topic">What a question has to be about for this library to answer it, worded to follow "a question about".</param>
+/// <param name="Topic">What it is for, which the in-app assistant picks a library by.</param>
 public sealed record BitLibrary(string Name, string Topic)
 {
     /// <summary>Its own MCP server, which /public-mcp proxies.</summary>

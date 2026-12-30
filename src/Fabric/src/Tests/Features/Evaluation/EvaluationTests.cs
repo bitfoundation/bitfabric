@@ -42,10 +42,9 @@ public partial class EvaluationTests
         Assert.Contains(EvaluationMcpTools.Instructions, mcp.ServerInstructions!, "An AI that connects learns it can evaluate bit Fabric with no project.");
 
         var tools = (await mcp.ListToolsAsync(cancellationToken: TestContext.CancellationToken)).ToArray();
-        Assert.AreSequenceEqual(new[] { PublicMcp.EvaluateToolName, PublicMcp.AskToolName }, tools.Take(2).Select(tool => tool.Name).ToArray(), "Both come first.");
-        Assert.Contains("SearchBitBlazorUI", tools.Select(tool => tool.Name).ToArray(), "Beside the documentation's tools.");
+        Assert.AreSequenceEqual(new[] { PublicMcp.EvaluateToolName, PublicMcp.AskToolName }, tools.Select(tool => tool.Name).ToArray(), "The ones that answer without a project.");
 
-        foreach (var tool in tools.Take(2))
+        foreach (var tool in tools)
         {
             var annotations = tool.ProtocolTool.Annotations;
             Assert.IsNotNull(annotations, tool.Name);

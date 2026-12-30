@@ -36,7 +36,7 @@ public static class DocsMcpChatbotTools
             Name = AiChatProtocol.Tools.GetBitLibraryTools,
             Description = $"""
                 Lists the documentation tools of one bit platform library - each with what it does and the arguments it takes -
-                for CallBitLibraryTool to call. Every app made with bit Fabric is built on these libraries: {librariesList}.
+                for CallBitLibraryTool to call. An app made with bit Fabric uses some of these libraries and can add the others: {librariesList}.
                 Call it whenever the user asks whether bit Fabric or their app has, can do or how to use something one of them
                 covers, then answer from what its tools return rather than from memory.
                 """
@@ -55,7 +55,7 @@ public static class DocsMcpChatbotTools
                 ? json.EnumerateObject().ToDictionary(property => property.Name, property => property.Value.Clone())
                 : null;
 
-            var result = await proxy.CallTool(toolName, toolArguments, version: null, cancellationToken);
+            var result = await proxy.CallTool(toolName, toolArguments, cancellationToken);
 
             return string.Join("\n\n", result.Content.OfType<TextContentBlock>().Select(block => block.Text));
         }, new AIFunctionFactoryOptions

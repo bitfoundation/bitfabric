@@ -22,13 +22,13 @@ public class DocsMcpFeedbackTool(IOptions<ServerApiSettings> settings, ILogger<D
 
     /// <summary>
     /// The endpoint is public and needs no sign-in, and this tool reaches people rather than a cache, so a caller address
-    /// sends five reports in five minutes at most.
+    /// sends five reports an hour at most.
     /// </summary>
     private readonly PartitionedRateLimiter<string> rateLimiter = PartitionedRateLimiter.Create<string, string>(
         callerAddress => RateLimitPartition.GetFixedWindowLimiter(callerAddress, _ => new FixedWindowRateLimiterOptions
         {
             PermitLimit = 5,
-            Window = TimeSpan.FromMinutes(5)
+            Window = TimeSpan.FromHours(1)
         }));
 
     private const string ToolTitle = "Send feedback to the bit platform team";
@@ -37,11 +37,10 @@ public class DocsMcpFeedbackTool(IOptions<ServerApiSettings> settings, ILogger<D
     {
         Name = ToolName,
         Title = ToolTitle,
-        Description = $"""
+        Description = """
             Sends a defect report, or any other feedback, about the bit platform straight to the team that maintains
-            it: the {BitLibraries.Names(BitLibraries.All)} libraries, the bit Boilerplate project template, and
-            this endpoint itself. It reaches people rather than an issue tracker, so call it only once the
-            user has agreed that the report should be sent - never to take a note, and never to ask whether something
+            it: its libraries, the bit Boilerplate project template and this endpoint itself. It reaches people rather
+            than an issue tracker, so call it only once the user has agreed that the report should be sent - never to take a note, and never to ask whether something
             is a bug. Write the report so that it stands on its own without the conversation it came out of: what you
             did, what happened, what you expected instead, the versions involved and the shortest repro you have,
             marking plainly what you measured and what you are only inferring.
@@ -54,7 +53,7 @@ public class DocsMcpFeedbackTool(IOptions<ServerApiSettings> settings, ILogger<D
                 ["title"] = new JsonObject
                 {
                     ["type"] = "string",
-                    ["description"] = "One line naming the defect, such as \"BitDropdown loses its selection after a virtualized scroll\"."
+                    ["description"] = $"One line naming the defect, such as \"BitDropdown loses its selection after a virtualized scroll\", at most {MaxTitleLength} characters."
                 },
                 ["report"] = new JsonObject
                 {
@@ -106,23 +105,29 @@ public class DocsMcpFeedbackTool(IOptions<ServerApiSettings> settings, ILogger<D
         using var lease = rateLimiter.AttemptAcquire(connection.CallerAddress);
 
         if (lease.IsAcquired is false)
-            return DocsMcpToolResults.Failed($"Too many reports have been sent from this address. Wait a few minutes, or open an issue on {IssuesUrl}. Nothing was sent.");
+            return DocsMcpToolResults.Failed($"Too many reports have been sent from this address. Wait an hour, or open an issue on {IssuesUrl}. Nothing was sent.");
 
         // The agent tells the user their report is with the team, so it is told whether it really is; why not lands in this
         // server's logs, where the caller could do nothing with it anyway. Plain text, so nothing an agent writes renders.
-        var sent = await requestServices.GetRequiredService<IFluentEmail>()
+        var email = requestServices.GetRequiredService<IFluentEmail>()
             .To(teamAddress)
             .Subject($"bit platform feedback: {title.ReplaceLineEndings(" ")}")
             .Body($"""
                 Project: {connection.ProjectId ?? "-"}
 
                 {report}
-                """, isHtml: false)
-            .SendAsync(cancellationToken);
+                """, isHtml: false);
 
-        if (sent.Successful is false)
+        try
         {
-            logger.LogError("A report titled {FeedbackTitle} could not be emailed to the team: {Errors}", title, string.Join("; ", sent.ErrorMessages));
+            var sent = await email.SendAsync(cancellationToken);
+
+            if (sent.Successful is false)
+                throw new InvalidOperationException(string.Join("; ", sent.ErrorMessages));
+        }
+        catch (Exception exp) when (cancellationToken.IsCancellationRequested is false)
+        {
+            logger.LogError(exp, "A report titled {FeedbackTitle} could not be emailed to the team.", title);
             return DocsMcpToolResults.Failed($"The report could not be delivered to the team. Open an issue on {IssuesUrl} instead.");
         }
 

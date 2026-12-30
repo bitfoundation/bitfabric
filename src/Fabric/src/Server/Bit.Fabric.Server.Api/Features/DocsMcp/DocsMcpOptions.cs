@@ -1,8 +1,8 @@
 namespace Bit.Fabric.Server.Api;
 
 /// <summary>
-/// bit Fabric's public MCP server at /public-mcp. Usable as is: every tool but the source code ones answers
-/// without settings, and those say why they don't until <see cref="CodeIndex"/> names a data directory.
+/// bit Fabric's public MCP server at /public-mcp. Usable as is: what needs a setting says so until it has one - the source
+/// code tools <see cref="CodeIndex"/>'s data directory, the feedback tool its address and the evaluation a chat model's key.
 /// </summary>
 public class DocsMcpOptions
 {
@@ -34,7 +34,7 @@ public class DocsMcpCodeIndexOptions
 
     /// <summary>
     /// The release of https://github.com/DeusData/codebase-memory-mcp installed into <see cref="DataDirectoryPath"/>, its
-    /// archive checked against the checksums published with it. A new version is installed next to the old one.
+    /// archive checked against the checksums published with it. A new version replaces the old one.
     /// </summary>
     public string CliVersion { get; set; } = "0.13.0";
 
