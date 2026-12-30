@@ -6,7 +6,7 @@ namespace Bit.Fabric.Server.Api.Features.DocsMcp;
 public static class DocsMcpHttp
 {
     /// <summary>
-    /// The http client of everything /public-mcp reaches: the libraries' and the other upstream MCP servers, GitHub's releases,
+    /// The http client of everything /public-mcp reaches: the libraries' and the other upstream MCP servers, GitHub's tags
     /// and the downloads of the source code index. The tests stand the far side of it in.
     /// </summary>
     public const string ClientName = "DocsMcp";
@@ -24,7 +24,7 @@ public static class DocsMcpHttp
         services.AddSingleton<CodebaseMemoryCli>();
         services.AddHostedService<DocsMcpCodeIndexer>();
 
-        // Scoped, so the license check that replaces it can read the database.
+        // Scoped, so the license check can read the database.
         services.AddScoped<IDocsMcpAccess, DocsMcpLicenseAccess>();
 
         // No timeout and no resilience handler of the client's own: an MCP session holds a response stream open for as long

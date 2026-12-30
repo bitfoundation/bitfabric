@@ -17,7 +17,7 @@ public static class BlazorPagesFacts
     public const string AppMenuCodeFile = ClientCore + "/Components/Layout/Header/AppMenu.razor.cs";
     public const string AppMenuStylesFile = ClientCore + "/Components/Layout/Header/AppMenu.razor.scss";
     public const string SignOutDialogFile = ClientCore + "/Components/Layout/Header/SignOutConfirmDialog.razor";
-    public const string NavItemsFile = ClientCore + "/Components/Layout/MainLayout.razor";
+    public const string NavItemsFile = ClientCore + "/Components/Layout/NavMenu/AppMainMenu.razor";
     public const string NavBarFile = ClientCore + "/Components/Layout/NavBar.razor";
     public const string NavBarStylesFile = ClientCore + "/Components/Layout/NavBar.razor.scss";
     public const string AppBitParamsFile = ClientCore + "/Components/AppBitParams.razor.cs";
@@ -33,8 +33,6 @@ public static class BlazorPagesFacts
     public const string NotInSitemapFile = "src/Shared/Infrastructure/Attributes/NotInSitemapAttribute.cs";
     public const string AppRazorFile = "src/Server/Boilerplate.Server.Web/Components/App.razor";
     public const string ServerWebExtensionsFile = "src/Server/Boilerplate.Server.Web/Infrastructure/Extensions/WebApplicationExtensions.cs";
-    public const string ChromeShellFile = "src/Workbench/Components/Chrome/ChromeShell.razor";
-    public const string ChromeShellCodeFile = "src/Workbench/Components/Chrome/ChromeShell.razor.cs";
     public const string MauiAboutFile = "src/Client/Boilerplate.Client.Maui/Components/Pages/AboutPage.razor.cs";
     public const string WindowsAboutFile = "src/Client/Boilerplate.Client.Windows/Components/Pages/AboutPage.razor.cs";
     public const string WebAboutFile = "src/Client/Boilerplate.Client.Web/Components/Pages/AboutPage.razor.cs";
@@ -179,11 +177,11 @@ public static class BlazorPagesFacts
         """, [3, 5]);
 
     public static readonly GuideExcerpt NavPanelItem = new(NavItemsFile, """
-        <AppNavItem Text="@localizer[nameof(AppStrings.About)]" IconName="@BitIconName.Info" Url="@PageUrls.About" />
+        <AppNavItem Text="@Localizer[nameof(AppStrings.About)]" IconName="@BitIconName.Info" Url="@PageUrls.About" />
 
-        <AppNavGroup Text="@localizer[nameof(AppStrings.Management)]" IconName="@BitIconName.SettingsSecure">
+        <AppNavGroup Text="@Localizer[nameof(AppStrings.Management)]" IconName="@BitIconName.SettingsSecure">
             <AuthorizeView Policy="@AppFeatures.Management.Users_View">
-                <AppNavItem Text="@localizer[nameof(AppStrings.Users)]" IconName="@BitIconName.SecurityGroup" Url="@PageUrls.Users" />
+                <AppNavItem Text="@Localizer[nameof(AppStrings.Users)]" IconName="@BitIconName.SecurityGroup" Url="@PageUrls.Users" />
             </AuthorizeView>
         </AppNavGroup>
         """, [3, 4, 5]);
@@ -662,8 +660,6 @@ public static class BlazorPagesFacts
         new(NavItemsFile),
         new(NavBarFile),
         new(NavBarStylesFile),
-        new(ChromeShellFile),
-        new(ChromeShellCodeFile),
         new(AppScssFile),
         new(CssVariablesFile),
         new(MediaQueriesFile),

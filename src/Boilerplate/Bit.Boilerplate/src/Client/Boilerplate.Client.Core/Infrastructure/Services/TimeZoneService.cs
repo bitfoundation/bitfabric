@@ -30,19 +30,21 @@ public partial class TimeZoneService
     /// </summary>
     public DateTimeOffset ToLocalTime(DateTimeOffset value) => TimeZoneInfo.ConvertTime(value, CurrentTimeZone);
 
-    public async Task<TimeZoneInfo> GetCurrentTimeZone()
+    /// <summary>
+    /// The zone a Blazor Server circuit starts in, which its page names (See blazorStart.ts): <see cref="TimeZoneInfo.Local"/>
+    /// is the server's there.
+    /// </summary>
+    public void StartIn(string? timeZoneId) => CurrentTimeZone = Find(timeZoneId) ?? CurrentTimeZone;
+
+    // An id this runtime cannot resolve at all keeps the current zone - failing every consumer would be worse than
+    // ignoring a stale preference.
+    public async Task<TimeZoneInfo> GetCurrentTimeZone() => Find(await storageService.GetItem(TimeZoneStoreKey)) ?? CurrentTimeZone;
+
+    private static TimeZoneInfo? Find(string? timeZoneId)
     {
-        var storedTimeZoneId = await storageService.GetItem(TimeZoneStoreKey);
-
-        if (string.IsNullOrWhiteSpace(storedTimeZoneId) is false
-            && TimeZoneInfo.TryFindSystemTimeZoneById(NormalizeToPlatformId(storedTimeZoneId), out var storedTimeZone))
-        {
-            return storedTimeZone;
-        }
-
-        // An id this runtime cannot resolve at all falls back to the device's zone - failing every consumer would
-        // be worse than ignoring a stale preference.
-        return TimeZoneInfo.Local;
+        return string.IsNullOrWhiteSpace(timeZoneId) is false && TimeZoneInfo.TryFindSystemTimeZoneById(NormalizeToPlatformId(timeZoneId), out var timeZone)
+            ? timeZone
+            : null;
     }
 
     /// <summary>

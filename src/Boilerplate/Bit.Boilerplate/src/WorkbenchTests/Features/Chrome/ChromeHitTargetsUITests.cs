@@ -6,7 +6,7 @@ namespace Boilerplate.WorkbenchTests.Features.Chrome;
 public class ChromeHitTargetsUITests : AppViewPageTest
 {
     [TestMethod]
-    public async Task EveryLinkAndButtonOfTheNavPanelAndTheAccountMenu_Should_BeWhatAClickOnItReaches()
+    public async Task EveryLinkAndButtonOfTheMenuAndTheAccountMenu_Should_BeWhatAClickOnItReaches()
     {
         foreach (var design in AppDesignSystems.All.Select(designSystem => designSystem.Key))
         {
@@ -14,7 +14,11 @@ public class ChromeHitTargetsUITests : AppViewPageTest
             {
                 await OpenWorkbench("settings", $"?device=desktop-1536&design={design}{auth}");
 
+                //#if (module == "Sales")
+                Assert.AreEqual("", await CoveredTargets(Header), $"In {design}{auth}, these targets of the bar are under another one.");
+                //#else
                 Assert.AreEqual("", await CoveredTargets(SideMenu), $"In {design}{auth}, these nav panel targets are under another one.");
+                //#endif
 
                 await OpenAccountMenu();
 

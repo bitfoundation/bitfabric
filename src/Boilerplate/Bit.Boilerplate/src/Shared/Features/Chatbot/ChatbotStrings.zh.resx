@@ -436,4 +436,13 @@
   <data name="AssistantCouldNotAnswer" xml:space="preserve">
     <value>{0} 未能回答。请重试。</value>
   </data>
+  <data name="AiChatMessageTooLong" xml:space="preserve">
+    <value>一条消息最多 {0:N0} 个字符。请缩短内容，或分成几条发送。</value>
+  </data>
+  <data name="AiChatVoiceNotSetUp" xml:space="preserve">
+    <value>语音功能还没有配置好。添加它的 AI 密钥后就可以使用了。</value>
+  </data>
+  <data name="AiChatReadAloudFailed" xml:space="preserve">
+    <value>无法朗读这条回答。</value>
+  </data>
 </root>

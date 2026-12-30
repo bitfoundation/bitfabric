@@ -45,6 +45,21 @@ public partial class AppAiChatButton
     [Parameter] public EventCallback OnClick { get; set; }
 
 
+    /// <summary>What the display shows, in words: a screen reader and a tooltip have nothing else of it.</summary>
+    private string Label
+    {
+        get
+        {
+            if (Status.IsInVoiceCall) return Localizer[nameof(AppStrings.AiChatPanelBackToVoiceCall)];
+
+            string label = Localizer[nameof(AppStrings.AiChatPanelTitle)];
+
+            if (Status.NeedsAnswer) return $"{label}: {Localizer[nameof(AppStrings.AiChatApprovalWaiting)]}";
+
+            return Status.IsAnswering ? $"{label}: {Localizer[nameof(AppStrings.AiChatInProgress)]}" : label;
+        }
+    }
+
     private string CallTime => $"{(int)Status.VoiceCallTime!.Value.TotalMinutes}:{Status.VoiceCallTime.Value.Seconds:00}";
 
     private int CallColumns => TimeStartColumn + CallTime.Sum(ColumnsOf);

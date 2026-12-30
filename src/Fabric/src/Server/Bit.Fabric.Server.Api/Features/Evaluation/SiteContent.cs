@@ -24,7 +24,7 @@ public partial class SiteContent(IHttpClientFactory httpClientFactory, IFusionCa
     {
         page = $"/{page.Trim().Trim('/')}";
 
-        // Only a page's own address, never a way out of the site.
+        // Only a page's own address, never a way out of the site: a dot stands between two letters or digits, as in a version.
         if (PagePath().IsMatch(page) is false)
             return Task.FromResult<string?>(null);
 
@@ -67,6 +67,6 @@ public partial class SiteContent(IHttpClientFactory httpClientFactory, IFusionCa
         }, options => options.SetDuration(TimeSpan.FromHours(1)).SetFailSafe(true, TimeSpan.FromDays(1), TimeSpan.FromMinutes(1)), cancellationToken);
     }
 
-    [System.Text.RegularExpressions.GeneratedRegex(@"^/[a-z0-9\-/]*$")]
+    [System.Text.RegularExpressions.GeneratedRegex(@"^/([a-z0-9\-/]|(?<=[a-z0-9])\.(?=[a-z0-9]))*$")]
     private static partial System.Text.RegularExpressions.Regex PagePath();
 }

@@ -436,4 +436,13 @@
   <data name="AssistantCouldNotAnswer" xml:space="preserve">
     <value>{0} kon niet antwoorden. Probeer het opnieuw.</value>
   </data>
+  <data name="AiChatMessageTooLong" xml:space="preserve">
+    <value>Een bericht kan maximaal {0:N0} tekens hebben. Maak het korter of stuur het in delen.</value>
+  </data>
+  <data name="AiChatVoiceNotSetUp" xml:space="preserve">
+    <value>Spraak is nog niet ingesteld. Het werkt zodra de AI-sleutel is toegevoegd.</value>
+  </data>
+  <data name="AiChatReadAloudFailed" xml:space="preserve">
+    <value>Het antwoord kon niet worden voorgelezen.</value>
+  </data>
 </root>

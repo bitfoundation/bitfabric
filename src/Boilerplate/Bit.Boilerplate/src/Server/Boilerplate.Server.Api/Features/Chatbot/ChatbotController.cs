@@ -70,7 +70,7 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
 
 #pragma warning disable MEAI001 // ISpeechToTextClient is still experimental.
         var speechToTextClient = serviceProvider.GetService<ISpeechToTextClient>()
-            ?? throw new InvalidOperationException($"No {nameof(ISpeechToTextClient)} is registered. Set AI:OpenAI:SpeechToTextApiKey to enable dictation.");
+            ?? throw VoiceNotSetUp("Set AI:OpenAI:SpeechToTextApiKey to enable dictation.");
 
         // Which container the browser recorded in is decided by the browser (webm on chromium and firefox, mp4 on
         // safari) and is never sent, so the provider reads it out of the leading bytes - and only from a stream it
@@ -132,7 +132,7 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
 
 #pragma warning disable MEAI001 // ITextToSpeechClient is still experimental.
         var textToSpeechClient = serviceProvider.GetService<ITextToSpeechClient>()
-            ?? throw new InvalidOperationException($"No {nameof(ITextToSpeechClient)} is registered. Set AI:OpenAI:TextToSpeechApiKey to enable read aloud.");
+            ?? throw VoiceNotSetUp("Set AI:OpenAI:TextToSpeechApiKey to enable read aloud.");
 
         List<ReadOnlyMemory<byte>> spoken = [];
         string? mediaType = null;
@@ -175,7 +175,7 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
     public async Task<StartVoiceCallResponseDto> StartVoiceCall(StartVoiceCallRequestDto request, CancellationToken cancellationToken)
     {
         var voiceCallRunner = serviceProvider.GetService<VoiceCallRunner>()
-            ?? throw new InvalidOperationException($"No {nameof(VoiceCallRunner)} is registered. Set AI:OpenAI:RealtimeApiKey to enable voice calls.");
+            ?? throw VoiceNotSetUp("Set AI:OpenAI:RealtimeApiKey to enable voice calls.");
 
         var webAppUrl = Request.GetWebAppUrl();
 
@@ -220,6 +220,9 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
 
         return new() { Sdp = answerSdp, MaxDuration = maxDuration };
     }
+
+    /// <summary>A project starts without the keys of its voice features: the user is told so, and the log says which key.</summary>
+    private Exception VoiceNotSetUp(string reason) => new BadRequestException(Localizer[nameof(AppStrings.AiChatVoiceNotSetUp)]).WithData("Reason", reason);
 
     /// <summary>
     /// Lays the pieces of one answer end to end. mp3 - which <see cref="SynthesizeSpeech"/> asks for by name rather

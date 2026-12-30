@@ -70,7 +70,14 @@ public partial class AiChatProductCardsTests : AiChatPanelTestBase
         await Expect(panel.GetByRole(AriaRole.Button, new() { Name = "Which one is cheaper?", Exact = true })).ToBeVisibleAsync();
 
         // The model is told which page each numbered card opens, so "open the second one" has one to open.
-        Assert.Contains($"2. [Blue glaze plates]({PageUrls.Product}/10003)", await ToolResult(chatClient, "show-products"));
+        var shown = await ToolResult(chatClient, "show-products");
+        Assert.Contains($"2. [Blue glaze plates]({PageUrls.Product}/10003)", shown);
+
+        // And the price the card shows, so what it says of it is what the user reads.
+        var priceAndCategory = await cards.Nth(1).Locator(".product-header > *").Last.InnerTextAsync();
+        Assert.Contains(priceAndCategory.Split(" – ")[0], shown);
+
+        await Expect(cards.Nth(1).GetByRole(AriaRole.Button, new() { Name = "Tell me more about the Blue glaze plates", Exact = true })).ToBeVisibleAsync();
 
         // ---- Asking about a product on its card is the user's next question, and the model reads the cards as its own words ----
         var conversationsBefore = chatClient.ReceivedConversations.Count;

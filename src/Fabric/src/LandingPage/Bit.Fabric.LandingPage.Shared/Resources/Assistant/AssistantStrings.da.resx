@@ -322,4 +322,7 @@
     <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
     <value>Tilbage til taleopkaldet</value>
   </data>
+  <data name="AiChatReadAloudFailed" xml:space="preserve">
+    <value>Svaret kunne ikke læses højt.</value>
+  </data>
 </root>

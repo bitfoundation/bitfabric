@@ -51,7 +51,6 @@
         <Using Include="Boilerplate.Workbench.Components" />
         <Using Include="Boilerplate.Workbench.Components.Layout" />
         <Using Include="Boilerplate.Workbench.Components.Shell" />
-        <Using Include="Boilerplate.Workbench.Components.Chrome" />
         <Using Include="Boilerplate.Workbench.Components.Preview" />
         <Using Include="Boilerplate.Workbench.Components.Progress" />
         <Using Include="Boilerplate.Workbench.Components.Boards" />

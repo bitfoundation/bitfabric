@@ -87,6 +87,50 @@ public class AiChatPanelStatesTests : AiChatPanelTestBase
         await OpenChatPanel();
     }
 
+    /// <summary>Pictures need an account, and each one picked asks for it: together they ask once, and the panel comes back.</summary>
+    [TestMethod]
+    public async Task PicturesPickedTogether_Should_AskForOneSignIn()
+    {
+        await using var server = await StartServer(new TestChatClient());
+
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.About).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        var panel = await OpenChatPanel();
+
+        await panel.Locator("input[type=file]").SetInputFilesAsync([Picture("first.png"), Picture("second.png")]);
+
+        var signIn = Page.GetByRole(AriaRole.Dialog, new() { Name = AppStrings.SignIn, Exact = true });
+        await Expect(signIn).ToBeVisibleAsync();
+        await Expect(panel).ToBeHiddenAsync();
+
+        await signIn.GetByRole(AriaRole.Button, new() { Name = AppStrings.Close, Exact = true }).ClickAsync();
+
+        await Expect(signIn).ToHaveCountAsync(0);
+        await Expect(panel).ToBeVisibleAsync();
+
+        static FilePayload Picture(string name) => new()
+        {
+            Name = name,
+            MimeType = "image/png",
+            Buffer = Convert.FromBase64String("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==")
+        };
+    }
+
+    [TestMethod]
+    public async Task AnAnswerThatCannotBeReadAloud_Should_SayWhy()
+    {
+        var chatClient = new TestChatClient();
+        await using var server = await StartServer(chatClient);
+        await (await TestUser.Create(server, TestContext.CancellationToken)).SignIn(Page, server);
+
+        var panel = await OpenChatPanel();
+        await SendChatMessage(panel, Question, chatClient);
+
+        await panel.GetByRole(AriaRole.Button, new() { Name = AppStrings.AiChatPanelReadAloud, Exact = true }).Last.ClickAsync();
+
+        await Expect(Page.GetByText(AppStrings.AiChatVoiceNotSetUp)).ToBeVisibleAsync();
+        await Expect(panel.GetByText(AppStrings.AiChatReadAloudFailed)).ToBeVisibleAsync();
+    }
+
     private async Task<AppTestServer> StartServer(TestChatClient chatClient, string blazorMode = nameof(BlazorWebAppMode.BlazorServer))
     {
         var server = new AppTestServer(Context);
@@ -97,6 +141,7 @@ public class AiChatPanelStatesTests : AiChatPanelTestBase
             {
                 configuration["WebAppRender:BlazorMode"] = blazorMode;
                 configuration["AI:OpenAI:ChatApiKey"] = "fake-key-never-used-by-these-tests";
+                configuration["AI:OpenAI:TextToSpeechApiKey"] = null;
             }).Start(TestContext.CancellationToken);
 
         return server;

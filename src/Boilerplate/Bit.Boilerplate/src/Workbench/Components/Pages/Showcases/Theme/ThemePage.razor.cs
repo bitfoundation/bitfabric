@@ -47,6 +47,7 @@ public partial class ThemePage
     private IBitComponentParams[] aiChatParameters = [];
 
     [AutoInject] private PubSubService pubSubService = default!;
+    [AutoInject] private BitSnackBarService snackBarService = default!;
     [AutoInject] private BitMessageBoxService messageBoxService = default!;
     [AutoInject] private BitAccentColorService accentColorService = default!;
 
@@ -116,7 +117,7 @@ public partial class ThemePage
                     isPanelOpen = true;
                     break;
                 case SnackBarOverlay:
-                    ShowSnackBars();
+                    await ShowSnackBars();
                     break;
                 case "message-box":
                     // The app's own for an error a page doesn't handle (See ClientExceptionHandlerBase).
@@ -196,11 +197,14 @@ public partial class ThemePage
     }
 
     /// <summary>Shows a success, a warning and an error snack bar.</summary>
-    private void ShowSnackBars()
+    private async Task ShowSnackBars()
     {
-        SnackBarService.Success(Localizer[nameof(WorkbenchStrings.ThemeSuccess)], Localizer[nameof(WorkbenchStrings.ThemeMessage), BitColor.Success]);
-        SnackBarService.Warning(Localizer[nameof(WorkbenchStrings.ThemeWarning)], Localizer[nameof(WorkbenchStrings.ThemeMessage), BitColor.Warning]);
-        SnackBarService.Error(Localizer[nameof(WorkbenchStrings.ThemeError)], Localizer[nameof(WorkbenchStrings.ThemeMessage), BitColor.Error]);
+        // The switch's stay until they are dismissed, so a screenshot has them.
+        TimeSpan? time = Overlay is SnackBarOverlay ? TimeSpan.Zero : null;
+
+        await snackBarService.Success(Localizer[nameof(WorkbenchStrings.ThemeSuccess)], Localizer[nameof(WorkbenchStrings.ThemeMessage), BitColor.Success], autoDismissTime: time);
+        await snackBarService.Warning(Localizer[nameof(WorkbenchStrings.ThemeWarning)], Localizer[nameof(WorkbenchStrings.ThemeMessage), BitColor.Warning], autoDismissTime: time);
+        await snackBarService.Error(Localizer[nameof(WorkbenchStrings.ThemeError)], Localizer[nameof(WorkbenchStrings.ThemeMessage), BitColor.Error], autoDismissTime: time);
     }
 
     protected override void Dispose(bool disposing)
