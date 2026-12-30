@@ -108,9 +108,16 @@ public partial class AppChatbot
         // More than this pushes the message box off the screen on a phone
         string[] shown = [.. suggestions.Where(suggestion => string.IsNullOrWhiteSpace(suggestion) is false).Select(suggestion => suggestion.Trim()).Take(3)];
 
-        return await ui.Suggest(shown, cancellationToken)
-            ? "The suggestions are shown to the user."
-            : "Failed to show the suggestions.";
+        if (await ui.Suggest(shown, cancellationToken) is false)
+            return "Failed to show the suggestions.";
+
+        // With the answer written and nothing else called, another round would pay for the whole prompt to say nothing
+        if (ui is TurnUi { Answered: true } && FunctionInvokingChatClient.CurrentContext is { FunctionCount: 1 } call)
+        {
+            call.Terminate = true;
+        }
+
+        return "The suggestions are shown to the user.";
     }
 
     /// <summary>

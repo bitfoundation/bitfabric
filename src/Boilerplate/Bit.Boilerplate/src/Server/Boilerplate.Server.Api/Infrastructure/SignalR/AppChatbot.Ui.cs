@@ -60,6 +60,9 @@ public partial class AppChatbot
         /// <summary>A tool was called since the model last wrote, so what it writes next is a paragraph of its own.</summary>
         public bool ToolRanSinceText { get; set; }
 
+        /// <summary>The model wrote since the last tool whose result it answers from, which the suggestions' isn't.</summary>
+        public bool Answered { get; set; }
+
         /// <summary>The call the user declined last.</summary>
         public string? DeclinedCallId { get; private set; }
 

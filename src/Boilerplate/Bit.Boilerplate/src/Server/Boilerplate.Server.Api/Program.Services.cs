@@ -684,6 +684,9 @@ public static partial class Program
         services.AddHttpClient("AI").RemoveAllResilienceHandlers();
 #pragma warning restore EXTEXP0001
 
+        // Without one of its own, OpenAI's client asks a provider that is over its limit four times at once
+        var aiRetryPolicy = new ClientRetryPolicy(maxRetries: 2);
+
         if (string.IsNullOrWhiteSpace(appSettings.AI?.OpenAI?.ChatApiKey) is false)
         {
             // https://github.com/dotnet/extensions/tree/main/src/Libraries/Microsoft.Extensions.AI.OpenAI#microsoftextensionsaiopenai
@@ -697,12 +700,14 @@ public static partial class Program
                     ? new OpenAI.Responses.ResponsesClient(credential: new(appSettings.AI.OpenAI.ChatApiKey), options: new()
                     {
                         Endpoint = appSettings.AI.OpenAI.ChatEndpoint,
-                        Transport = transport
+                        Transport = transport,
+                        RetryPolicy = aiRetryPolicy
                     }).AsIChatClient(appSettings.AI.OpenAI.ChatModel)
                     : new OpenAI.Chat.ChatClient(model: appSettings.AI.OpenAI.ChatModel, credential: new(appSettings.AI.OpenAI.ChatApiKey), options: new()
                     {
                         Endpoint = appSettings.AI.OpenAI.ChatEndpoint,
-                        Transport = transport
+                        Transport = transport,
+                        RetryPolicy = aiRetryPolicy
                     }).AsIChatClient();
             });
 
@@ -730,7 +735,8 @@ public static partial class Program
             services.AddEmbeddingGenerator(sp => new OpenAI.Embeddings.EmbeddingClient(model: appSettings.AI.OpenAI.EmbeddingModel, credential: new(appSettings.AI.OpenAI.EmbeddingApiKey), options: new()
             {
                 Endpoint = appSettings.AI.OpenAI.EmbeddingEndpoint,
-                Transport = new HttpClientPipelineTransport(sp.GetRequiredService<IHttpClientFactory>().CreateClient("AI"))
+                Transport = new HttpClientPipelineTransport(sp.GetRequiredService<IHttpClientFactory>().CreateClient("AI")),
+                RetryPolicy = aiRetryPolicy
             }).AsIEmbeddingGenerator())
             .UseLogging()
             .UseOpenTelemetry(configure: c => c.EnableSensitiveData = env.IsDevelopment());
@@ -758,7 +764,8 @@ public static partial class Program
             services.AddSpeechToTextClient(sp => new OpenAI.Audio.AudioClient(model: appSettings.AI.OpenAI.SpeechToTextModel, credential: new(appSettings.AI.OpenAI.SpeechToTextApiKey), options: new()
             {
                 Endpoint = appSettings.AI.OpenAI.SpeechToTextEndpoint,
-                Transport = new HttpClientPipelineTransport(sp.GetRequiredService<IHttpClientFactory>().CreateClient("AI"))
+                Transport = new HttpClientPipelineTransport(sp.GetRequiredService<IHttpClientFactory>().CreateClient("AI")),
+                RetryPolicy = aiRetryPolicy
             }).AsISpeechToTextClient())
             .UseLogging()
             .UseOpenTelemetry(configure: c => c.EnableSensitiveData = env.IsDevelopment());
@@ -769,7 +776,8 @@ public static partial class Program
             services.AddTextToSpeechClient(sp => new OpenAI.Audio.AudioClient(model: appSettings.AI.OpenAI.TextToSpeechModel, credential: new(appSettings.AI.OpenAI.TextToSpeechApiKey), options: new()
             {
                 Endpoint = appSettings.AI.OpenAI.TextToSpeechEndpoint,
-                Transport = new HttpClientPipelineTransport(sp.GetRequiredService<IHttpClientFactory>().CreateClient("AI"))
+                Transport = new HttpClientPipelineTransport(sp.GetRequiredService<IHttpClientFactory>().CreateClient("AI")),
+                RetryPolicy = aiRetryPolicy
             }).AsITextToSpeechClient())
             .UseLogging()
             .UseOpenTelemetry(configure: c => c.EnableSensitiveData = env.IsDevelopment());
