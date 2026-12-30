@@ -83,7 +83,7 @@ public sealed class BackgroundJobsSamples
         Attempts: 0,
         Failure: ("System.InvalidOperationException", """Cloudflare cache purge of zone '023e105f4ecef8ad9ca31a8372d0c353' failed with 403: {"success":false,"errors":[{"code":10000,"message":"Authentication error"}],"messages":[],"result":null}"""));
 
-    private static readonly Kind PurgeAll = new("ResponseCacheService", "Infrastructure/Services", "PurgeCacheTags", 60, (_, _, _) => ["[\n  \"all-responses\"\n]"]);
+    private static readonly Kind PurgeAll = new("ResponseCacheService", "Infrastructure/Services", "PurgeCacheTags", 60, (_, _, _) => ["[\n  \"all-responses-production\"\n]"]);
 
     /// <summary>The jobs left failed once their retries run out; the first is what a bad hour fails.</summary>
     private static readonly Kind[] FailingKinds =
