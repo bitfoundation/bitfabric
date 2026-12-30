@@ -101,7 +101,7 @@ public static class IDistributedApplicationBuilderExtensions
             return builder.AddPostgres("postgresserver")
                 .WithDbGate()
                 .WithV18PlusDataVolume()
-                .WithOptimizedSetup()
+                .WithOptimizedSetup(2 * 1024) // Raise it on a server with memory to spare.
                 .WithImage("pgvector/pgvector", "pg19") // pgvector supports embedded vector search.
                 .WithOtlpExporter()
                 .PublishAsHealthyComposeService("pg_isready -U postgres -d postgres")
