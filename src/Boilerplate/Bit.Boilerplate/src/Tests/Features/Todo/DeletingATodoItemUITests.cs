@@ -31,10 +31,12 @@ public class DeletingATodoItemUITests : AppPageTest
         await newTodo.PressAsync("Enter");
         var delete = Page.GetByRole(AriaRole.Button, new() { Name = $"{AppStrings.Delete}: Buy milk", Exact = true });
         await delete.PressAsync("Enter");
-        await Page.GetByRole(AriaRole.Dialog).GetByRole(AriaRole.Button, new() { Name = AppStrings.Delete, Exact = true }).PressAsync("Enter");
+        var dialog = Page.GetByRole(AriaRole.Dialog);
+        await Expect(dialog.Locator(":focus")).ToHaveCountAsync(1); // The dialog takes the focus as it opens, and an Enter before that would land elsewhere.
+        await dialog.GetByRole(AriaRole.Button, new() { Name = AppStrings.Delete, Exact = true }).PressAsync("Enter");
 
         await Expect(delete).ToHaveCountAsync(0);
-        await Expect(Page.GetByRole(AriaRole.Dialog)).ToHaveCountAsync(0);
+        await Expect(dialog).ToHaveCountAsync(0);
         await Expect(Page.Locator("section.app-fill-page")).ToBeFocusedAsync();
     }
 }
