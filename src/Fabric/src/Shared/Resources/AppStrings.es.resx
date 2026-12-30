@@ -1511,6 +1511,12 @@
   <data name="AuditActionMemberRemoved" xml:space="preserve">
     <value>Quitó un miembro</value>
   </data>
+  <data name="AuditActionJoined" xml:space="preserve">
+    <value>Se unió</value>
+  </data>
+  <data name="AuditActionLeft" xml:space="preserve">
+    <value>Se fue</value>
+  </data>
   <data name="AuditActionPersonalDataExported" xml:space="preserve">
     <value>Exportó los datos personales</value>
   </data>
@@ -1528,6 +1534,12 @@
   </data>
   <data name="AuditVerbMemberRemoved" xml:space="preserve">
     <value>Quitó un miembro de</value>
+  </data>
+  <data name="AuditVerbJoined" xml:space="preserve">
+    <value>Se unió a</value>
+  </data>
+  <data name="AuditVerbLeft" xml:space="preserve">
+    <value>Dejó</value>
   </data>
   <data name="AuditDoneToYouCreated" xml:space="preserve">
     <value>creó tu cuenta</value>

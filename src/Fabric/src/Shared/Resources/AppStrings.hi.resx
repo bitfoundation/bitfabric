@@ -1511,6 +1511,12 @@
   <data name="AuditActionMemberRemoved" xml:space="preserve">
     <value>सदस्य हटाया</value>
   </data>
+  <data name="AuditActionJoined" xml:space="preserve">
+    <value>शामिल हुए</value>
+  </data>
+  <data name="AuditActionLeft" xml:space="preserve">
+    <value>छोड़ दिया</value>
+  </data>
   <data name="AuditActionPersonalDataExported" xml:space="preserve">
     <value>व्यक्तिगत डेटा निर्यात किया</value>
   </data>
@@ -1528,6 +1534,12 @@
   </data>
   <data name="AuditVerbMemberRemoved" xml:space="preserve">
     <value>सदस्य हटाया:</value>
+  </data>
+  <data name="AuditVerbJoined" xml:space="preserve">
+    <value>शामिल हुए:</value>
+  </data>
+  <data name="AuditVerbLeft" xml:space="preserve">
+    <value>छोड़ दिया:</value>
   </data>
   <data name="AuditDoneToYouCreated" xml:space="preserve">
     <value>ने आपका खाता बनाया</value>

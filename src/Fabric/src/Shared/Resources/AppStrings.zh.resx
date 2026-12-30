@@ -1511,6 +1511,12 @@
   <data name="AuditActionMemberRemoved" xml:space="preserve">
     <value>移除了成员</value>
   </data>
+  <data name="AuditActionJoined" xml:space="preserve">
+    <value>加入了</value>
+  </data>
+  <data name="AuditActionLeft" xml:space="preserve">
+    <value>离开了</value>
+  </data>
   <data name="AuditActionPersonalDataExported" xml:space="preserve">
     <value>导出了个人数据</value>
   </data>
@@ -1528,6 +1534,12 @@
   </data>
   <data name="AuditVerbMemberRemoved" xml:space="preserve">
     <value>移除成员：</value>
+  </data>
+  <data name="AuditVerbJoined" xml:space="preserve">
+    <value>加入了</value>
+  </data>
+  <data name="AuditVerbLeft" xml:space="preserve">
+    <value>离开了</value>
   </data>
   <data name="AuditDoneToYouCreated" xml:space="preserve">
     <value>创建了您的账户</value>

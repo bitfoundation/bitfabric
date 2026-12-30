@@ -7173,6 +7173,8 @@
           "QuotaChanged",
           "MemberAdded",
           "MemberRemoved",
+          "Invited",
+          "InvitationTakenBack",
           "PersonalDataExported",
           "Disabled",
           "Enabled",
@@ -7260,12 +7262,6 @@
             ],
             "description": "The user whose account the row touches, who sees it in their own activity even when someone else did it.",
             "format": "uuid"
-          },
-          "aboutUserName": {
-            "type": [
-              "null",
-              "string"
-            ]
           },
           "changes": {
             "type": "array",
@@ -14240,6 +14236,13 @@
           "userId": {
             "type": "string",
             "format": "uuid"
+          },
+          "invitedAs": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The email or phone number it was sent to; null for someone who left the tenant and wasn't invited since."
           },
           "displayName": {
             "type": [

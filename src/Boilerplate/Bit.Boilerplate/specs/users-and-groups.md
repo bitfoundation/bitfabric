@@ -26,6 +26,7 @@ Who may do what in the app, and how much of it they get. Admins find the app's u
 <!--#endif-->
 <!--#if (multitenant == true)-->
   - Tenants a user can create (`mx-t`, `tenants.md`): creating a tenant is refused once the user is the admin of this many. Default `Identity:MaxTenantsCount`, 5.
+  - Invitations a user can send in 24 hours (`mx-i`, `tenants.md`). Default `Identity:MaxInvitationsPerDay`, 50.
   - Only global admins set these, for a user, for a tenant's user group or, as the default, for everyone: each is what the app gives or pays for, not a tenant. A number of a user's own holds in every tenant, and one of a tenant's group while they are signed into that tenant. A higher number for a whole tenant goes on its `members` group, which everyone invited joins; the admin who created the tenant isn't in it and gets a number of their own.
 <!--#endif-->
   - Acceptance: a user in two groups with 2 and 5 has up to 5 privileged sessions, with `-1` in either one every session is privileged, and once both values are cleared they get the default again.

@@ -1,3 +1,4 @@
+@using Bit.Fabric.Client.Core.Components.Pages.Tenants
 @attribute [Route(PageUrls.Users)]
 @attribute [Route("{culture?}" + PageUrls.Users)]
 @attribute [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
@@ -19,6 +20,15 @@
                           Placeholder="@Localizer[nameof(AppStrings.SearchUsersPlaceholder)]"
                           AriaLabel="@Localizer[nameof(AppStrings.SearchUsersPlaceholder)]"
                           Styles="@(new() { Root = "flex-grow:1;min-width:0" })" />
+            @if (canInvite)
+            {
+                <BitButton IconOnly
+                           Variant="BitVariant.Text"
+                           IconName="@BitIconName.AddFriend"
+                           OnClick="() => isInviteModalOpen = true"
+                           Title="@InviteTitle"
+                           AriaLabel="@InviteTitle" />
+            }
             <BitButton AutoLoading IconOnly
                        Variant="BitVariant.Text"
                        IconName="@BitIconName.Refresh"
@@ -444,3 +454,22 @@
            Color="BitColor.Error"
            Title="@Localizer[nameof(AppStrings.OAuthClientRevokeAccess)]"
            Message="@Localizer[nameof(AppStrings.OAuthSessionRevokeConfirmMessage), applicationToRevoke?.ApplicationName ?? ""]" />
+
+<BitModal @bind-IsOpen="isInviteModalOpen"
+          Width="min(32rem, 100% - 2rem)"
+          TitleAriaId="invite-modal-title">
+    <BitStack FillContent Padding="1rem">
+        <BitStack Horizontal FitHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem">
+            <BitText Id="invite-modal-title" Typography="BitTypography.H5">@InviteTitle</BitText>
+            <BitSpacer />
+            <BitButton IconOnly FixedColor
+                       Variant="BitVariant.Text"
+                       IconName="@BitIconName.Cancel"
+                       Color="BitColor.SecondaryBackground"
+                       Title="@Localizer[nameof(AppStrings.Close)]"
+                       AriaLabel="@Localizer[nameof(AppStrings.Close)]"
+                       OnClick="() => isInviteModalOpen = false" />
+        </BitStack>
+        <TenantInvitations />
+    </BitStack>
+</BitModal>

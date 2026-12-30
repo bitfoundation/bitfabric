@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 namespace Boilerplate.Shared.Features.Audit;
 
 /// <summary>What a row of the activity log says was done. Stored by name, so a member can be added anywhere in the list.</summary>
@@ -18,6 +19,11 @@ public enum AuditAction
     QuotaChanged,
     MemberAdded,
     MemberRemoved,
+    //#if (multitenant == true)
+    /// <summary>Sent an invitation to a tenant, the first time or again.</summary>
+    Invited,
+    InvitationTakenBack,
+    //#endif
     PersonalDataExported,
     Disabled,
     Enabled,

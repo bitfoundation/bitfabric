@@ -532,6 +532,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
                 {
                     membership.LastUsedOn = TimeProvider.GetUtcNow();
                     membership.AcceptedOn ??= membership.LastUsedOn; // The invitation gets accepted the first time the user switches into the tenant.
+                    membership.InvitedAs = null;
                 }
 
                 tenantId = requestedTenantId;

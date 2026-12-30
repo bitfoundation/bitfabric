@@ -83,7 +83,6 @@ public partial class ProjectMonitoringMcpTools
                 $"{row.ItemType}",
                 row.ItemTitle,
                 row.ItemId,
-                row.AboutUserId == row.UserId ? null : row.AboutUserName,
                 [.. row.Changes.Select(change => new ActivityChange(change.Field, change.Before, change.After))],
                 row.Device,
                 row.Ip))]));
@@ -96,10 +95,9 @@ public partial class ProjectMonitoringMcpTools
     public sealed record ActivityList(string? Team, DateTimeOffset From, DateTimeOffset To, int Total, bool HasMore, ActivityRow[] Rows);
 
     /// <summary>
-    /// <c>Who</c>: who did it; bit Fabric for its own work, such as a background job. <c>About</c>: the person whose account
-    /// it touched, when it isn't who did it.
+    /// <c>Who</c>: who did it; bit Fabric for its own work, such as a background job.
     /// </summary>
-    public sealed record ActivityRow(DateTimeOffset At, string? Who, string? WhoEmail, string Action, string ItemType, string? Item, string? ItemId, string? About, ActivityChange[] Changes, string? Device, string? Ip);
+    public sealed record ActivityRow(DateTimeOffset At, string? Who, string? WhoEmail, string Action, string ItemType, string? Item, string? ItemId, ActivityChange[] Changes, string? Device, string? Ip);
 
     /// <summary>A field's value before and after; null where it had none, as for an item created or deleted.</summary>
     public sealed record ActivityChange(string Field, string? Before, string? After);

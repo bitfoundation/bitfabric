@@ -9601,6 +9601,10 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<long?>("DisabledOn")
                     .HasColumnType("INTEGER");
 
+                b.Property<string>("InvitedAs")
+                    .HasMaxLength(256)
+                    .HasColumnType("TEXT");
+
                 b.Property<long?>("LastUsedOn")
                     .HasColumnType("INTEGER");
 

@@ -514,6 +514,7 @@ public partial class _20261116101143_Initial : Migration
                 Id = table.Column<Guid>(type: "TEXT", nullable: false),
                 TenantId = table.Column<Guid>(type: "TEXT", nullable: false),
                 UserId = table.Column<Guid>(type: "TEXT", nullable: false),
+                InvitedAs = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
                 AcceptedOn = table.Column<long>(type: "INTEGER", nullable: true),
                 LastUsedOn = table.Column<long>(type: "INTEGER", nullable: true),
                 DisabledOn = table.Column<long>(type: "INTEGER", nullable: true)
@@ -1134,14 +1135,14 @@ public partial class _20261116101143_Initial : Migration
 
         migrationBuilder.InsertData(
             table: "TenantMemberships",
-            columns: new[] { "Id", "AcceptedOn", "DisabledOn", "LastUsedOn", "TenantId", "UserId" },
+            columns: new[] { "Id", "AcceptedOn", "DisabledOn", "InvitedAs", "LastUsedOn", "TenantId", "UserId" },
             values: new object[,]
             {
-                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e1"), 1306790461440000000L, null, null, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), new Guid("4ff71671-a1d6-4f97-abb9-d87d7b47d6e4") },
-                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e2"), 1306790461440000000L, null, null, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), new Guid("6ff71671-a1d6-4f97-abb9-d87d7b47d6e5") },
-                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e3"), 1306790461440000000L, null, null, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), new Guid("8ff71671-a1d6-4f97-abb9-d87d7b47d6e7") },
-                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e4"), 1306790461440000000L, null, null, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"), new Guid("3ff71671-a1d6-4f97-abb9-d87d7b47d6e6") },
-                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e5"), 1306790461440000000L, null, null, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"), new Guid("2ff71671-a1d6-4f97-abb9-d87d7b47d6e8") }
+                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e1"), 1306790461440000000L, null, null, null, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), new Guid("4ff71671-a1d6-4f97-abb9-d87d7b47d6e4") },
+                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e2"), 1306790461440000000L, null, null, null, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), new Guid("6ff71671-a1d6-4f97-abb9-d87d7b47d6e5") },
+                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e3"), 1306790461440000000L, null, null, null, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), new Guid("8ff71671-a1d6-4f97-abb9-d87d7b47d6e7") },
+                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e4"), 1306790461440000000L, null, null, null, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"), new Guid("3ff71671-a1d6-4f97-abb9-d87d7b47d6e6") },
+                { new Guid("5ff71671-a1d6-4f97-abb9-d87d7b47d6e5"), 1306790461440000000L, null, null, null, new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"), new Guid("2ff71671-a1d6-4f97-abb9-d87d7b47d6e8") }
             });
 
         migrationBuilder.InsertData(

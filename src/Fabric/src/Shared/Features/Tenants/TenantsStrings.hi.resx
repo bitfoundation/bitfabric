@@ -277,4 +277,34 @@
   <data name="TenantInvitationCouldNotBeFound" xml:space="preserve">
     <value>यह निमंत्रण अब खुला नहीं है।</value>
   </data>
+  <data name="MaxInvitationsReached" xml:space="preserve">
+    <value>आप पिछले 24 घंटों में {0} निमंत्रण भेज चुके हैं, जो आपकी अधिकतम सीमा है। बाद में फिर से कोशिश करें।</value>
+  </data>
+  <data name="MaxInvitationsPerDay" xml:space="preserve">
+    <value>उपयोगकर्ता द्वारा 24 घंटे में भेजे जा सकने वाले निमंत्रण</value>
+  </data>
+  <data name="MaxInvitationsPerDayDescription" xml:space="preserve">
+    <value>कोई उपयोगकर्ता 24 घंटे में कितने निमंत्रण भेज सकता है। दोबारा भेजा गया निमंत्रण भी गिना जाता है। इसे केवल ग्लोबल एडमिन सेट करते हैं।</value>
+  </data>
+  <data name="AppSettingMaxInvitationsPerDayDescription" xml:space="preserve">
+    <value>कोई उपयोगकर्ता 24 घंटे में कितने निमंत्रण भेज सकता है। दोबारा भेजा गया निमंत्रण भी गिना जाता है। उपयोगकर्ता समूह या उपयोगकर्ता का कोटा इस पर भारी पड़ता है।</value>
+  </data>
+  <data name="AuditActionInvited" xml:space="preserve">
+    <value>किसी को आमंत्रित किया</value>
+  </data>
+  <data name="AuditActionInvitationTakenBack" xml:space="preserve">
+    <value>निमंत्रण वापस लिया</value>
+  </data>
+  <data name="AuditVerbInvited" xml:space="preserve">
+    <value>किसी को आमंत्रित किया:</value>
+  </data>
+  <data name="AuditVerbInvitationTakenBack" xml:space="preserve">
+    <value>निमंत्रण वापस लिया:</value>
+  </data>
+  <data name="AuditDoneToYouInvited" xml:space="preserve">
+    <value>ने आपको आमंत्रित किया:</value>
+  </data>
+  <data name="AuditDoneToYouInvitationTakenBack" xml:space="preserve">
+    <value>ने आपका निमंत्रण वापस लिया:</value>
+  </data>
 </root>

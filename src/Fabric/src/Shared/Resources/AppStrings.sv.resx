@@ -1511,6 +1511,12 @@
   <data name="AuditActionMemberRemoved" xml:space="preserve">
     <value>Tog bort en medlem</value>
   </data>
+  <data name="AuditActionJoined" xml:space="preserve">
+    <value>Gick med</value>
+  </data>
+  <data name="AuditActionLeft" xml:space="preserve">
+    <value>Lämnade</value>
+  </data>
   <data name="AuditActionPersonalDataExported" xml:space="preserve">
     <value>Exporterade personuppgifter</value>
   </data>
@@ -1528,6 +1534,12 @@
   </data>
   <data name="AuditVerbMemberRemoved" xml:space="preserve">
     <value>Tog bort en medlem från</value>
+  </data>
+  <data name="AuditVerbJoined" xml:space="preserve">
+    <value>Gick med i</value>
+  </data>
+  <data name="AuditVerbLeft" xml:space="preserve">
+    <value>Lämnade</value>
   </data>
   <data name="AuditDoneToYouCreated" xml:space="preserve">
     <value>skapade ditt konto</value>

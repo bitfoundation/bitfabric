@@ -30,6 +30,9 @@ public partial class UsersPage
     private bool canManageUsers;
     /// <summary>With Users_Manage_Global the list holds every tenant's users, while a user's features are still the current tenant's.</summary>
     private bool showsAllTenants;
+    private bool canInvite;
+    private bool isInviteModalOpen;
+    private string InviteTitle => CurrentTenant is null ? Localizer[nameof(AppStrings.Invite)] : Localizer[nameof(AppStrings.InviteUserToTenant), CurrentTenant.DisplayName!];
     private bool canDisableAccounts;
     private bool canManageRoles;
     private bool canSetQuotas;
@@ -55,6 +58,7 @@ public partial class UsersPage
 
         canManageUsers = user.HasFeature(AppFeatures.Management.Users_Manage);
         showsAllTenants = user.HasFeature(AppFeatures.Management.Users_Manage_Global);
+        canInvite = await AuthorizationService.IsAuthorized(user, AppFeatures.Management.Tenant_Invite);
         // Under multitenancy, without Users_Manage_Global one disables a user in the current tenant only (See UserManagementController.Disable).
         canDisableAccounts = canManageUsers && user.HasFeature(AppFeatures.Management.Users_Manage_Global);
         canManageRoles = user.HasFeature(AppFeatures.Management.Roles_Manage);

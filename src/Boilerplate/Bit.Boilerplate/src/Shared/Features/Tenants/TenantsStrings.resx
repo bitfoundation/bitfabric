@@ -388,4 +388,34 @@
   <data name="TenantDomainChangeMessage" xml:space="preserve">
     <value>{0} stops opening this business as soon as you save. A new domain opens it only after it is verified.</value>
   </data>
+  <data name="MaxInvitationsReached" xml:space="preserve">
+    <value>You've sent {0} invitations in the last 24 hours, which is as many as you can. Try again later.</value>
+  </data>
+  <data name="MaxInvitationsPerDay" xml:space="preserve">
+    <value>Invitations a user can send in 24 hours</value>
+  </data>
+  <data name="MaxInvitationsPerDayDescription" xml:space="preserve">
+    <value>How many invitations a user can send in 24 hours. One sent again counts too. Only global admins set it.</value>
+  </data>
+  <data name="AppSettingMaxInvitationsPerDayDescription" xml:space="preserve">
+    <value>How many invitations a user can send in 24 hours. One sent again counts too. A user group's or a user's quota wins over it.</value>
+  </data>
+  <data name="AuditActionInvited" xml:space="preserve">
+    <value>Invited someone</value>
+  </data>
+  <data name="AuditActionInvitationTakenBack" xml:space="preserve">
+    <value>Took back an invitation</value>
+  </data>
+  <data name="AuditVerbInvited" xml:space="preserve">
+    <value>Invited someone to</value>
+  </data>
+  <data name="AuditVerbInvitationTakenBack" xml:space="preserve">
+    <value>Took back an invitation to</value>
+  </data>
+  <data name="AuditDoneToYouInvited" xml:space="preserve">
+    <value>invited you to</value>
+  </data>
+  <data name="AuditDoneToYouInvitationTakenBack" xml:space="preserve">
+    <value>took back your invitation to</value>
+  </data>
 </root>

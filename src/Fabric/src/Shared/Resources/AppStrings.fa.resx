@@ -1512,6 +1512,12 @@
   <data name="AuditActionMemberRemoved" xml:space="preserve">
     <value>عضو را حذف کرد</value>
   </data>
+  <data name="AuditActionJoined" xml:space="preserve">
+    <value>عضو شد</value>
+  </data>
+  <data name="AuditActionLeft" xml:space="preserve">
+    <value>بیرون رفت</value>
+  </data>
   <data name="AuditActionPersonalDataExported" xml:space="preserve">
     <value>از داده‌های شخصی خروجی گرفت</value>
   </data>
@@ -1529,6 +1535,12 @@
   </data>
   <data name="AuditVerbMemberRemoved" xml:space="preserve">
     <value>عضو را حذف کرد از</value>
+  </data>
+  <data name="AuditVerbJoined" xml:space="preserve">
+    <value>عضو شد در</value>
+  </data>
+  <data name="AuditVerbLeft" xml:space="preserve">
+    <value>بیرون رفت از</value>
   </data>
   <data name="AuditDoneToYouCreated" xml:space="preserve">
     <value>حساب شما را ساخت</value>

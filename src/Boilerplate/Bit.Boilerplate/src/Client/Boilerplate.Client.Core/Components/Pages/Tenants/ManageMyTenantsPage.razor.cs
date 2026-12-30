@@ -13,7 +13,6 @@ public partial class ManageMyTenantsPage
     private bool isLoading;
     private bool loadFailed;
     private bool isSaving;
-    private bool isInviting;
     private bool isGlobalAdmin;
     private Guid? editingTenantId;
     private Guid? leavingTenantId;
@@ -22,10 +21,7 @@ public partial class ManageMyTenantsPage
     private TenantDto? currentTenant;
     private TenantDto newTenant = new();
     private List<TenantDto> tenants = [];
-    private InviteUserToTenantRequestDto inviteRequest = new();
     private AppDataAnnotationsValidator createValidatorRef = default!;
-    private AppDataAnnotationsValidator inviteValidatorRef = default!;
-    private TenantInvitations? invitationsRef;
 
 
     [AutoInject] IUserController userController = default!;
@@ -206,38 +202,6 @@ public partial class ManageMyTenantsPage
         {
             leavingTenantId = null;
             tenantToLeave = null;
-        }
-    }
-
-    private async Task InviteUser()
-    {
-        if (isInviting) return;
-
-        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
-
-        isInviting = true;
-
-        try
-        {
-            await tenantController.InviteUser(inviteRequest, CurrentCancellationToken);
-
-            inviteRequest = new();
-
-            SnackBarService.Success(Localizer[nameof(AppStrings.UserInvitedSuccessfullyMessage)]);
-
-            await (invitationsRef?.Load() ?? Task.CompletedTask);
-        }
-        catch (ResourceValidationException e)
-        {
-            inviteValidatorRef.DisplayErrors(e);
-        }
-        catch (KnownException e)
-        {
-            SnackBarService.Error(e.Message);
-        }
-        finally
-        {
-            isInviting = false;
         }
     }
 }

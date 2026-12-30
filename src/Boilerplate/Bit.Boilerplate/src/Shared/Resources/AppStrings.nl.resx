@@ -1304,6 +1304,12 @@
   <data name="AuditActionMemberRemoved" xml:space="preserve">
     <value>Lid verwijderd</value>
   </data>
+  <data name="AuditActionJoined" xml:space="preserve">
+    <value>Lid geworden</value>
+  </data>
+  <data name="AuditActionLeft" xml:space="preserve">
+    <value>Vertrokken</value>
+  </data>
   <data name="AuditActionPersonalDataExported" xml:space="preserve">
     <value>Persoonsgegevens geëxporteerd</value>
   </data>
@@ -1321,6 +1327,12 @@
   </data>
   <data name="AuditVerbMemberRemoved" xml:space="preserve">
     <value>Lid verwijderd uit</value>
+  </data>
+  <data name="AuditVerbJoined" xml:space="preserve">
+    <value>Lid geworden van</value>
+  </data>
+  <data name="AuditVerbLeft" xml:space="preserve">
+    <value>Vertrokken uit</value>
   </data>
   <data name="AuditDoneToYouCreated" xml:space="preserve">
     <value>heeft uw account aangemaakt</value>

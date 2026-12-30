@@ -388,4 +388,34 @@
   <data name="TenantDomainChangeMessage" xml:space="preserve">
     <value>保存后，{0} 将立即不再打开此公司。新域名只有在验证后才能打开它。</value>
   </data>
+  <data name="MaxInvitationsReached" xml:space="preserve">
+    <value>您在过去 24 小时内已发送 {0} 封邀请，已达到您可发送的上限。请稍后再试。</value>
+  </data>
+  <data name="MaxInvitationsPerDay" xml:space="preserve">
+    <value>用户 24 小时内可发送的邀请数</value>
+  </data>
+  <data name="MaxInvitationsPerDayDescription" xml:space="preserve">
+    <value>一个用户 24 小时内可以发送多少封邀请，重新发送的也计算在内。只有全局管理员可以设置。</value>
+  </data>
+  <data name="AppSettingMaxInvitationsPerDayDescription" xml:space="preserve">
+    <value>一个用户 24 小时内可以发送多少封邀请，重新发送的也计算在内。用户组或用户的配额优先。</value>
+  </data>
+  <data name="AuditActionInvited" xml:space="preserve">
+    <value>邀请了他人</value>
+  </data>
+  <data name="AuditActionInvitationTakenBack" xml:space="preserve">
+    <value>撤回了邀请</value>
+  </data>
+  <data name="AuditVerbInvited" xml:space="preserve">
+    <value>邀请他人加入：</value>
+  </data>
+  <data name="AuditVerbInvitationTakenBack" xml:space="preserve">
+    <value>撤回邀请：</value>
+  </data>
+  <data name="AuditDoneToYouInvited" xml:space="preserve">
+    <value>邀请您加入</value>
+  </data>
+  <data name="AuditDoneToYouInvitationTakenBack" xml:space="preserve">
+    <value>撤回了对您的邀请：</value>
+  </data>
 </root>

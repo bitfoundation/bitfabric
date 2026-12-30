@@ -388,4 +388,34 @@
   <data name="TenantDomainChangeMessage" xml:space="preserve">
     <value>{0} opent dit bedrijf niet meer zodra je opslaat. Een nieuw domein opent het bedrijf pas als het is geverifieerd.</value>
   </data>
+  <data name="MaxInvitationsReached" xml:space="preserve">
+    <value>Je hebt de afgelopen 24 uur {0} uitnodigingen verstuurd, het maximum dat je kunt versturen. Probeer het later opnieuw.</value>
+  </data>
+  <data name="MaxInvitationsPerDay" xml:space="preserve">
+    <value>Uitnodigingen die een gebruiker in 24 uur kan versturen</value>
+  </data>
+  <data name="MaxInvitationsPerDayDescription" xml:space="preserve">
+    <value>Hoeveel uitnodigingen een gebruiker in 24 uur kan versturen. Een opnieuw verstuurde telt ook mee. Alleen globale beheerders stellen dit in.</value>
+  </data>
+  <data name="AppSettingMaxInvitationsPerDayDescription" xml:space="preserve">
+    <value>Hoeveel uitnodigingen een gebruiker in 24 uur kan versturen. Een opnieuw verstuurde telt ook mee. Het quotum van een gebruikersgroep of een gebruiker gaat voor.</value>
+  </data>
+  <data name="AuditActionInvited" xml:space="preserve">
+    <value>Iemand uitgenodigd</value>
+  </data>
+  <data name="AuditActionInvitationTakenBack" xml:space="preserve">
+    <value>Uitnodiging ingetrokken</value>
+  </data>
+  <data name="AuditVerbInvited" xml:space="preserve">
+    <value>Iemand uitgenodigd voor</value>
+  </data>
+  <data name="AuditVerbInvitationTakenBack" xml:space="preserve">
+    <value>Uitnodiging ingetrokken voor</value>
+  </data>
+  <data name="AuditDoneToYouInvited" xml:space="preserve">
+    <value>heeft u uitgenodigd voor</value>
+  </data>
+  <data name="AuditDoneToYouInvitationTakenBack" xml:space="preserve">
+    <value>heeft uw uitnodiging ingetrokken voor</value>
+  </data>
 </root>

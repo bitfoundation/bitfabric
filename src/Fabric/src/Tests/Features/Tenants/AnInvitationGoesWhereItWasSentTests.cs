@@ -1,3 +1,4 @@
+using Bit.Fabric.Shared.Features.Audit;
 using Bit.Fabric.Shared.Features.Tenants;
 
 namespace Bit.Fabric.Tests.Features.Tenants;
@@ -103,5 +104,121 @@ public class AnInvitationGoesWhereItWasSentTests
 
         async Task<IEnumerable<Guid>> TenantsOfInvitee()
             => (await inviteeClient.GetController<IUserController>().GetTenants(cancellationToken)).Select(t => t.Id);
+    }
+
+    /// <summary>The list and the log show the address the inviter typed, never the name of an account that hasn't joined.</summary>
+    [TestMethod]
+    public async Task AnInvitation_Should_NameItsInviteeOnlyOnceTheyJoin()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        await using var inviteeClient = server.CreateAppClient();
+        var (inviteeEmail, inviteeId) = await TestAccountUtils.CreateAndSignIn(inviteeClient, cancellationToken);
+        var newEmail = $"{Guid.NewGuid():N}@example.com";
+
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            await scope.ServiceProvider.GetRequiredService<AppDbContext>().Users.Where(user => user.Id == inviteeId)
+                .ExecuteUpdateAsync(user => user.SetProperty(u => u.FullName, "Sara Private"), cancellationToken);
+        }
+
+        await using var adminClient = server.CreateAppClient();
+        var (tenants, tenantId, adminId) = await EnterOwnTenant(adminClient, cancellationToken);
+
+        await tenants.InviteUser(new() { Email = inviteeEmail }, cancellationToken);
+        await tenants.InviteUser(new() { Email = newEmail }, cancellationToken);
+
+        var invitations = await tenants.GetInvitations(cancellationToken);
+        Assert.AreSequenceEqual(new[] { inviteeEmail, newEmail }, invitations.Select(invitation => invitation.DisplayName), SequenceOrder.InAnyOrder);
+        var newUserId = invitations.Single(invitation => invitation.InvitedAs == newEmail).UserId;
+
+        Assert.AreSequenceEqual(new[] { $"Invited Tenant {adminId}: Email  > {inviteeEmail}" }, await RowsAbout(inviteeId));
+        Assert.AreSequenceEqual(new[] { $"Invited Tenant {adminId}: Email  > {newEmail}" }, await RowsAbout(newUserId), "The account an invitation makes has rows besides the invitation's.");
+
+        // ---- Sent again, it is the same invitation ----
+        await tenants.InviteUser(new() { Email = inviteeEmail }, cancellationToken);
+        Assert.HasCount(2, await tenants.GetInvitations(cancellationToken));
+        Assert.HasCount(2, await RowsAbout(inviteeId));
+        await server.WaitForBackgroundJobsToComplete(cancellationToken);
+        Assert.HasCount(2, server.ApiApp.Services.GetRequiredService<EmailCaptureStore>().Captured.Where(email => email.Kind is CapturedEmailKind.TenantInvitation && email.IsTo(inviteeEmail)));
+
+        await tenants.TakeInvitationBack(newUserId, cancellationToken);
+        Assert.AreEqual($"InvitationTakenBack Tenant {adminId}: Email {newEmail} > ", (await RowsAbout(newUserId)).Last());
+        Assert.HasCount(2, await RowsAbout(newUserId));
+
+        // ---- Joining and leaving are the invitee's own ----
+        Assert.IsTrue(await inviteeClient.AuthManager.SwitchTenant(tenantId, cancellationToken));
+        Assert.AreEqual($"MemberAdded Tenant {inviteeId}: Member  > Sara Private", (await RowsAbout(inviteeId)).Last());
+        await Assert.ThrowsExactlyAsync<BadRequestException>(() => tenants.InviteUser(new() { Email = inviteeEmail }, cancellationToken), "A member was invited.");
+
+        await TestAccountUtils.Elevate(inviteeClient, inviteeEmail, cancellationToken);
+        await inviteeClient.GetController<IUserController>().LeaveTenant(tenantId, cancellationToken);
+        Assert.AreEqual($"MemberRemoved Tenant {inviteeId}: Member Sara Private > ", (await RowsAbout(inviteeId)).Last());
+
+        // ---- Someone who left can be invited back ----
+        Assert.IsNull((await tenants.GetInvitations(cancellationToken)).Single().InvitedAs);
+        await tenants.InviteUser(new() { Email = inviteeEmail }, cancellationToken);
+        var again = (await tenants.GetInvitations(cancellationToken)).Single();
+        Assert.IsTrue(again.HasLeft);
+        Assert.AreEqual(inviteeEmail, again.InvitedAs);
+
+        async Task<string[]> RowsAbout(Guid userId)
+        {
+            await using var scope = server.ApiApp.Services.CreateAsyncScope();
+            var rows = await scope.ServiceProvider.GetRequiredService<AppDbContext>().AuditEntries
+                .Where(row => row.AboutUserId == userId && (row.TenantId == tenantId || row.UserId == adminId))
+                .OrderBy(row => row.At).ToListAsync(cancellationToken);
+
+            return [.. rows.Where(row => row.Action is not AuditAction.SignedIn)
+                .Select(row => $"{row.Action} {row.ItemType} {row.UserId}: {string.Join(", ", row.Changes.Select(change => $"{change.Field} {change.Before} > {change.After}"))}")];
+        }
+    }
+
+    /// <summary>Each invitation is an email or a text to whomever its sender names, so one person sends only so many in 24 hours, those sent again included.</summary>
+    [TestMethod]
+    public async Task InvitationsPastTheDaysNumber_Should_BeRefused()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build(configureTestConfiguration: configuration => configuration["Identity:MaxInvitationsPerDay"] = "2").Start(cancellationToken);
+
+        await using var adminClient = server.CreateAppClient();
+        var (tenants, tenantId, adminId) = await EnterOwnTenant(adminClient, cancellationToken);
+        var (first, second) = ($"{Guid.NewGuid():N}@example.com", $"{Guid.NewGuid():N}@example.com");
+
+        await tenants.InviteUser(new() { Email = first }, cancellationToken);
+        await tenants.InviteUser(new() { Email = first }, cancellationToken);
+
+        var refused = await Assert.ThrowsExactlyAsync<BadRequestException>(() => tenants.InviteUser(new() { Email = second }, cancellationToken));
+        Assert.AreEqual(nameof(AppStrings.MaxInvitationsReached), refused.Key);
+
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            Assert.IsFalse(await dbContext.Users.AnyAsync(user => user.Email == second, cancellationToken), "A refused invitation made an account.");
+
+            var dayAgo = DateTimeOffset.UtcNow.AddDays(-1).AddMinutes(-1);
+            await dbContext.AuditEntries.Where(row => row.UserId == adminId && row.Action == AuditAction.Invited)
+                .ExecuteUpdateAsync(row => row.SetProperty(r => r.At, dayAgo), cancellationToken);
+        }
+
+        await tenants.InviteUser(new() { Email = second }, cancellationToken);
+        Assert.HasCount(2, await tenants.GetInvitations(cancellationToken));
+    }
+
+    private static async Task<(ITenantController Tenants, Guid TenantId, Guid AdminId)> EnterOwnTenant(AppClient adminClient, CancellationToken cancellationToken)
+    {
+        var (adminEmail, adminId) = await TestAccountUtils.CreateAndSignIn(adminClient, cancellationToken);
+        await TestAccountUtils.Elevate(adminClient, adminEmail, cancellationToken);
+        var tenants = adminClient.GetController<ITenantController>();
+        var tenant = await tenants.Create(new() { Name = $"t{Guid.NewGuid():N}" }, cancellationToken);
+        Assert.IsTrue(await adminClient.AuthManager.SwitchTenant(tenant.Id, cancellationToken));
+        await TestAccountUtils.Elevate(adminClient, adminEmail, cancellationToken);
+
+        return (tenants, tenant.Id, adminId);
     }
 }

@@ -81,7 +81,6 @@ public partial class AuditController : AppControllerBase, IAuditController
             ItemId = e.ItemId,
             ItemTitle = e.ItemTitle,
             AboutUserId = e.AboutUserId,
-            AboutUserName = dbContext.Users.Where(u => u.Id == e.AboutUserId).Select(u => u.FullName ?? u.Email ?? u.PhoneNumber ?? u.UserName).FirstOrDefault(),
             Changes = e.Changes,
             Device = showsOrigin || e.UserId == null || e.UserId == viewerId ? e.Device : null,
             Ip = showsOrigin || e.UserId == null || e.UserId == viewerId ? e.Ip : null,

@@ -30,6 +30,7 @@ public partial class ClaimGrantRules
             AppClaimTypes.MAX_PRIVILEGED_SESSIONS => settings.Identity.MaxPrivilegedSessionsCount,
             AppClaimTypes.MAX_VOICE_CALL_MINUTES => (int)Math.Ceiling(VoiceCallRunner.GetDefaultMaxCallDuration(settings).TotalMinutes),
             AppClaimTypes.MAX_TENANTS => settings.Identity.MaxTenantsCount,
+            AppClaimTypes.MAX_INVITATIONS_PER_DAY => settings.Identity.MaxInvitationsPerDay,
             AppClaimTypes.MAX_FREE_LICENSES => settings.Licensing.FreeLicenses,
             _ => throw new InvalidOperationException($"The quota '{quota.ClaimType}' has no default.")
         };

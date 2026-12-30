@@ -12,7 +12,9 @@ namespace Boilerplate.Client.Core.Components.Common;
 /// </summary>
 public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneService timeZone, TimeProvider timeProvider, IConfiguration configuration)
 {
-    public string ActionLabel(AuditEntryDto entry) => IsReset(entry) ? localizer[nameof(AppStrings.AuditActionReset)] : ActionLabel(entry.Action);
+    public string ActionLabel(AuditEntryDto entry) => IsReset(entry) ? localizer[nameof(AppStrings.AuditActionReset)]
+        : IsOwnMembership(entry) ? localizer[entry.Action is AuditAction.MemberAdded ? nameof(AppStrings.AuditActionJoined) : nameof(AppStrings.AuditActionLeft)]
+        : ActionLabel(entry.Action);
 
     public string ActionLabel(AuditAction action) => action switch
     {
@@ -30,6 +32,10 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         AuditAction.QuotaChanged => localizer[nameof(AppStrings.AuditActionQuotaChanged)],
         AuditAction.MemberAdded => localizer[nameof(AppStrings.AuditActionMemberAdded)],
         AuditAction.MemberRemoved => localizer[nameof(AppStrings.AuditActionMemberRemoved)],
+        //#if (multitenant == true)
+        AuditAction.Invited => localizer[nameof(AppStrings.AuditActionInvited)],
+        AuditAction.InvitationTakenBack => localizer[nameof(AppStrings.AuditActionInvitationTakenBack)],
+        //#endif
         AuditAction.PersonalDataExported => localizer[nameof(AppStrings.AuditActionPersonalDataExported)],
         AuditAction.Disabled => localizer[nameof(AppStrings.AuditActionDisabled)],
         AuditAction.Enabled => localizer[nameof(AppStrings.AuditActionEnabled)],
@@ -44,8 +50,14 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         AuditAction.FeatureGranted => localizer[nameof(AppStrings.AuditVerbFeatureGranted)],
         AuditAction.FeatureRevoked => localizer[nameof(AppStrings.AuditVerbFeatureRevoked)],
         AuditAction.QuotaChanged => localizer[nameof(AppStrings.AuditVerbQuotaChanged)],
+        AuditAction.MemberAdded when IsOwnMembership(entry) => localizer[nameof(AppStrings.AuditVerbJoined)],
+        AuditAction.MemberRemoved when IsOwnMembership(entry) => localizer[nameof(AppStrings.AuditVerbLeft)],
         AuditAction.MemberAdded => localizer[nameof(AppStrings.AuditVerbMemberAdded)],
         AuditAction.MemberRemoved => localizer[nameof(AppStrings.AuditVerbMemberRemoved)],
+        //#if (multitenant == true)
+        AuditAction.Invited => localizer[nameof(AppStrings.AuditVerbInvited)],
+        AuditAction.InvitationTakenBack => localizer[nameof(AppStrings.AuditVerbInvitationTakenBack)],
+        //#endif
         _ => ActionLabel(entry)
     };
 
@@ -96,6 +108,10 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         AuditAction.Enabled => localizer[nameof(AppStrings.AuditDoneToYouEnabled)],
         AuditAction.MemberAdded => localizer[nameof(AppStrings.AuditDoneToYouMemberAdded)],
         AuditAction.MemberRemoved => localizer[nameof(AppStrings.AuditDoneToYouMemberRemoved)],
+        //#if (multitenant == true)
+        AuditAction.Invited => localizer[nameof(AppStrings.AuditDoneToYouInvited)],
+        AuditAction.InvitationTakenBack => localizer[nameof(AppStrings.AuditDoneToYouInvitationTakenBack)],
+        //#endif
         AuditAction.FeatureGranted => localizer[nameof(AppStrings.AuditDoneToYouFeatureGranted)],
         AuditAction.FeatureRevoked => localizer[nameof(AppStrings.AuditDoneToYouFeatureRevoked)],
         AuditAction.QuotaChanged => localizer[nameof(AppStrings.AuditDoneToYouQuotaChanged)],
@@ -141,6 +157,10 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         AuditAction.QuotaChanged => BitIconName.SpeedHigh,
         AuditAction.MemberAdded => BitIconName.AddFriend,
         AuditAction.MemberRemoved => BitIconName.UserRemove,
+        //#if (multitenant == true)
+        AuditAction.Invited => BitIconName.Mail,
+        AuditAction.InvitationTakenBack => BitIconName.Undo,
+        //#endif
         AuditAction.PersonalDataExported => BitIconName.Download,
         AuditAction.Disabled => BitIconName.BlockContact,
         AuditAction.Enabled => BitIconName.Accept,
@@ -179,6 +199,9 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
     public static bool IsAccountEvent(AuditEntryDto entry) => entry.ItemType is AuditItemType.Account;
 
     public static bool IsSignIn(AuditEntryDto entry) => entry.Action is AuditAction.SignedIn or AuditAction.SignInFailed;
+
+    /// <summary>Someone who joined or left by themselves, rather than being added or removed.</summary>
+    private static bool IsOwnMembership(AuditEntryDto entry) => entry.Action is AuditAction.MemberAdded or AuditAction.MemberRemoved && entry.UserId is not null && entry.UserId == entry.AboutUserId;
 
     /// <summary>A setting put back to its default: its saved value is removed, or changed to nothing.</summary>
     public static bool IsReset(AuditEntryDto entry) => entry.ItemType is AuditItemType.Setting

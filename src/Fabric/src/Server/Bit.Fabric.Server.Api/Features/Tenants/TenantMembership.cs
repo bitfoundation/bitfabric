@@ -18,6 +18,13 @@ public partial class TenantMembership
     public User? User { get; set; }
 
     /// <summary>
+    /// The email or phone number the open invitation was sent to, as the inviter typed it: until the user joins, all the tenant sees of them.
+    /// Null once they joined.
+    /// </summary>
+    [MaxLength(256)]
+    public string? InvitedAs { get; set; }
+
+    /// <summary>
     /// Null means the user has been invited to the tenant, but has not accepted the invitation yet (or has left the tenant).
     /// It gets set the first time the user switches into the tenant, and it's set upfront for the user who has created the tenant.
     /// </summary>

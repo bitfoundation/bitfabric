@@ -18,6 +18,9 @@ public enum AuditAction
     QuotaChanged,
     MemberAdded,
     MemberRemoved,
+    /// <summary>Sent an invitation to a tenant, the first time or again.</summary>
+    Invited,
+    InvitationTakenBack,
     PersonalDataExported,
     Disabled,
     Enabled,
