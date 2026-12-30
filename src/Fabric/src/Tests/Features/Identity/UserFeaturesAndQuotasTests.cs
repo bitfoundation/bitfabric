@@ -78,6 +78,7 @@ public class UserFeaturesAndQuotasTests
 
         claims = await users.GetClaims(memberId, cancellationToken);
         Assert.Contains(c => c.ClaimType == AppClaimTypes.FEATURES && c.ClaimValue == AppFeatures.Management.Audit_View, claims.GroupClaims, "The user page shows what her groups give her.");
+        Assert.Contains(group => group.Id == groupId, claims.Groups, "The user page shows the groups she is in.");
 
         member = await RefreshedPrincipal(memberClient);
         Assert.AreEqual(6, member.GetQuota(AppQuotas.MaxPrivilegedSessions));

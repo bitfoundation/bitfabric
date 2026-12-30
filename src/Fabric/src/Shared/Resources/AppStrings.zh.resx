@@ -1517,8 +1517,14 @@
   <data name="AuditActionLeft" xml:space="preserve">
     <value>离开了</value>
   </data>
+  <data name="AuditActionNotificationSent" xml:space="preserve">
+    <value>发送了通知</value>
+  </data>
   <data name="AuditActionPersonalDataExported" xml:space="preserve">
     <value>导出了个人数据</value>
+  </data>
+  <data name="AuditVerbNotificationSent" xml:space="preserve">
+    <value>发送通知给：</value>
   </data>
   <data name="AuditVerbFeatureGranted" xml:space="preserve">
     <value>授予功能：</value>

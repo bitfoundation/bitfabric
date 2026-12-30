@@ -21,6 +21,8 @@ public enum AuditAction
     /// <summary>Sent an invitation to a tenant, the first time or again.</summary>
     Invited,
     InvitationTakenBack,
+    /// <summary>Sent a notification to a user group's members.</summary>
+    NotificationSent,
     PersonalDataExported,
     Disabled,
     Enabled,

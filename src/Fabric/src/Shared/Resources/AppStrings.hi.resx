@@ -1517,8 +1517,14 @@
   <data name="AuditActionLeft" xml:space="preserve">
     <value>छोड़ दिया</value>
   </data>
+  <data name="AuditActionNotificationSent" xml:space="preserve">
+    <value>सूचना भेजी</value>
+  </data>
   <data name="AuditActionPersonalDataExported" xml:space="preserve">
     <value>व्यक्तिगत डेटा निर्यात किया</value>
+  </data>
+  <data name="AuditVerbNotificationSent" xml:space="preserve">
+    <value>सूचना भेजी:</value>
   </data>
   <data name="AuditVerbFeatureGranted" xml:space="preserve">
     <value>सुविधा दी:</value>

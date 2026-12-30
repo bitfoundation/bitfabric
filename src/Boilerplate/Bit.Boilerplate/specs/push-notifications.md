@@ -37,7 +37,7 @@ Each device's user turns notifications on or off, admins notify a user group fro
 <!--#if (signalR == true)-->
 - **In-app messages** reach the open tab or app of the sessions the server picks, with an optional page of the app. One shows as a system notification where the device allows it, a click opening its page, and as a snack bar otherwise. They reach every platform, the Windows apps included.
 <!--#endif-->
-- **Notifying a user group.** The Notify tab of a user group (`users-and-groups.md`) needs elevated access, and sends a message, with an optional page of the app, to every member on each device and session whose notifications are on.
+- **Notifying a user group.** The Notify tab of a user group (`users-and-groups.md`) needs elevated access, and sends a message, with an optional page of the app, to every member on each device and session whose notifications are on. Each one leaves a row in the activity log with who sent it, its text and its page (`audit-log.md`).
 <!--#if (notification == true && signalR == true)-->
   - The sender's tab shows the push job's progress.
 <!--#endif-->

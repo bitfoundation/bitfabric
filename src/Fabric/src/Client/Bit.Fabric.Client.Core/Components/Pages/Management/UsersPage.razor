@@ -198,6 +198,29 @@
                                 <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.BirthDate)]</BitText>
                                 <BitText>@(selectedUser.BirthDate is { } birthDate ? birthDate.ToString("d") : "—")</BitText>
                             </div>
+                            @if (canManageRoles)
+                            {
+                                <div class="fact wide">
+                                    <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.UserGroups)]</BitText>
+                                    @if (IsSelectedUserClaimsLoaded is false)
+                                    {
+                                        <BitShimmer Height="1rem" Width="8rem" />
+                                    }
+                                    else if (userClaims.Groups.Count == 0)
+                                    {
+                                        <BitText>—</BitText>
+                                    }
+                                    else
+                                    {
+                                        <BitStack Horizontal Wrap AutoHeight Gap="0.25rem 1rem">
+                                            @foreach (var group in userClaims.Groups)
+                                            {
+                                                <BitLink @key="group.Id" Href="@($"{PageUrls.Roles}?id={group.Id}")"><bdi>@group.Name</bdi></BitLink>
+                                            }
+                                        </BitStack>
+                                    }
+                                </div>
+                            }
                             <div class="fact wide">
                                 <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.Id)]</BitText>
                                 <BitStack Horizontal Gap="0.25rem" VerticalAlign="BitAlignment.Center">

@@ -172,6 +172,40 @@ public class ActivityLogTests
     }
 
     [TestMethod]
+    public async Task ANotificationToAUserGroupIsInItsHistory()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        await using var adminClient = server.CreateAppClient();
+        var (adminEmail, adminId) = await TestAccountUtils.CreateAndSignIn(adminClient, cancellationToken);
+        await using var globalAdminGrant = await TestAccountUtils.MakeGlobalAdmin(adminClient, adminId, cancellationToken);
+        await TestAccountUtils.Elevate(adminClient, adminEmail, cancellationToken);
+
+        var roles = adminClient.GetController<IRoleManagementController>();
+
+        var group = await roles.Create(new() { Name = $"notified-{Guid.NewGuid():N}" }, cancellationToken);
+
+        try
+        {
+            await roles.SendNotification(new() { RoleId = group.Id, Message = "We open at noon.", PageUrl = PageUrls.About }, cancellationToken);
+
+            var history = (await adminClient.GetController<IAuditController>().GetItemHistory(AuditItemType.UserGroup, group.Id.ToString(), cancellationToken)).Items!;
+
+            var row = history.Single(row => row.Action is AuditAction.NotificationSent);
+            Assert.AreEqual(adminId, row.UserId);
+            Assert.AreEqual(group.Name, row.ItemTitle);
+            Assert.AreSequenceEqual(new[] { "We open at noon.", PageUrls.About }, row.Changes.Select(change => change.After));
+        }
+        finally
+        {
+            await roles.Delete(group.Id, CancellationToken.None);
+        }
+    }
+
+    [TestMethod]
     public async Task YourActivityNamesWhoEndedYourSessionWithoutTheirEmailDeviceOrIp()
     {
         var cancellationToken = TestContext.CancellationToken;

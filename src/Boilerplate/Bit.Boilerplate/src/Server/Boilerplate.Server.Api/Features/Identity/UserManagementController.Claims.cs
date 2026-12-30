@@ -34,8 +34,10 @@ public partial class UserManagementController
             //#if (multitenant == true)
             .Where(role => role.TenantId == null || role.TenantId == tenantId)
             //#endif
+            .OrderBy(role => role.Name)
             .Select(role => new
             {
+                role.Id,
                 role.Name,
                 Claims = role.Claims.Select(rc => new ClaimDto { ClaimType = rc.ClaimType, ClaimValue = rc.ClaimValue }).ToList()
             })
@@ -43,6 +45,7 @@ public partial class UserManagementController
 
         return new()
         {
+            Groups = [.. roles.Select(role => new RoleDto { Id = role.Id, Name = role.Name })],
             Claims = claims,
             GroupClaims = [.. roles.SelectMany(role => claimGrantRules.ImpliedBy(role.Name, role.Claims)
                                                       .Select(c => new UserGroupClaimDto { RoleName = role.Name, ClaimType = c.ClaimType, ClaimValue = c.ClaimValue }))]

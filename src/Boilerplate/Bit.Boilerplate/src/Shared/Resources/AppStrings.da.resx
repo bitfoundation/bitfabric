@@ -1310,8 +1310,14 @@
   <data name="AuditActionLeft" xml:space="preserve">
     <value>Forlod</value>
   </data>
+  <data name="AuditActionNotificationSent" xml:space="preserve">
+    <value>Sendte en notifikation</value>
+  </data>
   <data name="AuditActionPersonalDataExported" xml:space="preserve">
     <value>Eksporterede personoplysninger</value>
+  </data>
+  <data name="AuditVerbNotificationSent" xml:space="preserve">
+    <value>Sendte en notifikation til</value>
   </data>
   <data name="AuditVerbFeatureGranted" xml:space="preserve">
     <value>Gav en funktion til</value>

@@ -99,6 +99,7 @@ public sealed class WorkbenchUserManagementController(WorkbenchScenarioState sce
     public Task<UserClaimsDto> GetClaims(Guid userId, CancellationToken cancellationToken)
         => Load("claims", () => new UserClaimsDto
         {
+            Groups = [.. ManagementSamples.Roles().Where(role => role.Members.Any(index => WorkbenchClaims.UserIdOf(index) == userId)).Select(role => role.Role)],
             Claims = [.. ClaimsOf(userId)],
             GroupClaims = [.. ManagementSamples.Roles().Where(role => role.Members.Any(index => WorkbenchClaims.UserIdOf(index) == userId))
                                                     .SelectMany(role => ManagementSamples.ImpliedBy(role.Role.Name!, settings).Concat(role.Claims)
