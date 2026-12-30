@@ -219,7 +219,8 @@ $material-spring-slow-effects: linear(0, 0.02 2.5%, 0.08 5.5%, 0.458 18.3%, 0.62
     --bit-shp-radius-surface: 0.75rem;
     --bit-shp-radius-popup: 1rem;
     --bit-shp-radius-dialog: 1.75rem;
-    --bit-shp-radius-button: var(--bit-shp-radius-full);
+    // The full corner as more than half of any button's height, so a press morphs to 8dp instead of jumping.
+    --bit-shp-radius-button: 1.75rem;
     --bit-shp-radius-chip: 0.5rem;
     --bit-shp-radius-selection: 0.125rem;
     --bit-shp-radius-tab-indicator: 0.1875rem;

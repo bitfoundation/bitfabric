@@ -432,6 +432,15 @@ public class AccountUITests : AppViewPageTest
 
         var picked = await WorkbenchTestReviewer.WaitFor(PrimaryColor, primary => primary != original);
 
+        // The first swatch still shows the color it gives back.
+        Assert.AreEqual("the app's own", await swatches.First.EvaluateAsync<string>("""
+            swatch => {
+                const shown = getComputedStyle(swatch).getPropertyValue('--bit-acs-ntr').trim();
+                const own = getComputedStyle(document.documentElement).getPropertyValue('--app-brand-color').trim();
+                return shown === own ? "the app's own" : `${shown} instead of ${own}`;
+            }
+            """));
+
         await ReloadTheViewOnceSaved("\"accent\":\"#");
 
         await WorkbenchTestReviewer.WaitFor(PrimaryColor, primary => primary == picked);

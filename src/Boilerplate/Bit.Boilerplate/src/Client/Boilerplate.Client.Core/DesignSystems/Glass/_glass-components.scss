@@ -44,7 +44,6 @@
     --bit-ActionButton-hover-background: #{glass(fill-4)};
     --bit-ActionButton-active-color: #{glass(tint)};
     --bit-ActionButton-active-background: #{glass(fill-3)};
-    --bit-ActionButton-radius: 9999px;
     --bit-ActionButton-font-size: #{glass-pt(17)};
 
     // A toggle button is bordered while off and tinted (the tint at 22% under the tint) while on, in each variant.
@@ -101,7 +100,6 @@
     --bit-ButtonGroup-text-hover-background: #{glass(fill-4)};
     --bit-ButtonGroup-text-hover-color: #{glass(tint)};
     --bit-ButtonGroup-text-active-background: #{glass(fill-3)};
-    --bit-ButtonGroup-radius: 9999px;
     --bit-ButtonGroup-font-size: #{glass-pt(17)};
     --bit-ButtonGroup-font-weight: 500;
     // A group that toggles is a segmented control (.glass-group).
@@ -628,6 +626,7 @@
     --bit-Progress-label-color: #{glass(label)};
     --bit-Progress-label-font-weight: 400;
     --bit-Progress-percent-color: #{glass(label-2)};
+    --bit-Progress-percent-font-size: 0.75rem;
     --bit-Progress-description-color: #{glass(label-2)};
     --bit-Progress-description-font-size: #{glass-pt(13)};
 
@@ -917,7 +916,7 @@
     --bit-PhoneInput-separator-color: #{glass(separator)};
     --bit-PhoneInput-dropdown-color: #{glass(label)};
     --bit-PhoneInput-dropdown-hover-background: #{glass(fill-4)};
-    --bit-PhoneInput-button-color: #{glass(label-3)};
+    --bit-PhoneInput-button-color: #{glass(label-2)};
     --bit-PhoneInput-button-hover-background: transparent;
     --bit-PhoneInput-flag-radius: 0.1875rem;
     --bit-PhoneInput-callout-background: transparent;
@@ -1031,7 +1030,6 @@
     --bit-FileUpload-drop-reject-background: color-mix(in srgb, #{glass(red)} 12%, #{glass(bg-2)});
     --bit-FileUpload-drop-reject-border-color: #{glass(red)};
     --bit-FileUpload-drop-reject-color: #{glass(red-text)};
-    --bit-FileUpload-label-radius: 9999px;
     --bit-FileUpload-label-font-size: #{glass-pt(17)};
     --bit-FileUpload-label-font-weight: 500;
     --bit-FileUpload-label-min-height: 2.125rem;
@@ -1114,7 +1112,6 @@
     --bit-ColorPicker-required-color: #{glass(red-text)};
     --bit-ColorPicker-focus-color: var(--bit-clr-pri-focus);
     --bit-ColorPicker-button-color: #{glass(tint)};
-    --bit-ColorPicker-button-radius: 9999px;
     --bit-ColorPicker-button-hover-background: #{glass(fill-4)};
     --bit-ColorPicker-button-active-background: #{glass(fill-3)};
 
@@ -1266,7 +1263,7 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
     .glass-group-selected {
         padding-block: 0;
         border: 0.125rem solid transparent;
-        border-radius: 9999px;
+        border-radius: #{$bit-shape-radius-button};
         background-clip: padding-box;
     }
 
@@ -1498,7 +1495,7 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
             margin: 0;
             min-width: max-content;
             min-height: 3rem;
-            border-radius: 9999px;
+            border-radius: #{$bit-shape-radius-button};
             font-weight: 600;
         }
     }
@@ -1546,7 +1543,7 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
         margin: 0;
         max-width: 100%;
         max-height: none;
-        border-radius: 2.375rem 2.375rem 0 0;
+        border-radius: var(--glass-radius-sheet) var(--glass-radius-sheet) 0 0;
     }
 
     // The call's button is one of the composer's, whose icons are in the tint.

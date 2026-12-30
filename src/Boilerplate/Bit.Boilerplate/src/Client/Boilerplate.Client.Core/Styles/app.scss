@@ -43,6 +43,12 @@
 // still need a hand edit. Keep in sync with:
 // src/Client/Boilerplate.Client.Maui/wwwroot/index.html, src/Client/Boilerplate.Client.Web/wwwroot/index.html,
 // src/Client/Boilerplate.Client.Web/wwwroot/manifest.json.
+
+// The color the first dot of the accent color switcher gives back (See AppAccentColorSwitcher). A picked accent sets the primary
+// color on the body, so the root keeps the app's own.
+:root:where([data-design-system="basic"]) {
+    --app-brand-color: #{$bit-color-primary};
+}
 //#endif
 
 * {

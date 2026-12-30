@@ -202,6 +202,31 @@ public class ThemePageUITests : ShowcaseUITest
     }
 
     //#if (IsInsideProjectTemplate == true)
+    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
+    public async Task ACornerSetting_Should_ReachEachPartItIsFor(WorkbenchSurface surface)
+    {
+        foreach (var design in AppDesignSystems.All.Select(designSystem => designSystem.Key))
+        {
+            foreach (var (section, token, components) in new[]
+            {
+                ("buttons", "button", (string[])["BitActionButton", $"BitButton · {BitVariant.Fill}", "BitButtonGroup", "BitToggleButton"]),
+                ("inputs", "control", ["BitDropdown", "BitOtpInput", "BitTagsInput", "BitTextField"]),
+                ("surfaces", "surface", ["BitCard"])
+            })
+            {
+                await OpenPreview(PageKey, $"?sw-section={section}&design={design}&theme=light");
+                await Page.AddStyleTagAsync(new() { Content = $":root[bit-theme] {{ --bit-shp-radius-{token}: 3px; }} * {{ transition: none !important; }}" });
+
+                foreach (var component in components)
+                {
+                    var corners = await Page.Locator(".component").Filter(new() { Has = Page.GetByRole(AriaRole.Heading, new() { Name = component, Level = 3, Exact = true }) })
+                                            .EvaluateAsync<string[]>("component => [...component.querySelectorAll('.state *')].map(part => getComputedStyle(part).borderTopLeftRadius)");
+                    Assert.Contains("3px", corners, $"In {design}, {component} keeps its corners whatever --bit-shp-radius-{token} says.");
+                }
+            }
+        }
+    }
+
     [TestMethod]
     public async Task TheDesignSystemsTab_Should_FitAndWriteTheirNamesInLatinDigitsInPersian()
     {

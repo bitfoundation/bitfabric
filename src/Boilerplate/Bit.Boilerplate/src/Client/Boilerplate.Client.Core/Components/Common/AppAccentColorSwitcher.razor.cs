@@ -27,11 +27,11 @@ public partial class AppAccentColorSwitcher
         appConfig;
 
     /// <summary>The first color clears the picked one, so it shows the color the app has then.</summary>
-    private string? FirstSwatchStyle =>
+    private string FirstSwatchStyle =>
         //#if (multitenant == true)
         TenantProfile?.AccentColor is { } tenantColor ? $"--bit-acs-ntr:{tenantColor}" :
         //#endif
-        null;
+        "--bit-acs-ntr:var(--app-brand-color)";
 
     /// <summary>The library's own names are English.</summary>
     private string? ColorName(BitAccentColorItem color) => color.Name switch
