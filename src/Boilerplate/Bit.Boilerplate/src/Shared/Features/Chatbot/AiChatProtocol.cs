@@ -91,9 +91,9 @@ public static class AiChatProtocol
         /// A call the panel shows as a line saying what the assistant did. An answer that makes two or more of them shows
         /// them as its steps instead (See <c>AppChatbot.AnswerSteps</c>).
         /// </summary>
-        public static bool IsStep(string toolName) => Hidden.Contains(toolName) is false && Cards.Contains(toolName) is false;
+        public static bool IsStep(string toolName) => TitleKey(toolName) is not null && Hidden.Contains(toolName) is false && Cards.Contains(toolName) is false;
 
-        /// <summary>The AppStrings key of what a call is shown as, a line or a step; null leaves the tool's own name.</summary>
+        /// <summary>The AppStrings key of what a call is shown as, a line or a step; null for a call the user doesn't see.</summary>
         public static string? TitleKey(string toolName) => toolName switch
         {
             NavigateToPage => nameof(AppStrings.AiChatToolNavigation),

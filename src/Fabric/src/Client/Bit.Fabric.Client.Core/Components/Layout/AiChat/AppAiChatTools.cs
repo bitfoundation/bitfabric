@@ -14,12 +14,12 @@ internal static class AppAiChatTools
     /// Once answered, an approval is a line too: its card would show the note the model got.
     /// </summary>
     public static BitAiToolCallDisplay Display(BitAiToolCallPart call) =>
-        AiChatProtocol.Tools.Hidden.Contains(call.ToolName) ? BitAiToolCallDisplay.Hidden :
         call is { ToolName: AiChatProtocol.Tools.ClearAppFiles, Status: not BitAiToolCallStatus.AwaitingApproval } ? BitAiToolCallDisplay.Status :
         AiChatProtocol.Tools.Cards.Contains(call.ToolName) ? BitAiToolCallDisplay.Card :
-        BitAiToolCallDisplay.Status;
+        AiChatProtocol.Tools.IsStep(call.ToolName) ? BitAiToolCallDisplay.Status :
+        BitAiToolCallDisplay.Hidden;
 
-    /// <summary>The title, icon and risk a call is shown with. Null leaves the tool's own name, for a tool added without a line here.</summary>
+    /// <summary>The title, icon and risk a call is shown with. Null for a call the user doesn't see.</summary>
     public static BitAiToolDefinition? Describe(string toolName, IStringLocalizer<AppStrings> localizer)
     {
         // The title is the one the server gives the call as a step, too (See AppChatbot.AnswerSteps)
