@@ -312,8 +312,8 @@ public partial class AppChatbot
     [Description("This tool searches for and recommends products based on a detailed description of the user's needs and preferences and returns recommended products. Show the ones worth recommending with the ShowProducts tool.")]
     [McpServerTool(Name = nameof(GetProductRecommendations), Title = "Recommend products", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
     private async Task<object?> GetProductRecommendations(
-        [Required, Description("Concise summary of user requirements")] string userNeeds,
-        [Description("The kind of product, such as a category's name (Optional)")] string? category,
+        [Required, Description("Concise summary of user requirements, always written in English. When the user writes in another language, add the same in that language after it")] string userNeeds,
+        [Description("The kind of product, such as a category's name, in English (Optional)")] string? category,
         [Description("Price below this value (Optional)")] decimal? maxPrice,
         [Description("Price above this value (Optional)")] decimal? minPrice)
     {

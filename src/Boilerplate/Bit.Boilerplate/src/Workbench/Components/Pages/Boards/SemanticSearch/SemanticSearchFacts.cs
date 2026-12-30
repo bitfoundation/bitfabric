@@ -34,7 +34,6 @@ public static class SemanticSearchFacts
     public const string ProductFile = ApiFolder + "/Features/Products/Product.cs";
     public const string ConfigurationFile = ApiFolder + "/Features/Products/ProductConfiguration.cs";
     public const string ControllerFile = ApiFolder + "/Features/Products/ProductController.cs";
-    public const string StoreControllerFile = ApiFolder + "/Features/Products/ProductViewController.cs";
     public const string ChatbotToolsFile = ApiFolder + "/Infrastructure/SignalR/AppChatbot.Tools.cs";
     public const string DbContextFile = ApiFolder + "/Infrastructure/Data/AppDbContext.cs";
     public const string ProgramServicesFile = ApiFolder + "/Program.Services.cs";
@@ -224,7 +223,14 @@ public static class SemanticSearchFacts
         public async Task<IQueryable<Product>> SearchProducts(string searchQuery, CancellationToken cancellationToken)
         {
             if (AppDbContext.IsEmbeddingEnabled is false && env.IsDevelopment())
-                return dbContext.Products.Where(p => p.SearchText.Contains(searchQuery.ToSearchText())).OrderBy(p => p.ShortId);
+            {
+                // The assistant searches with a whole sentence. A long word says more than a short one, such as "for".
+                string[] words = [.. Regex.Matches(searchQuery.ToSearchText(), @"\w+").Select(word => word.Value).Distinct()];
+
+                return dbContext.Products
+                    .Where(p => words.Any(word => (p.SearchText + " " + p.Category!.SearchText).Contains(word)))
+                    .OrderByDescending(p => words.Where(word => (p.SearchText + " " + p.Category!.SearchText).Contains(word)).Sum(word => word.Length)).ThenBy(p => p.ShortId);
+            }
 
             if (AppDbContext.IsEmbeddingEnabled is false)
                 throw new InvalidOperationException($"Searching products needs {nameof(AppDbContext)}.{nameof(AppDbContext.IsEmbeddingEnabled)} set to true, and a migration for the column it adds. (See specs/search.md)");
@@ -319,7 +325,14 @@ public static class SemanticSearchFacts
         public async Task<IQueryable<Product>> SearchProducts(string searchQuery, CancellationToken cancellationToken)
         {
             if (AppDbContext.IsEmbeddingEnabled is false && env.IsDevelopment())
-                return dbContext.Products.Where(p => p.SearchText.Contains(searchQuery.ToSearchText())).OrderBy(p => p.ShortId);
+            {
+                // The assistant searches with a whole sentence. A long word says more than a short one, such as "for".
+                string[] words = [.. Regex.Matches(searchQuery.ToSearchText(), @"\w+").Select(word => word.Value).Distinct()];
+
+                return dbContext.Products
+                    .Where(p => words.Any(word => (p.SearchText + " " + p.Category!.SearchText).Contains(word)))
+                    .OrderByDescending(p => words.Where(word => (p.SearchText + " " + p.Category!.SearchText).Contains(word)).Sum(word => word.Length)).ThenBy(p => p.ShortId);
+            }
 
             if (AppDbContext.IsEmbeddingEnabled is false)
                 throw new InvalidOperationException($"Searching products needs {nameof(AppDbContext)}.{nameof(AppDbContext.IsEmbeddingEnabled)} set to true, and a migration for the column it adds. (See specs/search.md)");
@@ -497,7 +510,11 @@ public static class SemanticSearchFacts
     ];
 
     public const string SaveProductStep = "Save products through code that calls `Embed` before `SaveChanges`, as nothing in a Sales project writes products yet.";
-    public const string SearchProductStep = "Search for one of them in the store's search box, in other words than its name.";
+    //#if (signalR == true)
+    public const string SearchProductStep = "Ask the AI chat panel for one of them, in other words than its name.";
+    //#else
+    public const string SearchProductStep = "Search for one of them, in other words than its name, from the code you call `SearchProducts` from.";
+    //#endif
     public const string SeededFix = "To give the seeded products vectors, write a one-off pass that loads each product, calls `Embed` and saves.";
     //#if (IsInsideProjectTemplate == true)
     */
@@ -518,26 +535,26 @@ public static class SemanticSearchFacts
             }
             """, [4, 5])),
         //#endif
-        //#if (module == "Sales")
-        new GuideText("The store's search box calls `ProductViewController.Search`, which keeps the published products. The home page sends no `$orderby` with it, as the closest come first, and OData's own stable order is off for the same reason. Anyone can call it, so it's limited to 60 searches a minute for each address."),
-        new GuideCode(new(StoreControllerFile, """
-            [HttpGet, EnableQuery(PageSize = 100, EnsureStableOrdering = false), AppResponseCache(MaxAge = 60 * 5, UserAgnostic = true), EnableRateLimiting(RateLimitOptionsExtensions.PRODUCT_SEARCH)]
-            public async Task<IQueryable<ProductDto>> Search([FromQuery] string searchQuery, CancellationToken cancellationToken)
-            {
-                return (await productEmbeddingService.SearchProducts(searchQuery, cancellationToken)).Where(p => p.IsPublished).Project();
-            }
-            """, [1, 4])),
-        //#endif
         //#if (module == "Sales" && signalR == true)
-        new GuideText("The chatbot's `GetProductRecommendations` tool calls it too, narrows by price and keeps the ten closest; the chat needs its own model configured, `AI:OpenAI:ChatApiKey`. That is the RAG of the title, retrieval-augmented generation: what the search retrieves is what the model answers from."),
+        new GuideText("The home page's search box opens the AI chat panel, and the chatbot's `GetProductRecommendations` tool calls it, narrows by price and keeps the ten closest; the chat needs its own model configured, `AI:OpenAI:ChatApiKey`. That is the RAG of the title, retrieval-augmented generation: what the search retrieves is what the model answers from."),
         new GuideCode(new(ChatbotToolsFile, """
             var recommendedProducts = await (await productEmbeddingService.SearchProducts(searchQuery, context?.RequestAborted ?? default))
+                .Where(p => p.IsPublished)
                 .WhereIf(maxPrice.HasValue, p => p.Price <= maxPrice!.Value)
                 .WhereIf(minPrice.HasValue, p => p.Price >= minPrice!.Value)
                 .Take(10)
                 .Project()
                 // ...
-            """, [1, 2, 3, 4])),
+            """, [1, 2, 3, 4, 5])),
+        //#endif
+        //#if (module == "Sales" && signalR != true)
+        //#if (IsInsideProjectTemplate == true)
+        /*
+        //#endif
+        new GuideText("Nothing in this project calls it yet: the AI chat's product recommendations, its caller in a Sales project, come with SignalR. It's there for your own search."),
+        //#if (IsInsideProjectTemplate == true)
+        */
+        //#endif
         //#endif
     ];
 
@@ -556,9 +573,6 @@ public static class SemanticSearchFacts
         //#endif
         //#if (module == "Admin")
         new(ControllerFile),
-        //#endif
-        //#if (module == "Sales")
-        new(StoreControllerFile),
         //#endif
         //#if (module == "Sales" && signalR == true)
         new(ChatbotToolsFile),

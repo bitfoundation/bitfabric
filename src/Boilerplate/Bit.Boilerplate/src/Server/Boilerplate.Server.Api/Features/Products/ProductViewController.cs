@@ -9,10 +9,6 @@ namespace Boilerplate.Server.Api.Features.Products;
 [ApiController, Route("api/v{v:apiVersion}/[controller]/[action]")]
 public partial class ProductViewController : AppControllerBase, IProductViewController
 {
-    //#if (database == "PostgreSQL" || database == "SqlServer")
-    [AutoInject] private ProductEmbeddingService productEmbeddingService = default!;
-
-    //#endif
     [AllowAnonymous]
     [HttpGet, EnableQuery(PageSize = 100), AppResponseCache(MaxAge = 60 * 5, UserAgnostic = true)]
     public IQueryable<ProductDto> Get()
@@ -20,19 +16,6 @@ public partial class ProductViewController : AppControllerBase, IProductViewCont
         return PublishedProducts.Project();
     }
 
-    //#if (database == "PostgreSQL" || database == "SqlServer")
-    /// <summary>
-    /// The published products closest in meaning to <paramref name="searchQuery"/>, closest first, as <c>ProductController.SearchProducts</c>
-    /// finds them for the admin panel. Limited, since anyone can call it and each call asks the embedding model.
-    /// </summary>
-    [AllowAnonymous]
-    [HttpGet, EnableQuery(PageSize = 100, EnsureStableOrdering = false), AppResponseCache(MaxAge = 60 * 5, UserAgnostic = true), EnableRateLimiting(RateLimitOptionsExtensions.PRODUCT_SEARCH)]
-    public async Task<IQueryable<ProductDto>> Search([FromQuery] string searchQuery, CancellationToken cancellationToken)
-    {
-        return (await productEmbeddingService.SearchProducts(searchQuery, cancellationToken)).Where(p => p.IsPublished).Project();
-    }
-
-    //#endif
     [AllowAnonymous]
     [HttpGet("{id}")]
     [AppResponseCache(SharedMaxAge = 3600 * 24 * 7, MaxAge = 60 * 5, UserAgnostic = true, CacheTagTemplate = ProductDto.CacheTagTemplate)]

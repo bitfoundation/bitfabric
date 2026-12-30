@@ -1,4 +1,3 @@
-//+:cnd:noEmit
 using Boilerplate.Shared.Features.Categories;
 
 namespace Boilerplate.Shared.Features.Products;
@@ -9,12 +8,6 @@ public interface IProductViewController : IAppController
     [HttpGet]
     Task<List<ProductDto>> Get(CancellationToken cancellationToken) => default!;
 
-    //#if (database == "PostgreSQL" || database == "SqlServer")
-    /// <summary>The products closest in meaning, closest first.</summary>
-    [HttpGet("{?searchQuery}")]
-    Task<List<ProductDto>> Search(string searchQuery, CancellationToken cancellationToken) => default!;
-
-    //#endif
     [HttpGet("{id}")]
     Task<ProductDto> Get(int id, CancellationToken cancellationToken);
 

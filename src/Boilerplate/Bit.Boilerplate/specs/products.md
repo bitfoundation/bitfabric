@@ -52,14 +52,12 @@ The product catalog: categories and the products in them. A project has one of t
 - **The store shows published products only**: its lists, a product's page, the categories' counts and `products.xml`.
 - **The store's home page** (`/pages/home`) opens with what the store sells: its title, a search box and Shop now beside five products, the featured ones first and the newest in the places left. Then come the store's promises (delivery, returns and support), the categories that hold products, each with a picture of one of them, and every product as a card, twelve more as the shopper scrolls. A card shows the product's picture, name, rating and price, with the price before and the discount when it has one, and opens its page.
   - The products are sorted newest first, by lowest or highest price, or by best rated, with those nobody rated last.
-  - Acceptance: a category shows only its products and how many it holds. A search from the top of the page is for the whole store, and Clear search brings back the rest. When the products fail to load, the page says so and offers Try again; an empty catalog says "No products to show right now." instead, and a search that finds nothing says so.
+  - Acceptance: a category shows only its products and how many it holds. A search by words shows the products whose name or category holds them, in the whole store, and Clear search brings back the rest. When the products fail to load, the page says so and offers Try again; an empty catalog says "No products to show right now." instead, and a search that finds nothing says so.
   - The category, the search and the order are in the address, `/?category=<category id>&q=<text>&sort=<order>`, so a link opens the store at them, prerendered and scrolled to the products; a product's page links to its category this way. A category and a search are each a step for Back, which leaves the shopper where they were, and an order isn't. An old link to a category the store no longer has shows every product. The cache keeps a page for each address.
-<!--#if (database == "PostgreSQL" || database == "SqlServer")-->
-  - The search box finds products by meaning (`search.md`), as the admin panel's Products page does, the closest first instead of in the chosen order. Anyone can search, so one address makes 60 searches a minute at most.
-<!--#else-->
-  - The search box finds the products whose name or category holds the words.
+<!--#if ((database == "PostgreSQL" || database == "SqlServer") && signalR == true)-->
+  - The search box opens the AI chat with what was typed, since the assistant finds products by what they are for. Where the visitor may not use the chat, it searches by words.
 <!--#endif-->
-  - The search box, the categories and Shop now work while the app is still starting.
+  - The categories and Shop now work while the app is still starting.
 <!--#if (signalR == true)-->
   - Ask Ava, by the assistant's name (`ai-chat.md`), beside the search box and under a search that finds nothing, opens the AI chat and asks it what the box holds; with nothing in the box it only opens the chat, on its suggestions, and nothing is asked in the shopper's name.
 <!--#endif-->

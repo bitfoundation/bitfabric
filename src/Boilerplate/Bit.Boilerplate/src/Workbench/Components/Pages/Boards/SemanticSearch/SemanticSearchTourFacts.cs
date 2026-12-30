@@ -108,7 +108,7 @@ public static class SemanticSearchTourFacts
             new GuideText("Mind what the flag does when it's `false`. `SearchProducts` falls back to a plain name match only in Development:"),
             new GuideTable(["`IsEmbeddingEnabled`", "Environment", "SearchProducts", "Embed"],
             [
-                ["`false`, as shipped", "Development", "a name match: `Like '%query%'`", "returns at once: no call, no vector"],
+                ["`false`, as shipped", "Development", "a match of names and categories, by words", "returns at once: no call, no vector"],
                 ["`false`", "Staging or Production", "fails at once, and the log names the setting", "returns at once: no call, no vector"],
                 ["`true`", "any", "the query's vector against every product's", "asks the generator and sets the vector"]
             ]),
@@ -156,7 +156,7 @@ public static class SemanticSearchTourFacts
                 SemanticSearchFacts.DistanceFunction,
                 "The threshold is one number for every model, while each model spreads its distances differently: after changing models, try a few real searches and tune `DISTANCE_THRESHOLD`.",
                 "It returns an `IQueryable`: the caller adds its filters and paging, and all of it runs as one query.",
-                "In Development with the flag off, it's `p.SearchText.Contains(searchQuery.ToSearchText())`: products whose name contains the words."),
+                "In Development with the flag off, it matches the words with each product's name and category, and the products that hold most of them come first."),
             .. SemanticSearchFacts.SearchCallers
         ],
         new("orderby", "You add .OrderBy(p => p.Name) to what SearchProducts returns. What do users lose?",

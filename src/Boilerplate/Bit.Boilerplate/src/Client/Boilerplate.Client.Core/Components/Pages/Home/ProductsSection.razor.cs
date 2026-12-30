@@ -17,11 +17,7 @@ public partial class ProductsSection
 
     [AutoInject] private IProductViewController productViewController = default!;
 
-    //#if (database == "PostgreSQL" || database == "SqlServer")
-    /// <summary>What the products are searched for, by meaning.</summary>
-    //#else
     /// <summary>What the products are searched for: words of their name or of their category's.</summary>
-    //#endif
     [Parameter] public string? SearchText { get; set; }
 
     [Parameter] public EventCallback<string?> SearchTextChanged { get; set; }
@@ -43,19 +39,6 @@ public partial class ProductsSection
     private string? lastSearchText;
 
     private CategoryDto? SelectedCategory => categories?.FirstOrDefault(c => c.Id == CategoryId);
-
-    //#if (database == "PostgreSQL" || database == "SqlServer")
-    /// <summary>The results of a search come closest first, whatever the order.</summary>
-    private bool CanSort => string.IsNullOrEmpty(SearchText);
-    //#else
-    //#if (IsInsideProjectTemplate == true)
-    /*
-    //#endif
-    private static bool CanSort => true;
-    //#if (IsInsideProjectTemplate == true)
-    */
-    //#endif
-    //#endif
 
     /// <summary>A category's name waits for the categories, rather than reading "All products" over its products until they come.</summary>
     private string? Title => string.IsNullOrEmpty(SearchText) is false
@@ -191,18 +174,8 @@ public partial class ProductsSection
 
         if (string.IsNullOrWhiteSpace(SearchText) is false)
         {
-            //#if (database == "PostgreSQL" || database == "SqlServer")
-            return await productViewController.WithQuery(query).Search(SearchText.Trim(), request.CancellationToken);
-            //#else
-            //#if (IsInsideProjectTemplate == true)
-            /*
-            //#endif
             var text = SearchText.Trim().ToSearchText().Replace("'", "''");
             query.AndFilter = $"contains({nameof(ProductDto.SearchText)},'{text}') or contains({nameof(ProductDto.CategorySearchText)},'{text}')";
-            //#if (IsInsideProjectTemplate == true)
-            */
-            //#endif
-            //#endif
         }
 
         return await productViewController.WithQuery(query).Get(request.CancellationToken);

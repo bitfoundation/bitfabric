@@ -88,15 +88,27 @@ public partial class StoreHome
         //#endif
     }
 
-    private void Search(string? text)
+    private async Task Search(string? text)
     {
         var search = string.IsNullOrWhiteSpace(text) ? null : text.Trim();
 
+        //#if ((database == "PostgreSQL" || database == "SqlServer") && signalR == true)
+        // The assistant finds products by what they are for, not only by the words they are described with.
+        if (search is not null && canAskAssistant)
+        {
+            // The box has to render the typed text first: on WebAssembly it would otherwise see no change, and keep showing it.
+            await Task.Yield();
+            searchText = null;
+            PubSubService.Publish(ClientAppMessages.SEARCH_PRODUCTS, search);
+            return;
+        }
+
+        //#endif
         // A search from the top of the page is for the whole store; the categories narrow its results down after.
         ShowInAddress(search is null ? CategoryId : null, search, Sort);
     }
 
-    private void ClearSearch() => Search(null);
+    private Task ClearSearch() => Search(null);
 
     /// <summary>A category or a search is a step of its own for Back; another order takes the place of the current one.</summary>
     private void ShowInAddress(Guid? categoryId, string? search, ProductsSort sort)

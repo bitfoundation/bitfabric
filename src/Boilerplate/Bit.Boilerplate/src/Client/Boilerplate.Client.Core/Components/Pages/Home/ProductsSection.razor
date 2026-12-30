@@ -47,17 +47,14 @@
                 @Localizer[nameof(AppStrings.StoreClearSearch)]
             </BitButton>
         }
-        @if (CanSort)
-        {
-            <BitDropdown Value="Sort"
-                         TItem="BitDropdownItem<ProductsSort>"
-                         TValue="ProductsSort"
-                         Items="sorts"
-                         FitWidth
-                         Class="sort"
-                         AriaLabel="@Localizer[nameof(AppStrings.StoreProductsOrder)]"
-                         ValueChanged="WrapHandled((ProductsSort sort) => SortChanged.InvokeAsync(sort))" />
-        }
+        <BitDropdown Value="Sort"
+                     TItem="BitDropdownItem<ProductsSort>"
+                     TValue="ProductsSort"
+                     Items="sorts"
+                     FitWidth
+                     Class="sort"
+                     AriaLabel="@Localizer[nameof(AppStrings.StoreProductsOrder)]"
+                     ValueChanged="WrapHandled((ProductsSort sort) => SortChanged.InvokeAsync(sort))" />
     </div>
 
     <BitInfiniteScrolling @ref="productsList"

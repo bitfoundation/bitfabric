@@ -9,16 +9,13 @@
             <BitText Typography="BitTypography.Body1" Color="BitColor.SecondaryForeground" Class="hero-message">
                 @Localizer[nameof(AppStrings.StoreHeroMessage)]
             </BitText>
-            @* The browser sends the form while the app hasn't started yet. *@
-            <form class="hero-search" @onsubmit:preventDefault @onsubmit="() => { }">
-                <BitSearchBox @bind-Value="searchText"
-                              ShowSearchButton
-                              Name="@HomePage.SearchQueryKey"
-                              AriaLabel="@Localizer[nameof(AppStrings.SearchProducts)]"
-                              Placeholder="@Localizer[nameof(AppStrings.SearchProducts)]"
-                              OnSearch="WrapHandled((string text) => Search(text))"
-                              OnClear="WrapHandled(ClearSearch)" />
-            </form>
+            <BitSearchBox @bind-Value="searchText"
+                          ShowSearchButton
+                          Class="hero-search"
+                          AriaLabel="@Localizer[nameof(AppStrings.SearchProducts)]"
+                          Placeholder="@Localizer[nameof(AppStrings.SearchProducts)]"
+                          OnSearch="WrapHandled((string text) => Search(text))"
+                          OnClear="WrapHandled(ClearSearch)" />
             <BitStack Horizontal Wrap FitHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem">
                 <BitButton Href="@($"{NavigationManager.Uri.Split('#')[0]}#{ProductsSection.ElementId}")">
                     @Localizer[nameof(AppStrings.StoreShopNow)]

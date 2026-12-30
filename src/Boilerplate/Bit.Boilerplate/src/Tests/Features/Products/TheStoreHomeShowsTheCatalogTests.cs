@@ -106,8 +106,20 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
 
         // ---- A search from the top of the page finds the product in the whole store ----
         var searchBox = Page.GetByRole(AriaRole.Searchbox, new() { Name = AppStrings.SearchProducts, Exact = true });
+        //#if ((database == "PostgreSQL" || database == "SqlServer") && signalR == true)
+        // The box asks the assistant (See AiChatProductCardsTests), so this search comes from an address.
+        await Page.GotoAsync(new Uri(server.WebAppAddress, $"{PageUrls.Home}?{HomePage.SearchQueryKey}={Uri.EscapeDataString(searchedFor.Name)}").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+        //#else
+        //#if (IsInsideProjectTemplate == true)
+        /*
+        //#endif
         await searchBox.FillAsync(searchedFor.Name);
         await searchBox.PressAsync("Enter");
+        //#if (IsInsideProjectTemplate == true)
+        */
+        //#endif
+        //#endif
 
         var results = Page.GetByRole(AriaRole.Region, new() { Name = string.Format(AppStrings.StoreSearchResults, searchedFor.Name), Exact = true });
         await Expect(ProductNames(results).Filter(new() { HasText = searchedFor.Name })).ToHaveCountAsync(1);
@@ -147,7 +159,7 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
         await Expect(ProductNames(allProducts)).ToHaveTextAsync(firstPage);
     }
 
-    /// <summary>On a slow connection the store is there to read well before the app starts: its search box, categories and Shop now work already.</summary>
+    /// <summary>On a slow connection the store is there to read well before the app starts: its categories and Shop now work already.</summary>
     [TestMethod]
     public async Task TheStoreHome_Should_WorkBeforeTheAppStarts()
     {
@@ -161,15 +173,11 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
             configuration["ResponseCaching:EnableOutputCaching"] = "true";
         }).Start(cancellationToken);
 
-        (Guid Id, string Name) category;
-        string searchedFor;
+        Category category;
 
         await using (var scope = server.ApiApp.Services.CreateAsyncScope())
         {
-            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            var last = await StoreCategories(dbContext).OrderByDescending(c => c.Name).FirstAsync(cancellationToken);
-            category = (last.Id, last.Name!);
-            searchedFor = await StoreProducts(dbContext).OrderByDescending(p => p.Name).Select(p => p.Name!).FirstAsync(cancellationToken);
+            category = await StoreCategories(scope.ServiceProvider.GetRequiredService<AppDbContext>()).OrderByDescending(c => c.Name).FirstAsync(cancellationToken);
         }
 
         await Page.RouteAsync(new Regex(@"/_framework/.*blazor\.web.*\.js"), route => route.AbortAsync());
@@ -179,12 +187,6 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
         await Page.GetByRole(AriaRole.Link, new() { Name = category.Name, Exact = true }).First.ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex($"[?&]{HomePage.CategoryQueryKey}={category.Id}(&|$)", RegexOptions.IgnoreCase));
         await Expect(Page.GetByRole(AriaRole.Region, new() { Name = category.Name, Exact = true }).GetByRole(AriaRole.Article).First).ToBeVisibleAsync();
-
-        await Page.GotoAsync(home);
-        var searchBox = Page.GetByRole(AriaRole.Searchbox, new() { Name = AppStrings.SearchProducts, Exact = true });
-        await searchBox.FillAsync(searchedFor);
-        await searchBox.PressAsync("Enter");
-        await Expect(Page.GetByRole(AriaRole.Region, new() { Name = string.Format(AppStrings.StoreSearchResults, searchedFor), Exact = true }).GetByRole(AriaRole.Article).First).ToBeVisibleAsync();
 
         await Page.GotoAsync(home);
         await Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.StoreShopNow, Exact = true }).ClickAsync();

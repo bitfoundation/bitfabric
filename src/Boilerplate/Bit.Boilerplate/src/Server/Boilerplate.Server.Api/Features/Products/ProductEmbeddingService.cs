@@ -1,4 +1,5 @@
 //+:cnd:noEmit
+using System.Text.RegularExpressions;
 //#if (database == "PostgreSQL")
 using Pgvector.EntityFrameworkCore;
 //#endif
@@ -24,7 +25,14 @@ public partial class ProductEmbeddingService
     public async Task<IQueryable<Product>> SearchProducts(string searchQuery, CancellationToken cancellationToken)
     {
         if (AppDbContext.IsEmbeddingEnabled is false && env.IsDevelopment())
-            return dbContext.Products.Where(p => p.SearchText.Contains(searchQuery.ToSearchText())).OrderBy(p => p.ShortId);
+        {
+            // The assistant searches with a whole sentence. A long word says more than a short one, such as "for".
+            string[] words = [.. Regex.Matches(searchQuery.ToSearchText(), @"\w+").Select(word => word.Value).Distinct()];
+
+            return dbContext.Products
+                .Where(p => words.Any(word => (p.SearchText + " " + p.Category!.SearchText).Contains(word)))
+                .OrderByDescending(p => words.Where(word => (p.SearchText + " " + p.Category!.SearchText).Contains(word)).Sum(word => word.Length)).ThenBy(p => p.ShortId);
+        }
 
         if (AppDbContext.IsEmbeddingEnabled is false)
             throw new InvalidOperationException($"Searching products needs {nameof(AppDbContext)}.{nameof(AppDbContext.IsEmbeddingEnabled)} set to true, and a migration for the column it adds. (See specs/search.md)");

@@ -1,4 +1,3 @@
-//+:cnd:noEmit
 using Boilerplate.Shared.Features.Products;
 using Boilerplate.Shared.Features.Categories;
 using Boilerplate.Workbench.Components.Pages.AppPages.Catalog.Data;
@@ -22,14 +21,6 @@ public sealed class WorkbenchProductViewController(WorkbenchScenarioState scenar
         => Load(QueryOption("$orderby")?.StartsWith(nameof(ProductDto.IsFeatured), StringComparison.Ordinal) is true ? "featured" : QueryOption("$skip") is null or "0" ? "list" : "more",
                 () => Paged(products).Items.ToList(), () => [], cancellationToken);
 
-    //#if (database == "PostgreSQL" || database == "SqlServer")
-    public Task<List<ProductDto>> Search(string searchQuery, CancellationToken cancellationToken)
-        => Load(QueryOption("$skip") is null or "0" ? "list" : "more",
-                () => Paged(products.Where(product => product.Name?.Contains(searchQuery, StringComparison.CurrentCultureIgnoreCase) is true
-                                                      || product.CategoryName?.Contains(searchQuery, StringComparison.CurrentCultureIgnoreCase) is true)).Items.ToList(),
-                () => [], cancellationToken);
-
-    //#endif
     /// <summary>In Mixed the product itself always comes, as without it the page has no parts to mix.</summary>
     public Task<ProductDto> Get(int id, CancellationToken cancellationToken)
         => IsMixed ? Save(() => Find(id), cancellationToken) : Load("one", () => Find(id), () => Unrated(Find(id)), cancellationToken);
