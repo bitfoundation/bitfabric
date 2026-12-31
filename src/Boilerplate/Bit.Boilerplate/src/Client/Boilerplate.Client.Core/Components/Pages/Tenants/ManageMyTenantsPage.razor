@@ -87,6 +87,12 @@
                                              FontSize="1.75rem"
                                              Title="@Localizer[nameof(AppStrings.PendingInvitation)]" />
                                 }
+                                else if (IsClosed(tenant))
+                                {
+                                    <BitIcon IconName="@BitIconName.Lock"
+                                             Color="BitColor.Warning"
+                                             FontSize="1.75rem" />
+                                }
                                 else if (IsDisabledIn(tenant))
                                 {
                                     <BitIcon IconName="@BitIconName.Blocked"
@@ -106,7 +112,11 @@
                                     {
                                         <BitText Typography="BitTypography.Caption1" Color="BitColor.Error">@Localizer[nameof(AppStrings.UserDisabledInTenant), tenant.DisplayName!]</BitText>
                                     }
-                                    @if (string.IsNullOrWhiteSpace(tenant.Domain) is false)
+                                    @if (IsClosed(tenant))
+                                    {
+                                        <BitText Typography="BitTypography.Caption1" Color="BitColor.Warning">@ClosedMessage(tenant)</BitText>
+                                    }
+                                    else if (string.IsNullOrWhiteSpace(tenant.Domain) is false)
                                     {
                                         <BitText Typography="BitTypography.Caption1" Color="@(tenant.DomainVerifiedOn is null ? BitColor.Warning : BitColor.SecondaryForeground)">
                                             @(tenant.DomainVerifiedOn is null ? Localizer[nameof(AppStrings.TenantDomainNotVerified), tenant.Domain] : tenant.Domain)
@@ -119,13 +129,24 @@
                                     <BitTag Variant="BitVariant.Outline"
                                             Size="BitSize.Small"
                                             Style="flex-shrink:0"
-                                            Color="@(IsSelected(tenant) ? BitColor.Success : BitColor.Error)"
-                                            Text="@Localizer[IsSelected(tenant) ? nameof(AppStrings.CurrentTenant) : nameof(AppStrings.Inactive)]" />
+                                            Color="@(IsSelected(tenant) ? BitColor.Success : IsClosed(tenant) ? BitColor.Warning : BitColor.Error)"
+                                            Text="@Localizer[IsSelected(tenant) ? nameof(AppStrings.CurrentTenant) : IsClosed(tenant) ? nameof(AppStrings.TenantIsClosed) : nameof(AppStrings.Inactive)]" />
                                 }
                             </BitStack>
 
                             <BitStack Horizontal HorizontalAlign="BitAlignment.End" VerticalAlign="BitAlignment.Center" Gap="0.5rem" Wrap FitHeight>
-                                @if (IsSelected(tenant) is false && IsDisabledIn(tenant) is false)
+                                @if (IsClosed(tenant) && tenant.ClosingDays is not null)
+                                {
+                                    <BitButton Variant="BitVariant.Outline"
+                                               IconName="@BitIconName.Unlock"
+                                               Loading="openingTenantId == tenant.Id"
+                                               AriaLabel="@($"{Localizer[nameof(AppStrings.OpenTenantAgain)]}: {tenant.DisplayName}")"
+                                               OnClick="WrapHandled(() => OpenAgain(tenant))">
+                                        @Localizer[nameof(AppStrings.OpenTenantAgain)]
+                                    </BitButton>
+                                }
+
+                                @if (IsSelected(tenant) is false && IsDisabledIn(tenant) is false && IsClosed(tenant) is false)
                                 {
                                     <BitButton Variant="BitVariant.Outline"
                                                IconName="@(IsPendingInvitation(tenant) ? BitIconName.Accept : BitIconName.Switch)"

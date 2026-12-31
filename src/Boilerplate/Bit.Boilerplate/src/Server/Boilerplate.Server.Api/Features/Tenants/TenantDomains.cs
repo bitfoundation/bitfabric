@@ -114,11 +114,7 @@ public partial class TenantDomains
             return;
         }
 
-        var admins = await dbContext.Users
-            .Where(user => user.EmailConfirmed && user.DisabledOn == null
-                        && user.Roles.Any(ur => ur.TenantId == tenant.Id && ur.Role!.Name == AppRoles.TenantAdmin)
-                        && user.TenantMemberships.Any(tm => tm.TenantId == tenant.Id && tm.AcceptedOn != null && tm.DisabledOn == null))
-            .ToArrayAsync(cancellationToken);
+        var admins = await dbContext.AdminsOf(tenant.Id).Where(user => user.EmailConfirmed).ToArrayAsync(cancellationToken);
 
         foreach (var admin in admins)
         {

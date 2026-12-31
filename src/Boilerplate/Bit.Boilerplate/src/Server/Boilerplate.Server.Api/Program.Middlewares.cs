@@ -158,6 +158,11 @@ public static partial class Program
                                                                                      runner => runner.CheckDomains(CancellationToken.None),
                                                                                      Cron.Daily);
         scheduled.Add(Features.Tenants.TenantDomainsCheckJobRunner.RecurringJobId);
+
+        recurringJobManager.AddOrUpdate<Features.Tenants.ClosedTenantsJobRunner>(Features.Tenants.ClosedTenantsJobRunner.RecurringJobId,
+                                                                                runner => runner.RemindAndDelete(CancellationToken.None),
+                                                                                Cron.Daily);
+        scheduled.Add(Features.Tenants.ClosedTenantsJobRunner.RecurringJobId);
         //#endif
 
         //#if (notification == true)

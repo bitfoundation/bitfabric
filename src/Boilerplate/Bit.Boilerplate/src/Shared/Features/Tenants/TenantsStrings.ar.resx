@@ -148,6 +148,33 @@
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
     <value>هل أنت متأكد من أنك تريد إلغاء تنشيط {0}؟ سيتم تسجيل خروج جميع من فيها الآن، ولن يتمكن أحد من فتحها حتى تصبح نشطة مرة أخرى.</value>
   </data>
+  <data name="CloseTenant" xml:space="preserve">
+    <value>إغلاق الشركة</value>
+  </data>
+  <data name="CloseTenantMessage" xml:space="preserve">
+    <value>سيتم تسجيل خروج جميع من في {0} الآن، ولن يتمكن أحد من فتحها بعد ذلك. بعد {1} يومًا ستُحذف مع كل ما فيها. وحتى ذلك الحين يمكن لمسؤوليها إعادة فتحها. ويحتفظ كل شخص بحسابه الخاص.</value>
+  </data>
+  <data name="CloseTenantHint" xml:space="preserve">
+    <value>بعد إغلاقها لن يتمكن أحد من فتحها، وبعد {0} يومًا تُحذف مع كل ما فيها. وحتى ذلك الحين يمكن لأحد المسؤولين إعادة فتحها.</value>
+  </data>
+  <data name="YourTenantIsClosed" xml:space="preserve">
+    <value>شركتك مغلقة</value>
+  </data>
+  <data name="TypeTenantNameToClose" xml:space="preserve">
+    <value>اكتب {0} لإغلاقها.</value>
+  </data>
+  <data name="TenantIsClosed" xml:space="preserve">
+    <value>مغلقة</value>
+  </data>
+  <data name="TenantIsClosedMessage" xml:space="preserve">
+    <value>{0} مغلقة. ستُحذف مع كل ما فيها في {1}.</value>
+  </data>
+  <data name="OpenTenantAgain" xml:space="preserve">
+    <value>إعادة الفتح</value>
+  </data>
+  <data name="TenantIsOpenAgain" xml:space="preserve">
+    <value>{0} مفتوحة من جديد. على كل من فيها تسجيل الدخول مرة أخرى.</value>
+  </data>
   <data name="InviteUserToTenant" xml:space="preserve">
     <value>دعوة مستخدم إلى {0}</value>
   </data>

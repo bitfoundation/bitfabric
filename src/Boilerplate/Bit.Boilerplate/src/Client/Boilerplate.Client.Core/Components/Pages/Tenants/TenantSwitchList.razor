@@ -72,6 +72,14 @@
             </BitCard>
         }
 
+        @foreach (var tenant in closed)
+        {
+            <BitStack @key="tenant.Id" Horizontal FitHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem">
+                <BitIcon IconName="@BitIconName.Lock" Color="BitColor.Warning" />
+                <BitText BreakWord Typography="BitTypography.Body2" Class="tenant-name">@Localizer[nameof(AppStrings.TenantIsClosedMessage), GetDisplayName(tenant) ?? "", TimeZoneService.ToLocalTime(tenant.DeletionOn!.Value).ToString("D", CultureInfo.CurrentCulture)]</BitText>
+            </BitStack>
+        }
+
         @foreach (var tenant in disabledIn)
         {
             <BitStack @key="tenant.Id" Horizontal FitHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem">

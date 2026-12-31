@@ -59,6 +59,7 @@ public partial class AppMenu
     private string? currentTenantId;
     private BitChoiceGroupItem<string>[] tenants = [];
     private HashSet<string> pendingInvitationTenantIds = [];
+    private HashSet<string> closedTenantIds = [];
     //#endif
 
     private bool ShowMainMenu =>
@@ -247,14 +248,18 @@ public partial class AppMenu
             ? []
             : [.. userTenants.Where(t => t.CurrentUserMembershipStatus is TenantMembershipStatus.Invited).Select(t => t.Id.ToString())];
 
-        // The ones that disabled the user stay in the list, so they see why they can't switch into them.
+        closedTenantIds = [.. userTenants.Where(t => t.DeletionOn is not null).Select(t => t.Id.ToString())];
+
+        // The closed ones, and those that disabled the user, stay in the list, so they see why they can't switch into them.
         tenants = [.. userTenants.Select(t => new BitChoiceGroupItem<string>
         {
             Value = t.Id.ToString(),
             Text = t.Title ?? t.Name,
-            IsDisabled = isGlobalAdmin is false && t.CurrentUserMembershipStatus is TenantMembershipStatus.Disabled
+            IsDisabled = t.DeletionOn is not null || (isGlobalAdmin is false && t.CurrentUserMembershipStatus is TenantMembershipStatus.Disabled)
         })];
     }
+
+    private bool IsClosed(string? tenantId) => tenantId is not null && closedTenantIds.Contains(tenantId);
 
     private bool IsPendingInvitation(string? tenantId) => tenantId is not null && pendingInvitationTenantIds.Contains(tenantId);
 

@@ -148,6 +148,33 @@
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
     <value>确定要停用 {0} 吗？其中的所有人会立即退出登录，重新启用之前任何人都无法打开它。</value>
   </data>
+  <data name="CloseTenant" xml:space="preserve">
+    <value>关闭公司</value>
+  </data>
+  <data name="CloseTenantMessage" xml:space="preserve">
+    <value>{0} 中的所有人会立即退出登录，之后任何人都无法再打开它。{1} 天后，它会连同其中的所有内容一起被删除。在此之前，其管理员可以重新打开它。每个人都会保留自己的账户。</value>
+  </data>
+  <data name="CloseTenantHint" xml:space="preserve">
+    <value>关闭后任何人都无法打开它，{0} 天后它会连同其中的所有内容一起被删除。在此之前，管理员可以重新打开它。</value>
+  </data>
+  <data name="YourTenantIsClosed" xml:space="preserve">
+    <value>您的公司已关闭</value>
+  </data>
+  <data name="TypeTenantNameToClose" xml:space="preserve">
+    <value>输入 {0} 以将其关闭。</value>
+  </data>
+  <data name="TenantIsClosed" xml:space="preserve">
+    <value>已关闭</value>
+  </data>
+  <data name="TenantIsClosedMessage" xml:space="preserve">
+    <value>{0} 已关闭，将于 {1} 连同其中的所有内容一起被删除。</value>
+  </data>
+  <data name="OpenTenantAgain" xml:space="preserve">
+    <value>重新打开</value>
+  </data>
+  <data name="TenantIsOpenAgain" xml:space="preserve">
+    <value>{0} 已重新打开。其中的所有人需要重新登录。</value>
+  </data>
   <data name="InviteUserToTenant" xml:space="preserve">
     <value>邀请用户加入 {0}</value>
   </data>

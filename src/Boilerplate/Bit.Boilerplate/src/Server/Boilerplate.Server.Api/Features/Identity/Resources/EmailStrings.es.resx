@@ -319,6 +319,24 @@
   <data name="TenantDomainRecordMissingWhy" xml:space="preserve">
     <value>Recibes este correo porque eres administrador de {0}.</value>
   </data>
+  <data name="TenantClosedSubject" xml:space="preserve">
+    <value>{0} está cerrada</value>
+  </data>
+  <data name="TenantDeletionReminderSubject" xml:space="preserve">
+    <value>{0} se elimina el {1}</value>
+  </data>
+  <data name="TenantClosedPreheader" xml:space="preserve">
+    <value>Sus administradores pueden volver a abrirla hasta el {0}.</value>
+  </data>
+  <data name="TenantClosedBody" xml:space="preserve">
+    <value>Un administrador ha cerrado {0} y nadie puede abrirla ya. Se elimina con todo lo que contiene el {1}. Cada persona conserva su propia cuenta.</value>
+  </data>
+  <data name="TenantClosedHow" xml:space="preserve">
+    <value>Para conservarla, inicia sesión y elige Volver a abrir en {0} antes de esa fecha.</value>
+  </data>
+  <data name="TenantClosedButton" xml:space="preserve">
+    <value>Ver tus empresas</value>
+  </data>
   <!--#endif-->
   <data name="NewSignInSubject" xml:space="preserve">
     <value>Nuevo inicio de sesión en tu cuenta</value>

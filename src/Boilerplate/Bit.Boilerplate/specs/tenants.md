@@ -59,6 +59,14 @@ Several companies or stores share one app and one database, each seeing only its
 <!--#if (signalR == true)-->
   - A session that is online signs out at once.
 <!--#endif-->
+- **Closing a tenant** (the end of App settings, This business, with elevated access) is for one of its admins, in the `t-admin` group and not disabled, or a global admin, who types its name first. It stops working at once, as a deactivated one does, and is deleted 30 days later (`Identity:TenantClosingPeriod`, on App settings). Whoever closed it stays signed in, in their next tenant or in none.
+  - Until then its members see it in their lists, closed, with the date it is deleted, in place of Switch and Edit, and an admin has Open again beside it on Manage my businesses, which gives everyone back what they had. A global admin opens it again too by turning Active on (Manage all businesses). An open invitation to it isn't listed.
+  - Its admins get an email the day it is closed and another 3 days before the deletion, each in their own language, with the date and how to keep it.
+  - The seeded tenant `willow` can't be closed.
+  - Acceptance: a member who isn't an admin is refused, and so is an admin who types another name. After it is closed nobody has a session in it, and its admin opens it again and switches into it.
+- **A closed tenant whose time is up is deleted with everything that is its own** (`ClosedTenantsJobRunner`, daily): every row of every table with a `TenantId`, its files, its cached pages, and its name and domain, which another tenant can take from then on. The people's accounts stay, with the rows of the activity log about their own account; the rest of the tenant's log goes, and one row in the whole app's log says it was deleted.
+  - A new table with a `TenantId` is emptied too, and `AClosedTenantTests` fails until it names the table, so whoever adds it decides.
+  - Acceptance: a run 2 days before the date sends one email and deletes nothing. The run after the date leaves no row of the tenant in any of those tables, and its admin's account and the other tenants as they were.
 - **A new database has two tenants**: `willow` (Willow Home), the fallback, and `summit` (Summit Outdoor), with a color of its own. Each has an admin in its `t-admin` group and a member in its `members` group: `willow-admin@bitfabric.co` and `willow-user@bitfabric.co`, and the same two of `summit`.
 <!--#if (module == "Admin" || module == "Sales")-->
   - Each has a catalog of its own (`products.md`).
@@ -82,7 +90,7 @@ Several companies or stores share one app and one database, each seeing only its
   - Acceptance: a member's second request for the same catalog url is answered by the edge.
 <!--#endif-->
 - **A change to a tenant drops its own cached pages, and no other's**: its logo, its color, its name, its domain, a verified domain or one of its settings (`app-settings.md`). The fallback tenant answers on every host that is no other tenant's, so a change to it drops every cached page.
-- **Pages that need a tenant** ask a session without one to pick it on the not-authorized page (`sessions.md`), which lists the user's pending invitations to accept and their tenants to switch into, with a search box for many (`/pages/not-authorized?sw-case=no-tenant`), and opens the page in the one they pick. With none to enter it leads to Manage my businesses (`/pages/not-authorized?sw-case=no-tenants`). A page the current tenant doesn't let them open says so by the tenant's name and offers their other tenants (`/pages/not-authorized?sw-case=other-tenant`). Someone whose only tenants disabled them reads that, not that they have none (`/pages/not-authorized?sw-case=disabled`).
+- **Pages that need a tenant** ask a session without one to pick it on the not-authorized page (`sessions.md`), which lists the user's pending invitations to accept and their tenants to switch into, with a search box for many (`/pages/not-authorized?sw-case=no-tenant`), and opens the page in the one they pick. With none to enter it leads to Manage my businesses (`/pages/not-authorized?sw-case=no-tenants`). A page the current tenant doesn't let them open says so by the tenant's name and offers their other tenants (`/pages/not-authorized?sw-case=other-tenant`). Someone whose only tenants disabled them reads that, not that they have none (`/pages/not-authorized?sw-case=disabled`), and someone whose only tenant is closed until when it stays (`/pages/not-authorized?sw-case=closed`).
   - The menu is the current tenant's: a global admin without one sees every page, and an invitee sees the tenant's pages once they accept. Without a tenant, the navigation shows Select a business in place of its name.
   - Acceptance: an invitee who accepts from this page enters the tenant, and it no longer asks them to pick one. A global admin with no tenant opens Users from the menu, picks one there and goes on to confirm it's them.
 
@@ -108,6 +116,8 @@ Several companies or stores share one app and one database, each seeing only its
 - **The logo gets a new id with each upload**, so no browser, CDN or app shows the old one under the new one's address.
 - **The fallback tenant can't be deactivated.** Anonymous traffic to the app's own domain or an unknown host lands in it, so keep sensitive data out of it.
 - **Outside their tenant, a tenant admin gets not found**, before any other check, so the answer can't tell them whether a user is a global admin.
+- **A closed tenant waits before it is deleted.** One admin's mistake, or one stolen session, would otherwise take everyone's data at once. The second email reaches an admin who missed the first while the tenant can still be kept.
+- **The deletion finds the tables in EF Core's model, not in a list.** A table somebody forgot to add to a list would keep its rows for good, and its foreign key would stop the tenant's own row from being deleted.
 
 ## Open questions
 

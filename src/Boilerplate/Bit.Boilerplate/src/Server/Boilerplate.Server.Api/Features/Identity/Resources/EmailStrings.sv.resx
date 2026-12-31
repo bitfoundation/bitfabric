@@ -319,6 +319,24 @@
   <data name="TenantDomainRecordMissingWhy" xml:space="preserve">
     <value>Du får det här mejlet eftersom du är administratör för {0}.</value>
   </data>
+  <data name="TenantClosedSubject" xml:space="preserve">
+    <value>{0} är stängt</value>
+  </data>
+  <data name="TenantDeletionReminderSubject" xml:space="preserve">
+    <value>{0} raderas {1}</value>
+  </data>
+  <data name="TenantClosedPreheader" xml:space="preserve">
+    <value>Administratörerna kan öppna det igen fram till {0}.</value>
+  </data>
+  <data name="TenantClosedBody" xml:space="preserve">
+    <value>En administratör har stängt {0} och ingen kan öppna det längre. Det raderas med allt som finns i det {1}. Alla behåller sitt eget konto.</value>
+  </data>
+  <data name="TenantClosedHow" xml:space="preserve">
+    <value>Vill du behålla det loggar du in och väljer Öppna igen för {0} innan dess.</value>
+  </data>
+  <data name="TenantClosedButton" xml:space="preserve">
+    <value>Se dina företag</value>
+  </data>
   <!--#endif-->
   <data name="NewSignInSubject" xml:space="preserve">
     <value>Ny inloggning på ditt konto</value>

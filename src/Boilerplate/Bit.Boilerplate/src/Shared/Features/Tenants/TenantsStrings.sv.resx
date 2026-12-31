@@ -148,6 +148,33 @@
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
     <value>Är du säker på att du vill inaktivera {0}? Alla i företaget loggas ut nu, och ingen kan öppna det förrän det är aktivt igen.</value>
   </data>
+  <data name="CloseTenant" xml:space="preserve">
+    <value>Stäng företaget</value>
+  </data>
+  <data name="CloseTenantMessage" xml:space="preserve">
+    <value>Alla i {0} loggas ut nu och ingen kan öppna det längre. Om {1} dagar raderas det med allt som finns i det. Fram till dess kan administratörerna öppna det igen. Alla behåller sitt eget konto.</value>
+  </data>
+  <data name="CloseTenantHint" xml:space="preserve">
+    <value>När det har stängts kan ingen öppna det, och {0} dagar senare raderas det med allt som finns i det. Fram till dess kan en administratör öppna det igen.</value>
+  </data>
+  <data name="YourTenantIsClosed" xml:space="preserve">
+    <value>Ditt företag är stängt</value>
+  </data>
+  <data name="TypeTenantNameToClose" xml:space="preserve">
+    <value>Skriv {0} för att stänga det.</value>
+  </data>
+  <data name="TenantIsClosed" xml:space="preserve">
+    <value>Stängt</value>
+  </data>
+  <data name="TenantIsClosedMessage" xml:space="preserve">
+    <value>{0} är stängt. Det raderas med allt som finns i det den {1}.</value>
+  </data>
+  <data name="OpenTenantAgain" xml:space="preserve">
+    <value>Öppna igen</value>
+  </data>
+  <data name="TenantIsOpenAgain" xml:space="preserve">
+    <value>{0} är öppet igen. Alla i företaget loggar in på nytt.</value>
+  </data>
   <data name="InviteUserToTenant" xml:space="preserve">
     <value>Bjud in användare till {0}</value>
   </data>

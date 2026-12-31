@@ -148,6 +148,33 @@
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
     <value>Are you sure you want to deactivate {0}? Everyone in it is signed out now, and nobody can open it until it is active again.</value>
   </data>
+  <data name="CloseTenant" xml:space="preserve">
+    <value>Close business</value>
+  </data>
+  <data name="CloseTenantMessage" xml:space="preserve">
+    <value>Everyone in {0} is signed out now, and nobody can open it any more. {1} days from now it is deleted with everything in it. Until then, its admins can open it again. Everyone keeps their own account.</value>
+  </data>
+  <data name="CloseTenantHint" xml:space="preserve">
+    <value>Once it is closed, nobody can open it, and {0} days later it is deleted with everything in it. Until then, an admin can open it again.</value>
+  </data>
+  <data name="YourTenantIsClosed" xml:space="preserve">
+    <value>Your business is closed</value>
+  </data>
+  <data name="TypeTenantNameToClose" xml:space="preserve">
+    <value>Type {0} to close it.</value>
+  </data>
+  <data name="TenantIsClosed" xml:space="preserve">
+    <value>Closed</value>
+  </data>
+  <data name="TenantIsClosedMessage" xml:space="preserve">
+    <value>{0} is closed. It is deleted with everything in it on {1}.</value>
+  </data>
+  <data name="OpenTenantAgain" xml:space="preserve">
+    <value>Open again</value>
+  </data>
+  <data name="TenantIsOpenAgain" xml:space="preserve">
+    <value>{0} is open again. Everyone in it signs in again.</value>
+  </data>
   <data name="InviteUserToTenant" xml:space="preserve">
     <value>Invite user to {0}</value>
   </data>

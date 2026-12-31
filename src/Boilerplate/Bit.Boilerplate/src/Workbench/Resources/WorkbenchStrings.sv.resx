@@ -405,6 +405,9 @@
     <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
         <value>Inaktiverad i det enda företaget</value>
     </data>
+    <data name="NotAuthorizedCaseClosed" xml:space="preserve">
+        <value>Det enda företaget är stängt</value>
+    </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>En enhet för mycket</value>
     </data>

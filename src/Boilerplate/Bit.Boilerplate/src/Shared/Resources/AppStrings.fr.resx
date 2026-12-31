@@ -1421,6 +1421,9 @@
   <data name="AuditFieldDomainVerifiedOn" xml:space="preserve">
     <value>Domaine vérifié le</value>
   </data>
+  <data name="AuditFieldDeletionOn" xml:space="preserve">
+    <value>Suppression le</value>
+  </data>
   <data name="AuditFieldFeature" xml:space="preserve">
     <value>Fonctionnalité</value>
   </data>
@@ -1574,6 +1577,12 @@
   </data>
   <data name="AppSettingMaxTenantsCountDescription" xml:space="preserve">
     <value>De combien d'entreprises un utilisateur peut être administrateur. Le quota d'un groupe d'utilisateurs ou d'un utilisateur l'emporte.</value>
+  </data>
+  <data name="AppSettingTenantClosingPeriod" xml:space="preserve">
+    <value>Conserver une entreprise fermée pendant</value>
+  </data>
+  <data name="AppSettingTenantClosingPeriodDescription" xml:space="preserve">
+    <value>D'ici là, ses administrateurs peuvent la rouvrir. Ensuite, elle est supprimée avec tout ce qu'elle contient.</value>
   </data>
     <!--#endif -->
     <!--#if (signalR == true) -->

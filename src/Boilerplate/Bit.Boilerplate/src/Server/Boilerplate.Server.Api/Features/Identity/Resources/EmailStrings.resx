@@ -319,6 +319,24 @@
   <data name="TenantDomainRecordMissingWhy" xml:space="preserve">
     <value>You got this because you are an admin of {0}.</value>
   </data>
+  <data name="TenantClosedSubject" xml:space="preserve">
+    <value>{0} is closed</value>
+  </data>
+  <data name="TenantDeletionReminderSubject" xml:space="preserve">
+    <value>{0} is deleted on {1}</value>
+  </data>
+  <data name="TenantClosedPreheader" xml:space="preserve">
+    <value>Its admins can open it again until {0}.</value>
+  </data>
+  <data name="TenantClosedBody" xml:space="preserve">
+    <value>An admin closed {0}, and nobody can open it any more. It is deleted with everything in it on {1}. Everyone keeps their own account.</value>
+  </data>
+  <data name="TenantClosedHow" xml:space="preserve">
+    <value>To keep it, sign in and choose Open again on {0} before then.</value>
+  </data>
+  <data name="TenantClosedButton" xml:space="preserve">
+    <value>See your businesses</value>
+  </data>
   <!--#endif-->
   <data name="NewSignInSubject" xml:space="preserve">
     <value>New sign-in to your account</value>

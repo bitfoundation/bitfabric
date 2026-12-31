@@ -902,6 +902,8 @@ public static partial class Program
         services.AddSingleton<DomainVerification>();
         services.AddScoped<Features.Tenants.TenantDomains>();
         services.AddScoped<Features.Tenants.TenantDomainsCheckJobRunner>();
+        services.AddScoped<Features.Tenants.TenantClosing>();
+        services.AddScoped<Features.Tenants.ClosedTenantsJobRunner>();
         // Replaces the default RoleValidator to scope the role name uniqueness by the role's TenantId.
         services.Replace(ServiceDescriptor.Scoped<IRoleValidator<Features.Identity.Models.Role>, AppRoleValidator>());
         //#endif

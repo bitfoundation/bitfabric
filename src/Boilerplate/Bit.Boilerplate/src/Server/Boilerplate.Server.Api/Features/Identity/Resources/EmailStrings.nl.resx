@@ -319,6 +319,24 @@
   <data name="TenantDomainRecordMissingWhy" xml:space="preserve">
     <value>Je krijgt deze e-mail omdat je beheerder van {0} bent.</value>
   </data>
+  <data name="TenantClosedSubject" xml:space="preserve">
+    <value>{0} is gesloten</value>
+  </data>
+  <data name="TenantDeletionReminderSubject" xml:space="preserve">
+    <value>{0} wordt op {1} verwijderd</value>
+  </data>
+  <data name="TenantClosedPreheader" xml:space="preserve">
+    <value>De beheerders kunnen het tot {0} weer openen.</value>
+  </data>
+  <data name="TenantClosedBody" xml:space="preserve">
+    <value>Een beheerder heeft {0} gesloten en niemand kan het nog openen. Het wordt op {1} verwijderd met alles wat erin staat. Iedereen houdt zijn eigen account.</value>
+  </data>
+  <data name="TenantClosedHow" xml:space="preserve">
+    <value>Wil je het houden, log dan voor die tijd in en kies Weer openen bij {0}.</value>
+  </data>
+  <data name="TenantClosedButton" xml:space="preserve">
+    <value>Je bedrijven bekijken</value>
+  </data>
   <!--#endif-->
   <data name="NewSignInSubject" xml:space="preserve">
     <value>Nieuwe aanmelding bij je account</value>

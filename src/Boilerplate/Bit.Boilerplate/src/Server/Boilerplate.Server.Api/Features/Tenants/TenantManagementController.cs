@@ -14,9 +14,7 @@ namespace Boilerplate.Server.Api.Features.Tenants;
     Authorize(Policy = AppFeatures.Management.Tenant_Manage_Global)]
 public partial class TenantManagementController : AppControllerBase, ITenantManagementController
 {
-    //#if (signalR == true)
-    [AutoInject] private IHubContext<AppHub> appHubContext = default!;
-    //#endif
+    [AutoInject] private TenantClosing tenantClosing = default!;
     [AutoInject] private TenantDomains tenantDomains = default!;
     [AutoInject] private ResponseCacheService responseCacheService = default!;
 
@@ -48,13 +46,19 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
         if (entityToUpdate.Id == TenantConfiguration.FallbackTenantId && entityToUpdate.IsActive is false)
             throw new BadRequestException().WithData("Reason", "The fallback tenant can't be deactivated.");
 
+        // Turning a closed tenant on opens it again.
+        if (entityToUpdate.IsActive)
+        {
+            entityToUpdate.DeletionOn = entityToUpdate.DeletionReminderSentOn = null;
+        }
+
         await Validate(entityToUpdate, cancellationToken);
 
         await responseCacheService.SaveAndPurgeTenant(entityToUpdate, previousName, previousDomain, cancellationToken);
 
         if (entityToUpdate.IsActive is false)
         {
-            await KickOutTenantUsers(entityToUpdate.Id, CancellationToken.None); // The tenant is already saved as inactive.
+            await tenantClosing.SignEveryoneOut(entityToUpdate.Id, CancellationToken.None); // The tenant is already saved as inactive.
         }
 
         return entityToUpdate.Map();
@@ -69,26 +73,6 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
         await tenantDomains.Verify(tenant, cancellationToken);
 
         return tenant.Map();
-    }
-
-    /// <summary>
-    /// Deactivating a tenant revokes all sessions that are currently signed into it immediately,
-    /// while the users' sessions that are signed into other tenants (or none) are left intact.
-    /// </summary>
-    private async Task KickOutTenantUsers(Guid tenantId, CancellationToken cancellationToken)
-    {
-        //#if (signalR == true)
-        var userSessionIds = await DbContext.UserSessions.Where(us => us.TenantId == tenantId)
-                                                         .Select(us => us.Id)
-                                                         .ToListAsync(cancellationToken);
-        //#endif
-
-        await DbContext.UserSessions.Where(us => us.TenantId == tenantId).ExecuteDeleteAsync(cancellationToken);
-
-        //#if (signalR == true)
-        // Check out AppHub's comments for more info.
-        await appHubContext.Clients.PublishSessionRevoked(userSessionIds, cancellationToken);
-        //#endif
     }
 
     private async Task Validate(Tenant tenant, CancellationToken cancellationToken)

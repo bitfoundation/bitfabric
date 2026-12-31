@@ -1421,6 +1421,9 @@
   <data name="AuditFieldDomainVerifiedOn" xml:space="preserve">
     <value>域名验证日期</value>
   </data>
+  <data name="AuditFieldDeletionOn" xml:space="preserve">
+    <value>删除日期</value>
+  </data>
   <data name="AuditFieldFeature" xml:space="preserve">
     <value>功能</value>
   </data>
@@ -1574,6 +1577,12 @@
   </data>
   <data name="AppSettingMaxTenantsCountDescription" xml:space="preserve">
     <value>一个用户最多可以担任多少家公司的管理员。用户组或用户的配额优先。</value>
+  </data>
+  <data name="AppSettingTenantClosingPeriod" xml:space="preserve">
+    <value>已关闭公司的保留时间</value>
+  </data>
+  <data name="AppSettingTenantClosingPeriodDescription" xml:space="preserve">
+    <value>在此之前，其管理员可以重新打开它。之后，它会连同其中的所有内容一起被删除。</value>
   </data>
     <!--#endif -->
     <!--#if (signalR == true) -->

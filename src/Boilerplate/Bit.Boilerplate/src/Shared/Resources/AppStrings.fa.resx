@@ -1421,6 +1421,9 @@
   <data name="AuditFieldDomainVerifiedOn" xml:space="preserve">
     <value>تاریخ تأیید دامنه</value>
   </data>
+  <data name="AuditFieldDeletionOn" xml:space="preserve">
+    <value>تاریخ حذف</value>
+  </data>
   <data name="AuditFieldFeature" xml:space="preserve">
     <value>قابلیت</value>
   </data>
@@ -1574,6 +1577,12 @@
   </data>
   <data name="AppSettingMaxTenantsCountDescription" xml:space="preserve">
     <value>یک کاربر ادمین چند شرکت می‌تواند باشد. ظرفیت گروه کاربری یا خود کاربر بر این مقدار مقدم است.</value>
+  </data>
+  <data name="AppSettingTenantClosingPeriod" xml:space="preserve">
+    <value>نگه‌داشتن شرکت بسته‌شده به مدت</value>
+  </data>
+  <data name="AppSettingTenantClosingPeriodDescription" xml:space="preserve">
+    <value>تا آن موقع مدیرانش می‌توانند دوباره بازش کنند. بعد از آن با هر چه در آن است حذف می‌شود.</value>
   </data>
     <!--#endif -->
     <!--#if (signalR == true) -->

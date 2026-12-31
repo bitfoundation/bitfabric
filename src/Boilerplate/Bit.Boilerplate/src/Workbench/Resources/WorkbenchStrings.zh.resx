@@ -405,6 +405,9 @@
     <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
         <value>在唯一的公司中被禁用</value>
     </data>
+    <data name="NotAuthorizedCaseClosed" xml:space="preserve">
+        <value>唯一的公司已关闭</value>
+    </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>多了一台设备</value>
     </data>

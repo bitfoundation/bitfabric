@@ -1421,6 +1421,9 @@
   <data name="AuditFieldDomainVerifiedOn" xml:space="preserve">
     <value>Domein geverifieerd op</value>
   </data>
+  <data name="AuditFieldDeletionOn" xml:space="preserve">
+    <value>Wordt verwijderd op</value>
+  </data>
   <data name="AuditFieldFeature" xml:space="preserve">
     <value>Functie</value>
   </data>
@@ -1574,6 +1577,12 @@
   </data>
   <data name="AppSettingMaxTenantsCountDescription" xml:space="preserve">
     <value>Van hoeveel bedrijven een gebruiker beheerder kan zijn. Het quotum van een gebruikersgroep of een gebruiker gaat voor.</value>
+  </data>
+  <data name="AppSettingTenantClosingPeriod" xml:space="preserve">
+    <value>Een gesloten bedrijf bewaren gedurende</value>
+  </data>
+  <data name="AppSettingTenantClosingPeriodDescription" xml:space="preserve">
+    <value>Tot die tijd kunnen de beheerders het weer openen. Daarna wordt het verwijderd met alles wat erin staat.</value>
   </data>
     <!--#endif -->
     <!--#if (signalR == true) -->

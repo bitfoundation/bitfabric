@@ -148,6 +148,33 @@
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
     <value>آیا مطمئن هستید که می‌خواهید {0} را غیرفعال کنید؟ همهٔ اعضای آن همین حالا خارج می‌شوند و تا دوباره فعال نشود کسی نمی‌تواند بازش کند.</value>
   </data>
+  <data name="CloseTenant" xml:space="preserve">
+    <value>بستن شرکت</value>
+  </data>
+  <data name="CloseTenantMessage" xml:space="preserve">
+    <value>همهٔ اعضای {0} همین حالا خارج می‌شوند و دیگر کسی نمی‌تواند بازش کند. {1} روز دیگر با هر چه در آن است حذف می‌شود. تا آن روز مدیرانش می‌توانند دوباره بازش کنند. حساب هر کس برای خودش می‌ماند.</value>
+  </data>
+  <data name="CloseTenantHint" xml:space="preserve">
+    <value>پس از بستن کسی نمی‌تواند بازش کند و {0} روز بعد با هر چه در آن است حذف می‌شود. تا آن روز یکی از مدیران می‌تواند دوباره بازش کند.</value>
+  </data>
+  <data name="YourTenantIsClosed" xml:space="preserve">
+    <value>شرکت شما بسته شده است</value>
+  </data>
+  <data name="TypeTenantNameToClose" xml:space="preserve">
+    <value>برای بستنش {0} را بنویسید.</value>
+  </data>
+  <data name="TenantIsClosed" xml:space="preserve">
+    <value>بسته شده</value>
+  </data>
+  <data name="TenantIsClosedMessage" xml:space="preserve">
+    <value>{0} بسته شده است و {1} با هر چه در آن است حذف می‌شود.</value>
+  </data>
+  <data name="OpenTenantAgain" xml:space="preserve">
+    <value>باز کردن دوباره</value>
+  </data>
+  <data name="TenantIsOpenAgain" xml:space="preserve">
+    <value>{0} دوباره باز شد. همهٔ اعضایش باید دوباره وارد شوند.</value>
+  </data>
   <data name="InviteUserToTenant" xml:space="preserve">
     <value>دعوت کاربر به {0}</value>
   </data>

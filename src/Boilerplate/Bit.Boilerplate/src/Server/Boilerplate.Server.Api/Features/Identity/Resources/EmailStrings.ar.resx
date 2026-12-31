@@ -319,6 +319,24 @@
   <data name="TenantDomainRecordMissingWhy" xml:space="preserve">
     <value>وصلتك هذه الرسالة لأنك مسؤول في {0}.</value>
   </data>
+  <data name="TenantClosedSubject" xml:space="preserve">
+    <value>تم إغلاق {0}</value>
+  </data>
+  <data name="TenantDeletionReminderSubject" xml:space="preserve">
+    <value>ستُحذف {0} في {1}</value>
+  </data>
+  <data name="TenantClosedPreheader" xml:space="preserve">
+    <value>يمكن لمسؤوليها إعادة فتحها حتى {0}.</value>
+  </data>
+  <data name="TenantClosedBody" xml:space="preserve">
+    <value>أغلق أحد المسؤولين {0}، ولم يعد بإمكان أحد فتحها. ستُحذف مع كل ما فيها في {1}. ويحتفظ كل شخص بحسابه الخاص.</value>
+  </data>
+  <data name="TenantClosedHow" xml:space="preserve">
+    <value>للاحتفاظ بها، سجّل الدخول واختر «إعادة الفتح» على {0} قبل ذلك.</value>
+  </data>
+  <data name="TenantClosedButton" xml:space="preserve">
+    <value>عرض شركاتك</value>
+  </data>
   <!--#endif-->
   <data name="NewSignInSubject" xml:space="preserve">
     <value>تسجيل دخول جديد إلى حسابك</value>
