@@ -205,11 +205,6 @@
     <value>پرامپت‌های سیستمی</value>
   </data>
     <!--#endif-->
-    <!--#if (offlineDb == true) -->
-    <data name="OfflineTodoTitle" xml:space="preserve">
-    <value>کارها (آفلاین)</value>
-  </data>
-    <!--#endif-->
     <data name="FullName" xml:space="preserve">
     <value>نام کامل</value>
   </data>

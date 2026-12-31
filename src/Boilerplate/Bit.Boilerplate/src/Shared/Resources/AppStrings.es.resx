@@ -205,11 +205,6 @@
     <value>Instrucciones del sistema</value>
   </data>
   <!--#endif-->
-  <!--#if (offlineDb == true) -->
-  <data name="OfflineTodoTitle" xml:space="preserve">
-    <value>Por hacer (Sin conexión)</value>
-  </data>
-  <!--#endif-->
   <data name="FullName" xml:space="preserve">
     <value>Nombre completo</value>
   </data>
@@ -464,7 +459,7 @@
   </data>
   <!--#if (sample == true || offlineDb == true) -->
   <data name="Todo" xml:space="preserve">
-    <value>Tarea</value>
+    <value>Por hacer</value>
   </data>
   <!--#endif -->
   <!--#if (module == "Admin" || module == "Sales") -->

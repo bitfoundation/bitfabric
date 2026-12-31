@@ -205,11 +205,6 @@
     <value>系统提示</value>
   </data>
   <!--#endif-->
-  <!--#if (offlineDb == true) -->
-  <data name="OfflineTodoTitle" xml:space="preserve">
-    <value>待办 (离线)</value>
-  </data>
-  <!--#endif-->
   <data name="FullName" xml:space="preserve">
     <value>全名</value>
   </data>

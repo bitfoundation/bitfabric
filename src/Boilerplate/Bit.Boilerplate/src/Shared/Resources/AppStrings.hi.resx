@@ -205,11 +205,6 @@
     <value>सिस्टम प्रॉम्प्ट्स</value>
   </data>
   <!--#endif-->
-  <!--#if (offlineDb == true) -->
-  <data name="OfflineTodoTitle" xml:space="preserve">
-    <value>कार्य सूची (ऑफ़लाइन)</value>
-  </data>
-  <!--#endif-->
   <data name="FullName" xml:space="preserve">
     <value>पूरा नाम</value>
   </data>
@@ -464,7 +459,7 @@
   </data>
   <!--#if (sample == true || offlineDb == true) -->
   <data name="Todo" xml:space="preserve">
-    <value>कार्य</value>
+    <value>कार्य सूची</value>
   </data>
   <!--#endif -->
   <!--#if (module == "Admin" || module == "Sales") -->

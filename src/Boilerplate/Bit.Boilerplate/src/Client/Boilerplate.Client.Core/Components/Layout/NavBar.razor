@@ -7,7 +7,7 @@
 
         @*#if (offlineDb == true)*@
         <AuthorizeView Policy="@AppFeatures.Todo.Todo_Manage_Self">
-            <BitNavBarOption Text="@Localizer[nameof(AppStrings.OfflineTodoTitle)]" IconName="@BitIconName.ToDoLogoOutline" Url="@UrlOf(PageUrls.OfflineTodo)" AdditionalUrls="@AddressesOf(PageUrls.OfflineTodo)" />
+            <BitNavBarOption Text="@Localizer[nameof(AppStrings.Todo)]" IconName="@BitIconName.ToDoLogoOutline" Url="@UrlOf(PageUrls.OfflineTodo)" AdditionalUrls="@AddressesOf(PageUrls.OfflineTodo)" />
         </AuthorizeView>
         @*#elseif (sample == true)*@
         <AuthorizeView Policy="@AppFeatures.Todo.Todo_Manage_Self">

@@ -171,7 +171,10 @@
     <value>Synchronisation…</value>
   </data>
   <data name="OfflineTodoOffline" xml:space="preserve">
-    <value>Vous êtes hors ligne. Vos modifications sont conservées sur cet appareil et envoyées dès que vous êtes en ligne.</value>
+    <value>Pas de connexion au serveur. Vos modifications sont conservées sur cet appareil et envoyées dès que l'application est ouverte et connectée.</value>
+  </data>
+  <data name="OfflineTodoNotSavedOnDevice" xml:space="preserve">
+    <value>Rien n'a été enregistré, car l'appareil n'a peut-être plus d'espace libre. Libérez de l'espace ou rechargez l'application, puis réessayez.</value>
   </data>
   <data name="OfflineTodoSyncFailed" xml:space="preserve">
     <value>Synchronisation impossible. Vos modifications sont conservées sur cet appareil.</value>
@@ -193,9 +196,6 @@
   </data>
   <data name="OfflineTodoOnAnotherDevice" xml:space="preserve">
     <value>Sur un autre appareil, {0}</value>
-  </data>
-  <data name="OfflineTodoConflictHint" xml:space="preserve">
-    <value>Vous ne voulez pas de cette question dans votre application ? Demandez une autre règle à votre agent IA, comme toujours garder le titre le plus récent.</value>
   </data>
   <data name="OfflineTodoRejected" xml:space="preserve">
     <value>Le serveur n'a pas accepté cette modification.</value>

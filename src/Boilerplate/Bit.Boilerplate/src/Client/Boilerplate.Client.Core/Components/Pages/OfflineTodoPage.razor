@@ -4,8 +4,8 @@
 @attribute [Authorize(Policy = AppFeatures.Todo.Todo_Manage_Self)]
 @inherits AppPageBase
 
-<AppPageData Title="@Localizer[nameof(AppStrings.OfflineTodoTitle)]"
-             PageTitle="@Localizer[nameof(AppStrings.OfflineTodoTitle)]" />
+<AppPageData Title="@Localizer[nameof(AppStrings.Todo)]"
+             PageTitle="@Localizer[nameof(AppStrings.Todo)]" />
 
 @if (isReady)
 {

@@ -171,7 +171,10 @@
     <value>جارٍ المزامنة…</value>
   </data>
   <data name="OfflineTodoOffline" xml:space="preserve">
-    <value>أنت غير متصل. تُحفظ تغييراتك على هذا الجهاز وتُرسل عند عودة الاتصال.</value>
+    <value>لا يوجد اتصال بالخادم. تُحفظ تغييراتك على هذا الجهاز وتُرسل عندما يكون التطبيق مفتوحًا ومتصلًا.</value>
+  </data>
+  <data name="OfflineTodoNotSavedOnDevice" xml:space="preserve">
+    <value>لم يتم الحفظ، فقد لا تتبقى مساحة تخزين على الجهاز. حرّر بعض المساحة أو أعد تحميل التطبيق، ثم حاول مرة أخرى.</value>
   </data>
   <data name="OfflineTodoSyncFailed" xml:space="preserve">
     <value>تعذرت المزامنة. تغييراتك محفوظة على هذا الجهاز.</value>
@@ -193,9 +196,6 @@
   </data>
   <data name="OfflineTodoOnAnotherDevice" xml:space="preserve">
     <value>على جهاز آخر، {0}</value>
-  </data>
-  <data name="OfflineTodoConflictHint" xml:space="preserve">
-    <value>لا تريد هذا السؤال في تطبيقك؟ اطلب من وكيل الذكاء الاصطناعي قاعدة أخرى، مثل الاحتفاظ دائمًا بأحدث عنوان.</value>
   </data>
   <data name="OfflineTodoRejected" xml:space="preserve">
     <value>لم يقبل الخادم هذا التغيير.</value>

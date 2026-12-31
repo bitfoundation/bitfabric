@@ -4,6 +4,11 @@
 section {
     align-items: center;
     outline: none; // It takes the focus only once a deleted item leaves it nowhere to be.
+
+    // The filters take more lines here, and on a small phone the page scrolls rather than leave one item under them.
+    @include lt-sm {
+        flex-basis: 32rem;
+    }
 }
 
 ::deep {

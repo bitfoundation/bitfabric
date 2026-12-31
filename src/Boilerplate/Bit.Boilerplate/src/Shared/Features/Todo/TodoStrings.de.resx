@@ -171,7 +171,10 @@
     <value>Wird synchronisiert…</value>
   </data>
   <data name="OfflineTodoOffline" xml:space="preserve">
-    <value>Sie sind offline. Ihre Änderungen bleiben auf diesem Gerät und werden gesendet, sobald Sie wieder online sind.</value>
+    <value>Keine Verbindung zum Server. Ihre Änderungen bleiben auf diesem Gerät und werden gesendet, sobald die App geöffnet und verbunden ist.</value>
+  </data>
+  <data name="OfflineTodoNotSavedOnDevice" xml:space="preserve">
+    <value>Das wurde nicht gespeichert, da auf dem Gerät möglicherweise kein Speicherplatz mehr frei ist. Geben Sie Speicherplatz frei oder laden Sie die App neu und versuchen Sie es erneut.</value>
   </data>
   <data name="OfflineTodoSyncFailed" xml:space="preserve">
     <value>Synchronisierung nicht möglich. Ihre Änderungen bleiben auf diesem Gerät.</value>
@@ -193,9 +196,6 @@
   </data>
   <data name="OfflineTodoOnAnotherDevice" xml:space="preserve">
     <value>Auf einem anderen Gerät, {0}</value>
-  </data>
-  <data name="OfflineTodoConflictHint" xml:space="preserve">
-    <value>Sie möchten diese Frage nicht in Ihrer App? Bitten Sie Ihren KI-Agenten um eine andere Regel, zum Beispiel immer den neuesten Titel zu behalten.</value>
   </data>
   <data name="OfflineTodoRejected" xml:space="preserve">
     <value>Der Server hat diese Änderung nicht angenommen.</value>

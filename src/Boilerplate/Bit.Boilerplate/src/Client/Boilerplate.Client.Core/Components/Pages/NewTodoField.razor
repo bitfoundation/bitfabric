@@ -1,0 +1,19 @@
+@inherits AppComponentBase
+
+<BitStack Horizontal AutoHeight VerticalAlign="BitAlignment.Center" Class="app-field-row">
+    <BitTextField @ref="field"
+                  Class="app-latin-digits"
+                  Style="flex-grow:1"
+                  @bind-Value="title"
+                  MaxLength="256"
+                  Immediate
+                  Placeholder="@Localizer[nameof(AppStrings.TodoAddPlaceholder)]"
+                  OnEnter="WrapHandled(async (KeyboardEventArgs args) => await Add())" />
+
+    <BitButton AutoLoading
+               OnClick="WrapHandled(Add)"
+               Title="@Localizer[nameof(AppStrings.Add)]"
+               Disabled="Disabled || string.IsNullOrWhiteSpace(title)">
+        @Localizer[nameof(AppStrings.Add)]
+    </BitButton>
+</BitStack>

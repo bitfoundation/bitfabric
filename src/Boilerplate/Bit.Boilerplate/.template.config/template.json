@@ -933,6 +933,7 @@
                         "src/Server/Boilerplate.Server.Api/Features/Todo/**",
                         "src/Tests/Features/Todo/**",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/TodoPage.*",
+                        "src/Client/Boilerplate.Client.Core/Components/Pages/NewTodoField.*",
                         "src/Workbench/Components/Pages/AppPages/Todo/**"
                     ]
                 },

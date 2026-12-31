@@ -205,11 +205,6 @@
     <value>Systeem prompts</value>
   </data>
   <!--#endif-->
-  <!--#if (offlineDb == true) -->
-  <data name="OfflineTodoTitle" xml:space="preserve">
-    <value>Te doen (Offline)</value>
-  </data>
-  <!--#endif-->
   <data name="FullName" xml:space="preserve">
     <value>Volledige naam</value>
   </data>
@@ -464,7 +459,7 @@
   </data>
   <!--#if (sample == true || offlineDb == true) -->
   <data name="Todo" xml:space="preserve">
-    <value>Taak</value>
+    <value>Te doen</value>
   </data>
   <!--#endif -->
   <!--#if (module == "Admin" || module == "Sales") -->

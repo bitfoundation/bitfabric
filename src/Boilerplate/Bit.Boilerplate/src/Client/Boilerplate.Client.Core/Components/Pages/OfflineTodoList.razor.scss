@@ -3,7 +3,12 @@
 
 section {
     align-items: center;
-    outline: none; // It takes the focus only once a deleted item leaves it nowhere to be.
+    outline: none; // It takes the focus only once the pressed button is gone.
+
+    // The filters take more lines here, and on a small phone the page scrolls rather than leave one item under them.
+    @include lt-sm {
+        flex-basis: 32rem;
+    }
 }
 
 .dialog-body {

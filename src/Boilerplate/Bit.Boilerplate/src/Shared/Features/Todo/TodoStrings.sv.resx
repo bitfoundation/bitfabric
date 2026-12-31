@@ -171,7 +171,10 @@
     <value>Synkroniserar…</value>
   </data>
   <data name="OfflineTodoOffline" xml:space="preserve">
-    <value>Du är offline. Dina ändringar sparas på den här enheten och skickas när du är online igen.</value>
+    <value>Ingen anslutning till servern. Dina ändringar sparas på den här enheten och skickas när appen är öppen och ansluten.</value>
+  </data>
+  <data name="OfflineTodoNotSavedOnDevice" xml:space="preserve">
+    <value>Det sparades inte, eftersom enheten kanske inte har något lagringsutrymme kvar. Frigör utrymme eller ladda om appen och försök igen.</value>
   </data>
   <data name="OfflineTodoSyncFailed" xml:space="preserve">
     <value>Det gick inte att synkronisera. Dina ändringar finns kvar på den här enheten.</value>
@@ -193,9 +196,6 @@
   </data>
   <data name="OfflineTodoOnAnotherDevice" xml:space="preserve">
     <value>På en annan enhet, {0}</value>
-  </data>
-  <data name="OfflineTodoConflictHint" xml:space="preserve">
-    <value>Vill du inte ha den här frågan i din egen app? Be din AI-agent om en annan regel, till exempel att alltid behålla den senaste titeln.</value>
   </data>
   <data name="OfflineTodoRejected" xml:space="preserve">
     <value>Servern godtog inte den här ändringen.</value>

@@ -171,7 +171,10 @@
     <value>Synkroniserer…</value>
   </data>
   <data name="OfflineTodoOffline" xml:space="preserve">
-    <value>Du er offline. Dine ændringer gemmes på denne enhed og sendes, når du er online igen.</value>
+    <value>Ingen forbindelse til serveren. Dine ændringer gemmes på denne enhed og sendes, når appen er åben og har forbindelse.</value>
+  </data>
+  <data name="OfflineTodoNotSavedOnDevice" xml:space="preserve">
+    <value>Det blev ikke gemt, da enheden måske ikke har mere lagerplads. Frigør plads, eller genindlæs appen, og prøv igen.</value>
   </data>
   <data name="OfflineTodoSyncFailed" xml:space="preserve">
     <value>Kunne ikke synkronisere. Dine ændringer er gemt på denne enhed.</value>
@@ -193,9 +196,6 @@
   </data>
   <data name="OfflineTodoOnAnotherDevice" xml:space="preserve">
     <value>På en anden enhed, {0}</value>
-  </data>
-  <data name="OfflineTodoConflictHint" xml:space="preserve">
-    <value>Vil du ikke have dette spørgsmål i din egen app? Bed din AI-agent om en anden regel, for eksempel altid at beholde den nyeste titel.</value>
   </data>
   <data name="OfflineTodoRejected" xml:space="preserve">
     <value>Serveren accepterede ikke denne ændring.</value>

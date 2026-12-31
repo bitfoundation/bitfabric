@@ -171,7 +171,10 @@
     <value>Syncing…</value>
   </data>
   <data name="OfflineTodoOffline" xml:space="preserve">
-    <value>You're offline. Your changes are kept on this device and sent once you're online.</value>
+    <value>No connection to the server. Your changes are kept on this device and sent when the app is open and connected.</value>
+  </data>
+  <data name="OfflineTodoNotSavedOnDevice" xml:space="preserve">
+    <value>This wasn't saved, as the device may have no storage left. Free some space or reload the app, then try again.</value>
   </data>
   <data name="OfflineTodoSyncFailed" xml:space="preserve">
     <value>Couldn't sync. Your changes are kept on this device.</value>
@@ -193,9 +196,6 @@
   </data>
   <data name="OfflineTodoOnAnotherDevice" xml:space="preserve">
     <value>On another device, {0}</value>
-  </data>
-  <data name="OfflineTodoConflictHint" xml:space="preserve">
-    <value>Don't want this question in your own app? Ask your AI agent for another rule, such as always keeping the latest title.</value>
   </data>
   <data name="OfflineTodoRejected" xml:space="preserve">
     <value>The server didn't accept this change.</value>

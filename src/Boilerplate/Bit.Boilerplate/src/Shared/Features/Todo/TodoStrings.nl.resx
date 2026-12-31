@@ -171,7 +171,10 @@
     <value>Synchroniseren…</value>
   </data>
   <data name="OfflineTodoOffline" xml:space="preserve">
-    <value>U bent offline. Uw wijzigingen blijven op dit apparaat en worden verzonden zodra u online bent.</value>
+    <value>Geen verbinding met de server. Uw wijzigingen blijven op dit apparaat en worden verzonden zodra de app open is en verbinding heeft.</value>
+  </data>
+  <data name="OfflineTodoNotSavedOnDevice" xml:space="preserve">
+    <value>Dit is niet opgeslagen, omdat het apparaat mogelijk geen opslagruimte meer heeft. Maak ruimte vrij of laad de app opnieuw en probeer het nog eens.</value>
   </data>
   <data name="OfflineTodoSyncFailed" xml:space="preserve">
     <value>Synchroniseren is niet gelukt. Uw wijzigingen blijven op dit apparaat.</value>
@@ -193,9 +196,6 @@
   </data>
   <data name="OfflineTodoOnAnotherDevice" xml:space="preserve">
     <value>Op een ander apparaat, {0}</value>
-  </data>
-  <data name="OfflineTodoConflictHint" xml:space="preserve">
-    <value>Wilt u deze vraag niet in uw eigen app? Vraag uw AI-agent om een andere regel, zoals altijd de nieuwste titel behouden.</value>
   </data>
   <data name="OfflineTodoRejected" xml:space="preserve">
     <value>De server heeft deze wijziging niet geaccepteerd.</value>

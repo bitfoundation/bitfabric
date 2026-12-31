@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Bit.Bsync;
 using Boilerplate.Shared.Features.Todo;
 using Boilerplate.Client.Core.Infrastructure.Services.OfflineSync;
@@ -21,6 +22,7 @@ public partial class OfflineTodoList
 
     private bool isRefreshing;
     private bool isRefreshAsked;
+    private bool isFirstSyncOver;
     private BsyncStatus status = BsyncStatus.Starting;
     private List<OfflineTodoItemDto> allTodoItems = [];
     private List<OfflineTodoItemDto> viewTodoItems = [];
@@ -33,14 +35,12 @@ public partial class OfflineTodoList
     private string? selectedFilter = nameof(AppStrings.All);
     private string? selectedSort = nameof(AppStrings.Alphabetical);
 
-    private string newTodoTitle = string.Empty;
     private ElementReference page;
-    private BitTextField newTodoInput = default!;
 
     private string? editingTitle;
-    private string? editedTitle;
+    private string? titleBeforeEditing;
     private string? editingTodoItemId;
-    private readonly HashSet<string> removedPhotoIds = [];
+    private HashSet<string> removedPhotoIds = [];
 
     private bool isDeleteDialogOpen;
     private OfflineTodoItemDto? deletingTodoItem;
@@ -105,24 +105,24 @@ public partial class OfflineTodoList
         try
         {
             account = await offlineDb.Open(CurrentCancellationToken);
+            CurrentCancellationToken.ThrowIfCancellationRequested(); // The page was left meanwhile, so nothing would end the subscription.
             changes = account.TodoItems.Subscribe(() => _ = InvokeAsync(WrapHandled(Refresh)));
 
             await Refresh();
         }
-        catch
+        catch (Exception exp) when (account is null)
         {
-            openFailed = account is null;
-            throw;
+            openFailed = true;
+            ExceptionHandler.Handle(exp, ExceptionDisplayKind.None); // The page itself says it.
         }
     }
 
     private async Task Sync()
     {
         await account!.TodoItems.SyncAsync(BsyncGoal.Complete, budget: TimeSpan.FromSeconds(5), cancellationToken: CurrentCancellationToken);
-
-        await Refresh();
     }
 
+    /// <summary>Runs after every change of the items and of how sync stands, whoever made it, as the account tells of each.</summary>
     private async Task Refresh()
     {
         isRefreshAsked = true;
@@ -137,24 +137,41 @@ public partial class OfflineTodoList
             {
                 isRefreshAsked = false;
 
+                var startedAt = Stopwatch.GetTimestamp();
                 var todoItems = account!.TodoItems;
 
                 status = todoItems.Status;
+                isFirstSyncOver |= status.State is not (BsyncState.Starting or BsyncState.Syncing);
                 conflicts = (await todoItems.GetConflictsAsync(cancellationToken: CurrentCancellationToken)).ToDictionary(conflict => conflict.Id);
                 allTodoItems = [.. (await account.GetTodoItems(CurrentCancellationToken)).Select(item => conflicts.TryGetValue(item.Id, out var conflict)
                     ? OfflineTodoItemConflicts.Merge(conflict, conflict.Local.Title)
                     : item)];
                 rejectedTodoItemIds = [.. (await todoItems.GetIssuesAsync(cancellationToken: CurrentCancellationToken)).Items.Where(issue => issue.Kind is not BsyncIssueKind.Conflict).Select(issue => issue.Id)];
-            }
+                await TakeBackRefusedDeletions();
 
-            FilterViewTodoItems();
+                FilterViewTodoItems();
+                StateHasChanged();
+
+                // With thousands of items a first sync asks again and again, and the page has to react between two readings.
+                await Task.Delay(Stopwatch.GetElapsedTime(startedAt), CurrentCancellationToken);
+            }
         }
         finally
         {
             isRefreshing = false;
         }
+    }
 
-        StateHasChanged();
+    /// <summary>An item whose deletion the server refused has no row that could ask what to do, so it comes back.</summary>
+    private async Task TakeBackRefusedDeletions()
+    {
+        foreach (var id in rejectedTodoItemIds.Except(allTodoItems.Select(item => item.Id)).ToArray())
+        {
+            if (await account!.TodoItems.GetAsync(id, CurrentCancellationToken) is null)
+            {
+                await account.TodoItems.RevertAsync(id, CurrentCancellationToken);
+            }
+        }
     }
 
     private void FilterViewTodoItems()
@@ -170,7 +187,7 @@ public partial class OfflineTodoList
             items = items.OrderByIf(selectedSort == nameof(AppStrings.Alphabetical), t => t.Title!)
                          .OrderByIf(selectedSort == nameof(AppStrings.Date), t => t.UpdatedAt);
         }
-        viewTodoItems = items.ToList();
+        viewTodoItems = [.. items.OrderByDescending(NeedsDecision)];
     }
 
     private bool TodoItemIsVisible(OfflineTodoItemDto todoItem)
@@ -181,8 +198,10 @@ public partial class OfflineTodoList
             : selectedFilter == nameof(AppStrings.Completed) ? todoItem.IsDone
             : true;
 
-        return condition1 && condition2;
+        return condition1 && (condition2 || NeedsDecision(todoItem));
     }
+
+    private bool NeedsDecision(OfflineTodoItemDto todoItem) => conflicts.ContainsKey(todoItem.Id) || rejectedTodoItemIds.Contains(todoItem.Id);
 
     private void SortTodoItems(string? sort)
     {
@@ -203,25 +222,31 @@ public partial class OfflineTodoList
         return TimeZoneService.ToLocalTime(DateTimeOffset.FromUnixTimeMilliseconds(todoItem.UpdatedAt.WallTime)).ToString("g");
     }
 
-    private void EnterEditMode(OfflineTodoItemDto todoItem)
+    private async Task EnterEditMode(OfflineTodoItemDto todoItem)
     {
-        removedPhotoIds.Clear();
-        editingTitle = editedTitle = todoItem.Title;
+        await SaveTodoItem(); // The item that was being edited until now.
+
+        removedPhotoIds = [];
+        editingTitle = titleBeforeEditing = todoItem.Title;
         editingTodoItemId = todoItem.Id;
     }
 
-    private void ExitEditMode()
+    private async Task ExitEditMode()
     {
         editingTitle = null;
         editingTodoItemId = null;
+
+        await FocusPage();
     }
 
-    private async Task AddTodoItem()
-    {
-        if (string.IsNullOrWhiteSpace(newTodoTitle) || account is null) return;
+    /// <summary>For when the pressed button is gone, as focusing a field would open a phone's keyboard.</summary>
+    private ValueTask FocusPage() => page.FocusAsync(preventScroll: true);
 
-        OfflineTodoItemDto newTodoItem = new() { Title = newTodoTitle };
-        await account.TodoItems.SaveAsync(newTodoItem, CurrentCancellationToken);
+    private async Task AddTodoItem(string title)
+    {
+        OfflineTodoItemDto newTodoItem = new() { Title = title };
+
+        await SaveOnDevice(newTodoItem);
 
         // The Completed tab or a search would hide it, as if it hadn't been added.
         if (TodoItemIsVisible(newTodoItem) is false)
@@ -230,9 +255,7 @@ public partial class OfflineTodoList
             selectedFilter = nameof(AppStrings.All);
         }
 
-        newTodoTitle = "";
-        await Refresh();
-        await newTodoInput.FocusAsync();
+        FilterViewTodoItems();
     }
 
     private async Task DeleteTodoItem()
@@ -241,39 +264,82 @@ public partial class OfflineTodoList
 
         await account!.TodoItems.DeleteAsync(deletingTodoItem.Id, CurrentCancellationToken);
 
-        await Refresh();
-        await page.FocusAsync(preventScroll: true); // The pressed button is gone, and a field would open a phone's keyboard.
+        await FocusPage();
     }
 
     private async Task SaveTodoItem()
     {
         if (string.IsNullOrWhiteSpace(editingTitle) || editingTodoItemId is null) return;
 
-        await UpdateTodoItem(editingTodoItemId, item =>
+        // The user may end this edit or start another one before it's saved.
+        var (id, title, removedIds) = (editingTodoItemId, editingTitle, removedPhotoIds);
+        var isRenamed = title != titleBeforeEditing;
+
+        // Another device's title arrived since the edit began, and saving would replace it without asking.
+        if (isRenamed && conflicts.TryGetValue(id, out var conflict))
         {
-            // Another device may have renamed it since, which a title left as it was must not undo.
-            if (editingTitle != editedTitle)
+            conflict.Local.Title = title;
+            await ExitEditMode();
+            OpenConflictDialog(conflict);
+            return;
+        }
+
+        if (isRenamed || removedIds.Count > 0)
+        {
+            await UpdateTodoItem(id, item =>
             {
-                item.Title = editingTitle;
-            }
+                // Another device may have renamed it since, which a title left as it was must not undo.
+                if (isRenamed)
+                {
+                    item.Title = title;
+                }
 
-            item.Photos.RemoveAll(photo => removedPhotoIds.Contains(photo.Id));
-        });
+                item.Photos.RemoveAll(photo => removedIds.Contains(photo.Id));
+            });
+        }
 
-        ExitEditMode();
+        if (editingTodoItemId == id)
+        {
+            await ExitEditMode();
+        }
     }
 
     private async Task UpdateTodoItem(string id, Action<OfflineTodoItemDto> update)
     {
-        // Read again, as another device's change may have arrived since the list was rendered.
-        if (await account!.TodoItems.GetAsync(id, CurrentCancellationToken) is { } todoItem)
+        try
         {
+            // Read again, as another device's change may have arrived since the list was rendered.
+            var todoItem = await account!.TodoItems.GetAsync(id, CurrentCancellationToken)
+                ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.ToDoItemCouldNotBeFound)]);
+
             update(todoItem);
 
-            await account.TodoItems.SaveAsync(todoItem, CurrentCancellationToken);
+            await SaveOnDevice(todoItem);
         }
+        catch
+        {
+            await Refresh(); // Takes back a check mark that wasn't saved.
+            throw;
+        }
+    }
 
-        await Refresh();
+    private async Task SaveOnDevice(OfflineTodoItemDto todoItem)
+    {
+        try
+        {
+            await account!.TodoItems.SaveAsync(todoItem, CurrentCancellationToken);
+        }
+        catch (BsyncLocalStoreUnavailableException exp)
+        {
+            throw new BadRequestException(Localizer[nameof(AppStrings.OfflineTodoNotSavedOnDevice)], exp);
+        }
+    }
+
+    private async Task Revert(string id)
+    {
+        await account!.TodoItems.RevertAsync(id, CurrentCancellationToken);
+
+        await FocusPage();
     }
 
     private async Task BrowsePhotos(OfflineTodoItemDto todoItem)
@@ -343,7 +409,7 @@ public partial class OfflineTodoList
         // Not saved when the other device renamed it again meanwhile: the item then asks about the new title.
         await account!.TodoItems.ResolveConflictAsync(item.Id, item, resolvingConflict.Server.UpdatedAt, CurrentCancellationToken);
 
-        await Refresh();
+        await FocusPage();
     }
 
     protected override async ValueTask DisposeAsync(bool disposing)

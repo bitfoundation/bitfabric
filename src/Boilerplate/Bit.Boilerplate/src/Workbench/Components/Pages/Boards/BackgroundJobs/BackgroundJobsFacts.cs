@@ -249,7 +249,7 @@ public static class BackgroundJobsFacts
         var addedTodoItem = await todoItemController.Create(new()
         {
             Id = Guid.CreateVersion7().ToString(),
-            Title = newTodoTitle
+            Title = title
         }, CurrentCancellationToken);
 
         await todoItemController.Delete(deletingTodoItem.Id, CurrentCancellationToken);

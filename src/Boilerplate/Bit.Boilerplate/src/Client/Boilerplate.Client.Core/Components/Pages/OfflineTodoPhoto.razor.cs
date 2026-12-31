@@ -36,6 +36,16 @@ public partial class OfflineTodoPhoto
         }
     }
 
+    private async Task Download()
+    {
+        await Load();
+
+        if (url is null)
+        {
+            SnackBarService.Info(Localizer[nameof(AppStrings.OfflineTodoPhotoNotDownloaded)]); // A finger never sees the button's title.
+        }
+    }
+
     private async Task Load()
     {
         isTried = true;

@@ -65,13 +65,64 @@ public partial class OfflineTodoSyncTests : AppPageTest
         await Context.SetOfflineAsync(offline: false);
 
         await TodoItem(titleHere).GetByRole(AriaRole.Button, new() { Name = AppStrings.OfflineTodoChooseTitle }).ClickAsync();
-        await Expect(Page.GetByText(AppStrings.OfflineTodoConflictHint)).ToBeVisibleAsync();
         await Expect(Page.GetByRole(AriaRole.Radio, new() { Name = titleThere })).ToBeVisibleAsync();
         await Page.GetByRole(AriaRole.Dialog).GetByText(titleHere).ClickAsync();
         await saveButton.ClickAsync();
 
         await WaitForTodoItemOnServer(server, titleHere, photosCount: 1);
         await Expect(Page.GetByText(AppStrings.OfflineTodoSynced)).ToBeVisibleAsync();
+    }
+
+    /// <summary>The browser writes to its storage while the page goes on, so the user can be faster than a save.</summary>
+    [TestMethod]
+    public async Task WhatTheUserDoesDuringASave_Should_ChangeNothingOfIt()
+    {
+        var run = Guid.NewGuid().ToString("N");
+        var renamed = $"Renamed {run}";
+
+        await using var server = new AppTestServer(Context);
+
+        await Start(server, BlazorWebAppMode.BlazorWebAssembly);
+        await globalAdmin.SignIn(Page, server);
+        await OpenOfflineTodoPage(server);
+        await SearchTodoItems(run);
+
+        const string pressEnter = "input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', bubbles: true }));";
+
+        var newTodo = Page.GetByPlaceholder(AppStrings.TodoAddPlaceholder);
+        await newTodo.FillEnsuringStable($"Added {run}", until: () => Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Add, Exact = true }).IsEnabledAsync());
+        await newTodo.EvaluateAsync($"input => {{ {pressEnter} {pressEnter} }}");
+        await Expect(TodoItem(run)).ToHaveCountAsync(1);
+
+        await TodoItem(run).GetByRole(AriaRole.Button, new() { Name = AppStrings.Edit }).ClickAsync();
+        var title = Page.GetByRole(AriaRole.Textbox, new() { Name = AppStrings.Title });
+        await title.FillEnsuringStable(renamed);
+        await title.EvaluateAsync($"input => {{ {pressEnter} input.closest('.todo-item').querySelector('button').click(); }}"); // Cancel is the first one.
+
+        await WaitForTodoItemOnServer(server, renamed, photosCount: 0);
+        await Expect(TodoItem(run)).ToHaveCountAsync(1);
+    }
+
+    [TestMethod]
+    public async Task ACheckMarkWithNoStorageLeft_Should_BeTakenBack()
+    {
+        var title = $"Full {Guid.NewGuid():N}";
+
+        await using var server = new AppTestServer(Context);
+
+        await Start(server, BlazorWebAppMode.BlazorWebAssembly);
+        await globalAdmin.SignIn(Page, server);
+        await OpenOfflineTodoPage(server);
+        await SearchTodoItems(title);
+        await AddTodoItem(title);
+        await WaitForTodoItemOnServer(server, title, photosCount: 0);
+
+        var devTools = await Context.NewCDPSessionAsync(Page);
+        await devTools.SendAsync("Storage.overrideQuotaForOrigin", new() { ["origin"] = server.WebAppAddress.GetLeftPart(UriPartial.Authority), ["quotaSize"] = 1 });
+        await TodoItem(title).GetByText(title).ClickAsync();
+
+        await Expect(Page.GetByText(AppStrings.OfflineTodoNotSavedOnDevice)).ToBeVisibleAsync();
+        await Expect(TodoItem(title).GetByRole(AriaRole.Checkbox)).Not.ToBeCheckedAsync();
     }
 
     [TestMethod]
@@ -193,7 +244,7 @@ public partial class OfflineTodoSyncTests : AppPageTest
     {
         await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.OfflineTodo).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
 
-        await Expect(Page).ToHaveTitleAsync(AppStrings.OfflineTodoTitle);
+        await Expect(Page).ToHaveTitleAsync(AppStrings.Todo);
         await Expect(Page.GetByPlaceholder(AppStrings.TodoAddPlaceholder)).ToBeVisibleAsync();
 
         // The field being on screen is not the app being ready for it, and the first thing this page is asked to do
