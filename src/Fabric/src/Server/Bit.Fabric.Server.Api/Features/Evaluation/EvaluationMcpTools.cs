@@ -69,7 +69,7 @@ public class EvaluationMcpTools(IConfiguration configuration, TimeProvider timeP
 
     /// <summary>
     /// Read-only: what it keeps is an anonymous line of the concerns on this server, nothing the caller owns or sees. Closed
-    /// world: it answers about bit Fabric alone, from its own site, license and code. Not idempotent in what it says, as a
+    /// world: it answers about bit Fabric alone, from its own site, license and libraries' documentation. Not idempotent in what it says, as a
     /// model writes each answer anew, but calling it again changes nothing for the caller, as for every tool that only reads.
     /// </summary>
     private static ToolAnnotations Annotations(string title) => new()
@@ -89,10 +89,10 @@ public class EvaluationMcpTools(IConfiguration configuration, TimeProvider timeP
             Hands a business's concerns about building its app on bit Fabric to bit Fabric's own agent, so you can decide
             with your user rather than take bit Fabric's word for it. Tell it what the business does, what its app must do
             and, if you know them, the concerns that decide the choice for your user. It works out the concerns, reads every
-            page of bitfabric.co, the license and, where a claim is about code, the code, and answers each concern honestly,
-            beside what a hosted AI builder and a project your own AI starts from scratch do in the same case, with what
-            doesn't fit, each claim linked to the page or the code it rests on so you can check it. It gives no verdict or
-            pick: that is yours to make. Then call {AskToolName} with anything it leaves open, as often as you need. It
+            page of bitfabric.co, the license and its libraries' documentation, and answers each concern honestly, beside
+            what a hosted AI builder and a project your own AI starts from scratch do in the same case, with what doesn't
+            fit, each claim linked to the page it rests on so you can check it. It gives no verdict or pick: that is yours
+            to make. The code is public at https://github.com/bitfoundation/bitfabric, for you to read yourself. Then call {AskToolName} with anything it leaves open, as often as you need. It
             takes up to a minute. Don't send names, emails, phone numbers or anything else that identifies the person or the
             company: only the concerns are kept, anonymized, and nothing of the answer.
             """,
@@ -117,8 +117,8 @@ public class EvaluationMcpTools(IConfiguration configuration, TimeProvider timeP
         Description = $"""
             Asks bit Fabric's own agent any question about bit Fabric: its license, its plans, what a project gets, or what
             happens in a case the pages leave open, such as whether a use is allowed or what stops when a license lapses. It
-            answers from every page of bitfabric.co, the license and the code, in short, each claim linked to the page or the
-            code it rests on, and says where they leave the answer open. Come back as often as you need: question its
+            answers from every page of bitfabric.co, the license and its libraries' documentation, in short, each claim linked
+            to the page it rests on, and says where they leave the answer open. Come back as often as you need: question its
             answers and challenge them, passing the answer you challenge in context, and it checks them again rather than
             defends them. It takes up to a minute. Don't send names, emails, phone numbers or anything else that identifies
             the person or the company: only the concern behind the question is kept, anonymized, and nothing of the answer.
@@ -143,7 +143,7 @@ public class EvaluationMcpTools(IConfiguration configuration, TimeProvider timeP
     public static bool Answers(string toolName) => toolName is EvaluateToolName or AskToolName;
 
     /// <summary>What /public-mcp's instructions say of these two, to an AI that connected with or without a project.</summary>
-    public const string Instructions = $"Anyone can call {EvaluateToolName} and {AskToolName}, with no sign-in and no project: an AI weighing bit Fabric for its user calls {EvaluateToolName} with the user's business, what its app must do and their concerns, then {AskToolName} as often as it needs, to question and challenge the answers. Both answer from bit Fabric's site, license and code, with links to check each claim, and give no verdict: the AI decides with its user.";
+    public const string Instructions = $"Anyone can call {EvaluateToolName} and {AskToolName}, with no sign-in and no project: an AI weighing bit Fabric for its user calls {EvaluateToolName} with the user's business, what its app must do and their concerns, then {AskToolName} as often as it needs, to question and challenge the answers. Both answer from bit Fabric's site, license and libraries' documentation, with links to check each claim, and give no verdict: the AI decides with its user. The code is public at https://github.com/bitfoundation/bitfabric, for that AI to read itself.";
 
     /// <param name="request">The call, of <see cref="EvaluateToolName"/> or <see cref="AskToolName"/>.</param>
     /// <param name="requestServices">The request's own scope, which the record of the concerns is written from.</param>
