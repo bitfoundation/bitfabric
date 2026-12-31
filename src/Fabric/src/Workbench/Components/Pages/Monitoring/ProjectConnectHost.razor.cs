@@ -24,6 +24,12 @@ public partial class ProjectConnectHost
 
     public const string ReconnectCase = "reconnect";
 
+    /// <summary>Reconnecting an environment at the new address of its app.</summary>
+    public const string MovedCase = "reconnect-moved";
+
+    /// <summary>Reconnecting an environment at an address where another app is.</summary>
+    public const string AnotherAppCase = "reconnect-another-app";
+
     public const string ConnectedCase = "connected";
 
     public const string AllInCase = "connected-all";
@@ -50,7 +56,7 @@ public partial class ProjectConnectHost
     };
 
     /// <summary>The project the form adds an environment to; null when it adds a project.</summary>
-    private SampleProject? Joined => ConnectedProject is not null || Case is ReconnectCase ? null
+    private SampleProject? Joined => ConnectedProject is not null || Case is ReconnectCase or MovedCase or AnotherAppCase ? null
         : World.Find(Scenario.GetSwitch(ProjectOpsHost.ProjectSwitch) ?? (Case is JoiningCase or TakenCase or DeclinedCallbackCase ? "inkpad" : ""));
 
     protected override async Task OnBeforeAppPage()
@@ -74,7 +80,7 @@ public partial class ProjectConnectHost
     /// <summary>What the add page reads from its address for the case: the app's address, the project it joins, the approval's answer or the connected project.</summary>
     protected override IReadOnlyDictionary<string, object?> QueryOfSwitches()
     {
-        string? address = null, state = null, code = null, error = null, connected = null;
+        string? address = null, state = null, code = null, error = null, connected = null, monitoring = null;
 
         switch (Case)
         {
@@ -96,9 +102,15 @@ public partial class ProjectConnectHost
             case "unreachable":
                 address = "staging.taskbloom.app";
                 break;
-            case ReconnectCase:
+            case ReconnectCase or MovedCase or AnotherAppCase:
                 var project = World.Find(Scenario.GetSwitch(ProjectOpsHost.ProjectSwitch) ?? "crewboard") ?? World.Find("crewboard")!;
-                address = new Uri(project.Address).Authority;
+                address = Case switch
+                {
+                    MovedCase => $"my.{new Uri(project.Address).Authority}",
+                    AnotherAppCase => "taskbloom.app",
+                    _ => new Uri(project.Address).Authority
+                };
+                monitoring = project.Id.ToString();
                 break;
             case "callback":
                 (address, state, code) = ("taskbloom.app", MonitoringSampleWorld.SampleApprovalState, "workbench-sample-code");
@@ -117,6 +129,7 @@ public partial class ProjectConnectHost
         {
             ["address"] = address,
             ["project"] = (Joined?.ProjectId ?? Joined?.Id)?.ToString(),
+            ["monitoring"] = monitoring,
             ["state"] = state,
             ["code"] = code,
             ["error"] = error,

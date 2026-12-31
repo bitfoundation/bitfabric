@@ -319,6 +319,18 @@
   <data name="MonitoringReconnectProject" xml:space="preserve">
     <value>Reconnecter {0}</value>
   </data>
+  <data name="MonitoringMovedAppHelp" xml:space="preserve">
+    <value>Si votre application a changé d'adresse, saisissez la nouvelle. Son historique reste.</value>
+  </data>
+  <data name="MonitoringApprovingMovesIt" xml:space="preserve">
+    <value>En approuvant, vous déplacez {0} ici depuis {1}, avec tout son historique.</value>
+  </data>
+  <data name="MonitoringAddressAlreadyConnected" xml:space="preserve">
+    <value>{0} est déjà connecté à cette adresse.</value>
+  </data>
+  <data name="MonitoringAnotherAppAtAddress" xml:space="preserve">
+    <value>Une autre application ou un autre environnement se trouve à cette adresse, donc {0} n'a pas été déplacé.</value>
+  </data>
   <data name="MonitoringCacheAnswersForHomePage" xml:space="preserve">
     <value>Un cache répond à la place de votre page d'accueil</value>
   </data>
@@ -2154,9 +2166,6 @@
   </data>
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
     <value>bit Fabric a oublié son autorisation et ne lit plus rien. Son historique reste, et reprend quand vous le reconnectez.</value>
-  </data>
-  <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
-    <value>Se reconnecter avec un autre compte</value>
   </data>
   <data name="MonitoringYesDisconnect" xml:space="preserve">
     <value>Oui, déconnecter {0}</value>

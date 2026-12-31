@@ -59,7 +59,8 @@ public static partial class MonitoringSamples
                 AppTitle = existing.Name,
                 IsAlreadyAdded = true,
                 WatchedProjectName = existing.Name,
-                WatchedEnvironment = existing.Environment
+                WatchedEnvironment = existing.Environment,
+                WatchedAddress = existing.Address
             };
         }
 

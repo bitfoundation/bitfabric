@@ -56,7 +56,7 @@ public class ProjectsPageTests
         // A card that can't be read offers Reconnect, which looks for the app's address again.
         var reconnects = cut.FindAll(".project-card .reconnect a");
         Assert.HasCount(2, reconnects, "Needing reconnecting and disconnected.");
-        Assert.AreEqual($"{PageUrls.AddProject}?address=tasks.example", reconnects[0].GetAttribute("href"));
+        Assert.StartsWith($"{PageUrls.AddProject}?address=tasks.example&monitoring=", reconnects[0].GetAttribute("href"));
 
         // Only what needs you.
         cut.FindAll(".filters button[aria-pressed]").Single(tag => tag.TextContent.Contains("Needs attention")).Click();

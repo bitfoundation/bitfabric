@@ -319,6 +319,18 @@
   <data name="MonitoringReconnectProject" xml:space="preserve">
     <value>重新连接 {0}</value>
   </data>
+  <data name="MonitoringMovedAppHelp" xml:space="preserve">
+    <value>如果您的应用已换地址，请输入新地址。其历史记录会保留。</value>
+  </data>
+  <data name="MonitoringApprovingMovesIt" xml:space="preserve">
+    <value>批准后，{0} 会从 {1} 移到这里，并保留全部历史记录。</value>
+  </data>
+  <data name="MonitoringAddressAlreadyConnected" xml:space="preserve">
+    <value>{0} 已在此地址连接。</value>
+  </data>
+  <data name="MonitoringAnotherAppAtAddress" xml:space="preserve">
+    <value>此地址上是另一个应用或环境，因此 {0} 未移动。</value>
+  </data>
   <data name="MonitoringCacheAnswersForHomePage" xml:space="preserve">
     <value>缓存在代替您的首页响应</value>
   </data>
@@ -2154,9 +2166,6 @@
   </data>
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
     <value>bit Fabric 已忘记其批准，不再读取任何内容。其历史记录会保留，重新连接后继续记录。</value>
-  </data>
-  <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
-    <value>以其他人身份重新连接</value>
   </data>
   <data name="MonitoringYesDisconnect" xml:space="preserve">
     <value>是，断开 {0}</value>

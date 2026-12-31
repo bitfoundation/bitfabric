@@ -1,3 +1,4 @@
+using System.Globalization;
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 using Bit.Fabric.Shared.Infrastructure.Exceptions;
@@ -69,6 +70,41 @@ public sealed class MonitoringSampleWorld(Func<DateTimeOffset, List<SampleProjec
         return TeamCreated is not null;
     }
 
+    /// <summary>
+    /// What is at an address, for the environment that is reconnected there when one is: its app moved to any address that
+    /// isn't another project's or one of the samples, which are other apps.
+    /// </summary>
+    public AddressProbeResultDto Probe(string? typed, Guid? monitoringId)
+    {
+        var found = MonitoringSamples.Probe(typed, Projects);
+
+        if (monitoringId is not { } id)
+            return found;
+
+        var moving = Get(id);
+
+        if (moving.Address == found.Address)
+            return found;
+
+        if (found.IsAlreadyAdded)
+            throw new BadRequestException(string.Format(CultureInfo.CurrentCulture, AppStrings.MonitoringAddressAlreadyConnected, found.WatchedProjectName));
+
+        if (found.Outcome is AddressProbeOutcome.Found)
+        {
+            if (MonitoringSamples.Addresses.Any(sample => $"https://{sample.Host}" == found.Address))
+                throw new BadRequestException(string.Format(CultureInfo.CurrentCulture, AppStrings.MonitoringAnotherAppAtAddress, moving.Name));
+
+            found.AppTitle = moving.Name;
+        }
+
+        found.IsAlreadyAdded = true;
+        found.WatchedProjectName = moving.Name;
+        found.WatchedEnvironment = moving.Environment;
+        found.WatchedAddress = moving.Address;
+
+        return found;
+    }
+
     /// <summary>Starts an approval in the customer's app: the address of its sample approval page, with the state it comes back with.</summary>
     public string BeginApproval(AddressProbeResultDto found, StartConnectRequestDto request)
     {
@@ -98,8 +134,10 @@ public sealed class MonitoringSampleWorld(Func<DateTimeOffset, List<SampleProjec
         var found = approval.Found ?? MonitoringSamples.Probe("taskbloom.app", Projects);
         var now = MonitoringSamples.Now();
 
-        if (Projects.FirstOrDefault(project => project.Address == found.Address) is { } existing)
+        if (Projects.FirstOrDefault(project => project.Address == (found.WatchedAddress ?? found.Address)) is { } existing)
         {
+            existing.Address = found.Address!;
+            existing.ServerAddress = found.ServerAddress == found.Address ? null : found.ServerAddress;
             existing.ConnectionStatus = ProjectConnectionStatus.Connected;
             existing.ConnectionProblem = null;
             existing.CheckedAt = now;

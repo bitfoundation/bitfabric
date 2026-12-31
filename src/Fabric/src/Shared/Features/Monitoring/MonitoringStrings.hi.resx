@@ -319,6 +319,18 @@
   <data name="MonitoringReconnectProject" xml:space="preserve">
     <value>{0} को फिर से जोड़ें</value>
   </data>
+  <data name="MonitoringMovedAppHelp" xml:space="preserve">
+    <value>अगर आपका ऐप नए पते पर चला गया है, तो उसका नया पता लिखें। इसका इतिहास बना रहता है।</value>
+  </data>
+  <data name="MonitoringApprovingMovesIt" xml:space="preserve">
+    <value>स्वीकृत करने पर {0} अपने पूरे इतिहास के साथ {1} से यहाँ आ जाता है।</value>
+  </data>
+  <data name="MonitoringAddressAlreadyConnected" xml:space="preserve">
+    <value>{0} इस पते पर पहले से जुड़ा है।</value>
+  </data>
+  <data name="MonitoringAnotherAppAtAddress" xml:space="preserve">
+    <value>इस पते पर कोई दूसरा ऐप या environment है, इसलिए {0} को नहीं बदला गया।</value>
+  </data>
   <data name="MonitoringCacheAnswersForHomePage" xml:space="preserve">
     <value>आपके होम पेज की जगह एक कैश जवाब देता है</value>
   </data>
@@ -2154,9 +2166,6 @@
   </data>
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
     <value>bit Fabric अपनी मंज़ूरी भूल गया है और कुछ नहीं पढ़ता। इसका इतिहास बना रहता है, और फिर से कनेक्ट करने पर आगे बढ़ता है।</value>
-  </data>
-  <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
-    <value>किसी और के रूप में फिर से कनेक्ट करें</value>
   </data>
   <data name="MonitoringYesDisconnect" xml:space="preserve">
     <value>हाँ, {0} डिस्कनेक्ट करें</value>

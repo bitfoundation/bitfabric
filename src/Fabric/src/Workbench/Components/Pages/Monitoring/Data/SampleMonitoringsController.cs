@@ -87,14 +87,14 @@ public sealed class SampleMonitoringsController(IMonitoringSampleScenario scenar
             // Longer than a page load: it reads the address, its well-known file, its manifest and its server.
             await Task.Delay(700, cancellationToken);
 
-            return await Load("probe", () => MonitoringSamples.Probe(request.Address, World.Projects),
+            return await Load("probe", () => World.Probe(request.Address, request.MonitoringId),
                 () => new AddressProbeResultDto { Outcome = AddressProbeOutcome.NotFound, Address = $"https://{MonitoringSamples.HostOf(request.Address)}" }, cancellationToken);
         }
     }
 
     public Task<StartConnectResponseDto> StartConnect(StartConnectRequestDto request, CancellationToken cancellationToken) => Save(() =>
     {
-        var found = MonitoringSamples.Probe(request.Address, World.Projects);
+        var found = World.Probe(request.Address, request.MonitoringId);
 
         if (found.Outcome is not AddressProbeOutcome.Found)
             throw new BadRequestException(AppStrings.MonitoringHealthReportNotFoundAtAddress);

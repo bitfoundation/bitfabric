@@ -319,6 +319,18 @@
   <data name="MonitoringReconnectProject" xml:space="preserve">
     <value>إعادة ربط {0}</value>
   </data>
+  <data name="MonitoringMovedAppHelp" xml:space="preserve">
+    <value>إذا انتقل تطبيقك، فاكتب عنوانه الجديد. يبقى سجله كما هو.</value>
+  </data>
+  <data name="MonitoringApprovingMovesIt" xml:space="preserve">
+    <value>الموافقة تنقل {0} إلى هنا من {1} مع سجله كاملًا.</value>
+  </data>
+  <data name="MonitoringAddressAlreadyConnected" xml:space="preserve">
+    <value>{0} مرتبط بالفعل على هذا العنوان.</value>
+  </data>
+  <data name="MonitoringAnotherAppAtAddress" xml:space="preserve">
+    <value>يوجد تطبيق آخر أو بيئة أخرى على هذا العنوان، لذلك لم يُنقل {0}.</value>
+  </data>
   <data name="MonitoringCacheAnswersForHomePage" xml:space="preserve">
     <value>ذاكرة تخزين مؤقت تجيب بدلًا من صفحتك الرئيسية</value>
   </data>
@@ -2154,9 +2166,6 @@
   </data>
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
     <value>نسي bit Fabric موافقته ولا يقرأ شيئًا. يبقى سجله، ويستمر عندما تعيد ربطه.</value>
-  </data>
-  <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
-    <value>أعد التوصيل كشخص آخر</value>
   </data>
   <data name="MonitoringYesDisconnect" xml:space="preserve">
     <value>نعم، افصل {0}</value>

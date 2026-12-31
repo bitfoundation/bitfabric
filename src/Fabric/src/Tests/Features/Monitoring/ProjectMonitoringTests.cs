@@ -337,7 +337,7 @@ public partial class ProjectMonitoringTests
     [TestMethod]
     public async Task TheApprovalsAnswer_Should_GoBackToThePageThatOpenedIt()
     {
-        var customerApp = new FakeCustomerApp();
+        var customerApp = new FakeCustomerApp { Environment = "Production" };
         await using var server = await StartServer(customerApp);
         await using var client = await SignInWithATeamOfTheirOwn(server);
         var projects = client.GetController<IMonitoringsController>();
@@ -348,9 +348,9 @@ public partial class ProjectMonitoringTests
 
         using var browser = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false });
 
-        async Task<string> AnswerFor(int? localHttpPort)
+        async Task<string> AnswerFor(int? localHttpPort, Guid? monitoringId = null)
         {
-            var start = await projects.StartConnect(new() { Address = "customer.example", ProjectId = shop.ProjectId, Environment = "Test", LocalHttpPort = localHttpPort, LocalHttpNonce = localHttpPort is null ? null : "nonce" }, TestContext.CancellationToken);
+            var start = await projects.StartConnect(new() { Address = "customer.example", ProjectId = shop.ProjectId, Environment = "Test", MonitoringId = monitoringId, LocalHttpPort = localHttpPort, LocalHttpNonce = localHttpPort is null ? null : "nonce" }, TestContext.CancellationToken);
             var authorize = QueryHelpers.ParseQuery(new Uri(start.AuthorizeUrl!).Query);
 
             using var answer = await browser.GetAsync(QueryHelpers.AddQueryString(authorize["redirect_uri"]!, new Dictionary<string, string?> { ["state"] = authorize["state"], ["code"] = "approved", ["iss"] = customerApp.Server }), TestContext.CancellationToken);
@@ -367,6 +367,9 @@ public partial class ProjectMonitoringTests
         Assert.StartsWith($"{PageUrls.AddProjectCallback}?state=", interop["url"].ToString(), "The add page's own address, which it recognizes.");
         Assert.Contains("code=approved", interop["url"].ToString());
         Assert.Contains($"address=https%3A%2F%2Fcustomer.example&project={shop.ProjectId}", interop["url"].ToString(), "So the page can start over with both when the approval was declined.");
+
+        var reconnecting = QueryHelpers.ParseQuery(new Uri(await AnswerFor(localHttpPort: null, shop.Id)).Query);
+        Assert.Contains($"address=https%3A%2F%2Fcustomer.example&monitoring={shop.Id}", reconnecting["url"].ToString(), "Starting over still moves the same environment.");
 
         // In a native app: to its local server, which hands it to the app.
         var native = new Uri(await AnswerFor(localHttpPort: 41234));
@@ -635,9 +638,9 @@ public partial class ProjectMonitoringTests
     }
 
     /// <summary>The add flow, the way the browser goes through it: start, the customer app's approval, the callback.</summary>
-    private async Task<MonitoringDto> Connect(IMonitoringsController projects, FakeCustomerApp customerApp, string address, Guid? projectId = null, string? environment = null)
+    private async Task<MonitoringDto> Connect(IMonitoringsController projects, FakeCustomerApp customerApp, string address, Guid? projectId = null, string? environment = null, Guid? monitoringId = null)
     {
-        var start = await projects.StartConnect(new() { Address = address, ProjectId = projectId, Environment = environment }, TestContext.CancellationToken);
+        var start = await projects.StartConnect(new() { Address = address, ProjectId = projectId, Environment = environment, MonitoringId = monitoringId }, TestContext.CancellationToken);
         var authorize = QueryHelpers.ParseQuery(new Uri(start.AuthorizeUrl!).Query);
 
         Assert.AreEqual("bitfabric", authorize["scope"].ToString());

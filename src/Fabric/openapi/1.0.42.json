@@ -6914,6 +6914,13 @@
               "string"
             ],
             "description": "The environment already watching this address, such as Test, which approving again keeps."
+          },
+          "watchedAddress": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The address that environment has now, which differs from string? AddressProbeResultDto.Address when reconnecting moves it."
           }
         }
       },
@@ -10301,6 +10308,14 @@
               "string"
             ],
             "description": "The app's address, as the customer typed it: `myapp.com` or `https://myapp.com`."
+          },
+          "monitoringId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The environment to reconnect, whose app may have moved to string? ProbeAddressRequestDto.Address; null when adding one.",
+            "format": "uuid"
           }
         }
       },
@@ -13694,6 +13709,13 @@
               "string"
             ],
             "description": "The project the environment joins, from its page's \"Add an environment\"; null for a new project named\r\nstring? StartConnectRequestDto.Name. Either way, a project of the team with the id the app reports takes it instead.",
+            "format": "uuid"
+          },
+          "monitoringId": {
+            "type": [
+              "null",
+              "string"
+            ],
             "format": "uuid"
           },
           "environment": {

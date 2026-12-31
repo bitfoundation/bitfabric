@@ -60,6 +60,21 @@ public class ProjectConnectUITests : AppViewPageTest
     }
 
     [TestMethod]
+    public async Task Reconnecting_Should_MoveTheAppToTheAddressTyped()
+    {
+        await OpenPreview(PageKey, "?sw-case=reconnect-another-app");
+        await Expect(Page.GetByText(string.Format(CultureInfo.CurrentCulture, AppStrings.MonitoringAnotherAppAtAddress, "Crewboard"))).ToBeVisibleAsync();
+
+        await Page.GetByPlaceholder("yourapp.com").FillAsync("my.crewboard.app");
+        await Press(Button(AppStrings.MonitoringFindMyApp));
+        await Expect(Page.GetByText("crewboard.app\u2069")).ToBeVisibleAsync();
+
+        await Press(Button(AppStrings.MonitoringContinueToApproval));
+        await Press(Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.MonitoringOpenTheProject }));
+        await Expect(Page.GetByText("my.crewboard.app").First).ToBeVisibleAsync();
+    }
+
+    [TestMethod]
     public async Task TryAgain_Should_LookForTheAddressAgainInItsProject()
     {
         await OpenPreview(PageKey, "?sw-case=callback-declined");

@@ -85,7 +85,7 @@ public class AddProjectPageTests
         A.CallTo(() => monitorings.CompleteConnect(A<CompleteConnectRequestDto>._, A<CancellationToken>._))
             .Throws(isLostConnection ? new TransientException("Can't reach the server.") : new InvalidOperationException("The database is away."));
 
-        var startOver = $"{PageUrls.AddProject}?address=https%3A%2F%2Fshop.example&project={Guid.NewGuid()}";
+        var startOver = $"{PageUrls.AddProject}?address=https%3A%2F%2Fshop.example&project={Guid.NewGuid()}&monitoring={Guid.NewGuid()}";
         var cut = Open(ctx, inAWindow ? PageUrls.AddProject : startOver.Replace(PageUrls.AddProject, PageUrls.AddProjectCallback) + "&state=state&code=approved");
 
         if (inAWindow)
@@ -179,6 +179,44 @@ public class AddProjectPageTests
 
         cut.WaitForAssertion(() => Assert.AreEqual("Reconnect Shop", cut.FindComponent<AppPageData>().Instance.Title));
         Assert.Contains("It's already in Shop", cut.Markup);
+    }
+
+    [TestMethod]
+    public async Task ReconnectingAnAppThatMoved_Should_SayWhereItMovesFrom_AndMoveThatEnvironment()
+    {
+        var monitoringId = Guid.NewGuid();
+        await using var server = await StartServer();
+        await using var ctx = CreateContext(server);
+        var moved = Found("new.example", "Shop app");
+        (moved.IsAlreadyAdded, moved.WatchedProjectName, moved.WatchedEnvironment, moved.WatchedAddress) = (true, "Shop", "Test", "https://old.example");
+        A.CallTo(() => monitorings.ProbeAddress(A<ProbeAddressRequestDto>.That.Matches(request => request.MonitoringId == monitoringId), A<CancellationToken>._))
+            .Returns(new AddressProbeResultDto { Outcome = AddressProbeOutcome.Unreachable, Address = "https://old.example" });
+        A.CallTo(() => monitorings.ProbeAddress(A<ProbeAddressRequestDto>.That.Matches(request => request.MonitoringId == monitoringId && request.Address == "new.example"), A<CancellationToken>._)).Returns(moved);
+
+        var cut = Open(ctx, $"{PageUrls.AddProject}?address=old.example&monitoring={monitoringId}");
+        cut.WaitForAssertion(() => Assert.Contains("old.example didn't answer", cut.Markup));
+        Assert.Contains("If your app has moved, type its new address.", cut.Markup);
+
+        Find(cut, "new.example");
+        cut.WaitForAssertion(() => Assert.Contains("Approving moves Shop here from \u2068old.example\u2069", cut.Find(".result").TextContent));
+
+        await Approve(cut);
+        A.CallTo(() => monitorings.StartConnect(A<StartConnectRequestDto>.That.Matches(request => request.MonitoringId == monitoringId && request.Address == "https://new.example"), A<CancellationToken>._)).MustHaveHappenedOnceExactly();
+    }
+
+    [TestMethod]
+    public async Task ReconnectingWhereAnotherAppIs_Should_SaySoOnThePage()
+    {
+        await using var server = await StartServer();
+        await using var ctx = CreateContext(server);
+        A.CallTo(() => monitorings.ProbeAddress(A<ProbeAddressRequestDto>._, A<CancellationToken>._)).Throws(new BadRequestException("Another app is there."));
+
+        var cut = Open(ctx, $"{PageUrls.AddProject}?address=other.example&monitoring={Guid.NewGuid()}");
+
+        cut.WaitForAssertion(() => Assert.Contains("Another app is there.", cut.Markup));
+        Assert.AreEqual("Reconnect", cut.FindComponent<AppPageData>().Instance.Title);
+        await Type(cut, "new.example");
+        Assert.DoesNotContain("Another app is there.", cut.Markup, "It was about the address before.");
     }
 
     /// <summary>A live region that arrives together with its text is often not read, so it is there before Find is pressed.</summary>

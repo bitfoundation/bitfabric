@@ -21,9 +21,9 @@ public sealed class SampleProject
     public string Environment { get; set; } = "Production";
 
     /// <summary><c>https://host</c>.</summary>
-    public required string Address { get; init; }
+    public required string Address { get; set; }
 
-    public string? ServerAddress { get; init; }
+    public string? ServerAddress { get; set; }
 
     public bool HasStaticFrontEnd { get; set; }
 

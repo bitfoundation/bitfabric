@@ -897,6 +897,8 @@ public static class WorkbenchPageCatalog
                     new("callback", "Back from the approval, approved"),
                     new(ProjectConnectHost.DeclinedCallbackCase, "Back from the approval, declined"),
                     new(ProjectConnectHost.ReconnectCase, "Reconnecting an app"),
+                    new(ProjectConnectHost.MovedCase, "Reconnecting an app that moved"),
+                    new(ProjectConnectHost.AnotherAppCase, "Reconnecting, another app there"),
                     new(ProjectConnectHost.ConnectedCase, "Connected, readings arriving"),
                     new(ProjectConnectHost.AllInCase, "Connected, every location in"),
                     new(ProjectConnectHost.BlockedCase, "Connected, notifications blocked"),

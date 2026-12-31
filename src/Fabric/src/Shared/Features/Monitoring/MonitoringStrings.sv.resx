@@ -319,6 +319,18 @@
   <data name="MonitoringReconnectProject" xml:space="preserve">
     <value>Anslut {0} igen</value>
   </data>
+  <data name="MonitoringMovedAppHelp" xml:space="preserve">
+    <value>Om din app har flyttat, skriv dess nya adress. Historiken finns kvar.</value>
+  </data>
+  <data name="MonitoringApprovingMovesIt" xml:space="preserve">
+    <value>När du godkänner flyttas {0} hit från {1}, med hela historiken.</value>
+  </data>
+  <data name="MonitoringAddressAlreadyConnected" xml:space="preserve">
+    <value>{0} är redan ansluten på den här adressen.</value>
+  </data>
+  <data name="MonitoringAnotherAppAtAddress" xml:space="preserve">
+    <value>En annan app eller miljö finns på den här adressen, så {0} flyttades inte.</value>
+  </data>
   <data name="MonitoringCacheAnswersForHomePage" xml:space="preserve">
     <value>En cache svarar för din startsida</value>
   </data>
@@ -2154,9 +2166,6 @@
   </data>
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
     <value>bit Fabric har glömt sitt godkännande och läser ingenting. Historiken finns kvar och fortsätter när du ansluter igen.</value>
-  </data>
-  <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
-    <value>Anslut igen som någon annan</value>
   </data>
   <data name="MonitoringYesDisconnect" xml:space="preserve">
     <value>Ja, koppla från {0}</value>

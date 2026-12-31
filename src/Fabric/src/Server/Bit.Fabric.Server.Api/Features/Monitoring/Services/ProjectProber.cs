@@ -220,9 +220,7 @@ public partial class ProjectProber
             await dbContext.SaveChangesAsync(cancellationToken);
 
             var http = httpClientFactory.CreateClient(MonitoringHttp.ClientName);
-            using var request = new HttpRequestMessage(HttpMethod.Get, $"{connection.Resource!.TrimEnd('/')}{SettingsPath}");
-            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", oauthClient.Unprotect(connection.ProtectedAccessToken!));
-            (request.Version, request.VersionPolicy) = (http.DefaultRequestVersion, http.DefaultVersionPolicy);
+            using var request = RequestOf(http, connection.Resource!, SettingsPath, oauthClient.Unprotect(connection.ProtectedAccessToken!));
 
             using var response = await http.SendAsync(request, cancellationToken);
             var body = response.StatusCode is HttpStatusCode.OK && response.Content.Headers.ContentType?.MediaType is "application/json"
@@ -255,6 +253,36 @@ public partial class ProjectProber
     private static readonly string HealthPath = BitFabricPaths.HealthV1[BitFabricPaths.Prefix.Length..];
 
     private static readonly string SettingsPath = BitFabricPaths.SettingsV1[BitFabricPaths.Prefix.Length..];
+
+    /// <param name="resource">The one the token was issued for, so the request always matches its audience.</param>
+    private static HttpRequestMessage RequestOf(HttpClient http, string resource, string path, string accessToken)
+        => new(HttpMethod.Get, $"{resource.TrimEnd('/')}{path}")
+        {
+            Headers = { Authorization = new AuthenticationHeaderValue("Bearer", accessToken) },
+            // A request built by hand starts at HTTP/1.1; this one goes as the home page's does.
+            Version = http.DefaultRequestVersion,
+            VersionPolicy = http.DefaultVersionPolicy
+        };
+
+    /// <summary>The report of an app that isn't watched at that address yet; null when it gives none.</summary>
+    public async Task<HealthReportDto?> ReadReport(string resource, string accessToken, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var http = httpClientFactory.CreateClient(MonitoringHttp.ClientName);
+            using var request = RequestOf(http, resource, HealthPath, accessToken);
+            using var response = await http.SendAsync(request, cancellationToken);
+
+            return response.Content.Headers.ContentType?.MediaType is "application/json"
+                ? await response.Content.ReadFromJsonAsync(AppJsonContext.Default.HealthReportDto, cancellationToken)
+                : null;
+        }
+        catch (Exception exp) when (exp is HttpRequestException or JsonException || (exp is TaskCanceledException && cancellationToken.IsCancellationRequested is false))
+        {
+            logger.LogInformation("No health report to read at {Resource}: {Reason}", resource, exp.Message);
+            return null;
+        }
+    }
 
     /// <summary>
     /// The app's own icon, on the first round, after each deployment and once a day (See ProjectIcons). A round that
@@ -580,12 +608,7 @@ public partial class ProjectProber
             try
             {
                 var http = httpClientFactory.CreateClient(MonitoringHttp.ClientName);
-                // The resource the token was issued for, so the request always matches its audience.
-                using var request = new HttpRequestMessage(HttpMethod.Get, $"{connection.Resource!.TrimEnd('/')}{HealthPath}");
-                request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
-                // A request built by hand starts at HTTP/1.1; this one goes as the home page's does.
-                (request.Version, request.VersionPolicy) = (http.DefaultRequestVersion, http.DefaultVersionPolicy);
-
+                using var request = RequestOf(http, connection.Resource!, HealthPath, accessToken);
                 using var response = await http.SendAsync(request, cancellationToken);
                 probe.ReportMs = (int)stopwatch.ElapsedMilliseconds;
 

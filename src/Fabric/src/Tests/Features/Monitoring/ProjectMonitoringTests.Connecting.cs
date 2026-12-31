@@ -171,6 +171,84 @@ public partial class ProjectMonitoringTests
         await IsRefused(nameof(AppStrings.MonitoringApprovalFromDifferentApp), Finish(owner, await Start(), "https://other.example"));
     }
 
+    /// <summary>The team named the environment QA; what its app runs as is what its settings said last.</summary>
+    [TestMethod]
+    public async Task AnAppThatMoved_Should_KeepItsEnvironmentAndHistory()
+    {
+        var customerApp = AppOf(Guid.NewGuid(), "https://customer.example");
+        await using var server = await StartServer(customerApp);
+        await using var client = await SignInWithATeamOfTheirOwn(server);
+        var projects = client.GetController<IMonitoringsController>();
+        var project = await Connect(projects, customerApp, "customer.example", environment: "QA");
+        var rounds = await RoundsOf(server, project.Id);
+
+        customerApp.Address = customerApp.Server = "https://app.customer.example";
+        customerApp.Others.Add(new() { Address = "https://customer.example", Answers = false });
+
+        var found = await projects.ProbeAddress(new() { Address = "app.customer.example", MonitoringId = project.Id }, TestContext.CancellationToken);
+        Assert.AreEqual((true, "QA", "https://customer.example"), (found.IsAlreadyAdded, found.WatchedEnvironment, found.WatchedAddress));
+
+        await Connect(projects, customerApp, "app.customer.example", monitoringId: project.Id);
+
+        var moved = await CardOf(projects);
+        Assert.AreEqual((project.Id, project.ProjectId, "QA", "https://app.customer.example", ProjectConnectionStatus.Connected, ProjectHealth.Operational),
+                        (moved.Id, moved.ProjectId, moved.Environment, moved.Address, moved.ConnectionStatus, moved.Health));
+        Assert.AreEqual(rounds + 1, await RoundsOf(server, project.Id), "The rounds before the move are still its own.");
+    }
+
+    /// <summary>Another environment of the project is told before the approval, and another project once its report is read.</summary>
+    [TestMethod]
+    public async Task ReconnectingWhereAnotherAppIs_Should_BeRefused_AndMoveNothing()
+    {
+        var projectId = Guid.NewGuid();
+        var customerApp = AppOf(projectId, "https://customer.example");
+        var itsProduction = AppOf(projectId, "https://live.example", "Production");
+        var anotherProject = AppOf(Guid.NewGuid(), "https://other.example");
+        var connected = AppOf(projectId, "https://staging.example", "Staging");
+        customerApp.Others.AddRange([itsProduction, anotherProject, connected]);
+        await using var server = await StartServer(customerApp);
+        await using var client = await SignInWithATeamOfTheirOwn(server);
+        var projects = client.GetController<IMonitoringsController>();
+        var project = await Connect(projects, customerApp, "customer.example", environment: "Test");
+        await Connect(projects, connected, "staging.example", environment: "Staging");
+
+        async Task IsRefused(string reason, Func<Task> reconnecting)
+            => Assert.AreEqual(reason, (await Assert.ThrowsExactlyAsync<BadRequestException>(reconnecting)).Key);
+
+        await IsRefused(nameof(AppStrings.MonitoringAnotherAppAtAddress), () => projects.ProbeAddress(new() { Address = "live.example", MonitoringId = project.Id }, TestContext.CancellationToken));
+        await IsRefused(nameof(AppStrings.MonitoringAddressAlreadyConnected), () => projects.ProbeAddress(new() { Address = "staging.example", MonitoringId = project.Id }, TestContext.CancellationToken));
+        await IsRefused(nameof(AppStrings.MonitoringAnotherAppAtAddress), () => Connect(projects, anotherProject, "other.example", monitoringId: project.Id));
+
+        await Probe(server, project.Id);
+        var kept = (await projects.GetMonitorings(null, TestContext.CancellationToken)).Single(card => card.Id == project.Id);
+        Assert.AreEqual(("https://customer.example", ProjectConnectionStatus.Connected), (kept.Address, kept.ConnectionStatus), "Its own approval still reads it.");
+    }
+
+    [TestMethod]
+    public async Task ReconnectingAnotherTeamsEnvironment_Should_BeRefused()
+    {
+        var customerApp = AppOf(Guid.NewGuid(), "https://customer.example");
+        await using var server = await StartServer(customerApp);
+        await using var owner = await SignInWithATeamOfTheirOwn(server);
+        var project = await Connect(owner.GetController<IMonitoringsController>(), customerApp, "customer.example");
+        customerApp.Address = customerApp.Server = "https://app.customer.example";
+
+        await using var stranger = await SignInWithATeamOfTheirOwn(server);
+        var strangersProjects = stranger.GetController<IMonitoringsController>();
+
+        await Assert.ThrowsExactlyAsync<ResourceNotFoundException>(() => strangersProjects.ProbeAddress(new() { Address = "app.customer.example", MonitoringId = project.Id }, TestContext.CancellationToken));
+        await Assert.ThrowsExactlyAsync<ResourceNotFoundException>(() => strangersProjects.StartConnect(new() { Address = "app.customer.example", MonitoringId = project.Id }, TestContext.CancellationToken));
+    }
+
+    /// <summary>An app that says which project and environment it is, as every one on today's template does.</summary>
+    private static FakeCustomerApp AppOf(Guid projectId, string address, string environment = "Test")
+    {
+        FakeCustomerApp app = new() { Address = address, Server = address, Environment = environment };
+        app.Report.ProjectId = projectId;
+        app.Settings.Deployment.Environment = environment;
+        return app;
+    }
+
     /// <summary>Each call makes bit Fabric's server read the address it is given.</summary>
     [TestMethod]
     public async Task LookingForApps_Should_HaveALimitPerPerson()
