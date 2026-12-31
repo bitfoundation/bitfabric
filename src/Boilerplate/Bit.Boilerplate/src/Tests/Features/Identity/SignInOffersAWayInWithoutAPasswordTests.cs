@@ -49,5 +49,9 @@ public class SignInOffersAWayInWithoutAPasswordTests : AppPageTest
         await emailField.PressSequentiallyAsync(MagicLinkSignInUtils.NewTestEmail());
         await emailField.PressAsync("Enter");
         await Expect(Page.Locator(".bit-otp-inp")).ToHaveCountAsync(6);
+
+        // A link leaves the open code box at the first press.
+        await Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.BackToHome }).ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Uri(server.WebAppAddress, PageUrls.Home).ToString());
     }
 }
