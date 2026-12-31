@@ -35,6 +35,7 @@ public class UserFeaturesAndQuotasTests
 
         await using var memberClient = server.CreateAppClient();
         var (memberEmail, memberId) = await TestAccountUtils.CreateAndSignIn(memberClient, cancellationToken);
+        Assert.IsFalse((await users.GetClaims(memberId, cancellationToken)).IsInTenant, "Nothing given here would reach her before she joins.");
         await JoinTheSeededTenant(server, memberClient, memberId);
 
         // ---- Given to her, features and a quota reach her token at its next refresh ----
@@ -43,6 +44,7 @@ public class UserFeaturesAndQuotasTests
         await users.AddClaims(memberId, [.. seeingFeatures.Select(Feature), Quota(AppQuotas.MaxPrivilegedSessions, "4")], cancellationToken);
 
         var claims = await users.GetClaims(memberId, cancellationToken);
+        Assert.IsTrue(claims.IsInTenant);
         Assert.AreSequenceEqual(seeingFeatures, claims.Claims.Where(c => c.ClaimType == AppClaimTypes.FEATURES).Select(c => c.ClaimValue), SequenceOrder.InAnyOrder);
 
         var member = await RefreshedPrincipal(memberClient);

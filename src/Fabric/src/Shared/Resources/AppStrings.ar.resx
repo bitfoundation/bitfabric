@@ -429,7 +429,7 @@
     <value>متصل</value>
   </data>
   <data name="Recently" xml:space="preserve">
-    <value>حديثًا</value>
+    <value>شوهد قبل بضع دقائق</value>
   </data>
   <data name="Update" xml:space="preserve">
     <value>تحديث</value>
@@ -1137,7 +1137,7 @@
     <value>إدارة المستخدمين</value>
   </data>
   <data name="FeatureUsersManageDescription" xml:space="preserve">
-    <value>حذف المستخدمين وتسجيل خروجهم من أجهزتهم. يشمل عرضهم.</value>
+    <value>تعطيل المستخدمين وحذفهم وتسجيل خروجهم من أجهزتهم. يشمل عرضهم.</value>
   </data>
   <data name="FeatureTenantManage" xml:space="preserve">
     <value>إدارة الفريق</value>

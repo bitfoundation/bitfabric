@@ -1,4 +1,5 @@
 using Bit.Fabric.Shared.Features.Tenants.Dtos;
+using Microsoft.AspNetCore.Components.Web;
 namespace Bit.Fabric.Client.Core.Components.Pages.Management;
 
 public partial class UsersPage
@@ -10,11 +11,16 @@ public partial class UsersPage
     /// <summary>The open user, so a link, a reload and Back find them. Read as text, so a broken id opens the list instead of failing.</summary>
     [SupplyParameterFromQuery(Name = "id")] private string? IdInUrl { get; set; }
 
+    /// <summary>The tab it opens on, by the tab's key.</summary>
+    [SupplyParameterFromQuery(Name = "tab")] private string? TabInUrl { get; set; }
+
     private string? openedIdInUrl;
+    private Guid? currentUserId;
     private UserDto? selectedUser;
     private int? onlineUsersCount;
     private bool isIdCopied;
     private bool isLoadingSessions;
+    private bool sessionsLoadFailed;
     private string? sessionSearchText;
     private bool isDeleteUserDialogOpen;
     private bool isDisableUserDialogOpen;
@@ -29,7 +35,9 @@ public partial class UsersPage
     private bool loadFailed;
     private long? usersCount;
     private BitSearchBox searchBox = default!;
+    private BitButton? backButton;
     private BitVirtualize<UserDto> usersList = default!;
+    private readonly Dictionary<Guid, (int Index, UserDto User)> rows = [];
     private ButilSubscription[] searchShortcuts = [];
     private bool canManageUsers;
     /// <summary>With Users_Manage_Global the list holds every tenant's users, while a user's features are still the current tenant's.</summary>
@@ -44,6 +52,7 @@ public partial class UsersPage
     private List<ClaimDto> quotaDefaults = [];
     private UserClaimsDto userClaims = new();
     private Guid? loadedClaimsUserId;
+    private bool claimsLoadFailed;
     private CancellationTokenSource? loadUserClaimsCts;
 
 
@@ -60,6 +69,7 @@ public partial class UsersPage
 
         var user = (await AuthenticationStateTask).User;
 
+        currentUserId = user.GetUserId();
         canManageUsers = user.HasFeature(AppFeatures.Management.Users_Manage);
         showsAllTenants = user.HasFeature(AppFeatures.Management.Users_Manage_Global);
         canInvite = await AuthorizationService.IsAuthorized(user, AppFeatures.Management.Tenant_Invite);
@@ -89,8 +99,7 @@ public partial class UsersPage
         }
         else if (id != selectedUser?.Id && await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken))
         {
-            var query = new ODataQuery { Filter = $"{nameof(UserDto.Id)} eq {id}", Top = 1 };
-            var user = (await userManagementController.WithQuery(query.ToString()).GetUsers(CurrentCancellationToken)).Items.FirstOrDefault();
+            var user = await FindUser(id);
 
             if (IdInUrl != idInUrl) return; // Another one was opened meanwhile.
 
@@ -125,11 +134,21 @@ public partial class UsersPage
         return hint;
     }
 
+    /// <summary>With Users_Manage_Global the list holds people of other tenants too, who can be given nothing in this one.</summary>
+    private string UserNotInTenantText => Localizer[nameof(AppStrings.UserNotInTenant), selectedUser?.DisplayName ?? "", CurrentTenant?.DisplayName ?? ""];
+
     private async Task LoadQuotaDefaults()
     {
-        if (canSetQuotas is false) return;
+        if (canSetQuotas is false || quotaDefaults.Count > 0) return;
 
-        quotaDefaults = await roleManagementController.GetQuotaDefaults(CurrentCancellationToken);
+        try
+        {
+            quotaDefaults = await roleManagementController.GetQuotaDefaults(CurrentCancellationToken);
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException) // The fields then only miss the hint of the default.
+        {
+            ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
+        }
     }
 
     protected override async Task OnAfterFirstRenderAsync()
@@ -157,6 +176,18 @@ public partial class UsersPage
             loadFailed = false;
             usersCount = page.TotalCount;
 
+            for (var i = 0; i < page.Items.Length; i++)
+            {
+                if (page.Items[i].Id == selectedUser?.Id)
+                {
+                    // The row and the details show the same user, so a change made on one side shows on the other.
+                    page.Items[i].Patch(selectedUser);
+                    page.Items[i] = selectedUser;
+                }
+
+                rows[page.Items[i].Id] = (request.StartIndex + i, page.Items[i]);
+            }
+
             return new(page.Items, (int)page.TotalCount);
         }
         catch (Exception) when (request.CancellationToken.IsCancellationRequested) // A newer read took its place
@@ -179,7 +210,8 @@ public partial class UsersPage
     private IReadOnlyDictionary<string, object> UserRowAttributes(UserDto user) => new Dictionary<string, object>
     {
         ["aria-selected"] = user.Id == selectedUser?.Id ? "true" : "false",
-        ["onfocus"] = EventCallback.Factory.Create(this, WrapHandled(() => SelectUser(user)))
+        ["onclick"] = EventCallback.Factory.Create(this, WrapHandled(() => OpenUser(user))),
+        ["onkeydown"] = EventCallback.Factory.Create(this, WrapHandled(async (KeyboardEventArgs e) => { if (e.Key is "Enter") await OpenUser(user); }))
     };
 
     private async Task RefreshData()
@@ -188,20 +220,70 @@ public partial class UsersPage
 
         await SelectUser(null);
 
-        await Task.WhenAll(usersList.RefreshDataAsync(), LoadOnlineUsersCount());
+        await Task.WhenAll(usersList.RefreshDataAsync(), LoadOnlineUsersCount(), LoadQuotaDefaults());
     }
 
     private async Task LoadOnlineUsersCount()
     {
-        onlineUsersCount = await userManagementController.GetOnlineUsersCount(CurrentCancellationToken);
+        try
+        {
+            onlineUsersCount = await userManagementController.GetOnlineUsersCount(CurrentCancellationToken);
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException) // The list is there without it.
+        {
+            onlineUsersCount = null;
+            ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
+        }
+    }
+
+    private async Task<UserDto?> FindUser(Guid id)
+    {
+        var query = new ODataQuery { Filter = $"{nameof(UserDto.Id)} eq {id}", Top = 1 };
+
+        return (await userManagementController.WithQuery(query.ToString()).GetUsers(CurrentCancellationToken)).Items.FirstOrDefault();
+    }
+
+    private async Task OpenUser(UserDto user)
+    {
+        if (user.Id == selectedUser?.Id) return;
+
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
+        await Task.WhenAll(SelectUser(user), FocusDetails());
+    }
+
+    /// <summary>On a phone the details take the place of the list, and the row that had the focus goes with it.</summary>
+    private async Task FocusDetails()
+    {
+        StateHasChanged();
+        await Task.Yield();
+
+        await (backButton?.FocusAsync() ?? ValueTask.CompletedTask);
+    }
+
+    private async Task CloseUser()
+    {
+        if (selectedUser is not { } user) return;
+
+        await SelectUser(null);
+
+        StateHasChanged();
+        await Task.Yield();
+
+        if (rows.TryGetValue(user.Id, out var row))
+        {
+            await usersList.ActivateIndexAsync(row.Index);
+        }
     }
 
     private async Task SelectUser(UserDto? user)
     {
-        if (user is not null && user.Id == selectedUser?.Id) return;
-
-        // A row selects on focus, so getting the focus back would ask again.
-        if (user is not null && await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken, restoreFocus: false) is false) return;
+        // A link, or a list read again meanwhile, brings another copy of the user than their row's.
+        if (user is not null && rows.TryGetValue(user.Id, out var row) && ReferenceEquals(row.User, user) is false)
+        {
+            user.Patch(row.User);
+            user = row.User;
+        }
 
         // Only opening one from the list is a step for Back to undo, not going from one to the next.
         var isStep = user is not null && selectedUser is null;
@@ -218,6 +300,26 @@ public partial class UsersPage
         await Task.WhenAll(LoadSessions(user), LoadClaims(user));
     }
 
+    private async Task RefreshSelectedUser()
+    {
+        if (selectedUser is not { } user) return;
+
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
+        if (await FindUser(user.Id) is not { } current)
+        {
+            SnackBarService.Error(Localizer[nameof(AppStrings.UserNotFound)]);
+            await RefreshData();
+            return;
+        }
+
+        current.Patch(user);
+
+        if (user.Id != selectedUser?.Id) return;
+
+        await Task.WhenAll(LoadSessions(user), LoadClaims(user));
+    }
+
     private bool IsSelectedUserClaimsLoaded => loadedClaimsUserId is not null && loadedClaimsUserId == selectedUser?.Id;
 
     private async Task LoadClaims(UserDto? user)
@@ -230,52 +332,67 @@ public partial class UsersPage
         }
 
         loadedClaimsUserId = null;
+        claimsLoadFailed = false;
         userClaims = new();
 
         if (user is null || canManageRoles is false) return;
 
         var loadCts = loadUserClaimsCts = new();
 
-        var claims = await userManagementController.GetClaims(user.Id, loadCts.Token);
+        try
+        {
+            var claims = await userManagementController.GetClaims(user.Id, loadCts.Token);
 
-        if (ReferenceEquals(loadUserClaimsCts, loadCts) is false) return;
+            if (ReferenceEquals(loadUserClaimsCts, loadCts) is false) return;
 
-        userClaims = claims;
-        loadedClaimsUserId = user.Id;
+            userClaims = claims;
+            loadedClaimsUserId = user.Id;
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException && ReferenceEquals(loadUserClaimsCts, loadCts))
+        {
+            claimsLoadFailed = true;
+            ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
+        }
     }
 
     private async Task AddClaims(List<ClaimDto> claims)
     {
-        if (selectedUser is null) return;
+        if (selectedUser is not { } user) return;
+
+        var changedClaims = userClaims; // Another user can be opened before the answer comes.
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        await userManagementController.AddClaims(selectedUser.Id, claims, CurrentCancellationToken);
+        await userManagementController.AddClaims(user.Id, claims, CurrentCancellationToken);
 
-        userClaims.Claims.AddRange(claims);
+        changedClaims.Claims.AddRange(claims);
     }
 
     private async Task UpdateClaims(List<ClaimDto> claims)
     {
-        if (selectedUser is null) return;
+        if (selectedUser is not { } user) return;
+
+        var changedClaims = userClaims;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        await userManagementController.UpdateClaims(selectedUser.Id, claims, CurrentCancellationToken);
+        await userManagementController.UpdateClaims(user.Id, claims, CurrentCancellationToken);
 
-        userClaims.Claims.RemoveAll(c => claims.Any(n => n.ClaimType == c.ClaimType));
-        userClaims.Claims.AddRange(claims);
+        changedClaims.Claims.RemoveAll(c => claims.Any(n => n.ClaimType == c.ClaimType));
+        changedClaims.Claims.AddRange(claims);
     }
 
     private async Task DeleteClaims(List<ClaimDto> claims)
     {
-        if (selectedUser is null) return;
+        if (selectedUser is not { } user) return;
+
+        var changedClaims = userClaims;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        await userManagementController.DeleteClaims(selectedUser.Id, claims, CurrentCancellationToken);
+        await userManagementController.DeleteClaims(user.Id, claims, CurrentCancellationToken);
 
-        userClaims.Claims.RemoveAll(c => claims.Any(d => d.ClaimType == c.ClaimType && d.ClaimValue == c.ClaimValue));
+        changedClaims.Claims.RemoveAll(c => claims.Any(d => d.ClaimType == c.ClaimType && d.ClaimValue == c.ClaimValue));
     }
 
     private async Task LoadSessions(UserDto? user)
@@ -291,6 +408,7 @@ public partial class UsersPage
                 await previousCts.TryCancel();
             }
 
+            sessionsLoadFailed = false;
             allUserSessions = [];
             filteredDeviceSessions = [];
             filteredApplicationSessions = [];
@@ -308,6 +426,11 @@ public partial class UsersPage
 
             SearchSessions();
         }
+        catch (Exception exp) when (exp is not OperationCanceledException && loadCts is not null && ReferenceEquals(loadUserSessionsCts, loadCts))
+        {
+            sessionsLoadFailed = true;
+            ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
+        }
         finally
         {
             if (loadCts is not null && ReferenceEquals(loadUserSessionsCts, loadCts))
@@ -317,13 +440,27 @@ public partial class UsersPage
         }
     }
 
+    private string DeleteUserMessage
+    {
+        get
+        {
+            var name = selectedUser?.DisplayName ?? "";
+
+            // Without Users_Manage_Global they leave this tenant only (See UserManagementController.Delete).
+            if (canDisableAccounts is false)
+                return Localizer[nameof(AppStrings.DeleteUserInTenantConfirmMessage), name];
+
+            return Localizer[nameof(AppStrings.DeleteUserConfirmMessage), name];
+        }
+    }
+
     private async Task DeleteUser()
     {
-        if (selectedUser is null) return;
+        if (selectedUser is not { } user) return;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        await userManagementController.Delete(selectedUser.Id, CurrentCancellationToken);
+        await userManagementController.Delete(user.Id, CurrentCancellationToken);
 
         await RefreshData();
     }
@@ -366,7 +503,7 @@ public partial class UsersPage
             user.DisabledInTenantOn = TimeProvider.GetUtcNow();
         }
 
-        await LoadSessions(user);
+        await ReloadSessions(user);
     }
 
     private async Task EnableUser()
@@ -393,11 +530,11 @@ public partial class UsersPage
     /// </summary>
     private async Task ExportUserPersonalData()
     {
-        if (selectedUser is null) return;
+        if (selectedUser is not { } user) return;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        using var response = await httpClient.GetAsync($"{IUserManagementController.ExportPersonalDataUri}/{selectedUser.Id}", CurrentCancellationToken);
+        using var response = await httpClient.GetAsync($"{IUserManagementController.ExportPersonalDataUri}/{user.Id}", CurrentCancellationToken);
 
         var fileName = response.Content.Headers.ContentDisposition?.FileName?.Trim('"') ?? "personal-data.zip";
         var content = await response.Content.ReadAsByteArrayAsync(CurrentCancellationToken);
@@ -424,14 +561,16 @@ public partial class UsersPage
 
     private async Task RevokeUserSession(UserSessionDto session)
     {
-        if (selectedUser is null) return;
+        if (selectedUser is not { } user) return;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
         await userManagementController.RevokeUserSession(session.Id, CurrentCancellationToken);
 
-        await LoadSessions(selectedUser);
+        await ReloadSessions(user);
     }
+
+    private Task ReloadSessions(UserDto user) => user.Id == selectedUser?.Id ? LoadSessions(user) : Task.CompletedTask;
 
     private void AskToRevokeApplication(UserSessionDto session) => (applicationToRevoke, isRevokeApplicationDialogOpen) = (session, true);
 
@@ -444,13 +583,13 @@ public partial class UsersPage
 
     private async Task RevokeAllSessions()
     {
-        if (selectedUser is null) return;
+        if (selectedUser is not { } user) return;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        await userManagementController.RevokeAllUserSessions(selectedUser.Id, CurrentCancellationToken);
+        await userManagementController.RevokeAllUserSessions(user.Id, CurrentCancellationToken);
 
-        await LoadSessions(selectedUser);
+        await ReloadSessions(user);
     }
 
     private void SearchSessions()

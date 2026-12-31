@@ -220,8 +220,17 @@
   <data name="DisabledInTenant" xml:space="preserve">
     <value>Désactivé dans cette équipe</value>
   </data>
+  <data name="TenantAdminUserGroupHint" xml:space="preserve">
+    <value>Ses membres sont les administrateurs de cette équipe : ils gèrent ses utilisateurs, ses groupes d'utilisateurs et ses paramètres.</value>
+  </data>
   <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
     <value>Voulez-vous vraiment désactiver {0} dans cette équipe ? Cette personne en est déconnectée dès maintenant et ne pourra plus l'ouvrir tant qu'elle n'est pas réactivée. Ses autres équipes ne sont pas concernées.</value>
+  </data>
+  <data name="DeleteUserInTenantConfirmMessage" xml:space="preserve">
+    <value>Voulez-vous vraiment retirer {0} de cette équipe ? Cette personne y perd ses groupes d'utilisateurs et ses fonctionnalités et devra être invitée de nouveau pour revenir. Son compte et ses autres équipes ne sont pas concernés.</value>
+  </data>
+  <data name="UserNotInTenant" xml:space="preserve">
+    <value>{0} n'est pas dans {1}. Invitez d'abord cette personne pour lui donner des fonctionnalités ici.</value>
   </data>
   <data name="TenantAccessDisabled" xml:space="preserve">
     <value>Votre accès est désactivé</value>

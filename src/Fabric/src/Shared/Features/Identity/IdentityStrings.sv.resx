@@ -287,9 +287,6 @@ Enheter utöver det loggar in med färre funktioner.</value>
   <data name="InvalidUserCredentials" xml:space="preserve">
     <value>Ogiltiga användaruppgifter</value>
   </data>
-  <data name="AreYouSureWannaDelete" xml:space="preserve">
-    <value>Är du säker på att du vill ta bort {0}?</value>
-  </data>
   <data name="UserNotFound" xml:space="preserve">
     <value>Användaren finns inte.</value>
   </data>
@@ -746,6 +743,9 @@ Enheter utöver det loggar in med färre funktioner.</value>
   <data name="SendRoleNotification" xml:space="preserve">
     <value>Skicka notis</value>
   </data>
+  <data name="RoleNotificationSent" xml:space="preserve">
+    <value>Notisen har skickats</value>
+  </data>
   <data name="TestRealtimeConnectionMessage" xml:space="preserve">
     <value>Din liveanslutning till servern är aktiv. Det här meddelandet kom via den, och kommande ändringar visas på samma sätt, i samma stund som de sker.</value>
   </data>
@@ -754,6 +754,9 @@ Enheter utöver det loggar in med färre funktioner.</value>
   </data>
   <data name="DeleteRole" xml:space="preserve">
     <value>Ta bort användargrupp</value>
+  </data>
+  <data name="DeleteUserGroupConfirmMessage" xml:space="preserve">
+    <value>Är du säker på att du vill ta bort {0}? Medlemmarna förlorar det gruppen ger dem, och det går inte att ångra.</value>
   </data>
   <data name="DeleteUser" xml:space="preserve">
     <value>Ta bort användare</value>
@@ -819,13 +822,16 @@ Enheter utöver det loggar in med färre funktioner.</value>
     <value>Är du säker på att du vill ta bort alla användare från {0}?</value>
   </data>
   <data name="RoleNotificationPageUrlLabel" xml:space="preserve">
-    <value>Sido-URL</value>
+    <value>Sida som öppnas (valfritt), till exempel /settings</value>
   </data>
   <data name="InvalidPageUrl" xml:space="preserve">
     <value>Sid-URL:en måste vara en relativ URL inom appen, till exempel /products.</value>
   </data>
   <data name="AddUserToGroupTitle" xml:space="preserve">
     <value>Lägg till {0} i den här användargruppen</value>
+  </data>
+  <data name="UserAddedToGroupTitle" xml:space="preserve">
+    <value>{0} lades till i den här användargruppen</value>
   </data>
   <data name="RemoveUserFromGroupTitle" xml:space="preserve">
     <value>Ta bort {0} från den här användargruppen</value>
@@ -1091,6 +1097,9 @@ Enheter utöver det loggar in med färre funktioner.</value>
   <data name="MembersUserGroupHint" xml:space="preserve">
     <value>Varje ny medlem går med i den här gruppen, så det gruppen ger får alla medlemmar.</value>
   </data>
+  <data name="GlobalAdminUserGroupHint" xml:space="preserve">
+    <value>Medlemmarna är appens administratörer och kan göra allt i den.</value>
+  </data>
   <data name="Create" xml:space="preserve">
     <value>Skapa</value>
   </data>
@@ -1119,7 +1128,7 @@ Enheter utöver det loggar in med färre funktioner.</value>
     <value>Byt namn</value>
   </data>
   <data name="NotifyUserGroupHint" xml:space="preserve">
-    <value>Skickar en notis till varje medlem i den här användargruppen.</value>
+    <value>Skickar en notis till de medlemmar i den här användargruppen som tillåter notiser.</value>
   </data>
   <data name="MembersCount" xml:space="preserve">
     <value>{0} medlemmar</value>
@@ -1154,14 +1163,20 @@ Enheter utöver det loggar in med färre funktioner.</value>
   <data name="FromUserGroup" xml:space="preserve">
     <value>Från {0}</value>
   </data>
+  <data name="IncludedInFeature" xml:space="preserve">
+    <value>Ingår i {0}</value>
+  </data>
   <data name="QuotaFromUserGroups" xml:space="preserve">
     <value>Från användarens användargrupper: {0} ({1}).</value>
   </data>
   <data name="UserGroupFeaturesHint" xml:space="preserve">
     <value>Vad medlemmarna i den här gruppen får göra. En ändring når dem inom 5 minuter, utan att de behöver logga ut.</value>
   </data>
+  <data name="FeaturesYouLack" xml:space="preserve">
+    <value>Också beviljade, men du har dem inte själv och kan därför inte ändra dem: {0}</value>
+  </data>
   <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
-    <value>Den här admingruppen har alla funktioner den kan ha, och de kan inte ändras.</value>
+    <value>Den här admingruppen har alla funktioner och de högsta kvoter den kan ha, och de kan inte ändras.</value>
   </data>
   <data name="UserGroupQuotaHint" xml:space="preserve">
     <value>Hur mycket medlemmarna i den här gruppen får. Lämna en kvot tom för appens standardvärde. En medlem får det högsta talet bland sina grupper.</value>
@@ -1222,6 +1237,9 @@ Enheter utöver det loggar in med färre funktioner.</value>
   </data>
   <data name="DisableUserConfirmMessage" xml:space="preserve">
     <value>Är du säker på att du vill inaktivera {0}? Användaren loggas ut överallt nu och kan inte logga in förrän hen aktiveras igen.</value>
+  </data>
+  <data name="DeleteUserConfirmMessage" xml:space="preserve">
+    <value>Är du säker på att du vill ta bort {0}? Användarens konto och det appen sparar om hen raderas för alltid. Inaktivera kontot i stället om det ska finnas kvar.</value>
   </data>
   <data name="Enable" xml:space="preserve">
     <value>Aktivera</value>

@@ -246,10 +246,15 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
 
     private async Task EnsureUserIsMember(Guid userId, CancellationToken cancellationToken)
     {
+        if (await IsMember(userId, cancellationToken) is false)
+            throw new ResourceNotFoundException().WithData("Reason", "The user isn't in the current tenant or hasn't accepted the invitation.");
+    }
+
+    private Task<bool> IsMember(Guid userId, CancellationToken cancellationToken)
+    {
         var tenantId = User.GetTenantId();
 
-        if (await DbContext.TenantMemberships.AnyAsync(tm => tm.UserId == userId && tm.TenantId == tenantId && tm.AcceptedOn != null, cancellationToken) is false)
-            throw new ResourceNotFoundException().WithData("Reason", "The user isn't in the current tenant or hasn't accepted the invitation.");
+        return DbContext.TenantMemberships.AnyAsync(tm => tm.UserId == userId && tm.TenantId == tenantId && tm.AcceptedOn != null, cancellationToken);
     }
 
     /// <summary>

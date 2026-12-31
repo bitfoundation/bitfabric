@@ -429,7 +429,7 @@
     <value>Online</value>
   </data>
   <data name="Recently" xml:space="preserve">
-    <value>Recent</value>
+    <value>Enkele minuten geleden gezien</value>
   </data>
   <data name="Update" xml:space="preserve">
     <value>Bijwerken</value>
@@ -1137,7 +1137,7 @@
     <value>Gebruikers beheren</value>
   </data>
   <data name="FeatureUsersManageDescription" xml:space="preserve">
-    <value>Gebruikers verwijderen en afmelden op hun apparaten. Omvat ook het bekijken.</value>
+    <value>Gebruikers uitschakelen, verwijderen en afmelden op hun apparaten. Omvat ook het bekijken.</value>
   </data>
   <data name="FeatureTenantManage" xml:space="preserve">
     <value>Het team beheren</value>

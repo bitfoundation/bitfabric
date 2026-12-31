@@ -220,8 +220,17 @@
   <data name="DisabledInTenant" xml:space="preserve">
     <value>Uitgeschakeld in dit team</value>
   </data>
+  <data name="TenantAdminUserGroupHint" xml:space="preserve">
+    <value>De leden zijn de beheerders van dit team: ze beheren de gebruikers, gebruikersgroepen en instellingen ervan.</value>
+  </data>
   <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
     <value>Weet je zeker dat je {0} in dit team wilt uitschakelen? Deze gebruiker wordt er nu uitgelogd en kan het pas weer openen na opnieuw inschakelen. Andere teams van deze gebruiker veranderen niet.</value>
+  </data>
+  <data name="DeleteUserInTenantConfirmMessage" xml:space="preserve">
+    <value>Weet je zeker dat je {0} uit dit team wilt verwijderen? Deze gebruiker verliest hier zijn gebruikersgroepen en functies en heeft een nieuwe uitnodiging nodig om terug te komen. Het account en andere teams veranderen niet.</value>
+  </data>
+  <data name="UserNotInTenant" xml:space="preserve">
+    <value>{0} zit niet in {1}. Nodig deze gebruiker eerst uit om hier functies te geven.</value>
   </data>
   <data name="TenantAccessDisabled" xml:space="preserve">
     <value>Je toegang is uitgeschakeld</value>

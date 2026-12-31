@@ -445,7 +445,7 @@
     <value>Online</value>
   </data>
   <data name="Recently" xml:space="preserve">
-    <value>For nylig</value>
+    <value>Set for få minutter siden</value>
   </data>
   <data name="Update" xml:space="preserve">
     <value>Opdater</value>
@@ -1035,7 +1035,7 @@
     <value>Administrer brugere</value>
   </data>
   <data name="FeatureUsersManageDescription" xml:space="preserve">
-    <value>Slet brugere og log dem ud af deres enheder. Omfatter at se dem.</value>
+    <value>Deaktiver og slet brugere, og log dem ud af deres enheder. Omfatter at se dem.</value>
   </data>
   <data name="FeaturePersonalDataExport" xml:space="preserve">
     <value>Eksportér brugeres personoplysninger</value>

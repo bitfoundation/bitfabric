@@ -220,8 +220,17 @@
   <data name="DisabledInTenant" xml:space="preserve">
     <value>In diesem Team deaktiviert</value>
   </data>
+  <data name="TenantAdminUserGroupHint" xml:space="preserve">
+    <value>Die Mitglieder sind die Admins dieses Teams: Sie verwalten seine Benutzer, Benutzergruppen und Einstellungen.</value>
+  </data>
   <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
     <value>Sind Sie sicher, dass Sie {0} in diesem Team deaktivieren möchten? {0} wird sofort daraus abgemeldet und kann es erst nach erneuter Aktivierung wieder öffnen. Andere Teams sind nicht betroffen.</value>
+  </data>
+  <data name="DeleteUserInTenantConfirmMessage" xml:space="preserve">
+    <value>Sind Sie sicher, dass Sie {0} aus diesem Team entfernen möchten? Die Benutzergruppen und Funktionen hier gehen verloren, und für die Rückkehr ist eine neue Einladung nötig. Das Konto und andere Teams sind nicht betroffen.</value>
+  </data>
+  <data name="UserNotInTenant" xml:space="preserve">
+    <value>{0} ist nicht in {1}. Laden Sie die Person zuerst ein, um ihr hier Funktionen zu geben.</value>
   </data>
   <data name="TenantAccessDisabled" xml:space="preserve">
     <value>Ihr Zugang ist deaktiviert</value>

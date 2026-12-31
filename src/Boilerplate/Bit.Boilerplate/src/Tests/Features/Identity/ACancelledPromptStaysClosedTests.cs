@@ -1,8 +1,7 @@
 namespace Boilerplate.Tests.Features.Identity;
 
 /// <summary>
-/// A user or a user group is picked as its row gets the focus. Once the verification ended, picking one asks for a new one,
-/// and cancelling that leaves the page as it was, without asking again by itself.
+/// Once the verification ended, picking a user or a user group asks for a new one, and cancelling that leaves the page as it was, without asking again by itself.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class ACancelledPromptStaysClosedTests : AppPageTest

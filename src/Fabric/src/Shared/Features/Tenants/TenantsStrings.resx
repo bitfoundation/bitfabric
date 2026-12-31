@@ -220,8 +220,17 @@
   <data name="DisabledInTenant" xml:space="preserve">
     <value>Disabled in this team</value>
   </data>
+  <data name="TenantAdminUserGroupHint" xml:space="preserve">
+    <value>Its members are this team's admins: they manage its users, user groups and settings.</value>
+  </data>
   <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
     <value>Are you sure you want to disable {0} in this team? They are signed out of it now and can't open it until they are enabled again. Their other teams aren't affected.</value>
+  </data>
+  <data name="DeleteUserInTenantConfirmMessage" xml:space="preserve">
+    <value>Are you sure you want to remove {0} from this team? They lose their user groups and features here and need a new invitation to come back. Their account and their other teams aren't affected.</value>
+  </data>
+  <data name="UserNotInTenant" xml:space="preserve">
+    <value>{0} isn't in {1}. Invite them first to give them features here.</value>
   </data>
   <data name="TenantAccessDisabled" xml:space="preserve">
     <value>Your access is disabled</value>

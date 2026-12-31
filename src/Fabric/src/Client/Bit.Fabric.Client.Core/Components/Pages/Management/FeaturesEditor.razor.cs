@@ -23,6 +23,7 @@ public partial class FeaturesEditor
 
     private string? searchText;
     private List<FeatureGroup> groups = [];
+    private string[] featuresAdminLacks = [];
     private readonly HashSet<string> collapsedGroups = [];
 
 
@@ -32,6 +33,8 @@ public partial class FeaturesEditor
 
         // Only the features the admin holds, since those are all they may grant.
         var user = (await AuthenticationStateTask).User;
+
+        featuresAdminLacks = [.. AppFeatures.GetGlobalAdminFeatures().Select(f => f.Value).Where(f => user.HasFeature(f) is false)];
 
         groups = [.. AppFeatures.GetGlobalAdminFeatures()
                                 .Where(f => user.HasFeature(f.Value))
@@ -90,7 +93,24 @@ public partial class FeaturesEditor
                                       .Distinct()];
     }
 
-    private bool IsGranted(Feature feature) => HasOwn(feature) || GivingGroups(feature).Length > 0;
+    /// <summary>The names of the granted features that do all this one does (See AppFeatures.GetIncludingFeatures).</summary>
+    private string[] IncludingFeatures(Feature feature)
+    {
+        return [.. AppFeatures.GetIncludingFeatures(feature.Value).Where(IsGiven).Select(NameOf)];
+    }
+
+    private string NameOf(string feature) => Localizer[AppFeatures.GetNameKey(feature) ?? feature];
+
+    private bool IsGiven(string feature)
+    {
+        return Claims.Any(c => c.ClaimType == AppClaimTypes.FEATURES && c.ClaimValue == feature)
+            || GroupClaims?.Any(c => c.ClaimType == AppClaimTypes.FEATURES && c.ClaimValue == feature) is true;
+    }
+
+    private bool IsGranted(Feature feature) => IsGiven(feature.Value) || AppFeatures.GetIncludingFeatures(feature.Value).Any(IsGiven);
+
+    /// <summary>The names of the granted features left out of the list, since the admin can't change what they lack themselves.</summary>
+    private string[] HiddenFeatures() => [.. featuresAdminLacks.Where(IsGiven).Select(NameOf)];
 
     private int GrantedCount() => groups.SelectMany(g => g.Features).Count(IsGranted);
 

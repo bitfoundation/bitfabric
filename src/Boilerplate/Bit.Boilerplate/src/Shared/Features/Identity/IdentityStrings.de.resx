@@ -791,6 +791,9 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
   <data name="SendRoleNotification" xml:space="preserve">
     <value>Benachrichtigung senden</value>
   </data>
+  <data name="RoleNotificationSent" xml:space="preserve">
+    <value>Benachrichtigung gesendet</value>
+  </data>
   <data name="TestRealtimeConnectionMessage" xml:space="preserve">
     <value>Ihre Live-Verbindung zum Server steht. Diese Nachricht kam darüber an, und weitere Änderungen erscheinen genauso, sobald sie passieren.</value>
   </data>
@@ -799,6 +802,9 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
   </data>
   <data name="DeleteRole" xml:space="preserve">
     <value>Benutzergruppe löschen</value>
+  </data>
+  <data name="DeleteUserGroupConfirmMessage" xml:space="preserve">
+    <value>Sind Sie sicher, dass Sie {0} löschen möchten? Die Mitglieder verlieren, was die Gruppe ihnen gibt, und das lässt sich nicht rückgängig machen.</value>
   </data>
   <data name="DeleteUser" xml:space="preserve">
     <value>Benutzer löschen</value>
@@ -867,13 +873,16 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
     <value>Sind Sie sicher, dass Sie alle Benutzer aus {0} entfernen möchten?</value>
   </data>
   <data name="RoleNotificationPageUrlLabel" xml:space="preserve">
-    <value>Seiten-URL</value>
+    <value>Zu öffnende Seite (optional), z. B. /settings</value>
   </data>
   <data name="InvalidPageUrl" xml:space="preserve">
     <value>Die Seiten-URL muss eine relative URL innerhalb der App sein, z. B. /products.</value>
   </data>
   <data name="AddUserToGroupTitle" xml:space="preserve">
     <value>{0} zu dieser Benutzergruppe hinzufügen</value>
+  </data>
+  <data name="UserAddedToGroupTitle" xml:space="preserve">
+    <value>{0} wurde zu dieser Benutzergruppe hinzugefügt</value>
   </data>
   <data name="RemoveUserFromGroupTitle" xml:space="preserve">
     <value>{0} aus dieser Benutzergruppe entfernen</value>
@@ -1145,6 +1154,9 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
   <data name="MembersUserGroupHint" xml:space="preserve">
     <value>Jedes neue Mitglied tritt dieser Gruppe bei, daher erhalten alle Mitglieder, was sie vergibt.</value>
   </data>
+  <data name="GlobalAdminUserGroupHint" xml:space="preserve">
+    <value>Die Mitglieder sind die Admins der App und können darin alles tun.</value>
+  </data>
   <data name="Create" xml:space="preserve">
     <value>Erstellen</value>
   </data>
@@ -1173,7 +1185,7 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
     <value>Umbenennen</value>
   </data>
   <data name="NotifyUserGroupHint" xml:space="preserve">
-    <value>Sendet eine Benachrichtigung an jedes Mitglied dieser Benutzergruppe.</value>
+    <value>Sendet eine Benachrichtigung an die Mitglieder dieser Benutzergruppe, die Benachrichtigungen erlauben.</value>
   </data>
   <data name="MembersCount" xml:space="preserve">
     <value>{0} Mitglieder</value>
@@ -1208,14 +1220,20 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
   <data name="FromUserGroup" xml:space="preserve">
     <value>Über {0}</value>
   </data>
+  <data name="IncludedInFeature" xml:space="preserve">
+    <value>Enthalten in {0}</value>
+  </data>
   <data name="QuotaFromUserGroups" xml:space="preserve">
     <value>Aus den Benutzergruppen: {0} ({1}).</value>
   </data>
   <data name="UserGroupFeaturesHint" xml:space="preserve">
     <value>Was die Mitglieder dieser Gruppe tun dürfen. Eine Änderung erreicht sie innerhalb von 5 Minuten, ohne Abmelden.</value>
   </data>
+  <data name="FeaturesYouLack" xml:space="preserve">
+    <value>Ebenfalls gewährt, aber Sie haben sie selbst nicht und können sie daher nicht ändern: {0}</value>
+  </data>
   <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
-    <value>Diese Admin-Gruppe hat alle Funktionen, die sie haben kann, und sie lassen sich nicht ändern.</value>
+    <value>Diese Admin-Gruppe hat alle Funktionen und die höchsten Kontingente, die sie haben kann, und sie lassen sich nicht ändern.</value>
   </data>
   <data name="UserGroupQuotaHint" xml:space="preserve">
     <value>Wie viel die Mitglieder dieser Gruppe bekommen. Lassen Sie eine Quote leer für den Standard der App. Ein Mitglied bekommt die höchste Zahl unter seinen Gruppen.</value>
@@ -1276,6 +1294,9 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
   </data>
   <data name="DisableUserConfirmMessage" xml:space="preserve">
     <value>Sind Sie sicher, dass Sie {0} deaktivieren möchten? {0} wird sofort überall abgemeldet und kann sich erst nach erneuter Aktivierung wieder anmelden.</value>
+  </data>
+  <data name="DeleteUserConfirmMessage" xml:space="preserve">
+    <value>Sind Sie sicher, dass Sie {0} löschen möchten? Das Konto und alles, was die App dazu speichert, werden endgültig gelöscht. Deaktivieren Sie das Konto stattdessen, um es zu behalten.</value>
   </data>
   <data name="Enable" xml:space="preserve">
     <value>Aktivieren</value>

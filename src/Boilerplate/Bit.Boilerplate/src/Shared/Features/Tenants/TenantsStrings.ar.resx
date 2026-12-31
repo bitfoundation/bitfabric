@@ -271,8 +271,17 @@
   <data name="DisabledInTenant" xml:space="preserve">
     <value>معطّل في هذه الشركة</value>
   </data>
+  <data name="TenantAdminUserGroupHint" xml:space="preserve">
+    <value>أعضاؤها هم مسؤولو هذه الشركة: يديرون مستخدميها ومجموعاتها وإعداداتها.</value>
+  </data>
   <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
     <value>هل أنت متأكد من أنك تريد تعطيل {0} في هذه الشركة؟ سيتم تسجيل خروجه منها الآن ولن يتمكن من فتحها حتى يُعاد تفعيله. ولن تتأثر شركاته الأخرى.</value>
+  </data>
+  <data name="DeleteUserInTenantConfirmMessage" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد إزالة {0} من هذه الشركة؟ سيفقد مجموعاته وميزاته هنا ويحتاج إلى دعوة جديدة للعودة. ولن يتأثر حسابه ولا شركاته الأخرى.</value>
+  </data>
+  <data name="UserNotInTenant" xml:space="preserve">
+    <value>{0} ليس في {1}. ادعُه أولًا لتمنحه ميزات هنا.</value>
   </data>
   <data name="TenantAccessDisabled" xml:space="preserve">
     <value>وصولك معطّل</value>

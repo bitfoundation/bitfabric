@@ -220,8 +220,17 @@
   <data name="DisabledInTenant" xml:space="preserve">
     <value>Inaktiverad i det här teamet</value>
   </data>
+  <data name="TenantAdminUserGroupHint" xml:space="preserve">
+    <value>Medlemmarna är det här teamets administratörer: de hanterar dess användare, användargrupper och inställningar.</value>
+  </data>
   <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
     <value>Är du säker på att du vill inaktivera {0} i det här teamet? Användaren loggas ut från det nu och kan inte öppna det förrän hen aktiveras igen. Användarens andra team påverkas inte.</value>
+  </data>
+  <data name="DeleteUserInTenantConfirmMessage" xml:space="preserve">
+    <value>Är du säker på att du vill ta bort {0} från det här teamet? Användaren förlorar sina användargrupper och funktioner här och behöver en ny inbjudan för att komma tillbaka. Användarens konto och andra team påverkas inte.</value>
+  </data>
+  <data name="UserNotInTenant" xml:space="preserve">
+    <value>{0} finns inte i {1}. Bjud in användaren först för att ge funktioner här.</value>
   </data>
   <data name="TenantAccessDisabled" xml:space="preserve">
     <value>Din åtkomst är inaktiverad</value>

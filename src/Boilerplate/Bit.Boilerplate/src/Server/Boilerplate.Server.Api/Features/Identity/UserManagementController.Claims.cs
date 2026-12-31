@@ -48,7 +48,10 @@ public partial class UserManagementController
             Groups = [.. roles.Select(role => new RoleDto { Id = role.Id, Name = role.Name })],
             Claims = claims,
             GroupClaims = [.. roles.SelectMany(role => claimGrantRules.ImpliedBy(role.Name, role.Claims)
-                                                      .Select(c => new UserGroupClaimDto { RoleName = role.Name, ClaimType = c.ClaimType, ClaimValue = c.ClaimValue }))]
+                                                      .Select(c => new UserGroupClaimDto { RoleName = role.Name, ClaimType = c.ClaimType, ClaimValue = c.ClaimValue }))],
+            //#if (multitenant == true)
+            IsInTenant = await IsMember(userId, cancellationToken)
+            //#endif
         };
     }
 

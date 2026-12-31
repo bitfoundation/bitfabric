@@ -791,6 +791,9 @@ Any device past {0} signs in with fewer features.</value>
   <data name="SendRoleNotification" xml:space="preserve">
     <value>Send notification</value>
   </data>
+  <data name="RoleNotificationSent" xml:space="preserve">
+    <value>Notification sent</value>
+  </data>
   <data name="TestRealtimeConnectionMessage" xml:space="preserve">
     <value>Your live connection to the server is up. This message came through it, and changes from now on will appear the moment they happen.</value>
   </data>
@@ -799,6 +802,9 @@ Any device past {0} signs in with fewer features.</value>
   </data>
   <data name="DeleteRole" xml:space="preserve">
     <value>Delete user group</value>
+  </data>
+  <data name="DeleteUserGroupConfirmMessage" xml:space="preserve">
+    <value>Are you sure you want to delete {0}? Its members lose what it gives them, and this can't be undone.</value>
   </data>
   <data name="DeleteUser" xml:space="preserve">
     <value>Delete user</value>
@@ -867,13 +873,16 @@ Any device past {0} signs in with fewer features.</value>
     <value>Are you sure you want to remove all users from {0}?</value>
   </data>
   <data name="RoleNotificationPageUrlLabel" xml:space="preserve">
-    <value>Page URL</value>
+    <value>Page to open (optional), such as /settings</value>
   </data>
   <data name="InvalidPageUrl" xml:space="preserve">
     <value>The page URL must be a relative URL within the app, such as /products.</value>
   </data>
   <data name="AddUserToGroupTitle" xml:space="preserve">
     <value>Add {0} to this user group</value>
+  </data>
+  <data name="UserAddedToGroupTitle" xml:space="preserve">
+    <value>{0} was added to this user group</value>
   </data>
   <data name="RemoveUserFromGroupTitle" xml:space="preserve">
     <value>Remove {0} from this user group</value>
@@ -1145,6 +1154,9 @@ Any device past {0} signs in with fewer features.</value>
   <data name="MembersUserGroupHint" xml:space="preserve">
     <value>Every new member joins this group, so what it gives, every member gets.</value>
   </data>
+  <data name="GlobalAdminUserGroupHint" xml:space="preserve">
+    <value>Its members are the app's admins and can do everything in it.</value>
+  </data>
   <data name="Create" xml:space="preserve">
     <value>Create</value>
   </data>
@@ -1173,7 +1185,7 @@ Any device past {0} signs in with fewer features.</value>
     <value>Rename</value>
   </data>
   <data name="NotifyUserGroupHint" xml:space="preserve">
-    <value>Sends a notification to every member of this user group.</value>
+    <value>Sends a notification to the members of this user group who allow notifications.</value>
   </data>
   <data name="MembersCount" xml:space="preserve">
     <value>{0} members</value>
@@ -1208,14 +1220,20 @@ Any device past {0} signs in with fewer features.</value>
   <data name="FromUserGroup" xml:space="preserve">
     <value>From {0}</value>
   </data>
+  <data name="IncludedInFeature" xml:space="preserve">
+    <value>Included in {0}</value>
+  </data>
   <data name="QuotaFromUserGroups" xml:space="preserve">
     <value>From their user groups: {0} ({1}).</value>
   </data>
   <data name="UserGroupFeaturesHint" xml:space="preserve">
     <value>What the members of this group may do. A change reaches them within 5 minutes, without signing out.</value>
   </data>
+  <data name="FeaturesYouLack" xml:space="preserve">
+    <value>Also granted, but you don't have these yourself, so you can't change them: {0}</value>
+  </data>
   <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
-    <value>This admin group holds every feature it can, and they can't be changed.</value>
+    <value>This admin group has every feature and the highest quotas it can, and they can't be changed.</value>
   </data>
   <data name="UserGroupQuotaHint" xml:space="preserve">
     <value>How much the members of this group get. Leave a quota blank for the app's default. A member gets the highest number among their groups.</value>
@@ -1276,6 +1294,9 @@ Any device past {0} signs in with fewer features.</value>
   </data>
   <data name="DisableUserConfirmMessage" xml:space="preserve">
     <value>Are you sure you want to disable {0}? They are signed out everywhere now and can't sign in until they are enabled again.</value>
+  </data>
+  <data name="DeleteUserConfirmMessage" xml:space="preserve">
+    <value>Are you sure you want to delete {0}? Their account and what the app keeps of them are erased for good. To keep them, disable the account instead.</value>
   </data>
   <data name="Enable" xml:space="preserve">
     <value>Enable</value>

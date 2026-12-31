@@ -1,4 +1,5 @@
 using Bit.Fabric.Shared.Features.Tenants.Dtos;
+using Microsoft.AspNetCore.Components.Web;
 
 namespace Bit.Fabric.Client.Core.Components.Pages.Management;
 
@@ -11,11 +12,16 @@ public partial class RolesPage
     /// <summary>The open group, so a link, a reload and Back find it. Read as text, so a broken id opens the list instead of failing.</summary>
     [SupplyParameterFromQuery(Name = "id")] private string? IdInUrl { get; set; }
 
+    /// <summary>The tab it opens on, by the tab's key.</summary>
+    [SupplyParameterFromQuery(Name = "tab")] private string? TabInUrl { get; set; }
+
     private string? openedIdInUrl;
     private RoleDto? selectedRole;
     private Guid? loadedRoleId;
     private string? newRoleName;
     private string? editRoleName;
+    private string? roleNameError;
+    private bool isRoleSaved;
     private bool isDeleteDialogOpen;
     private bool isNewRoleDialogOpen;
     private bool isRenameDialogOpen;
@@ -24,6 +30,7 @@ public partial class RolesPage
     private bool canSetQuotas;
     private List<ClaimDto> quotaDefaults = [];
     private List<ClaimDto> selectedRoleClaims = [];
+    private bool claimsLoadFailed;
     private readonly SortedList<int, UserDto> addedUsers = new();
     private bool isRemoveRoleFromAllUsersDialogOpen;
     private CancellationTokenSource? loadRoleDataCts;
@@ -37,7 +44,9 @@ public partial class RolesPage
     private bool membersLoadFailed;
     private bool nonMembersLoadFailed;
     private BitSearchBox searchBox = default!;
+    private BitButton? backButton;
     private BitVirtualize<RoleDto> rolesList = default!;
+    private readonly Dictionary<Guid, int> rowIndexes = [];
     private BitVirtualize<UserDto>? membersList;
     private BitVirtualize<UserDto>? nonMembersList;
     private ButilSubscription[] searchShortcuts = [];
@@ -68,9 +77,20 @@ public partial class RolesPage
         canManageRoles = user.HasFeature(AppFeatures.Management.Roles_Manage);
         canSetQuotas = canManageRoles && AppQuotas.SettableBy(user).Length > 0;
 
-        if (canSetQuotas)
+        await LoadQuotaDefaults();
+    }
+
+    private async Task LoadQuotaDefaults()
+    {
+        if (canSetQuotas is false || quotaDefaults.Count > 0) return;
+
+        try
         {
             quotaDefaults = await roleManagementController.GetQuotaDefaults(CurrentCancellationToken);
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException) // The fields then only miss the hint of the default.
+        {
+            ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
         }
     }
 
@@ -133,6 +153,11 @@ public partial class RolesPage
             loadFailed = false;
             rolesCount = page.TotalCount;
 
+            for (var i = 0; i < page.Items.Length; i++)
+            {
+                rowIndexes[page.Items[i].Id] = request.StartIndex + i;
+            }
+
             return new(page.Items, (int)page.TotalCount);
         }
         catch (Exception) when (request.CancellationToken.IsCancellationRequested) // A newer read took its place
@@ -155,7 +180,8 @@ public partial class RolesPage
     private IReadOnlyDictionary<string, object> RoleRowAttributes(RoleDto role) => new Dictionary<string, object>
     {
         ["aria-selected"] = role.Id == selectedRole?.Id ? "true" : "false",
-        ["onfocus"] = EventCallback.Factory.Create(this, WrapHandled(() => SelectRole(role, fromRow: true)))
+        ["onclick"] = EventCallback.Factory.Create(this, WrapHandled(() => OpenRole(role))),
+        ["onkeydown"] = EventCallback.Factory.Create(this, WrapHandled(async (KeyboardEventArgs e) => { if (e.Key is "Enter") await OpenRole(role); }))
     };
 
     private async ValueTask<BitVirtualizeItemsProviderResult<UserDto>> LoadMembers(BitVirtualizeItemsProviderRequest request)
@@ -248,14 +274,51 @@ public partial class RolesPage
 
         await SelectRole(null);
 
-        await rolesList.RefreshDataAsync();
+        await Task.WhenAll(rolesList.RefreshDataAsync(), LoadQuotaDefaults());
     }
 
-    private async Task SelectRole(RoleDto? role, bool fromRow = false)
+    private async Task OpenRole(RoleDto role)
     {
-        // A row selects on focus, so getting the focus back would ask again.
-        if (role is not null && await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken, restoreFocus: fromRow is false) is false) return;
+        if (role.Id == selectedRole?.Id) return;
 
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
+        await Task.WhenAll(SelectRole(role), FocusDetails());
+    }
+
+    /// <summary>On a phone the details take the place of the list, and the row that had the focus goes with it.</summary>
+    private async Task FocusDetails()
+    {
+        StateHasChanged();
+        await Task.Yield();
+
+        await (backButton?.FocusAsync() ?? ValueTask.CompletedTask);
+    }
+
+    private async Task CloseRole()
+    {
+        if (selectedRole is not { } role) return;
+
+        await SelectRole(null);
+
+        StateHasChanged();
+        await Task.Yield();
+
+        if (rowIndexes.TryGetValue(role.Id, out var index))
+        {
+            await rolesList.ActivateIndexAsync(index);
+        }
+    }
+
+    private async Task RefreshSelectedRole()
+    {
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
+        await SelectRole(selectedRole);
+    }
+
+    private async Task SelectRole(RoleDto? role)
+    {
         CancellationTokenSource? loadCts = null;
 
         if (loadRoleDataCts is not null)
@@ -272,6 +335,8 @@ public partial class RolesPage
         {
             membersSearchText = null;
             membersCount = null;
+            notificationMessage = null;
+            notificationPageUrl = null;
         }
 
         // Only opening one from the list is a step for Back to undo, not going from one to the next.
@@ -279,6 +344,7 @@ public partial class RolesPage
 
         selectedRole = role;
         loadedRoleId = null;
+        claimsLoadFailed = false;
         selectedRoleClaims = [];
 
         if (role?.Id.ToString() != IdInUrl)
@@ -295,24 +361,33 @@ public partial class RolesPage
             await membersList.RefreshDataAsync();
         }
 
-        var roleClaims = await roleManagementController.GetClaims(role.Id, loadCts.Token);
+        try
+        {
+            var roleClaims = await roleManagementController.GetClaims(role.Id, loadCts.Token);
 
-        if (ReferenceEquals(loadRoleDataCts, loadCts) is false) return;
+            if (ReferenceEquals(loadRoleDataCts, loadCts) is false) return;
 
-        selectedRoleClaims = roleClaims;
-
-        loadedRoleId = role.Id;
+            selectedRoleClaims = roleClaims;
+            loadedRoleId = role.Id;
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException && ReferenceEquals(loadRoleDataCts, loadCts))
+        {
+            claimsLoadFailed = true;
+            ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
+        }
     }
 
     private bool IsSelectedRoleLoaded => loadedRoleId is not null && loadedRoleId == selectedRole?.Id;
 
     private async Task AddRole()
     {
+        isRoleSaved = false;
+
         if (string.IsNullOrWhiteSpace(newRoleName)) return;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        var role = await roleManagementController.Create(new RoleDto { Name = newRoleName.Trim() }, CurrentCancellationToken);
+        if (await SaveRole(() => roleManagementController.Create(new RoleDto { Name = newRoleName.Trim() }, CurrentCancellationToken)) is not { } role) return;
 
         newRoleName = null;
 
@@ -322,25 +397,53 @@ public partial class RolesPage
 
     private async Task EditRole()
     {
-        if (string.IsNullOrWhiteSpace(editRoleName) || selectedRole is null) return;
+        isRoleSaved = false;
+
+        if (string.IsNullOrWhiteSpace(editRoleName) || selectedRole is not { } role) return;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        var role = await roleManagementController.Update(new RoleDto { Id = selectedRole.Id, Name = editRoleName.Trim() }, CurrentCancellationToken);
+        if (await SaveRole(() => roleManagementController.Update(new RoleDto { Id = role.Id, Name = editRoleName.Trim() }, CurrentCancellationToken)) is not { } saved) return;
 
-        selectedRole.Name = role.Name;
+        role.Name = saved.Name;
 
         await rolesList.RefreshDataAsync();
     }
 
+    /// <summary>Says under the name what is wrong with it, such as that it is taken, and returns null.</summary>
+    private async Task<RoleDto?> SaveRole(Func<Task<RoleDto>> save)
+    {
+        roleNameError = null;
+
+        try
+        {
+            var role = await save();
+            isRoleSaved = true;
+            return role;
+        }
+        catch (ResourceValidationException exp)
+        {
+            roleNameError = string.Join(" ", exp.Payload.Details.SelectMany(d => d.Errors).Select(e => e.Message));
+            return null;
+        }
+        catch (BadRequestException exp)
+        {
+            roleNameError = exp.Message; // A built-in group's name.
+            return null;
+        }
+    }
+
+    /// <summary>A dialog whose name wasn't saved stays open with it.</summary>
+    private void KeepUnsavedName(BitDialogDismissArgs args) => args.Cancel = args.Reason is BitDialogDismissReason.OkButton && isRoleSaved is false;
+
     private async Task DeleteRole()
     {
-        if (selectedRole is null) return;
-        if (AppRoles.IsBuiltInRole(selectedRole.Name)) return;
+        if (selectedRole is not { } role) return;
+        if (AppRoles.IsBuiltInRole(role.Name)) return;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        await roleManagementController.Delete(selectedRole.Id, CurrentCancellationToken);
+        await roleManagementController.Delete(role.Id, CurrentCancellationToken);
 
         await RefreshData();
     }
@@ -350,6 +453,18 @@ public partial class RolesPage
         return roleName is AppRoles.GlobalAdmin
             or AppRoles.TenantAdmin
             ;
+    }
+
+    /// <summary>Whom a group the app makes is for.</summary>
+    private string? RoleHint(string? roleName)
+    {
+        return roleName switch
+        {
+            AppRoles.Members => Localizer[nameof(AppStrings.MembersUserGroupHint)].Value,
+            AppRoles.GlobalAdmin => Localizer[nameof(AppStrings.GlobalAdminUserGroupHint)].Value,
+            AppRoles.TenantAdmin => Localizer[nameof(AppStrings.TenantAdminUserGroupHint)].Value,
+            _ => null
+        };
     }
 
     /// <summary>An admin group holds its features by its name rather than as claims, and they can't be changed.</summary>
@@ -368,45 +483,51 @@ public partial class RolesPage
 
     private async Task AddClaims(List<ClaimDto> claims)
     {
-        if (selectedRole is null) return;
+        if (selectedRole is not { } role) return;
+
+        var changedClaims = selectedRoleClaims; // Another group can be opened before the answer comes.
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        await roleManagementController.AddClaims(selectedRole.Id, claims, CurrentCancellationToken);
+        await roleManagementController.AddClaims(role.Id, claims, CurrentCancellationToken);
 
-        selectedRoleClaims.AddRange(claims);
+        changedClaims.AddRange(claims);
     }
 
     private async Task UpdateClaims(List<ClaimDto> claims)
     {
-        if (selectedRole is null) return;
+        if (selectedRole is not { } role) return;
+
+        var changedClaims = selectedRoleClaims;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        await roleManagementController.UpdateClaims(selectedRole.Id, claims, CurrentCancellationToken);
+        await roleManagementController.UpdateClaims(role.Id, claims, CurrentCancellationToken);
 
-        selectedRoleClaims.RemoveAll(c => claims.Any(n => n.ClaimType == c.ClaimType));
-        selectedRoleClaims.AddRange(claims);
+        changedClaims.RemoveAll(c => claims.Any(n => n.ClaimType == c.ClaimType));
+        changedClaims.AddRange(claims);
     }
 
     private async Task DeleteClaims(List<ClaimDto> claims)
     {
-        if (selectedRole is null) return;
+        if (selectedRole is not { } role) return;
+
+        var changedClaims = selectedRoleClaims;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        await roleManagementController.DeleteClaims(selectedRole.Id, claims, CurrentCancellationToken);
+        await roleManagementController.DeleteClaims(role.Id, claims, CurrentCancellationToken);
 
-        selectedRoleClaims.RemoveAll(c => claims.Any(d => d.ClaimType == c.ClaimType && d.ClaimValue == c.ClaimValue));
+        changedClaims.RemoveAll(c => claims.Any(d => d.ClaimType == c.ClaimType && d.ClaimValue == c.ClaimValue));
     }
 
     private async Task AddMember(UserDto user, int index)
     {
-        if (selectedRole is null) return;
+        if (selectedRole is not { } role) return;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        await roleManagementController.SetUserRole(new() { UserId = user.Id, RoleId = selectedRole.Id, IsInRole = true }, CurrentCancellationToken);
+        await roleManagementController.SetUserRole(new() { UserId = user.Id, RoleId = role.Id, IsInRole = true }, CurrentCancellationToken);
 
         addedUsers[index] = user;
     }
@@ -421,11 +542,11 @@ public partial class RolesPage
 
     private async Task RemoveMember(UserDto user)
     {
-        if (selectedRole is null) return;
+        if (selectedRole is not { } role) return;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        await roleManagementController.SetUserRole(new() { UserId = user.Id, RoleId = selectedRole.Id, IsInRole = false }, CurrentCancellationToken);
+        await roleManagementController.SetUserRole(new() { UserId = user.Id, RoleId = role.Id, IsInRole = false }, CurrentCancellationToken);
 
         await (membersList?.RefreshDataAsync() ?? Task.CompletedTask);
     }
@@ -434,16 +555,20 @@ public partial class RolesPage
     private string? notificationPageUrl;
     private async Task SendNotification()
     {
-        if (selectedRole is null) return;
+        if (selectedRole is not { } role) return;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
         await roleManagementController.SendNotification(new()
         {
-            RoleId = selectedRole.Id,
+            RoleId = role.Id,
             Message = notificationMessage,
             PageUrl = string.IsNullOrWhiteSpace(notificationPageUrl) ? null : notificationPageUrl
         }, CurrentCancellationToken);
+
+        SnackBarService.Success(Localizer[nameof(AppStrings.RoleNotificationSent)]);
+
+        if (role.Id != selectedRole?.Id) return; // What is typed now is for another group.
 
         notificationMessage = null;
         notificationPageUrl = null;
@@ -451,17 +576,11 @@ public partial class RolesPage
 
     private async Task RemoveAllUsersFromRole()
     {
-        if (selectedRole is null) return;
-
-        if (selectedRole.Name == AppRoles.GlobalAdmin)
-        {
-            SnackBarService.Error(Localizer[nameof(AppStrings.UserCantUnassignAllGlobalAdminsErrorMessage)]);
-            return;
-        }
+        if (selectedRole is not { } role) return;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        await roleManagementController.RemoveAllUsersFromRole(selectedRole.Id, CurrentCancellationToken);
+        await roleManagementController.RemoveAllUsersFromRole(role.Id, CurrentCancellationToken);
 
         await (membersList?.RefreshDataAsync() ?? Task.CompletedTask);
     }

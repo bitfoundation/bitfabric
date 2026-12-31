@@ -287,9 +287,6 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
   <data name="InvalidUserCredentials" xml:space="preserve">
     <value>Identifiants utilisateur non valides</value>
   </data>
-  <data name="AreYouSureWannaDelete" xml:space="preserve">
-    <value>Êtes-vous sûr de vouloir supprimer {0} ?</value>
-  </data>
   <data name="UserNotFound" xml:space="preserve">
     <value>L’utilisateur n’existe pas.</value>
   </data>
@@ -746,6 +743,9 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
   <data name="SendRoleNotification" xml:space="preserve">
     <value>Envoyer la notification</value>
   </data>
+  <data name="RoleNotificationSent" xml:space="preserve">
+    <value>Notification envoyée</value>
+  </data>
   <data name="TestRealtimeConnectionMessage" xml:space="preserve">
     <value>Votre connexion en direct au serveur est active. Ce message est arrivé par ce biais, et les prochains changements s'afficheront de la même façon, dès qu'ils se produisent.</value>
   </data>
@@ -754,6 +754,9 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
   </data>
   <data name="DeleteRole" xml:space="preserve">
     <value>Supprimer le groupe d'utilisateurs</value>
+  </data>
+  <data name="DeleteUserGroupConfirmMessage" xml:space="preserve">
+    <value>Voulez-vous vraiment supprimer {0} ? Ses membres perdent ce qu'il leur donne, et cette action est irréversible.</value>
   </data>
   <data name="DeleteUser" xml:space="preserve">
     <value>Supprimer l'utilisateur</value>
@@ -819,13 +822,16 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
     <value>Êtes-vous sûr de vouloir retirer tous les utilisateurs de {0} ?</value>
   </data>
   <data name="RoleNotificationPageUrlLabel" xml:space="preserve">
-    <value>URL de la page</value>
+    <value>Page à ouvrir (facultatif), par exemple /settings</value>
   </data>
   <data name="InvalidPageUrl" xml:space="preserve">
     <value>L'URL de la page doit être une URL relative au sein de l'application, par exemple /products.</value>
   </data>
   <data name="AddUserToGroupTitle" xml:space="preserve">
     <value>Ajouter {0} à ce groupe d'utilisateurs</value>
+  </data>
+  <data name="UserAddedToGroupTitle" xml:space="preserve">
+    <value>{0} a été ajouté à ce groupe d'utilisateurs</value>
   </data>
   <data name="RemoveUserFromGroupTitle" xml:space="preserve">
     <value>Retirer {0} de ce groupe d'utilisateurs</value>
@@ -1091,6 +1097,9 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
   <data name="MembersUserGroupHint" xml:space="preserve">
     <value>Chaque nouveau membre rejoint ce groupe : ce qu'il donne, tous les membres le reçoivent.</value>
   </data>
+  <data name="GlobalAdminUserGroupHint" xml:space="preserve">
+    <value>Ses membres sont les administrateurs de l'application et peuvent tout y faire.</value>
+  </data>
   <data name="Create" xml:space="preserve">
     <value>Créer</value>
   </data>
@@ -1119,7 +1128,7 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
     <value>Renommer</value>
   </data>
   <data name="NotifyUserGroupHint" xml:space="preserve">
-    <value>Envoie une notification à chaque membre de ce groupe d'utilisateurs.</value>
+    <value>Envoie une notification aux membres de ce groupe d'utilisateurs qui autorisent les notifications.</value>
   </data>
   <data name="MembersCount" xml:space="preserve">
     <value>{0} membres</value>
@@ -1154,14 +1163,20 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
   <data name="FromUserGroup" xml:space="preserve">
     <value>Via {0}</value>
   </data>
+  <data name="IncludedInFeature" xml:space="preserve">
+    <value>Incluse dans {0}</value>
+  </data>
   <data name="QuotaFromUserGroups" xml:space="preserve">
     <value>De ses groupes d'utilisateurs : {0} ({1}).</value>
   </data>
   <data name="UserGroupFeaturesHint" xml:space="preserve">
     <value>Ce que les membres de ce groupe peuvent faire. Une modification leur parvient en moins de 5 minutes, sans déconnexion.</value>
   </data>
+  <data name="FeaturesYouLack" xml:space="preserve">
+    <value>Également accordées, mais vous ne les avez pas vous-même et ne pouvez donc pas les modifier : {0}</value>
+  </data>
   <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
-    <value>Ce groupe d'administration dispose de toutes les fonctionnalités possibles, et elles ne peuvent pas être modifiées.</value>
+    <value>Ce groupe d'administration dispose de toutes les fonctionnalités et des quotas les plus élevés possibles, et ils ne peuvent pas être modifiés.</value>
   </data>
   <data name="UserGroupQuotaHint" xml:space="preserve">
     <value>Ce que reçoivent les membres de ce groupe. Laissez un quota vide pour utiliser la valeur par défaut de l'application. Un membre reçoit le nombre le plus élevé parmi ses groupes.</value>
@@ -1222,6 +1237,9 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
   </data>
   <data name="DisableUserConfirmMessage" xml:space="preserve">
     <value>Voulez-vous vraiment désactiver {0} ? Cette personne est déconnectée partout dès maintenant et ne pourra plus se connecter tant qu'elle n'est pas réactivée.</value>
+  </data>
+  <data name="DeleteUserConfirmMessage" xml:space="preserve">
+    <value>Voulez-vous vraiment supprimer {0} ? Son compte et ce que l'application conserve de cette personne sont effacés définitivement. Pour les garder, désactivez plutôt le compte.</value>
   </data>
   <data name="Enable" xml:space="preserve">
     <value>Activer</value>

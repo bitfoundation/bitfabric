@@ -220,8 +220,17 @@
   <data name="DisabledInTenant" xml:space="preserve">
     <value>Deshabilitado en este equipo</value>
   </data>
+  <data name="TenantAdminUserGroupHint" xml:space="preserve">
+    <value>Sus miembros son los administradores de este equipo: gestionan sus usuarios, grupos de usuarios y ajustes.</value>
+  </data>
   <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
     <value>¿Seguro que quieres deshabilitar a {0} en este equipo? Se cerrará su sesión en él ahora y no podrá abrirlo hasta que se le vuelva a habilitar. Sus otros equipos no se ven afectados.</value>
+  </data>
+  <data name="DeleteUserInTenantConfirmMessage" xml:space="preserve">
+    <value>¿Seguro que quieres quitar a {0} de este equipo? Pierde aquí sus grupos de usuarios y características y necesita una nueva invitación para volver. Su cuenta y sus otros equipos no se ven afectados.</value>
+  </data>
+  <data name="UserNotInTenant" xml:space="preserve">
+    <value>{0} no está en {1}. Invita primero a esta persona para darle características aquí.</value>
   </data>
   <data name="TenantAccessDisabled" xml:space="preserve">
     <value>Tu acceso está deshabilitado</value>

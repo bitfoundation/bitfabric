@@ -429,7 +429,7 @@
     <value>Online</value>
   </data>
   <data name="Recently" xml:space="preserve">
-    <value>Kürzlich</value>
+    <value>Vor wenigen Minuten gesehen</value>
   </data>
   <data name="Update" xml:space="preserve">
     <value>Aktualisieren</value>
@@ -1137,7 +1137,7 @@
     <value>Benutzer verwalten</value>
   </data>
   <data name="FeatureUsersManageDescription" xml:space="preserve">
-    <value>Benutzer löschen und von ihren Geräten abmelden. Schließt das Ansehen ein.</value>
+    <value>Benutzer deaktivieren, löschen und von ihren Geräten abmelden. Schließt das Ansehen ein.</value>
   </data>
   <data name="FeatureTenantManage" xml:space="preserve">
     <value>Das Team verwalten</value>

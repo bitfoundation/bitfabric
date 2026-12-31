@@ -287,9 +287,6 @@
   <data name="InvalidUserCredentials" xml:space="preserve">
     <value>无效的用户凭据</value>
   </data>
-  <data name="AreYouSureWannaDelete" xml:space="preserve">
-    <value>您确定要删除 {0} 吗？</value>
-  </data>
   <data name="UserNotFound" xml:space="preserve">
     <value>用户不存在。</value>
   </data>
@@ -746,6 +743,9 @@
   <data name="SendRoleNotification" xml:space="preserve">
     <value>发送通知</value>
   </data>
+  <data name="RoleNotificationSent" xml:space="preserve">
+    <value>通知已发送</value>
+  </data>
   <data name="TestRealtimeConnectionMessage" xml:space="preserve">
     <value>你与服务器的实时连接已建立。这条消息就是通过它送达的，之后的变化也会以同样的方式即时显示。</value>
   </data>
@@ -754,6 +754,9 @@
   </data>
   <data name="DeleteRole" xml:space="preserve">
     <value>删除用户组</value>
+  </data>
+  <data name="DeleteUserGroupConfirmMessage" xml:space="preserve">
+    <value>确定要删除 {0} 吗？其成员将失去它提供的内容，此操作无法撤销。</value>
   </data>
   <data name="DeleteUser" xml:space="preserve">
     <value>删除用户</value>
@@ -819,13 +822,16 @@
     <value>您确定要从 {0} 移除所有用户吗？</value>
   </data>
   <data name="RoleNotificationPageUrlLabel" xml:space="preserve">
-    <value>页面 URL</value>
+    <value>要打开的页面（可选），例如 /settings</value>
   </data>
   <data name="InvalidPageUrl" xml:space="preserve">
     <value>页面 URL 必须是应用内的相对 URL，例如 /products。</value>
   </data>
   <data name="AddUserToGroupTitle" xml:space="preserve">
     <value>将 {0} 添加到此用户组</value>
+  </data>
+  <data name="UserAddedToGroupTitle" xml:space="preserve">
+    <value>已将 {0} 添加到此用户组</value>
   </data>
   <data name="RemoveUserFromGroupTitle" xml:space="preserve">
     <value>将 {0} 从此用户组中移除</value>
@@ -1091,6 +1097,9 @@
   <data name="MembersUserGroupHint" xml:space="preserve">
     <value>每位新成员都会加入此组，因此此组提供的内容，每位成员都会获得。</value>
   </data>
+  <data name="GlobalAdminUserGroupHint" xml:space="preserve">
+    <value>其成员是此应用的管理员，可以在其中执行所有操作。</value>
+  </data>
   <data name="Create" xml:space="preserve">
     <value>创建</value>
   </data>
@@ -1119,7 +1128,7 @@
     <value>重命名</value>
   </data>
   <data name="NotifyUserGroupHint" xml:space="preserve">
-    <value>向此用户组的每位成员发送通知。</value>
+    <value>向此用户组中允许通知的成员发送通知。</value>
   </data>
   <data name="MembersCount" xml:space="preserve">
     <value>{0} 位成员</value>
@@ -1154,14 +1163,20 @@
   <data name="FromUserGroup" xml:space="preserve">
     <value>来自 {0}</value>
   </data>
+  <data name="IncludedInFeature" xml:space="preserve">
+    <value>包含在{0}中</value>
+  </data>
   <data name="QuotaFromUserGroups" xml:space="preserve">
     <value>来自其用户组：{0}（{1}）。</value>
   </data>
   <data name="UserGroupFeaturesHint" xml:space="preserve">
     <value>该组成员可以做什么。更改会在 5 分钟内生效，无需退出登录。</value>
   </data>
+  <data name="FeaturesYouLack" xml:space="preserve">
+    <value>还授予了以下功能，但您自己没有，因此无法更改：{0}</value>
+  </data>
   <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
-    <value>此管理员组拥有所有可用的功能，且无法更改。</value>
+    <value>此管理员组拥有所有可用的功能和最高的配额，且无法更改。</value>
   </data>
   <data name="UserGroupQuotaHint" xml:space="preserve">
     <value>该组成员可获得的额度。将配额留空则使用应用的默认值。成员获得其所在各组中的最高数值。</value>
@@ -1222,6 +1237,9 @@
   </data>
   <data name="DisableUserConfirmMessage" xml:space="preserve">
     <value>确定要禁用 {0} 吗？该用户会立即在所有设备上退出登录，重新启用之前无法登录。</value>
+  </data>
+  <data name="DeleteUserConfirmMessage" xml:space="preserve">
+    <value>确定要删除 {0} 吗？该用户的帐户以及应用保存的相关内容将被永久清除。如需保留，请改为禁用该帐户。</value>
   </data>
   <data name="Enable" xml:space="preserve">
     <value>启用</value>

@@ -429,7 +429,7 @@
     <value>En ligne</value>
   </data>
   <data name="Recently" xml:space="preserve">
-    <value>Récemment</value>
+    <value>Vu il y a quelques minutes</value>
   </data>
   <data name="Update" xml:space="preserve">
     <value>Mettre à jour</value>
@@ -1137,7 +1137,7 @@
     <value>Gérer les utilisateurs</value>
   </data>
   <data name="FeatureUsersManageDescription" xml:space="preserve">
-    <value>Supprimer des utilisateurs et les déconnecter de leurs appareils. Inclut leur consultation.</value>
+    <value>Désactiver et supprimer des utilisateurs et les déconnecter de leurs appareils. Inclut leur consultation.</value>
   </data>
   <data name="FeatureTenantManage" xml:space="preserve">
     <value>Gérer l'équipe</value>

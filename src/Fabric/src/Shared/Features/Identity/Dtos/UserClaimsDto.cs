@@ -11,6 +11,9 @@ public partial class UserClaimsDto
 
     /// <summary>The features and quotas the user gets from their user groups.</summary>
     public List<UserGroupClaimDto> GroupClaims { get; set; } = [];
+
+    /// <summary>Whether the user is in the current tenant, whose features only its members are given.</summary>
+    public bool IsInTenant { get; set; } = true;
 }
 
 [DtoResourceType(typeof(AppStrings))]

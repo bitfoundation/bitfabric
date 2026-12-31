@@ -271,8 +271,17 @@
   <data name="DisabledInTenant" xml:space="preserve">
     <value>Uitgeschakeld in dit bedrijf</value>
   </data>
+  <data name="TenantAdminUserGroupHint" xml:space="preserve">
+    <value>De leden zijn de beheerders van dit bedrijf: ze beheren de gebruikers, gebruikersgroepen en instellingen ervan.</value>
+  </data>
   <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
     <value>Weet je zeker dat je {0} in dit bedrijf wilt uitschakelen? Deze gebruiker wordt er nu uitgelogd en kan het pas weer openen na opnieuw inschakelen. Andere bedrijven van deze gebruiker veranderen niet.</value>
+  </data>
+  <data name="DeleteUserInTenantConfirmMessage" xml:space="preserve">
+    <value>Weet je zeker dat je {0} uit dit bedrijf wilt verwijderen? Deze gebruiker verliest hier zijn gebruikersgroepen en functies en heeft een nieuwe uitnodiging nodig om terug te komen. Het account en andere bedrijven veranderen niet.</value>
+  </data>
+  <data name="UserNotInTenant" xml:space="preserve">
+    <value>{0} zit niet in {1}. Nodig deze gebruiker eerst uit om hier functies te geven.</value>
   </data>
   <data name="TenantAccessDisabled" xml:space="preserve">
     <value>Je toegang is uitgeschakeld</value>

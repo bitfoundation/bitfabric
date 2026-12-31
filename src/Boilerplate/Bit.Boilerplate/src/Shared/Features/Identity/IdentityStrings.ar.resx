@@ -791,6 +791,9 @@
   <data name="SendRoleNotification" xml:space="preserve">
     <value>إرسال إشعار</value>
   </data>
+  <data name="RoleNotificationSent" xml:space="preserve">
+    <value>تم إرسال الإشعار</value>
+  </data>
   <data name="TestRealtimeConnectionMessage" xml:space="preserve">
     <value>اتصالك المباشر بالخادم يعمل؛ وصلت هذه الرسالة عبره، وستظهر التغييرات التالية بالطريقة نفسها لحظة حدوثها.</value>
   </data>
@@ -799,6 +802,9 @@
   </data>
   <data name="DeleteRole" xml:space="preserve">
     <value>حذف مجموعة المستخدمين</value>
+  </data>
+  <data name="DeleteUserGroupConfirmMessage" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف {0}؟ سيفقد أعضاؤها ما تمنحهم إياه، ولا يمكن التراجع عن ذلك.</value>
   </data>
   <data name="DeleteUser" xml:space="preserve">
     <value>حذف المستخدم</value>
@@ -867,13 +873,16 @@
     <value>هل أنت متأكد من إزالة جميع المستخدمين من {0}؟</value>
   </data>
   <data name="RoleNotificationPageUrlLabel" xml:space="preserve">
-    <value>رابط الصفحة</value>
+    <value>الصفحة التي تُفتح (اختياري)، مثل ‎/settings</value>
   </data>
   <data name="InvalidPageUrl" xml:space="preserve">
     <value>يجب أن يكون عنوان الصفحة عنوانًا نسبيًا داخل التطبيق، مثل /products.</value>
   </data>
   <data name="AddUserToGroupTitle" xml:space="preserve">
     <value>إضافة {0} إلى مجموعة المستخدمين هذه</value>
+  </data>
+  <data name="UserAddedToGroupTitle" xml:space="preserve">
+    <value>تمت إضافة {0} إلى مجموعة المستخدمين هذه</value>
   </data>
   <data name="RemoveUserFromGroupTitle" xml:space="preserve">
     <value>إزالة {0} من مجموعة المستخدمين هذه</value>
@@ -1145,6 +1154,9 @@
   <data name="MembersUserGroupHint" xml:space="preserve">
     <value>ينضم كل عضو جديد إلى هذه المجموعة، لذا يحصل كل الأعضاء على ما تمنحه.</value>
   </data>
+  <data name="GlobalAdminUserGroupHint" xml:space="preserve">
+    <value>أعضاؤها هم مسؤولو التطبيق ويمكنهم فعل كل شيء فيه.</value>
+  </data>
   <data name="Create" xml:space="preserve">
     <value>إنشاء</value>
   </data>
@@ -1173,7 +1185,7 @@
     <value>إعادة تسمية</value>
   </data>
   <data name="NotifyUserGroupHint" xml:space="preserve">
-    <value>يرسل إشعارًا إلى كل عضو في مجموعة المستخدمين هذه.</value>
+    <value>يرسل إشعارًا إلى أعضاء مجموعة المستخدمين هذه الذين يسمحون بالإشعارات.</value>
   </data>
   <data name="MembersCount" xml:space="preserve">
     <value>{0} عضو</value>
@@ -1208,14 +1220,20 @@
   <data name="FromUserGroup" xml:space="preserve">
     <value>من {0}</value>
   </data>
+  <data name="IncludedInFeature" xml:space="preserve">
+    <value>مشمولة في {0}</value>
+  </data>
   <data name="QuotaFromUserGroups" xml:space="preserve">
     <value>من مجموعات المستخدمين التي ينتمي إليها: {0} ({1}).</value>
   </data>
   <data name="UserGroupFeaturesHint" xml:space="preserve">
     <value>ما يمكن لأعضاء هذه المجموعة فعله. يصل إليهم أي تغيير خلال 5 دقائق، دون تسجيل الخروج.</value>
   </data>
+  <data name="FeaturesYouLack" xml:space="preserve">
+    <value>ممنوحة أيضًا، لكنك لا تملكها أنت، لذا لا يمكنك تغييرها: {0}</value>
+  </data>
   <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
-    <value>تمتلك مجموعة الإدارة هذه كل الميزات الممكنة، ولا يمكن تغييرها.</value>
+    <value>تمتلك مجموعة الإدارة هذه كل الميزات الممكنة وأعلى الحصص الممكنة، ولا يمكن تغييرها.</value>
   </data>
   <data name="UserGroupQuotaHint" xml:space="preserve">
     <value>ما يحصل عليه أعضاء هذه المجموعة. اترك الحصة فارغة لاستخدام القيمة الافتراضية للتطبيق. يحصل العضو على أعلى رقم بين مجموعاته.</value>
@@ -1276,6 +1294,9 @@
   </data>
   <data name="DisableUserConfirmMessage" xml:space="preserve">
     <value>هل أنت متأكد من أنك تريد تعطيل {0}؟ سيتم تسجيل خروجه من كل مكان الآن ولن يتمكن من تسجيل الدخول حتى يُعاد تفعيله.</value>
+  </data>
+  <data name="DeleteUserConfirmMessage" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف {0}؟ سيُمحى الحساب وما يحتفظ به التطبيق عن هذا المستخدم نهائيًا. للاحتفاظ بهما، عطّل الحساب بدلًا من ذلك.</value>
   </data>
   <data name="Enable" xml:space="preserve">
     <value>تفعيل</value>

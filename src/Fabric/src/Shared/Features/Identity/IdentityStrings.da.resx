@@ -266,9 +266,6 @@ Enheder ud over det logger ind med færre funktioner.</value>
   <data name="InvalidUserCredentials" xml:space="preserve">
     <value>Ugyldige loginoplysninger</value>
   </data>
-  <data name="AreYouSureWannaDelete" xml:space="preserve">
-    <value>Er du sikker på, at du vil slette {0}?</value>
-  </data>
   <data name="UserNotFound" xml:space="preserve">
     <value>Brugeren findes ikke.</value>
   </data>
@@ -725,6 +722,9 @@ Enheder ud over det logger ind med færre funktioner.</value>
   <data name="SendRoleNotification" xml:space="preserve">
     <value>Send notifikation</value>
   </data>
+  <data name="RoleNotificationSent" xml:space="preserve">
+    <value>Notifikationen er sendt</value>
+  </data>
   <data name="TestRealtimeConnectionMessage" xml:space="preserve">
     <value>Din live-forbindelse til serveren kører. Denne besked kom igennem den, og ændringer vises fra nu af, i samme øjeblik de sker.</value>
   </data>
@@ -733,6 +733,9 @@ Enheder ud over det logger ind med færre funktioner.</value>
   </data>
   <data name="DeleteRole" xml:space="preserve">
     <value>Slet brugergruppe</value>
+  </data>
+  <data name="DeleteUserGroupConfirmMessage" xml:space="preserve">
+    <value>Er du sikker på, at du vil slette {0}? Medlemmerne mister det, gruppen giver dem, og det kan ikke fortrydes.</value>
   </data>
   <data name="DeleteUser" xml:space="preserve">
     <value>Slet bruger</value>
@@ -798,13 +801,16 @@ Enheder ud over det logger ind med færre funktioner.</value>
     <value>Er du sikker på, at du vil fjerne alle brugere fra {0}?</value>
   </data>
   <data name="RoleNotificationPageUrlLabel" xml:space="preserve">
-    <value>Sidens URL</value>
+    <value>Side, der åbnes (valgfrit), f.eks. /settings</value>
   </data>
   <data name="InvalidPageUrl" xml:space="preserve">
     <value>Sidens URL skal være en relativ URL i appen, f.eks. /products.</value>
   </data>
   <data name="AddUserToGroupTitle" xml:space="preserve">
     <value>Tilføj {0} til denne brugergruppe</value>
+  </data>
+  <data name="UserAddedToGroupTitle" xml:space="preserve">
+    <value>{0} blev tilføjet til denne brugergruppe</value>
   </data>
   <data name="RemoveUserFromGroupTitle" xml:space="preserve">
     <value>Fjern {0} fra denne brugergruppe</value>
@@ -1070,6 +1076,9 @@ Enheder ud over det logger ind med færre funktioner.</value>
   <data name="MembersUserGroupHint" xml:space="preserve">
     <value>Hvert nyt medlem kommer med i denne gruppe, så det, den giver, får alle medlemmer.</value>
   </data>
+  <data name="GlobalAdminUserGroupHint" xml:space="preserve">
+    <value>Medlemmerne er appens administratorer og kan gøre alt i den.</value>
+  </data>
   <data name="Create" xml:space="preserve">
     <value>Opret</value>
   </data>
@@ -1098,7 +1107,7 @@ Enheder ud over det logger ind med færre funktioner.</value>
     <value>Omdøb</value>
   </data>
   <data name="NotifyUserGroupHint" xml:space="preserve">
-    <value>Sender en notifikation til hvert medlem af denne brugergruppe.</value>
+    <value>Sender en notifikation til de medlemmer af denne brugergruppe, der tillader notifikationer.</value>
   </data>
   <data name="MembersCount" xml:space="preserve">
     <value>{0} medlemmer</value>
@@ -1133,14 +1142,20 @@ Enheder ud over det logger ind med færre funktioner.</value>
   <data name="FromUserGroup" xml:space="preserve">
     <value>Fra {0}</value>
   </data>
+  <data name="IncludedInFeature" xml:space="preserve">
+    <value>Omfattet af {0}</value>
+  </data>
   <data name="QuotaFromUserGroups" xml:space="preserve">
     <value>Fra brugerens brugergrupper: {0} ({1}).</value>
   </data>
   <data name="UserGroupFeaturesHint" xml:space="preserve">
     <value>Hvad medlemmerne af denne gruppe må gøre. En ændring når frem til dem inden for 5 minutter, uden at de skal logge ud.</value>
   </data>
+  <data name="FeaturesYouLack" xml:space="preserve">
+    <value>Også givet, men du har dem ikke selv og kan derfor ikke ændre dem: {0}</value>
+  </data>
   <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
-    <value>Denne admingruppe har alle de funktioner, den kan have, og de kan ikke ændres.</value>
+    <value>Denne admingruppe har alle de funktioner og de højeste kvoter, den kan have, og de kan ikke ændres.</value>
   </data>
   <data name="UserGroupQuotaHint" xml:space="preserve">
     <value>Hvor meget medlemmerne af denne gruppe får. Lad en kvote stå tom for at bruge appens standard. Et medlem får det højeste tal blandt sine grupper.</value>
@@ -1201,6 +1216,9 @@ Enheder ud over det logger ind med færre funktioner.</value>
   </data>
   <data name="DisableUserConfirmMessage" xml:space="preserve">
     <value>Er du sikker på, at du vil deaktivere {0}? Brugeren logges ud overalt nu og kan ikke logge ind, før vedkommende aktiveres igen.</value>
+  </data>
+  <data name="DeleteUserConfirmMessage" xml:space="preserve">
+    <value>Er du sikker på, at du vil slette {0}? Brugerens konto og det, appen gemmer om vedkommende, slettes for altid. Deaktiver kontoen i stedet, hvis det skal bevares.</value>
   </data>
   <data name="Enable" xml:space="preserve">
     <value>Aktivér</value>

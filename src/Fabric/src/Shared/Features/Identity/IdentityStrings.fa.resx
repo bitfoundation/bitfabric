@@ -287,9 +287,6 @@
   <data name="InvalidUserCredentials" xml:space="preserve">
     <value>اطلاعات کاربری نادرست است</value>
   </data>
-  <data name="AreYouSureWannaDelete" xml:space="preserve">
-    <value>آیا مطمئن هستید که می‌خواهید {0} را حذف کنید؟</value>
-  </data>
   <data name="UserNotFound" xml:space="preserve">
     <value>کاربر وجود ندارد.</value>
   </data>
@@ -746,6 +743,9 @@
   <data name="SendRoleNotification" xml:space="preserve">
     <value>ارسال اعلان</value>
   </data>
+  <data name="RoleNotificationSent" xml:space="preserve">
+    <value>اعلان ارسال شد</value>
+  </data>
   <data name="TestRealtimeConnectionMessage" xml:space="preserve">
     <value>اتصال زنده شما به سرور فعال است؛ این پیام هم از همان راه رسید و تغییرات بعدی هم به همین شکل در لحظه نمایش داده می‌شوند.</value>
   </data>
@@ -754,6 +754,9 @@
   </data>
   <data name="DeleteRole" xml:space="preserve">
     <value>حذف گروه کاربران</value>
+  </data>
+  <data name="DeleteUserGroupConfirmMessage" xml:space="preserve">
+    <value>آیا مطمئن هستید که می‌خواهید {0} را حذف کنید؟ اعضایش آنچه را این گروه به آن‌ها می‌دهد از دست می‌دهند، و این کار برگشت‌پذیر نیست.</value>
   </data>
   <data name="DeleteUser" xml:space="preserve">
     <value>حذف کاربر</value>
@@ -819,13 +822,16 @@
     <value>آیا برای حذف گروه کاربری {0} از تمام کاربران مطمئن هستید؟</value>
   </data>
   <data name="RoleNotificationPageUrlLabel" xml:space="preserve">
-    <value>نشانی صفحه</value>
+    <value>صفحه‌ای که باز می‌شود (اختیاری)، مانند ‎/settings</value>
   </data>
   <data name="InvalidPageUrl" xml:space="preserve">
     <value>نشانی صفحه باید یک نشانی نسبی درون برنامه باشد، مانند /products.</value>
   </data>
   <data name="AddUserToGroupTitle" xml:space="preserve">
     <value>افزودن {0} به این گروه کاربری</value>
+  </data>
+  <data name="UserAddedToGroupTitle" xml:space="preserve">
+    <value>{0} به این گروه کاربری افزوده شد</value>
   </data>
   <data name="RemoveUserFromGroupTitle" xml:space="preserve">
     <value>حذف {0} از این گروه کاربری</value>
@@ -1091,6 +1097,9 @@
   <data name="MembersUserGroupHint" xml:space="preserve">
     <value>هر عضو تازه به این گروه می‌پیوندد، پس هرچه این گروه بدهد، همه‌ی اعضا می‌گیرند.</value>
   </data>
+  <data name="GlobalAdminUserGroupHint" xml:space="preserve">
+    <value>اعضایش مدیران برنامه‌اند و هر کاری را در آن می‌توانند انجام دهند.</value>
+  </data>
   <data name="Create" xml:space="preserve">
     <value>ایجاد</value>
   </data>
@@ -1119,7 +1128,7 @@
     <value>تغییر نام</value>
   </data>
   <data name="NotifyUserGroupHint" xml:space="preserve">
-    <value>برای همهٔ اعضای این گروه کاربری اعلان می‌فرستد.</value>
+    <value>برای اعضایی از این گروه کاربری که اعلان‌ها را مجاز کرده‌اند اعلان می‌فرستد.</value>
   </data>
   <data name="MembersCount" xml:space="preserve">
     <value>{0} عضو</value>
@@ -1154,14 +1163,20 @@
   <data name="FromUserGroup" xml:space="preserve">
     <value>از {0}</value>
   </data>
+  <data name="IncludedInFeature" xml:space="preserve">
+    <value>شامل در {0}</value>
+  </data>
   <data name="QuotaFromUserGroups" xml:space="preserve">
     <value>از گروه‌های کاربری این کاربر: {0} ({1}).</value>
   </data>
   <data name="UserGroupFeaturesHint" xml:space="preserve">
     <value>کارهایی که اعضای این گروه مجازند انجام دهند. هر تغییر ظرف 5 دقیقه به آن‌ها می‌رسد، بی‌آنکه لازم باشد از حساب خارج شوند.</value>
   </data>
+  <data name="FeaturesYouLack" xml:space="preserve">
+    <value>این‌ها هم داده شده، ولی چون خودتان ندارید نمی‌توانید تغییرشان دهید: {0}</value>
+  </data>
   <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
-    <value>این گروه مدیریت همه امکاناتی را که می‌تواند داشته باشد دارد، و قابل تغییر نیستند.</value>
+    <value>این گروه مدیریت همه امکانات و بالاترین ظرفیت‌هایی را که می‌تواند داشته باشد دارد، و قابل تغییر نیستند.</value>
   </data>
   <data name="UserGroupQuotaHint" xml:space="preserve">
     <value>اعضای این گروه چقدر دریافت می‌کنند. برای استفاده از مقدار پیش‌فرض برنامه، ظرفیت را خالی بگذارید. هر عضو بالاترین عدد را از میان گروه‌هایش می‌گیرد.</value>
@@ -1222,6 +1237,9 @@
   </data>
   <data name="DisableUserConfirmMessage" xml:space="preserve">
     <value>آیا مطمئن هستید که می‌خواهید {0} را غیرفعال کنید؟ همین حالا از همه‌جا خارج می‌شود و تا دوباره فعال نشود نمی‌تواند وارد شود.</value>
+  </data>
+  <data name="DeleteUserConfirmMessage" xml:space="preserve">
+    <value>آیا مطمئن هستید که می‌خواهید {0} را حذف کنید؟ حساب او و آنچه برنامه از او نگه می‌دارد برای همیشه پاک می‌شود. اگر می‌خواهید بمانند، به‌جای حذف، حساب را غیرفعال کنید.</value>
   </data>
   <data name="Enable" xml:space="preserve">
     <value>فعال کردن</value>

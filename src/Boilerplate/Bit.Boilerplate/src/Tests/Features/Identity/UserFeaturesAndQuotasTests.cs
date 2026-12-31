@@ -46,6 +46,7 @@ public class UserFeaturesAndQuotasTests
         await using var memberClient = server.CreateAppClient();
         var (memberEmail, memberId) = await TestAccountUtils.CreateAndSignIn(memberClient, cancellationToken);
         //#if (multitenant == true)
+        Assert.IsFalse((await users.GetClaims(memberId, cancellationToken)).IsInTenant, "Nothing given here would reach her before she joins.");
         await JoinTheSeededTenant(server, memberClient, memberId);
         //#endif
 
@@ -64,6 +65,9 @@ public class UserFeaturesAndQuotasTests
         await users.AddClaims(memberId, [.. seeingFeatures.Select(Feature), Quota(AppQuotas.MaxPrivilegedSessions, "4")], cancellationToken);
 
         var claims = await users.GetClaims(memberId, cancellationToken);
+        //#if (multitenant == true)
+        Assert.IsTrue(claims.IsInTenant);
+        //#endif
         Assert.AreSequenceEqual(seeingFeatures, claims.Claims.Where(c => c.ClaimType == AppClaimTypes.FEATURES).Select(c => c.ClaimValue), SequenceOrder.InAnyOrder);
 
         var member = await RefreshedPrincipal(memberClient);

@@ -271,8 +271,17 @@
   <data name="DisabledInTenant" xml:space="preserve">
     <value>Deshabilitado en esta empresa</value>
   </data>
+  <data name="TenantAdminUserGroupHint" xml:space="preserve">
+    <value>Sus miembros son los administradores de esta empresa: gestionan sus usuarios, grupos de usuarios y ajustes.</value>
+  </data>
   <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
     <value>¿Seguro que quieres deshabilitar a {0} en esta empresa? Se cerrará su sesión en ella ahora y no podrá abrirla hasta que se le vuelva a habilitar. Sus otras empresas no se ven afectadas.</value>
+  </data>
+  <data name="DeleteUserInTenantConfirmMessage" xml:space="preserve">
+    <value>¿Seguro que quieres quitar a {0} de esta empresa? Pierde aquí sus grupos de usuarios y características y necesita una nueva invitación para volver. Su cuenta y sus otras empresas no se ven afectadas.</value>
+  </data>
+  <data name="UserNotInTenant" xml:space="preserve">
+    <value>{0} no está en {1}. Invita primero a esta persona para darle características aquí.</value>
   </data>
   <data name="TenantAccessDisabled" xml:space="preserve">
     <value>Tu acceso está deshabilitado</value>

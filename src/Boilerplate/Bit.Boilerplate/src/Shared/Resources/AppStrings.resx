@@ -445,7 +445,7 @@
     <value>Online</value>
   </data>
     <data name="Recently" xml:space="preserve">
-    <value>Recently</value>
+    <value>Seen a few minutes ago</value>
   </data>
     <data name="Update" xml:space="preserve">
     <value>Update</value>
@@ -1035,7 +1035,7 @@
     <value>Manage users</value>
   </data>
   <data name="FeatureUsersManageDescription" xml:space="preserve">
-    <value>Delete users and sign them out of their devices. Includes seeing them.</value>
+    <value>Disable and delete users, and sign them out of their devices. Includes seeing them.</value>
   </data>
   <data name="FeaturePersonalDataExport" xml:space="preserve">
     <value>Export users' personal data</value>

@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 namespace Boilerplate.Shared.Features.Identity.Dtos;
 
 /// <summary>What a user holds on the Users page: their user groups, features and quotas.</summary>
@@ -11,6 +12,11 @@ public partial class UserClaimsDto
 
     /// <summary>The features and quotas the user gets from their user groups.</summary>
     public List<UserGroupClaimDto> GroupClaims { get; set; } = [];
+    //#if (multitenant == true)
+
+    /// <summary>Whether the user is in the current tenant, whose features only its members are given.</summary>
+    public bool IsInTenant { get; set; } = true;
+    //#endif
 }
 
 [DtoResourceType(typeof(AppStrings))]

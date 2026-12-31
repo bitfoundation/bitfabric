@@ -445,7 +445,7 @@
     <value>آنلاین</value>
   </data>
     <data name="Recently" xml:space="preserve">
-    <value>اخیراً</value>
+    <value>چند دقیقه پیش دیده شده</value>
   </data>
     <data name="Update" xml:space="preserve">
     <value>بروز رسانی</value>
@@ -1035,7 +1035,7 @@
     <value>مدیریت کاربران</value>
   </data>
   <data name="FeatureUsersManageDescription" xml:space="preserve">
-    <value>حذف کاربران و خارج کردن آن‌ها از دستگاه‌هایشان. مشاهده آن‌ها را هم در بر دارد.</value>
+    <value>غیرفعال کردن و حذف کاربران و خارج کردن آن‌ها از دستگاه‌هایشان. مشاهده آن‌ها را هم در بر دارد.</value>
   </data>
   <data name="FeaturePersonalDataExport" xml:space="preserve">
     <value>خروجی گرفتن از اطلاعات شخصی کاربران</value>
