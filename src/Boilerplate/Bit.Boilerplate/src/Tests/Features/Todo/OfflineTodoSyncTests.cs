@@ -126,7 +126,6 @@ public partial class OfflineTodoSyncTests : AppPageTest
         await Expect(TodoItem(title).GetByRole(AriaRole.Checkbox)).Not.ToBeCheckedAsync();
     }
 
-    /// <summary>From a page loaded anew, where the app hasn't downloaded what reads the data.</summary>
     [TestMethod]
     public async Task APhotoAddedOnBlazorServer_Should_ReachTheServer()
     {
@@ -145,6 +144,7 @@ public partial class OfflineTodoSyncTests : AppPageTest
         await WaitForTodoItemOnServer(server, title, photosCount: 1);
     }
 
+    /// <summary>From a page loaded anew, where the app hasn't downloaded what reads the data.</summary>
     [TestMethod]
     public async Task ClearingTheAppsFiles_Should_DeleteWhatTheDeviceKeeps()
     {
