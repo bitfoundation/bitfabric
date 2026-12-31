@@ -1,4 +1,9 @@
+//+:cnd:noEmit
 using Boilerplate.Server.Api.Features.Tenants;
+//#if (signalR == true)
+using Boilerplate.Server.Api.Features.AppSettings;
+using Boilerplate.Server.Api.Infrastructure.Data;
+//#endif
 using Boilerplate.Server.Api.Features.Identity.Services;
 
 namespace Boilerplate.Tests.Features.Tenants;
@@ -35,6 +40,39 @@ public class ASubDomainOfNoTenantHasNothingTests : AppPageTest
         Assert.AreEqual(tenant is "summit" ? TenantConfiguration.SummitTenantId : TenantConfiguration.FallbackTenantId, profile.GetProperty("id").GetGuid());
     }
 
+    //#if (signalR == true)
+    [TestMethod]
+    public async Task WhatNeedsNoTenant_Should_AnswerThere_AfterATenantSavesItsOwnSetting()
+    {
+        await using var server = new AppTestServer();
+        await server.Build(configureTestConfiguration: configuration => configuration["TrustedOrigins:0"] = "https://*.example.com").Start(TestContext.CancellationToken);
+
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        var store = scope.ServiceProvider.GetRequiredService<AppSettingsStore>();
+        AppSetting setting = new() { TenantId = TenantConfiguration.SummitTenantId, Key = nameof(SharedSettings.AssistantName), Value = "Sam" };
+        await dbContext.AppSettings.AddAsync(setting, TestContext.CancellationToken);
+        await dbContext.SaveChangesAsync(TestContext.CancellationToken);
+
+        try
+        {
+            await store.Reload(TestContext.CancellationToken);
+            Assert.IsTrue(store.HasTenantValues);
+
+            using var visitor = new HttpClient { BaseAddress = server.WebAppAddress };
+            visitor.DefaultRequestHeaders.Add("X-Origin", "https://nobody.example.com");
+            using var answer = await visitor.GetAsync("api/v1/Identity/GetSupportedExternalAuthSchemes", TestContext.CancellationToken);
+
+            Assert.AreEqual(HttpStatusCode.OK, answer.StatusCode);
+        }
+        finally
+        {
+            dbContext.AppSettings.Remove(setting);
+            await dbContext.SaveChangesAsync(CancellationToken.None);
+        }
+    }
+
+    //#endif
     [TestMethod, TestCategory("UITest"), Retry(2)]
     [DataRow(true)]
     [DataRow(false)]

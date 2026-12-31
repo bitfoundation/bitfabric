@@ -497,7 +497,7 @@ public static partial class Program
                 {
                     return store.GetSettings(sp.GetRequiredService<TenantProvider>().GetCurrentTenantId());
                 }
-                catch (BadRequestException)
+                catch (Exception exp) when (exp is BadRequestException or ResourceNotFoundException)
                 {
                     // An anonymous request from a host no tenant has, such as a health probe: the whole app's settings.
                 }
