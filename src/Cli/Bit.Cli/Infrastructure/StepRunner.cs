@@ -44,10 +44,10 @@ public sealed record StepResult
             return Failed(failedTitle, "it took too long and was stopped", followUp, resultCode: "timeout") with { Attempt = result.Spec?.Attempt };
 
         var codes = DiagnosticCodes.Extract(result.Output);
-        var firstError = DiagnosticCodes.FirstErrorLine(result.Output);
+        var reason = DiagnosticCodes.FirstErrorLine(result.Output) ?? result.Output.Split('\n').Select(line => line.Trim()).LastOrDefault(line => line.Length > 0);
         var detail = codes.Count > 0 ? string.Join(" · ", codes) : $"exit code {result.ExitCode}";
 
-        return Failed(failedTitle, detail, followUp, codes, hint: firstError) with { Attempt = result.Spec?.Attempt };
+        return Failed(failedTitle, detail, followUp, codes, hint: reason) with { Attempt = result.Spec?.Attempt };
     }
 }
 
@@ -87,6 +87,11 @@ public sealed class StepRunner(CliServices cli)
             }
             else
             {
+                if (cli.Console.IsInteractive is false)
+                {
+                    cli.Console.Out.MarkupLine($"  [blue]>[/] {Markup.Escape(runningTitle)}");
+                }
+
                 result = await cli.Console.RunWithStatusAsync(runningTitle, progress => work(progress, cancellationToken));
             }
         }
@@ -99,7 +104,7 @@ public sealed class StepRunner(CliServices cli)
         {
             cli.Telemetry.RecordException(activity, exp);
             cli.Log.Write(exp.ToString());
-            result = StepResult.Failed(runningTitle, exp.Message, resultCode: "internal." + exp.GetType().Name);
+            result = StepResult.Failed($"{runningTitle} failed", resultCode: "internal." + exp.GetType().Name, hint: exp.Message);
         }
 
         stopwatch.Stop();
@@ -122,6 +127,7 @@ public sealed class StepRunner(CliServices cli)
     {
         cli.Console.Step(result.Status, result.Title, result.Detail);
         WriteAttempt(result);
+        cli.Log.Write($"== {id}: {result.Status} {result.Title} {result.Detail}");
         reports.Add(new StepReport(id, result, TimeSpan.Zero));
     }
 

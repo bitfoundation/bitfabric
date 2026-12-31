@@ -42,6 +42,6 @@ public sealed partial class ProjectSteps
         // Committed only in the project's own repository, never in one it was created inside.
         var committed = await CommitPathAsync(bitJson.FilePath, "Add the project's trial license", cancellationToken);
 
-        return StepResult.Succeeded("Got a trial license", $"until {new LicenseCheck(cli).Day(license.Expires)}, in bit.json{(committed is null ? "" : ", committed")}");
+        return StepResult.Succeeded("Got a trial license", $"until {new LicenseCheck(cli).Day(license.Expires)}, in bit.json{(committed is null ? "" : $", {committed}")}");
     }
 }

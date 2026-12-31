@@ -98,7 +98,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
     {
         const string title = "Couldn't set up git";
         var message = $"Create {project.Name} with {command}";
-        var followUp = $"cd {ProcessSpec.Quote(project.Directory)} && git init -b main && git add -A && git commit -m \"{message}\"";
+        var followUp = InProject("git init -b main", "git add -A", $"git commit -m \"{message}\"");
 
         if (Runner.FindExecutable("git") is null)
             return StepResult.Failed(title, "git isn't installed", followUp, resultCode: "tool.git.missing");
@@ -138,7 +138,10 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
         // dotnet new drops the hooks' executable bit and Windows doesn't record it, and git on macOS and Linux skips a hook without it
         GitHooks.MakeExecutable(project.Directory);
-        await Git(["add", "-A"], cancellationToken);
+        var added = await Git(["add", "-A"], cancellationToken);
+
+        if (added.Succeeded is false)
+            return StepResult.FromProcess(added, "", title, followUp);
 
         if (GitHooks.Shims.Select(shim => $"{GitHooks.Folder}/{shim}").Where(shim => File.Exists(Path.Combine(project.Directory, shim))).ToArray() is { Length: > 0 } shims)
         {
@@ -231,7 +234,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             return StepResult.Succeeded("The .NET SDK is ready", version);
 
         return StepResult.Failed("The project's .NET SDK isn't installed", $"global.json asks for {(required.Pinned ? "exactly " : "")}{required.Version}",
-            $"cd {ProcessSpec.Quote(project.Directory)} && bit setup", resultCode: "sdk.missing");
+            InProject("bit setup"), resultCode: "sdk.missing");
     }
 
     public async Task<StepResult> ContainerRuntimeAsync(Action<string> progress, CancellationToken cancellationToken)
@@ -244,7 +247,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         var result = await Dotnet(arguments, cancellationToken, progress, TimeSpan.FromMinutes(2));
 
         return StepResult.FromProcess(result, $"Aspire runs the containers on {name}", $"Couldn't tell Aspire to use {name}",
-            $"cd {ProcessSpec.Quote(project.Directory)} && dotnet {string.Join(' ', arguments.Select(ProcessSpec.Quote))}", "kept in the AppHost's user secrets");
+            DotnetInProject(arguments), "kept in the AppHost's user secrets");
     }
 
     public Task<StepResult> WorkloadsAsync(Action<string> progress, CancellationToken cancellationToken)
@@ -260,7 +263,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         if (await MissingWorkloadsAsync(checks, cancellationToken) is { Count: 0 })
             return StepResult.Succeeded($"{support} is installed", string.Join(", ", needed));
 
-        var followUp = $"cd {ProcessSpec.Quote(project.Directory)} && dotnet workload install {string.Join(' ', needed)}";
+        var followUp = DotnetInProject(["workload", "install", .. needed]);
         var needsAdministrator = cli.Environment.IsWindows && cli.Environment.IsElevated is false && AdministratorNeeds.DotnetNeedsIt(cli);
 
         // dotnet asks Windows for the permission itself when it runs without it
@@ -336,14 +339,14 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
     {
         string[] arguments = ["restore", path, .. BuildProperties];
         var result = await Dotnet(arguments, cancellationToken, progress, TimeSpan.FromMinutes(30));
-        return StepResult.FromProcess(result, $"Restored {what}", $"Couldn't restore {what}", $"cd {ProcessSpec.Quote(project.Directory)} && dotnet {string.Join(' ', arguments.Select(ProcessSpec.Quote))}");
+        return StepResult.FromProcess(result, $"Restored {what}", $"Couldn't restore {what}", DotnetInProject(arguments));
     }
 
     public async Task<StepResult> AndroidDependenciesAsync(Action<string> progress, CancellationToken cancellationToken)
     {
         var (directories, detail) = await AndroidDirectoriesAsync(progress, cancellationToken);
         string[] arguments = ["build", project.MauiProject, "-t:InstallAndroidDependencies", "-f", $"{project.TargetFrameworkVersion}-android", "-p:AcceptAndroidSDKLicenses=True", .. directories];
-        var followUp = $"cd {ProcessSpec.Quote(project.Directory)} && dotnet {string.Join(' ', arguments.Select(ProcessSpec.Quote))}";
+        var followUp = DotnetInProject(arguments);
         var administrator = cli.Environment.IsWindows && AdministratorNeeds.AndroidSdkNeedsIt(cli.Environment) ? cli.Administrator : null;
         var result = administrator is null
             ? await Dotnet(arguments, cancellationToken, progress, TimeSpan.FromMinutes(60))
@@ -454,14 +457,14 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         }
 
         return StepResult.FromProcess(result, $"Built {what}", $"Couldn't build {what}",
-            $"cd {ProcessSpec.Quote(project.Directory)} && dotnet {string.Join(' ', arguments.Select(ProcessSpec.Quote))}", detail);
+            DotnetInProject(arguments), detail);
     }
 
     public async Task<StepResult> FormatAsync(Action<string> progress, CancellationToken cancellationToken)
     {
         string[] arguments = ["format", Path.GetFileName(project.Solution), "--no-restore", "--exclude-diagnostics", "BL0016"];
         var result = await Dotnet(arguments, cancellationToken, progress, TimeSpan.FromMinutes(30));
-        var followUp = $"cd {ProcessSpec.Quote(project.Directory)} && dotnet {string.Join(' ', arguments)}";
+        var followUp = DotnetInProject(arguments);
 
         if (result.Succeeded is false)
             return StepResult.FromProcess(result, "", "Couldn't format the code", followUp);
@@ -472,7 +475,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         result = await Dotnet(whitespace, cancellationToken, progress, TimeSpan.FromMinutes(10));
 
         if (result.Succeeded is false)
-            return StepResult.FromProcess(result, "", "Couldn't format the code", $"cd {ProcessSpec.Quote(project.Directory)} && dotnet {string.Join(' ', whitespace)}");
+            return StepResult.FromProcess(result, "", "Couldn't format the code", DotnetInProject(whitespace));
 
         return StepResult.Succeeded("Formatted the code", await CommitAllAsync("Format the code with dotnet format", cancellationToken));
     }
@@ -503,7 +506,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         migrationAdded = true;
         var formatted = await efTool.FormatAsync(before, progress, cancellationToken);
         var committed = await CommitPathAsync(Path.Combine(project.ServerApiDirectory, ProjectMigrations.MigrationsFolder), "Add the Initial EF Core migration", cancellationToken);
-        var detail = $"{project.Database}{(committed is null ? "" : ", committed")}";
+        var detail = $"{project.Database}{(committed is null ? "" : $", {committed}")}";
 
         return formatted.Status is StepStatus.Warning
             ? formatted with { Title = "Added the Initial migration, but couldn't format it", Detail = detail }
@@ -522,7 +525,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
     {
         var skipped = keepRunning ? "Didn't start the project" : "Skipped Aspire's first start";
         const string failed = "Couldn't start the project with Aspire";
-        var followUp = $"cd {ProcessSpec.Quote(project.Directory)} && aspire start";
+        var followUp = InProject("aspire start");
 
         if (System.IO.Directory.Exists(project.AppHostDirectory) is false)
             return StepResult.Skipped(skipped, "the project has no AppHost");
@@ -604,7 +607,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
                     return takenOver;
 
                 if (stopped is { Succeeded: false })
-                    return StepResult.FromProcess(stopped, "", "Started the project with Aspire, but couldn't stop it", $"cd {ProcessSpec.Quote(project.Directory)} && aspire stop") with { Status = StepStatus.Warning };
+                    return StepResult.FromProcess(stopped, "", "Started the project with Aspire, but couldn't stop it", InProject("aspire stop")) with { Status = StepStatus.Warning };
 
                 return StepResult.Succeeded("Started and stopped the project with Aspire", hint: "its images and builds are ready, so the IDE starts it fast");
             }
@@ -733,8 +736,6 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             servers.Insert(0, new Server(project.ServerApiDirectory, project.Parts.ServerApi ?? project.ServerApiDirectory, "--server-api", project.Parts.ServerApi is not null));
         }
 
-        var followUp = string.Join(" & ", servers.Select(server => $"dotnet run --project {ProcessSpec.Quote(Path.GetRelativePath(project.Directory, server.Run))}"));
-
         if (servers.FirstOrDefault(server => System.IO.Directory.Exists(server.Directory) is false) is { } absent)
             return StepResult.Skipped(skipped, $"{project.Relative(absent.Directory)} isn't there") with { Hint = project.Template is null ? $"{absent.Option} names the server's .csproj when it's somewhere else." : null };
 
@@ -767,7 +768,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             {
                 await StopAsync();
                 running.Dispose();
-                return StepResult.Warning($"Couldn't start {Path.GetFileName(server.Directory)}", reason, $"cd {ProcessSpec.Quote(project.Directory)} && {followUp}");
+                return StepResult.Warning($"Couldn't start {Path.GetFileName(server.Directory)}", reason, InProject("bit run"));
             }
         }
 
@@ -1306,6 +1307,8 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             : StepResult.Failed($"Couldn't open {found.Name}", $"{found.Executable} didn't start", spec.CommandLine);
     }
 
+    private const string NotCommitted = "but git refused the commit";
+
     private async Task<string?> CommitAllAsync(string message, CancellationToken cancellationToken)
     {
         if (project.GitReady is false)
@@ -1320,7 +1323,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             return "nothing to change";
 
         var commit = await Git(["commit", "-q", "-a", "-m", message], cancellationToken);
-        return commit.Succeeded ? "committed" : null;
+        return commit.Succeeded ? "committed" : NotCommitted;
     }
 
     public async Task<bool> CanSignInToGitHubAsync(CancellationToken cancellationToken)
@@ -1403,8 +1406,8 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
     public async Task<StepResult> GitHubRepositoryAsync(Action<string> progress, CancellationToken cancellationToken)
     {
         const string title = "Couldn't create the GitHub repo";
-        var push = "git push -u origin main && gh repo edit --default-branch main";
-        var followUp = $"cd {ProcessSpec.Quote(project.Directory)} && gh repo create {ProcessSpec.Quote(project.Name)} --private --source . --remote origin && gh auth setup-git && {push}";
+        string[] push = ["git push -u origin main", "gh repo edit --default-branch main"];
+        var followUp = InProject([$"gh repo create {project.Name} --private --source . --remote origin", "gh auth setup-git", .. push]);
 
         if (project.GitReady is false)
             return StepResult.Skipped("Skipped the GitHub repo", "git has nothing committed to push");
@@ -1413,7 +1416,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             return StepResult.Failed(title, "the GitHub CLI isn't installed", followUp, resultCode: "tool.gh.missing", hint: "Install it from https://cli.github.com");
 
         if ((await Gh(["auth", "status"], cancellationToken)).Succeeded is false)
-            return StepResult.Warning("Didn't create the GitHub repo", "you aren't signed in to GitHub", $"gh auth login --web && {followUp}", resultCode: "github.signin");
+            return StepResult.Warning("Didn't create the GitHub repo", "you aren't signed in to GitHub", $"gh auth login --web\n{followUp}", resultCode: "github.signin");
 
         var create = await Gh(["repo", "create", project.Name, "--private", "--source", ".", "--remote", "origin"], cancellationToken, progress);
 
@@ -1422,12 +1425,12 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
         await UseGitHubIdentityAsync(cancellationToken);
         var lockedDown = await LockDownRepositoryAsync(cancellationToken);
-        var lockDown = lockedDown ? "" : " && bit pipeline";
+        string[] lockDown = lockedDown ? [] : ["bit pipeline"];
         await Gh(["auth", "setup-git"], cancellationToken);
         var pushed = await Git(["push", "-u", "origin", "main"], cancellationToken);
 
         if (pushed.Succeeded is false)
-            return StepResult.FromProcess(pushed, "", lockedDown ? "Couldn't push to the GitHub repo" : "Couldn't push to the GitHub repo or lock down its pull requests and Dependabot alerts", $"cd {ProcessSpec.Quote(project.Directory)} && {push}{lockDown}");
+            return StepResult.FromProcess(pushed, "", lockedDown ? "Couldn't push to the GitHub repo" : "Couldn't push to the GitHub repo or lock down its pull requests and Dependabot alerts", InProject([.. push, .. lockDown]));
 
         var defaultBranch = await Gh(["repo", "edit", "--default-branch", "main"], cancellationToken);
         await Git(["remote", "set-head", "origin", "main"], cancellationToken);
@@ -1435,10 +1438,10 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         var detail = url.Succeeded && url.Output.Trim().Length > 0 ? url.Output.Trim().Replace("https://", "", StringComparison.Ordinal) : "main pushed";
 
         if (defaultBranch.Succeeded is false && (await Gh(["repo", "view", "--json", "defaultBranchRef", "--jq", ".defaultBranchRef.name"], cancellationToken)).Output.Trim() is not "main")
-            return StepResult.Warning("Created a private GitHub repo, but main isn't its default branch", detail, $"cd {ProcessSpec.Quote(project.Directory)} && gh repo edit --default-branch main{lockDown}", resultCode: "github.default-branch");
+            return StepResult.Warning("Created a private GitHub repo, but main isn't its default branch", detail, InProject(["gh repo edit --default-branch main", .. lockDown]), resultCode: "github.default-branch");
 
         if (lockedDown is false)
-            return StepResult.Warning("Created a private GitHub repo, but couldn't lock down its pull requests and Dependabot alerts", detail, $"cd {ProcessSpec.Quote(project.Directory)}{lockDown}", resultCode: "github.settings");
+            return StepResult.Warning("Created a private GitHub repo, but couldn't lock down its pull requests and Dependabot alerts", detail, InProject(lockDown), resultCode: "github.settings");
 
         return StepResult.Succeeded("Created a private GitHub repo", detail);
     }
@@ -1464,8 +1467,12 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
         await Git(["add", "--", path], cancellationToken);
         var commit = await Git(["commit", "-q", "-m", message, "--", path], cancellationToken);
-        return commit.Succeeded ? "committed" : null;
+        return commit.Succeeded ? "committed" : NotCommitted;
     }
+
+    private string InProject(params string[] commands) => ProcessSpec.CommandsIn(project.Directory, cli.Environment.Os, commands);
+
+    private string DotnetInProject(IEnumerable<string> arguments) => ProcessSpec.DotnetIn(project.Directory, cli.Environment.Os, arguments);
 
     private Task<ProcessResult> Gh(string[] arguments, CancellationToken cancellationToken, Action<string>? progress = null)
     {
@@ -1518,12 +1525,12 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         }
 
         if (await CanSignInToGitHubAsync(cancellationToken) is false)
-            return CloneFailed(repository, first, title, $"gh auth login --web && gh auth setup-git && {again}", "If it's private, sign in to GitHub first.");
+            return CloneFailed(repository, first, title, $"gh auth login --web\ngh auth setup-git\n{again}", "If it's private, sign in to GitHub first.");
 
         var signIn = await GitHubSignInAsync("bit can't clone a private repository without it", progress, cancellationToken);
 
         if (signIn.Status is not StepStatus.Succeeded)
-            return StepResult.Failed(title, "you didn't sign in to GitHub", $"gh auth login --web && gh auth setup-git && {again}", resultCode: "github.signin");
+            return StepResult.Failed(title, "you didn't sign in to GitHub", $"gh auth login --web\ngh auth setup-git\n{again}", resultCode: "github.signin");
 
         var second = await CloneAsync(repository, prompts: false, progress, cancellationToken);
 
@@ -1566,7 +1573,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             return failed with
             {
                 Detail = "git copied it but couldn't check its files out",
-                FollowUp = $"cd {ProcessSpec.Quote(project.Directory)} && git restore --source=HEAD :/ && bit setup",
+                FollowUp = InProject("git restore --source=HEAD :/", "bit setup"),
                 ResultCode = "clone.checkout-failed"
             };
 

@@ -119,7 +119,7 @@ public static class RunCommand
 
                 foreach (var followUp in followUps)
                 {
-                    cli.Console.Out.MarkupLine($"    {Markup.Escape(followUp.FollowUp!)}");
+                    cli.Console.Commands(followUp.FollowUp!);
                 }
             }
 

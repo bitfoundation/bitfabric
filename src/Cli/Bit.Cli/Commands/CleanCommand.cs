@@ -107,7 +107,7 @@ public static class CleanCommand
 
             if (result.FollowUp is not null)
             {
-                cli.Console.Out.MarkupLine($"    {Markup.Escape(result.FollowUp)}");
+                cli.Console.Commands(result.FollowUp);
             }
 
             if (cli.Log.FilePath is { } logPath)

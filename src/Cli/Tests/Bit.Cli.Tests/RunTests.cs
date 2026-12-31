@@ -227,7 +227,7 @@ public class RunTests
 
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("run", platform), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, $"cd {directory} && bit setup --platforms {platform}");
+        StringAssert.Contains(host.FlatOutput, $"cd {ProcessSpec.ShellQuote(directory, os)} bit setup --platforms {platform}");
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.Contains("-t:Run") || c.Arguments.Contains("-t:GetAndroidDependencies") || c.Arguments.Contains("install")));
     }
 
@@ -349,7 +349,7 @@ public class RunTests
 
         StringAssert.Contains(host.FlatOutput, "secret-tool");
         StringAssert.Contains(host.FlatOutput, "xdg-open");
-        StringAssert.Contains(host.FlatOutput, $"cd {directory} && bit setup --platforms linux");
+        StringAssert.Contains(host.FlatOutput, $"cd {ProcessSpec.ShellQuote(directory, HostOs.Linux)} bit setup --platforms linux");
         Assert.HasCount(1, host.Runner.Detached);
     }
 
@@ -364,7 +364,7 @@ public class RunTests
 
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("run", "linux"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, $"cd {directory} && bit setup --platforms linux");
+        StringAssert.Contains(host.FlatOutput, $"cd {ProcessSpec.ShellQuote(directory, HostOs.Linux)} bit setup --platforms linux");
         Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName is "dotnet" && c.Arguments[0] is "build"));
         Assert.IsEmpty(host.Runner.Detached);
     }

@@ -244,7 +244,7 @@ public sealed class GitHooks(CliServices cli)
         if (shims.Count == 0)
             return StepResult.Skipped(skipped, $"{root} has no {Folder} folder");
 
-        var followUp = $"cd {ProcessSpec.Quote(root)} && git config core.hooksPath {Folder}";
+        var followUp = ProcessSpec.CommandsIn(root, cli.Environment.Os, $"git config core.hooksPath {Folder}");
         var current = (await Git(root, ["config", "--get", "core.hooksPath"])).Output.Trim();
         var isSet = current.TrimEnd('/', '\\') is Folder or "./" + Folder;
 

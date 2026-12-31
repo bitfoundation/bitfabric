@@ -30,6 +30,10 @@ public static class ProjectLocation
     public static bool IsInOneDrive(CliEnvironment environment, string directory) =>
         OneDriveVariables.Select(environment.GetVariable).OfType<string>().Any(folder => folder.Length > 0 && IsUnder(directory, folder, StringComparison.OrdinalIgnoreCase));
 
+    /// <summary>Whether bit new can create a project there: nothing is in it but an empty clone's .git and what the file explorers leave.</summary>
+    public static bool IsFree(string directory) =>
+        Directory.Exists(directory) is false || Directory.EnumerateFileSystemEntries(directory).All(entry => Path.GetFileName(entry) is ".git" or ".DS_Store" or "desktop.ini");
+
     public static string ForDisplay(string currentDirectory, string directory)
     {
         var relative = Path.GetRelativePath(currentDirectory, directory);

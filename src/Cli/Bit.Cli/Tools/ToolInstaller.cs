@@ -51,7 +51,7 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
             {
                 foreach (var action in adminActions)
                 {
-                    steps.Add(action.ToolId, StepResult.Warning($"{action.Title} was skipped", "administrator permission was declined", string.Join(" && ", action.Commands.Select(c => c.ShellCommandLine(cli.Environment.Os)))));
+                    steps.Add(action.ToolId, StepResult.Warning($"{action.Title} was skipped", "administrator permission was declined", string.Join('\n', action.Commands.Select(c => c.ShellCommandLine(cli.Environment.Os)))));
                 }
             }
             else if (adminActions.Count > 0)
@@ -100,7 +100,7 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
 
                     if (action.Elevation is Elevation.Sudo && sudoReady is false)
                     {
-                        var commands = string.Join(" && ", action.Commands.Select(c => "sudo " + c.ShellCommandLine(cli.Environment.Os)));
+                        var commands = string.Join('\n', action.Commands.Select(c => "sudo " + c.ShellCommandLine(cli.Environment.Os)));
                         steps.Add(action.ToolId, StepResult.Warning($"{action.Title} needs sudo", "run it yourself", commands, commands));
                         continue;
                     }
@@ -242,7 +242,7 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
                     return StepResult.Succeeded(done, installedAnyway.Version);
             }
 
-            var failed = StepResult.FromProcess(last ?? new ProcessResult { ExitCode = -1 }, done, $"Couldn't {char.ToLowerInvariant(action.Title[0])}{action.Title[1..]}", string.Join(" && ", commands.Select(c => (useSudo ? "sudo " : "") + c.ShellCommandLine(cli.Environment.Os))));
+            var failed = StepResult.FromProcess(last ?? new ProcessResult { ExitCode = -1 }, done, $"Couldn't {char.ToLowerInvariant(action.Title[0])}{action.Title[1..]}", string.Join('\n', commands.Select(c => (useSudo ? "sudo " : "") + c.ShellCommandLine(cli.Environment.Os))));
             return action.Optional ? failed with { Status = StepStatus.Warning } : failed;
         }, cancellationToken, needsTerminal: interactive);
     }
@@ -348,7 +348,7 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
         {
             foreach (var action in actions)
             {
-                var commands = string.Join(" && ", action.Commands.Select(c => c.ShellCommandLine(cli.Environment.Os)));
+                var commands = string.Join('\n', action.Commands.Select(c => c.ShellCommandLine(cli.Environment.Os)));
                 steps.Add(action.ToolId, StepResult.Warning($"{action.Title} needs administrator rights", "run it in an elevated terminal", commands, commands));
             }
 
@@ -365,7 +365,7 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
         foreach (var action in actions)
         {
             var done = DoneTitle(action.Title);
-            var followUp = string.Join(" && ", action.Commands.Select(c => c.ShellCommandLine(cli.Environment.Os)));
+            var followUp = string.Join('\n', action.Commands.Select(c => c.ShellCommandLine(cli.Environment.Os)));
 
             if (declined)
             {

@@ -154,7 +154,7 @@ public static class SetupCommand
 
                 if (name is null)
                 {
-                    return cli.UsageError("not-a-project", $"{repository.Url} is cloned in {directory}, but it isn't a bit Boilerplate project (no *.Web.slnf or *.slnx at its root). If git couldn't check its files out, finish that first: cd {ProcessSpec.Quote(directory)} && git restore --source=HEAD :/ && bit setup");
+                    return cli.UsageError("not-a-project", $"{repository.Url} is cloned in {directory}, but it isn't a bit Boilerplate project (no *.Web.slnf or *.slnx at its root). If git couldn't check its files out, finish that there first: git restore --source=HEAD :/, then bit setup");
                 }
 
                 (parts, partsError) = projectOptions.Read(parseResult, cli, directory);
@@ -217,9 +217,9 @@ public static class SetupCommand
 
                 await NewWorkflow.RunProjectStepAsync(steps, context, "git-hooks", "Setting up the git hooks", projectSteps.GitHooksAsync, cancellationToken);
 
-                var sdkReady = await NewWorkflow.RunSetupStepsAsync(cli, steps, context, projectSteps, parseResult.GetValue(shared.NoWorkloads), parseResult.GetValue(shared.NoRestore), parseResult.GetValue(shared.NoBuild), parseResult.GetValue(shared.NoBrowsers), cancellationToken);
+                var ready = await NewWorkflow.RunSetupStepsAsync(cli, steps, context, projectSteps, parseResult.GetValue(shared.NoWorkloads), parseResult.GetValue(shared.NoRestore), parseResult.GetValue(shared.NoBuild), parseResult.GetValue(shared.NoBrowsers), cancellationToken);
 
-                if (sdkReady && parseResult.GetValue(shared.NoRestore) is false && projectSteps.LacksInitialMigration)
+                if (ready && parseResult.GetValue(shared.NoRestore) is false && projectSteps.LacksInitialMigration)
                 {
                     await NewWorkflow.RunProjectStepAsync(steps, context, "migration", "Adding the Initial EF Core migration", projectSteps.MigrationAsync, cancellationToken);
                 }
@@ -241,12 +241,12 @@ public static class SetupCommand
                     await NewWorkflow.RunProjectStepAsync(steps, context, "open", "Opening the IDE", (progress, ct) => projectSteps.OpenIdeAsync(ide, progress, ct, isTrusted: parseResult.GetValue(noTrust) is false), cancellationToken);
                 }
 
-                if (sdkReady && runMode is not ProjectRunMode.None)
+                if (ready && runMode is not ProjectRunMode.None)
                 {
                     await ProjectRun.RunProjectAsync(cli, steps, context, projectSteps, runMode, aspire, cancellationToken);
                 }
 
-                if (sdkReady)
+                if (ready)
                 {
                     await NewWorkflow.RunNativeStepsAsync(cli, steps, context, projectSteps, parseResult.GetValue(shared.NoWorkloads), parseResult.GetValue(shared.NoRestore), parseResult.GetValue(shared.NoBuild), cancellationToken);
                 }
@@ -286,7 +286,7 @@ public static class SetupCommand
 
         foreach (var followUp in steps.Reports.Select(r => r.Result).Where(r => r.FollowUp is not null && r.Status is StepStatus.Failed or StepStatus.Warning))
         {
-            cli.Console.Out.MarkupLine($"    {Markup.Escape(followUp.FollowUp!)}");
+            cli.Console.Commands(followUp.FollowUp!);
         }
 
         return steps.AnyFailed ? CliApp.ExitFailed : CliApp.ExitOk;

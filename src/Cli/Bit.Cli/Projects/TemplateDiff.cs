@@ -183,7 +183,7 @@ public sealed class TemplateDiff(CliServices cli)
             var (package, installed) = await source.EnsureInstalledAsync(packagePath is null ? version : null, packagePath, progress, ct);
 
             if (package is null)
-                return StepResult.FromProcess(installed.Succeeded ? installed with { ExitCode = 1 } : installed, "", $"Couldn't get bit Boilerplate {version}", packagePath is null ? $"dotnet new install Bit.Boilerplate@{version}" : null);
+                return TemplateSource.Failed($"Couldn't get bit Boilerplate {version}", installed);
 
             var manifest = TemplateSource.ReadManifest(package.PackagePath) ?? TemplateManifest.Embedded;
             var (arguments, unknown) = TemplateArguments(manifest, options);
@@ -196,7 +196,7 @@ public sealed class TemplateDiff(CliServices cli)
             var created = await source.CreateAsync(package, manifest, name, output, arguments, progress, ct);
 
             if (created.Succeeded is false)
-                return StepResult.FromProcess(created, "", $"Couldn't create {name} with bit Boilerplate {version}", null);
+                return TemplateSource.Failed($"Couldn't create {name} with bit Boilerplate {version}", created);
 
             var solution = Path.Combine(output, $"{name}.slnx");
             var legacySolution = Path.ChangeExtension(solution, ".sln");

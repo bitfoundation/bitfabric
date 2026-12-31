@@ -12,6 +12,8 @@ public sealed partial class NewWorkflow(CliServices cli)
 {
     private const string CreateProjectPage = "https://bitfabric.co/new";
 
+    private static readonly string[] notInSetup = ["certificate", "git", "trial-license", "format", "github-login", "github-repo"];
+
     public async Task<int> RunAsync(NewRequest request, CancellationToken cancellationToken)
     {
         if (request.Yes || request.NonInteractive)
@@ -93,8 +95,9 @@ public sealed partial class NewWorkflow(CliServices cli)
         if (File.Exists(directory))
             return cli.UsageError("folder-not-empty", $"{directory} is a file. Pick another name, or a folder with -o.");
 
-        if (Directory.Exists(directory) && Directory.EnumerateFileSystemEntries(directory).Any(entry => Path.GetFileName(entry) is not (".git" or ".DS_Store" or "desktop.ini")))
-            return cli.UsageError("folder-not-empty", ProjectContext.FindProjectName(directory) is { } existing
+        // A project whose creation broke off has no id yet, and bit setup couldn't complete it
+        if (ProjectLocation.IsFree(directory) is false)
+            return cli.UsageError("folder-not-empty", ProjectContext.FindProjectName(directory) is { } existing && Licensing.BitJsonFile.Read(Path.Combine(directory, ProjectBit.FileName))?.ProjectId is not null
                 ? $"{directory} already has the project {existing}. bit setup in that folder gets it ready; for a new one, pick another name, or a folder with -o."
                 : $"{directory} already exists and isn't empty. Pick another name, or a folder with -o.");
 
@@ -165,7 +168,12 @@ public sealed partial class NewWorkflow(CliServices cli)
                 await new ToolInstaller(cli, steps).InstallAsync(selectedTools, CreateToolContext(cli, needs), cancellationToken);
             }
 
-            await CreateAsync(steps, context, selection, request, projectId, cancellationToken);
+            if (await CreateAsync(steps, context, selection, request, projectId, cancellationToken) is false)
+            {
+                WriteTryAgain($"{name} wasn't created", directory, request);
+                WriteLog(cli, steps.AnyFailed);
+                return CliApp.ExitFailed;
+            }
 
             if (request.NoCertificate is false)
             {
@@ -178,30 +186,30 @@ public sealed partial class NewWorkflow(CliServices cli)
                 await RunProjectStepAsync(steps, context, "trial-license", "Getting a trial license", projectSteps.TrialLicenseAsync, cancellationToken);
             }
 
-            var sdkReady = await RunSetupStepsAsync(cli, steps, context, projectSteps, request.NoWorkloads, request.NoRestore, request.NoBuild, request.NoBrowsers, cancellationToken);
+            var ready = await RunSetupStepsAsync(cli, steps, context, projectSteps, request.NoWorkloads, request.NoRestore, request.NoBuild, request.NoBrowsers, cancellationToken);
 
-            if (sdkReady is false)
+            if (ready is false)
             {
-                steps.Add("format", StepResult.Skipped("Skipped the migration, the first start and dotnet format", "they need the project's .NET SDK"));
+                steps.Add("format", StepResult.Skipped("Skipped the migration, the first start and dotnet format", "they need the step that failed"));
             }
 
-            if (sdkReady && request.NoMigration is false && request.NoRestore && selection.Database is not "Other")
+            if (ready && request.NoMigration is false && request.NoRestore && selection.Database is not "Other")
             {
                 steps.Add("migration", StepResult.Skipped("Skipped the initial migration", "bit setup adds it"));
             }
-            else if (sdkReady && request.NoMigration is false)
+            else if (ready && request.NoMigration is false)
             {
                 await RunProjectStepAsync(steps, context, "migration", "Adding the Initial EF Core migration", projectSteps.MigrationAsync, cancellationToken);
             }
 
-            if (sdkReady && request.NoFormat is false)
+            if (ready && request.NoFormat is false)
             {
                 await RunProjectStepAsync(steps, context, "format", "Formatting the code", projectSteps.FormatAsync, cancellationToken);
             }
 
             if (request.GitHubRepo)
             {
-                if (context.Exists && context.GitReady && await projectSteps.CanSignInToGitHubAsync(cancellationToken))
+                if (context.GitReady && await projectSteps.CanSignInToGitHubAsync(cancellationToken))
                 {
                     await steps.RunAsync("github-login", "Signing in to GitHub in your browser", projectSteps.GitHubSignInAsync, cancellationToken, needsTerminal: true);
                 }
@@ -234,22 +242,38 @@ public sealed partial class NewWorkflow(CliServices cli)
                 await RunProjectStepAsync(steps, context, "open", "Opening the IDE", (progress, ct) => projectSteps.OpenIdeAsync(ide, progress, ct, isTrusted: request.NoTrust is false), cancellationToken);
             }
 
-            if (sdkReady && runMode is not ProjectRunMode.None)
+            if (ready && runMode is not ProjectRunMode.None)
             {
                 await ProjectRun.RunProjectAsync(cli, steps, context, projectSteps, runMode, selection.Aspire, cancellationToken);
             }
 
-            if (sdkReady)
+            if (ready)
             {
                 await RunNativeStepsAsync(cli, steps, context, projectSteps, request.NoWorkloads, request.NoRestore, request.NoBuild, cancellationToken);
             }
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            // bit setup finishes the steps from the SDK check on, but not the certificate and git, which come before it
+            if (steps.Reports.Any(r => r.Id is "sdk"))
+            {
+                cli.Console.Out.MarkupLine($"  [yellow bold]{Markup.Escape(name)} isn't finished[/]");
+                cli.Console.Out.MarkupLine("  [bold]To finish[/]");
+                cli.Console.Commands(SetupCommands(cli, directory));
+            }
+            else
+            {
+                WriteTryAgain($"{name} isn't finished", directory, request);
+            }
+
+            throw;
         }
         finally
         {
             await AdministratorNeeds.EndAsync(cli);
         }
 
-        WriteSummary(cli, steps, context, selection, stopwatch.Elapsed, request.NoSetup);
+        WriteSummary(cli, steps, context, stopwatch.Elapsed, request.NoSetup);
 
         return steps.AnyFailed ? CliApp.ExitFailed : CliApp.ExitOk;
     }
@@ -315,6 +339,12 @@ public sealed partial class NewWorkflow(CliServices cli)
         if (noRestore is false)
         {
             await RunProjectStepAsync(steps, context, "restore", "Restoring NuGet packages", projectSteps.RestoreAsync, cancellationToken);
+
+            if (steps.Reports.LastOrDefault() is { Id: "restore", Result.Status: StepStatus.Failed })
+            {
+                steps.Add("build", StepResult.Skipped("Skipped the build", "it needs the NuGet packages"));
+                return false;
+            }
         }
 
         if (noBuild is false)
@@ -534,7 +564,8 @@ public sealed partial class NewWorkflow(CliServices cli)
             : IdeLocator.None;
     }
 
-    private async Task CreateAsync(StepRunner steps, ProjectContext context, TemplateSelection selection, NewRequest request, Guid? projectId, CancellationToken cancellationToken)
+    /// <summary>Whether the project was created.</summary>
+    private async Task<bool> CreateAsync(StepRunner steps, ProjectContext context, TemplateSelection selection, NewRequest request, Guid? projectId, CancellationToken cancellationToken)
     {
         var source = new TemplateSource(cli.Environment, cli.Runner, cli.Http);
         TemplatePackage? package = null;
@@ -546,36 +577,35 @@ public sealed partial class NewWorkflow(CliServices cli)
             cli.Telemetry.SetTag(TelemetryFields.TemplateVersion, installed?.Version);
 
             return installed is null
-                ? StepResult.FromProcess(result.Succeeded ? result with { ExitCode = 1 } : result, "", "Couldn't get bit Boilerplate", request.TemplatePackage is null ? $"dotnet new install Bit.Boilerplate@{request.TemplateVersion ?? BuildInfo.Version}" : null)
+                ? TemplateSource.Failed("Couldn't get bit Boilerplate", result)
                 : StepResult.Succeeded(installed.Version is TemplateSource.FolderVersion ? "Got bit Boilerplate" : $"Got bit Boilerplate {installed.Version}", request.TemplatePackage is null ? installed.FromGitHubRelease ? "from its GitHub release" : "from nuget.org" : installed.Version is TemplateSource.FolderVersion ? "from its folder" : "from the local package");
         }, cancellationToken);
 
         if (package is null)
-        {
-            steps.Add("create", StepResult.Skipped($"Didn't create {context.Name}", "the template isn't available"));
-            return;
-        }
+            return false;
 
-        await steps.RunAsync("create", $"Creating {context.Name}", async (progress, ct) =>
+        var created = await steps.RunAsync("create", $"Creating {context.Name}", async (progress, ct) =>
         {
             var manifest = TemplateSource.ReadManifest(package.PackagePath) ?? selection.Manifest;
             var arguments = selection.ToTemplateArguments().Concat(request.ExtraTemplateArguments).ToList();
             var result = await source.CreateAsync(package, manifest, context.Name, context.Directory, arguments, progress, ct);
 
-            if (result.Succeeded && context.Exists is false)
+            if (result.Succeeded is false)
+                return TemplateSource.Failed($"Couldn't create {context.Name}", result);
+
+            if (context.Exists is false)
                 return StepResult.Failed($"Couldn't create {context.Name}", "dotnet new finished without creating the solution", hint: DiagnosticCodes.FirstErrorLine(result.Output)) with { Attempt = result.Spec?.Attempt };
 
             var readme = Path.Combine(context.Directory, "README.md");
             context.SeedPassword = File.Exists(readme) ? ReadSeedPassword(File.ReadAllText(readme)) : null;
 
-            if (result.Succeeded && context.Exists)
-            {
-                Licensing.NewProjectIdentity.Assign(context.Directory, projectId);
-            }
+            Licensing.NewProjectIdentity.Assign(context.Directory, projectId);
 
-            var files = context.Exists ? Directory.EnumerateFiles(context.Directory, "*", SearchOption.AllDirectories).Count() : 0;
-            return StepResult.FromProcess(result, $"Created {context.Name}", $"Couldn't create {context.Name}", null, $"bit Boilerplate{(package.Version is TemplateSource.FolderVersion ? "" : $" {package.Version}")}, {files} files");
+            var files = Directory.EnumerateFiles(context.Directory, "*", SearchOption.AllDirectories).Count();
+            return StepResult.Succeeded($"Created {context.Name}", $"bit Boilerplate{(package.Version is TemplateSource.FolderVersion ? "" : $" {package.Version}")}, {files} files");
         }, cancellationToken);
+
+        return created.Status is StepStatus.Succeeded;
     }
 
     private void TagTelemetry(TemplateSelection selection, IReadOnlySet<Platform> platforms, IReadOnlyList<ToolCheck> tools, string ide, NewRequest request)
@@ -673,65 +703,81 @@ public sealed partial class NewWorkflow(CliServices cli)
         }
     }
 
-    private static void WriteSummary(CliServices cli, StepRunner steps, ProjectContext context, TemplateSelection selection, TimeSpan elapsed, bool setupSkipped)
+    private void WriteTryAgain(string headline, string directory, NewRequest request)
+    {
+        cli.Console.Out.WriteLine();
+        cli.Console.Out.MarkupLine($"  [red bold]{Markup.Escape(headline)}[/]");
+        cli.Console.Out.WriteLine();
+        cli.Console.Out.MarkupLine($"  [bold]To try again[/]{(ProjectLocation.IsFree(directory) ? "" : $" [grey]once you have deleted what is in {Markup.Escape(directory)}[/]")}");
+        cli.Console.Commands("bit " + string.Join(' ', request.Arguments.Select(argument => ProcessSpec.ShellQuote(argument, cli.Environment.Os))));
+    }
+
+    private static string SetupCommands(CliServices cli, string directory) => ProcessSpec.CommandsIn(ProjectLocation.ForDisplay(cli.Environment.CurrentDirectory, directory), cli.Environment.Os, "bit setup");
+
+    private static void WriteSummary(CliServices cli, StepRunner steps, ProjectContext context, TimeSpan elapsed, bool setupSkipped)
     {
         var failed = steps.Reports.Count(r => r.Result.Status is StepStatus.Failed);
         var warnings = steps.Reports.Count(r => r.Result.Status is StepStatus.Warning);
+        var attention = failed > 0 ? $", {failed} step{(failed == 1 ? "" : "s")} failed" : warnings > 0 ? $", {warnings} step{(warnings == 1 ? " needs" : "s need")} a look" : "";
 
         cli.Console.Out.WriteLine();
+        cli.Console.Out.MarkupLine($"  {(failed > 0 ? $"[yellow bold]{Markup.Escape(context.Name)} isn't ready yet[/]" : $"[green bold]{Markup.Escape(context.Name)} is ready[/]")}[grey]{attention} in {CliConsole.FormatDuration(elapsed)}[/]");
 
-        if (context.Exists is false)
-        {
-            cli.Console.Out.MarkupLine($"  [red bold]{Markup.Escape(context.Name)} wasn't created[/]");
-        }
-        else
-        {
-            var attention = failed + warnings == 0 ? "" : $", {failed + warnings} step{(failed + warnings == 1 ? "" : "s")} need{(failed + warnings == 1 ? "s" : "")} a look";
-            cli.Console.Out.MarkupLine($"  [green bold]{Markup.Escape(context.Name)} is ready[/][grey]{Markup.Escape(attention)} in {CliConsole.FormatDuration(elapsed)}[/]");
-            cli.Console.Out.WriteLine();
+        var setup = SetupCommands(cli, context.Directory);
+        var toFinish = steps.Reports.Where(r => r.Result is { FollowUp: not null, Status: StepStatus.Failed or StepStatus.Warning })
+            .GroupBy(r => r.Result.Status is StepStatus.Failed && notInSetup.Contains(r.Id) is false ? setup : r.Result.FollowUp!).ToList();
 
-            var relative = ProjectLocation.ForDisplay(cli.Environment.CurrentDirectory, context.Directory);
-            var run = selection.Aspire ? "aspire start" : $"dotnet watch --project src/Server/{context.Name}.Server.Web";
-
-            if (setupSkipped)
-            {
-                cli.Console.Out.MarkupLine($"  [bold]Set it up[/]  cd {Markup.Escape(ProcessSpec.Quote(relative))}  [grey]then[/]  bit setup");
-            }
-
-            cli.Console.Out.MarkupLine($"  [bold]Run it[/]     cd {Markup.Escape(ProcessSpec.Quote(relative))}  [grey]then[/]  {Markup.Escape(run)}");
-            cli.Console.Out.MarkupLine($"  [bold]Sign in[/]    test@bitfabric.co / {Markup.Escape(context.SeedPassword ?? "123456")}  [grey]seeded accounts, remove them before you deploy[/]");
-            cli.Console.Out.MarkupLine("  [bold]Docs[/]       https://bitfabric.co");
-        }
-
-        var followUps = steps.Reports.Where(r => r.Result.FollowUp is not null && r.Result.Status is StepStatus.Failed or StepStatus.Warning).ToList();
-
-        if (followUps.Count > 0)
+        if (toFinish.Count > 0)
         {
             cli.Console.Out.WriteLine();
             cli.Console.Out.MarkupLine("  [bold]To finish[/]");
 
-            foreach (var report in followUps)
+            foreach (var group in toFinish)
             {
-                cli.Console.Out.MarkupLine($"    {Markup.Escape(report.Result.FollowUp!)}");
-            }
-        }
-
-        if (failed > 0 || warnings > 0)
-        {
-            cli.Console.Out.WriteLine();
-
-            if (cli.Log.FilePath is not null)
-            {
-                cli.Console.Out.MarkupLine($"  [grey]Log[/]        {Markup.Escape(cli.Log.FilePath)}");
-            }
-
-            if (failed > 0 && cli.Telemetry.ErrorId is { } errorId)
-            {
-                cli.Console.Out.MarkupLine($"  [grey]Error ID[/]   {errorId}  [grey]quote it in an issue to find this run[/]");
+                cli.Console.Out.MarkupLine($"  [grey]{Markup.Escape(string.Join(", ", group.Select(r => r.Result.Title)))}:[/]");
+                cli.Console.Commands(group.Key);
             }
         }
 
         cli.Console.Out.WriteLine();
+
+        var folder = Markup.Escape(ProcessSpec.ShellQuote(ProjectLocation.ForDisplay(cli.Environment.CurrentDirectory, context.Directory), cli.Environment.Os));
+
+        if (setupSkipped)
+        {
+            cli.Console.Out.MarkupLine($"  [bold]Set it up[/]  cd {folder}  [grey]then[/]  bit setup");
+        }
+
+        cli.Console.Out.MarkupLine($"  [bold]Run it[/]     cd {folder}  [grey]then[/]  bit run");
+
+        if (context.SeedPassword is { } password)
+        {
+            cli.Console.Out.MarkupLine($"  [bold]Sign in[/]    test@bitfabric.co, password {Markup.Escape(password)}  [grey]seeded accounts, remove them before you deploy[/]");
+        }
+
+        cli.Console.Out.MarkupLine("  [bold]Docs[/]       https://bitfabric.co");
+
+        if (failed > 0 || warnings > 0)
+        {
+            WriteLog(cli, failed > 0);
+        }
+
+        cli.Console.Out.WriteLine();
+    }
+
+    private static void WriteLog(CliServices cli, bool failed)
+    {
+        cli.Console.Out.WriteLine();
+
+        if (cli.Log.FilePath is not null)
+        {
+            cli.Console.Out.MarkupLine($"  [grey]Log[/]        {Markup.Escape(cli.Log.FilePath)}");
+        }
+
+        if (failed && cli.Telemetry.ErrorId is { } errorId)
+        {
+            cli.Console.Out.MarkupLine($"  [grey]Error ID[/]   {errorId}  [grey]quote it in an issue to find this run[/]");
+        }
     }
 
     public static string? ReadSeedPassword(string readme) => SeedPasswordRegex().Match(readme) is { Success: true } match ? match.Groups["password"].Value : null;
