@@ -19,7 +19,7 @@ public class StatusPageService(ClientCoreSettings settings, TimeProvider timePro
     /// <summary>When the status page was last asked, so a notice rebuilt with the layout (a new culture, for one) needn't ask again.</summary>
     public DateTimeOffset? LastCheckedAt { get; private set; }
 
-    /// <summary>What that ask found.</summary>
+    /// <summary>What the last ask that got an answer found.</summary>
     public StatusNotice? LastNotice { get; private set; }
 
     public async Task<StatusNotice?> GetNotice(CancellationToken cancellationToken)
@@ -29,10 +29,11 @@ public class StatusPageService(ClientCoreSettings settings, TimeProvider timePro
 
         LastCheckedAt = timeProvider.GetUtcNow();
 
-        if (await Read(cancellationToken) is not { } read)
-            return null;
+        // A read that failed says nothing about the incident, so the last notice stays.
+        if (await Read(cancellationToken) is { Summary: { } summary })
+            LastNotice = StatusNotice.From(summary, timeProvider.GetUtcNow());
 
-        return LastNotice = StatusNotice.From(read.Summary, timeProvider.GetUtcNow());
+        return LastNotice;
     }
 
     /// <summary>Reads the summary once: what came back, or why nothing did. Null when <paramref name="cancellationToken"/> stopped it, or no address is set.</summary>
