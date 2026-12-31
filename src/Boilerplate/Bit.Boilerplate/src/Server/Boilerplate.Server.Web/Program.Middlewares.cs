@@ -213,7 +213,7 @@ public static partial class Program
             app.MapScalarApiReference().CacheOutput("AppResponseCachePolicy");
             app.MapGet("/swagger", () => Results.Redirect("/scalar")).ExcludeFromDescription();
 
-            app.MapGet("/api/minimal-api-sample/{routeParameter}", [AppResponseCache(MaxAge = 3600 * 24)] (string routeParameter, [FromQuery] string queryStringParameter) => new
+            app.MapGet("/api/minimal-api-sample/{routeParameter}", [AppResponseCache(MaxAge = 3600 * 24)] (string routeParameter, [FromQuery] string? queryStringParameter) => new
             {
                 RouteParameter = routeParameter,
                 QueryStringParameter = queryStringParameter

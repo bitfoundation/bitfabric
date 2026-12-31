@@ -216,6 +216,44 @@ public class ShoppersRateAndReviewProductsTests
         return product.ShortId;
     }
 
+    /// <summary>A store's page asks for a few reviews; a request that names no number doesn't read them all.</summary>
+    [TestMethod]
+    public async Task AProductsReviews_Should_ComeAPageAtATime()
+    {
+        const int reviews = 101;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(TestContext.CancellationToken);
+
+        var shortId = await AddProduct(server);
+
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            var productId = await dbContext.Products.IgnoreQueryFilters().Where(product => product.ShortId == shortId).Select(product => product.Id).SingleAsync(TestContext.CancellationToken);
+
+            await dbContext.ProductReviews.AddRangeAsync(Enumerable.Range(0, reviews).Select(index => new ProductReview
+            {
+                ProductId = productId,
+                Rating = 5,
+                Text = $"Review {index}",
+                Status = ProductReviewStatus.Approved,
+                CreatedOn = DateTimeOffset.UtcNow,
+                //#if (multitenant == true)
+                TenantId = TenantConfiguration.FallbackTenantId
+                //#endif
+            }), TestContext.CancellationToken);
+            await dbContext.SaveChangesAsync(TestContext.CancellationToken);
+        }
+
+        await using var visitor = server.CreateAppClient();
+
+        var page = await visitor.GetController<IProductViewController>().GetReviews(shortId, TestContext.CancellationToken);
+
+        Assert.AreEqual(reviews, page.TotalCount);
+        Assert.HasCount(100, page.Items);
+    }
+
     /// <summary>Straight to the database: the Admin module, where an admin approves them, may not be in the project.</summary>
     private async Task ApproveReviews(AppTestServer server, int shortId)
     {

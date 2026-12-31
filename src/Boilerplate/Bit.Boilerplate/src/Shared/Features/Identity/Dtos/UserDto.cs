@@ -39,6 +39,7 @@ public partial class UserDto : IValidatableObject
     public string? Version { get; set; }
 
     /// <summary>The newest session's last renewal, in Unix seconds; only the lists of users set it.</summary>
+    [NotMapped]
     public long? LastSeenOn { get; set; }
 
     /// <summary>When the account was disabled: it can't sign in until it is enabled again. Null while it is enabled.</summary>
@@ -46,10 +47,13 @@ public partial class UserDto : IValidatableObject
 
     //#if (multitenant == true)
     /// <summary>When the tenant the reader is signed into disabled the user, which leaves their other tenants alone; only the Users page's list sets it.</summary>
+    [NotMapped]
     public DateTimeOffset? DisabledInTenantOn { get; set; }
     //#endif
 
+    [NotMapped]
     public string? DisplayName => FullName ?? DisplayUserName;
+    [NotMapped]
     public string? DisplayUserName => Email ?? PhoneNumber ?? UserName;
 
     public string? GetProfileImageUrl(Uri absoluteServerAddress)

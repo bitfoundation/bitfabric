@@ -50,7 +50,7 @@ public static class ApiODataTourFacts
                 ["`$skip`", "skips n rows, to page; sort with `$orderby` too"],
                 ["`$select`", "returns only some members"],
                 ["`$expand`", "includes a related object or list, only on a DTO member that is itself one"],
-                ["`$search`", "accepted and ignored: nothing applies it, though `ODataQuery` can send it; a search takes a parameter of its own"],
+                ["`$search`", "accepted and ignored: nothing applies it; a search takes a parameter of its own"],
                 ["`$count`", "not supported: the answer stays a plain array; use PagedResponse (stop 4)"]
             ]),
             new GuideCode(ApiODataFacts.EnableQueryFeatures),
@@ -101,8 +101,8 @@ public static class ApiODataTourFacts
             new GuideList(
                 "It checks the options the way `[EnableQuery]` does, so a `$top` over 100 gets 400 Bad Request here too.",
                 "It applies `$filter` and `$orderby` and holds `$top` and `$skip` back, counts, then pages: count after paging and the total is the page's size.",
-                "These actions take `$filter`, `$orderby`, `$top` and `$skip` only: `$select` and `$expand` turn the rows into wrappers the cast to `IQueryable<T>` fails on, and nothing applies `$search`. The OpenAPI document lists just those four for them.",
-                "`SkipIf` and `TakeIf`, the project's LINQ extensions in `src/Shared/Infrastructure/Extensions/LinqExtensions.cs`, apply `Skip` and `Take` only when the client sent them, so a request with no `$top` gets every row: the grid's CSV and Excel export reads them that way.")
+                "These actions take `$filter`, `$orderby`, `$top` and `$skip` only, and any other option gets 400 Bad Request. The OpenAPI document lists just those four for them.",
+                "`SkipIf` and `TakeIf`, the project's LINQ extensions in `src/Shared/Infrastructure/Extensions/LinqExtensions.cs`, apply `Skip` and `Take` only when the client sent them, so a request with no `$top` gets every row, the way the grid's CSV and Excel export reads them, unless the action gives a `pageSize`.")
         ],
         new("order", "A paged action counts after it applies $skip and $top. What does the grid show?",
         [

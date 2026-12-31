@@ -131,13 +131,12 @@ public static class ApiODataFacts
             public string? OrderBy { get; set; }
             public string? Select { get; set; }
             public string? Expand { get; set; }
-            public string? Search { get; set; }
 
             public override string? ToString() { ... } // "$top=10&$skip=0&$filter=...", each value escaped once
 
             public static implicit operator string?(ODataQuery query) => query.ToString();
         }
-        """, [7, 13, 17, 24]);
+        """, [7, 13, 17, 23]);
 
     public static readonly GuideExcerpt PagedResponse = new(PagedResponseFile, """
         public partial class PagedResponse<T>
@@ -158,11 +157,15 @@ public static class ApiODataFacts
     public static readonly GuideExcerpt ToPagedResponse = new(QueryableExtensionsFile, """
         public async Task<PagedResponse<T>> ToPagedResponse(ODataQueryOptions<T> odataQuery,
             CancellationToken cancellationToken,
-            AllowedQueryOptions ignoreQueryOptions = AllowedQueryOptions.None)
+            AllowedQueryOptions ignoreQueryOptions = AllowedQueryOptions.None,
+            int? pageSize = null)
         {
             try
             {
-                odataQuery.Validate(new ODataValidationSettings());
+                odataQuery.Validate(new ODataValidationSettings
+                {
+                    AllowedQueryOptions = AllowedQueryOptions.Filter | AllowedQueryOptions.OrderBy | AllowedQueryOptions.Top | AllowedQueryOptions.Skip | AllowedQueryOptions.Count
+                });
             }
             catch (ODataException exp)
             {
@@ -173,12 +176,14 @@ public static class ApiODataFacts
 
             var totalCount = await query.LongCountAsync(cancellationToken);
 
+            var top = odataQuery.Top?.Value ?? pageSize;
+
             query = query.SkipIf(odataQuery.Skip is not null, odataQuery.Skip?.Value)
-                         .TakeIf(odataQuery.Top is not null, odataQuery.Top?.Value);
+                         .TakeIf(top is not null, top);
 
             return new PagedResponse<T>(await query.ToArrayAsync(cancellationToken), totalCount);
         }
-        """, [7, 14, 16, 18, 19, 21]);
+        """, [10, 18, 20, 24, 25, 27]);
 
     public static readonly GuideExcerpt ExternalApi = new(IStatisticsControllerFile, """
         [Route("api/v1/[controller]/[action]/")]

@@ -182,7 +182,7 @@ public static class ResponseCachingFacts
         """, [1, 4]);
 
     public static readonly GuideExcerpt MinimalApiSample = new(ApiMiddlewaresFile, """
-        app.MapGet("/api/minimal-api-sample/{routeParameter}", [AppResponseCache(MaxAge = 3600 * 24)] (string routeParameter, [FromQuery] string queryStringParameter) => new
+        app.MapGet("/api/minimal-api-sample/{routeParameter}", [AppResponseCache(MaxAge = 3600 * 24)] (string routeParameter, [FromQuery] string? queryStringParameter) => new
         {
             RouteParameter = routeParameter,
             QueryStringParameter = queryStringParameter

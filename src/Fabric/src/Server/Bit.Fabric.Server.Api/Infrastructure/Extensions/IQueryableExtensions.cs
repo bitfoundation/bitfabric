@@ -13,8 +13,9 @@ public static class IQueryableExtensions
         /// rows they leave are counted, then <c>$skip</c> and <c>$top</c> take the page.
         /// <para>
         /// The options are checked the way [EnableQuery] checks them, so a <c>$top</c> over the <c>maxTopValue</c> that
-        /// <c>EnableQueryFeatures</c> sets in Program.Services.cs is refused with 400 Bad Request. A request without
-        /// <c>$top</c> gets every matching row, the way a data grid's CSV and Excel export reads them.
+        /// <c>EnableQueryFeatures</c> sets in Program.Services.cs is refused with 400 Bad Request, and so is an option that isn't
+        /// applied here, such as <c>$select</c>. A request without <c>$top</c> gets every matching row, the way a data grid's CSV
+        /// and Excel export reads them.
         /// </para>
         /// </summary>
         /// <param name="ignoreQueryOptions">Options the action leaves out besides <c>$top</c> and <c>$skip</c>, such as <c>$orderby</c>.</param>
@@ -24,7 +25,10 @@ public static class IQueryableExtensions
         {
             try
             {
-                odataQuery.Validate(new ODataValidationSettings());
+                odataQuery.Validate(new ODataValidationSettings
+                {
+                    AllowedQueryOptions = AllowedQueryOptions.Filter | AllowedQueryOptions.OrderBy | AllowedQueryOptions.Top | AllowedQueryOptions.Skip | AllowedQueryOptions.Count
+                });
             }
             catch (ODataException exp)
             {

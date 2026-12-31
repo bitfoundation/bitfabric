@@ -115,6 +115,7 @@ public partial class ProductDto
     public int ReviewsCount { get; set; }
 
     /// <summary>The reviews waiting for an admin, which only the admin panel gets, for a product read on its own.</summary>
+    [NotMapped]
     public int PendingReviewsCount { get; set; }
 
     /// <summary>In the order the store shows them; the first one is the main picture.</summary>
@@ -125,15 +126,15 @@ public partial class ProductDto
     /// <summary>The main picture, or null when the product has none.</summary>
     public string? GetPrimaryMediumImageUrl(Uri absoluteServerAddress) => Images is [var mainImage, ..] ? mainImage.GetMediumUrl(absoluteServerAddress) : null;
 
-    [JsonIgnore]
+    [JsonIgnore, NotMapped]
     public string FormattedPrice => FormatPrice(Price);
 
     /// <summary><see cref="PreviousPrice"/> while it's higher than the price, or else null.</summary>
-    [JsonIgnore]
+    [JsonIgnore, NotMapped]
     public string? FormattedPreviousPrice => PreviousPrice > Price ? FormatPrice(PreviousPrice.Value) : null;
 
     /// <summary>How many percent less than <see cref="PreviousPrice"/> it costs now, or null when it doesn't.</summary>
-    [JsonIgnore]
+    [JsonIgnore, NotMapped]
     public int? DiscountPercent => PreviousPrice > Price && (int)Math.Round((1 - (Price / PreviousPrice.Value)) * 100) is > 0 and var percent ? percent : null;
 
     /// <summary>
@@ -156,6 +157,7 @@ public partial class ProductDto
     }
 
     //#if (module == "Sales")
+    [NotMapped]
     public string PageUrl => $"{PageUrls.Product}/{ShortId}";
     //#endif
 }
