@@ -108,7 +108,7 @@ public class ProfileSectionUITests : SettingsPageTest
 
         var saved = JsonSerializer.Serialize(new
         {
-            ShapedFor = "2/en-US//False",
+            ShapedFor = "2/en-US//False/True",
             User = user,
             Sessions = sessions,
             AuthenticatorKey = SettingsSampleAccount.FirstKey,
