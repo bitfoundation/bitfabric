@@ -418,7 +418,7 @@ there, and the setting or secret that carries it. Every environment gets its own
   and profile, which it makes from an App Store Connect API key, and Windows' Azure Artifact Signing (`CODE_SIGNING_*`).
   Their CD jobs are off (the `false` in each one's `if`); turn on only those of the apps the user ships, with their
   lines under `parts` in cd-production.yml, since every run draws on the Actions minutes of the user's GitHub plan, and
-  macOS minutes cost the most.
+  macOS minutes cost the most. `bit pipeline` asks only for what the jobs that are on read, so run it again after that.
 
 ### 5.1 Where the user gets each one
 

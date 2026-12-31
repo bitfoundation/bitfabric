@@ -3,6 +3,7 @@ using Bit.Cli.Infrastructure;
 using Bit.Cli.Keys;
 using Bit.Cli.Pipelines;
 using Bit.Cli.Tests.Infrastructure;
+using Spectre.Console.Testing;
 
 namespace Bit.Cli.Tests;
 
@@ -20,7 +21,7 @@ public class PipelineTests
         {
             var names = scan.Secrets.Where(s => s.Environment == environment).Select(s => s.Name).ToList();
 
-            foreach (var name in new[] { "PUBLIC_VAPIDKEY", "PRIVATE_VAPIDKEY", "VAPID_SUBJECT", "APP_CERTIFICATE", "APP_CERTIFICATE_RETIRED", "SMTP_CONNECTION_STRING", "DATABASE_PASSWORD", "REDIS_CACHE_PASSWORD", "CLOUDFLARE_TUNNEL_TOKEN", "ANDROID_RELEASE_KEYSTORE_FILE_BASE64", "APPSTORE_API_KEY_ID", PipelineSetup.GoogleServicesJson })
+            foreach (var name in new[] { "PUBLIC_VAPIDKEY", "PRIVATE_VAPIDKEY", "VAPID_SUBJECT", "APP_CERTIFICATE", "APP_CERTIFICATE_RETIRED", "SMTP_CONNECTION_STRING", "DATABASE_PASSWORD", "REDIS_CACHE_PASSWORD", "CLOUDFLARE_TUNNEL_TOKEN", "ANDROID_RELEASE_KEYSTORE_FILE_BASE64" })
             {
                 CollectionAssert.Contains(names, name, $"{environment}: {string.Join(", ", names)}");
             }
@@ -28,7 +29,28 @@ public class PipelineTests
 
         CollectionAssert.AreEquivalent(new[] { "Production", "Test" }, scan.SettingsEnvironments.ToArray(), "The deployment reads a secret per setting through toJSON(secrets) in each environment.");
         Assert.IsFalse(scan.Secrets.Any(s => s.Name is "GITHUB_TOKEN"));
+        Assert.IsFalse(scan.Secrets.Any(s => s.Name is "APPSTORE_API_KEY_ID" or PipelineSetup.GoogleServicesJson), "The jobs of the native apps are off until the app ships.");
         Assert.IsEmpty(scan.Notes, string.Join(Environment.NewLine, scan.Notes));
+    }
+
+    [TestMethod]
+    public async Task EachSecretOfTheTemplatesJobs_Should_SayWhatItIs()
+    {
+        using var host = Repository();
+
+        foreach (var file in Directory.GetFiles(Path.Combine(TemplateDirectory(), ".github", "workflows"), "*.yml"))
+        {
+            Workflow(host, Path.GetFileName(file), File.ReadAllText(file).Replace("if: false && ", "if: ", StringComparison.Ordinal));
+        }
+
+        await host.RunAsync("pipeline", "--check");
+
+        var lines = host.Output.Split('\n').Select(l => l.TrimEnd()).ToList();
+        var unexplained = lines.Index().Where(l => l.Item.EndsWith(" missing", StringComparison.Ordinal) && lines[l.Index + 1].StartsWith("    ", StringComparison.Ordinal) is false).Select(l => l.Item.Split(' ', StringSplitOptions.RemoveEmptyEntries)[0]).ToHashSet(StringComparer.Ordinal);
+        var explained = lines.Index().Where(l => l.Item.EndsWith(" missing", StringComparison.Ordinal) && lines[l.Index + 1].StartsWith("    ", StringComparison.Ordinal)).Select(l => l.Item.Split(' ', StringSplitOptions.RemoveEmptyEntries)[0]).ToHashSet(StringComparer.Ordinal);
+
+        CollectionAssert.Contains(explained.ToList(), "CODE_SIGNING_TENANT_ID", host.Output);
+        Assert.IsEmpty(unexplained.Except(explained), string.Join(", ", unexplained.Except(explained)));
     }
 
     [TestMethod]
@@ -283,6 +305,117 @@ public class PipelineTests
     }
 
     [TestMethod]
+    public async Task AJobThatIsOff_Should_NeedNoSecrets()
+    {
+        using var host = Repository();
+        Workflow(host, "cd.yml", """
+            on: push
+            jobs:
+              server:
+                runs-on: ubuntu-latest
+                if: ${{ inputs.PARTS != 'apps' }}
+                steps:
+                  - run: echo ${{ secrets.ON }}
+              ios:
+                runs-on: macos-latest
+                if: false && (inputs.PARTS == 'everything')
+                steps:
+                  - run: echo ${{ secrets.OFF }}
+              windows:
+                runs-on: windows-latest
+                if: ${{ false }}
+                steps:
+                  - run: echo ${{ secrets.OFF }}
+              android:
+                runs-on: ubuntu-latest
+                if: false || inputs.ANDROID
+                steps:
+                  - run: echo ${{ secrets.ANDROID }}
+            """);
+
+        var scan = await new GitHubWorkflows(host.WorkingDirectory).ScanAsync(CancellationToken.None);
+
+        CollectionAssert.AreEqual(new[] { "ANDROID", "ON" }, scan.Secrets.Select(s => s.Name).ToArray());
+    }
+
+    [TestMethod]
+    [DataRow("SERVER_ADDRESS\n", CliApp.ExitOk)]
+    [DataRow("", CliApp.ExitCheckFailed)]
+    public async Task Check_Should_FailWithoutTheDeploymentsAddress(string variables, int exitCode)
+    {
+        using var host = Repository();
+        SettingsOn(host);
+        Workflow(host, "cd.yml", "on: push\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: Production\n    steps:\n      - run: echo ${{ vars.SERVER_ADDRESS }} ${{ vars.APP_ID }} ${{ vars.STATUS_PAGE }} ${{ secrets.CLOUDFLARE_TOKEN }}\n");
+        host.Runner.On("gh", "variable list --repo contoso/shop --env Production", 0, variables);
+
+        Assert.AreEqual(exitCode, await host.RunAsync("pipeline", "--check"), host.Output);
+
+        Assert.DoesNotContain("STATUS_PAGE", host.Output);
+        StringAssert.Contains(host.FlatOutput, "CLOUDFLARE_TOKEN not set, optional");
+        StringAssert.Contains(host.FlatOutput, "APP_ID not set, optional");
+    }
+
+    [TestMethod]
+    public async Task ThePipeline_Should_SetTheVariablesItIsGiven()
+    {
+        using var host = Repository(new ScriptedPrompter().On("SERVER_ADDRESS for Production", "https://shop.contoso.com"));
+        Workflow(host, "cd.yml", "on: push\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: Production\n    steps:\n      - run: echo ${{ vars.SERVER_ADDRESS }} ${{ vars.LANDING_PAGE_ADDRESS }}\n");
+
+        Assert.AreEqual(0, await host.RunAsync("pipeline"));
+
+        CollectionAssert.AreEqual(new[] { "variable", "set", "SERVER_ADDRESS", "--repo", "contoso/shop", "--env", "Production", "--body", "https://shop.contoso.com" }, host.Runner.Calls.Single(c => c.Arguments is ["variable", "set", ..]).Arguments.ToArray());
+        StringAssert.Contains(host.FlatOutput, "Still missing: LANDING_PAGE_ADDRESS of Production.");
+    }
+
+    [TestMethod]
+    public async Task AYesRun_Should_SayWhatEachSkippedSecretIs()
+    {
+        using var host = Repository();
+        Workflow(host, "cd.yml", "on: push\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: Production\n    steps:\n      - run: echo ${{ secrets.CLOUDFLARE_TUNNEL_TOKEN }}\n");
+
+        Assert.AreEqual(0, await host.RunAsync("pipeline", "--yes"));
+
+        StringAssert.Contains(host.FlatOutput, "the connector token of this environment's Cloudflare Tunnel, on its page at https://dash.cloudflare.com");
+        StringAssert.Contains(host.FlatOutput, "Still missing: CLOUDFLARE_TUNNEL_TOKEN of Production.");
+    }
+
+    [TestMethod]
+    public async Task AnEnvironmentNoWorkflowDeploysTo_Should_Fail()
+    {
+        using var host = Repository();
+        Workflow(host, "cd.yml", "on: push\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: Production\n    steps:\n      - run: echo ${{ secrets.APP_CERTIFICATE }}\n");
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("pipeline", "--yes", "--env", "production"));
+
+        StringAssert.Contains(host.FlatOutput, "The workflows deploy to Production.");
+    }
+
+    [TestMethod]
+    [DataRow("--apns-key", "AuthKey_2X9R4HXF34.p8", "SERVERAPI__ADSPUSHAPNS__P8PRIVATEKEY")]
+    [DataRow("--rotate-certificate", null, "APP_CERTIFICATE")]
+    public async Task AnOptionNothingReads_Should_Fail(string option, string? value, string secret)
+    {
+        using var host = Repository();
+        Workflow(host, "cd.yml", "on: push\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: Production\n    steps:\n      - run: echo ${{ secrets.DATABASE_PASSWORD }}\n");
+
+        Assert.AreEqual(1, await host.RunAsync([.. new[] { "pipeline", "--yes", option, value }.OfType<string>()]));
+
+        StringAssert.Contains(host.FlatOutput, $"Didn't store {secret}");
+    }
+
+    [TestMethod]
+    public async Task Check_Should_NotStartASignIn()
+    {
+        using var host = Repository(new ScriptedPrompter());
+        Workflow(host, "cd.yml", "on: push\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo ${{ secrets.APP_CERTIFICATE }}\n");
+        host.Runner.On("gh", "auth status", 1, "You are not logged into any GitHub hosts.");
+
+        Assert.AreEqual(1, await host.RunAsync("pipeline", "--check"));
+
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments is ["auth", "login", ..]));
+    }
+
+    [TestMethod]
     public async Task WithoutATerminal_Pipeline_Should_NeedYesBeforeItChangesAnything()
     {
         using var host = Repository();
@@ -297,15 +430,17 @@ public class PipelineTests
     }
 
     [TestMethod]
-    public async Task ASecretThatCouldNotBeStored_Should_SayWhatBitRanButNotItsValue()
+    public async Task ASecretThatCouldNotBeStored_Should_SayWhyAndWhatBitRanButNotItsValue()
     {
         using var host = Repository();
+        host.Out.Width(80);
         Workflow(host, "cd.yml", "on: push\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: Production\n    steps:\n      - run: echo ${{ secrets.PUBLIC_VAPIDKEY }} ${{ secrets.PRIVATE_VAPIDKEY }}\n");
         host.Runner.On("gh", "secret set", 1, "HTTP 403: Resource not accessible by integration");
 
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("pipeline", "--yes"));
 
         StringAssert.Contains(host.Output, "gh secret set PUBLIC_VAPIDKEY --repo contoso/shop --env Production");
+        StringAssert.Contains(host.FlatOutput, "HTTP 403: Resource not accessible by integration");
         Assert.IsTrue(Stored(host).Values.All(v => host.Output.Contains(v, StringComparison.Ordinal) is false), host.Output);
     }
 
@@ -358,13 +493,20 @@ public class PipelineTests
     }
 
     [TestMethod]
-    public async Task Check_Should_FailWhenItCannotReadTheSettings()
+    [DataRow("actions/permissions/workflow --jq")]
+    [DataRow("vulnerability-alerts --silent")]
+    [DataRow("actions/permissions/fork-pr-contributor-approval --jq")]
+    public async Task Check_Should_FailWhenItCannotReadTheSettings(string setting)
     {
         using var host = Repository();
         Workflow(host, "ci.yml", "on: push\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo hi\n");
-        host.Runner.On("gh", "api repos/contoso/shop/actions/permissions/workflow --jq", 1, "HTTP 403");
+        SettingsOn(host);
+        host.Runner.On("gh", "api repos/contoso/shop --jq", 0, "public\ncollaborators_only\n");
+        host.Runner.On("gh", "api repos/contoso/shop/actions/permissions/fork-pr-contributor-approval --jq", 0, "all_external_contributors\n");
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("pipeline", "--check"), host.Output);
 
-        Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("pipeline", "--check"));
+        host.Runner.On("gh", $"api repos/contoso/shop/{setting}", 1, "HTTP 403");
+        Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("pipeline", "--check"), host.Output);
     }
 
     [TestMethod]
@@ -572,6 +714,12 @@ public class PipelineTests
         host.Runner.On("gh", "repo view", 0, "contoso/shop\n");
         host.Runner.On("gh", "secret list", 0, "");
         return host;
+    }
+
+    private static void SettingsOn(TestHost host)
+    {
+        host.Runner.On("gh", "api repos/contoso/shop --jq", 0, "private\ncollaborators_only\n");
+        host.Runner.On("gh", "api repos/contoso/shop/actions/permissions/workflow --jq", 0, "read\nfalse\n");
     }
 
     internal static void Workflow(TestHost host, string name, string content)

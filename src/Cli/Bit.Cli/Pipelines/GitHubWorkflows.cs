@@ -15,6 +15,9 @@ public sealed record WorkflowScan(IReadOnlyList<WorkflowSecret> Secrets, IReadOn
     /// the apps' settings, a secret each (<c>SERVERAPI__&lt;Section&gt;__&lt;Key&gt;</c>) that no workflow names.
     /// </summary>
     public IReadOnlyList<string> SettingsEnvironments { get; init; } = [];
+
+    /// <summary>The variables the jobs read, in the environment of the job.</summary>
+    public IReadOnlyList<WorkflowSecret> Variables { get; init; } = [];
 }
 
 public sealed partial class GitHubWorkflows(string repositoryRoot, Func<string, CancellationToken, Task<string?>>? fetchRemote = null)
@@ -22,6 +25,7 @@ public sealed partial class GitHubWorkflows(string repositoryRoot, Func<string, 
     private const int MaxDepth = 10;
 
     private readonly Dictionary<(string Name, string? Environment), SortedSet<string>> found = [];
+    private readonly Dictionary<(string Name, string? Environment), SortedSet<string>> variables = [];
     private readonly SortedSet<string> settingsEnvironments = new(StringComparer.Ordinal);
     private readonly List<string> notes = [];
     private readonly Dictionary<string, (YamlMappingNode? Workflow, string? Text)> loaded = new(StringComparer.Ordinal);
@@ -46,14 +50,13 @@ public sealed partial class GitHubWorkflows(string repositoryRoot, Func<string, 
             }
         }
 
-        var secrets = found
-            .Select(f => new WorkflowSecret(f.Key.Name, f.Key.Environment, [.. f.Value]))
-            .OrderBy(s => s.Environment ?? "", StringComparer.Ordinal)
-            .ThenBy(s => s.Name, StringComparer.Ordinal)
-            .ToList();
-
-        return new(secrets, [.. notes.Distinct(StringComparer.Ordinal)], [.. loaded.Values.Select(l => l.Text).OfType<string>()]) { SettingsEnvironments = [.. settingsEnvironments] };
+        return new(InOrder(found), [.. notes.Distinct(StringComparer.Ordinal)], [.. loaded.Values.Select(l => l.Text).OfType<string>()]) { SettingsEnvironments = [.. settingsEnvironments], Variables = InOrder(variables) };
     }
+
+    private static IReadOnlyList<WorkflowSecret> InOrder(Dictionary<(string Name, string? Environment), SortedSet<string>> names) => [.. names
+        .Select(f => new WorkflowSecret(f.Key.Name, f.Key.Environment, [.. f.Value]))
+        .OrderBy(s => s.Environment ?? "", StringComparer.Ordinal)
+        .ThenBy(s => s.Name, StringComparer.Ordinal)];
 
     private async Task VisitAsync(string file, YamlMappingNode workflow, IReadOnlyDictionary<string, string?> given, Func<string, IEnumerable<string>> passedSecrets, IReadOnlyList<string> chain, CancellationToken cancellationToken)
     {
@@ -81,7 +84,7 @@ public sealed partial class GitHubWorkflows(string repositoryRoot, Func<string, 
 
         foreach (var (jobKey, jobNode) in jobs.Children)
         {
-            if (jobNode is not YamlMappingNode job)
+            if (jobNode is not YamlMappingNode job || IsOff(job))
                 continue;
 
             var jobId = Scalar(jobKey) ?? "";
@@ -94,11 +97,15 @@ public sealed partial class GitHubWorkflows(string repositoryRoot, Func<string, 
 
             var names = SecretsIn(job).Concat(workflowSecrets).Distinct(StringComparer.Ordinal).ToList();
             var readsEverySecret = workflowReadsEverySecret || ReadsEverySecret(job);
+            var (environment, unresolved) = EnvironmentOf(job, inputs);
+
+            foreach (var name in VariablesIn(job))
+            {
+                Add(variables, name, environment, $"{file} > {jobId}");
+            }
 
             if (names.Count == 0 && readsEverySecret is false)
                 continue;
-
-            var (environment, unresolved) = EnvironmentOf(job, inputs);
 
             if (readsEverySecret && environment is not null)
             {
@@ -114,7 +121,7 @@ public sealed partial class GitHubWorkflows(string repositoryRoot, Func<string, 
             {
                 foreach (var stored in environment is null ? passedSecrets(name) : [name])
                 {
-                    Add(stored, environment, $"{file} > {jobId}");
+                    Add(found, stored, environment, $"{file} > {jobId}");
                 }
             }
         }
@@ -205,7 +212,7 @@ public sealed partial class GitHubWorkflows(string repositoryRoot, Func<string, 
         return workflow;
     }
 
-    private void Add(string name, string? environment, string usedBy)
+    private static void Add(Dictionary<(string Name, string? Environment), SortedSet<string>> found, string name, string? environment, string usedBy)
     {
         if (string.Equals(name, "GITHUB_TOKEN", StringComparison.OrdinalIgnoreCase))
             return;
@@ -261,6 +268,12 @@ public sealed partial class GitHubWorkflows(string repositoryRoot, Func<string, 
         return defaults;
     }
 
+    /// <summary>
+    /// Whether the job never runs, whatever starts the workflow: its <c>if</c> is <c>false</c>, or <c>false &amp;&amp; (...)</c>
+    /// as in bit Boilerplate's CD, whose jobs of the native apps are off until the app ships.
+    /// </summary>
+    private static bool IsOff(YamlMappingNode job) => Child(job, "if") is { } condition && OffRegex().IsMatch(condition);
+
     private static (string? Environment, string? Unresolved) EnvironmentOf(YamlMappingNode job, IReadOnlyDictionary<string, string?> inputs)
     {
         if (job.Children.TryGetValue(new YamlScalarNode("environment"), out var node) is false)
@@ -282,42 +295,23 @@ public sealed partial class GitHubWorkflows(string repositoryRoot, Func<string, 
         return InputExpressionRegex().Match(text.Trim()) is { Success: true } match && inputs.TryGetValue(match.Groups["name"].Value, out var value) ? value : null;
     }
 
-    private static IEnumerable<string> SecretsIn(YamlNode node)
+    private static IEnumerable<string> SecretsIn(YamlNode node) => NamesIn(node, "secrets");
+
+    private static IEnumerable<string> VariablesIn(YamlNode node) => NamesIn(node, "vars");
+
+    private static IEnumerable<string> NamesIn(YamlNode node, string context) => ExpressionsIn(node)
+        .SelectMany(expression => ContextRegex().Matches(expression))
+        .Where(match => match.Groups["context"].Value == context)
+        .Select(match => match.Groups["dot"].Success ? match.Groups["dot"].Value : match.Groups["index"].Value);
+
+    private static bool ReadsEverySecret(YamlNode node) => ExpressionsIn(node).Any(expression => EverySecretRegex().IsMatch(expression));
+
+    private static IEnumerable<string> ExpressionsIn(YamlNode node) => node switch
     {
-        switch (node)
-        {
-            case YamlScalarNode { Value: { } value }:
-                foreach (Match expression in ExpressionRegex().Matches(value))
-                {
-                    foreach (Match secret in SecretRegex().Matches(expression.Groups["body"].Value))
-                    {
-                        yield return secret.Groups["dot"].Success ? secret.Groups["dot"].Value : secret.Groups["index"].Value;
-                    }
-                }
-                break;
-
-            case YamlSequenceNode sequence:
-                foreach (var name in sequence.Children.SelectMany(SecretsIn))
-                {
-                    yield return name;
-                }
-                break;
-
-            case YamlMappingNode mapping:
-                foreach (var name in mapping.Children.SelectMany(c => SecretsIn(c.Key).Concat(SecretsIn(c.Value))))
-                {
-                    yield return name;
-                }
-                break;
-        }
-    }
-
-    private static bool ReadsEverySecret(YamlNode node) => node switch
-    {
-        YamlScalarNode { Value: { } value } => ExpressionRegex().Matches(value).Any(expression => EverySecretRegex().IsMatch(expression.Groups["body"].Value)),
-        YamlSequenceNode sequence => sequence.Children.Any(ReadsEverySecret),
-        YamlMappingNode mapping => mapping.Children.Any(c => ReadsEverySecret(c.Key) || ReadsEverySecret(c.Value)),
-        _ => false
+        YamlScalarNode { Value: { } value } => ExpressionRegex().Matches(value).Select(expression => expression.Groups["body"].Value),
+        YamlSequenceNode sequence => sequence.Children.SelectMany(ExpressionsIn),
+        YamlMappingNode mapping => mapping.Children.SelectMany(c => ExpressionsIn(c.Key).Concat(ExpressionsIn(c.Value))),
+        _ => []
     };
 
     private static string? Child(YamlMappingNode mapping, string key) => mapping.Children.TryGetValue(new YamlScalarNode(key), out var value) ? Scalar(value) : null;
@@ -327,11 +321,14 @@ public sealed partial class GitHubWorkflows(string repositoryRoot, Func<string, 
     [GeneratedRegex(@"\$\{\{(?<body>.*?)\}\}", RegexOptions.Singleline)]
     private static partial Regex ExpressionRegex();
 
-    [GeneratedRegex(@"\bsecrets\s*(\.\s*(?<dot>[A-Za-z_][A-Za-z0-9_-]*)|\[\s*['""](?<index>[^'""]+)['""]\s*\])")]
-    private static partial Regex SecretRegex();
+    [GeneratedRegex(@"\b(?<context>secrets|vars)\s*(\.\s*(?<dot>[A-Za-z_][A-Za-z0-9_-]*)|\[\s*['""](?<index>[^'""]+)['""]\s*\])")]
+    private static partial Regex ContextRegex();
 
     [GeneratedRegex(@"^\$\{\{\s*(github\.event\.)?inputs\.(?<name>[A-Za-z_][A-Za-z0-9_-]*)\s*\}\}$")]
     private static partial Regex InputExpressionRegex();
+
+    [GeneratedRegex(@"^\s*(\$\{\{)?\s*false\s*(&&\s*(\([^()]*\)|[^|()]+))?\s*(\}\})?\s*$")]
+    private static partial Regex OffRegex();
 
     [GeneratedRegex(@"\btoJSON\s*\(\s*secrets\s*\)", RegexOptions.IgnoreCase)]
     private static partial Regex EverySecretRegex();

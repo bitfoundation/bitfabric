@@ -36,6 +36,8 @@ public sealed partial class AppleSigning(HttpMessageHandler? handler = null)
 
     public const string AccountPage = "https://developer.apple.com/account";
 
+    public const string ConnectPage = "https://appstoreconnect.apple.com";
+
     public const string CertificateType = "DISTRIBUTION";
 
     public const string ProfileType = "IOS_APP_STORE";
