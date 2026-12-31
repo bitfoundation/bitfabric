@@ -378,7 +378,7 @@ public static class IdentityFacts
         // ... a new user when nothing matched
 
         // Sign in with a magic link, and 2FA will be prompted if already enabled.
-        (_, signInPageUri) = await GenerateAutomaticSignInLink(user, returnUrl, originalAuthenticationMethod: "External");
+        (_, signInPageUri) = await GenerateAutomaticSignInLink(user, returnUrl, authenticationMethod);
         """, [5, 11]);
 
     // ---- Keycloak

@@ -6,8 +6,11 @@ namespace Microsoft.AspNetCore.Identity;
 
 public static partial class SignInManagerExtensions
 {
-    /// <summary>What nobody types carries a token of one of these: the mailed link, a phone just confirmed, a provider or a passkey.</summary>
-    private static readonly string[] tokenMethods = ["Email", "Sms", "External", "WebAuthn"];
+    /// <summary>
+    /// What nobody types carries a token of one of these: the mailed link, a phone just confirmed, a provider or a passkey.
+    /// A provider's also names the account's own email and phone number it vouched for.
+    /// </summary>
+    private static readonly string[] tokenMethods = ["Email", "Sms", "External", "External+Email", "External+Sms", "External+Email+Sms", "WebAuthn"];
 
     extension(SignInManager<User> signInManager)
     {
@@ -49,7 +52,7 @@ public static partial class SignInManagerExtensions
         /// to avoid sending a second step to the same communication channel: For successful two-step authentication, the user must use a different method for the second step.
         /// </summary>
 
-        public async Task<(SignInResult signInResult, string? authenticationMethod)> OtpSignIn(User user, string otp)
+        public async Task<(SignInResult signInResult, string? authenticationMethod, string? usedChannels)> OtpSignIn(User user, string otp)
         {
             var appSettings = signInManager.Context.RequestServices.GetRequiredService<ServerApiSettings>();
             var timeProvider = signInManager.Context.RequestServices.GetRequiredService<TimeProvider>();
@@ -60,37 +63,38 @@ public static partial class SignInManagerExtensions
             var isTyped = otp.Length is 6;
             var lockedOut = await userManager.IsLockedOutAsync(user);
 
-            if (lockedOut && isTyped) return (SignInResult.LockedOut, null);
+            if (lockedOut && isTyped) return (SignInResult.LockedOut, null, null);
 
             if (expired)
                 throw new BadRequestException(nameof(AppStrings.ExpiredToken));
 
-            if (await signInManager.CanSignInAsync(user) is false) return (SignInResult.NotAllowed, null);
+            if (await signInManager.CanSignInAsync(user) is false) return (SignInResult.NotAllowed, null, null);
 
             bool tokenIsValid = false;
-            string? authenticationMethod = null;
+            string? usedChannels = null;
 
             foreach (var authMethod in isTyped ? await signInManager.GetTypedOtpMethods(user) : tokenMethods)
             {
                 tokenIsValid = await userManager.VerifyUserTokenAsync(user!, GetOtpProvider(isTyped), GetOtpPurpose(user, authMethod), otp!);
                 if (tokenIsValid)
                 {
-                    authenticationMethod = authMethod;
+                    usedChannels = authMethod;
                     break;
                 }
             }
 
             if (tokenIsValid is false)
             {
-                if (lockedOut) return (SignInResult.LockedOut, null);
+                if (lockedOut) return (SignInResult.LockedOut, null, null);
 
                 await userManager.AccessFailedAsync(user);
-                return (await userManager.IsLockedOutAsync(user) ? SignInResult.LockedOut : SignInResult.Failed, null);
+                return (await userManager.IsLockedOutAsync(user) ? SignInResult.LockedOut : SignInResult.Failed, null, null);
             }
 
+            var authenticationMethod = usedChannels!.Split('+')[0];
             signInManager.Context.Items[AppClaimTypes.METHOD] = authenticationMethod;
 
-            return (await SignInOrTwoFactorAsync(signInManager, user), authenticationMethod); // See SignInManager.SignInOrTwoFactorAsync in aspnetcore repo
+            return (await SignInOrTwoFactorAsync(signInManager, user), authenticationMethod, usedChannels); // See SignInManager.SignInOrTwoFactorAsync in aspnetcore repo
         }
     }
 

@@ -179,9 +179,9 @@ public partial class IdentityController : AppControllerBase, IIdentityController
 
         var wasLockedOut = await userManager.IsLockedOutAsync(user);
 
-        var (signInResult, firstStepAuthenticationMethod) = isOtpSignIn
+        var (signInResult, firstStepAuthenticationMethod, _) = isOtpSignIn
             ? await signInManager.OtpSignIn(user, request.Otp!)
-            : (await signInManager.PasswordSignInAsync(user, request.Password!, isPersistent: false, lockoutOnFailure: true), authenticationMethod: "Password");
+            : (await signInManager.PasswordSignInAsync(user, request.Password!, isPersistent: false, lockoutOnFailure: true), authenticationMethod: "Password", usedChannels: null);
 
         if (signInResult.IsNotAllowed && await userConfirmation.IsConfirmedAsync(userManager, user) is false)
         {
@@ -727,9 +727,9 @@ public partial class IdentityController : AppControllerBase, IIdentityController
 
         bool isOtpSignIn = string.IsNullOrWhiteSpace(request.Otp) is false;
 
-        var (signInResult, firstStepAuthenticationMethod) = isOtpSignIn
+        var (signInResult, _, usedChannels) = isOtpSignIn
             ? await signInManager.OtpSignIn(user, request.Otp!)
-            : (await signInManager.PasswordSignInAsync(user!, request.Password!, isPersistent: false, lockoutOnFailure: true), authenticationMethod: "Password");
+            : (await signInManager.PasswordSignInAsync(user!, request.Password!, isPersistent: false, lockoutOnFailure: true), authenticationMethod: "Password", usedChannels: "Password");
 
         if (signInResult.RequiresTwoFactor is false)
         {
@@ -743,11 +743,12 @@ public partial class IdentityController : AppControllerBase, IIdentityController
         if (tryAgainIn > TimeSpan.Zero)
             throw new TooManyRequestsException(Localizer[nameof(AppStrings.WaitForCodeRequestResendDelay), tryAgainIn.Value.Humanize(culture: CultureInfo.CurrentUICulture)]).WithData("UserId", user.Id).WithExtensionData("TryAgainIn", tryAgainIn.Value);
 
-        var byEmail = firstStepAuthenticationMethod != "Email" && await userManager.IsEmailConfirmedAsync(user);
-        var bySms = firstStepAuthenticationMethod != "Sms" && await userManager.IsPhoneNumberConfirmedAsync(user);
+        var firstStepChannels = usedChannels!.Split('+');
+        var byEmail = firstStepChannels.Contains("Email") is false && await userManager.IsEmailConfirmedAsync(user);
+        var bySms = firstStepChannels.Contains("Sms") is false && await userManager.IsPhoneNumberConfirmedAsync(user);
         var byPush = false;
         //#if (signalR == true || notification == true)
-        byPush = firstStepAuthenticationMethod != "Push" && await DbContext.UserSessions
+        byPush = firstStepChannels.Contains("Push") is false && await DbContext.UserSessions
             .AnyAsync(us => us.UserId == user.Id && us.Trusted && us.NotificationStatus == UserSessionNotificationStatus.Allowed, cancellationToken);
         //#endif
 

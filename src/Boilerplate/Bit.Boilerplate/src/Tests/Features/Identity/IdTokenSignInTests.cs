@@ -102,6 +102,39 @@ public class IdTokenSignInTests
     }
 
     /// <summary>
+    /// Whoever reads the mailbox the provider has just confirmed passed the first step with it, so the second step's code goes
+    /// there only when the provider named another address.
+    /// </summary>
+    [TestMethod]
+    public async Task TheSecondStepsCode_Should_NotGoToTheEmailTheProviderConfirmed()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+        using var providers = new IdTokenStandIn();
+
+        await using var server = new AppTestServer();
+        await server.Build(configureTestServices: providers.Serve, configureTestConfiguration: providers.Configure).Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var identityController = client.GetController<IIdentityController>();
+        var (email, _) = await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
+        await TestAccountUtils.EnableTwoFactor(client, email, cancellationToken);
+        var subject = Guid.NewGuid().ToString("N");
+
+        async Task AskForTheCodeAfterGoogleSaid(string googleEmail)
+        {
+            var signInPage = await identityController.SignInWithIdToken(new() { Provider = "Google", IdToken = providers.Google(subject, googleEmail) }, cancellationToken);
+            await identityController.SendTwoFactorToken(new() { Email = email, Otp = QueryOf(signInPage)["otp"] }, cancellationToken);
+        }
+
+        var refusal = await Assert.ThrowsExactlyAsync<BadRequestException>(() => AskForTheCodeAfterGoogleSaid(email));
+        Assert.AreEqual(nameof(AppStrings.NoOtherWayForTwoFactorToken), refusal.Key);
+
+        await AskForTheCodeAfterGoogleSaid(MagicLinkSignInUtils.NewTestEmail());
+        var code = await server.WaitForCapturedEmail(email, e => e.Kind is CapturedEmailKind.TwoFactor, cancellationToken);
+        Assert.IsFalse(string.IsNullOrWhiteSpace(code.Token));
+    }
+
+    /// <summary>
     /// A provider's answer can come back while the page waits for a mailed code: its token takes the code's place whole, and
     /// signs in.
     /// </summary>
