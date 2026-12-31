@@ -249,7 +249,7 @@ $glass-chrome: ':root#{$glass-scope}';
 // (See app.scss).
 @include lt-md {
     #{$glass-chrome} {
-        .main-body > .body {
+        .app-shell .main-body > .body {
             padding-bottom: calc(#{$glass-above-tab-bar} - #{$bit-env-inset-bottom} + 0.5rem + var(--app-chat-button-room, 0rem));
         }
     }

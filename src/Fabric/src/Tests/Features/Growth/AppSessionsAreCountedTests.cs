@@ -26,9 +26,9 @@ public class AppSessionsAreCountedTests : AppPageTest
         Assert.AreEqual(1, recorder.Count("app.sessions"), "The circuit is one session, and the pre-rendered page none.");
         Assert.AreEqual(1, recorder.Count("app.sessions", ("app.session.render_mode", "server")));
 
-        var main = await Page.Locator("main .main-container").First.ElementHandleAsync();
+        var shell = await Page.Locator(".main-container").First.ElementHandleAsync();
         await Page.EvaluateAsync($"() => window.postMessage({{ key: 'PUBLISH_MESSAGE', message: '{ClientAppMessages.SOFT_RESTART}' }})");
-        await Page.WaitForFunctionAsync("main => main.isConnected === false", main);
+        await Page.WaitForFunctionAsync("shell => shell.isConnected === false", shell);
 
         Assert.AreEqual(1, recorder.Count("app.sessions"), "A soft restart keeps the session.");
 

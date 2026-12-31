@@ -94,7 +94,7 @@ html, body, #app-container {
 // A page whose list, grid or panes fill the screen marks its root app-fill-page, and each element between that root and the
 // one that scrolls app-fill: together they take exactly what the app's bars leave, and at least 24rem on a low screen, where
 // the page scrolls too.
-main:has(.app-fill-page) {
+.app-shell:has(.app-fill-page) {
     display: flex;
     flex-direction: column;
 

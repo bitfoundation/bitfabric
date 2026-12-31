@@ -47,7 +47,7 @@ public abstract class AppTestBase : AppPageTest
     /// <summary>Generous: a first visit includes the WebAssembly boot / bswup precache on a cold cache.</summary>
     protected static async Task WaitUntilInteractive(IPage page)
     {
-        await Assertions.Expect(page.Locator("main .main-container").First)
+        await Assertions.Expect(page.Locator(".main-container").First)
             .ToBeVisibleAsync(new() { Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds });
 
         await page.WaitForBlazorInteractive();
