@@ -27,7 +27,6 @@ public partial class MainLayout : IAsyncDisposable
     [AutoInject] private IUserController userController = default!;
     //#if (multitenant == true)
     [AutoInject] private ITenantController tenantController = default!;
-    [AutoInject] private IStringLocalizer<AppStrings> localizer = default!;
     //#endif
     [AutoInject] private BitExtraServices bitExtraServices = default!;
     [AutoInject] private ClientExceptionHandlerBase exceptionHandler = default!;
@@ -398,8 +397,7 @@ public partial class MainLayout : IAsyncDisposable
         }
         catch (Exception exp) when (cancellationToken.IsCancellationRequested is false)
         {
-            // The handler ignores a cancellation, and the caches would keep the page without the tenant's brand for days.
-            exceptionHandler.Handle(loadCts.IsCancellationRequested ? new TransientException(localizer[nameof(AppStrings.TransientException)]) : exp, ExceptionDisplayKind.None);
+            exceptionHandler.Handle(exp, ExceptionDisplayKind.None);
         }
     }
     //#endif
