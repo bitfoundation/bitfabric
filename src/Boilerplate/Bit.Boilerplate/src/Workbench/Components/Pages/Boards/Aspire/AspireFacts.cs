@@ -390,7 +390,7 @@ public static class AspireFacts
             //#endif
             "if (keycloak is not null)",
             "{",
-            $"    {ApiProject}.WithReference(keycloak);",
+            $"    {ApiProject}.WithEnvironment(\"Authentication__Keycloak__KeycloakUrl\", keycloak.GetEndpoint(\"http\"));",
             "}",
             //#if (redis == true)
             $"{ApiProject}.WithReference(redisCache).WaitFor(redisCache);",

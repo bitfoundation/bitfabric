@@ -45,7 +45,7 @@ public class SignInFitsAPhoneTests : AppPageTest
             configuration["Authentication:Facebook:AppSecret"] = "not-a-real-secret";
             configuration["Authentication:AzureAD:TenantId"] = "00000000-0000-0000-0000-000000000000";
             configuration["Authentication:AzureAD:ClientId"] = "not-a-real-client";
-            configuration["KEYCLOAK_HTTP"] = "http://keycloak.invalid/";
+            configuration["Authentication:Keycloak:KeycloakUrl"] = "http://keycloak.invalid/";
             configuration["Authentication:Keycloak:Realm"] = "dev";
         }).Start(TestContext.CancellationToken);
 

@@ -86,6 +86,15 @@ public static partial class Program
                     }
                 });
         }
+        // JwtBearer reads the api's signing keys over https alone, and would say so only on the first request, without naming the setting.
+        services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme)
+            .PostConfigure(options =>
+            {
+                if (options.RequireHttpsMetadata && options.Authority?.StartsWith("https://", StringComparison.OrdinalIgnoreCase) is not true)
+                    throw new InvalidOperationException($"ServerAddress is {options.Authority}. Outside Development it has to be the api's https address.");
+            })
+            .ValidateOnStart();
+
         services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
         {
             options.Authority = configuration.GetServerAddress();

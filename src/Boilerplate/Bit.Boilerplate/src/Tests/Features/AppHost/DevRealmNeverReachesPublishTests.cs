@@ -13,7 +13,7 @@ namespace Boilerplate.Tests.Features.AppHost;
 /// (<c>clientwebwasm</c>, <c>mailpit</c>, <c>clientwindows</c>) sits inside
 /// <c>if (builder.ExecutionContext.IsRunMode)</c>; Keycloak did not, so the published application model carried the
 /// container with <c>--import-realm</c> and a bind mount of this folder, while the published app received
-/// <c>KEYCLOAK_HTTP</c> and therefore registered its OIDC scheme against it.
+/// Keycloak's address and therefore registered its OIDC scheme against it.
 /// </para>
 /// <para>
 /// The control below is the half that makes this test mean something: run mode must still import the realm, or the

@@ -1,6 +1,7 @@
 using System.ClientModel.Primitives;
 using System.Net;
 using System.Net.Mail;
+using System.Runtime.CompilerServices;
 using AdsPush;
 using AdsPush.Abstraction;
 using AdsPush.Abstraction.APNS;
@@ -178,11 +179,6 @@ public static partial class Program
 
             if (string.IsNullOrWhiteSpace(appSettings.AdsPushVapid?.PrivateKey) is false)
             {
-                if (string.IsNullOrWhiteSpace(appSettings.AdsPushVapid.PublicKey))
-                    throw new InvalidOperationException("VAPID public key is required");
-                if (string.IsNullOrWhiteSpace(appSettings.AdsPushVapid.Subject))
-                    throw new InvalidOperationException("VAPID subject is required"); // While it would work on Android, Windows, Linux, Apple requires subject, so we enforce it for all platforms to avoid confusion and potential issues.
-
                 adsPushSenderBuilder = adsPushSenderBuilder.ConfigureVapid(appSettings.AdsPushVapid, sp.GetRequiredService<IHttpClientFactory>().CreateClient("Vapid"));
             }
 
@@ -466,7 +462,7 @@ public static partial class Program
         var fluentEmailServiceBuilder = services.AddFluentEmail(emailSettings.DefaultFromEmail);
         fluentEmailServiceBuilder.AddSmtpSender(() =>
         {
-            var smtpSettings = GetSmtpSettings(configuration);
+            var smtpSettings = GetSmtpSettings(configuration) ?? throw new InvalidOperationException("ConnectionStrings:smtp is not set.");
 
             SmtpClient smtpClient = new(smtpSettings.Host, smtpSettings.Port)
             {
@@ -755,7 +751,7 @@ public static partial class Program
 
         services.AddAuthorization();
 
-        if (string.IsNullOrWhiteSpace(configuration["Authentication:Google:ClientId"]) is false)
+        if (IsSetUp("Google", "ClientId", "ClientSecret"))
         {
             authenticationBuilder.AddGoogle(options =>
             {
@@ -765,7 +761,7 @@ public static partial class Program
             });
         }
 
-        if (string.IsNullOrWhiteSpace(configuration["Authentication:GitHub:ClientId"]) is false)
+        if (IsSetUp("GitHub", "ClientId", "ClientSecret"))
         {
             authenticationBuilder.AddGitHub(options =>
             {
@@ -774,7 +770,7 @@ public static partial class Program
             });
         }
 
-        if (string.IsNullOrWhiteSpace(configuration["Authentication:Twitter:ConsumerKey"]) is false)
+        if (IsSetUp("Twitter", "ConsumerKey", "ConsumerSecret"))
         {
             authenticationBuilder.AddTwitter(options =>
             {
@@ -784,7 +780,7 @@ public static partial class Program
             });
         }
 
-        if (string.IsNullOrWhiteSpace(configuration["Authentication:Apple:ClientId"]) is false)
+        if (IsSetUp("Apple", "ClientId", "KeyId", "TeamId"))
         {
             authenticationBuilder.AddApple(options =>
             {
@@ -793,7 +789,7 @@ public static partial class Program
             });
         }
 
-        if (string.IsNullOrWhiteSpace(configuration["Authentication:AzureAD:ClientId"]) is false)
+        if (IsSetUp("AzureAD", "ClientId", "TenantId"))
         {
             authenticationBuilder.AddMicrosoftIdentityWebApp(options =>
             {
@@ -811,7 +807,7 @@ public static partial class Program
             }, openIdConnectScheme: "AzureAD");
         }
 
-        if (string.IsNullOrWhiteSpace(configuration["Authentication:Facebook:AppId"]) is false)
+        if (IsSetUp("Facebook", "AppId", "AppSecret"))
         {
             authenticationBuilder.AddFacebook(options =>
             {
@@ -821,6 +817,19 @@ public static partial class Program
         }
 
         services.ConfigureHttpClientFactoryForExternalIdentityProviders();
+
+        // A provider without one of these fails every request of the app, whether it signs in or not, so the start names it instead.
+        bool IsSetUp(string provider, params string[] settings)
+        {
+            var section = configuration.GetSection($"Authentication:{provider}");
+
+            if (string.IsNullOrWhiteSpace(section[settings[0]]))
+                return false;
+
+            var missing = settings.Where(setting => string.IsNullOrWhiteSpace(section[setting])).Select(setting => $"{section.Path}:{setting}").ToArray();
+
+            return missing is [] ? true : throw new InvalidOperationException($"{section.Path}:{settings[0]} is set, so {string.Join(" and ", missing)} must be set too.");
+        }
     }
 
     /// <summary>
@@ -857,7 +866,7 @@ public static partial class Program
     /// every key after the first invisible - which silently drops SMTP credentials rather than failing loudly.
     /// Only the FIRST '=' is consumed, so values containing '=' (e.g. base64 padding) survive intact.
     /// </summary>
-    private static string GetConnectionStringValue(string connectionString, string key, string? defaultValue = null)
+    private static string GetConnectionStringValue(string connectionString, string key, string? defaultValue = null, [CallerArgumentExpression(nameof(connectionString))] string? name = null)
     {
         var prefix = $"{key}=";
         var parts = connectionString.Split(';');
@@ -867,23 +876,33 @@ public static partial class Program
             if (trimmedPart.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
                 return trimmedPart[prefix.Length..];
         }
-        return defaultValue ?? throw new ArgumentException($"Invalid connection string: '{key}' not found.");
+        return defaultValue ?? throw new ArgumentException($"{name} has no '{key}'.");
     }
 
     /// <summary>
-    /// The `smtp` connection string, shared by the mail sender and <see cref="SmtpHealthCheck"/>.
+    /// The `smtp` connection string, shared by the mail sender and <see cref="SmtpHealthCheck"/>. Null when it isn't set.
     /// </summary>
-    private static SmtpSettings GetSmtpSettings(IConfiguration configuration)
+    private static SmtpSettings? GetSmtpSettings(IConfiguration configuration)
     {
-        var smtpConnectionString = configuration.GetRequiredConnectionString("smtp")!;
-        var endpoint = new Uri(GetConnectionStringValue(smtpConnectionString, "Endpoint", "smtp://localhost:25"));
-        var port = endpoint.Port is -1 ? 25 : endpoint.Port;
+        var smtpConnectionString = configuration.GetConnectionString("smtp");
+        if (string.IsNullOrWhiteSpace(smtpConnectionString))
+            return null;
 
-        return new(Host: endpoint.Host,
-            Port: port,
-            UserName: GetConnectionStringValue(smtpConnectionString, "UserName", string.Empty),
-            Password: GetConnectionStringValue(smtpConnectionString, "Password", string.Empty),
-            EnableSsl: GetConnectionStringValue(smtpConnectionString, "EnableSsl", port == 465 || port == 587 ? "true" : "false").Equals("false", StringComparison.OrdinalIgnoreCase) is false);
+        if (Uri.TryCreate(GetConnectionStringValue(smtpConnectionString, "Endpoint", string.Empty), UriKind.Absolute, out var endpoint) is false || endpoint.Host is "")
+            throw new InvalidOperationException("ConnectionStrings:smtp has no Endpoint that is an address such as smtp://mail.example.com:587.");
+
+        var port = endpoint.Port is -1 ? 25 : endpoint.Port;
+        var userName = GetConnectionStringValue(smtpConnectionString, "UserName", string.Empty);
+        var password = GetConnectionStringValue(smtpConnectionString, "Password", string.Empty);
+
+        if (port is 465)
+            throw new InvalidOperationException("ConnectionStrings:smtp names port 465, whose encryption .NET's SmtpClient doesn't speak. Use the provider's port 587.");
+
+        if ((userName is "") != (password is ""))
+            throw new InvalidOperationException("ConnectionStrings:smtp has only one of UserName and Password. Set both, or neither for a server that needs no sign-in.");
+
+        return new(endpoint.Host, port, userName, password,
+            EnableSsl: GetConnectionStringValue(smtpConnectionString, "EnableSsl", port is 587 ? "true" : "false").Equals("false", StringComparison.OrdinalIgnoreCase) is false);
     }
 
     /// <summary>
@@ -923,20 +942,14 @@ public static partial class Program
             // MapAppHealthChecks): a provider outage must not drain an otherwise healthy instance.
             // Kept for half of a one-minute monitoring interval, as the websites below: the monitors that read the report,
             // and the app's own /health, share one listing of the bucket in it.
-            .AddCachedCheck("fileStorage", HealthCheckCategories.Platform, sp => ActivatorUtilities.CreateInstance<FileStorageHealthCheck>(sp), cacheDuration: TimeSpan.FromSeconds(30), timeout: TimeSpan.FromSeconds(5))
-            // Cached, as signing in on every probe can trip the mail provider's brute force protection.
-            .AddCachedCheck("smtp", HealthCheckCategories.Messaging, _ => new SmtpHealthCheck(GetSmtpSettings(configuration)), cacheDuration: TimeSpan.FromMinutes(5), timeout: TimeSpan.FromSeconds(10));
+            .AddCachedCheck("fileStorage", HealthCheckCategories.Platform, sp => ActivatorUtilities.CreateInstance<FileStorageHealthCheck>(sp), cacheDuration: TimeSpan.FromSeconds(30), timeout: TimeSpan.FromSeconds(5));
 
-        var smtpConnectionString = configuration.GetConnectionString("smtp");
-        var smtpHost = string.IsNullOrWhiteSpace(smtpConnectionString)
-                       || Uri.TryCreate(GetConnectionStringValue(smtpConnectionString, "Endpoint", "smtp://localhost:25"), UriKind.Absolute, out var smtpEndpoint) is false
-            ? null
-            : smtpEndpoint.Host;
+        var smtpSettings = GetSmtpSettings(configuration);
 
         // What each check talks to, so a monitor shows what lies behind a part (See HealthCheckDependencies): names and
         // host names only, never a key, a connection string or a user name. The stand-in of a check whose settings are
         // missing reports none.
-        healthChecksBuilder.TalksTo("smtp", "SMTP", smtpHost);
+        healthChecksBuilder.TalksTo("smtp", "SMTP", smtpSettings?.Host);
         var s3Host = configuration.GetConnectionString("s3") is { Length: > 0 } s3 ? HealthCheckDependency.HostOf(GetConnectionStringValue(s3, "Endpoint", "")) : null;
         healthChecksBuilder.TalksTo("fileStorage", s3Host switch
         {
@@ -949,7 +962,7 @@ public static partial class Program
         // Left out where mail is caught rather than delivered (See EmailDeliverySettings.For).
         var appleSignIn = string.IsNullOrWhiteSpace(configuration["Authentication:Apple:ClientId"]) is false;
 
-        if (EmailDeliverySettings.For(appSettings.Email?.DefaultFromEmail, smtpHost, appleSignIn, builder.Environment.IsDevelopment()) is { } emailDelivery)
+        if (EmailDeliverySettings.For(appSettings.Email?.DefaultFromEmail, smtpSettings?.Host, appleSignIn, builder.Environment.IsDevelopment()) is { } emailDelivery)
         {
             // DNS records rarely change. A failing result is never reused, and the lookups keep each answer for its TTL.
             healthChecksBuilder.AddCachedCheck("emailDelivery", HealthCheckCategories.Messaging, _ => new EmailDeliveryHealthCheck(emailDelivery, EmailDeliveryHealthCheck.LookupTxtWithDnsClient),
@@ -1000,6 +1013,10 @@ public static partial class Program
         void AddCachedCheckIfConfigured(string name, string category, bool configured, string settings, Func<IServiceProvider, IHealthCheck> factory, TimeSpan cacheDuration, TimeSpan timeout,
             bool degradedWhenNotConfigured = false)
             => AddCheckIfConfigured(name, category, configured, settings, _ => healthChecksBuilder.AddCachedCheck(name, category, factory, cacheDuration, timeout), degradedWhenNotConfigured);
+
+        // Cached, as signing in on every probe can trip the mail provider's brute force protection.
+        AddCachedCheckIfConfigured("smtp", HealthCheckCategories.Messaging, smtpSettings is not null, "ConnectionStrings:smtp",
+            _ => new SmtpHealthCheck(smtpSettings!), cacheDuration: TimeSpan.FromMinutes(5), timeout: TimeSpan.FromSeconds(10), degradedWhenNotConfigured: true);
 
         // Half a minute, as file storage above: one call to the SMS provider for every monitor reading in it.
         AddCachedCheckIfConfigured("sms", HealthCheckCategories.Messaging, appSettings.Sms?.Configured is true, "Sms",

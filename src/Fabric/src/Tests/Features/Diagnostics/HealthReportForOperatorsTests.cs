@@ -34,6 +34,7 @@ public class HealthReportForOperatorsTests
                 .AddCheck("failing", () => HealthCheckResult.Unhealthy("Down on purpose", new InvalidOperationException("The test broke it")))
                 .AddNotConfiguredCheck("signIn", HealthCheckCategories.Identity, "Authentication:Provider")
                 .AddNotConfiguredCheck("paymentGateway", HealthCheckCategories.Integrations, "PaymentGateway", degraded: true)
+                .AddCachedCheck("translator", HealthCheckCategories.Integrations, _ => throw new InvalidOperationException("Translator:Region is not set."), cacheDuration: TimeSpan.FromMinutes(1), timeout: TimeSpan.FromSeconds(1))
                 .AddCheck("maps", () => HealthCheckResult.Degraded("Answered in 4 seconds."), tags: [HealthCheckCategories.Integrations]))
             .Start(TestContext.CancellationToken);
 
@@ -100,6 +101,9 @@ public class HealthReportForOperatorsTests
         Assert.AreEqual(HealthCheckStatus.Degraded, report.Entries["paymentGateway"].Status, "A service that must be set up goes unnoticed when it isn't.");
         Assert.IsTrue(report.Entries["paymentGateway"].IsNotConfigured, "A missing setting reads like a failing service.");
 
+        Assert.AreEqual(HealthCheckStatus.Degraded, report.Entries["translator"].Status, "A check that can't be created takes the whole report down.");
+        Assert.Contains("Translator:Region", report.Entries["translator"].Exception ?? "", "The operator isn't told why the check can't run.");
+
         Assert.AreEqual(HealthCheckStatus.Degraded, report.Entries["maps"].Status);
         Assert.IsFalse(report.Entries["maps"].IsNotConfigured, "A slow service reads like a missing setting.");
 
@@ -108,6 +112,7 @@ public class HealthReportForOperatorsTests
         // try of the app doesn't show stay Degraded until they are set up. Only the services are built.
         string[] mustBeNoticed =
         [
+            "smtp",
             "sms",
             "cloudflare",
             "appInsights",
@@ -161,7 +166,7 @@ public class HealthReportForOperatorsTests
         // Blank, whatever the machine's environment variables hold.
         foreach (var key in new[]
         {
-            "Sms:Providers:Twilio:AccountSid", "KEYCLOAK_HTTP", "Authentication:Keycloak:KeycloakUrl", "Authentication:AzureAD:ClientId",
+            "ConnectionStrings:smtp", "Sms:Providers:Twilio:AccountSid", "KEYCLOAK_HTTP", "Authentication:Keycloak:KeycloakUrl", "Authentication:AzureAD:ClientId",
             "Authentication:Google:ClientId", "Authentication:GitHub:ClientId", "Authentication:Twitter:ConsumerKey", "Authentication:Facebook:AppId",
             "Authentication:Apple:ClientId", "Cloudflare:ApiToken", "Azure:SignalR:ConnectionString", "AdsPushFirebase:PrivateKey",
             "AdsPushAPNS:P8PrivateKey", "AI:OpenAI:ChatApiKey", "AI:OpenAI:EmbeddingApiKey", "AI:HuggingFace:EmbeddingEndpoint",

@@ -38,8 +38,8 @@ public class ExternalSignInTests : AppPageTest
         await server.Build(configureTestConfiguration: configuration =>
         {
             //#if (aspire == true)
-            // The variable Aspire's WithReference(keycloak) sets, which makes the app offer Keycloak as a provider.
-            configuration["KEYCLOAK_HTTP"] = keycloakUrl;
+            // What the app host sets, which makes the app offer Keycloak as a provider.
+            configuration["Authentication:Keycloak:KeycloakUrl"] = keycloakUrl;
             //#endif
         }).Start(cancellationToken);
 

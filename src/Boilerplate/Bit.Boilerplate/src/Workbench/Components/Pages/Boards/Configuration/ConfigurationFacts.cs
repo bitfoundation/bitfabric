@@ -369,7 +369,7 @@ public static class ConfigurationFacts
             // every outgoing mail - confirmation codes and magic links included - in a public shared test mailbox.
             if (ConnectionStrings?.GetValueOrDefault("smtp")?.Contains("ethereal.email", StringComparison.OrdinalIgnoreCase) is true)
             {
-                throw new InvalidOperationException("The smtp connection string still points at the shared ethereal.email test mailbox. Please set it in the server's appsettings.json file.");
+                validationResults.Add(new ValidationResult("ConnectionStrings:smtp still points at the shared ethereal.email test mailbox. Set your own mail server.", [nameof(ConnectionStrings)]));
             }
 
             // ... the same for the other sample keys
@@ -474,9 +474,9 @@ public static class ConfigurationFacts
         {
             var validationResults = base.Validate(validationContext).ToList();
 
-            if (Identity.UnconfirmedUsersRetention <= TimeSpan.Zero)
+            if (string.IsNullOrWhiteSpace(AdsPushVapid?.PrivateKey) is false && (string.IsNullOrWhiteSpace(AdsPushVapid.PublicKey) || string.IsNullOrWhiteSpace(AdsPushVapid.Subject)))
             {
-                validationResults.Add(new ValidationResult($"{nameof(AppIdentityOptions.UnconfirmedUsersRetention)} must be greater than zero.", [nameof(Identity)]));
+                validationResults.Add(new ValidationResult("AdsPushVapid:PrivateKey is set, so AdsPushVapid:PublicKey and AdsPushVapid:Subject must be set too.", [nameof(AdsPushVapid)]));
             }
             // ...
             return validationResults;
