@@ -419,7 +419,7 @@ const CATALOG = [{"id":"platforms","name":"Platforms & devices","items":[{"id":"
   const overall = score(all);
   const first = all.filter(i => i.status === "missing").sort(byWeight).slice(0, 10);
   const yours = all.filter(i => i.status === "check").sort(byWeight);
-  const cost = REPORT.size === "big" ? "€30" : "€15";
+  const move = REPORT.size === "huge" ? "in a few days, <strong>paid once" : `in under a day, for <strong>less than ${REPORT.size === "big" ? "€30" : "€15"}, once, paid`;
   const project = esc(REPORT.project || "Your app");
   const meta = [[REPORT.date, "calendar"], [REPORT.stack, "layers"], [REPORT.platforms, "devices"], [REPORT.checkedBy && "Checked by " + REPORT.checkedBy, "bot"]]
     .filter(m => m[0]).map(([t, n]) => `<span>${ic(n, 15)}${esc(t)}</span>`).join("");
@@ -494,7 +494,7 @@ const CATALOG = [{"id":"platforms","name":"Platforms & devices","items":[{"id":"
   <section class="card cta">
     <div>
       <h2>Build your app with bit Fabric</h2>
-      <p>Most of this list comes built in and tested, and your own AI keeps building on it. It can move this app over in under a day, for <strong>less than ${cost}, once, paid to your own AI provider, not to us</strong>.</p>
+      <p>Most of this list comes built in and tested, and your own AI keeps building on it. It can move this app over ${move} to your own AI provider, not to us</strong>.</p>
       <ul class="perks"><li>${ic("check", 15)}Free to start</li><li>${ic("check", 15)}No sign-up needed</li><li>${ic("check", 15)}Privacy first</li></ul>
     </div>
     <div class="actions"><a class="btn btn-p" href="https://bitfabric.co/new" target="_blank" rel="noopener">Start free, no sign-up${ic("arrow", 18)}</a><a class="btn btn-s" href="https://bitfabric.co" target="_blank" rel="noopener">Learn more at bitfabric.co</a></div>
