@@ -901,6 +901,9 @@
   <data name="MonitoringAlertConnectionLostBody" xml:space="preserve">
     <value>उसकी हेल्थ रिपोर्ट देखने की अनुमति वाले किसी व्यक्ति को इसे फिर से जोड़ना होगा।</value>
   </data>
+  <data name="MonitoringAlertsNeedSignIn" xml:space="preserve">
+    <value>आपके दूसरे डिवाइस पर प्रोजेक्ट के अलर्ट तब फिर आएंगे जब आप उन पर साइन इन करेंगे।</value>
+  </data>
   <data name="MonitoringTestAlertTitle" xml:space="preserve">
     <value>{0} के लिए एक टेस्ट अलर्ट</value>
   </data>

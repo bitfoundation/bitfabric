@@ -901,6 +901,9 @@
   <data name="MonitoringAlertConnectionLostBody" xml:space="preserve">
     <value>يجب على شخص مسموح له بالاطلاع على تقرير حالته إعادة ربطه.</value>
   </data>
+  <data name="MonitoringAlertsNeedSignIn" xml:space="preserve">
+    <value>ستصل تنبيهات المشاريع إلى أجهزتك الأخرى من جديد بعد تسجيل الدخول عليها.</value>
+  </data>
   <data name="MonitoringTestAlertTitle" xml:space="preserve">
     <value>تنبيه تجريبي لـ {0}</value>
   </data>

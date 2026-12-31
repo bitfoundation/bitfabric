@@ -901,6 +901,9 @@
   <data name="MonitoringAlertConnectionLostBody" xml:space="preserve">
     <value>Une personne autorisée à voir son rapport de santé doit la reconnecter.</value>
   </data>
+  <data name="MonitoringAlertsNeedSignIn" xml:space="preserve">
+    <value>Vos autres appareils recevront à nouveau les alertes de projet dès que vous vous y reconnecterez.</value>
+  </data>
   <data name="MonitoringTestAlertTitle" xml:space="preserve">
     <value>Une alerte de test pour {0}</value>
   </data>

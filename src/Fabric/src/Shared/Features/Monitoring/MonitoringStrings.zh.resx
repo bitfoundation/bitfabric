@@ -901,6 +901,9 @@
   <data name="MonitoringAlertConnectionLostBody" xml:space="preserve">
     <value>需要由有权查看其健康报告的人重新连接。</value>
   </data>
+  <data name="MonitoringAlertsNeedSignIn" xml:space="preserve">
+    <value>在其他设备上重新登录后，它们才会再次收到项目警报。</value>
+  </data>
   <data name="MonitoringTestAlertTitle" xml:space="preserve">
     <value>{0} 的测试警报</value>
   </data>

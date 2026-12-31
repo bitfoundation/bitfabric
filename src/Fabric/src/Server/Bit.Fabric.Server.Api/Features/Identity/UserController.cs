@@ -2,6 +2,7 @@ using System.Text.Encodings.Web;
 using Bit.Bmail;
 using Bit.Fabric.Server.Api.Features.PushNotification;
 using Bit.Fabric.Server.Api.Features.Tenants;
+using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 using Bit.Fabric.Shared.Features.Tenants.Dtos;
 using QRCoder;
 
@@ -98,11 +99,21 @@ public partial class UserController : AppControllerBase, IUserController
         var userId = User.GetUserId();
         var currentSessionId = User.GetSessionId();
 
+        // A device whose session ended gets no pushes, so it stays silent until the next sign-in there.
+        var endsProjectAlerts = await DbContext.ProjectAlertRoutes.IgnoreQueryFilters().AnyAsync(route => route.UserId == userId && route.Channel == ProjectAlertChannel.Push, cancellationToken)
+            && await DbContext.PushNotificationSubscriptions.AnyAsync(sub => sub.UserSession!.UserId == userId && sub.UserSessionId != currentSessionId
+                && sub.UserSession.NotificationStatus == UserSessionNotificationStatus.Allowed, cancellationToken);
+
         var userSessions = await DbContext.RemoveSessions(DbContext.UserSessions.Where(us => us.UserId == userId && us.Id != currentSessionId && us.OAuthGrant == null), cancellationToken);
 
         await DbContext.SaveChangesAsync(cancellationToken);
 
         await appHubContext.Clients.PublishSessionRevoked(userSessions.Select(us => us.Id), cancellationToken);
+
+        if (endsProjectAlerts && await DbContext.UserSessions.Where(us => us.Id == currentSessionId).Select(us => us.SignalRConnectionId).FirstOrDefaultAsync(cancellationToken) is { } connectionId)
+        {
+            await appHubContext.Clients.Client(connectionId).SendAsync(SharedAppMessages.SHOW_MESSAGE, (string)Localizer[nameof(AppStrings.MonitoringAlertsNeedSignIn)], null, cancellationToken);
+        }
     }
 
     [HttpPost]

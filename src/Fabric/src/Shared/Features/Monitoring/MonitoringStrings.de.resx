@@ -901,6 +901,9 @@
   <data name="MonitoringAlertConnectionLostBody" xml:space="preserve">
     <value>Jemand, der den Zustandsbericht der App sehen darf, muss sie neu verbinden.</value>
   </data>
+  <data name="MonitoringAlertsNeedSignIn" xml:space="preserve">
+    <value>Deine anderen Geräte bekommen wieder Projektalarme, sobald du dich dort anmeldest.</value>
+  </data>
   <data name="MonitoringTestAlertTitle" xml:space="preserve">
     <value>Ein Testalarm für {0}</value>
   </data>

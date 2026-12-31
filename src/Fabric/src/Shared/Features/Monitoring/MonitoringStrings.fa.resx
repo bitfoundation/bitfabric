@@ -901,6 +901,9 @@
   <data name="MonitoringAlertConnectionLostBody" xml:space="preserve">
     <value>کسی که اجازهٔ دیدن گزارش سلامت آن را دارد، باید آن را دوباره متصل کند.</value>
   </data>
+  <data name="MonitoringAlertsNeedSignIn" xml:space="preserve">
+    <value>دستگاه‌های دیگر شما پس از ورود دوباره، باز هم هشدارهای پروژه‌ها را می‌گیرند.</value>
+  </data>
   <data name="MonitoringTestAlertTitle" xml:space="preserve">
     <value>هشدار آزمایشی برای {0}</value>
   </data>
