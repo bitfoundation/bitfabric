@@ -390,6 +390,11 @@
     <data name="SignOutPrompt" xml:space="preserve">
     <value>Are you sure you want to sign out?</value>
   </data>
+  <!--#if (offlineDb == true)-->
+  <data name="SignOutKeepsUnsentChanges" xml:space="preserve">
+    <value>Some of your changes haven't been sent yet. They stay on this device until you sign in here again.</value>
+  </data>
+  <!--#endif-->
     <data name="SignUp" xml:space="preserve">
     <value>Sign up</value>
   </data>

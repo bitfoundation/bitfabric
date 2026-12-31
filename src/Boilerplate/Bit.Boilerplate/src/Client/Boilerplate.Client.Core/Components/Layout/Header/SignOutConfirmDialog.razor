@@ -15,6 +15,14 @@
            OkText="@Localizer[nameof(AppStrings.SignOut)]"
            CancelText="@Localizer[nameof(AppStrings.Cancel)]"
            Message="@Localizer[nameof(AppStrings.SignOutPrompt)]">
+    @*#if (offlineDb == true)*@
+    @if (hasUnsentChanges)
+    {
+        <div class="unsent-changes">
+            <BitMessage AutoMultiline Color="BitColor.Warning">@Localizer[nameof(AppStrings.SignOutKeepsUnsentChanges)]</BitMessage>
+        </div>
+    }
+    @*#endif*@
     @if (CanSignOutOfAllAccounts)
     {
         <div class="sign-out-all">

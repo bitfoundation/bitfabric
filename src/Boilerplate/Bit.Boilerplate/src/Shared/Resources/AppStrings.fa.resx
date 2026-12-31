@@ -390,6 +390,11 @@
     <data name="SignOutPrompt" xml:space="preserve">
     <value>آیا مطمئن هستید که می‌خواهید خارج شوید؟</value>
   </data>
+  <!--#if (offlineDb == true)-->
+  <data name="SignOutKeepsUnsentChanges" xml:space="preserve">
+    <value>بعضی از تغییرهایتان هنوز فرستاده نشده است. تا وقتی دوباره همین‌جا وارد شوید، روی این دستگاه می‌ماند.</value>
+  </data>
+  <!--#endif-->
     <data name="SignUp" xml:space="preserve">
     <value>ثبت نام</value>
   </data>

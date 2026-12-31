@@ -390,6 +390,11 @@
   <data name="SignOutPrompt" xml:space="preserve">
     <value>هل أنت متأكد من رغبتك في تسجيل الخروج؟</value>
   </data>
+  <!--#if (offlineDb == true)-->
+  <data name="SignOutKeepsUnsentChanges" xml:space="preserve">
+    <value>لم تُرسل بعض تغييراتك بعد. ستبقى على هذا الجهاز حتى تسجّل الدخول هنا مرة أخرى.</value>
+  </data>
+  <!--#endif-->
   <data name="SignUp" xml:space="preserve">
     <value>إنشاء حساب</value>
   </data>

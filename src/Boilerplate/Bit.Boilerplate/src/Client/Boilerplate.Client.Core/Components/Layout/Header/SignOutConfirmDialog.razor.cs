@@ -1,7 +1,17 @@
+//+:cnd:noEmit
+//#if (offlineDb == true)
+using Boilerplate.Client.Core.Infrastructure.Services.OfflineSync;
+//#endif
+
 namespace Boilerplate.Client.Core.Components.Layout.Header;
 
 public partial class SignOutConfirmDialog
 {
+    //#if (offlineDb == true)
+    [AutoInject] private OfflineDb offlineDb = default!;
+
+    private bool hasUnsentChanges;
+    //#endif
     private bool isSigningOut;
     private bool signOutOfAllAccounts;
 
@@ -12,6 +22,15 @@ public partial class SignOutConfirmDialog
 
     [Parameter] public bool CanSignOutOfAllAccounts { get; set; }
 
+    //#if (offlineDb == true)
+
+    protected override async Task OnParamsSetAsync()
+    {
+        await base.OnParamsSetAsync();
+
+        hasUnsentChanges = IsOpen && await offlineDb.HasPendingChanges();
+    }
+    //#endif
 
     private async Task CloseModal()
     {

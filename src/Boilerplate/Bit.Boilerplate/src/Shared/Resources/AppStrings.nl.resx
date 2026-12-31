@@ -390,6 +390,11 @@
   <data name="SignOutPrompt" xml:space="preserve">
     <value>Weet u zeker dat u wilt afmelden?</value>
   </data>
+  <!--#if (offlineDb == true)-->
+  <data name="SignOutKeepsUnsentChanges" xml:space="preserve">
+    <value>Een deel van uw wijzigingen is nog niet verzonden. Ze blijven op dit apparaat tot u zich hier weer aanmeldt.</value>
+  </data>
+  <!--#endif-->
   <data name="SignUp" xml:space="preserve">
     <value>Registreren</value>
   </data>

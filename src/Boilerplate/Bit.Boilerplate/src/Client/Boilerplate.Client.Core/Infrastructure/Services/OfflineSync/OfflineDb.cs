@@ -31,6 +31,7 @@ public partial class OfflineDb : IAsyncDisposable
     [AutoInject] private IJSRuntime jsRuntime = default!;
     [AutoInject] private AuthManager authManager = default!;
     [AutoInject] private PubSubService pubSubService = default!;
+    [AutoInject] private IAuthTokenProvider tokenProvider = default!;
     [AutoInject] private ILogger<OfflineDb> logger = default!;
     [AutoInject] private ILoggerFactory loggerFactory = default!;
     [AutoInject] private IStorageService storageService = default!;
@@ -64,7 +65,7 @@ public partial class OfflineDb : IAsyncDisposable
 
             await CloseAccount();
 
-            account = await OfflineAccount.Open(userId, GetScope(userId), httpClient, jsRuntime, loggerFactory, GetSignedInUserId);
+            account = await OfflineAccount.Open(userId, GetScope(userId), httpClient, tokenProvider, jsRuntime, loggerFactory, GetSignedInUserId);
 
             account.PendingChanged += SavePending;
             authManager.AuthenticationStateChanged += AuthenticationStateChanged;
@@ -141,7 +142,7 @@ public partial class OfflineDb : IAsyncDisposable
             }
             else
             {
-                var closedAccount = await OfflineAccount.Open(userId, GetScope(userId), httpClient, jsRuntime, loggerFactory, () => Task.FromResult(userId));
+                var closedAccount = await OfflineAccount.Open(userId, GetScope(userId), httpClient, tokenProvider, jsRuntime, loggerFactory, () => Task.FromResult(userId));
                 await closedAccount.Delete();
             }
 

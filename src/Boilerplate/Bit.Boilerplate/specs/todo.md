@@ -30,7 +30,8 @@ It is also the sample of working offline: the list and its photos live on the de
 - **One quiet line says how sync stands**: synced, syncing, offline and saved on the device, or that an item needs the user. A lost connection is no error. An item the server refuses stays on the device that sent it and says so, with Try again and Undo.
 - **When two devices changed the same item**, changes to different parts of it are merged and the photos added on either stay. When both changed its title, the item asks which one to keep, and the dialog says how a project can keep the last one instead of asking. When one device deleted the item and the other changed it, the later of the two stays.
   - Acceptance: two devices rename one item, one of them offline; the title the user picks reaches both, and a photo added meanwhile isn't lost.
-- **Each user of a device has data of their own on it.** It closes when they sign out and waits there, unsynced changes included, until they sign in again.
+- **Each user of a device has data of their own on it.** It closes when they sign out and waits there, unsynced changes included, until they sign in again. The sign-out dialog says so when some changes haven't reached the server yet. Deleting the account deletes it, with the page open in another tab too.
+  - Acceptance: what one user left unsynced never leaves with the sign-in of the next one, and reaches the server once its owner is back.
 - **The Android, iOS and macOS apps also sync in the background**: when the user leaves the app with changes waiting, the system is asked to start it once there is a connection. When, or whether, it does is the system's decision, so every app also syncs what waits as it starts, whatever page it opens on.
 - **Clearing the app's files** first tries, for up to 5 seconds, to sync what is waiting, even while the app thinks it is offline, then deletes what the device keeps of every user (`apps.md`).
 <!--#endif-->

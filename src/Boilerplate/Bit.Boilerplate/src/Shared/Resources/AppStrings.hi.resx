@@ -390,6 +390,11 @@
   <data name="SignOutPrompt" xml:space="preserve">
     <value>क्या आप वाकई साइन आउट करना चाहते हैं?</value>
   </data>
+  <!--#if (offlineDb == true)-->
+  <data name="SignOutKeepsUnsentChanges" xml:space="preserve">
+    <value>आपके कुछ बदलाव अभी भेजे नहीं गए हैं। जब तक आप यहाँ फिर से साइन इन नहीं करते, वे इसी डिवाइस पर रहेंगे।</value>
+  </data>
+  <!--#endif-->
   <data name="SignUp" xml:space="preserve">
     <value>साइन अप करें</value>
   </data>
