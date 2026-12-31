@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authorization;
+using Boilerplate.Server.Api.Resources;
 using Boilerplate.Shared.Features.Identity.Dtos;
 
 namespace Boilerplate.Tests.Features.Identity;
@@ -36,7 +37,9 @@ public class TwoFactorCannotBeSkippedTests
         await TestAccountUtils.Elevate(client, email, cancellationToken);
         var beforeEnrolment = await userController.TwoFactorAuth(new(), cancellationToken);
         Assert.IsFalse(string.IsNullOrWhiteSpace(beforeEnrolment.SharedKey));
-        Assert.IsFalse(string.IsNullOrWhiteSpace(beforeEnrolment.AuthenticatorUri));
+        var appName = Uri.EscapeDataString(server.ApiApp.Services.GetRequiredService<IStringLocalizer<ApiStrings>>()[nameof(ApiStrings.AppName)]);
+        Assert.StartsWith($"otpauth://totp/{appName}:", beforeEnrolment.AuthenticatorUri);
+        Assert.Contains($"&issuer={appName}&", beforeEnrolment.AuthenticatorUri, "The authenticator app lists the account under the app's own name.");
         Assert.IsFalse(string.IsNullOrWhiteSpace(beforeEnrolment.QrCode));
 
         // ...and resetting the key gives a new one to set the app up again with.
