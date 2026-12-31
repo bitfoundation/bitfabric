@@ -231,7 +231,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
         if (signInResult.Succeeded is false)
         {
             await RecordFailedSignIn(user, failure, cancellationToken);
-            throw new UnauthorizedException(Localizer[nameof(AppStrings.InvalidUserCredentials)]).WithData(new() { { "UserId", user.Id }, { "Identifier", request } });
+            throw new UnauthorizedException(Localizer[nameof(AppStrings.InvalidUserCredentials)]).WithData(new() { { "UserId", user.Id }, { "Identifier", request.ToString() } });
         }
 
         userSession.AuthenticationMethod = firstStepAuthenticationMethod;

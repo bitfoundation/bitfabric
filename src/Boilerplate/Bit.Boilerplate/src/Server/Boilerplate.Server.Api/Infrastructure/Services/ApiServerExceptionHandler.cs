@@ -120,11 +120,14 @@ public partial class ApiServerExceptionHandler : SharedExceptionHandler, IProble
 
             var exceptionMessageToLog = GetExceptionMessageToLog(exception);
 
-            if (exception is KnownException)
+            // A request the app refuses is answered as it should be; the same refusal in a job is work that wasn't done.
+            var isRefusal = exception is KnownException && statusCode < 500 && httpContext is not null;
+
+            if (exception is KnownException && isRefusal is false)
             {
                 logger.LogError(exception, exceptionMessageToLog);
             }
-            else if (IsTransientException(exception) || exception is BadHttpRequestException)
+            else if (isRefusal || IsTransientException(exception) || exception is BadHttpRequestException)
             {
                 logger.LogWarning(exception, exceptionMessageToLog);
             }
