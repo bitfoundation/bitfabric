@@ -1,5 +1,8 @@
 using Bit.Bmage;
+using System.IO.Pipelines;
 using System.Net.Http.Headers;
+using Microsoft.JSInterop;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Boilerplate.Shared.Features.Attachments;
 using Boilerplate.Server.Api.Features.Attachments;
 
@@ -108,10 +111,40 @@ public class ProfilePictureUploadTests
         }
     }
 
+    /// <summary>A picked file can be read once, so an upload renews an expired token first rather than after a 401.</summary>
+    [TestMethod]
+    public async Task AnUploadAfterTheTokenExpired_Should_Succeed()
+    {
+        var accessTokenLifetime = TimeSpan.FromSeconds(5);
+
+        await using var server = new AppTestServer();
+        await server.Build(
+            // A device's app, whose JavaScript runs: without it the app never refreshes a token (See AuthDelegatingHandler).
+            configureTestWebAppServices: services => services.Replace(ServiceDescriptor.Scoped(_ => A.Fake<IJSRuntime>())),
+            configureTestConfiguration: configuration => configuration["Identity:BearerTokenExpiration"] = accessTokenLifetime.ToString())
+            .Start(TestContext.CancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var (_, userId) = await TestAccountUtils.CreateAndSignIn(client, TestContext.CancellationToken);
+
+        await Task.Delay(accessTokenLifetime + TimeSpan.FromSeconds(1), TestContext.CancellationToken);
+
+        await using var picked = PipeReader.Create(new MemoryStream(TestImageFactory.Solid(TestImageFactory.Teal, 512, 512))).AsStream();
+        using var fileContent = new StreamContent(picked);
+        await Upload(client.HttpClient, fileContent);
+
+        Assert.IsTrue(await HasProfileImage(server, userId));
+    }
+
     private async Task Upload(HttpClient httpClient, byte[] imageBytes)
     {
-        using var form = new MultipartFormDataContent();
         using var fileContent = new ByteArrayContent(imageBytes);
+        await Upload(httpClient, fileContent);
+    }
+
+    private async Task Upload(HttpClient httpClient, HttpContent fileContent)
+    {
+        using var form = new MultipartFormDataContent();
         // What the caller says the file is; the server judges its content.
         fileContent.Headers.ContentType = new MediaTypeHeaderValue("image/png");
         form.Add(fileContent, "file", "picture.png");

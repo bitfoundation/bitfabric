@@ -30,9 +30,6 @@ public interface IIdentityController : IAppController
     Task RevokeRefreshToken(RefreshTokenRequestDto request, CancellationToken cancellationToken);
 
     [HttpPost]
-    //#if (captcha == "reCaptcha")
-    [NoRetryPolicy] // Please note that retrying requests with Google reCaptcha will not work, as the Google verification mechanism only accepts a captcha response once.
-    //#endif
     Task SignUp(SignUpRequestDto request, CancellationToken cancellationToken);
 
     [HttpPost]

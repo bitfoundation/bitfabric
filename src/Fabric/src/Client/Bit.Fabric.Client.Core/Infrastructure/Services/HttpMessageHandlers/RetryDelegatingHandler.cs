@@ -1,88 +1,44 @@
-using System.Runtime.ExceptionServices;
-
 namespace Bit.Fabric.Client.Core.Infrastructure.Services.HttpMessageHandlers;
 
 public partial class RetryDelegatingHandler(HttpMessageHandler handler)
     : DelegatingHandler(handler)
 {
+    private const int maxAttempts = 3;
 
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
-        var logScopeData = (Dictionary<string, object?>)request.Options.GetValueOrDefault(RequestOptionNames.LogScopeData)!;
-        const int maxRetries = 3;
-        var delays = GetDelaySequence(scaleFirstTry: TimeSpan.FromSeconds(3)).Take(maxRetries - 1).ToArray();
-
-        ExceptionDispatchInfo? lastExp = null;
-
-        for (int attempt = 0; attempt < maxRetries; attempt++)
+        for (var attempt = 1; ; attempt++)
         {
             try
             {
                 return await base.SendAsync(request, cancellationToken);
             }
-            catch (Exception exp)
+            catch (Exception exp) when (attempt < maxAttempts && CanRetry(request, exp))
             {
-                if (request.HasNoRetryPolicyAttribute())
-                    throw;
+                var logScopeData = (Dictionary<string, object?>)request.Options.GetValueOrDefault(RequestOptionNames.LogScopeData)!;
+                logScopeData["RetryCount"] = attempt;
 
-                // A POST, PUT, PATCH or DELETE may fail after the server did its work, so only a read is sent again.
-                if (IsSafe(request.Method) is false)
-                    throw;
-
-                if (AppEnvironment.IsDevelopment())
-                    throw;
-
-                if (AppPlatform.IsBlazorHybrid is false && AppPlatform.IsBrowser is false)
-                    throw; // Disable retry-policy during pre-rendering and Blazor Server.
-
-                // There's no benefit in retrying known exceptions, for example when the Category's name is expected
-                // to be unique, retrying won't help.
-                // KnownException also includes TooManyRequestsException: Trying to retry a request that was throttled is not going to help, the server will still throttle the request.
-                if (exp is KnownException and not TransientException)
-                    throw;
-
-                // It timed out (See ExceptionDelegatingHandler), and HttpClient's own limit leaves no time for another try.
-                if (exp is TransientException { InnerException: null })
-                    throw;
-
-                // Captured rather than stored, because `throw lastExp` at the end would reset the stack trace to that
-                // line - discarding where the failure actually came from, on the one path whose whole purpose is to
-                // report an unrecoverable network failure. The retry loop is disabled in Development, so the mangled
-                // trace only ever existed in telemetry from released clients.
-                lastExp = ExceptionDispatchInfo.Capture(exp);
-
-                // Only wait if there are retries left
-                if (attempt < maxRetries - 1)
-                {
-                    logScopeData["RetryCount"] = attempt + 1;
-                    await Task.Delay(delays[attempt], cancellationToken);
-                }
+                // About 2 seconds, then about 4: the random part keeps the apps a server lost at once from coming back at once.
+                await Task.Delay(TimeSpan.FromSeconds(2 * attempt * (0.75 + Random.Shared.NextDouble() / 2)), cancellationToken);
             }
         }
-
-        lastExp!.Throw();
-        throw null; // Unreachable: Throw() above never returns, but the compiler cannot know that.
     }
 
-    private static bool IsSafe(HttpMethod method) => method == HttpMethod.Get || method == HttpMethod.Head || method == HttpMethod.Options;
-
-    /// <summary>
-    /// Generates an infinite sequence of exponentially increasing delays with jitter for retry attempts.
-    /// </summary>
-    private static IEnumerable<TimeSpan> GetDelaySequence(TimeSpan scaleFirstTry)
+    private static bool CanRetry(HttpRequestMessage request, Exception exp)
     {
-        TimeSpan maxValue = TimeSpan.MaxValue;
-        var maxTimeSpanDouble = maxValue.Ticks - 1_000.0;
-        var i = 0;
-        var targetTicksFirstDelay = scaleFirstTry.Ticks;
-        var num = 0.0;
-        for (; i < int.MaxValue; i++)
-        {
-            var num2 = i + Random.Shared.NextDouble();
-            var next = Math.Pow(2.0, num2) * Math.Tanh(Math.Sqrt(4.0 * num2));
-            var num3 = next - num;
-            yield return TimeSpan.FromTicks((long)Math.Min(num3 * 0.7_142_857_142_857_143 * targetTicksFirstDelay, maxTimeSpanDouble));
-            num = next;
-        }
+        if (AppEnvironment.IsDevelopment())
+            return false;
+
+        if (AppPlatform.IsBlazorHybridOrBrowser is false)
+            return false; // Pre-rendering and Blazor Server.
+
+        // A POST, PUT, PATCH or DELETE may fail after the server did its work, so only a read is sent again.
+        if (request.Method != HttpMethod.Get && request.Method != HttpMethod.Head && request.Method != HttpMethod.Options)
+            return false;
+
+        // What our own server answered, an unexpected error of its included, it would answer again. A proxy or a CDN in front of
+        // it answers with a status alone. A timeout carries no inner exception (See ExceptionDelegatingHandler), and
+        // HttpClient's own limit leaves no time for another try.
+        return exp is TransientException { InnerException: not null } or HttpRequestException { StatusCode: >= System.Net.HttpStatusCode.InternalServerError };
     }
 }

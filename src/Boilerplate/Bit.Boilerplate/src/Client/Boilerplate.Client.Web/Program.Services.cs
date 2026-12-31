@@ -43,7 +43,7 @@ public static partial class Program
             services.AddScoped<ClientExceptionHandlerBase, WebClientExceptionHandler>();
             services.AddScoped<SharedExceptionHandler>(sp => sp.GetRequiredService<ClientExceptionHandlerBase>());
 
-            services.AddTransient<IPrerenderStateService, WebClientPrerenderStateService>();
+            services.AddScoped<IPrerenderStateService, WebClientPrerenderStateService>(); // One for every api client, as only the first to ask learns how old the page is.
         }
     }
 
