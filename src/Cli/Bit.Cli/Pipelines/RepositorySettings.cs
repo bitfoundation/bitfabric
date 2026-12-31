@@ -3,9 +3,7 @@ using Spectre.Console;
 
 namespace Bit.Cli.Pipelines;
 
-public sealed record GhCall(string[] Arguments, string? Input = null);
-
-public sealed record RepositorySetting(string Name, bool On, string Done, IReadOnlyList<GhCall> Changes);
+public sealed record RepositorySetting(string Name, bool On, string Done, string[] Change);
 
 public sealed partial class PipelineSetup
 {
@@ -34,20 +32,29 @@ public sealed partial class PipelineSetup
             if (policy is not "null")
             {
                 settings.Add(new("Pull requests from collaborators only", policy is "collaborators_only", "Only collaborators can open pull requests",
-                    [new(["api", $"repos/{repository}", "-X", "PATCH", "-f", "pull_request_creation_policy=collaborators_only", "--silent"])]));
+                    ["api", $"repos/{repository}", .. RepositoryDefaults]));
             }
         }
 
         if (Lines(workflow) is [var permissions, var canApprove])
         {
-            settings.Add(new("Read-only GITHUB_TOKEN that can't approve pull requests", permissions is "read" && canApprove is "false", "The workflows' GITHUB_TOKEN is read-only and can't approve pull requests",
-                [new(["api", "-X", "PUT", $"repos/{repository}/actions/permissions/workflow", "-f", "default_workflow_permissions=read", "-F", "can_approve_pull_request_reviews=false", "--silent"])]));
+            settings.Add(new("Read-only GITHUB_TOKEN that can't create or approve pull requests", permissions is "read" && canApprove is "false", "The workflows' GITHUB_TOKEN is read-only and can't create or approve pull requests",
+                ["api", "-X", "PUT", $"repos/{repository}/actions/permissions/workflow", "-f", "default_workflow_permissions=read", "-F", "can_approve_pull_request_reviews=false", "--silent"]));
         }
 
-        if (isPublic && (await Gh(["api", $"repos/{repository}/actions/permissions/fork-pr-contributor-approval", "--jq", ".approval_policy"], cancellationToken)) is { Succeeded: true } approval && approval.Output.Trim() is { Length: > 0 } approvalPolicy)
+        if (isPublic)
         {
-            settings.Add(new("Approval for every outside contributor's workflows", approvalPolicy is "all_external_contributors", "Every outside contributor's workflows wait for approval",
-                [new(["api", "-X", "PUT", $"repos/{repository}/actions/permissions/fork-pr-contributor-approval", "-f", "approval_policy=all_external_contributors", "--silent"])]));
+            var approval = await Gh(["api", $"repos/{repository}/actions/permissions/fork-pr-contributor-approval", "--jq", ".approval_policy"], cancellationToken);
+
+            if (approval.Succeeded is false)
+            {
+                Unread("approval rule for outside contributors' workflows", approval);
+            }
+            else
+            {
+                settings.Add(new("Approval for every outside contributor's workflows", approval.Output.Trim() is "all_external_contributors", "Every outside contributor's workflows wait for approval",
+                    ["api", "-X", "PUT", $"repos/{repository}/actions/permissions/fork-pr-contributor-approval", "-f", "approval_policy=all_external_contributors", "--silent"]));
+            }
         }
 
         var alerts = await Gh(["api", $"repos/{repository}/vulnerability-alerts", "--silent"], cancellationToken);
@@ -55,10 +62,20 @@ public sealed partial class PipelineSetup
         if (alerts.Succeeded || alerts.Output.Contains("HTTP 404", StringComparison.Ordinal))
         {
             settings.Add(new("Dependabot alerts", alerts.Succeeded, "Dependabot alerts about vulnerable dependencies are on",
-                [new(["api", "-X", "PUT", $"repos/{repository}/vulnerability-alerts", "--silent"])]));
+                ["api", "-X", "PUT", $"repos/{repository}/vulnerability-alerts", "--silent"]));
+        }
+        else
+        {
+            Unread("Dependabot alerts", alerts);
         }
 
         return settings;
+    }
+
+    private void Unread(string what, ProcessResult result)
+    {
+        cli.Console.Warn($"Couldn't read the {what} of {repository}: {LastLine(result)}");
+        settingsUnread = true;
     }
 
     private void ShowSettings(IReadOnlyList<RepositorySetting> settings)
@@ -67,7 +84,7 @@ public sealed partial class PipelineSetup
             return;
 
         var width = settings.Max(s => s.Name.Length) + 2;
-        cli.Console.Out.MarkupLine("[bold]Repository settings[/]");
+        cli.Console.Out.MarkupLine($"[bold]Settings of {Markup.Escape(repository)}[/]");
 
         foreach (var setting in settings)
         {
@@ -79,25 +96,15 @@ public sealed partial class PipelineSetup
     {
         foreach (var setting in settings)
         {
-            ProcessResult? failure = null;
+            var result = await Gh(setting.Change, cancellationToken);
 
-            foreach (var change in setting.Changes)
+            if (result.Succeeded)
             {
-                var result = await Runner.RunAsync(new ProcessSpec { FileName = "gh", Arguments = change.Arguments, WorkingDirectory = root, StandardInput = change.Input, Timeout = TimeSpan.FromMinutes(2) }, cancellationToken);
-
-                if (result.Succeeded is false)
-                {
-                    failure = result;
-                    break;
-                }
+                cli.Console.Step(StepStatus.Succeeded, setting.Done);
             }
-
-            cli.Console.Step(failure is null ? StepStatus.Succeeded : StepStatus.Failed, failure is null ? setting.Done : $"Couldn't turn on: {setting.Name}", failure is null ? null : LastLine(failure));
-
-            if (failure is not null)
+            else
             {
-                cli.Console.StepAttempt(failure.Spec!.Attempt);
-                failed = true;
+                Fail($"Couldn't turn on: {setting.Name}", result);
             }
         }
     }

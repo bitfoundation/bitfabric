@@ -452,11 +452,11 @@ public static partial class KeysCommand
 
         void Row(string name, string value) => grid.AddRow(Markup.Escape(name), Markup.Escape(value));
 
-        Row("APPSTORE_CODE_SIGNING_CERTIFICATE_FILE_BASE64", $"secret: the file {Path.GetFileName(certificatePath)} in base64");
-        Row("APPSTORE_CODE_SIGNING_CERTIFICATE_FILE_PASSWORD", "secret: the password above");
-        Row("APPSTORE_API_KEY_ISSUER_ID", $"secret: {request.IssuerId}");
-        Row("APPSTORE_API_KEY_ID", $"secret: {request.KeyId}");
-        Row("APPSTORE_API_KEY_PRIVATE_KEY", $"secret: the text of {Path.GetFileName(privateKeyPath)}");
+        Row(PipelineSetup.AppleCertificateFile, $"secret: the file {Path.GetFileName(certificatePath)} in base64");
+        Row(PipelineSetup.AppleCertificatePassword, "secret: the password above");
+        Row(PipelineSetup.AppleIssuerId, $"secret: {request.IssuerId}");
+        Row(PipelineSetup.AppleKeyId, $"secret: {request.KeyId}");
+        Row(PipelineSetup.ApplePrivateKey, $"secret: the text of {Path.GetFileName(privateKeyPath)}");
         Row("IOS_CODE_SIGN_PROVISION", $"variable: {result.ProfileName}");
         Row("APP_ID", $"variable: {bundleId}");
         console.Out.Write(grid);

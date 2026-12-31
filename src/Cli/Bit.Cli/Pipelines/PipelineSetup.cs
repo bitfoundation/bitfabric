@@ -53,30 +53,47 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
 
     private static readonly string[] apple = [AppleIssuerId, AppleKeyId, ApplePrivateKey, AppleCertificateFile, AppleCertificatePassword];
 
+    /// <summary>The services a deployment does without. bit asks for them along with the others.</summary>
+    private static readonly string[] mayStayUnset = ["CLOUDFLARE_TOKEN", "CLOUDFLARE_ZONE", "APPLICATION_INSIGHTS_CONNECTION_STRING", AppId];
+
     /// <summary>
     /// The retired certificate, and the settings of a service: the CD of a project made from an older template reads
     /// <c>&lt;SERVICE&gt;_SETTINGS</c> for each service the Compose project has, whatever it is called, and an empty one is fine.
     /// A newer one reads a secret per setting through <c>toJSON(secrets)</c>, of which bit lists only the optional ones of push
     /// notifications and Sign in with Apple (See PushAndSignInSecrets.cs).
     /// </summary>
-    private static bool IsOptional(string name) => name is RetiredAppCertificate || name.EndsWith("_SETTINGS", StringComparison.OrdinalIgnoreCase) || pushAndSignIn.ContainsKey(name);
+    private static bool IsOptional(string name) => name is RetiredAppCertificate || mayStayUnset.Contains(name) || name.EndsWith("_SETTINGS", StringComparison.OrdinalIgnoreCase) || pushAndSignIn.ContainsKey(name);
 
     private static readonly Dictionary<string, string> hints = new(StringComparer.Ordinal)
     {
+        ["SERVER_ADDRESS"] = "the web app's public address, such as https://shop.contoso.com",
+        ["LANDING_PAGE_ADDRESS"] = "the landing page's public address, such as https://contoso.com",
+        ["SERVER_API_ADDRESS"] = "the api's public address, such as https://api.contoso.com",
+        [AppId] = "the id of this environment's native apps, such as com.contoso.shop",
         [VapidSubject] = "a mailto: address or https URL the browsers' push services can reach you at",
         ["DATABASE_CONNECTION_STRING"] = "the connection string of this environment's database, with the rights to change its schema",
         ["SMTP_CONNECTION_STRING"] = "the SMTP server the app sends email through, as Endpoint=smtp://host:587;UserName=...;Password=...",
         ["S3_CONNECTION_STRING"] = "the S3-compatible storage the files go to, such as Cloudflare R2; appsettings.json has samples",
         ["AZURE_BLOB_STORAGE_CONNECTION_STRING"] = "the connection string of the Azure Storage account the files go to",
-        ["CLOUDFLARE_TUNNEL_TOKEN"] = "the connector token of this environment's Cloudflare Tunnel",
+        ["CLOUDFLARE_TUNNEL_TOKEN"] = "the connector token of this environment's Cloudflare Tunnel, on its page at https://dash.cloudflare.com",
         ["OPENAI_APIKEY"] = "an OpenAI compatible API key for bit translate; without it a missing translation fails the deploy",
-        ["CLOUDFLARE_ZONE"] = "the zone id on your domain's Cloudflare overview page",
-        ["CLOUDFLARE_TOKEN"] = "a Cloudflare API token that can purge the zone's cache",
-        ["APPLICATION_INSIGHTS_CONNECTION_STRING"] = "the connection string on your Application Insights resource's Overview page in the Azure portal",
-        [AppleIssuerId] = "the issuer id on App Store Connect's Users and Access > Integrations page",
+        ["CLOUDFLARE_ZONE"] = "the zone id on your domain's overview page at https://dash.cloudflare.com",
+        ["CLOUDFLARE_TOKEN"] = "a Cloudflare API token that can purge the zone's cache, made at https://dash.cloudflare.com/profile/api-tokens",
+        ["APPLICATION_INSIGHTS_CONNECTION_STRING"] = "the connection string on your Application Insights resource's Overview page at https://portal.azure.com",
+        [AndroidKeystorePassword] = "the password of the key inside the Android keystore",
+        [AndroidSigningPassword] = "the password of the Android keystore",
+        [AppleIssuerId] = $"the issuer id under Users and Access > Integrations at {AppleSigning.ConnectPage}",
         [AppleKeyId] = "the id of an App Store Connect team API key with the Admin role",
-        [ApplePrivateKey] = "that API key's .p8 file"
+        [ApplePrivateKey] = "the text of that API key's .p8 file",
+        ["CODE_SIGNING_CLIENT_ID"] = "the client id of the Microsoft Entra app that signs the Windows app with Azure Artifact Signing",
+        ["CODE_SIGNING_TENANT_ID"] = "that app's tenant id",
+        ["CODE_SIGNING_SUBSCRIPTION_ID"] = "the id of the Azure subscription with the Artifact Signing account"
     };
+
+    private const string AppId = "APP_ID";
+
+    /// <summary>The variables bit asks for, APP_ID and the addresses the deployment stops without.</summary>
+    private static readonly string[] variables = ["SERVER_ADDRESS", "LANDING_PAGE_ADDRESS", "SERVER_API_ADDRESS", AppId];
 
     private IProcessRunner Runner => cli.Runner;
 
@@ -92,6 +109,7 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
     private readonly Dictionary<string, Dictionary<string, DateTimeOffset?>> stored = new(StringComparer.Ordinal);
     private readonly List<string> changedFiles = [];
     private readonly HashSet<string> saidMissing = new(StringComparer.Ordinal);
+    private readonly List<string> skipped = [];
     private ProjectContext? project;
     private bool failed;
 
@@ -116,7 +134,7 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
 
         if (view.Succeeded is false || repository.Length == 0 || repository.Contains(' ', StringComparison.Ordinal))
         {
-            cli.Console.Fail("This repository isn't on GitHub, or git's remote doesn't point at it. Push it to GitHub first, e.g. with gh repo create.", view.Spec?.Attempt);
+            cli.Console.Fail($"The GitHub CLI found no repository here: {LastLine(view)}. It has to be on GitHub, with git's remote pointing at it, and the account gh auth status shows needs access to it.", view.Spec?.Attempt);
             return CliApp.ExitFailed;
         }
 
@@ -128,10 +146,8 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
             cli.Console.Warn(note);
         }
 
-        foreach (var unknown in options.Environments.Where(e => scan.Environments.Contains(e, StringComparer.Ordinal) is false))
-        {
-            cli.Console.Warn($"No workflow deploys to the environment {unknown}. The workflows deploy to {(scan.Environments.Count == 0 ? "no environment" : string.Join(", ", scan.Environments))}.");
-        }
+        if (options.Environments.FirstOrDefault(e => scan.Environments.Contains(e, StringComparer.Ordinal) is false) is { } unknown)
+            return cli.UsageError("no-such-environment", $"No workflow deploys to the environment {unknown}. The workflows deploy to {(scan.Environments.Count == 0 ? "no environment" : string.Join(", ", scan.Environments))}.");
 
         var settings = await ReadSettingsAsync(cancellationToken);
         var settingsOff = settings.Where(s => s.On is false).ToList();
@@ -149,7 +165,14 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
             }
         }
 
-        var wanted = scan.Secrets.Concat(ServerSettingsSecrets(scan)).Where(s => s.Environment is null || options.Environments.Count == 0 || options.Environments.Contains(s.Environment, StringComparer.Ordinal)).ToList();
+        var wanted = scan.Secrets.Concat(scan.Variables.Where(v => variables.Contains(v.Name))).Concat(ServerSettingsSecrets(scan)).Where(s => s.Environment is null || options.Environments.Count == 0 || options.Environments.Contains(s.Environment, StringComparer.Ordinal)).ToList();
+
+        foreach (var name in pushAndSignIn.Where(p => p.Value(options) is not null).Select(p => p.Key).Concat(options.RotateCertificate ? [AppCertificate] : []).Where(name => wanted.All(s => s.Name != name)))
+        {
+            cli.Console.Step(StepStatus.Failed, $"Didn't store {name}");
+            cli.Console.StepHint("No job of the workflows that is on reads it, or Server.Api's appsettings.json has no settings for it.");
+            failed = true;
+        }
 
         if (wanted.Count == 0)
         {
@@ -217,7 +240,9 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
         if (options.Yes is false && cli.IsInteractive is false)
             return cli.UsageError("confirmation-needed", $"bit pipeline changes the secrets of {repository}, and without a terminal it can't ask first. Pass --yes to go ahead.");
 
-        if (options.Yes is false && cli.Prompter.Confirm($"Store the missing secrets in {repository}?", true) is false)
+        var replaced = rotating.Concat(filling.Where(IsSet)).Select(s => s.Name).Distinct(StringComparer.Ordinal).ToList();
+
+        if (options.Yes is false && cli.Prompter.Confirm($"Store the missing secrets in {repository}{(replaced.Count > 0 ? $", and replace {string.Join(", ", replaced)}" : "")}?", true) is false)
             return failed ? CliApp.ExitFailed : CliApp.ExitOk;
 
         foreach (var environment in newEnvironments)
@@ -261,6 +286,11 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
             cli.Console.Out.MarkupLine($"[grey]{Markup.Escape(certificate)}[/]");
         }
 
+        if (skipped.Count > 0)
+        {
+            cli.Console.Warn($"Still missing: {string.Join(", ", skipped)}. Run bit pipeline again once you have them.");
+        }
+
         if (changedFiles.Count > 0)
         {
             cli.Console.Out.MarkupLine($"[grey]Changed in the repository, to commit:[/] {Markup.Escape(string.Join(", ", changedFiles.Distinct(StringComparer.Ordinal).Select(f => Path.GetRelativePath(root, f).Replace('\\', '/'))))}");
@@ -271,6 +301,22 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
 
     private async Task FillAsync(string? environment, HashSet<string> used, HashSet<string> absent, CancellationToken cancellationToken)
     {
+        // First, since the keys below are made for APP_ID.
+        foreach (var name in variables.Where(absent.Remove))
+        {
+            var suggested = name is AppId && project is not null ? await project.ReadAppIdAsync(cli.Runner, cancellationToken) : null;
+            var value = CanAsk ? cli.Prompter.Text($"{name} for {Scope(environment)}: {hints[name]} (empty skips it)", suggested ?? "").Trim() : "";
+
+            if (value.Length > 0)
+            {
+                await SetVariableAsync(environment, name, value, cancellationToken);
+            }
+            else
+            {
+                Skip(name, environment);
+            }
+        }
+
         if (absent.Contains(PublicVapidKey) || absent.Contains(PrivateVapidKey))
         {
             var keys = VapidKeys.Create();
@@ -339,21 +385,31 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
 
         foreach (var name in absent.Order(StringComparer.Ordinal))
         {
-            if ((createdByBit.Contains(name) && name is not AndroidKeystorePassword and not AndroidSigningPassword) || IsOptional(name))
+            if ((createdByBit.Contains(name) && name is not AndroidKeystorePassword and not AndroidSigningPassword) || (IsOptional(name) && mayStayUnset.Contains(name) is false))
                 continue;
 
             if (await AskAsync(environment, name, cancellationToken) is { Length: > 0 } value)
             {
-                await SetAsync(environment, name, value, null, cancellationToken);
+                await SetAsync(environment, name, value, name is VapidSubject && CanAsk is false ? $"{value}, from git's settings" : null, cancellationToken);
             }
             else
             {
-                cli.Console.Step(StepStatus.Skipped, $"Skipped {name}", Scope(environment));
+                Skip(name, environment);
             }
         }
     }
 
     private void SayWhereTheCertificateIs(string folder) => cli.Console.StepHint($"bit keeps a copy in {folder}, since GitHub doesn't give it back. It ends on {DateTimeOffset.UtcNow.AddDays(365):yyyy-MM-dd}: replace it before that with bit pipeline --rotate-certificate.");
+
+    private void Skip(string name, string? environment)
+    {
+        cli.Console.Step(StepStatus.Skipped, $"Skipped {name}", Scope(environment));
+
+        if (IsOptional(name) is false)
+        {
+            skipped.Add($"{name} of {Scope(environment)}");
+        }
+    }
 
     private async Task RotateAsync(string? environment, HashSet<string> used, CancellationToken cancellationToken)
     {
@@ -431,7 +487,13 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
         if (appleKey is null)
         {
             appleSkipped = true;
-            cli.Console.Step(StepStatus.Skipped, "Skipped the App Store signing", Scope(environment));
+            Skip("the App Store signing", environment);
+
+            if (CanAsk is false && saidMissing.Add(AppleCertificateFile))
+            {
+                cli.Console.StepHint("bit creates it with an App Store Connect API key, which it asks for at a terminal. bit keys apple takes the key as options.");
+            }
+
             return;
         }
 
@@ -450,7 +512,7 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
         {
             if (cli.Prompter.Confirm($"Create a certificate and the profile {profileName} at Apple for {bundleId}, and register that id if the team doesn't have it? Builds with an earlier certificate for this profile stop working.", true) is false)
             {
-                cli.Console.Step(StepStatus.Skipped, "Skipped the App Store signing", Scope(environment));
+                Skip("the App Store signing", environment);
                 return;
             }
 
@@ -521,7 +583,7 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
         if (cli.IsInteractive is false || options.Yes)
             return null;
 
-        cli.Console.Out.MarkupLine("[grey]bit creates the App Store signing with an App Store Connect team API key with the Admin role, from App Store Connect's Users and Access > Integrations page.[/]");
+        cli.Console.Out.MarkupLine($"[grey]bit creates the App Store signing with an App Store Connect team API key with the Admin role, made under Users and Access > Integrations at {AppleSigning.ConnectPage}.[/]");
 
         var issuerId = cli.Prompter.Text("Its issuer id (empty skips the App Store signing)", "");
 
@@ -720,12 +782,19 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
 
             foreach (var secret in scope)
             {
-                var state = isSet(secret) ? "[green]set[/]"
+                var set = isSet(secret);
+                var state = set && secret.Name is AppCertificate or AppleCertificateFile && StoredOn(secret.Environment, secret.Name) is { } on ? $"[green]set[/] [grey]on {on:yyyy-MM-dd}, and bit's last a year[/]"
+                    : set ? "[green]set[/]"
                     : IsOptional(secret.Name) ? "[grey]not set, optional[/]"
-                    : createdByBit.Contains(secret.Name) ? "[yellow]missing[/] [grey]bit creates it[/]"
+                    : createdByBit.Contains(secret.Name) && (hints.ContainsKey(secret.Name) is false || isSet(secret with { Name = AndroidKeystoreFile }) is false) ? "[yellow]missing[/] [grey]bit creates it[/]"
                     : "[yellow]missing[/]";
 
                 cli.Console.Out.MarkupLine($"  {Markup.Escape(secret.Name.PadRight(width))}{state}");
+
+                if (state is "[yellow]missing[/]" && CanAsk is false && hints.TryGetValue(secret.Name, out var hint) && saidMissing.Add(secret.Name))
+                {
+                    cli.Console.StepHint(hint);
+                }
             }
         }
     }
@@ -738,18 +807,23 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
             return false;
         }
 
-        if ((await Gh(["auth", "status"], cancellationToken)).Succeeded)
+        var status = await Gh(["auth", "status", "--hostname", "github.com"], cancellationToken);
+
+        if (status.Succeeded)
             return true;
 
-        if (cli.HasTerminal)
+        if (CanAsk && options.Check is false)
         {
+            cli.Console.Dim("Sign in to GitHub in your browser, so that bit can store the secrets.");
             await Runner.RunAsync(new ProcessSpec { FileName = "gh", Arguments = ["auth", "login", "--web", "--git-protocol", "https", "--hostname", "github.com"], WorkingDirectory = root, Interactive = true, Timeout = TimeSpan.FromMinutes(15) }, cancellationToken);
 
-            if ((await Gh(["auth", "status"], cancellationToken)).Succeeded)
+            status = await Gh(["auth", "status", "--hostname", "github.com"], cancellationToken);
+
+            if (status.Succeeded)
                 return true;
         }
 
-        cli.Console.Fail("You aren't signed in to GitHub. Run gh auth login --web, then bit pipeline again.");
+        cli.Console.Fail($"The GitHub CLI isn't signed in: {LastLine(status)} Run gh auth login --web, then bit pipeline again.");
         return false;
     }
 
@@ -760,17 +834,20 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
         var names = new Dictionary<string, DateTimeOffset?>(StringComparer.OrdinalIgnoreCase);
         string[] scope = environment is null ? [] : ["--env", environment];
 
-        var result = await Gh(["secret", "list", "--repo", repository, .. scope, "--json", "name,updatedAt", "--jq", ".[] | .name + \" \" + .updatedAt"], cancellationToken);
-
-        if (result.Succeeded is false)
+        foreach (var kind in new[] { "secret", "variable" })
         {
-            cli.Console.Fail($"Couldn't read the secrets of {Scope(environment)}: {LastLine(result)}. Storing secrets needs admin rights on {repository}.", result.Spec?.Attempt);
-            return null;
-        }
+            var result = await Gh([kind, "list", "--repo", repository, .. scope, "--json", "name,updatedAt", "--jq", ".[] | .name + \" \" + .updatedAt"], cancellationToken);
 
-        foreach (var line in result.OutputLines.Select(l => l.Trim().Split(' ')))
-        {
-            names[line[0]] = line.Length > 1 && DateTimeOffset.TryParse(line[1], CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var on) ? on : null;
+            if (result.Succeeded is false)
+            {
+                cli.Console.Fail($"Couldn't read the {kind}s of {Scope(environment)}: {LastLine(result)}. Storing secrets needs admin rights on {repository}.", result.Spec?.Attempt);
+                return null;
+            }
+
+            foreach (var line in result.OutputLines.Select(l => l.Trim().Split(' ')))
+            {
+                names[line[0]] = line.Length > 1 && DateTimeOffset.TryParse(line[1], CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var on) ? on : null;
+            }
         }
 
         return names;

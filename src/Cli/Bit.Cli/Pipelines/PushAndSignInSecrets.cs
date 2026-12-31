@@ -105,7 +105,7 @@ public sealed partial class PipelineSetup
     {
         const string what = "Android push's server settings";
 
-        if (FileFor(options.FirebaseServiceAccount, environment, what, "Android push: the Firebase service account key, the .json from Project settings > Service accounts") is not { } path)
+        if (FileFor(options.FirebaseServiceAccount, environment, what, "Android push: the Firebase service account key, the .json from Project settings > Service accounts at https://console.firebase.google.com") is not { } path)
             return;
 
         Dictionary<string, string>? fields = null;
@@ -183,7 +183,7 @@ public sealed partial class PipelineSetup
     {
         const string what = "iOS push's server settings";
 
-        if (FileFor(options.ApnsKey, environment, what, "iOS push: the APNs key's AuthKey_<key id>.p8") is not { } path || await AppleKeyAsync(path, environment, what, cancellationToken) is not { } key)
+        if (FileFor(options.ApnsKey, environment, what, $"iOS push: the APNs key's AuthKey_<key id>.p8, made at {AppleSigning.KeysPage}") is not { } path || await AppleKeyAsync(path, environment, what, cancellationToken) is not { } key)
             return;
 
         await SetAllAsync(environment, cancellationToken,
@@ -201,7 +201,7 @@ public sealed partial class PipelineSetup
     {
         const string what = "Sign in with Apple's settings";
 
-        if (FileFor(options.SignInWithAppleKey, environment, what, "Sign in with Apple: its key's AuthKey_<key id>.p8") is not { } path)
+        if (FileFor(options.SignInWithAppleKey, environment, what, $"Sign in with Apple: its key's AuthKey_<key id>.p8, made at {AppleSigning.KeysPage}") is not { } path)
             return;
 
         var servicesId = options.AppleServicesId ?? (CanAsk ? cli.Prompter.Text("Its Services ID, such as com.contoso.shop.signin", "").Trim() : "");

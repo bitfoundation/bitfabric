@@ -44,7 +44,7 @@ public sealed class SpectrePrompter(IAnsiConsole console) : IPrompter
 
         if (defaultValue is not null)
         {
-            prompt.DefaultValue(defaultValue);
+            prompt.DefaultValue(defaultValue).ShowDefaultValue(defaultValue.Length > 0);
             prompt.DefaultValueStyle(new Style(Color.Grey));
         }
 
