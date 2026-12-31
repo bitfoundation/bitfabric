@@ -141,7 +141,10 @@
     <value>Ihre Anfrage enthält keine gültigen Authentifizierungsdaten</value>
   </data>
   <data name="UnknownException" xml:space="preserve">
-    <value>Unbekannter Fehler ist aufgetreten</value>
+    <value>Bei uns ist etwas schiefgelaufen. Wenn Sie gerade etwas gespeichert haben, prüfen Sie, ob es gespeichert wurde, und versuchen Sie es dann erneut.</value>
+  </data>
+  <data name="ErrorNumber" xml:space="preserve">
+    <value>Fehlernummer: {0}</value>
   </data>
   <data name="ExternalSignInUnknownError" xml:space="preserve">
     <value>Bei der Anmeldung über ein externes Konto ist ein unbekannter Fehler aufgetreten</value>
@@ -428,6 +431,15 @@
   <data name="Online" xml:space="preserve">
     <value>Online</value>
   </data>
+  <data name="Away" xml:space="preserve">
+    <value>Abwesend</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="OtpInputBoxName" xml:space="preserve">
+    <value>{0} von {1}</value>
+  </data>
   <data name="Recently" xml:space="preserve">
     <value>Kürzlich</value>
   </data>
@@ -471,7 +483,7 @@
     <value>Der Assistent konnte nicht antworten. Versuchen Sie es erneut.</value>
   </data>
   <data name="AiChatTooManyRequests" xml:space="preserve">
-    <value>Sie chatten zu schnell. Bitte warten Sie eine Minute und versuchen Sie es erneut.</value>
+    <value>Sie chatten zu schnell.</value>
   </data>
   <data name="AiChatApprovalClearAppFilesDescription" xml:space="preserve">
     <value>Ein Neuanfang behebt die meisten Probleme, die durch beschädigte lokale Daten entstehen.</value>

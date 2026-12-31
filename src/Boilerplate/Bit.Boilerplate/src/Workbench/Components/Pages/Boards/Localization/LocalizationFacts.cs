@@ -155,7 +155,7 @@ public static class LocalizationFacts
             if (await userManager.IsLockedOutAsync(user!))
             {
                 var tryAgainIn = (user!.LockoutEnd! - TimeProvider.GetUtcNow()).Value;
-                throw new BadRequestException(Localizer[nameof(AppStrings.UserLockedOut), tryAgainIn.Humanize(culture: CultureInfo.CurrentUICulture)])
+                throw new BadRequestException(Localizer[nameof(AppStrings.UserLockedOut), tryAgainIn.HumanizeWait()])
                     .WithExtensionData("TryAgainIn", tryAgainIn);
             }
 

@@ -215,7 +215,7 @@ public partial class MainLayout : IAsyncDisposable
         }
         catch (Exception exp)
         {
-            exceptionHandler.Handle(exp);
+            exceptionHandler.Handle(exp, ExceptionDisplayKind.NonInterrupting);
         }
     }
 
@@ -248,7 +248,7 @@ public partial class MainLayout : IAsyncDisposable
         }
         catch (Exception ex)
         {
-            exceptionHandler.Handle(ex);
+            exceptionHandler.Handle(ex, ExceptionDisplayKind.NonInterrupting);
         }
         finally
         {
@@ -313,7 +313,7 @@ public partial class MainLayout : IAsyncDisposable
                 }
                 catch (Exception exp)
                 {
-                    exceptionHandler.Handle(exp);
+                    exceptionHandler.Handle(exp, ExceptionDisplayKind.NonInterrupting);
                 }
             }
             while (isCurrentUserRecheckPending && IsOnline is true);

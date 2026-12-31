@@ -141,7 +141,10 @@
     <value>يفتقر طلبك إلى بيانات اعتماد مصادقة صالحة</value>
   </data>
   <data name="UnknownException" xml:space="preserve">
-    <value>حدث خطأ غير معروف</value>
+    <value>حدث خطأ من جانبنا. إذا كنت تحفظ شيئًا، فتحقق من حفظه ثم حاول مرة أخرى.</value>
+  </data>
+  <data name="ErrorNumber" xml:space="preserve">
+    <value>رقم الخطأ: {0}</value>
   </data>
   <data name="ExternalSignInUnknownError" xml:space="preserve">
     <value>حدث خطأ غير معروف أثناء تسجيل الدخول عبر حساب خارجي</value>
@@ -428,6 +431,15 @@
   <data name="Online" xml:space="preserve">
     <value>متصل</value>
   </data>
+  <data name="Away" xml:space="preserve">
+    <value>بعيد</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>غير متصل</value>
+  </data>
+  <data name="OtpInputBoxName" xml:space="preserve">
+    <value>{0} من {1}</value>
+  </data>
   <data name="Recently" xml:space="preserve">
     <value>حديثًا</value>
   </data>
@@ -471,7 +483,7 @@
     <value>تعذّر على المساعد الرد. حاول مرة أخرى.</value>
   </data>
   <data name="AiChatTooManyRequests" xml:space="preserve">
-    <value>أنت ترسل الرسائل بسرعة كبيرة. يرجى الانتظار دقيقة ثم المحاولة مرة أخرى.</value>
+    <value>أنت ترسل الرسائل بسرعة كبيرة.</value>
   </data>
   <data name="AiChatApprovalClearAppFilesDescription" xml:space="preserve">
     <value>البدء من جديد يحل معظم المشكلات الناتجة عن تلف البيانات المحلية.</value>

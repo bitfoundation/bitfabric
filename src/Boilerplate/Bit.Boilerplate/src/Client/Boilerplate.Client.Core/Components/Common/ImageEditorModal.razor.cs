@@ -104,7 +104,7 @@ public partial class ImageEditorModal
             return;
         }
 
-        errorMessage = exception.Message;
+        ExceptionHandler.Handle(exception);
     }
 
     private void Cancel() => OnResult?.Invoke(ImageEditorResult.Cancelled);

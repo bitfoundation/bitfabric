@@ -260,7 +260,7 @@
     <value>توقف گفتار</value>
   </data>
   <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
-    <value>دسترسی به میکروفن مسدود است. در تنظیمات اجازه دهید تا بتوانید گفتار خود را وارد کنید.</value>
+    <value>دسترسی به میکروفن مسدود است. در تنظیمات اجازه دهید.</value>
   </data>
   <data name="AiChatPanelDictationStopped" xml:space="preserve">
     <value>تبدیل گفتار به متن متوقف شد: {0}</value>
@@ -278,7 +278,7 @@
     <value>قابلیت صوتی به حساب کاربری نیاز دارد</value>
   </data>
   <data name="AiChatPanelSpeechSignInMessage" xml:space="preserve">
-    <value>تبدیل گفتار به نوشتار و خواندن پاسخ‌ها هر دو روی سرور انجام می‌شوند. یک بار وارد شوید تا هم بتوانید پیام خود را بگویید و هم پاسخ را بشنوید.</value>
+    <value>برای صحبت با دستیار و شنیدن جواب‌هایش وارد شوید.</value>
   </data>
   <data name="AiChatPanelAttachImage" xml:space="preserve">
     <value>پیوست کردن تصویر</value>

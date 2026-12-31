@@ -131,7 +131,7 @@
     <value>دسته جدید</value>
   </data>
   <data name="CategoriesPageTitle" xml:space="preserve">
-    <value>دسته‌بندی‌ها</value>
+    <value>دسته‌ها</value>
   </data>
   <data name="EnterCategoryName" xml:space="preserve">
     <value>نام دسته را وارد کنید</value>
@@ -143,10 +143,10 @@
     <value>نام دسته {0} تکراری است</value>
   </data>
   <data name="DeleteCategory" xml:space="preserve">
-    <value>حذف دسته‌بندی</value>
+    <value>حذف دسته</value>
   </data>
   <data name="AreYouSureWannaDeleteCategory" xml:space="preserve">
-    <value>آیا مطمئن هستید که می‌خواهید دسته‌بندی {0} را حذف کنید؟</value>
+    <value>آیا مطمئن هستید که می‌خواهید دسته {0} را حذف کنید؟</value>
   </data>
   <data name="PresetColors" xml:space="preserve">
     <value>رنگ‌های پیش‌فرض</value>

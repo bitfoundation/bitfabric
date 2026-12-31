@@ -104,7 +104,11 @@ public class ApiErrorsReachTheUserReadableTests
         Assert.AreEqual(409, withDetail.Response.StatusCode, withDetailBody);
         var withDetailJson = JsonDocument.Parse(withDetailBody).RootElement;
         Assert.IsTrue(withDetailJson.TryGetProperty("NextRestockDate", out _), $"The error's detail doesn't reach the page. Body: {withDetailBody}");
-        Assert.IsTrue(withDetailJson.TryGetProperty("traceId", out _), $"An operator can't find the server's log of the error. Body: {withDetailBody}");
+        using (var trace = new Activity("A request").Start())
+        {
+            var inATrace = JsonDocument.Parse(await WriteError(server, NewHttpContext(server), new ConflictException())).RootElement;
+            Assert.AreEqual(trace.TraceId.ToHexString(), inATrace.GetProperty("traceId").GetString(), "An operator can't find the trace of the error.");
+        }
 
         // Any error body at all becomes an exception on the client, with the server's message, rather than an exception
         // thrown by the client's own error handling: no type, an RFC url, no key, a type that isn't one the app can make.

@@ -63,7 +63,7 @@ public partial class ApiServerExceptionHandler : SharedExceptionHandler, IProble
         {
             if (httpContext is not null)
             {
-                traceIdentifier = httpContext.TraceIdentifier;
+                traceIdentifier = Activity.Current?.TraceId.ToHexString() ?? httpContext.TraceIdentifier;
                 instance = $"{httpContext.Request.Method} {httpContext.Request.GetUri().GetUrlWithMaskedQueryValues()}";
 
                 if (httpContext.Request.Headers.TryGetValue("X-App-Version", out var appVersionHeaderValue) && appVersionHeaderValue.Any())

@@ -242,7 +242,7 @@
     <value>श्रुतलेख रोकें</value>
   </data>
   <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
-    <value>माइक्रोफ़ोन का उपयोग अवरुद्ध है। बोलकर लिखने के लिए सेटिंग में अनुमति दें।</value>
+    <value>माइक्रोफ़ोन का उपयोग अवरुद्ध है। सेटिंग में अनुमति दें।</value>
   </data>
   <data name="AiChatPanelDictationStopped" xml:space="preserve">
     <value>श्रुतलेख रुक गया: {0}</value>
@@ -260,7 +260,7 @@
     <value>आवाज़ के लिए खाता आवश्यक है</value>
   </data>
   <data name="AiChatPanelSpeechSignInMessage" xml:space="preserve">
-    <value>बोलकर लिखना और ज़ोर से पढ़ना दोनों सर्वर पर चलते हैं। एक बार साइन इन करें और आप चैट से बोलकर बात कर सकते हैं और उसका जवाब सुन सकते हैं।</value>
+    <value>सहायक से बात करने और उसके जवाब सुनने के लिए साइन इन करें।</value>
   </data>
   <data name="AiChatPanelAttachImage" xml:space="preserve">
     <value>छवि संलग्न करें</value>

@@ -141,7 +141,10 @@
     <value>Votre requête manque d’identifiants d’authentification valides</value>
   </data>
   <data name="UnknownException" xml:space="preserve">
-    <value>Une erreur inconnue s’est produite</value>
+    <value>Un problème est survenu de notre côté. Si vous étiez en train d’enregistrer quelque chose, vérifiez si cela a été enregistré, puis réessayez.</value>
+  </data>
+  <data name="ErrorNumber" xml:space="preserve">
+    <value>Numéro de l’erreur : {0}</value>
   </data>
   <data name="ExternalSignInUnknownError" xml:space="preserve">
     <value>Une erreur inconnue s’est produite lors de la connexion avec un compte externe</value>
@@ -428,6 +431,15 @@
   <data name="Online" xml:space="preserve">
     <value>En ligne</value>
   </data>
+  <data name="Away" xml:space="preserve">
+    <value>Absent</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Hors ligne</value>
+  </data>
+  <data name="OtpInputBoxName" xml:space="preserve">
+    <value>{0} sur {1}</value>
+  </data>
   <data name="Recently" xml:space="preserve">
     <value>Récemment</value>
   </data>
@@ -471,7 +483,7 @@
     <value>L'assistant n'a pas pu répondre. Réessayez.</value>
   </data>
   <data name="AiChatTooManyRequests" xml:space="preserve">
-    <value>Vous discutez trop vite. Veuillez patienter une minute et réessayer.</value>
+    <value>Vous discutez trop vite.</value>
   </data>
   <data name="AiChatApprovalClearAppFilesDescription" xml:space="preserve">
     <value>Repartir de zéro corrige la plupart des problèmes causés par des données locales endommagées.</value>

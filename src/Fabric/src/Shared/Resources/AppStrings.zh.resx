@@ -141,7 +141,10 @@
     <value>您的请求缺少有效的身份验证凭据</value>
   </data>
   <data name="UnknownException" xml:space="preserve">
-    <value>发生未知错误</value>
+    <value>我们这边出了点问题。如果您刚才在保存内容，请先查看是否已保存，然后重试。</value>
+  </data>
+  <data name="ErrorNumber" xml:space="preserve">
+    <value>错误编号：{0}</value>
   </data>
   <data name="ExternalSignInUnknownError" xml:space="preserve">
     <value>使用外部账号登录时发生未知错误</value>
@@ -428,6 +431,15 @@
   <data name="Online" xml:space="preserve">
     <value>在线</value>
   </data>
+  <data name="Away" xml:space="preserve">
+    <value>离开</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>离线</value>
+  </data>
+  <data name="OtpInputBoxName" xml:space="preserve">
+    <value>第 {0} 位，共 {1} 位</value>
+  </data>
   <data name="Recently" xml:space="preserve">
     <value>最近</value>
   </data>
@@ -471,7 +483,7 @@
     <value>助手无法回答。请重试。</value>
   </data>
   <data name="AiChatTooManyRequests" xml:space="preserve">
-    <value>您的聊天速度过快。请等待一分钟后再试。</value>
+    <value>您的聊天速度过快。</value>
   </data>
   <data name="AiChatApprovalClearAppFilesDescription" xml:space="preserve">
     <value>从头开始可以解决大多数由本地数据损坏引起的问题。</value>

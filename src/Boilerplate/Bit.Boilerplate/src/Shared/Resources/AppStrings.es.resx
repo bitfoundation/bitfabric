@@ -141,7 +141,10 @@
     <value>Su solicitud carece de credenciales de autenticación válidas</value>
   </data>
   <data name="UnknownException" xml:space="preserve">
-    <value>Ha ocurrido un error desconocido</value>
+    <value>Algo ha fallado por nuestra parte. Si estabas guardando algo, comprueba si se ha guardado y vuelve a intentarlo.</value>
+  </data>
+  <data name="ErrorNumber" xml:space="preserve">
+    <value>Número de error: {0}</value>
   </data>
   <data name="ExternalSignInUnknownError" xml:space="preserve">
     <value>Ha ocurrido un error desconocido al iniciar sesión con una cuenta externa</value>
@@ -444,6 +447,15 @@
   <data name="Online" xml:space="preserve">
     <value>En línea</value>
   </data>
+  <data name="Away" xml:space="preserve">
+    <value>Ausente</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Desconectado</value>
+  </data>
+  <data name="OtpInputBoxName" xml:space="preserve">
+    <value>{0} de {1}</value>
+  </data>
   <data name="Recently" xml:space="preserve">
     <value>Recientemente</value>
   </data>
@@ -529,7 +541,7 @@
     <value>El asistente no pudo responder. Inténtalo de nuevo.</value>
   </data>
   <data name="AiChatTooManyRequests" xml:space="preserve">
-    <value>Estás chateando demasiado rápido. Espera un minuto e inténtalo de nuevo.</value>
+    <value>Estás chateando demasiado rápido.</value>
   </data>
   <data name="AiChatApprovalClearAppFilesDescription" xml:space="preserve">
     <value>Empezar de cero soluciona la mayoría de los problemas causados por datos locales dañados.</value>

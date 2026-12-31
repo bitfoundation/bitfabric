@@ -128,10 +128,10 @@
     <value>MaxLengthAttribute must have a Length value that is greater than zero. Use MaxLength() without parameters to indicate that the string or array can have the maximum allowable length.</value>
   </data>
   <data name="MaxLengthAttribute_ValidationError" xml:space="preserve">
-    <value>The field {0} must be a string or array type with a maximum length of '{1}'.</value>
+    <value>{0} can be at most {1} characters long.</value>
   </data>
   <data name="MinLengthAttribute_ValidationError" xml:space="preserve">
-    <value>The field {0} must be a string or array type with a minimum length of '{1}'.</value>
+    <value>{0} must be at least {1} characters long.</value>
   </data>
   <data name="RangeAttribute_ValidationError" xml:space="preserve">
     <value>The field {0} must be between {1} and {2}.</value>

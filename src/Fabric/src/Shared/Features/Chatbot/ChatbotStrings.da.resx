@@ -242,7 +242,7 @@
     <value>Stop diktering</value>
   </data>
   <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
-    <value>Adgang til mikrofonen er blokeret. Tillad den i dine indstillinger for at diktere.</value>
+    <value>Adgang til mikrofonen er blokeret. Tillad den i dine indstillinger.</value>
   </data>
   <data name="AiChatPanelDictationStopped" xml:space="preserve">
     <value>Dikteringen stoppede: {0}</value>
@@ -260,7 +260,7 @@
     <value>Tale kræver en konto</value>
   </data>
   <data name="AiChatPanelSpeechSignInMessage" xml:space="preserve">
-    <value>Både diktering og oplæsning kører på serveren. Log ind én gang, så kan du tale med chatten og få den til at svare højt.</value>
+    <value>Log ind for at tale med assistenten og høre dens svar.</value>
   </data>
   <data name="AiChatPanelAttachImage" xml:space="preserve">
     <value>Vedhæft et billede</value>

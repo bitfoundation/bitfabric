@@ -128,10 +128,10 @@
     <value>MaxLengthAttribute skal have en Length-værdi, der er større end nul. Brug MaxLength() uden parametre for at angive, at strengen eller arrayet kan have den maksimalt tilladte længde.</value>
   </data>
   <data name="MaxLengthAttribute_ValidationError" xml:space="preserve">
-    <value>Feltet {0} skal være en streng eller et array med en maksimal længde på '{1}'.</value>
+    <value>{0} må højst være på {1} tegn.</value>
   </data>
   <data name="MinLengthAttribute_ValidationError" xml:space="preserve">
-    <value>Feltet {0} skal være en streng eller et array med en minimumslængde på '{1}'.</value>
+    <value>{0} skal være på mindst {1} tegn.</value>
   </data>
   <data name="RangeAttribute_ValidationError" xml:space="preserve">
     <value>Feltet {0} skal være mellem {1} og {2}.</value>

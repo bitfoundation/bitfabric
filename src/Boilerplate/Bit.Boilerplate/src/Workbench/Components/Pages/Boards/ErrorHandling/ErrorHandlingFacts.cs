@@ -145,7 +145,7 @@ public static class ErrorHandlingFacts
           "status": 429,
           "instance": "POST /api/v1/User/SendElevatedAccessToken",
           "key": "WaitForElevatedAccessTokenRequestResendDelay",
-          "traceId": "0HN8K4T2QJ7VB:00000002",
+          "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
           "TryAgainIn": "00:04:12"
         }
         """, [2, 6, 10, 11, 12]);
@@ -214,7 +214,7 @@ public static class ErrorHandlingFacts
         {
             var tryAgainIn = (user.LockoutEnd! - TimeProvider.GetUtcNow()).Value;
             return new BadRequestException(Localizer[nameof(AppStrings.UserLockedOut),
-                                                     tryAgainIn.Humanize(culture: CultureInfo.CurrentUICulture)])
+                                                     tryAgainIn.HumanizeWait()])
                 .WithData("UserId", user.Id)
                 .WithExtensionData("TryAgainIn", tryAgainIn);
         }

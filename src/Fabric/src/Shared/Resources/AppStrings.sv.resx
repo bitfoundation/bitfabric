@@ -141,7 +141,10 @@
     <value>Din förfrågan saknar giltiga autentiseringsuppgifter</value>
   </data>
   <data name="UnknownException" xml:space="preserve">
-    <value>Ett okänt fel har uppstått</value>
+    <value>Något gick fel hos oss. Om du höll på att spara något, kontrollera om det sparades och försök igen.</value>
+  </data>
+  <data name="ErrorNumber" xml:space="preserve">
+    <value>Felnummer: {0}</value>
   </data>
   <data name="ExternalSignInUnknownError" xml:space="preserve">
     <value>Ett okänt fel har uppstått vid inloggning med ett externt konto</value>
@@ -428,6 +431,15 @@
   <data name="Online" xml:space="preserve">
     <value>Online</value>
   </data>
+  <data name="Away" xml:space="preserve">
+    <value>Borta</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="OtpInputBoxName" xml:space="preserve">
+    <value>{0} av {1}</value>
+  </data>
   <data name="Recently" xml:space="preserve">
     <value>Nyligen</value>
   </data>
@@ -471,7 +483,7 @@
     <value>Assistenten kunde inte svara. Försök igen.</value>
   </data>
   <data name="AiChatTooManyRequests" xml:space="preserve">
-    <value>Du chattar för snabbt. Vänta en minut och försök igen.</value>
+    <value>Du chattar för snabbt.</value>
   </data>
   <data name="AiChatApprovalClearAppFilesDescription" xml:space="preserve">
     <value>En nystart löser de flesta problem som orsakas av skadade lokala data.</value>
