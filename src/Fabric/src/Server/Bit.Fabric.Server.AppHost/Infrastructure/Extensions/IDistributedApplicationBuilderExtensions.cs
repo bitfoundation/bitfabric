@@ -18,7 +18,8 @@ public static class IDistributedApplicationBuilderExtensions
                 .WithArgs(
                     "--save", "",                        // Backend API has its own L1 in-memory cache, no need to have RDB snapshots for the L2 redis cache in case of failures.
                     "--appendonly", "no",                // Disables AOF persistence as well for the same reason.
-                    "--maxmemory-policy", "allkeys-lru"  // Evicts the least recently used keys once a --maxmemory is set. Without one, nothing is evicted.
+                    "--maxmemory", "256mb",
+                    "--maxmemory-policy", "allkeys-lru"  // Evicts the least recently used keys once it is full.
                 )
                 .WithOtlpExporter()
                 .PublishAsComposeRedis();

@@ -644,7 +644,8 @@ jobs:
           new=()
           replaced=false
           # Whatever goes wrong before the old containers stop, the new ones go and the old ones keep serving. Anything that
-          # wasn't running before this step counts as new, so a container that a failed `up` started goes too.
+          # wasn't running before this step counts as new, so a container that a failed `up` started goes too. Its log goes
+          # with it, so the run keeps that.
           before=()
           for service in "${apps[@]}"; do
             mapfile -t -O "${#before[@]}" before < <(containers)
@@ -654,7 +655,12 @@ jobs:
             for service in "${apps[@]}"; do
               mapfile -t current < <(containers --all)
               for id in "${current[@]}"; do
-                [[ " ${before[*]} " == *" $id "* ]] || docker rm --force "$id" > /dev/null || true
+                if [[ " ${before[*]} " != *" $id "* ]]; then
+                  echo "::group::The log of the new $service"
+                  docker logs "$id" 2>&1 || true
+                  echo "::endgroup::"
+                  docker rm --force "$id" > /dev/null || true
+                fi
               done
             done
           }
@@ -691,7 +697,6 @@ jobs:
                 break
               fi
               if [[ "$health" == unhealthy ]] || (( SECONDS > deadline )); then
-                docker logs --tail 200 "$container" || true
                 echo "::error::A new container never got healthy ($health). The running version keeps serving, on the new database schema. Undoing the migrations is left to a person, as the new version's background jobs may have saved something."
                 if [[ -n "$UNDO_TO" ]]; then
                   #if (api == "Standalone")
@@ -803,36 +808,29 @@ jobs:
           fi
 
 #endif
-      - name: Check the public address
+      - name: Check the public addresses
         env:
           SERVER_ADDRESS: ${{ vars.SERVER_ADDRESS }}
+          LANDING_PAGE_ADDRESS: ${{ vars.LANDING_PAGE_ADDRESS }}
 #if (api == "Standalone")
           SERVER_API_ADDRESS: ${{ vars.SERVER_API_ADDRESS }}
 #endif
         run: |
-          for address in "$SERVER_ADDRESS" ${SERVER_API_ADDRESS:+"$SERVER_API_ADDRESS"}; do
-            for attempt in $(seq 1 30); do
-              if curl --fail --silent --show-error --max-time 10 "${address%/}/alive"; then
-                continue 2
+          # Only the app's own 200 counts: a redirect, such as one to a sign-in page, comes from something in front of it.
+          for address in "$SERVER_ADDRESS" "$LANDING_PAGE_ADDRESS" ${SERVER_API_ADDRESS:+"$SERVER_API_ADDRESS"}; do
+            deadline=$(( SECONDS + 300 ))
+            while true; do
+              status="$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 10 "${address%/}/alive" || true)"
+              if [[ "$status" == 200 ]]; then
+                break
+              fi
+              if (( SECONDS > deadline )); then
+                echo "::error::${address%/}/alive didn't answer 200 for five minutes. Its last answer was $status, where 000 is none at all."
+                exit 1
               fi
               sleep 10
             done
-            echo "::error::${address%/}/alive did not answer for five minutes."
-            exit 1
           done
-
-      - name: Check the landing page's public address
-        env:
-          LANDING_PAGE_ADDRESS: ${{ vars.LANDING_PAGE_ADDRESS }}
-        run: |
-          for _ in $(seq 1 30); do
-            if curl --fail --silent --show-error --max-time 10 "${LANDING_PAGE_ADDRESS%/}/alive"; then
-              exit 0
-            fi
-            sleep 10
-          done
-          echo "::error::${LANDING_PAGE_ADDRESS%/}/alive did not answer for five minutes."
-          exit 1
 
       # /alive only says the process runs. /health runs every check, and a 503 there is a dependency failing, for which a
       # load balancer or a monitor takes the instance for dead. Degraded, such as a service with no settings yet, still
@@ -852,10 +850,13 @@ jobs:
               echo "::warning::${address%/}/health answered $status. /bitfabric/v1/health, signed in with Operations_View, or GetHealth on dev-mcp for the api, says which check fails."
             fi
           done
-          status="$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 30 --request POST --header 'Content-Type: application/x-protobuf' --data-binary '' "${LANDING_PAGE_ADDRESS%/}/v1/logs" || true)"
-          if [[ "$status" != 200 ]]; then
-            echo "::warning::${LANDING_PAGE_ADDRESS%/}/v1/logs answered $status, so the landing page's browser telemetry doesn't reach the Aspire dashboard."
-          fi
+          # The browsers' logs and errors come in at these two.
+          for address in "$SERVER_ADDRESS" "$LANDING_PAGE_ADDRESS"; do
+            status="$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 30 --request POST --header 'Content-Type: application/x-protobuf' --data-binary '' "${address%/}/v1/logs" || true)"
+            if [[ "$status" != 200 ]]; then
+              echo "::warning::${address%/}/v1/logs answered $status, so its browser telemetry doesn't reach the Aspire dashboard."
+            fi
+          done
 
       - name: Log out of GitHub Container Registry
         if: always()
@@ -962,7 +963,7 @@ jobs:
         with:
           name: win-exe-bundle
           path: src\Client\Boilerplate.Client.Windows\Releases
-          retention-days: 1
+          retention-days: 7 # Time to send it to its store
 
       - name: Attest artifact
         if: github.event.repository.visibility == 'public'
@@ -1062,7 +1063,7 @@ jobs:
         with:
           name: linux-appimage-bundle
           path: src/Client/Boilerplate.Client.Linux/Releases
-          retention-days: 1
+          retention-days: 7 # Time to send it to its store
 
       # An AppImage carries no signature Linux checks, so this attestation is how a user checks where it came from.
       - name: Attest artifact
@@ -1189,7 +1190,7 @@ jobs:
         with:
           name: android-bundle
           path: src/Client/Boilerplate.Client.Maui/bin/Release/net11.0-android/android-arm64/*-Signed.*
-          retention-days: 1
+          retention-days: 7 # Time to send it to its store
 
       - name: Attest artifact
         if: github.event.repository.visibility == 'public'
@@ -1290,7 +1291,7 @@ jobs:
         with:
           name: iOS-bundle
           path: src/Client/Boilerplate.Client.Maui/bin/release/net11.0-ios/ios-arm64/publish/*.ipa
-          retention-days: 1
+          retention-days: 7 # Time to send it to its store
 
       - name: Attest artifact
         if: github.event.repository.visibility == 'public'
