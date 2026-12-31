@@ -14,12 +14,8 @@ public partial class MauiDeviceCoordinator : IBitDeviceCoordinator
     {
         Application.Current!.UserAppTheme = isDark ? AppTheme.Dark : AppTheme.Light;
 #if Android
-        var window = Platform.CurrentActivity?.Window;
-        window!.DecorView!.SystemUiFlags = Android.Views.SystemUiFlags.LightStatusBar;
-        if (isDark)
-        {
-            window!.DecorView!.SystemUiFlags &= ~Android.Views.SystemUiFlags.LightStatusBar;
-        }
+        var window = Platform.CurrentActivity!.Window!;
+        AndroidX.Core.View.WindowCompat.GetInsetsController(window, window.DecorView)!.AppearanceLightStatusBars = isDark is false;
 
         // The theme's own page background, so the status bar and the WebView below it meet without a seam.
         window.SetStatusBarColor(Android.Graphics.Color.ParseColor(AppThemePresets.Background(isDark)));
