@@ -37,7 +37,7 @@
         transform: rotate(-4deg) scale(1.05);
     }
 
-    &:hover .gallery-tile-mark:dir(rtl) {
+    [dir="rtl"] &:hover .gallery-tile-mark {
         transform: rotate(4deg) scale(1.05);
     }
 
@@ -131,7 +131,7 @@
     transition: transform .4s var(--lp-ease);
     pointer-events: none;
 
-    &:dir(rtl) {
+    [dir="rtl"] & {
         transform: rotate(10deg);
     }
 }

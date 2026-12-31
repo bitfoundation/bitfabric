@@ -15,7 +15,7 @@
         height: auto;
     }
 
-    &:dir(rtl) svg {
+    [dir="rtl"] & svg {
         transform: scaleX(-1);
     }
 

@@ -238,6 +238,9 @@ public partial class ProjectOverview
         _ => BitCss.Var.Color.Foreground.Secondary.Main
     };
 
+    /// <summary>The app's report comes in its own language, often English in a Persian page, whose digits then stay Latin.</summary>
+    private static string? DigitsClass(string text) => text.FirstOrDefault(char.IsLetter) is >= '\u0590' and <= '\u08FF' ? null : "app-latin-digits";
+
     private static string ToneClass(Tone tone) => $"tone-{tone.ToString().ToLowerInvariant()}";
 
     private static string StatusClass(HealthCheckStatus status) => ToneClass(ToneOf(status));

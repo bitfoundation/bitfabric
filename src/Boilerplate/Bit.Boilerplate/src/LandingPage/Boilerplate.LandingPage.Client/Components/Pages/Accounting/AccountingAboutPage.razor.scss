@@ -84,7 +84,7 @@
     box-shadow: 0 30px 60px -40px rgb(20 26 36 / .5);
     transform: rotate(-1.4deg);
 
-    &:dir(rtl) {
+    [dir="rtl"] & {
         transform: rotate(1.4deg);
     }
 

@@ -37,7 +37,7 @@
     line-height: 1.45;
     transform: rotate(2.2deg);
 
-    &:dir(rtl) {
+    [dir="rtl"] & {
         transform: rotate(-2.2deg);
     }
 

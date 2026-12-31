@@ -23,7 +23,7 @@
     height: 100%;
     overflow: visible;
 
-    &:dir(rtl) {
+    [dir="rtl"] & {
         transform: scaleX(-1);
     }
 }
