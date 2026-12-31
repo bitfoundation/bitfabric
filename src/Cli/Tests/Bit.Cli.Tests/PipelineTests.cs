@@ -562,7 +562,7 @@ public class PipelineTests
 
     private static string Body(string p8) => string.Concat(File.ReadAllLines(p8).Where(l => l.StartsWith("-----", StringComparison.Ordinal) is false));
 
-    private static TestHost Repository(IPrompter? prompter = null)
+    internal static TestHost Repository(IPrompter? prompter = null)
     {
         var host = new TestHost(prompter: prompter);
         host.Runner.Executables["gh"] = "gh";
@@ -573,7 +573,7 @@ public class PipelineTests
         return host;
     }
 
-    private static void Workflow(TestHost host, string name, string content)
+    internal static void Workflow(TestHost host, string name, string content)
     {
         var folder = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, ".github", "workflows")).FullName;
         File.WriteAllText(Path.Combine(folder, name), content);
