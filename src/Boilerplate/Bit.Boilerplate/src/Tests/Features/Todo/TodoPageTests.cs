@@ -162,4 +162,101 @@ public class TodoPageTests
         saving.SetResult(new() { Id = "1", Title = "Buy milk", IsDone = true, UpdatedAt = DateTimeOffset.UtcNow });
         await ticking;
     }
+
+    /// <summary>The item was deleted on another device after this page loaded.</summary>
+    [TestMethod, TestCategory("FastTest")]
+    [DataRow(true)]
+    [DataRow(false)]
+    public async Task AnItemDeletedMeanwhile_Should_LeaveTheList(bool isDeletedHereToo)
+    {
+        var todoItemController = A.Fake<ITodoItemController>();
+        A.CallTo(() => todoItemController.Get(A<CancellationToken>._)).ReturnsNextFromSequence(
+            [new() { Id = "1", Title = "Buy milk", UpdatedAt = DateTimeOffset.UtcNow }, new() { Id = "2", Title = "Call the bank", UpdatedAt = DateTimeOffset.UtcNow }],
+            [new() { Id = "2", Title = "Call the bank", UpdatedAt = DateTimeOffset.UtcNow }]);
+        A.CallTo(() => todoItemController.Update(A<TodoItemDto>._, A<CancellationToken>._)).ThrowsAsync(new ResourceNotFoundException(AppStrings.ToDoItemCouldNotBeFound));
+        A.CallTo(() => todoItemController.Delete(A<string>._, A<CancellationToken>._)).ThrowsAsync(new ResourceNotFoundException(AppStrings.ToDoItemCouldNotBeFound));
+
+        await using var ctx = AppFeaturesPanelTests.CreateContext(_ => { }, services => services.AddSingleton(todoItemController));
+
+        var page = ctx.Render<CascadingAuthenticationState>(parameters => parameters.AddChildContent<TodoPage>());
+
+        if (isDeletedHereToo)
+        {
+            await page.WaitForElement($".todo-item button[title='{AppStrings.Delete}']").ClickAsync(new());
+            await page.WaitForElement(".app-danger-button").ClickAsync(new());
+        }
+        else
+        {
+            await page.WaitForElement(".todo-item input[type=checkbox]").ClickAsync(new());
+        }
+
+        page.WaitForAssertion(() => Assert.Contains("Call the bank", Assert.ContainsSingle(page.FindAll(".todo-item")).TextContent));
+    }
+
+    [TestMethod, TestCategory("FastTest")]
+    public async Task ABlankTitle_Should_NotBeSent()
+    {
+        var todoItemController = A.Fake<ITodoItemController>();
+        A.CallTo(() => todoItemController.Get(A<CancellationToken>._)).Returns([new() { Id = "1", Title = "Buy milk", UpdatedAt = DateTimeOffset.UtcNow }]);
+
+        await using var ctx = AppFeaturesPanelTests.CreateContext(_ => { }, services => services.AddSingleton(todoItemController));
+
+        var page = ctx.Render<CascadingAuthenticationState>(parameters => parameters.AddChildContent<TodoPage>());
+
+        await page.WaitForElement($".todo-item button[title='{AppStrings.Edit}']").ClickAsync(new());
+        await page.Find(".todo-item input").InputAsync(new() { Value = " " });
+        await page.Find(".todo-item input").KeyDownAsync(new KeyboardEventArgs { Key = "Enter" });
+
+        A.CallTo(() => todoItemController.Update(A<TodoItemDto>._, A<CancellationToken>._)).MustNotHaveHappened();
+        Assert.AreEqual("true", page.Find($".todo-item button[title='{AppStrings.Save}']").GetAttribute("aria-disabled"));
+    }
+
+    [TestMethod, TestCategory("FastTest")]
+    public async Task ANewItem_Should_ShowWhateverTheListIsNarrowedTo()
+    {
+        var todoItemController = A.Fake<ITodoItemController>();
+        A.CallTo(() => todoItemController.Get(A<CancellationToken>._)).Returns([new() { Id = "1", Title = "Buy milk", IsDone = true, UpdatedAt = DateTimeOffset.UtcNow }]);
+        A.CallTo(() => todoItemController.Create(A<TodoItemDto>._, A<CancellationToken>._)).Returns(new TodoItemDto { Id = "2", Title = "Order paper", UpdatedAt = DateTimeOffset.UtcNow });
+
+        await using var ctx = AppFeaturesPanelTests.CreateContext(_ => { }, services => services.AddSingleton(todoItemController));
+
+        var page = ctx.Render<CascadingAuthenticationState>(parameters => parameters.AddChildContent<TodoPage>());
+        page.WaitForElement(".todo-item");
+
+        await Tab(AppStrings.Completed).ClickAsync(new());
+        await Search().InputAsync(new() { Value = "milk" });
+        page.WaitForAssertion(() => Assert.Contains(AppStrings.OneTodo, page.Find(".todo-count").TextContent));
+
+        await page.Find($"input[placeholder='{AppStrings.TodoAddPlaceholder}']").InputAsync(new() { Value = "Order paper" });
+        await page.Find($"button[title='{AppStrings.Add}']").ClickAsync(new());
+
+        page.WaitForAssertion(() => Assert.HasCount(2, page.FindAll(".todo-item")));
+        Assert.AreEqual("true", Tab(AppStrings.All).GetAttribute("aria-selected"));
+        Assert.IsTrue(string.IsNullOrEmpty(Search().GetAttribute("value")), "The search box still holds the search the list no longer follows.");
+
+        AngleSharp.Dom.IElement Search() => page.Find($"input[placeholder='{AppStrings.TodoSearchPlaceholder}']");
+        AngleSharp.Dom.IElement Tab(string text) => page.FindAll("[role=tab]").Single(tab => tab.TextContent.Trim() == text);
+    }
+
+    [TestMethod, TestCategory("FastTest")]
+    public async Task AnEmptyTab_Should_SayWhatItIsEmptyOf()
+    {
+        var todoItemController = A.Fake<ITodoItemController>();
+        A.CallTo(() => todoItemController.Get(A<CancellationToken>._)).Returns([new() { Id = "1", Title = "Buy milk", UpdatedAt = DateTimeOffset.UtcNow }]);
+        A.CallTo(() => todoItemController.Update(A<TodoItemDto>._, A<CancellationToken>._)).ReturnsLazily((TodoItemDto item, CancellationToken _) => item);
+
+        await using var ctx = AppFeaturesPanelTests.CreateContext(_ => { }, services => services.AddSingleton(todoItemController));
+
+        var page = ctx.Render<CascadingAuthenticationState>(parameters => parameters.AddChildContent<TodoPage>());
+        page.WaitForElement(".todo-item");
+
+        await Tab(AppStrings.Completed).ClickAsync(new());
+        page.WaitForAssertion(() => Assert.Contains(AppStrings.NoCompletedTodos, page.Markup));
+
+        await Tab(AppStrings.Active).ClickAsync(new());
+        await page.WaitForElement(".todo-item input[type=checkbox]").ClickAsync(new());
+        page.WaitForAssertion(() => Assert.Contains(AppStrings.NoActiveTodos, page.Markup));
+
+        AngleSharp.Dom.IElement Tab(string text) => page.FindAll("[role=tab]").Single(tab => tab.TextContent.Trim() == text);
+    }
 }

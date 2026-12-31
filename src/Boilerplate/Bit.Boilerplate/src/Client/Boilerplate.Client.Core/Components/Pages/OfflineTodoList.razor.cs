@@ -17,7 +17,7 @@ public partial class OfflineTodoList
     private bool openFailed;
     private OfflineAccount? account;
     private IDisposable? changes;
-    private ButilSubscription? searchShortcut;
+    private ButilSubscription[] searchShortcuts = [];
 
     private bool isRefreshing;
     private bool isRefreshAsked;
@@ -74,6 +74,15 @@ public partial class OfflineTodoList
         _ => Localizer[nameof(AppStrings.OfflineTodoSynced)]
     };
 
+    /// <summary>How many items the tab and the search leave, which a screen reader reads out as it changes.</summary>
+    private string? TodosCountText => allTodoItems.Count is 0 ? null
+        : viewTodoItems.Count is 1 ? Localizer[nameof(AppStrings.OneTodo)] : Localizer[nameof(AppStrings.TodosCount), viewTodoItems.Count];
+
+    private string EmptyText => string.IsNullOrWhiteSpace(searchText) is false ? Localizer[nameof(AppStrings.NothingMatchesSearch), searchText.Trim()]
+        : allTodoItems.Count is 0 ? Localizer[nameof(AppStrings.NoTodos)]
+        : selectedFilter == nameof(AppStrings.Active) ? Localizer[nameof(AppStrings.NoActiveTodos)]
+        : Localizer[nameof(AppStrings.NoCompletedTodos)];
+
     protected override async Task OnInitAsync()
     {
         await base.OnInitAsync();
@@ -83,7 +92,8 @@ public partial class OfflineTodoList
 
     protected override async Task OnAfterFirstRenderAsync()
     {
-        searchShortcut = await keyboard.Subscribe(ButilKeyCodes.KeyF, () => searchBox.FocusAsync(), ButilModifiers.Ctrl);
+        searchShortcuts = [await keyboard.Subscribe(ButilKeyCodes.KeyF, () => searchBox.FocusAsync(), ButilModifiers.Ctrl),
+                           await keyboard.Subscribe(ButilKeyCodes.KeyF, () => searchBox.FocusAsync(), ButilModifiers.Meta)];
 
         await base.OnAfterFirstRenderAsync();
     }
@@ -165,20 +175,13 @@ public partial class OfflineTodoList
 
     private bool TodoItemIsVisible(OfflineTodoItemDto todoItem)
     {
-        var condition1 = string.IsNullOrWhiteSpace(searchText) || todoItem.Title!.Contains(searchText!, StringComparison.OrdinalIgnoreCase);
+        var condition1 = string.IsNullOrWhiteSpace(searchText) || todoItem.Title!.Contains(searchText!.Trim(), StringComparison.OrdinalIgnoreCase);
 
         var condition2 = selectedFilter == nameof(AppStrings.Active) ? todoItem.IsDone is false
             : selectedFilter == nameof(AppStrings.Completed) ? todoItem.IsDone
             : true;
 
         return condition1 && condition2;
-    }
-
-    private void SearchTodoItems(string text)
-    {
-        searchText = text.Trim();
-
-        FilterViewTodoItems();
     }
 
     private void SortTodoItems(string? sort)
@@ -217,7 +220,15 @@ public partial class OfflineTodoList
     {
         if (string.IsNullOrWhiteSpace(newTodoTitle) || account is null) return;
 
-        await account.TodoItems.SaveAsync(new() { Title = newTodoTitle }, CurrentCancellationToken);
+        OfflineTodoItemDto newTodoItem = new() { Title = newTodoTitle };
+        await account.TodoItems.SaveAsync(newTodoItem, CurrentCancellationToken);
+
+        // The Completed tab or a search would hide it, as if it hadn't been added.
+        if (TodoItemIsVisible(newTodoItem) is false)
+        {
+            searchText = null;
+            selectedFilter = nameof(AppStrings.All);
+        }
 
         newTodoTitle = "";
         await Refresh();
@@ -341,9 +352,9 @@ public partial class OfflineTodoList
 
         try
         {
-            if (searchShortcut is not null)
+            foreach (var shortcut in searchShortcuts)
             {
-                await searchShortcut.DisposeAsync();
+                await shortcut.DisposeAsync();
             }
         }
         catch (JSDisconnectedException) { }

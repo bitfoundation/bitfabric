@@ -130,6 +130,18 @@
   <data name="NoTodos" xml:space="preserve">
     <value>Nog geen taken</value>
   </data>
+  <data name="TodosCount" xml:space="preserve">
+    <value>{0} taken</value>
+  </data>
+  <data name="OneTodo" xml:space="preserve">
+    <value>1 taak</value>
+  </data>
+  <data name="NoActiveTodos" xml:space="preserve">
+    <value>Niets meer te doen</value>
+  </data>
+  <data name="NoCompletedTodos" xml:space="preserve">
+    <value>Nog niets voltooid</value>
+  </data>
   <data name="TodoSearchPlaceholder" xml:space="preserve">
     <value>Zoek taak...</value>
   </data>

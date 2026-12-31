@@ -7,7 +7,7 @@ public partial class TodoPage
     [AutoInject] ITodoItemController todoItemController = default!;
 
     [AutoInject] private Keyboard keyboard = default!;
-    private ButilSubscription? searchShortcut;
+    private ButilSubscription[] searchShortcuts = [];
 
     private bool isSaving;
     private bool isLoading;
@@ -26,6 +26,15 @@ public partial class TodoPage
     private ElementReference page;
     private BitTextField newTodoInput = default!;
 
+    /// <summary>How many items the tab and the search leave, which a screen reader reads out as it changes.</summary>
+    private string? TodosCountText => allTodoItems.Count is 0 ? null
+        : viewTodoItems.Count is 1 ? Localizer[nameof(AppStrings.OneTodo)] : Localizer[nameof(AppStrings.TodosCount), viewTodoItems.Count];
+
+    private string EmptyText => string.IsNullOrWhiteSpace(searchText) is false ? Localizer[nameof(AppStrings.NothingMatchesSearch), searchText.Trim()]
+        : allTodoItems.Count is 0 ? Localizer[nameof(AppStrings.NoTodos)]
+        : selectedFilter == nameof(AppStrings.Active) ? Localizer[nameof(AppStrings.NoActiveTodos)]
+        : Localizer[nameof(AppStrings.NoCompletedTodos)];
+
     protected override async Task OnInitAsync()
     {
         await base.OnInitAsync();
@@ -38,7 +47,8 @@ public partial class TodoPage
 
     protected override async Task OnAfterFirstRenderAsync()
     {
-        searchShortcut = await keyboard.Subscribe(ButilKeyCodes.KeyF, () => searchBox.FocusAsync(), ButilModifiers.Ctrl);
+        searchShortcuts = [await keyboard.Subscribe(ButilKeyCodes.KeyF, () => searchBox.FocusAsync(), ButilModifiers.Ctrl),
+                           await keyboard.Subscribe(ButilKeyCodes.KeyF, () => searchBox.FocusAsync(), ButilModifiers.Meta)];
 
         await base.OnAfterFirstRenderAsync();
     }
@@ -89,20 +99,13 @@ public partial class TodoPage
 
     private bool TodoItemIsVisible(TodoItemDto todoItem)
     {
-        var condition1 = string.IsNullOrWhiteSpace(searchText) || todoItem.Title!.Contains(searchText!, StringComparison.OrdinalIgnoreCase);
+        var condition1 = string.IsNullOrWhiteSpace(searchText) || todoItem.Title!.Contains(searchText!.Trim(), StringComparison.OrdinalIgnoreCase);
 
         var condition2 = selectedFilter == nameof(AppStrings.Active) ? todoItem.IsDone is false
             : selectedFilter == nameof(AppStrings.Completed) ? todoItem.IsDone
             : true;
 
         return condition1 && condition2;
-    }
-
-    private void SearchTodoItems(string text)
-    {
-        searchText = text.Trim();
-
-        FilterViewTodoItems();
     }
 
     private void SortTodoItems(string? sort)
@@ -160,6 +163,13 @@ public partial class TodoPage
             allTodoItems.Add(addedTodoItem);
         }
 
+        // The Completed tab or a search would hide it, as if it hadn't been added.
+        if (TodoItemIsVisible(addedTodoItem) is false)
+        {
+            searchText = null;
+            selectedFilter = nameof(AppStrings.All);
+        }
+
         FilterViewTodoItems();
 
         CurrentCancellationToken.ThrowIfCancellationRequested(); // The page may be left by now.
@@ -170,7 +180,11 @@ public partial class TodoPage
     {
         if (deletingTodoItem is null) return;
 
-        await todoItemController.Delete(deletingTodoItem.Id, CancellationToken.None);
+        try
+        {
+            await todoItemController.Delete(deletingTodoItem.Id, CancellationToken.None);
+        }
+        catch (ResourceNotFoundException) { } // Already deleted in another tab or on another device.
 
         allTodoItems.Remove(deletingTodoItem);
         viewTodoItems.Remove(deletingTodoItem);
@@ -181,7 +195,7 @@ public partial class TodoPage
 
     private async Task SaveTodoItem(TodoItemDto todoItem)
     {
-        if (isSaving) return;
+        if (isSaving || string.IsNullOrWhiteSpace(underEditTodoItemTitle)) return;
 
         isSaving = true;
 
@@ -232,9 +246,9 @@ public partial class TodoPage
         {
             (await todoItemController.Update(todoItem, CancellationToken.None)).Patch(todoItem);
         }
-        catch (ConflictException)
+        catch (KnownException exp) when (exp is ConflictException or ResourceNotFoundException)
         {
-            await LoadTodoItems(showLoading: false); // It was changed in another tab or on another device.
+            await LoadTodoItems(showLoading: false); // It was changed or deleted in another tab or on another device.
             throw;
         }
 
@@ -247,9 +261,9 @@ public partial class TodoPage
     {
         try
         {
-            if (searchShortcut is not null)
+            foreach (var shortcut in searchShortcuts)
             {
-                await searchShortcut.DisposeAsync();
+                await shortcut.DisposeAsync();
             }
         }
         catch (JSDisconnectedException) { }

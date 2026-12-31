@@ -130,6 +130,18 @@
   <data name="NoTodos" xml:space="preserve">
     <value>अभी कोई कार्य नहीं</value>
   </data>
+  <data name="TodosCount" xml:space="preserve">
+    <value>{0} कार्य</value>
+  </data>
+  <data name="OneTodo" xml:space="preserve">
+    <value>1 कार्य</value>
+  </data>
+  <data name="NoActiveTodos" xml:space="preserve">
+    <value>करने के लिए कुछ नहीं बचा</value>
+  </data>
+  <data name="NoCompletedTodos" xml:space="preserve">
+    <value>अभी तक कुछ पूरा नहीं हुआ</value>
+  </data>
   <data name="TodoSearchPlaceholder" xml:space="preserve">
     <value>कार्य खोजें...</value>
   </data>

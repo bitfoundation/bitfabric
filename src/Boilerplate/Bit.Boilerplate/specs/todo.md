@@ -11,7 +11,7 @@ It is also the sample of working offline: the list and its photos live on the de
 
 - **Who**: users with `Todo_Manage_Self`, which the `members` group gives everyone who signs up (`users-and-groups.md`), in a privileged session (`sessions.md`). The menu shows the page only to them.
 - **Each user sees only their own items**, and a new item belongs to whoever created it.
-- **The page** adds an item with Enter or Add, checks it off, struck through, edits its title in place (Enter saves, Escape or Cancel leaves), and deletes it after confirmation. It filters All, Active and Completed, searches titles as the user types (Ctrl+F), sorts by title or date either way, and refreshes when pulled down. Each item shows when it last changed, in the user's time zone (`languages.md`).
+- **The page** adds an item with Enter or Add, checks it off, struck through, edits its title in place (Enter saves, Escape or Cancel leaves), and deletes it after confirmation. It filters All, Active and Completed, searches titles as the user types (Ctrl+F or Cmd+F), says how many items that leaves, sorts by title or date either way, and refreshes when pulled down. An item just added always shows: when the tab or the search would hide it, the page goes back to All without a search. A title keeps the digits it was typed in, in every language. Each item shows when it last changed, in the user's time zone (`languages.md`).
 <!--#if (offlineDb == true)-->
   - It is Todo (Offline), at `/offline-todo`.
 <!--#else-->
@@ -19,7 +19,7 @@ It is also the sample of working offline: the list and its photos live on the de
 <!--#endif-->
   - Acceptance: a title the server refuses doesn't stay on screen; the old one comes back.
 <!--#if (offlineDb != true)-->
-  - Acceptance: an item changed meanwhile in another tab or on another device isn't replaced by an older copy; the page shows the newer one and says so, and a title being typed stays in its field.
+  - Acceptance: an item changed meanwhile in another tab or on another device isn't replaced by an older copy; the page shows the newer one and says so, and a title being typed stays in its field. One deleted meanwhile leaves the list.
 <!--#endif-->
 - **The user's own data**: the export of personal data includes the items, and deleting the account deletes them (`profile-and-privacy.md`).
 <!--#if (offlineDb == true)-->

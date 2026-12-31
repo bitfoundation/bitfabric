@@ -16,7 +16,7 @@ public partial class CategoryDto
 
     [Display(Name = nameof(AppStrings.Color))]
     [MaxLength(16, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
-    public string? Color { get; set; } = "#FFFFFF";
+    public string? Color { get; set; } = "#FFCD56"; // The first of the form's preset colors.
 
     public int ProductsCount { get; set; }
 
