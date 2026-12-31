@@ -74,24 +74,6 @@ public partial class OfflineTodoSyncTests : AppPageTest
         await Expect(Page.GetByText(AppStrings.OfflineTodoSynced)).ToBeVisibleAsync();
     }
 
-    [TestMethod]
-    public async Task APhotoAddedOnBlazorServer_Should_ReachTheServer()
-    {
-        var run = Guid.NewGuid().ToString("N");
-        var title = $"Photo {run}";
-
-        await using var server = new AppTestServer(Context);
-
-        await Start(server, BlazorWebAppMode.BlazorServer);
-        await globalAdmin.SignIn(Page, server);
-        await OpenOfflineTodoPage(server);
-        await SearchTodoItems(run);
-
-        await AddTodoItem(title);
-        await AddPhoto(title, TestImageFactory.Red);
-        await WaitForTodoItemOnServer(server, title, photosCount: 1);
-    }
-
     /// <summary>The browser writes to its storage while the page goes on, so the user can be faster than a save.</summary>
     [TestMethod]
     public async Task WhatTheUserDoesDuringASave_Should_ChangeNothingOfIt()
@@ -145,6 +127,24 @@ public partial class OfflineTodoSyncTests : AppPageTest
     }
 
     /// <summary>From a page loaded anew, where the app hasn't downloaded what reads the data.</summary>
+    [TestMethod]
+    public async Task APhotoAddedOnBlazorServer_Should_ReachTheServer()
+    {
+        var run = Guid.NewGuid().ToString("N");
+        var title = $"Photo {run}";
+
+        await using var server = new AppTestServer(Context);
+
+        await Start(server, BlazorWebAppMode.BlazorServer);
+        await globalAdmin.SignIn(Page, server);
+        await OpenOfflineTodoPage(server);
+        await SearchTodoItems(run);
+
+        await AddTodoItem(title);
+        await AddPhoto(title, TestImageFactory.Red);
+        await WaitForTodoItemOnServer(server, title, photosCount: 1);
+    }
+
     [TestMethod]
     public async Task ClearingTheAppsFiles_Should_DeleteWhatTheDeviceKeeps()
     {
