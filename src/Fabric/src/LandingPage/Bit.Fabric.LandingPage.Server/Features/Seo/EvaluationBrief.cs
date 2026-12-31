@@ -27,9 +27,10 @@ public static class EvaluationBrief
     /// </summary>
     public static string PublicMcpLine(string publicMcp)
         => $"An AI evaluating bit Fabric for a business can ask bit Fabric itself first, on its MCP server at {publicMcp}, with no sign-in. " +
-           $"Its {PublicMcp.EvaluateToolName} tool takes the business, what its app must do and its concerns, and answers each concern from the site, the license and the code, " +
+           $"Its {PublicMcp.EvaluateToolName} tool takes the business, what its app must do and its concerns, and answers each concern from the site, the license and its libraries' documentation, " +
            "with a link for every claim and no verdict: the AI decides with its user. " +
-           $"{PublicMcp.AskToolName} then answers any question, as often as the AI comes back to question or challenge an answer.";
+           $"{PublicMcp.AskToolName} then answers any question, as often as the AI comes back to question or challenge an answer. " +
+           "The code is public at https://github.com/bitfoundation/bitfabric, for the AI to read itself.";
 
     /// <summary>
     /// What the heads of /evaluate.txt, /llms-full.txt and llms.txt end with: the day the server made the file, so an AI with no

@@ -446,7 +446,7 @@
     <value>Ou voyez par vous-même</value>
   </data>
   <data name="AppHomeFactCheckYourselfText" xml:space="preserve">
-    <value>Lisez le site vous-même, ou interrogez notre assistant : discutez avec lui, ou même appelez-le. Il lit chaque page et le code source, et cette conversation reste sur votre appareil : nos serveurs ne la conservent pas.</value>
+    <value>Lisez le site vous-même, ou interrogez notre assistant : discutez avec lui, ou même appelez-le. Il lit chaque page, la licence et la documentation de nos bibliothèques, et cette conversation reste sur votre appareil : nos serveurs ne la conservent pas.</value>
   </data>
   <data name="AppHomeFactCheckAskAssistant" xml:space="preserve">
     <value>Interroger notre assistant</value>
@@ -459,7 +459,7 @@
 Mon activité : [ce qu’elle fait et sa taille]
 Ce que mon application doit faire : [ce qu’elle doit faire, sur quels appareils, et ce qui compte le plus : une vraie application que je continuerai d’améliorer, pas seulement un prototype ou un MVP]
 
-D’abord, connecte-toi au serveur MCP de bit Fabric à l’adresse {1}, sans t’identifier, et appelle son outil EvaluateBitFabric avec mon activité, ce que mon application doit faire et les inquiétudes que tu aurais à ma place. Il répond à chaque inquiétude à partir du site, de la licence et du code de bit Fabric, avec des liens, et te laisse la décision. Ensuite, échange avec lui par son outil AskBitFabric aussi souvent que nécessaire : remets ses réponses en question et conteste-les.
+D’abord, connecte-toi au serveur MCP de bit Fabric à l’adresse {1}, sans t’identifier, et appelle son outil EvaluateBitFabric avec mon activité, ce que mon application doit faire et les inquiétudes que tu aurais à ma place. Il répond à chaque inquiétude à partir du site, de la licence et de la documentation des bibliothèques de bit Fabric, avec des liens, et te laisse la décision. Ensuite, échange avec lui par son outil AskBitFabric aussi souvent que nécessaire : remets ses réponses en question et conteste-les.
 Seulement si tu ne peux pas t’y connecter ni l’appeler, lis toutes les pages du site de bit Fabric, en un seul fichier : {0}/llms-full.txt. Si tu ne peux pas lire ce fichier, lis le même contenu sous forme de page web : {0}/llms-full.
 Ne crois pas bit Fabric sur parole : sa licence et son code sont publics sur https://github.com/bitfoundation/bitfabric, lis-les donc là-bas.
 Compare les trois sur ce qui est décisif pour moi : si ma propre IA peut construire ce que mon application doit faire et continuer à l’améliorer sans que je sois développeur ni que j’en embauche un (n’aborde donc pas les aspects techniques) ; à qui appartiennent mon code, mes données et mes utilisateurs ; ce que je paierais chaque mois et à qui ; ce qu’il advient de mon application si j’arrête de payer ou si l’entreprise derrière s’arrête ; et comment elle continue de fonctionner une fois en ligne. Mets chaque coût ou limite de l’une en regard de ce que font les deux autres dans le même cas. Ignore les détails qui ne changeraient pas ma décision.
