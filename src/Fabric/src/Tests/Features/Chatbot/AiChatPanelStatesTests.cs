@@ -1,3 +1,4 @@
+using Bit.Fabric.Tests.Features.Growth;
 using Microsoft.Extensions.AI;
 
 namespace Bit.Fabric.Tests.Features.Chatbot;
@@ -39,6 +40,32 @@ public class AiChatPanelStatesTests : AiChatPanelTestBase
         await SignOut();
 
         await WaitUntilErasedFromTheDevice();
+    }
+
+    /// <summary>Each press of a thumb counts once, by its side; taking it back counts nothing.</summary>
+    [TestMethod]
+    public async Task ARating_Should_BeCountedByItsSide()
+    {
+        using var metrics = new MetricRecorder("chatbot.rated_answers");
+
+        var chatClient = new TestChatClient();
+        await using var server = await StartServer(chatClient);
+        await (await TestUser.Create(server, TestContext.CancellationToken)).SignIn(Page, server);
+
+        var panel = await OpenChatPanel();
+        await SendChatMessage(panel, Question, chatClient);
+
+        var good = panel.GetByRole(AriaRole.Button, new() { Name = AppStrings.AiChatGoodAnswer });
+        var bad = panel.GetByRole(AriaRole.Button, new() { Name = AppStrings.AiChatBadAnswer });
+
+        await good.ClickAsync();
+        await Expect(good).ToHaveAttributeAsync("aria-pressed", "true");
+        await bad.ClickAsync();
+        await Expect(bad).ToHaveAttributeAsync("aria-pressed", "true");
+        await bad.ClickAsync();
+        await Expect(bad).ToHaveAttributeAsync("aria-pressed", "false");
+
+        Assert.AreSequenceEqual<object?>(["up", "down"], metrics.Of("chatbot.rated_answers").Select(tags => tags["chatbot.rating"]));
     }
 
     /// <summary>The next person at an open chat starts with an empty one, which the device keeps for them as it did before.</summary>

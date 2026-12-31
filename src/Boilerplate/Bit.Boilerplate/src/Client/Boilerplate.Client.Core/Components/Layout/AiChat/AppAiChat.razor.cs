@@ -1,4 +1,5 @@
 //+:cnd:noEmit
+using System.Diagnostics.Metrics;
 using System.Net;
 using System.Runtime.CompilerServices;
 using Boilerplate.Shared.Features.Chatbot;
@@ -35,6 +36,8 @@ public partial class AppAiChat : IAppAiChat
 
     /// <summary>The voice reads slowly at 1; browsers keep its pitch.</summary>
     private const double ReadAloudPlaybackRate = 1.25;
+
+    private static readonly Counter<long> ratedAnswers = Meter.Current.CreateCounter<long>("chatbot.rated_answers", "{answer}", "Answers rated by the people who read them, up or down.");
 
     [CascadingParameter] public UserDto? CurrentUser { get; set; }
 
@@ -421,10 +424,17 @@ public partial class AppAiChat : IAppAiChat
     private Task<bool> EnsureSignedInForSpeech()
         => EnsureSignedIn(Localizer[nameof(AppStrings.AiChatPanelSpeechSignInTitle)], Localizer[nameof(AppStrings.AiChatPanelSpeechSignInMessage)]);
 
-    /// <summary>Starter code: replace the log with your own store of the answers users rate, next to the chatbot's metrics.</summary>
+    /// <summary>
+    /// Counts the ratings, so the share of good answers can be followed. To learn what was wrong with one, store it on your
+    /// server together with its question.
+    /// </summary>
     private void RecordFeedback(BitAiMessageFeedback feedback)
     {
-        logger.LogInformation("The answer {MessageId} was rated {Feedback}.", feedback.Message.MessageId, feedback.Feedback);
+        // A thumb taken back.
+        if (feedback.Feedback is BitAiFeedbackKind.None)
+            return;
+
+        ratedAnswers.Add(1, new KeyValuePair<string, object?>("chatbot.rating", feedback.Feedback is BitAiFeedbackKind.Positive ? "up" : "down"));
     }
 
     /// <summary>The tools whose calls the panel draws as cards of its own, from what the call carries (the cards are in AppAiChat.razor).</summary>
