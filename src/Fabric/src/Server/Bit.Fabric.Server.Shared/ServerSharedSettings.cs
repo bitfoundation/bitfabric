@@ -90,6 +90,18 @@ public partial class ServerSharedSettings : SharedSettings
     [GeneratedRegex(@"^(http|https|app):\/\/(localhost|0\.0\.0\.0|0\.0\.0\.1|127\.0\.0\.1)(:\d+)?(\/.*)?$")]
 #endif
     public partial Regex TrustedOriginsRegex();
+
+    public override IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        var validationResults = base.Validate(validationContext).ToList();
+
+        foreach (var trustedOrigin in TrustedOrigins.Where(origin => string.IsNullOrWhiteSpace(origin) is false && origin.Contains("://") is false))
+        {
+            validationResults.Add(new ValidationResult($"TrustedOrigins has '{trustedOrigin}', which matches no origin without its scheme. Write https://{trustedOrigin}.", [nameof(TrustedOrigins)]));
+        }
+
+        return validationResults;
+    }
 }
 
 public class ResponseCachingOptions

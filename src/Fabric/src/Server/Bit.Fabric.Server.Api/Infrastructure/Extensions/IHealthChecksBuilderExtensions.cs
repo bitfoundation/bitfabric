@@ -17,7 +17,7 @@ public static class IHealthChecksBuilderExtensions
             builder.Services.TryAddSingleton<CachedHealthCheck.ResultsStore>();
 
             return builder.Add(new HealthCheckRegistration(name,
-                sp => new CachedHealthCheck(factory(sp), sp.GetRequiredService<CachedHealthCheck.ResultsStore>(), sp.GetRequiredService<TimeProvider>(), cacheDuration),
+                sp => new CachedHealthCheck(() => factory(sp), sp.GetRequiredService<CachedHealthCheck.ResultsStore>(), sp.GetRequiredService<TimeProvider>(), cacheDuration),
                 failureStatus: HealthStatus.Degraded,
                 tags: [category],
                 timeout: timeout));

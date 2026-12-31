@@ -32,9 +32,11 @@ public partial class ServerApiSettings : ServerSharedSettings
     public string? ServerApiUrl { get; set; }
 
     /// <summary>Usable as is: most clients identify themselves with a metadata document, which needs no configuration.</summary>
+    [ValidateObjectMembers]
     public OAuthOptions OAuth { get; set; } = new();
 
     //#if (signalR == true || database == "PostgreSQL" || database == "SqlServer")
+    [ValidateObjectMembers]
     public AIOptions? AI { get; set; }
     //#endif
 
@@ -97,6 +99,8 @@ public partial class ServerApiSettings : ServerSharedSettings
     public string TenantLogosDir { get; set; } = default!;
     //#endif
 
+    [Required]
+    [ValidateObjectMembers]
     public HangfireOptions? Hangfire { get; set; }
 
     public AspireDashboardOptions? AspireDashboard { get; set; }
@@ -132,29 +136,13 @@ public partial class ServerApiSettings : ServerSharedSettings
     {
         var validationResults = base.Validate(validationContext).ToList();
 
-        if (Identity is null)
-            throw new InvalidOperationException("Identity configuration is required.");
-
-        if (Email is null)
-            throw new InvalidOperationException("Email configuration is required.");
-
-        //#if (signalR == true)
-        if (AiChatImagesRetention <= TimeSpan.Zero)
+        //#if (notification == true)
+        // Apple's push service refuses a push without a subject, and one sender serves every platform.
+        if (string.IsNullOrWhiteSpace(AdsPushVapid?.PrivateKey) is false && (string.IsNullOrWhiteSpace(AdsPushVapid.PublicKey) || string.IsNullOrWhiteSpace(AdsPushVapid.Subject)))
         {
-            validationResults.Add(new ValidationResult($"{nameof(AiChatImagesRetention)} must be greater than zero.", [nameof(AiChatImagesRetention)]));
+            validationResults.Add(new ValidationResult("AdsPushVapid:PrivateKey is set, so AdsPushVapid:PublicKey and AdsPushVapid:Subject must be set too.", [nameof(AdsPushVapid)]));
         }
         //#endif
-
-        if (Identity.UnconfirmedUsersRetention <= TimeSpan.Zero)
-        {
-            validationResults.Add(new ValidationResult($"{nameof(AppIdentityOptions.UnconfirmedUsersRetention)} must be greater than zero.", [nameof(Identity)]));
-        }
-
-        // Zero would expire every job the moment it finishes, taking the dashboard's history with it.
-        if (Hangfire is null || Hangfire.JobExpiration <= TimeSpan.Zero)
-        {
-            validationResults.Add(new ValidationResult($"{nameof(HangfireOptions.JobExpiration)} must be greater than zero.", [nameof(Hangfire)]));
-        }
 
         if (AppEnvironment.IsDevelopment() is false)
         {
@@ -162,20 +150,20 @@ public partial class ServerApiSettings : ServerSharedSettings
             // every outgoing mail - confirmation codes and magic links included - in a public shared test mailbox.
             if (ConnectionStrings?.GetValueOrDefault("smtp")?.Contains("ethereal.email", StringComparison.OrdinalIgnoreCase) is true)
             {
-                throw new InvalidOperationException("The smtp connection string still points at the shared ethereal.email test mailbox. Please set it in the server's appsettings.json file.");
+                validationResults.Add(new ValidationResult("ConnectionStrings:smtp still points at the shared ethereal.email test mailbox. Set your own mail server.", [nameof(ConnectionStrings)]));
             }
 
             //#if (captcha == "reCaptcha")
             if (GoogleRecaptchaSecretKey is "6LdMKr4pAAAAANvngWNam_nlHzEDJ2t6SfV6L_DS")
             {
-                throw new InvalidOperationException("The GoogleRecaptchaSecretKey is not set. Please set it in the server's appsettings.json file.");
+                validationResults.Add(new ValidationResult("GoogleRecaptchaSecretKey is still the template's sample. Set your own.", [nameof(GoogleRecaptchaSecretKey)]));
             }
             //#endif
 
             //#if (notification == true)
             if (AdsPushVapid?.PrivateKey is "dMIR1ICj-lDWYZ-ZYCwXKyC2ShYayYYkEL-oOPnpq9c" || AdsPushVapid?.Subject is "mailto:you@example.com")
             {
-                throw new InvalidOperationException("The AdsPushVapid's PrivateKey and Subject are not set. Please set them in the server's appsettings.json file.");
+                validationResults.Add(new ValidationResult("AdsPushVapid:PrivateKey or AdsPushVapid:Subject is still the template's sample. Set your own.", [nameof(AdsPushVapid)]));
             }
             //#endif
         }
@@ -195,13 +183,16 @@ public partial class AppIdentityOptions : IdentityOptions
     /// <summary>
     /// BearerTokenExpiration used as JWT's expiration claim, access token's `expires in` and cookie's `max age`.
     /// </summary>
+    [Range(typeof(TimeSpan), "00:00:01", "3650.00:00:00")]
     public TimeSpan BearerTokenExpiration { get; set; }
+    [Range(typeof(TimeSpan), "00:00:01", "3650.00:00:00")]
     public TimeSpan RefreshTokenExpiration { get; set; }
 
     /// <summary>
     /// How long a session stays elevated once the user confirmed it's them (See <see cref="AuthPolicies.ELEVATED_ACCESS"/>).
     /// The code that confirms it lives for <see cref="BearerTokenExpiration"/>.
     /// </summary>
+    [Range(typeof(TimeSpan), "00:00:01", "3650.00:00:00")]
     public TimeSpan ElevatedAccessExpiration { get; set; }
 
     /// <summary>
@@ -287,6 +278,7 @@ public partial class PasswordSettingsMetadata
 //#if (signalR == true || database == "PostgreSQL" || database == "SqlServer")
 public partial class AIOptions
 {
+    [ValidateObjectMembers]
     public OpenAIOptions? OpenAI { get; set; }
     public HuggingFaceOptions? HuggingFace { get; set; }
 }
@@ -357,15 +349,18 @@ public partial class OAuthOptions
     /// How long a code stays exchangeable. It travels one redirect into a client already waiting for it, so this
     /// allows for a slow redirect chain, not for a user.
     /// </summary>
+    [Range(typeof(TimeSpan), "00:00:01", "3650.00:00:00")]
     public TimeSpan AuthorizationCodeLifetime { get; set; } = TimeSpan.FromMinutes(2);
 
     /// <summary>
     /// Separate from <c>Identity:RefreshTokenExpiration</c>: a credential held by somebody else's software need not
     /// last as long as this app's own sessions.
     /// </summary>
+    [Range(typeof(TimeSpan), "00:00:01", "3650.00:00:00")]
     public TimeSpan RefreshTokenExpiration { get; set; } = TimeSpan.FromDays(7);
 
     /// <summary>Clients declared by an operator rather than self-describing. Most deployments need none.</summary>
+    [ValidateEnumeratedItems]
     public OAuthClientOptions[] Clients { get; set; } = [];
 }
 
@@ -460,8 +455,10 @@ public class HangfireOptions
     /// <summary>
     /// How long a succeeded or deleted job is kept before Hangfire's expiration manager removes it, arguments and
     /// all - a mail job's are the recipient's address and the rendered body. A Failed job never expires, which is why
-    /// the mail and SMS runners delete on exhausted retries.
+    /// the mail and SMS runners delete on exhausted retries. Zero would expire every job the moment it finishes, taking
+    /// the dashboard's history with it.
     /// </summary>
+    [Range(typeof(TimeSpan), "00:00:01", "3650.00:00:00")]
     public TimeSpan JobExpiration { get; set; }
 }
 

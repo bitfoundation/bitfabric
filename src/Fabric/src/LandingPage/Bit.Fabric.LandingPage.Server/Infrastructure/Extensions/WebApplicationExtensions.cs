@@ -33,9 +33,9 @@ public static class WebApplicationExtensions
             foreach (var host in app.Services.GetRequiredService<LandingServerSettings>().TrustedOrigins.Select(LandingServerSettings.GetTrustedOriginHost))
                 options.AllowedHosts.Add(host);
             foreach (var proxy in section.GetSection("KnownProxies").Get<string[]>() ?? [])
-                options.KnownProxies.Add(IPAddress.Parse(proxy));
+                options.KnownProxies.Add(IPAddress.TryParse(proxy, out var address) ? address : throw new InvalidOperationException($"ForwardedHeaders:KnownProxies has '{proxy}', which isn't an ip address."));
             foreach (var network in section.GetSection("KnownIPNetworks").Get<string[]>() ?? [])
-                options.KnownIPNetworks.Add(System.Net.IPNetwork.Parse(network));
+                options.KnownIPNetworks.Add(System.Net.IPNetwork.TryParse(network, out var ipNetwork) ? ipNetwork : throw new InvalidOperationException($"ForwardedHeaders:KnownIPNetworks has '{network}', which isn't a network such as 172.16.0.0/12."));
 
             if (app.Environment.IsDevelopment() || options.AllowedHosts.Any())
             {

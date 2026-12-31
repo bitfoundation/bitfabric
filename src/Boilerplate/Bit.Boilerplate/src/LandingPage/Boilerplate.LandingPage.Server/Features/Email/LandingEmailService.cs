@@ -68,13 +68,18 @@ public static class LandingEmailServiceCollectionExtensions
             .Where(pair => pair.Length is 2)
             .ToDictionary(pair => pair[0], pair => pair[1], StringComparer.OrdinalIgnoreCase);
 
-        var endpoint = new Uri(values.GetValueOrDefault("Endpoint", "smtp://localhost:25"));
+        if (Uri.TryCreate(values.GetValueOrDefault("Endpoint"), UriKind.Absolute, out var endpoint) is false || endpoint.Host is "")
+            throw new InvalidOperationException("ConnectionStrings:smtp has no Endpoint that is an address such as smtp://mail.example.com:587.");
+
         var port = endpoint.Port is -1 ? 25 : endpoint.Port;
         var userName = values.GetValueOrDefault("UserName");
         var password = values.GetValueOrDefault("Password");
 
         if (port is 465)
             throw new InvalidOperationException("ConnectionStrings:smtp names port 465, whose encryption .NET's SmtpClient doesn't speak. Use the provider's port 587.");
+
+        if (string.IsNullOrEmpty(userName) != string.IsNullOrEmpty(password))
+            throw new InvalidOperationException("ConnectionStrings:smtp has only one of UserName and Password. Set both, or neither for a server that needs no sign-in.");
 
         var enableSsl = values.GetValueOrDefault("EnableSsl", port is 587 ? "true" : "false").Equals("false", StringComparison.OrdinalIgnoreCase) is false;
 

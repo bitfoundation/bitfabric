@@ -7,8 +7,9 @@ namespace Boilerplate.Server.Api.Infrastructure.HealthChecks;
 /// <summary>
 /// Reuses a healthy result for <c>cacheDuration</c>, so probes don't each become a paid call. A failure is never
 /// reused, so a recovery shows up on the next probe. Registered through <c>AddCachedCheck</c>.
+/// <paramref name="createHealthCheck"/> is called within the run, so a check that can't be created fails alone.
 /// </summary>
-public class CachedHealthCheck(IHealthCheck healthCheck, CachedHealthCheck.ResultsStore store, TimeProvider timeProvider, TimeSpan cacheDuration) : IHealthCheck
+public class CachedHealthCheck(Func<IHealthCheck> createHealthCheck, CachedHealthCheck.ResultsStore store, TimeProvider timeProvider, TimeSpan cacheDuration) : IHealthCheck
 {
     public async Task<HealthCheckResult> CheckHealthAsync(HealthCheckContext context, CancellationToken cancellationToken = default)
     {
@@ -34,7 +35,7 @@ public class CachedHealthCheck(IHealthCheck healthCheck, CachedHealthCheck.Resul
         var name = context.Registration.Name;
 
         var startedAt = timeProvider.GetTimestamp();
-        var result = await healthCheck.CheckHealthAsync(context, cancellationToken);
+        var result = await createHealthCheck().CheckHealthAsync(context, cancellationToken);
         var checkedAt = timeProvider.GetUtcNow();
 
         // Tells how old a reused result is and how long its run took, as the report's own duration would be the cache

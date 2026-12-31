@@ -35,6 +35,7 @@ public partial class ServerWebSettings : ClientWebSettings
     /// What <c>/llms.txt</c> (https://llmstxt.org) tells AI agents about the app. The pages it lists are the ones
     /// <c>sitemap.xml</c> lists, with the descriptions their <see cref="PageUrls"/> constants carry.
     /// </summary>
+    [ValidateObjectMembers]
     public LlmsTxtOptions LlmsTxt { get; set; } = new();
 
     /// <summary>

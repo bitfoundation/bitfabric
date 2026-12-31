@@ -7,7 +7,7 @@ using Microsoft.Extensions.Options;
 
 namespace Boilerplate.LandingPage.Server;
 
-public partial class LandingServerSettings
+public partial class LandingServerSettings : IValidatableObject
 {
     public WebAppRenderOptions WebAppRender { get; set; } = new();
 
@@ -62,6 +62,14 @@ public partial class LandingServerSettings
     [GeneratedRegex(@"^(http|https|app):\/\/(localhost|0\.0\.0\.0|0\.0\.0\.1|127\.0\.0\.1)(:\d+)?(\/.*)?$")]
 #endif
     public partial Regex TrustedOriginsRegex();
+
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        foreach (var trustedOrigin in TrustedOrigins.Where(origin => string.IsNullOrWhiteSpace(origin) is false && origin.Contains("://") is false))
+        {
+            yield return new ValidationResult($"TrustedOrigins has '{trustedOrigin}', which matches no origin without its scheme. Write https://{trustedOrigin}.", [nameof(TrustedOrigins)]);
+        }
+    }
 }
 
 [OptionsValidator]

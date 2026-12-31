@@ -467,6 +467,12 @@ jobs:
               echo "::error::Delete the $kind $name: the version stays in src/Directory.Build.props and SupportedAppVersions in Server.Api's appsettings files, where bit api check reads them."
               exit 1
             fi
+            #if (captcha == "reCaptcha")
+            if [[ "${name^^}" == *__GOOGLERECAPTCHASITEKEY ]]; then
+              echo "::error::Delete the $kind $name: the site key is built into the apps, so it stays in GoogleRecaptchaSiteKey of Client.Core's appsettings.json."
+              exit 1
+            fi
+            #endif
             prefix="${name%%__*}"
             file=""
             if [[ -n "$prefix" && -n "${name#*__}" ]]; then

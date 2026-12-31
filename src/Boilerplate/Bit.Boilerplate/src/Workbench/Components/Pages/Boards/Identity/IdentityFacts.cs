@@ -384,14 +384,12 @@ public static class IdentityFacts
     // ---- Keycloak
 
     public static readonly GuideExcerpt KeycloakRevalidation = new(ClaimsPrincipalFactoryFile, """
-        var keycloakBaseUrl = configuration["KEYCLOAK_HTTP"]
-            ?? configuration["Authentication:Keycloak:KeycloakUrl"];
-        if (string.IsNullOrWhiteSpace(keycloakBaseUrl))
+        if (string.IsNullOrWhiteSpace(configuration["Authentication:Keycloak:KeycloakUrl"]))
             return; // Keycloak is not configured for this deployment.
 
         var keycloakRefreshToken = await UserManager.GetAuthenticationTokenAsync(user, "Keycloak", "refresh_token");
         if (string.IsNullOrWhiteSpace(keycloakRefreshToken)) return;
-        """, [1, 6]);
+        """, [1, 4]);
 
     // ---- OAuth
 

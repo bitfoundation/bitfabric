@@ -151,7 +151,7 @@ public class EachHealthCheckJudgesItsServiceTests
         // never reused, so a recovery shows on the next probe.
         var timeProvider = new ManualTimeProvider();
         var innerCheck = new CountingHealthCheck();
-        var cachedCheck = new CachedHealthCheck(innerCheck, new(), timeProvider, cacheDuration: TimeSpan.FromMinutes(5));
+        var cachedCheck = new CachedHealthCheck(() => innerCheck, new(), timeProvider, cacheDuration: TimeSpan.FromMinutes(5));
 
         await Check(cachedCheck);
         timeProvider.Now += TimeSpan.FromMinutes(4);

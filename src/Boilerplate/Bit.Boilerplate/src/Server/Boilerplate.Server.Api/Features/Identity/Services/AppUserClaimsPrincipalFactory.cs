@@ -80,14 +80,13 @@ public partial class AppUserClaimsPrincipalFactory(UserClaimsService userClaimsS
     /// </summary>
     private async Task RetrieveKeycloakClaims(User user, ClaimsIdentity aspnetCoreIdentityClaims)
     {
-        var keycloakBaseUrl = configuration["KEYCLOAK_HTTP"] ?? configuration["Authentication:Keycloak:KeycloakUrl"];
-        if (string.IsNullOrWhiteSpace(keycloakBaseUrl))
+        if (string.IsNullOrWhiteSpace(configuration["Authentication:Keycloak:KeycloakUrl"]))
             return; // Keycloak is not configured for this deployment.
 
         var keycloakRefreshToken = await UserManager.GetAuthenticationTokenAsync(user, "Keycloak", "refresh_token");
         if (string.IsNullOrWhiteSpace(keycloakRefreshToken)) return;
 
-        var realm = configuration["Authentication:Keycloak:Realm"] ?? throw new InvalidOperationException("Authentication:Keycloak:Realm configuration is required");
+        var realm = configuration["Authentication:Keycloak:Realm"]!;
         string? keycloakAccessToken = await GetKeycloakAccessToken(user, keycloakRefreshToken, realm);
         var handler = new JwtSecurityTokenHandler();
         var parsedKeycloakAccessToken = handler.ReadJwtToken(keycloakAccessToken);

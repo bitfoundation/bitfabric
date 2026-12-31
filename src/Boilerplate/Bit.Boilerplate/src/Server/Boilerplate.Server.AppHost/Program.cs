@@ -112,7 +112,7 @@ serverApiProject.WithReference(s3Storage);
 //#endif
 if (keycloak is not null)
 {
-    serverApiProject.WithReference(keycloak);
+    serverApiProject.WithEnvironment("Authentication__Keycloak__KeycloakUrl", keycloak.GetEndpoint("http"));
 }
 //#if (signalR == true || database == "PostgreSQL" || database == "SqlServer")
 if (embedding is not null)
@@ -144,7 +144,7 @@ serverWebProject.WithReference(s3Storage);
 //#endif
 if (keycloak is not null)
 {
-    serverWebProject.WithReference(keycloak);
+    serverWebProject.WithEnvironment("Authentication__Keycloak__KeycloakUrl", keycloak.GetEndpoint("http"));
 }
 //#if (signalR == true || database == "PostgreSQL" || database == "SqlServer")
 if (embedding is not null)

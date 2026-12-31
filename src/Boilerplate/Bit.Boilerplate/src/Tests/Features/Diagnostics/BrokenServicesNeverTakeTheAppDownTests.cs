@@ -69,7 +69,6 @@ public class BrokenServicesNeverTakeTheAppDownTests
                 // A real-looking mail server, as emailDelivery stays out where mail is caught, on a port nothing listens on.
                 configuration["ConnectionStrings:smtp"] = $"Endpoint=smtp://127.0.0.1:{ClosedPort()}";
                 configuration["HealthChecks:Websites"] = "https://site.invalid";
-                configuration["KEYCLOAK_HTTP"] = "http://keycloak.invalid/";
                 configuration["Authentication:Keycloak:KeycloakUrl"] = "http://keycloak.invalid/";
                 configuration["Authentication:Keycloak:Realm"] = "dev";
                 configuration["Authentication:AzureAD:TenantId"] = "00000000-0000-0000-0000-000000000000";

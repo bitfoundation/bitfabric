@@ -132,9 +132,9 @@ public static class WebApplicationExtensions
             // IPAddress/IPNetwork don't bind from config, so DynamicBind drops KnownProxies/KnownIPNetworks values;
             // parse them here. Loopback (::1, 127.0.0.0/8) is trusted by default, so a localhost proxy needs none.
             foreach (var proxy in forwardedHeadersConfig.GetSection("KnownProxies").Get<string[]>() ?? [])
-                forwardedHeadersOptions.KnownProxies.Add(IPAddress.Parse(proxy));
+                forwardedHeadersOptions.KnownProxies.Add(IPAddress.TryParse(proxy, out var address) ? address : throw new InvalidOperationException($"ForwardedHeaders:KnownProxies has '{proxy}', which isn't an ip address."));
             foreach (var network in forwardedHeadersConfig.GetSection("KnownIPNetworks").Get<string[]>() ?? [])
-                forwardedHeadersOptions.KnownIPNetworks.Add(IPNetwork.Parse(network));
+                forwardedHeadersOptions.KnownIPNetworks.Add(IPNetwork.TryParse(network, out var ipNetwork) ? ipNetwork : throw new InvalidOperationException($"ForwardedHeaders:KnownIPNetworks has '{network}', which isn't a network such as 172.16.0.0/12."));
 
             if (app.Environment.IsDevelopment() || forwardedHeadersOptions.AllowedHosts.Any())
             {
