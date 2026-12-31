@@ -205,7 +205,7 @@ public static class BlazorModesFacts
 
     public static readonly GuideExcerpt CommonScripts = new(WebIndexFile, """
         <script src="_framework/blazor.webassembly.js" autostart="false"></script>
-        <script src="_content/Bit.Bswup/bit-bswup.js" blazorScript="_framework/blazor.webassembly.js" updateInterval="60" updateOnVisibility="true"></script>
+        <script src="_content/Bit.Bswup/bit-bswup.js" blazorScript="_framework/blazor.webassembly.js" updateInterval="3600" updateOnVisibility="true"></script>
         <script src="_content/Bit.Bswup/bit-bswup.progress.js"></script>
         <script src="_content/Bit.Butil/bit-butil.js"></script>
         <script src="_content/Bit.BlazorUI/scripts/bit.blazorui.js"></script>
@@ -296,7 +296,7 @@ public static class BlazorModesFacts
         {
             <Script Src="_framework/bit.blazor.web.es2019.js" autostart="false"></Script>
             // ...
-            <Script Src="_content/Bit.Bswup/bit-bswup.js" sw="@serviceWorkerUrl" blazorScript="_framework/bit.blazor.web.es2019.js" updateInterval="60" updateOnVisibility="true"></Script>
+            <Script Src="_content/Bit.Bswup/bit-bswup.js" sw="@serviceWorkerUrl" blazorScript="_framework/bit.blazor.web.es2019.js" updateInterval="3600" updateOnVisibility="true"></Script>
             // ...
         }
         """, [1, 5]);
