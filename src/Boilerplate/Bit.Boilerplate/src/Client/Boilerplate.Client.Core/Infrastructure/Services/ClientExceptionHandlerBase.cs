@@ -98,6 +98,18 @@ public abstract partial class ClientExceptionHandlerBase : SharedExceptionHandle
         }
     }
 
+    /// <summary>
+    /// For what the app does by itself. Nobody pressed anything, so there is no box to close, and a lost connection shows
+    /// on the user's picture alone.
+    /// </summary>
+    public void HandleInBackground(Exception exception,
+        [CallerLineNumber] int lineNumber = 0,
+        [CallerMemberName] string memberName = "",
+        [CallerFilePath] string filePath = "")
+    {
+        Handle(exception, exception is TransientException ? ExceptionDisplayKind.None : ExceptionDisplayKind.NonInterrupting, null, lineNumber, memberName, filePath);
+    }
+
     private ExceptionDisplayKind GetDisplayKind(Exception exception)
     {
         if (exception is TransientException)
