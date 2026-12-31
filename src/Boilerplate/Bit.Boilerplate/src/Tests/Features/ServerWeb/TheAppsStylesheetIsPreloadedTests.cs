@@ -26,6 +26,6 @@ public partial class TheAppsStylesheetIsPreloadedTests
     [GeneratedRegex("""@import ['"]([^'"]+)['"]""")]
     private static partial Regex ImportRegex();
 
-    [GeneratedRegex("""<link rel="preload" as="style" href="([^"]+)" />""")]
+    [GeneratedRegex("""<link rel="preload" as="style" href="([^"]+)[^>]*>""")]
     private static partial Regex PreloadRegex();
 }
