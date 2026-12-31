@@ -132,7 +132,7 @@ public static class ServiceRegistrationFacts
             });
 
             // ... the HttpClient's handlers, and:
-            services.AddTypedHttpClients(); // See src/Shared/Features/Readme.md
+            services.AddTypedHttpClients(); // See Boilerplate.Shared/Features/Readme.md
 
             return services;
         }

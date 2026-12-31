@@ -113,7 +113,7 @@ public static partial class IClientCoreServiceCollectionExtensions
             });
 
 
-            services.AddTypedHttpClients(); // See src/Shared/Features/Readme.md
+            services.AddTypedHttpClients(); // See Bit.Fabric.Shared/Features/Readme.md
 
             services.AddScoped<IRetryPolicy, SignalRInfiniteRetryPolicy>();
             services.AddSessioned<AppHubConnection>();
