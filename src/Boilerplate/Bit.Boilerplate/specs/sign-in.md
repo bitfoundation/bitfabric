@@ -49,7 +49,7 @@ How people get an account and into it on every platform the app runs on: a passw
 <!--#if (framework == 'net10.0')-->
   - On .NET 10 the Android, iOS and macOS app offers no passkey: MAUI's `Passkeys` come with .NET 11.
 <!--#endif-->
-- **Two-factor authentication** with an authenticator app, in the Tfa section of Settings. Its key and QR code show only after elevated access; a code from the app turns it on and gives 10 recovery codes, shown once. Turning it off, resetting the key (which turns it off until the app is set up again) and new recovery codes take elevated access too; turning it on or off and resetting the key sign every device out (`sessions.md`). With it on, every way in asks for a code from the app, an unused recovery code, or a code sent on request to the email or phone, never through the channel the first step used.
+- **Two-factor authentication** with an authenticator app, in the Tfa section of Settings. Its key and QR code show only after elevated access; a code from the app turns it on and gives 10 recovery codes, shown once. Turning it off, resetting the key (which turns it off until the app is set up again) and new recovery codes take elevated access too; turning it on or off and resetting the key sign every device out (`sessions.md`). With it on, every way in asks for a code from the app, an unused recovery code, or a code sent on request to the email or phone, never through the channel the first step used. The authenticator app lists the account under the app's name, the one its emails carry.
 <!--#if (signalR == true || notification == true)-->
   - The code sent on request also reaches the user's trusted devices (`sessions.md`).
 <!--#endif-->

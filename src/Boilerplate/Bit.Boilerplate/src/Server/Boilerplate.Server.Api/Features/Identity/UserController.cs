@@ -25,6 +25,7 @@ public partial class UserController : AppControllerBase, IUserController
     [AutoInject] private SignInManager<User> signInManager = default!;
     [AutoInject] private IUserEmailStore<User> userEmailStore = default!;
     [AutoInject] private UserErasureService userErasureService = default!;
+    [AutoInject] private IStringLocalizer<ApiStrings> emailLocalizer = default!;
 
     //#if (notification == true)
     [AutoInject] private PushNotificationService pushNotificationService = default!;
@@ -818,9 +819,9 @@ public partial class UserController : AppControllerBase, IUserController
     private string GenerateQrCodeUri(string user, string unformattedKey)
     {
         return string.Format(CultureInfo.InvariantCulture,
-        AUTHENTICATOR_URI_FORMAT,
-        urlEncoder.Encode("bit platform Boilerplate"),
-                             urlEncoder.Encode(user),
-                             unformattedKey);
+            AUTHENTICATOR_URI_FORMAT,
+            urlEncoder.Encode(emailLocalizer[nameof(ApiStrings.AppName)]),
+            urlEncoder.Encode(user),
+            unformattedKey);
     }
 }
