@@ -1,6 +1,6 @@
 // Material 3 color roles, one scheme per accent the accent switcher offers (BitAccentColorSwitcher.DefaultAccents), keyed
 // by the accent's bit-accent token. Each scheme is Material Color Utilities 0.4.0's tonal spot (spec 2021, standard
-// contrast) from that accent as the seed; success, warning, info and severe are custom colors harmonized toward the seed
+// contrast) from that accent as the seed, which material-scheme.mjs prints for any color; success, warning, info and severe are custom colors harmonized toward the seed
 // (#228422, #EDAE12, #6B737C, #CE4207 at tones 40/100/90/30 light, 80/20/30/90 dark). Each value is (light, dark).
 
 // The seed of a new project: the scheme painted while no other accent is picked.

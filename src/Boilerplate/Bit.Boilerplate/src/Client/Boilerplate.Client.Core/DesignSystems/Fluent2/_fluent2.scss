@@ -25,3 +25,22 @@
 :root:where([data-design-system="fluent2"])[bit-theme="fluent2-dark"] body {
     @include fluent2-component-variables(2);
 }
+
+// The shades of a picked accent that Fluent's own brand colors take, which bit's palette doesn't name. A browser without
+// color-mix() keeps Fluent's blue there.
+@supports (color: color-mix(in srgb, red, red)) {
+    :root:where([data-design-system="fluent2"])[bit-accent] body {
+        --colorBrandBackground: var(--bit-clr-pri);
+        --colorBrandBackground2: color-mix(in srgb, var(--bit-clr-pri) 10%, transparent);
+        --colorBrandBackgroundInvertedSelected: color-mix(in srgb, var(--bit-clr-pri) 20%, #FFFFFF);
+        --colorBrandForeground1: color-mix(in srgb, var(--bit-clr-pri) 55%, var(--bit-clr-fg-pri));
+        --colorBrandStroke2Contrast: color-mix(in srgb, var(--bit-clr-pri) 30%, var(--bit-clr-bg-pri));
+    }
+
+    // Fluent's fills in dark take a white label, which reads 4.5:1 on these shades of every accent the switcher offers.
+    :root:where([data-design-system="fluent2"])[bit-accent][bit-theme="fluent2-dark"] body {
+        --colorBrandBackground: color-mix(in srgb, var(--bit-clr-pri-dark) 80%, #000000);
+        --colorBrandBackgroundHover: color-mix(in srgb, var(--bit-clr-pri-dark) 87%, #000000);
+        --colorBrandBackgroundPressed: color-mix(in srgb, var(--bit-clr-pri-dark) 60%, #000000);
+    }
+}

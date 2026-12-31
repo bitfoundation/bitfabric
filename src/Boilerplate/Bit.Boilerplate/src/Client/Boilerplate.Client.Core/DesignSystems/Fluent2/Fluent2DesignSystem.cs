@@ -23,6 +23,8 @@ public static class Fluent2DesignSystem
         ["--bit-clr-pri-dark-hover"] = UnderWhite(theme.Color.Primary.DarkHover!),
         ["--bit-clr-pri-dark-active"] = UnderWhite(theme.Color.Primary.DarkActive!),
         ["--colorBrandBackground"] = isDark ? "var(--bit-clr-pri-dark)" : "var(--bit-clr-pri)",
+        ["--colorBrandBackgroundHover"] = isDark ? "var(--bit-clr-pri-dark-hover)" : "var(--bit-clr-pri-hover)",
+        ["--colorBrandBackgroundPressed"] = isDark ? "var(--bit-clr-pri-dark-active)" : "var(--bit-clr-pri-active)",
         ["--colorBrandBackground2"] = "color-mix(in srgb, var(--bit-clr-pri) 10%, transparent)",
         ["--colorBrandBackgroundInvertedSelected"] = "color-mix(in srgb, var(--bit-clr-pri) 20%, #FFFFFF)",
         ["--colorBrandForeground1"] = "color-mix(in srgb, var(--bit-clr-pri) 55%, var(--bit-clr-fg-pri))",
