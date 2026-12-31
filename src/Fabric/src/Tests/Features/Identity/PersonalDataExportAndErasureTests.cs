@@ -25,7 +25,12 @@ public class PersonalDataExportAndErasureTests
         var cancellationToken = TestContext.CancellationToken;
 
         await using var server = new AppTestServer();
-        await server.Build().Start(cancellationToken);
+        await server.Build(configureTestConfiguration: configuration =>
+        {
+            configuration["Identity:UnconfirmedUsersRetention"] = "5.00:00:00";
+            configuration["Identity:RefreshTokenExpiration"] = "30.00:00:00";
+            configuration["OAuth:RefreshTokenExpiration"] = "3.00:00:00";
+        }).Start(cancellationToken);
 
         await using var client = server.CreateAppClient();
         var (email, userId) = await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
@@ -115,6 +120,10 @@ public class PersonalDataExportAndErasureTests
             Assert.IsNotNull(section["recipients"]?.AsArray(), $"'{key}' doesn't say who else receives it.");
             Assert.IsNotNull(section["erasurePath"], $"'{key}' doesn't say how a deletion reaches it.");
         }
+
+        // The periods the retention jobs follow, whatever they are set to.
+        Assert.Contains(" 120 hours ", sections["account"]!["retention"]!.GetValue<string>());
+        Assert.StartsWith("30 days after a session was last renewed - 3 for ", sections["sessions"]!["retention"]!.GetValue<string>());
 
         Assert.AreEqual(email, sections["account"]!["data"]!["email"]!.GetValue<string>(), ignoreCase: true);
 
