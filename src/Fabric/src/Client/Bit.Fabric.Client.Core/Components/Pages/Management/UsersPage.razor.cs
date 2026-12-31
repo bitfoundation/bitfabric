@@ -7,6 +7,10 @@ public partial class UsersPage
 
     [CascadingParameter] public TenantDto? CurrentTenant { get; set; }
 
+    /// <summary>The open user, so a link, a reload and Back find them. Read as text, so a broken id opens the list instead of failing.</summary>
+    [SupplyParameterFromQuery(Name = "id")] private string? IdInUrl { get; set; }
+
+    private string? openedIdInUrl;
     private UserDto? selectedUser;
     private int? onlineUsersCount;
     private bool isIdCopied;
@@ -69,6 +73,34 @@ public partial class UsersPage
             ;
 
         await Task.WhenAll(LoadOnlineUsersCount(), LoadQuotaDefaults());
+    }
+
+    protected override async Task OnParamsSetAsync()
+    {
+        await base.OnParamsSetAsync();
+
+        if (InPrerenderSession || IdInUrl == openedIdInUrl) return;
+
+        var idInUrl = openedIdInUrl = IdInUrl;
+
+        if (Guid.TryParse(IdInUrl, out var id) is false)
+        {
+            await SelectUser(null);
+        }
+        else if (id != selectedUser?.Id && await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken))
+        {
+            var query = new ODataQuery { Filter = $"{nameof(UserDto.Id)} eq {id}", Top = 1 };
+            var user = (await userManagementController.WithQuery(query.ToString()).GetUsers(CurrentCancellationToken)).Items.FirstOrDefault();
+
+            if (IdInUrl != idInUrl) return; // Another one was opened meanwhile.
+
+            if (user is null)
+            {
+                SnackBarService.Error(Localizer[nameof(AppStrings.UserNotFound)]);
+            }
+
+            await SelectUser(user);
+        }
     }
 
     private string UsersCountText
@@ -171,9 +203,17 @@ public partial class UsersPage
         // A row selects on focus, so getting the focus back would ask again.
         if (user is not null && await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken, restoreFocus: false) is false) return;
 
+        // Only opening one from the list is a step for Back to undo, not going from one to the next.
+        var isStep = user is not null && selectedUser is null;
+
         selectedUser = user;
         isIdCopied = false;
         sessionSearchText = null;
+
+        if (user?.Id.ToString() != IdInUrl)
+        {
+            NavigationManager.NavigateTo(NavigationManager.GetUriWithQueryParameter("id", user?.Id), replace: isStep is false);
+        }
 
         await Task.WhenAll(LoadSessions(user), LoadClaims(user));
     }

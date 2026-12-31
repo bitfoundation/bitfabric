@@ -1304,8 +1304,14 @@
   <data name="AuditActionLeft" xml:space="preserve">
     <value>Left</value>
   </data>
+  <data name="AuditActionNotificationSent" xml:space="preserve">
+    <value>Sent a notification</value>
+  </data>
   <data name="AuditActionPersonalDataExported" xml:space="preserve">
     <value>Exported personal data</value>
+  </data>
+  <data name="AuditVerbNotificationSent" xml:space="preserve">
+    <value>Sent a notification to</value>
   </data>
   <data name="AuditVerbFeatureGranted" xml:space="preserve">
     <value>Granted a feature to</value>

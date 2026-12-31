@@ -1310,8 +1310,14 @@
   <data name="AuditActionLeft" xml:space="preserve">
     <value>بیرون رفت</value>
   </data>
+  <data name="AuditActionNotificationSent" xml:space="preserve">
+    <value>اعلان فرستاد</value>
+  </data>
   <data name="AuditActionPersonalDataExported" xml:space="preserve">
     <value>از داده‌های شخصی خروجی گرفت</value>
+  </data>
+  <data name="AuditVerbNotificationSent" xml:space="preserve">
+    <value>اعلان فرستاد به</value>
   </data>
   <data name="AuditVerbFeatureGranted" xml:space="preserve">
     <value>یک قابلیت داد به</value>

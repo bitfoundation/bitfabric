@@ -1,9 +1,11 @@
 namespace Boilerplate.Shared.Features.Identity.Dtos;
 
-/// <summary>What a user holds on the Users page's Features and Quota tabs.</summary>
+/// <summary>What a user holds on the Users page: their user groups, features and quotas.</summary>
 [DtoResourceType(typeof(AppStrings))]
 public partial class UserClaimsDto
 {
+    public List<RoleDto> Groups { get; set; } = [];
+
     /// <summary>The user's own features and quotas.</summary>
     public List<ClaimDto> Claims { get; set; } = [];
 

@@ -1310,8 +1310,14 @@
   <data name="AuditActionLeft" xml:space="preserve">
     <value>Vertrokken</value>
   </data>
+  <data name="AuditActionNotificationSent" xml:space="preserve">
+    <value>Melding verzonden</value>
+  </data>
   <data name="AuditActionPersonalDataExported" xml:space="preserve">
     <value>Persoonsgegevens geëxporteerd</value>
+  </data>
+  <data name="AuditVerbNotificationSent" xml:space="preserve">
+    <value>Melding verzonden naar</value>
   </data>
   <data name="AuditVerbFeatureGranted" xml:space="preserve">
     <value>Functie toegekend aan</value>

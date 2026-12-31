@@ -35,6 +35,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         AuditAction.MemberRemoved => localizer[nameof(AppStrings.AuditActionMemberRemoved)],
         AuditAction.Invited => localizer[nameof(AppStrings.AuditActionInvited)],
         AuditAction.InvitationTakenBack => localizer[nameof(AppStrings.AuditActionInvitationTakenBack)],
+        AuditAction.NotificationSent => localizer[nameof(AppStrings.AuditActionNotificationSent)],
         AuditAction.PersonalDataExported => localizer[nameof(AppStrings.AuditActionPersonalDataExported)],
         AuditAction.Disabled => localizer[nameof(AppStrings.AuditActionDisabled)],
         AuditAction.Enabled => localizer[nameof(AppStrings.AuditActionEnabled)],
@@ -55,6 +56,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         AuditAction.MemberRemoved => localizer[nameof(AppStrings.AuditVerbMemberRemoved)],
         AuditAction.Invited => localizer[nameof(AppStrings.AuditVerbInvited)],
         AuditAction.InvitationTakenBack => localizer[nameof(AppStrings.AuditVerbInvitationTakenBack)],
+        AuditAction.NotificationSent => localizer[nameof(AppStrings.AuditVerbNotificationSent)],
         _ => ActionLabel(entry)
     };
 
@@ -144,6 +146,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         AuditAction.MemberRemoved => BitIconName.UserRemove,
         AuditAction.Invited => BitIconName.Mail,
         AuditAction.InvitationTakenBack => BitIconName.Undo,
+        AuditAction.NotificationSent => BitIconName.Send,
         AuditAction.PersonalDataExported => BitIconName.Download,
         AuditAction.Disabled => BitIconName.BlockContact,
         AuditAction.Enabled => BitIconName.Accept,
@@ -239,8 +242,8 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
 
         return entry.ItemType switch
         {
-            AuditItemType.User => PageUrls.Users,
-            AuditItemType.UserGroup => PageUrls.Roles,
+            AuditItemType.User => $"{PageUrls.Users}?id={entry.ItemId}",
+            AuditItemType.UserGroup => $"{PageUrls.Roles}?id={entry.ItemId}",
             AuditItemType.Setting => PageUrls.AppSettings,
             AuditItemType.BackgroundJob => PageUrls.BackgroundJobs,
             AuditItemType.Tenant => PageUrls.ManageMyTenants,
@@ -265,6 +268,8 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         "Rows" => localizer[nameof(AppStrings.AuditFieldRows)],
         "Feature" => localizer[nameof(AppStrings.AuditFieldFeature)],
         "Member" or "User" => localizer[nameof(AppStrings.AuditFieldMember)],
+        "Message" => localizer[nameof(AppStrings.RoleNotificationLabel)],
+        "PageUrl" => localizer[nameof(AppStrings.RoleNotificationPageUrlLabel)],
         "Session" => localizer[nameof(AppStrings.AuditFieldSession)],
         "Method" => localizer[nameof(AppStrings.AuditFieldMethod)],
         "SecondFactor" => localizer[nameof(AppStrings.AuditFieldSecondFactor)],

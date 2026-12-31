@@ -24,6 +24,10 @@ public enum AuditAction
     Invited,
     InvitationTakenBack,
     //#endif
+    //#if (notification == true || signalR == true)
+    /// <summary>Sent a notification to a user group's members.</summary>
+    NotificationSent,
+    //#endif
     PersonalDataExported,
     Disabled,
     Enabled,

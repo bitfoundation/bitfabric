@@ -352,6 +352,10 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
         if (dto.PageUrl is not null && Uri.IsAppRelativeUrl(dto.PageUrl) is false)
             throw new BadRequestException(Localizer[nameof(AppStrings.InvalidPageUrl)]);
 
+        DbContext.Audit(AuditAction.NotificationSent, AuditItemType.UserGroup, role.Id.ToString(), role.Name,
+            changes: [new("Message", null, dto.Message), .. dto.PageUrl is null ? Array.Empty<AuditChangeDto>() : [new("PageUrl", null, dto.PageUrl)]]);
+        await DbContext.SaveChangesAsync(cancellationToken);
+
         var signalRConnectionIds = await DbContext.UserSessions.Where(us => us.NotificationStatus == UserSessionNotificationStatus.Allowed &&
                                                                             us.SignalRConnectionId != null &&
                                                                             us.User!.Roles.Any(r => r.RoleId == dto.RoleId))

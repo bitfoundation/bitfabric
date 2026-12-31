@@ -7175,6 +7175,7 @@
           "MemberRemoved",
           "Invited",
           "InvitationTakenBack",
+          "NotificationSent",
           "PersonalDataExported",
           "Disabled",
           "Enabled",
@@ -14514,6 +14515,12 @@
       "UserClaimsDto": {
         "type": "object",
         "properties": {
+          "groups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RoleDto"
+            }
+          },
           "claims": {
             "type": "array",
             "items": {
@@ -14529,7 +14536,7 @@
             "description": "The features and quotas the user gets from their user groups."
           }
         },
-        "description": "What a user holds on the Users page's Features and Quota tabs."
+        "description": "What a user holds on the Users page: their user groups, features and quotas."
       },
       "UserDto": {
         "required": [

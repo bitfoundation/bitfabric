@@ -71,6 +71,8 @@ Who may do what in the app, and how much of it they get. Admins find the app's u
   - **Notify** sends a message to every member, with an optional page of the app to open (`push-notifications.md`). The page must be one of the app's own addresses, never an outside one.
 <!--#endif-->
 - Both pages need a privileged session and elevated access (`sessions.md`).
+- **The open user or group is in the page's address** (`?id=`), so a link, a reload and Back find it. Opening one from the list is one step for Back, going from one to the next isn't another. A user's page names their groups, each a link to that group, for whoever holds `Roles_Manage`, and the activity log's rows link to the user or the group they are about.
+  - Acceptance: the address of an open group, sent to another admin, opens that group once they confirm it's them. The address of a user who was deleted says the user isn't found, over the list.
 <!--#if (multitenant == true)-->
 - **The Users page lists the tenant the admin is signed into**: its members who accepted their invitation, their sessions in it, and how many of them are online there. `Users_Manage_Global` lists every tenant's users together, with all their sessions, and includes `Users_Manage`: deleting or disabling a user there reaches the account, where `Users_Manage` alone removes them from the tenant or disables them in it, and exporting a user's data, which spans every tenant of the account, needs it beside `PersonalData_Export`. Global admins hold it, and tenant admins don't.
   - Acceptance: a tenant admin's Users page doesn't list a user outside their tenant until they are given `Users_Manage_Global`, without `Tenant_Manage_Global`, and then it does.

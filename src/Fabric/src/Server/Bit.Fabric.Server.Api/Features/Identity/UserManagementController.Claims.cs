@@ -27,8 +27,10 @@ public partial class UserManagementController
         var roles = await DbContext.Roles
             .Where(role => role.Users.Any(ur => ur.UserId == userId))
             .Where(role => role.TenantId == null || role.TenantId == tenantId)
+            .OrderBy(role => role.Name)
             .Select(role => new
             {
+                role.Id,
                 role.Name,
                 Claims = role.Claims.Select(rc => new ClaimDto { ClaimType = rc.ClaimType, ClaimValue = rc.ClaimValue }).ToList()
             })
@@ -36,6 +38,7 @@ public partial class UserManagementController
 
         return new()
         {
+            Groups = [.. roles.Select(role => new RoleDto { Id = role.Id, Name = role.Name })],
             Claims = claims,
             GroupClaims = [.. roles.SelectMany(role => claimGrantRules.ImpliedBy(role.Name, role.Claims)
                                                       .Select(c => new UserGroupClaimDto { RoleName = role.Name, ClaimType = c.ClaimType, ClaimValue = c.ClaimValue }))]

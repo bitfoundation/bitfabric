@@ -13,6 +13,10 @@ public partial class RolesPage
     [CascadingParameter] public TenantDto? CurrentTenant { get; set; }
 
     //#endif
+    /// <summary>The open group, so a link, a reload and Back find it. Read as text, so a broken id opens the list instead of failing.</summary>
+    [SupplyParameterFromQuery(Name = "id")] private string? IdInUrl { get; set; }
+
+    private string? openedIdInUrl;
     private RoleDto? selectedRole;
     private Guid? loadedRoleId;
     private string? newRoleName;
@@ -77,6 +81,28 @@ public partial class RolesPage
         }
     }
 
+    protected override async Task OnParamsSetAsync()
+    {
+        await base.OnParamsSetAsync();
+
+        if (InPrerenderSession || IdInUrl == openedIdInUrl) return;
+
+        var idInUrl = openedIdInUrl = IdInUrl;
+
+        if (Guid.TryParse(IdInUrl, out var id) is false)
+        {
+            await SelectRole(null);
+        }
+        else if (id != selectedRole?.Id && await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken))
+        {
+            var query = new ODataQuery { Filter = $"{nameof(RoleDto.Id)} eq {id}", Top = 1 };
+            var role = (await roleManagementController.WithQuery(query.ToString()).GetRoles(CurrentCancellationToken)).Items.FirstOrDefault();
+
+            if (IdInUrl != idInUrl) return; // Another one was opened meanwhile.
+
+            await SelectRole(role);
+        }
+    }
 
     protected override async Task OnAfterFirstRenderAsync()
     {
@@ -255,9 +281,17 @@ public partial class RolesPage
             membersCount = null;
         }
 
+        // Only opening one from the list is a step for Back to undo, not going from one to the next.
+        var isStep = role is not null && selectedRole is null;
+
         selectedRole = role;
         loadedRoleId = null;
         selectedRoleClaims = [];
+
+        if (role?.Id.ToString() != IdInUrl)
+        {
+            NavigationManager.NavigateTo(NavigationManager.GetUriWithQueryParameter("id", role?.Id), replace: isStep is false);
+        }
 
         if (role is null || canManageRoles is false) return;
 

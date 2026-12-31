@@ -36,6 +36,9 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         AuditAction.Invited => localizer[nameof(AppStrings.AuditActionInvited)],
         AuditAction.InvitationTakenBack => localizer[nameof(AppStrings.AuditActionInvitationTakenBack)],
         //#endif
+        //#if (notification == true || signalR == true)
+        AuditAction.NotificationSent => localizer[nameof(AppStrings.AuditActionNotificationSent)],
+        //#endif
         AuditAction.PersonalDataExported => localizer[nameof(AppStrings.AuditActionPersonalDataExported)],
         AuditAction.Disabled => localizer[nameof(AppStrings.AuditActionDisabled)],
         AuditAction.Enabled => localizer[nameof(AppStrings.AuditActionEnabled)],
@@ -57,6 +60,9 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         //#if (multitenant == true)
         AuditAction.Invited => localizer[nameof(AppStrings.AuditVerbInvited)],
         AuditAction.InvitationTakenBack => localizer[nameof(AppStrings.AuditVerbInvitationTakenBack)],
+        //#endif
+        //#if (notification == true || signalR == true)
+        AuditAction.NotificationSent => localizer[nameof(AppStrings.AuditVerbNotificationSent)],
         //#endif
         _ => ActionLabel(entry)
     };
@@ -161,6 +167,9 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         AuditAction.Invited => BitIconName.Mail,
         AuditAction.InvitationTakenBack => BitIconName.Undo,
         //#endif
+        //#if (notification == true || signalR == true)
+        AuditAction.NotificationSent => BitIconName.Send,
+        //#endif
         AuditAction.PersonalDataExported => BitIconName.Download,
         AuditAction.Disabled => BitIconName.BlockContact,
         AuditAction.Enabled => BitIconName.Accept,
@@ -250,8 +259,8 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
 
         return entry.ItemType switch
         {
-            AuditItemType.User => PageUrls.Users,
-            AuditItemType.UserGroup => PageUrls.Roles,
+            AuditItemType.User => $"{PageUrls.Users}?id={entry.ItemId}",
+            AuditItemType.UserGroup => $"{PageUrls.Roles}?id={entry.ItemId}",
             AuditItemType.Setting => PageUrls.AppSettings,
             AuditItemType.BackgroundJob => PageUrls.BackgroundJobs,
             //#if (module == "Admin")
@@ -303,6 +312,10 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         //#endif
         "Feature" => localizer[nameof(AppStrings.AuditFieldFeature)],
         "Member" => localizer[nameof(AppStrings.AuditFieldMember)],
+        //#if (notification == true || signalR == true)
+        "Message" => localizer[nameof(AppStrings.RoleNotificationLabel)],
+        "PageUrl" => localizer[nameof(AppStrings.RoleNotificationPageUrlLabel)],
+        //#endif
         "Session" => localizer[nameof(AppStrings.AuditFieldSession)],
         "Method" => localizer[nameof(AppStrings.AuditFieldMethod)],
         "SecondFactor" => localizer[nameof(AppStrings.AuditFieldSecondFactor)],

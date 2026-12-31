@@ -1310,8 +1310,14 @@
   <data name="AuditActionLeft" xml:space="preserve">
     <value>Ausgetreten</value>
   </data>
+  <data name="AuditActionNotificationSent" xml:space="preserve">
+    <value>Benachrichtigung gesendet</value>
+  </data>
   <data name="AuditActionPersonalDataExported" xml:space="preserve">
     <value>Personenbezogene Daten exportiert</value>
+  </data>
+  <data name="AuditVerbNotificationSent" xml:space="preserve">
+    <value>Benachrichtigung gesendet an</value>
   </data>
   <data name="AuditVerbFeatureGranted" xml:space="preserve">
     <value>Funktion gewährt für</value>

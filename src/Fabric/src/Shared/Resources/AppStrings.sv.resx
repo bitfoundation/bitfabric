@@ -1517,8 +1517,14 @@
   <data name="AuditActionLeft" xml:space="preserve">
     <value>Lämnade</value>
   </data>
+  <data name="AuditActionNotificationSent" xml:space="preserve">
+    <value>Skickade en notis</value>
+  </data>
   <data name="AuditActionPersonalDataExported" xml:space="preserve">
     <value>Exporterade personuppgifter</value>
+  </data>
+  <data name="AuditVerbNotificationSent" xml:space="preserve">
+    <value>Skickade en notis till</value>
   </data>
   <data name="AuditVerbFeatureGranted" xml:space="preserve">
     <value>Gav en funktion till</value>
