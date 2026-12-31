@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using Bit.BlazorUI;
 using Microsoft.Extensions.AI;
 using Boilerplate.Shared.Features.Chatbot;
@@ -272,7 +273,17 @@ public partial class AiChatAnswersAndActsTests : AiChatPanelTestBase
             Assert.StartsWith("Nothing was opened", await OpenPage("/cart"));
 
             // No tab is on the other end, so the app's own pages get as far as failing to reach one.
-            foreach (var pageOfTheApp in new[] { $"{PageUrls.About}/?from=chat", $"/fa-IR{PageUrls.Settings}", PageUrls.Home, $"{PageUrls.Product}/10001" })
+            string[] pagesOfTheApp =
+            [
+                $"{PageUrls.About}/?from=chat",
+                $"/fa-IR{PageUrls.Settings}",
+                //#if (module == "Sales")
+                $"{PageUrls.Product}/10001",
+                //#endif
+                PageUrls.Home
+            ];
+
+            foreach (var pageOfTheApp in pagesOfTheApp)
             {
                 Assert.AreEqual("Navigation failed", await OpenPage(pageOfTheApp), pageOfTheApp);
             }
