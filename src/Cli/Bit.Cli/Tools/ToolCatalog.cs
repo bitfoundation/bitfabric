@@ -31,6 +31,12 @@ public static partial class ToolCatalog
 
     public static Tool? Find(string id) => All.FirstOrDefault(t => string.Equals(t.Id, id, StringComparison.OrdinalIgnoreCase));
 
+    /// <summary>What to say about the first name --tools was given that is no tool of bit's; null when there is none.</summary>
+    public static string? UnknownIn(IReadOnlyList<string> names) =>
+        names.FirstOrDefault(name => Find(name) is null && name.Equals("none", StringComparison.OrdinalIgnoreCase) is false) is { } unknown
+            ? $"There's no tool called '{unknown}'. Known tools: {string.Join(", ", All.Select(t => t.Id))}."
+            : null;
+
     /// <summary>Checks the tools that apply to what the context needs, or only the ones <paramref name="only"/> names.</summary>
     public static async Task<IReadOnlyList<ToolCheck>> CheckAsync(ToolContext context, CancellationToken cancellationToken, IReadOnlyCollection<string>? only = null)
     {

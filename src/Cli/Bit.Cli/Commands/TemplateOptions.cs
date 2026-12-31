@@ -10,7 +10,7 @@ public static class TemplateOptions
     /// <summary>
     /// The value each template option was given, the value of each of bit's own yes/no options written with a yes, no, 1 or 0
     /// after it, and the tokens no option or argument took, in their order, which bit new hands to dotnet new as they are.
-    /// A yes/no option written bare is true, and gives back a token after it that starts with '-': System.CommandLine reads an option it doesn't know,
+    /// An option that needs a value and has none is empty. A yes/no option written bare is true, and gives back a token after it that starts with '-': System.CommandLine reads an option it doesn't know,
     /// such as a template parameter bit doesn't offer, as the value of the option before it. After one of bit's own it reads only true or false,
     /// so a yes, no, 1 or 0 there is taken here, the way the template's options take them.
     /// </summary>
@@ -26,7 +26,7 @@ public static class TemplateOptions
 
             if (result.Tokens is not [var token])
             {
-                values[parameter.Name] = "true";
+                values[parameter.Name] = parameter.Type is TemplateParameterType.Bool ? "true" : "";
             }
             else if (parameter.Type is TemplateParameterType.Bool && token.Value.StartsWith('-'))
             {

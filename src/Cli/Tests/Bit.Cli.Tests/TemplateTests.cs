@@ -18,7 +18,7 @@ public class TemplateTests
 
         var database = manifest.Find("database")!;
         Assert.AreEqual(TemplateParameterType.Choice, database.Type);
-        CollectionAssert.IsSubsetOf(new[] { "Sqlite", "SqlServer", "PostgreSQL", "MySql", "Other" }, database.Choices.Select(c => c.Value).ToArray());
+        CollectionAssert.AreEquivalent(new[] { "Sqlite", "SqlServer", "PostgreSQL", "MySql", "Other" }, database.Choices.Select(c => c.Value).ToArray(), "TemplateSelection names the databases that run in a container.");
 
         Assert.AreEqual(TemplateParameterType.Bool, manifest.Find("aspire")!.Type);
         Assert.AreEqual(TemplateParameterType.String, manifest.Find("apiServerUrl")!.Type);

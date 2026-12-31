@@ -148,7 +148,7 @@ public class SelfUpdateTests
         await AssertStaysAsync(h => Official(h), new() { [SelfUpdate.OptOutVariable] = "1" });
         await AssertStaysAsync(h => Official(h), new() { [SelfUpdate.HandedOffVariable] = "1.6.1" });
         await AssertStaysAsync(h => Official(h), extra: "--no-update");
-        await AssertStaysAsync(h => Official(h), extra: ["--template-package", "Bit.Boilerplate.0.0.0.nupkg"]);
+        await AssertStaysAsync(h => Official(h), extra: ["--template-package", "."]);
     }
 
     [TestMethod]

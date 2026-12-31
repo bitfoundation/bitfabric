@@ -133,7 +133,7 @@ public class CommandTests
     [TestMethod]
     public async Task ADryRun_Should_ListMissingToolsNeededByTheProject()
     {
-        using var host = new TestHost(HostOs.Linux);
+        using var host = new TestHost(HostOs.Linux, prompter: new ScriptedPrompter());
         host.AllToolsInstalled();
         host.Runner.NotFound("docker");
         host.Runner.Executables["apt-get"] = "/usr/bin/apt-get";

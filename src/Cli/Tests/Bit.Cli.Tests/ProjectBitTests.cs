@@ -786,9 +786,9 @@ public class ProjectBitTests
     [TestMethod]
     [DataRow("clean {0}", CliApp.ExitOk)]
     [DataRow("api check --version 2.0.0 --project {0}", CliApp.ExitUsage)]
-    [DataRow("clean {0} --not-an-option", CliApp.ExitFailed)]
-    [DataRow("setup {0} --not-an-option", CliApp.ExitFailed)]
-    [DataRow("setup https://github.com/contoso/Contoso --not-an-option", CliApp.ExitFailed)]
+    [DataRow("clean {0} --not-an-option", CliApp.ExitUsage)]
+    [DataRow("setup {0} --not-an-option", CliApp.ExitUsage)]
+    [DataRow("setup https://github.com/contoso/Contoso --not-an-option", CliApp.ExitUsage)]
     [DataRow("setup {0} --yes --no-tools --no-workloads --no-restore --no-build --no-browsers --no-run --no-trust --no-open", CliApp.ExitOk)]
     public async Task ACommandGivenAnotherFolder_Should_LeaveTheProjectItRunsInOutOfIt(string command, int exitCode)
     {

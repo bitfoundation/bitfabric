@@ -6,6 +6,8 @@ public static class ProjectLocation
 {
     private static readonly string[] WindowsSystemVariables = ["SystemRoot", "windir", "ProgramFiles", "ProgramFiles(x86)", "ProgramW6432", "ProgramData"];
 
+    private static readonly string[] OneDriveVariables = ["OneDrive", "OneDriveConsumer", "OneDriveCommercial"];
+
     private static readonly string[] UnixSystemFolders = ["/bin", "/boot", "/dev", "/etc", "/lib", "/lib32", "/lib64", "/libx32", "/proc", "/run", "/sbin", "/sys", "/usr", "/Applications", "/Library", "/System"];
 
     public static string ReposDirectory(CliEnvironment environment) => Path.Combine(environment.HomeDirectory, "source", "repos");
@@ -24,6 +26,9 @@ public static class ProjectLocation
         var folder = Path.GetFileName(Path.TrimEndingDirectorySeparator(directory));
         return (Path.Combine(ReposDirectory(environment), folder.Length == 0 ? name : folder), reason);
     }
+
+    public static bool IsInOneDrive(CliEnvironment environment, string directory) =>
+        OneDriveVariables.Select(environment.GetVariable).OfType<string>().Any(folder => folder.Length > 0 && IsUnder(directory, folder, StringComparison.OrdinalIgnoreCase));
 
     public static string ForDisplay(string currentDirectory, string directory)
     {

@@ -87,7 +87,7 @@ public static class NewCommand
 
         var nameArgument = new Argument<string?>("name") { Description = "The project name, e.g. Contoso.Shop.", Arity = ArgumentArity.ZeroOrOne };
         var outputOption = new Option<string?>("--output", "-o") { Description = "The folder to create the project in. Default: ./<name>, or ~/source/repos/<name> when that's in a system folder or one bit can't write to." };
-        var ideOption = new Option<string?>("--ide") { Description = "Open the project in this IDE before its first start: code, vs, rider or none.", HelpName = "code|vs|rider|none" };
+        var ideOption = new Option<string?>("--ide") { Description = "Open the project in this IDE before its first start: code, vs, rider or none. Default: code when VS Code is installed.", HelpName = "code|vs|rider|none" };
         ideOption.AcceptOnlyFromAmong("code", "vs", "rider", "none");
         var templateVersionOption = new Option<string?>("--template-version") { Description = "The bit Boilerplate version to use. Default: the same as this CLI." };
         var templatePackageOption = new Option<string?>("--template-package") { Description = "Create the project from a local Bit.Boilerplate .nupkg, or from the template's folder in a bitfabric checkout, the way its CI does." };
@@ -101,7 +101,7 @@ public static class NewCommand
         var noTrust = new Option<bool>("--no-trust") { Description = "Don't mark the folder as trusted for VS Code and the AI coding tools." };
         var noOpen = new Option<bool>("--no-open") { Description = "Don't open an IDE." };
         var noUpdate = new Option<bool>("--no-update") { Description = "Create it with this bit even when a newer one is out." };
-        var gitHubRepo = new Option<bool>("--github-repo") { Description = "Create a private GitHub repository and push main to it. Needs the GitHub pipeline; installs the GitHub CLI and signs in when needed." };
+        var gitHubRepo = new Option<bool>("--github-repo") { Description = "Create a private GitHub repository and push main to it. Installs the GitHub CLI and signs in when needed." };
 
         var command = new Command("new", "Create a bit Boilerplate project and get it ready to run: tools, workloads, packages, build, git, migration, trust and IDE.")
         {
