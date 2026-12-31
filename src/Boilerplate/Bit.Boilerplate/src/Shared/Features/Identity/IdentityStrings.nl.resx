@@ -822,7 +822,7 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Weet je zeker dat je alle sessies van {0} wilt intrekken? Geautoriseerde applicaties blijven behouden.</value>
   </data>
   <data name="UserCantUnassignAllGlobalAdminsErrorMessage" xml:space="preserve">
-    <value>Je kunt deze gebruiker niet verwijderen uit de gebruikersgroep van globale beheerders.</value>
+    <value>Er moet minstens één globale beheerder zijn die niet is uitgeschakeld. Voeg eerst een andere toe.</value>
   </data>
   <data name="UserCantChangeSuperAdminRoleClaimsErrorMessage" xml:space="preserve">
     <value>Superadmin-rechten mogen niet worden gewijzigd.</value>

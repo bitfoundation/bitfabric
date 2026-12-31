@@ -774,7 +774,7 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
     <value>¿Estás seguro de que quieres revocar todas las sesiones de {0}? Las aplicaciones autorizadas se mantienen.</value>
   </data>
   <data name="UserCantUnassignAllGlobalAdminsErrorMessage" xml:space="preserve">
-    <value>No puedes remover este usuario del grupo de usuarios de administradores globales.</value>
+    <value>Debe haber al menos un administrador global que no esté deshabilitado. Agrega otro primero.</value>
   </data>
   <data name="UserCantChangeSuperAdminRoleClaimsErrorMessage" xml:space="preserve">
     <value>Los permisos de super administrador no pueden modificarse.</value>

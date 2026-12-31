@@ -160,6 +160,9 @@
   <data name="TenantNeedsAnAdminErrorMessage" xml:space="preserve">
     <value>Nombra primero a otro administrador, porque siempre debe haber al menos uno activo.</value>
   </data>
+  <data name="UserCantManageTenantAdminErrorMessage" xml:space="preserve">
+    <value>Este usuario es administrador aquí, así que solo otro administrador puede hacer esto.</value>
+  </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
     <value>Este usuario ya es miembro de la empresa.</value>
   </data>

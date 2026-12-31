@@ -822,7 +822,7 @@
     <value>क्या आप निश्चित हैं कि आप {0} के सभी सत्र रद्द करना चाहते हैं? अधिकृत एप्लिकेशन बने रहेंगे।</value>
   </data>
   <data name="UserCantUnassignAllGlobalAdminsErrorMessage" xml:space="preserve">
-    <value>आप इस उपयोगकर्ता को ग्लोबल एडमिन उपयोगकर्ता समूह से हटा नहीं सकते।</value>
+    <value>कम से कम एक ऐसा ग्लोबल एडमिन होना चाहिए जो अक्षम न हो। पहले किसी और को जोड़ें।</value>
   </data>
   <data name="UserCantChangeSuperAdminRoleClaimsErrorMessage" xml:space="preserve">
     <value>सुपर प्रशासक अनुमतियां संशोधित नहीं की जा सकतीं।</value>

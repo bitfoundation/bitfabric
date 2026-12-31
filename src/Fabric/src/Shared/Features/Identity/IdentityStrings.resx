@@ -774,7 +774,7 @@ Any device past {0} signs in with fewer features.</value>
     <value>Are you sure you want to revoke all sessions of {0}? Authorized applications are kept.</value>
   </data>
   <data name="UserCantUnassignAllGlobalAdminsErrorMessage" xml:space="preserve">
-    <value>You can't remove this user from the global admin user group.</value>
+    <value>There must be at least one global admin who isn't disabled. Add another one first.</value>
   </data>
   <data name="UserCantChangeSuperAdminRoleClaimsErrorMessage" xml:space="preserve">
     <value>Super admin permissions may not be modified.</value>

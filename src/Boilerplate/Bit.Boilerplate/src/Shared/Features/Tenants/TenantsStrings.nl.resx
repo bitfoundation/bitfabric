@@ -160,6 +160,9 @@
   <data name="TenantNeedsAnAdminErrorMessage" xml:space="preserve">
     <value>Wijs eerst een andere beheerder aan, want er moet altijd minstens één actieve beheerder zijn.</value>
   </data>
+  <data name="UserCantManageTenantAdminErrorMessage" xml:space="preserve">
+    <value>Deze gebruiker is hier beheerder, dus alleen een andere beheerder kan dit doen.</value>
+  </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
     <value>Deze gebruiker is al lid van het bedrijf.</value>
   </data>

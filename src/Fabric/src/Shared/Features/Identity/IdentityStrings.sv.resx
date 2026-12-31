@@ -774,7 +774,7 @@ Enheter utöver det loggar in med färre funktioner.</value>
     <value>Är du säker på att du vill återkalla alla sessioner för {0}? Auktoriserade applikationer behålls.</value>
   </data>
   <data name="UserCantUnassignAllGlobalAdminsErrorMessage" xml:space="preserve">
-    <value>Du kan inte ta bort denna användare från användargruppen för globala administratörer.</value>
+    <value>Det måste finnas minst en global administratör som inte är inaktiverad. Lägg till en annan först.</value>
   </data>
   <data name="UserCantChangeSuperAdminRoleClaimsErrorMessage" xml:space="preserve">
     <value>Superadmin-behörigheter kan inte ändras.</value>

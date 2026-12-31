@@ -39,7 +39,7 @@ public interface IRoleManagementController : IAppController
     Task DeleteClaims(Guid roleId, List<ClaimDto> roleClaims, CancellationToken cancellationToken);
 
     [HttpPost]
-    Task ToggleUserRole(UserRoleDto dto, CancellationToken cancellationToken);
+    Task SetUserRole(UserRoleDto dto, CancellationToken cancellationToken);
 
     [HttpPost("{roleId}")]
     Task RemoveAllUsersFromRole(Guid roleId, CancellationToken cancellationToken);

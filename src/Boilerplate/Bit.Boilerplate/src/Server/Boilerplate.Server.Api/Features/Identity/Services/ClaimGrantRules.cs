@@ -80,6 +80,15 @@ public partial class ClaimGrantRules
         if (caller.HasFeature(AppFeatures.Management.Roles_Manage) is false)
             throw new UnauthorizedException().WithData("Reason", "The caller doesn't manage the access of others any more.");
 
+        EnsureCallerHolds(caller, claims);
+    }
+
+    /// <summary>
+    /// The caller has all of this, by their token. It is what emptying or deleting a user group and taking someone out of it
+    /// need, since the caller couldn't give back what they don't have.
+    /// </summary>
+    public void EnsureCallerHolds(ClaimsPrincipal caller, IEnumerable<ClaimDto> claims)
+    {
         foreach (var claim in claims)
         {
             if (GrantableClaimTypes.Contains(claim.ClaimType) is false || claim.ClaimValue is null)
@@ -168,19 +177,30 @@ public partial class ClaimGrantRules
     /// </summary>
     public static void EnsureSingleValuedClaimsAreNotRepeated(List<ClaimDto> claims)
     {
-        foreach (var claimType in SingleValuedClaimTypesIn(claims))
-        {
-            if (claims.Count(c => c.ClaimType == claimType) > 1)
-                throw new BadRequestException().WithData("Reason", $"'{claimType}' may only be sent once - it holds a single value.");
-        }
+        if (claims.Where(c => IsSingleValued(c.ClaimType)).GroupBy(c => c.ClaimType).FirstOrDefault(g => g.Count() > 1) is { } repeated)
+            throw new BadRequestException().WithData("Reason", $"'{repeated.Key}' may only be sent once - it holds a single value.");
     }
 
-    public static IEnumerable<string?> SingleValuedClaimTypesIn(List<ClaimDto> claims)
+    /// <summary>
+    /// What is left to store of the claims to give. A quota that is stored with another number is refused, because two rows of
+    /// it would leave open which one counts.
+    /// </summary>
+    public static List<ClaimDto> ExceptStored(List<ClaimDto> claims, List<ClaimDto> stored)
     {
-        return claims.Where(c => IsSingleValued(c.ClaimType)).Select(c => c.ClaimType).Distinct();
+        EnsureSingleValuedClaimsAreNotRepeated(claims);
+
+        var missing = claims.ExceptBy(stored.Select(c => (c.ClaimType, c.ClaimValue)), c => (c.ClaimType, c.ClaimValue)).ToList();
+
+        if (missing.Find(c => IsSingleValued(c.ClaimType) && stored.Any(s => s.ClaimType == c.ClaimType)) is { } second)
+            throw new BadRequestException().WithData("Reason", $"There is a '{second.ClaimType}' claim already. Use UpdateClaims to change its value.");
+
+        return missing;
     }
 
-    /// <summary>The features and quotas a role gives its members, including the ones its name implies.</summary>
+    /// <summary>
+    /// The features and quotas a role gives its members, including the ones its name implies. A stored feature the app no
+    /// longer has gives nothing, and a stored number above the most the settings allow now counts as that.
+    /// </summary>
     public IEnumerable<ClaimDto> ImpliedBy(string? roleName, IEnumerable<ClaimDto> roleClaims)
     {
         var impliedFeatures = AppFeatures.GetRoleImpliedFeatures(name => name == roleName)
@@ -189,6 +209,19 @@ public partial class ClaimGrantRules
         var impliedQuotas = AppQuotas.GetRoleImpliedQuotas(name => name == roleName, settings)
             .Select(implied => new ClaimDto { ClaimType = implied.Quota.ClaimType, ClaimValue = implied.Value.ToString(CultureInfo.InvariantCulture) });
 
-        return [.. roleClaims.Where(c => GrantableClaimTypes.Contains(c.ClaimType)), .. impliedFeatures, .. impliedQuotas];
+        return [.. roleClaims.Select(InEffect).OfType<ClaimDto>(), .. impliedFeatures, .. impliedQuotas];
+    }
+
+    private ClaimDto? InEffect(ClaimDto stored)
+    {
+        if (stored.ClaimType is AppClaimTypes.FEATURES)
+            return AppFeatures.GetGlobalAdminFeatures().Any(f => f.Value == stored.ClaimValue) ? stored : null;
+
+        if (AppQuotas.Find(stored.ClaimType) is not { } quota)
+            return null;
+
+        return quota.MaxIn(settings) is { } max && int.TryParse(stored.ClaimValue, CultureInfo.InvariantCulture, out var value) && value > max
+            ? new() { ClaimType = stored.ClaimType, ClaimValue = max.ToString(CultureInfo.InvariantCulture) }
+            : stored;
     }
 }

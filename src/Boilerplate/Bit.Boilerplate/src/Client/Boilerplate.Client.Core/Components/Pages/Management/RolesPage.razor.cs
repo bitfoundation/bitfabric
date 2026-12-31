@@ -415,7 +415,7 @@ public partial class RolesPage
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        await roleManagementController.ToggleUserRole(new() { UserId = user.Id, RoleId = selectedRole.Id }, CurrentCancellationToken);
+        await roleManagementController.SetUserRole(new() { UserId = user.Id, RoleId = selectedRole.Id, IsInRole = true }, CurrentCancellationToken);
 
         addedUsers[index] = user;
     }
@@ -434,7 +434,7 @@ public partial class RolesPage
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        await roleManagementController.ToggleUserRole(new() { UserId = user.Id, RoleId = selectedRole.Id }, CurrentCancellationToken);
+        await roleManagementController.SetUserRole(new() { UserId = user.Id, RoleId = selectedRole.Id, IsInRole = false }, CurrentCancellationToken);
 
         await (membersList?.RefreshDataAsync() ?? Task.CompletedTask);
     }

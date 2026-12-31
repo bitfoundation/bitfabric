@@ -83,7 +83,7 @@ public class UsersAndUserGroupsArePagedTests
             Assert.AreEqual(0, (await roles.WithQuery(everyone).GetMembers(role.Id, cancellationToken)).TotalCount);
             Assert.AreEqual(1, (await roles.WithQuery(theMember).GetNonMembers(role.Id, cancellationToken)).TotalCount);
 
-            await roles.ToggleUserRole(new() { RoleId = role.Id, UserId = memberId }, cancellationToken);
+            await roles.SetUserRole(new() { RoleId = role.Id, UserId = memberId, IsInRole = true }, cancellationToken);
 
             var members = await roles.WithQuery(everyone).GetMembers(role.Id, cancellationToken);
             Assert.AreEqual(1, members.TotalCount);

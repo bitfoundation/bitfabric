@@ -49,30 +49,13 @@ public partial class UserManagementController
     [Authorize(Policy = AppFeatures.Management.Roles_Manage)]
     public async Task AddClaims(Guid userId, List<ClaimDto> claims, CancellationToken cancellationToken)
     {
-        await EnsureUserExists(userId, cancellationToken);
+        await EnsureClaimsHoldFor(userId, claims, cancellationToken);
 
         await claimGrantRules.EnsureCallerCanGrant(User, claims, cancellationToken);
 
-        ClaimGrantRules.EnsureSingleValuedClaimsAreNotRepeated(claims);
+        var stored = await UserClaimsOf(userId).Select(uc => new ClaimDto { ClaimType = uc.ClaimType, ClaimValue = uc.ClaimValue }).ToListAsync(cancellationToken);
 
-        foreach (var claimType in ClaimGrantRules.SingleValuedClaimTypesIn(claims))
-        {
-            if (await UserClaimsOf(userId).AnyAsync(uc => uc.ClaimType == claimType, cancellationToken))
-                throw new BadRequestException().WithData("Reason", $"The user already has a '{claimType}' claim. Use UpdateClaims to change its value.");
-        }
-
-        var duplicatePairInRequest = claims.GroupBy(c => (c.ClaimType, c.ClaimValue)).FirstOrDefault(g => g.Count() > 1);
-
-        if (duplicatePairInRequest is not null)
-            throw new BadRequestException().WithData("Reason", $"The claim '{duplicatePairInRequest.Key.ClaimType}' with value '{duplicatePairInRequest.Key.ClaimValue}' is listed more than once.");
-
-        foreach (var claim in claims)
-        {
-            if (await UserClaimsOf(userId).AnyAsync(uc => uc.ClaimType == claim.ClaimType && uc.ClaimValue == claim.ClaimValue, cancellationToken))
-                throw new BadRequestException().WithData("Reason", $"The user already has the claim '{claim.ClaimType}' with value '{claim.ClaimValue}'.");
-        }
-
-        await DbContext.UserClaims.AddRangeAsync(claims.Select(claim => NewUserClaim(userId, claim)), cancellationToken);
+        await DbContext.UserClaims.AddRangeAsync(ClaimGrantRules.ExceptStored(claims, stored).Select(claim => NewUserClaim(userId, claim)), cancellationToken);
 
         await DbContext.SaveChangesAsync(cancellationToken);
     }
@@ -81,7 +64,7 @@ public partial class UserManagementController
     [Authorize(Policy = AppFeatures.Management.Roles_Manage)]
     public async Task UpdateClaims(Guid userId, List<ClaimDto> claims, CancellationToken cancellationToken)
     {
-        await EnsureUserExists(userId, cancellationToken);
+        await EnsureClaimsHoldFor(userId, claims, cancellationToken);
 
         await claimGrantRules.EnsureCallerCanGrant(User, claims, cancellationToken);
 
@@ -89,9 +72,7 @@ public partial class UserManagementController
 
         foreach (var claim in claims)
         {
-            var existing = await (ClaimGrantRules.IsSingleValued(claim.ClaimType)
-                ? UserClaimsOf(userId).Where(uc => uc.ClaimType == claim.ClaimType)
-                : UserClaimsOf(userId).Where(uc => uc.ClaimType == claim.ClaimType && uc.ClaimValue == claim.ClaimValue)).ToListAsync(cancellationToken);
+            var existing = await StoredClaims(userId, claim).ToListAsync(cancellationToken);
 
             if (existing is [var same] && same.ClaimValue == claim.ClaimValue)
                 continue;
@@ -113,8 +94,7 @@ public partial class UserManagementController
 
         foreach (var claim in claims)
         {
-            DbContext.UserClaims.RemoveRange(await UserClaimsOf(userId).Where(uc => uc.ClaimType == claim.ClaimType && uc.ClaimValue == claim.ClaimValue)
-                                                                       .ToListAsync(cancellationToken));
+            DbContext.UserClaims.RemoveRange(await StoredClaims(userId, claim).ToListAsync(cancellationToken));
         }
 
         await DbContext.SaveChangesAsync(cancellationToken);
@@ -126,6 +106,23 @@ public partial class UserManagementController
 
         if (await DbContext.Users.AnyAsync(u => u.Id == userId, cancellationToken) is false)
             throw new ResourceNotFoundException().WithData("Reason", "User not found.");
+    }
+
+    /// <summary>The user exists, and the claims will count for them.</summary>
+    private async Task EnsureClaimsHoldFor(Guid userId, List<ClaimDto> claims, CancellationToken cancellationToken)
+    {
+        await EnsureUserExists(userId, cancellationToken);
+
+        // What is stored for the current tenant gives nothing to someone who isn't in it.
+        if (claims.Any(claim => ClaimGrantRules.HoldsInEveryTenant(claim.ClaimType) is false))
+            await EnsureUserIsMember(userId, cancellationToken);
+    }
+
+    /// <summary>The rows that hold the claim: one feature, or whatever number the quota has now, since the caller's page may show an earlier one.</summary>
+    private IQueryable<UserClaim> StoredClaims(Guid userId, ClaimDto claim)
+    {
+        return UserClaimsOf(userId).Where(uc => uc.ClaimType == claim.ClaimType)
+                                   .WhereIf(ClaimGrantRules.IsSingleValued(claim.ClaimType) is false, uc => uc.ClaimValue == claim.ClaimValue);
     }
 
     private IQueryable<UserClaim> UserClaimsOf(Guid userId)

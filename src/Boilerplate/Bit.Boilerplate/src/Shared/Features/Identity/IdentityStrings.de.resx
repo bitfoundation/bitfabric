@@ -822,7 +822,7 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
     <value>Sind Sie sicher, dass Sie alle Sitzungen von {0} widerrufen möchten? Autorisierte Anwendungen bleiben erhalten.</value>
   </data>
   <data name="UserCantUnassignAllGlobalAdminsErrorMessage" xml:space="preserve">
-    <value>Sie können diesen Benutzer nicht aus der Benutzergruppe der globalen Admins entfernen.</value>
+    <value>Es muss mindestens einen globalen Admin geben, der nicht deaktiviert ist. Fügen Sie zuerst einen weiteren hinzu.</value>
   </data>
   <data name="UserCantChangeSuperAdminRoleClaimsErrorMessage" xml:space="preserve">
     <value>Super-Admin-Berechtigungen dürfen nicht geändert werden.</value>

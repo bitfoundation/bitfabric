@@ -746,6 +746,7 @@ public static class ApiODataFacts
             if (AppRoles.IsBuiltInRole(role.Name!))
                 throw new BadRequestException(Localizer[nameof(AppStrings.CanNotChangeBuiltInRole), role.Name!]);
 
+            // ...
             await roleManager.DeleteAsync(role);
         }
         """, [5, 8]);

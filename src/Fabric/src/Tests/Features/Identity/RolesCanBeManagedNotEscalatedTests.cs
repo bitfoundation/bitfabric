@@ -58,7 +58,7 @@ public class RolesCanBeManagedNotEscalatedTests
         await Assert.ThrowsExactlyAsync<BadRequestException>(() => roles.RemoveAllUsersFromRole(globalAdminRoleId, cancellationToken));
         Assert.IsTrue(await IsInRole(server, adminId, globalAdminRoleId), "A refused call removed global admins.");
 
-        await roles.ToggleUserRole(new() { RoleId = featuresRoleId, UserId = adminId }, cancellationToken);
+        await roles.SetUserRole(new() { RoleId = featuresRoleId, UserId = adminId, IsInRole = true }, cancellationToken);
         await roles.RemoveAllUsersFromRole(featuresRoleId, cancellationToken);
         Assert.IsFalse(await IsInRole(server, adminId, featuresRoleId));
 
@@ -103,17 +103,17 @@ public class RolesCanBeManagedNotEscalatedTests
             await dbContext.SaveChangesAsync(cancellationToken);
         }
 
-        await roles.ToggleUserRole(new() { UserId = managerId, RoleId = managersRoleId }, cancellationToken);
+        await roles.SetUserRole(new() { UserId = managerId, RoleId = managersRoleId, IsInRole = true }, cancellationToken);
 
         Assert.IsTrue(await managerClient.AuthManager.SwitchTenant(TenantConfiguration.SeededTenantId, cancellationToken));
 
         await TestAccountUtils.Elevate(managerClient, managerEmail, cancellationToken);
         var managersRoles = managerClient.GetController<IRoleManagementController>();
 
-        await managersRoles.ToggleUserRole(new() { UserId = managerId, RoleId = leanerRoleId }, cancellationToken);
+        await managersRoles.SetUserRole(new() { UserId = managerId, RoleId = leanerRoleId, IsInRole = true }, cancellationToken);
         Assert.IsTrue(await IsInRole(server, managerId, leanerRoleId));
 
-        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersRoles.ToggleUserRole(new() { UserId = managerId, RoleId = richerRoleId }, cancellationToken));
+        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersRoles.SetUserRole(new() { UserId = managerId, RoleId = richerRoleId, IsInRole = true }, cancellationToken));
         Assert.IsFalse(await IsInRole(server, managerId, richerRoleId));
 
         // The tenant admin role holds no feature rows, and the features its name implies count too.
@@ -126,15 +126,15 @@ public class RolesCanBeManagedNotEscalatedTests
                 .SingleAsync(cancellationToken);
         }
 
-        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersRoles.ToggleUserRole(new() { UserId = managerId, RoleId = tenantAdminRoleId }, cancellationToken));
+        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersRoles.SetUserRole(new() { UserId = managerId, RoleId = tenantAdminRoleId, IsInRole = true }, cancellationToken));
         Assert.IsFalse(await IsInRole(server, managerId, tenantAdminRoleId));
 
         // Taken out of her groups, she can't give anything any more, to herself or to a group, though her token goes on
         // naming her features for minutes.
-        await roles.ToggleUserRole(new() { UserId = managerId, RoleId = managersRoleId }, cancellationToken);
-        await roles.ToggleUserRole(new() { UserId = managerId, RoleId = leanerRoleId }, cancellationToken);
+        await roles.SetUserRole(new() { UserId = managerId, RoleId = managersRoleId, IsInRole = false }, cancellationToken);
+        await roles.SetUserRole(new() { UserId = managerId, RoleId = leanerRoleId, IsInRole = false }, cancellationToken);
 
-        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersRoles.ToggleUserRole(new() { UserId = managerId, RoleId = managersRoleId }, cancellationToken));
+        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersRoles.SetUserRole(new() { UserId = managerId, RoleId = managersRoleId, IsInRole = true }, cancellationToken));
         Assert.IsFalse(await IsInRole(server, managerId, managersRoleId));
         await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersRoles.AddClaims(escalationRoleId, [Feature(AppFeatures.Management.Roles_Manage)], cancellationToken));
     }

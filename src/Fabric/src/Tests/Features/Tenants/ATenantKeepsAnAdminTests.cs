@@ -1,5 +1,4 @@
 using Bit.Fabric.Server.Api.Features.Tenants;
-using Bit.Fabric.Shared.Features.Tenants;
 
 namespace Bit.Fabric.Tests.Features.Tenants;
 
@@ -16,9 +15,9 @@ public class ATenantKeepsAnAdminTests
         await server.Build().Start(TestContext.CancellationToken);
 
         await using var ownerClient = server.CreateAppClient();
-        var (tenantId, _) = await CreateTenant(ownerClient);
+        var (tenantId, _) = await TenantTestUtils.CreateTenant(ownerClient, TestContext.CancellationToken);
         await using var adminClient = server.CreateAppClient();
-        var adminId = await Join(adminClient, ownerClient, tenantId, AppRoles.TenantAdmin);
+        var adminId = await TenantTestUtils.Join(adminClient, ownerClient, tenantId, TestContext.CancellationToken, AppRoles.TenantAdmin);
 
         await using (var scope = server.ApiApp.Services.CreateAsyncScope())
         {
@@ -48,25 +47,19 @@ public class ATenantKeepsAnAdminTests
         await server.Build().Start(TestContext.CancellationToken);
 
         await using var ownerClient = server.CreateAppClient();
-        var (tenantId, ownerId) = await CreateTenant(ownerClient);
-        var adminRoleId = await RoleId(server, tenantId, AppRoles.TenantAdmin);
+        var (tenantId, ownerId) = await TenantTestUtils.CreateTenant(ownerClient, TestContext.CancellationToken);
+        var adminRoleId = await TenantTestUtils.RoleId(server, tenantId, AppRoles.TenantAdmin, TestContext.CancellationToken);
 
-        // Someone who manages the users without being an admin.
-        await using var managerClient = server.CreateAppClient();
-        _ = await Join(managerClient, ownerClient, tenantId, AppRoles.Members, AppFeatures.Management.Users_Manage);
 
         var ownersRoles = ownerClient.GetController<IRoleManagementController>();
-        var managersUsers = managerClient.GetController<IUserManagementController>();
 
         async Task AssertTheOwnerStays()
         {
             Func<Task>[] ways =
             [
                 () => ownerClient.GetController<IUserController>().LeaveTenant(tenantId, TestContext.CancellationToken),
-                () => ownersRoles.ToggleUserRole(new() { UserId = ownerId, RoleId = adminRoleId }, TestContext.CancellationToken),
-                () => ownersRoles.RemoveAllUsersFromRole(adminRoleId, TestContext.CancellationToken),
-                () => managersUsers.Disable(ownerId, TestContext.CancellationToken),
-                () => managersUsers.Delete(ownerId, TestContext.CancellationToken)
+                () => ownersRoles.SetUserRole(new() { UserId = ownerId, RoleId = adminRoleId, IsInRole = false }, TestContext.CancellationToken),
+                () => ownersRoles.RemoveAllUsersFromRole(adminRoleId, TestContext.CancellationToken)
             ];
 
             foreach (var way in ways)
@@ -79,7 +72,7 @@ public class ATenantKeepsAnAdminTests
 
         // An admin who is disabled can't take over, nor can one who hasn't accepted the invitation.
         await using var secondClient = server.CreateAppClient();
-        var secondId = await Join(secondClient, ownerClient, tenantId, AppRoles.TenantAdmin);
+        var secondId = await TenantTestUtils.Join(secondClient, ownerClient, tenantId, TestContext.CancellationToken, AppRoles.TenantAdmin);
         await ownerClient.GetController<IUserManagementController>().Disable(secondId, TestContext.CancellationToken);
         await AssertTheOwnerStays();
         await ownerClient.GetController<IUserManagementController>().Enable(secondId, TestContext.CancellationToken);
@@ -90,60 +83,14 @@ public class ATenantKeepsAnAdminTests
         await ownerClient.GetController<IUserController>().LeaveTenant(tenantId, TestContext.CancellationToken);
 
         // The second admin is the last one now, and a global admin still takes them out.
-        await Assert.ThrowsExactlyAsync<BadRequestException>(() => managersUsers.Disable(secondId, TestContext.CancellationToken));
-
         await using var globalAdminClient = server.CreateAppClient();
         var (globalAdminEmail, globalAdminId) = await TestAccountUtils.CreateAndSignIn(globalAdminClient, TestContext.CancellationToken);
         await using var grant = await TestAccountUtils.MakeGlobalAdmin(globalAdminClient, globalAdminId, TestContext.CancellationToken);
         await TestAccountUtils.Elevate(globalAdminClient, globalAdminEmail, TestContext.CancellationToken);
-        await globalAdminClient.GetController<IRoleManagementController>().ToggleUserRole(new() { UserId = secondId, RoleId = adminRoleId }, TestContext.CancellationToken);
+        await globalAdminClient.GetController<IRoleManagementController>().SetUserRole(new() { UserId = secondId, RoleId = adminRoleId, IsInRole = false }, TestContext.CancellationToken);
 
         await using var scope = server.ApiApp.Services.CreateAsyncScope();
         Assert.IsFalse(await scope.ServiceProvider.GetRequiredService<AppDbContext>().UserRoles.AnyAsync(ur => ur.RoleId == adminRoleId, TestContext.CancellationToken));
-    }
-
-    /// <summary>A new user who creates a tenant, which makes them its admin, and is in it with a verified session.</summary>
-    private async Task<(Guid TenantId, Guid OwnerId)> CreateTenant(AppClient client)
-    {
-        var (email, userId) = await TestAccountUtils.CreateAndSignIn(client, TestContext.CancellationToken);
-        await TestAccountUtils.Elevate(client, email, TestContext.CancellationToken);
-
-        var tenant = await client.GetController<ITenantController>().Create(new() { Name = $"t{Guid.NewGuid():N}" }, TestContext.CancellationToken);
-        Assert.IsTrue(await client.AuthManager.SwitchTenant(tenant.Id, TestContext.CancellationToken));
-
-        return (tenant.Id, userId);
-    }
-
-    /// <summary>A new user who was invited, is given a user group and maybe a feature, and is in the tenant with a verified session.</summary>
-    private async Task<Guid> Join(AppClient client, AppClient ownerClient, Guid tenantId, string role, string? feature = null)
-    {
-        var (email, userId) = await TestAccountUtils.CreateAndSignIn(client, TestContext.CancellationToken);
-        await ownerClient.GetController<ITenantController>().InviteUser(new() { Email = email }, TestContext.CancellationToken);
-
-        await using (var scope = client.Server.ApiApp.Services.CreateAsyncScope())
-        {
-            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-
-            if (role is not AppRoles.Members)
-                await dbContext.UserRoles.AddAsync(new() { UserId = userId, RoleId = await RoleId(client.Server, tenantId, role), TenantId = tenantId }, TestContext.CancellationToken);
-
-            if (feature is not null)
-                await dbContext.UserClaims.AddAsync(new() { UserId = userId, TenantId = tenantId, ClaimType = AppClaimTypes.FEATURES, ClaimValue = feature }, TestContext.CancellationToken);
-
-            await dbContext.SaveChangesAsync(TestContext.CancellationToken);
-        }
-
-        Assert.IsTrue(await client.AuthManager.SwitchTenant(tenantId, TestContext.CancellationToken));
-        await TestAccountUtils.Elevate(client, email, TestContext.CancellationToken);
-
-        return userId;
-    }
-
-    private async Task<Guid> RoleId(AppTestServer server, Guid tenantId, string name)
-    {
-        await using var scope = server.ApiApp.Services.CreateAsyncScope();
-
-        return await scope.ServiceProvider.GetRequiredService<AppDbContext>().Roles.Where(role => role.TenantId == tenantId && role.Name == name).Select(role => role.Id).SingleAsync(TestContext.CancellationToken);
     }
 
     private async Task SetAcceptedOn(AppTestServer server, Guid tenantId, Guid userId, DateTimeOffset? acceptedOn)

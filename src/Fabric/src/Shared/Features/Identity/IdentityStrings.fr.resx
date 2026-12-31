@@ -774,7 +774,7 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
     <value>Êtes-vous sûr de vouloir révoquer toutes les sessions de {0} ? Les applications autorisées sont conservées.</value>
   </data>
   <data name="UserCantUnassignAllGlobalAdminsErrorMessage" xml:space="preserve">
-    <value>Vous ne pouvez pas retirer cet utilisateur du groupe d'utilisateurs des administrateurs globaux.</value>
+    <value>Il doit y avoir au moins un administrateur global qui n'est pas désactivé. Ajoutez-en d'abord un autre.</value>
   </data>
   <data name="UserCantChangeSuperAdminRoleClaimsErrorMessage" xml:space="preserve">
     <value>Les permissions super administrateur ne peuvent pas être modifiées.</value>

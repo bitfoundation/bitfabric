@@ -37,6 +37,17 @@ public static partial class UserManagerExtensions
             return userManager.Users.FirstOrDefaultAsync(u => u.PhoneNumber == phoneNumber);
         }
 
+        /// <summary>Whether the user is a global admin and no other one is enabled. Only a global admin makes another, so there has to be one.</summary>
+        public async Task<bool> IsLastGlobalAdmin(Guid userId, CancellationToken cancellationToken)
+        {
+            var globalAdminIds = await userManager.Users
+                .Where(u => u.Roles.Any(r => r.Role!.Name == AppRoles.GlobalAdmin) && (u.Id == userId || u.DisabledOn == null))
+                .Select(u => u.Id)
+                .ToListAsync(cancellationToken);
+
+            return globalAdminIds is [var only] && only == userId;
+        }
+
         public async Task<User> CreateUser(IdentityRequestDto request, string? password = null)
         {
             // Auto-provisioning needs an identifier the confirmation can be delivered to. A userName-only request
@@ -80,7 +91,7 @@ public static partial class UserManagerExtensions
         /// Grants the given tenant's members role to the user, unless she already has it or that tenant has no members role.
         /// Members is a per-tenant role (See RoleConfiguration and TenantController.Create), so its name isn't globally
         /// unique and userManager.AddToRoleAsync (which resolves the role by its name) can't be used; the tenant's members
-        /// role is assigned directly instead (like RoleManagementController.ToggleUserRole manages UserRoles).
+        /// role is assigned directly instead (like RoleManagementController.SetUserRole manages UserRoles).
         /// An account belongs to no team when it is created; TenantController.InviteUser assigns this to every invitee, new or
         /// existing, so accepting an invitation actually unlocks the tenant's members features (e.g. the Dashboard).
         /// If that tenant happens to have no members role, the user is simply left without one.
