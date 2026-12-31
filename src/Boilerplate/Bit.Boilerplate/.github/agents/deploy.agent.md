@@ -610,6 +610,7 @@ version stays, the database's container, Redis' and the others go back to what i
   zones/<zone id>/settings/speed_brain` and `.../early_hints` with `{"value":"off"}`), and read them back. The app is a
   PWA whose pages render on the client, so Speed Brain's prefetches only send the server fetches that don't help
   performance.
+- Turn Always Use HTTPS on for the zone: behind the tunnel the app doesn't redirect an `http` address itself.
 - The app (origin) decides what is cached and for how long, through the `Cache-Control` it sends, and Cloudflare only
   follows it. Add one cache rule for the environment's hostnames, next to the zone's existing rules: eligible for
   cache, edge TTL `bypass_by_default` (`respect_origin` follows `Cache-Control` too, but also keeps a response that
