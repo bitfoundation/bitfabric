@@ -1,4 +1,5 @@
-﻿using System.Text.Json;
+﻿using System.Runtime.InteropServices;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using Bit.Cli.Infrastructure;
 using Bit.Cli.Telemetry;
@@ -460,22 +461,20 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             DotnetInProject(arguments), detail);
     }
 
-    public async Task<StepResult> FormatAsync(Action<string> progress, CancellationToken cancellationToken)
+    /// <param name="restored">Whether the packages are there, which the order of the usings and the rest of the code style need.</param>
+    public async Task<StepResult> FormatAsync(bool restored, Action<string> progress, CancellationToken cancellationToken)
     {
-        string[] arguments = ["format", Path.GetFileName(project.Solution), "--no-restore", "--exclude-diagnostics", "BL0016"];
-        var result = await Dotnet(arguments, cancellationToken, progress, TimeSpan.FromMinutes(30));
-        var followUp = DotnetInProject(arguments);
+        // The white space is what ci.yml's "Verify formatting" checks: every file, those of projects the style couldn't load
+        // included, such as the indentation the template engine leaves where it removed a line inside a method.
+        string[][] formats = [.. restored ? [["format", "style", Path.GetFileName(project.Solution), "--no-restore"]] : Array.Empty<string[]>(), ["format", "whitespace", "--folder", "."]];
 
-        if (result.Succeeded is false)
-            return StepResult.FromProcess(result, "", "Couldn't format the code", followUp);
+        foreach (var arguments in formats)
+        {
+            var result = await Dotnet(arguments, cancellationToken, progress, TimeSpan.FromMinutes(30));
 
-        // What ci.yml's "Verify formatting" checks: every file, those of projects the solution's format couldn't load included,
-        // such as the indentation the template engine leaves where it removed a line inside a method.
-        string[] whitespace = ["format", "whitespace", "--folder", "."];
-        result = await Dotnet(whitespace, cancellationToken, progress, TimeSpan.FromMinutes(10));
-
-        if (result.Succeeded is false)
-            return StepResult.FromProcess(result, "", "Couldn't format the code", DotnetInProject(whitespace));
+            if (result.Succeeded is false)
+                return StepResult.FromProcess(result, "", "Couldn't format the code", DotnetInProject(arguments));
+        }
 
         return StepResult.Succeeded("Formatted the code", await CommitAllAsync("Format the code with dotnet format", cancellationToken));
     }
@@ -484,7 +483,9 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
     public bool LacksInitialMigration => project.Database is not "Other" && System.IO.Directory.Exists(project.ServerApiDirectory) && HasMigrations is false;
 
-    public async Task<StepResult> MigrationAsync(Action<string> progress, CancellationToken cancellationToken)
+    public Task<StepResult> MigrationAsync(Action<string> progress, CancellationToken cancellationToken) => MigrationAsync(format: true, progress, cancellationToken);
+
+    public async Task<StepResult> MigrationAsync(bool format, Action<string> progress, CancellationToken cancellationToken)
     {
         if (project.Database is "Other")
             return StepResult.Skipped("Skipped the initial migration", "--database Other: add your provider, then your first migration");
@@ -504,11 +505,11 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             return StepResult.FromProcess(result, "", "Couldn't add the initial migration", efTool.FollowUp(project.ServerApiDirectory, arguments)) with { Attempt = efTool.Attempt(project.ServerApiDirectory, arguments) };
 
         migrationAdded = true;
-        var formatted = await efTool.FormatAsync(before, progress, cancellationToken);
+        var formatted = format ? await efTool.FormatAsync(before, progress, cancellationToken) : null;
         var committed = await CommitPathAsync(Path.Combine(project.ServerApiDirectory, ProjectMigrations.MigrationsFolder), "Add the Initial EF Core migration", cancellationToken);
-        var detail = $"{project.Database}{(committed is null ? "" : $", {committed}")}";
+        var detail = $"{project.Database}, {committed ?? "not committed"}";
 
-        return formatted.Status is StepStatus.Warning
+        return formatted is { Status: StepStatus.Warning }
             ? formatted with { Title = "Added the Initial migration, but couldn't format it", Detail = detail }
             : StepResult.Succeeded("Added the Initial migration", detail);
     }
@@ -550,38 +551,50 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             ? new Dictionary<string, string?> { ["ASPIRE_CLI_START_TIMEOUT"] = keepRunning ? "1200" : $"{(int)limit.TotalSeconds}" }
             : null;
 
-        var runningBefore = await AppHostMayBeRunningAsync(cancellationToken);
-        var start = await Aspire(["start", "--apphost", project.AppHostDirectory, "--non-interactive", "--format", "Json"], progress, keepRunning ? TimeSpan.FromMinutes(30) : limit + TimeSpan.FromMinutes(1), cancellationToken, startTimeout);
+        var runningBefore = await AppHostRunsAsync(cancellationToken);
+
+        // Another aspire start would stop the one that runs, and bit would then stop its own
+        if (runningBefore is true && keepRunning is false)
+            return StepResult.Skipped(skipped, "the project is running");
+
         var stop = AspireSpec(["stop", "--apphost", project.AppHostDirectory, "--non-interactive"], _ => { }, TimeSpan.FromMinutes(5));
-
-        if (start.Succeeded is false)
-        {
-            if (runningBefore is false)
-            {
-                await Runner.RunAsync(stop with { OnOutputLine = progress }, CancellationToken.None);
-            }
-
-            return StepResult.FromProcess(start, "", failed, followUp) with { Status = StepStatus.Warning };
-        }
-
-        var started = AppHostPid(start.Output);
-        var keep = false;
+        int? started = null;
+        var keep = runningBefore is not false;
         var stopChecked = false;
         var owner = AppHostOwner.Ours;
 
         // Another aspire start of the same AppHost, such as the AI agent's in the IDE, stops this one first, so bit stops only
         // the one it started
-        async Task<ProcessResult?> StopOursAsync()
+        async Task<ProcessResult?> StopOursAsync(bool detached = false)
         {
             stopChecked = true;
             owner = await AppHostOwnerAsync(started);
-            return owner is AppHostOwner.Ours ? await Runner.RunAsync(stop with { OnOutputLine = progress }, CancellationToken.None) : null;
+
+            return owner is not AppHostOwner.Ours || (detached && Runner.StartDetached(stop))
+                ? null
+                : await Runner.RunAsync(stop with { OnOutputLine = progress }, CancellationToken.None);
         }
 
         var takenOver = StepResult.Succeeded("Another aspire start took the project over", "bit left it running");
 
+        using var terminalClosed = PosixSignalRegistration.Create(PosixSignal.SIGHUP, _ =>
+        {
+            if (keep is false && stopChecked is false)
+            {
+                StopOursAsync(detached: cli.Environment.IsWindows).Wait(TimeSpan.FromSeconds(cli.Environment.IsWindows ? 4 : 60));
+            }
+        });
+
         try
         {
+            var start = await Aspire(["start", "--apphost", project.AppHostDirectory, "--non-interactive", "--format", "Json"], progress, keepRunning ? TimeSpan.FromMinutes(30) : limit + TimeSpan.FromMinutes(1), cancellationToken, startTimeout);
+
+            if (start.Succeeded is false)
+                return StepResult.FromProcess(start, "", failed, followUp) with { Status = StepStatus.Warning };
+
+            started = AppHostPid(start.Output);
+            keep = false;
+
             var appHost = string.Join('\n', ProjectContext.FilesUnder(project.AppHostDirectory, "*.cs").Select(ProjectContext.ReadText));
             var websGiven = project.Parts.ServerWeb.Count > 0;
             var webResources = project.ServerWebProjects.Select(web => AspireResource(appHost, web, websGiven ? null : "serverweb", project.AppHostDirectory)).ToList();
@@ -595,8 +608,15 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
                     return owner is AppHostOwner.Replaced
                         ? takenOver
-                        : StepResult.Warning($"Aspire started, {resource} didn't get healthy", reason, followUp, keepRunning ? null : "bit stopped it. The images it downloaded stay, so the next start goes on from there.");
+                        : StepResult.Warning($"Aspire started, {resource} didn't get healthy", reason, followUp, keepRunning ? null : ImagesStay);
                 }
+            }
+
+            // The servers can be healthy long before the containers they don't wait for have their images
+            if (keepRunning is false && await WaitUntilContainersStartAsync(firstStart, limit, progress, cancellationToken) is { } late)
+            {
+                await StopOursAsync();
+                return owner is AppHostOwner.Replaced ? takenOver : StepResult.Warning("Aspire started, but not every container did", late, followUp, ImagesStay);
             }
 
             if (keepRunning is false)
@@ -639,10 +659,13 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         {
             if (keep is false && stopChecked is false)
             {
-                await StopOursAsync();
+                // After Ctrl+C bit has ten seconds, which aspire stop can take longer than
+                await StopOursAsync(detached: cancellationToken.IsCancellationRequested);
             }
         }
     }
+
+    private const string ImagesStay = "The images it downloaded stay, so the next start goes on from there.";
 
     /// <summary>How long bit new and bit setup wait on the project's first start before they stop it.</summary>
     public TimeSpan FirstStartLimit { get; init; } = TimeSpan.FromMinutes(30);
@@ -923,7 +946,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             runtimeUnhealthyRounds = unhealthy.Count > 0 ? runtimeUnhealthyRounds + 1 : 0;
 
             if (runtimeUnhealthyRounds >= unhealthyRuntimeRounds)
-                return $"Docker can't run {Join(unhealthy.Select(r => r.Name))}: Aspire reports its container runtime as unhealthy";
+                return $"Aspire reports the container runtime of {Join(unhealthy.Select(r => r.Name))} as unhealthy";
 
             pending = Join(resources.Where(r => r.State is not "Running" || r.HealthStatus is not (null or "Healthy")).Take(4).Select(r => r.HealthStatus is null or "Healthy" ? $"{r.Name} {r.State}" : $"{r.Name} {r.State} ({r.HealthStatus})"));
             progress(pending.Length > 0 ? $"Waiting for {resource}: {pending}" : $"Waiting for {resource}");
@@ -931,6 +954,29 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
         var minutes = $"{limit.TotalMinutes:0} minute{(limit.TotalMinutes == 1 ? "" : "s")}";
         return pending.Length > 0 ? $"still waiting after {minutes} on {pending}" : $"not healthy after {minutes}";
+    }
+
+    /// <summary>Why a container hasn't started, or null once each one that starts on its own has.</summary>
+    private async Task<string?> WaitUntilContainersStartAsync(Deadline deadline, TimeSpan limit, Action<string> progress, CancellationToken cancellationToken)
+    {
+        while (true)
+        {
+            var containers = (await DescribeAspireResourcesAsync(cancellationToken)).Where(r => r.Type is "Container").ToList();
+            var failed = Join(containers.Where(r => r.State is "FailedToStart").Select(r => r.Name));
+            var starting = Join(containers.Where(r => r.State is "Starting" or "Waiting").Select(r => r.Name));
+
+            if (failed.Length > 0)
+                return $"{failed} failed to start";
+
+            if (starting.Length == 0)
+                return null;
+
+            if (deadline.IsOver)
+                return $"still waiting after {limit.TotalMinutes:0} minutes on {starting}";
+
+            progress($"Waiting for {starting}");
+            await Task.Delay(TimeSpan.FromSeconds(2), cancellationToken);
+        }
     }
 
     private const int AspireWaitTimedOut = 17;
@@ -1021,12 +1067,13 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         return Runner.RunAsync(AspireSpec(arguments, progress, timeout, environment), cancellationToken);
     }
 
-    private async Task<bool> AppHostMayBeRunningAsync(CancellationToken cancellationToken)
+    /// <summary>Whether an AppHost of this project runs, or null when aspire ps doesn't say.</summary>
+    private async Task<bool?> AppHostRunsAsync(CancellationToken cancellationToken)
     {
         var ps = await Runner.RunAsync(AspireSpec(["ps", "--format", "Json", "--non-interactive"], _ => { }, TimeSpan.FromMinutes(1)), cancellationToken);
 
         if (ps.Succeeded is false)
-            return true;
+            return null;
 
         try
         {
@@ -1035,7 +1082,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         }
         catch (JsonException)
         {
-            return true;
+            return null;
         }
 
         static IEnumerable<string> Strings(JsonElement element) => element.ValueKind switch

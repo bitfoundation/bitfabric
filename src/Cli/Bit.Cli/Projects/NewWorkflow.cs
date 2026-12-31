@@ -190,7 +190,7 @@ public sealed partial class NewWorkflow(CliServices cli)
 
             if (ready is false)
             {
-                steps.Add("format", StepResult.Skipped("Skipped the migration, the first start and dotnet format", "they need the step that failed"));
+                steps.Add("migration", StepResult.Skipped("Skipped the migration and the first start", "they need the step that failed"));
             }
 
             if (ready && request.NoMigration is false && request.NoRestore && selection.Database is not "Other")
@@ -199,12 +199,12 @@ public sealed partial class NewWorkflow(CliServices cli)
             }
             else if (ready && request.NoMigration is false)
             {
-                await RunProjectStepAsync(steps, context, "migration", "Adding the Initial EF Core migration", projectSteps.MigrationAsync, cancellationToken);
+                await RunProjectStepAsync(steps, context, "migration", "Adding the Initial EF Core migration", (progress, ct) => projectSteps.MigrationAsync(format: request.NoFormat, progress, ct), cancellationToken);
             }
 
-            if (ready && request.NoFormat is false)
+            if (request.NoFormat is false)
             {
-                await RunProjectStepAsync(steps, context, "format", "Formatting the code", projectSteps.FormatAsync, cancellationToken);
+                await RunProjectStepAsync(steps, context, "format", "Formatting the code", (progress, ct) => projectSteps.FormatAsync(restored: ready && request.NoRestore is false, progress, ct), cancellationToken);
             }
 
             if (request.GitHubRepo)

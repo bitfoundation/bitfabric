@@ -23,10 +23,25 @@ public class NewWorkflowTests
         Assert.IsTrue(File.Exists(Path.Combine(host.WorkingDirectory, "Contoso", "src", "Server", "Contoso.Server.Api", "AppCertificate.key")));
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "workload" or "restore" or "build" or "dnx"), Calls(host));
         Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName is "git" or "node" or "docker" or "aspire"), Calls(host));
+        CollectionAssert.AreEqual(new[] { "format whitespace --folder ." }, host.Runner.Calls.Select(c => string.Join(' ', c.Arguments)).Where(c => c.StartsWith("format", StringComparison.Ordinal)).ToArray(), "The project's CI checks the white space, and the rest of the style needs the packages.");
         StringAssert.Contains(host.FlatOutput, "cd Contoso then bit setup");
         StringAssert.Contains(host.FlatOutput, "cd Contoso then bit run");
         Assert.DoesNotContain("Sign in", host.Output, "The project's README names no password.");
         Assert.IsTrue(File.Exists(Path.Combine(host.WorkingDirectory, "Contoso", "Contoso.slnx")));
+    }
+
+    [TestMethod]
+    public async Task NoSetup_Should_LeaveVsCodeAloneUnlessIdeNamesIt()
+    {
+        foreach (var (ide, opens) in new[] { (Array.Empty<string>(), false), (["--ide", "code"], true) })
+        {
+            using var host = new TestHost(HostOs.Linux);
+            host.Runner.Executables["code"] = typeof(TestHost).Assembly.Location;
+            GeneratesProjects(host);
+
+            Assert.AreEqual(0, await host.RunAsync(["new", "Contoso", "--template-package", FakeTemplatePackage(host), "--yes", "--no-setup", "--no-git", "--no-trust", .. ide]), host.Output);
+            Assert.AreEqual(opens, host.Output.Contains("VS Code", StringComparison.Ordinal), host.Output);
+        }
     }
 
     [TestMethod]
@@ -268,7 +283,7 @@ public class NewWorkflowTests
         Assert.AreEqual(CliApp.ExitFailed, exitCode, host.Output);
         StringAssert.Contains(host.FlatOutput, "Contoso isn't ready yet, 1 step failed");
 
-        var order = new[] { "new install", "new bit-bp", FakeWorkloads.Check, "restore", "build Contoso.Web.slnf", "dnx dotnet-ef", "format Contoso" };
+        var order = new[] { "new install", "new bit-bp", FakeWorkloads.Check, "restore", "build Contoso.Web.slnf", "dnx dotnet-ef", "format style Contoso.slnx", "format whitespace --folder ." };
         var dotnetCalls = host.Runner.Calls.Where(c => c.FileName is "dotnet").Select(c => string.Join(' ', c.Arguments)).ToList();
         var positions = order.Select(step => dotnetCalls.FindIndex(call => call.Contains(step, StringComparison.Ordinal))).ToArray();
 
@@ -342,7 +357,7 @@ public class NewWorkflowTests
             "restore Contoso.Web.slnf",
             "build Contoso.Web.slnf",
             "dnx dotnet-ef",
-            "format Contoso.slnx",
+            "format style Contoso.slnx",
             "workload install maui-android",
             "build src/Client/Contoso.Client.Maui/Contoso.Client.Maui.csproj -t:InstallAndroidDependencies",
             "restore Contoso.slnx",
@@ -373,7 +388,7 @@ public class NewWorkflowTests
 
         AssertInOrder(host, [
             "build Contoso.Web.slnf",
-            "format Contoso.slnx",
+            "format style Contoso.slnx",
             "--disable-workspace-trust",
             "start --apphost",
             "stop --apphost",
