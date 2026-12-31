@@ -901,6 +901,9 @@
   <data name="MonitoringAlertConnectionLostBody" xml:space="preserve">
     <value>En person med tilladelse til at se dens tilstandsrapport skal forbinde den igen.</value>
   </data>
+  <data name="MonitoringAlertsNeedSignIn" xml:space="preserve">
+    <value>Dine andre enheder får projektalarmer igen, når du logger ind på dem.</value>
+  </data>
   <data name="MonitoringTestAlertTitle" xml:space="preserve">
     <value>En testalarm for {0}</value>
   </data>

@@ -901,6 +901,9 @@
   <data name="MonitoringAlertConnectionLostBody" xml:space="preserve">
     <value>Alguien con permiso para ver su informe de estado tiene que volver a conectarla.</value>
   </data>
+  <data name="MonitoringAlertsNeedSignIn" xml:space="preserve">
+    <value>Tus otros dispositivos volverán a recibir las alertas de los proyectos cuando inicies sesión en ellos.</value>
+  </data>
   <data name="MonitoringTestAlertTitle" xml:space="preserve">
     <value>Una alerta de prueba para {0}</value>
   </data>

@@ -901,6 +901,9 @@
   <data name="MonitoringAlertConnectionLostBody" xml:space="preserve">
     <value>Iemand die het statusrapport van de app mag zien, moet opnieuw verbinden.</value>
   </data>
+  <data name="MonitoringAlertsNeedSignIn" xml:space="preserve">
+    <value>Je andere apparaten krijgen weer projectmeldingen zodra je je daar aanmeldt.</value>
+  </data>
   <data name="MonitoringTestAlertTitle" xml:space="preserve">
     <value>Een testmelding voor {0}</value>
   </data>

@@ -901,6 +901,9 @@
   <data name="MonitoringAlertConnectionLostBody" xml:space="preserve">
     <value>Någon som får se dess hälsorapport måste ansluta den igen.</value>
   </data>
+  <data name="MonitoringAlertsNeedSignIn" xml:space="preserve">
+    <value>Dina andra enheter får projektlarm igen när du loggar in på dem.</value>
+  </data>
   <data name="MonitoringTestAlertTitle" xml:space="preserve">
     <value>Ett testlarm för {0}</value>
   </data>

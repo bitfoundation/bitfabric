@@ -901,6 +901,9 @@
   <data name="MonitoringAlertConnectionLostBody" xml:space="preserve">
     <value>Someone allowed to see its health report has to reconnect it.</value>
   </data>
+  <data name="MonitoringAlertsNeedSignIn" xml:space="preserve">
+    <value>Your other devices get project alerts again once you sign in on them.</value>
+  </data>
   <data name="MonitoringTestAlertTitle" xml:space="preserve">
     <value>A test alert for {0}</value>
   </data>
