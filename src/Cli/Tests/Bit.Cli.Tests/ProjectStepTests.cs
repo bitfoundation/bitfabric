@@ -208,24 +208,31 @@ public class ProjectStepTests
     }
 
     [TestMethod]
-    [DataRow("Jane.Doe@git.com", true)]
-    [DataRow("jane@contoso.com", false)]
-    public async Task TheGitHubRepo_Should_CommitAsTheGitHubAccountFromNowOnOnlyInPlaceOfTheUserName(string email, bool switched)
+    public async Task GitWithoutAnyIdentity_Should_CommitWithAnAddressNobodyCanHave()
+    {
+        using var host = new TestHost(variables: new Dictionary<string, string> { ["USERNAME"] = "Jane Doe" });
+        host.Runner.Executables["git"] = "git";
+        host.Runner.On("git", "rev-parse", 128, "fatal: not a git repository");
+        var commits = 0;
+        host.Runner.On("git", "commit", _ => new ProcessResult { ExitCode = ++commits == 1 ? 128 : 0, Output = commits == 1 ? "*** Please tell me who you are." : "" });
+
+        var result = await new ProjectSteps(host.Services, CreateFakeProject(host, "Contoso")).GitAsync(_ => { }, CancellationToken.None);
+
+        StringAssert.Contains(result.Detail, "Jane Doe <Jane.Doe@users.invalid>");
+    }
+
+    [TestMethod]
+    public async Task AHomeFolderKeptInGit_Should_NotBeTheRepositoryOfTheProjectsInIt()
     {
         using var host = new TestHost();
+        host.Runner.Executables["git"] = "git";
+        host.Runner.On("git", "rev-parse", 0, host.Home.Replace('\\', '/') + "\n");
         var project = CreateFakeProject(host, "Contoso");
-        project.GitReady = true;
-        host.Runner.Executables["gh"] = "/usr/bin/gh";
-        host.Runner.On("git", "config --local user.email", 0, email + "\n");
-        host.Runner.On("gh", "api user", 0, "jane-doe\n");
-        host.Runner.On("gh", "api user --hostname github.com --jq .id,.login", 0, "583231\njane-doe\n");
 
-        await new ProjectSteps(host.Services, project).GitHubRepositoryAsync(_ => { }, CancellationToken.None);
+        var result = await new ProjectSteps(host.Services, project).GitAsync(_ => { }, CancellationToken.None);
 
-        var git = host.Runner.Calls.Where(c => c.FileName is "git").Select(c => string.Join(' ', c.Arguments)).ToList();
-        var configs = git.Where(c => c.StartsWith("config user.", StringComparison.Ordinal)).ToArray();
-        CollectionAssert.AreEqual(switched ? new[] { "config user.name jane-doe", "config user.email 583231+jane-doe@users.noreply.github.com" } : Array.Empty<string>(), configs);
-        Assert.IsFalse(git.Any(c => c.StartsWith("commit", StringComparison.Ordinal)), "The first commit, which the license names, is never rewritten.");
+        Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail);
+        Assert.IsTrue(project.GitReady);
     }
 
     [TestMethod]
@@ -258,6 +265,7 @@ public class ProjectStepTests
         var config = host.Runner.Calls.Single(c => string.Join(' ', c.Arguments) == "config core.longpaths true");
         Assert.AreEqual(Path.GetDirectoryName(project.Directory), config.WorkingDirectory);
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "init"), "No repository goes inside the existing one.");
+        StringAssert.Contains(result.Hint, "git init");
     }
 
     [TestMethod]
@@ -1565,30 +1573,38 @@ public class ProjectStepTests
         Assert.AreEqual(StepStatus.Failed, missing.Status);
 
         host.Runner.Executables["gh"] = "/usr/bin/gh";
-        host.Runner.On("gh", "auth status", 1, "You are not logged into any GitHub hosts.");
+        host.Runner.On("gh", "auth status", 0, "github.contoso.com\n  Logged in to github.contoso.com account jane");
+        host.Runner.On("gh", "auth status --hostname github.com", 1, "You are not logged into any accounts on github.com");
 
         var signedOut = await steps.GitHubRepositoryAsync(_ => { }, CancellationToken.None);
-        Assert.AreEqual(StepStatus.Warning, signedOut.Status);
+        Assert.AreEqual(StepStatus.Failed, signedOut.Status, "--github-repo asked for it.");
         StringAssert.StartsWith(signedOut.FollowUp, "gh auth login --web\ncd ");
         StringAssert.Contains(signedOut.FollowUp, "gh repo create Contoso --private --source . --remote origin");
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments is ["repo", "create", ..]));
 
         project.GitReady = false;
-        Assert.AreEqual(StepStatus.Skipped, (await steps.GitHubRepositoryAsync(_ => { }, CancellationToken.None)).Status);
+        var uncommitted = await steps.GitHubRepositoryAsync(_ => { }, CancellationToken.None);
+        Assert.AreEqual(StepStatus.Failed, uncommitted.Status);
+        StringAssert.Contains(uncommitted.FollowUp, "git init -b main\ngit add -A\n");
     }
 
     [TestMethod]
-    public async Task GitHubSignIn_Should_SetUpGitFirstSoGhAsksNothingButTheCode()
+    [DataRow(0)]
+    [DataRow(1)]
+    public async Task GitHubSignIn_Should_ChangeTheUsersGitSettingsOnlyOnceItSucceeded(int exitCode)
     {
         using var host = new TestHost();
         var project = CreateFakeProject(host, "Contoso");
         host.Runner.Executables["gh"] = "/usr/bin/gh";
+        host.Runner.On("gh", "auth login", exitCode);
 
         var result = await new ProjectSteps(host.Services, project).GitHubSignInAsync(_ => { }, CancellationToken.None);
 
-        Assert.AreEqual(StepStatus.Succeeded, result.Status);
-        CollectionAssert.AreEqual(new[] { "auth setup-git --hostname github.com --force", "auth login --web --clipboard --git-protocol https --hostname github.com" },
-            host.Runner.Calls.Where(c => c.FileName is "gh").Select(c => string.Join(' ', c.Arguments)).ToArray());
+        Assert.AreEqual(exitCode == 0 ? StepStatus.Succeeded : StepStatus.Warning, result.Status);
+        var gh = host.Runner.Calls.Where(c => c.FileName is "gh").ToList();
+        CollectionAssert.AreEqual(new[] { "auth login --web --clipboard --git-protocol https --hostname github.com", "auth setup-git --hostname github.com" }[..(exitCode == 0 ? 2 : 1)],
+            gh.Select(c => string.Join(' ', c.Arguments)).ToArray());
+        Assert.AreEqual("!gh auth git-credential", gh[0].Environment?["GIT_CONFIG_VALUE_0"], "Without gh as git's helper, gh asks whether to make it that, on top of the code.");
     }
 
     [TestMethod]
