@@ -117,7 +117,13 @@ jobs:
           files: 'src/**/appsettings*json'
         env:
           StatusPageSummaryUrl: ${{ vars.STATUS_PAGE_SUMMARY_URL }}
-          ServerAddress: ${{ vars.SERVER_API_ADDRESS || vars.SERVER_ADDRESS }}
+#if (api == "Standalone")
+          ServerAddress: ${{ vars.SERVER_API_ADDRESS }}
+#else
+          # The website calls the api at the address it was opened at, whichever of the app's addresses that is. The apps' builds
+          # below take SERVER_ADDRESS.
+          ServerAddress: '/'
+#endif
           # The pages and the apps post their telemetry to the web app's own address, whose /v1/ paths go to the dashboard.
           # The landing page's servers override it with the landing page's own address.
           Belemetry.OtlpEndpoint: ${{ vars.SERVER_ADDRESS }}

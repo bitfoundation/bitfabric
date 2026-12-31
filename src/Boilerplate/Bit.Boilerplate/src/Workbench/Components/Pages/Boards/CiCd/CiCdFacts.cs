@@ -280,7 +280,7 @@ public static class CiCdFacts
             files: 'src/**/appsettings*json'
           env:
             StatusPageSummaryUrl: ${{ vars.STATUS_PAGE_SUMMARY_URL }}
-            ServerAddress: ${{ vars.SERVER_API_ADDRESS || vars.SERVER_ADDRESS }}
+            ServerAddress: '/' # SERVER_API_ADDRESS, where the api has an address of its own
             Belemetry.OtlpEndpoint: ${{ vars.SERVER_ADDRESS }}
         """, [4, 6, 7, 8]);
 
@@ -346,7 +346,7 @@ public static class CiCdFacts
     public static readonly string[][] SettingRows =
     [
         //#if (api == "Integrated")
-        ["`SERVER_ADDRESS`", "variable", "The web app's public address. Every app is built with it as `ServerAddress` and posts its telemetry there, and the deployment adds it to the app's `TrustedOrigins`"],
+        ["`SERVER_ADDRESS`", "variable", "The web app's public address. The Android, iOS, Windows and macOS apps are built with it as `ServerAddress`, every app posts its telemetry there, and the deployment adds it to the app's `TrustedOrigins`"],
         //#else
         //#if (IsInsideProjectTemplate == true)
         /*
