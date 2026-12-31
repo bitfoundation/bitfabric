@@ -1339,7 +1339,11 @@ public static partial class Program
             => AddCachedCheckIfConfigured(name, HealthCheckCategories.AI, configured, settings, sp => ActivatorUtilities.CreateInstance<THealthCheck>(sp), cacheDuration: TimeSpan.FromMinutes(5), timeout: TimeSpan.FromSeconds(20));
 
         AddAICheck<AIChatAgentHealthCheck>("aiChat", string.IsNullOrWhiteSpace(ai?.OpenAI?.ChatApiKey) is false, "AI:OpenAI:ChatApiKey");
-        AddAICheck<AIEmbeddingHealthCheck>("aiEmbedding", string.IsNullOrWhiteSpace(ai?.OpenAI?.EmbeddingApiKey) is false || string.IsNullOrWhiteSpace(ai?.HuggingFace?.EmbeddingEndpoint) is false, "AI:OpenAI:EmbeddingApiKey or AI:HuggingFace:EmbeddingEndpoint");
+        //#if (database == "PostgreSQL" || database == "SqlServer")
+        AddAICheck<AIEmbeddingHealthCheck>("aiEmbedding",
+            AppDbContext.IsEmbeddingEnabled && (string.IsNullOrWhiteSpace(ai?.OpenAI?.EmbeddingApiKey) is false || string.IsNullOrWhiteSpace(ai?.HuggingFace?.EmbeddingEndpoint) is false),
+            "AppDbContext.IsEmbeddingEnabled, with AI:OpenAI:EmbeddingApiKey or AI:HuggingFace:EmbeddingEndpoint,");
+        //#endif
         //#if (signalR == true)
         AddAICheck<SpeechToTextHealthCheck>("aiSpeechToText", string.IsNullOrWhiteSpace(ai?.OpenAI?.SpeechToTextApiKey) is false, "AI:OpenAI:SpeechToTextApiKey");
         AddAICheck<TextToSpeechHealthCheck>("aiTextToSpeech", string.IsNullOrWhiteSpace(ai?.OpenAI?.TextToSpeechApiKey) is false, "AI:OpenAI:TextToSpeechApiKey");
@@ -1354,6 +1358,7 @@ public static partial class Program
         }
 
         TalksToOpenAI("aiChat", ai?.OpenAI?.ChatEndpoint, ai?.OpenAI?.ChatModel);
+        //#if (database == "PostgreSQL" || database == "SqlServer")
         if (string.IsNullOrWhiteSpace(ai?.OpenAI?.EmbeddingApiKey) is false)
         {
             TalksToOpenAI("aiEmbedding", ai?.OpenAI?.EmbeddingEndpoint, ai?.OpenAI?.EmbeddingModel);
@@ -1362,6 +1367,7 @@ public static partial class Program
         {
             healthChecksBuilder.TalksTo("aiEmbedding", "Hugging Face", HealthCheckDependency.HostOf(ai?.HuggingFace?.EmbeddingEndpoint));
         }
+        //#endif
         //#if (signalR == true)
         TalksToOpenAI("aiSpeechToText", ai?.OpenAI?.SpeechToTextEndpoint, ai?.OpenAI?.SpeechToTextModel);
         TalksToOpenAI("aiTextToSpeech", ai?.OpenAI?.TextToSpeechEndpoint, ai?.OpenAI?.TextToSpeechModel);

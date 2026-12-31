@@ -384,7 +384,9 @@ public static class LoggingFacts
         //#endif
         //#if (signalR == true || database == "PostgreSQL" || database == "SqlServer")
         ["`aiChat`", "Gets a real answer, at most 16 output tokens, from an Agent Framework agent built on the app's `IChatClient`, so it also catches exhausted quota or billing.", "AI"],
-        ["`aiEmbedding`", "Embeds one word with the app's embedding generator, whichever provider is configured (OpenAI compatible or HuggingFace).", "AI"],
+        //#if (database == "PostgreSQL" || database == "SqlServer")
+        ["`aiEmbedding`", "Embeds one word with the app's embedding generator, whichever provider is configured (OpenAI compatible or HuggingFace), once `AppDbContext.IsEmbeddingEnabled` is on.", "AI"],
+        //#endif
         //#endif
         //#if (signalR == true)
         ["`aiSpeechToText`", "Transcribes half a second of silence that the check generates.", "AI"],
