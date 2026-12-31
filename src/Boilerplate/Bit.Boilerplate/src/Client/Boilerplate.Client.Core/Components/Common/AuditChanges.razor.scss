@@ -60,8 +60,8 @@ dd {
 ::deep .arrow {
     --bit-Icon-size: 0.625rem;
     --bit-Icon-color: #{$bit-color-foreground-secondary};
+}
 
-    &:dir(rtl) {
-        transform: scaleX(-1);
-    }
+[dir="rtl"] * ::deep .arrow {
+    transform: scaleX(-1);
 }

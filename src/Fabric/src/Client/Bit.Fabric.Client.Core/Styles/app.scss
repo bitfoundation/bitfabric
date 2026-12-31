@@ -25,7 +25,10 @@ html, body, #app-container {
     width: 100%;
     height: 100%;
     overflow: auto;
-    scroll-behavior: smooth;
+
+    @media (prefers-reduced-motion: no-preference) {
+        scroll-behavior: smooth;
+    }
 
     @include lt-md {
         overflow: hidden;
@@ -155,9 +158,9 @@ p {
 }
 
 .validation-message {
-    font-size: 12px;
+    font-size: 0.75rem;
     text-align: start;
-    line-height: 16px;
+    line-height: 1rem;
     // Clear of the ring around the field that has the focus.
     margin-top: 0.25rem;
     color: $bit-color-error-foreground;
@@ -191,7 +194,7 @@ p {
 .app-tabs {
     --app-tabs-fade: to left;
 
-    &:dir(rtl) {
+    [dir="rtl"] & {
         --app-tabs-fade: to right;
     }
 

@@ -388,7 +388,7 @@
     clip-path: inset(0 100% 0 0);
     animation: np-mv-type 1.1s steps(var(--chars, 12)) .3s forwards;
 
-    &:dir(rtl) {
+    [dir="rtl"] & {
         clip-path: inset(0 0 0 100%);
         animation-name: np-mv-type-rtl;
     }

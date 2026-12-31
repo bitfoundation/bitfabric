@@ -129,9 +129,9 @@
     .account-text {
         unicode-bidi: plaintext;
         text-align: left;
-
-        &:dir(rtl) {
-            text-align: right;
-        }
     }
+}
+
+[dir="rtl"] * ::deep .account-text {
+    text-align: right;
 }

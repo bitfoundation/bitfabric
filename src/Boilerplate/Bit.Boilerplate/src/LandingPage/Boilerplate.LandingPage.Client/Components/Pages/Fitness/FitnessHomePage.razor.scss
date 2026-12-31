@@ -536,7 +536,7 @@
         background: linear-gradient(90deg, var(--lp-accent) 50%, var(--lp-bg) 50%);
     }
 
-    .is-building:dir(rtl)::before {
+    [dir="rtl"] & .is-building::before {
         background: linear-gradient(270deg, var(--lp-accent) 50%, var(--lp-bg) 50%);
     }
 

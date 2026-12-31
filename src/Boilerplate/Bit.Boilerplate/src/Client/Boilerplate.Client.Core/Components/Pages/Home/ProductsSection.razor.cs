@@ -13,6 +13,7 @@ public partial class ProductsSection
     /// <summary>Divides by the two, three and four columns the grid has on a phone, a tablet and a desktop.</summary>
     public const int PageSize = 12;
 
+    [AutoInject] private Window window = default!;
     [AutoInject] private IProductViewController productViewController = default!;
 
     /// <summary>What the products are searched for: words of their name or of their category's.</summary>
@@ -106,6 +107,8 @@ public partial class ProductsSection
 
     public async Task ScrollIntoView(bool smoothly = true)
     {
+        smoothly = smoothly && (await window.MatchMedia("(prefers-reduced-motion: reduce)")).Matches is false;
+
         await sectionRef.ScrollIntoView(new ScrollIntoViewOptions
         {
             Behavior = smoothly ? ScrollBehavior.Smooth : ScrollBehavior.Instant,

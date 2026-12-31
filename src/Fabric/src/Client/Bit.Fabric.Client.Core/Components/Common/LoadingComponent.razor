@@ -93,6 +93,11 @@
                 animation-delay: -1.6s;
             }
 
+    @@media (prefers-reduced-motion: reduce) {
+        .bit-lds-grid div {
+            animation: none;
+        }
+    }
 
     @@keyframes bit-lds-grid {
         0%, 100% {

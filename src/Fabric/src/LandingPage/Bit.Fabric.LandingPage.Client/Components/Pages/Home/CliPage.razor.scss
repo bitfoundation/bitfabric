@@ -76,7 +76,7 @@
     color: $bit-color-primary-text;
     font-size: $bit-typography-fs-sm;
 
-    &:dir(rtl) {
+    [dir="rtl"] & {
         border-radius: $bit-shape-radius-surface $bit-shape-radius-surface $bit-shape-radius-surface $bit-shape-radius-sm;
     }
 }
@@ -321,7 +321,7 @@
     background: $bit-color-background-secondary;
 
     // The line reads left to right in every language, so its own padding stays on its left
-    &:dir(rtl) {
+    [dir="rtl"] & {
         padding: .625rem 1rem .625rem .625rem;
     }
 

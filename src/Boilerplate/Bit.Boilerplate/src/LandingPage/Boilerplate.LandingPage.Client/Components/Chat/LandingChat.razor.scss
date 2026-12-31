@@ -172,7 +172,7 @@
     writing-mode: vertical-rl;
     transform: translateY(-50%);
 
-    &:dir(rtl) {
+    [dir="rtl"] & {
         right: auto;
         left: 0;
         transform: translateY(-50%) rotate(180deg);
@@ -187,7 +187,7 @@
         writing-mode: horizontal-tb;
         transform: none;
 
-        &:dir(rtl) {
+        [dir="rtl"] & {
             right: auto;
             left: max(16px, var(--lp-inset-left));
             transform: none;

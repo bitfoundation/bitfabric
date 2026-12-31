@@ -130,11 +130,6 @@
         color: var(--tone-text);
     }
 
-    // The app's report comes in its own language, often English in a Persian page, whose digits then stay Latin.
-    .report-text:dir(ltr) {
-        font-family: "Vazirmatn", var(--app-preset-font-family);
-    }
-
     // A part's last results, oldest first; time runs left to right in every language.
     .rounds {
         gap: 3px;

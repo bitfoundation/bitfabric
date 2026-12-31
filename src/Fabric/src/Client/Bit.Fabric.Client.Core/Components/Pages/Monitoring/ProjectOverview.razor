@@ -150,12 +150,12 @@ else
 
                                 @if (string.IsNullOrWhiteSpace(check.About) is false)
                                 {
-                                    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground"><bdi class="report-text">@check.About</bdi></BitText>
+                                    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground"><bdi class="@DigitsClass(check.About)">@check.About</bdi></BitText>
                                 }
 
                                 @if (tone is not Tone.Healthy && string.IsNullOrWhiteSpace(check.Description) is false)
                                 {
-                                    <BitText Typography="BitTypography.Body2" Class="check-description"><bdi class="report-text">@check.Description</bdi></BitText>
+                                    <BitText Typography="BitTypography.Body2" Class="check-description"><bdi class="@DigitsClass(check.Description)">@check.Description</bdi></BitText>
                                 }
 
                                 @if (tone is not Tone.NotConfigured)
