@@ -1,8 +1,8 @@
-using Microsoft.AspNetCore.OutputCaching;
-using Microsoft.Extensions.Configuration;
 using Bit.Fabric.Server.Shared;
 using Bit.Fabric.Server.Shared.Infrastructure.Services;
 using Bit.Fabric.Shared.Infrastructure.Attributes;
+using Microsoft.AspNetCore.OutputCaching;
+using Microsoft.Extensions.Configuration;
 
 namespace Bit.Fabric.Tests.Features.Caching;
 
