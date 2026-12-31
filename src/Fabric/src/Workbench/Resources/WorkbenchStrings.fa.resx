@@ -579,6 +579,15 @@
     <data name="SettingsPasskeyUnavailable" xml:space="preserve">
         <value>روی این دستگاه ممکن نیست</value>
     </data>
+    <data name="SettingsSwitchPrivileged" xml:space="preserve">
+        <value>این دستگاه</value>
+    </data>
+    <data name="SettingsPrivileged" xml:space="preserve">
+        <value>دسترسی ممتاز</value>
+    </data>
+    <data name="SettingsNotPrivileged" xml:space="preserve">
+        <value>بدون دسترسی ممتاز، همهٔ جاها پر است</value>
+    </data>
     <data name="SettingsSwitchConfirm" xml:space="preserve">
         <value>تأیید هویت</value>
     </data>
@@ -794,6 +803,9 @@
     <data name="AccountLockDialogUnlock" xml:space="preserve">
         <value>باز کردن حساب قفل‌شده</value>
     </data>
+    <data name="AccountLockDialogUnlockLast" xml:space="preserve">
+        <value>باز کردن قفل، آخرین تلاش</value>
+    </data>
     <data name="OAuthLeavesNote" xml:space="preserve">
         <value>در برنامه، مرورگر حالا با این پاسخ به برنامه‌ی درخواست‌کننده برمی‌گردد.</value>
     </data>
@@ -895,6 +907,15 @@
     </data>
     <data name="SignInSurfaceDialog" xml:space="preserve">
         <value>پنجره</value>
+    </data>
+    <data name="SignInSwitchSignUp" xml:space="preserve">
+        <value>ثبت‌نام</value>
+    </data>
+    <data name="SignInSignUpOpen" xml:space="preserve">
+        <value>باز</value>
+    </data>
+    <data name="SignInSignUpClosed" xml:space="preserve">
+        <value>بسته</value>
     </data>
     <data name="SitePricingTitle" xml:space="preserve">
         <value>قیمت‌ها</value>

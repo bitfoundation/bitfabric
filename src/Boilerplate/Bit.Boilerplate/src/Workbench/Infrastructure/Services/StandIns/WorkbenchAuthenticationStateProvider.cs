@@ -1,5 +1,6 @@
 //+:cnd:noEmit
 using System.Security.Claims;
+using Boilerplate.Workbench.Components.Pages.AppPages.Settings.Data;
 using Microsoft.AspNetCore.Components.Authorization;
 //#if (multitenant == true)
 using Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
@@ -22,7 +23,8 @@ public sealed class WorkbenchAuthenticationStateProvider : AuthenticationStatePr
     private object shown;
 
     /// <summary>What the user's claims come from.</summary>
-    private object Current => (scenarioState.Scenario.Auth, scenarioState.Scenario.User
+    private object Current => (scenarioState.Scenario.Auth, scenarioState.Scenario.User,
+        scenarioState.Scenario.GetSwitch(SettingsSampleAccount.PrivilegedSwitch), scenarioState.Scenario.GetSwitch(SettingsSampleAccount.TwoFactorSwitch)
         //#if (multitenant == true)
         , tenants.Current?.Id
         //#endif

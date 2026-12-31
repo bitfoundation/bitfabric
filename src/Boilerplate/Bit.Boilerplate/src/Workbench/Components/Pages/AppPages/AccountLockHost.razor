@@ -4,7 +4,7 @@
 @attribute [Authorize]
 @inherits WorkbenchComponentBase
 
-<BitButton IconName="@BitIconName.Lock" OnClick="() => isOpen = true">
+<BitButton IconName="@BitIconName.Lock" OnClick="Open">
     @AppLocalizer[IsUnlock ? nameof(AppStrings.EnterPinTitle) : nameof(AppStrings.LockAccountTitle)]
 </BitButton>
 

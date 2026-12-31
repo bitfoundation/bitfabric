@@ -579,6 +579,15 @@
     <data name="SettingsPasskeyUnavailable" xml:space="preserve">
         <value>Impossible sur cet appareil</value>
     </data>
+    <data name="SettingsSwitchPrivileged" xml:space="preserve">
+        <value>Cet appareil</value>
+    </data>
+    <data name="SettingsPrivileged" xml:space="preserve">
+        <value>Privilégié</value>
+    </data>
+    <data name="SettingsNotPrivileged" xml:space="preserve">
+        <value>Non privilégié, toutes les places sont prises</value>
+    </data>
     <data name="SettingsSwitchConfirm" xml:space="preserve">
         <value>Confirmer votre identité</value>
     </data>
@@ -794,6 +803,9 @@ Plus dans [vos paramètres](/settings).</value>
     <data name="AccountLockDialogUnlock" xml:space="preserve">
         <value>Ouvrir un compte verrouillé</value>
     </data>
+    <data name="AccountLockDialogUnlockLast" xml:space="preserve">
+        <value>Déverrouiller, dernier essai</value>
+    </data>
     <data name="OAuthLeavesNote" xml:space="preserve">
         <value>Dans l’application, le navigateur retourne maintenant à l’application demandeuse avec cette réponse.</value>
     </data>
@@ -895,6 +907,15 @@ Plus dans [vos paramètres](/settings).</value>
     </data>
     <data name="SignInSurfaceDialog" xml:space="preserve">
         <value>Boîte de dialogue</value>
+    </data>
+    <data name="SignInSwitchSignUp" xml:space="preserve">
+        <value>Inscription</value>
+    </data>
+    <data name="SignInSignUpOpen" xml:space="preserve">
+        <value>Ouverte</value>
+    </data>
+    <data name="SignInSignUpClosed" xml:space="preserve">
+        <value>Fermée</value>
     </data>
     <data name="SitePricingTitle" xml:space="preserve">
         <value>Tarifs</value>

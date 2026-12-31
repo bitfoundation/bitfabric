@@ -375,6 +375,15 @@
     <data name="SettingsPasskeyUnavailable" xml:space="preserve">
         <value>No es posible en este dispositivo</value>
     </data>
+    <data name="SettingsSwitchPrivileged" xml:space="preserve">
+        <value>Este dispositivo</value>
+    </data>
+    <data name="SettingsPrivileged" xml:space="preserve">
+        <value>Privilegiado</value>
+    </data>
+    <data name="SettingsNotPrivileged" xml:space="preserve">
+        <value>Sin privilegio, todas las plazas ocupadas</value>
+    </data>
     <data name="SettingsSwitchConfirm" xml:space="preserve">
         <value>Confirmar que eres tú</value>
     </data>
@@ -1119,6 +1128,9 @@ Más en [tus ajustes](/settings).</value>
     <data name="AccountLockDialogUnlock" xml:space="preserve">
         <value>Abrir una cuenta bloqueada</value>
     </data>
+    <data name="AccountLockDialogUnlockLast" xml:space="preserve">
+        <value>Desbloquear, último intento</value>
+    </data>
     <data name="AppConfirmTitle" xml:space="preserve">
         <value>Confirmar</value>
     </data>
@@ -1469,6 +1481,15 @@ Más en [tus ajustes](/settings).</value>
     </data>
     <data name="SignInSurfaceDialog" xml:space="preserve">
         <value>Diálogo</value>
+    </data>
+    <data name="SignInSwitchSignUp" xml:space="preserve">
+        <value>Registro</value>
+    </data>
+    <data name="SignInSignUpOpen" xml:space="preserve">
+        <value>Abierto</value>
+    </data>
+    <data name="SignInSignUpClosed" xml:space="preserve">
+        <value>Cerrado</value>
     </data>
     <data name="NotAuthorizedCaseInvited" xml:space="preserve">
         <value>Solo una invitación</value>

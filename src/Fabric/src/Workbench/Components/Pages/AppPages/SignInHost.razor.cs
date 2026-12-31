@@ -43,6 +43,10 @@ public partial class SignInHost
     public const string PageSurface = "page";
     public const string DialogSurface = "dialog";
 
+    public const string SignUpSwitch = "sign-up";
+    public const string SignUpOpen = "open";
+    public const string SignUpClosed = "closed";
+
     [AutoInject] private ClientCoreSettings settings = default!;
     [AutoInject] private BitModalService modalService = default!;
     [AutoInject] private WorkbenchAccess access = default!;
@@ -89,8 +93,11 @@ public partial class SignInHost
         // Google's button draws on the web; the native apps' sheet takes its place (See WorkbenchOneTapSignIn).
         settings.GoogleClientId = oneTapCase is GoogleWeb ? WorkbenchOneTapSignIn.PlaceholderGoogleClientId : null;
 
+        var signUp = Pick(Scenario, SignUpSwitch);
+        settings.FeatureSwitches.SignUp = signUp is SignUpOpen;
+
         // A new page for each pick: the button reads all of this once, as it starts.
-        key = $"{step} {oneTapCase} {providers} {passkey} {surface}";
+        key = $"{step} {oneTapCase} {providers} {passkey} {surface} {signUp}";
     }
 
     /// <summary>Puts what opens the step into the view's address, where the app's panel reads it as it starts, so the page waits for it.</summary>
