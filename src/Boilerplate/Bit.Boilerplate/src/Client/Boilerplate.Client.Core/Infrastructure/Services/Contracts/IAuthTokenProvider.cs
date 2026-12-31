@@ -20,41 +20,42 @@ public interface IAuthTokenProvider
         if (string.IsNullOrWhiteSpace(accessToken) is true)
             return Anonymous();
 
-        IEnumerable<Claim>? claims;
+        var token = lastRead;
 
-        try
+        if (token?.Text != accessToken)
         {
-            claims = ReadClaims(accessToken, validateExpiry, minimumLifetime);
+            try
+            {
+                token = Read(accessToken);
+            }
+            catch (Exception exp) when (exp is FormatException or JsonException or IndexOutOfRangeException or ArgumentException)
+            {
+                return Anonymous();
+            }
+
+            if (token is null)
+                return Anonymous();
+
+            lastRead = token;
         }
-        catch (Exception exp) when (exp is FormatException or JsonException or IndexOutOfRangeException or ArgumentException)
-        {
-            return Anonymous();
-        }
 
-        if (claims is null)
+        if (validateExpiry && (token.ExpiresOn is null || token.ExpiresOn <= TimeProvider.GetUtcNow() + minimumLifetime))
             return Anonymous();
 
-        var identity = new ClaimsIdentity(claims: claims, authenticationType: "Bearer", nameType: NameType, roleType: RoleType);
-
-        var claimPrinciple = new ClaimsPrincipal(identity);
-
-        return claimPrinciple;
+        return new(new ClaimsIdentity(claims: token.Claims, authenticationType: "Bearer", nameType: NameType, roleType: RoleType));
     }
 
-    private static IEnumerable<Claim>? ReadClaims(string accessToken, bool validateExpiry, TimeSpan minimumLifetime)
+    private sealed record ReadToken(string Text, List<Claim> Claims, DateTimeOffset? ExpiresOn);
+
+    /// <summary>The last token that was read: a page asks for the same token's claims dozens of times.</summary>
+    private static volatile ReadToken? lastRead;
+
+    private static ReadToken? Read(string accessToken)
     {
         var parsedClaims = DeserializeAccessToken(accessToken);
 
         if (parsedClaims is null)
             return null;
-
-        if (validateExpiry)
-        {
-            if (parsedClaims.TryGetValue("exp", out var exp) is false ||
-                long.TryParse(exp.ToString(), out var expSeconds) is false ||
-                DateTimeOffset.FromUnixTimeSeconds(expSeconds) <= TimeProvider.GetUtcNow() + minimumLifetime)
-                return null;
-        }
 
         var claims = new List<Claim>();
         foreach (var keyValue in parsedClaims)
@@ -75,7 +76,9 @@ public interface IAuthTokenProvider
         foreach (var feat in AppFeatures.GetRoleImpliedFeatures(role => claims.Any(c => c.Type == RoleType && c.Value == role)))
             claims.Add(new Claim(AppClaimTypes.FEATURES, feat.Value));
 
-        return claims;
+        return new(accessToken, claims, parsedClaims.TryGetValue("exp", out var exp) && long.TryParse(exp.ToString(), out var expSeconds)
+            ? DateTimeOffset.FromUnixTimeSeconds(expSeconds)
+            : null);
     }
 
     private static Dictionary<string, JsonElement>? DeserializeAccessToken(string accessToken)

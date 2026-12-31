@@ -30,11 +30,14 @@ public class TokensStayWhereTheyBelongTests
         }
 
         // A good token still reads as its user...
-        var user = IAuthTokenProvider.ParseAccessToken(Token($$"""{"name":"the-user","exp":{{DateTimeOffset.UtcNow.AddMinutes(5).ToUnixTimeSeconds()}}}"""), validateExpiry: true);
+        var goodToken = Token($$"""{"name":"the-user","exp":{{DateTimeOffset.UtcNow.AddMinutes(5).ToUnixTimeSeconds()}}}""");
+        var user = IAuthTokenProvider.ParseAccessToken(goodToken, validateExpiry: true);
         Assert.IsTrue(user.IsAuthenticated());
         var name = user.FindFirst("name");
         Assert.IsNotNull(name);
         Assert.AreEqual("the-user", name.Value);
+        Assert.IsFalse(IAuthTokenProvider.ParseAccessToken(goodToken, validateExpiry: true, minimumLifetime: TimeSpan.FromMinutes(10)).IsAuthenticated(),
+            "The expiry isn't checked again for a token that was already read.");
 
         // ...while an expired one, or one whose expiry can't be read, counts as expired, so it gets refreshed. The app can
         // still show the user from it before the refresh comes back.
