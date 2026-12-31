@@ -65,7 +65,7 @@ public class ProductListAnswersODataQueriesTests
 
         foreach (var (item, expected) in selected.Zip(expectedSelection))
         {
-            Assert.AreSequenceEqual(new[] { "name", "shortid" }, item!.AsObject().Select(pair => pair.Key.ToLowerInvariant()).Order().ToArray(), $"$select=ShortId,Name answers {item.ToJsonString()}.");
+            Assert.AreSequenceEqual(new[] { "name", "shortId" }, item!.AsObject().Select(pair => pair.Key).Order().ToArray(), $"$select=ShortId,Name answers {item.ToJsonString()}.");
             Assert.AreEqual(expected.ShortId, ValueOf(item, "shortId")!.GetValue<int>());
             Assert.AreEqual(expected.Name, ValueOf(item, "name")!.GetValue<string>());
         }
@@ -128,9 +128,7 @@ public class ProductListAnswersODataQueriesTests
         return JsonNode.Parse(body)!.AsArray();
     }
 
-    /// <summary>Case-insensitive: a plain answer is camelCase, a $select'ed one has the CLR names.</summary>
-    private static JsonNode? ValueOf(JsonNode? item, string name) =>
-        item!.AsObject().FirstOrDefault(pair => string.Equals(pair.Key, name, StringComparison.OrdinalIgnoreCase)).Value;
+    private static JsonNode? ValueOf(JsonNode? item, string name) => item![JsonNamingPolicy.CamelCase.ConvertName(name)];
 
     private static string Literal(string value) => Uri.EscapeDataString(value.Replace("'", "''"));
 

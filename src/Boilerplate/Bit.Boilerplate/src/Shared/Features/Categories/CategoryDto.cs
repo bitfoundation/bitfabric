@@ -21,6 +21,7 @@ public partial class CategoryDto
     public int ProductsCount { get; set; }
 
     /// <summary>The main picture of one of its products, which stands for the category in the store.</summary>
+    [NotMapped]
     public Guid? CoverImageId { get; set; }
 
     public long Version { get; set; }

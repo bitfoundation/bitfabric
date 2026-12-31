@@ -24,16 +24,8 @@ public partial class UserSessionDto
     /// </summary>
     public long RenewedOn { get; set; }
 
-    public DateTimeOffset RenewedOnDateTimeOffset
-    {
-        get
-        {
-            // Unix epoch starts at 1970-01-01 00:00:00 UTC
-            DateTimeOffset epoch = new DateTimeOffset(1970, 1, 1, 0, 0, 0, TimeSpan.Zero);
-            // Add the Unix timestamp (in seconds) to the epoch
-            return epoch.AddSeconds(RenewedOn);
-        }
-    }
+    [NotMapped]
+    public DateTimeOffset RenewedOnDateTimeOffset => DateTimeOffset.FromUnixTimeSeconds(RenewedOn);
 
     /// <summary>
     /// The most recently connected tab or app of this session, not all of them. See <c>UserSession.SignalRConnectionId</c>.
@@ -56,6 +48,7 @@ public partial class UserSessionDto
     public long? AppVersionCode { get; set; }
 
     /// <summary><see cref="AppVersionCode"/> for display.</summary>
+    [NotMapped]
     public string? AppVersion => AppVersionCodes.Decode(AppVersionCode);
 
     /// <summary>

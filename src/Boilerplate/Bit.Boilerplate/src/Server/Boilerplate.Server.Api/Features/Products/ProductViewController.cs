@@ -97,7 +97,7 @@ public partial class ProductViewController : AppControllerBase, IProductViewCont
         return await DbContext.ProductReviews
             .Where(review => review.Status == ProductReviewStatus.Approved && review.Product!.ShortId == id && review.Product.IsPublished)
             .Project()
-            .ToPagedResponse(odataQuery, cancellationToken);
+            .ToPagedResponse(odataQuery, cancellationToken, pageSize: 100);
     }
 
     [AllowAnonymous]

@@ -42,7 +42,6 @@ public partial class ODataQuery
     public string? OrderBy { get; set; }
     public string? Select { get; set; }
     public string? Expand { get; set; }
-    public string? Search { get; set; }
 
     public override string? ToString()
     {
@@ -76,11 +75,6 @@ public partial class ODataQuery
         if (string.IsNullOrWhiteSpace(Expand) is false)
         {
             qs.Add("$expand", Expand);
-        }
-
-        if (string.IsNullOrWhiteSpace(Search) is false)
-        {
-            qs.Add("$search", Search);
         }
 
         return qs.ToString();

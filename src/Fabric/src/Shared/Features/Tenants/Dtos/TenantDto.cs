@@ -48,17 +48,19 @@ public partial class TenantDto
     /// at all - which only happens for a global admin, who is listed every active tenant whether or not she belongs to it.
     /// Only populated by <c>UserController.GetTenants</c>.
     /// </summary>
+    [NotMapped]
     public TenantMembershipStatus CurrentUserMembershipStatus { get; set; }
 
     /// <summary>
     /// Whether the current user may change this tenant once they are in it: its <see cref="AppFeatures.Management.Tenant_Manage"/>
     /// or <see cref="AppFeatures.Management.AppSettings_Manage"/>. Only populated by <c>UserController.GetTenants</c>.
     /// </summary>
+    [NotMapped]
     public bool CanCurrentUserEdit { get; set; }
 
     public long Version { get; set; }
 
-    [JsonIgnore]
+    [JsonIgnore, NotMapped]
     public string? DisplayName => string.IsNullOrWhiteSpace(Title) ? Name : Title;
 
     public string? GetLogoUrl(Uri absoluteServerAddress)

@@ -541,7 +541,7 @@ public static partial class Program
                 // [EnableQuery] applies the query options to what the action returns.
                 var isODataEnabledAction = context.Description.ActionDescriptor.FilterDescriptors.Any(f => f.Filter is EnableQueryAttribute);
                 // An ODataQueryOptions parameter has the action apply them itself, to the typed query it pages: $filter, $orderby,
-                // $top and $skip. $select and $expand would turn its rows into wrappers it can't cast back, and nothing applies $search.
+                // $top and $skip. $select and $expand would turn its rows into wrappers it can't cast back.
                 var takesODataQueryOptions = context.Description.ActionDescriptor.Parameters.Any(p => p.ParameterType.IsAssignableTo(typeof(ODataQueryOptions)));
 
                 operation.Parameters ??= [];
@@ -562,7 +562,6 @@ public static partial class Program
                         new OpenApiParameter() { In = ParameterLocation.Query, Name = "$filter", Schema = new OpenApiSchema { Type = JsonSchemaType.String }, Description = "Filters the results, based on a Boolean condition. (ex. Age gt 25)" },
                         new OpenApiParameter() { In = ParameterLocation.Query, Name = "$select", Schema = new OpenApiSchema { Type = JsonSchemaType.String }, Description = "Returns only the selected properties. (ex. FirstName, LastName)" },
                         new OpenApiParameter() { In = ParameterLocation.Query, Name = "$expand", Schema = new OpenApiSchema { Type = JsonSchemaType.String }, Description = "Include only the selected objects. (ex. Orders, Locations)" },
-                        new OpenApiParameter() { In = ParameterLocation.Query, Name = "$search", Schema = new OpenApiSchema { Type = JsonSchemaType.String }, Description = "Finds resources that match a search criteria. (ex. \"search term\")" },
                         new OpenApiParameter() { In = ParameterLocation.Query, Name = "$top", Schema = new OpenApiSchema { Type = JsonSchemaType.Integer }, Description = "Returns only the first n items from a collection. (ex. 10)" },
                         new OpenApiParameter() { In = ParameterLocation.Query, Name = "$skip", Schema = new OpenApiSchema { Type = JsonSchemaType.Integer }, Description = "Skips the first n items from a collection. (ex. 10)" },
                         new OpenApiParameter() { In = ParameterLocation.Query, Name = "$orderby", Schema = new OpenApiSchema { Type = JsonSchemaType.String }, Description = "Orders the results of a query by one or more properties. (ex. Name desc)" }
