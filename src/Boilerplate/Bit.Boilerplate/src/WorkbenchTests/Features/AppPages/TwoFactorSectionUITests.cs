@@ -43,7 +43,9 @@ public class TwoFactorSectionUITests : SettingsPageTest
         await Press(Verify);
 
         // As the server's: only a code the authenticator app shows, six digits here, turns it on.
-        await Expect(View().GetByText(AppStrings.TfaInvalidCodeError, new() { Exact = true }).First).ToBeVisibleAsync();
+        await Expect(TwoFactor.GetByText(AppStrings.InvalidToken, new() { Exact = true }).First).ToBeVisibleAsync();
+        await Expect(Code.GetByRole(AriaRole.Textbox).First).ToBeFocusedAsync();
+        await Expect(Code.GetByRole(AriaRole.Textbox).First).ToHaveValueAsync("");
         await Expect(Verify).ToBeVisibleAsync();
     }
 

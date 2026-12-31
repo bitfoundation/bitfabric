@@ -24,7 +24,7 @@
                     </BitButton>
 
                     <div>
-                        @Localizer[nameof(AppStrings.ConfirmMessageInProfile)]
+                        @Localizer[nameof(AppStrings.AlreadyHaveCode)]
                         <BitButton ButtonType="BitButtonType.Button"
                                    Variant="BitVariant.Text"
                                    OnClick="() => showConfirmation = true">
@@ -44,7 +44,7 @@
             </BitText>
 
             <EditForm Model="changeModel" OnValidSubmit="WrapHandled(ChangeEmail)" novalidate class="max-width">
-                <AppDataAnnotationsValidator />
+                <AppDataAnnotationsValidator @ref="changeValidatorRef" />
 
                 <BitStack FillContent Class="app-fields">
                     <BitTextField @bind-Value="changeModel.Email"
@@ -58,7 +58,7 @@
                                  Loading="isWaiting"
                                  AutoFocus
                                  OnFill="WrapHandled(ChangeEmail)"
-                                 Label="@Localizer[nameof(AppStrings.EmailToken)]" />
+                                 Label="@Localizer[nameof(AppStrings.Code)]" />
                     <ValidationMessage For="@(() => changeModel.Token)" />
 
                     <BitButton Loading="isWaiting" ButtonType="BitButtonType.Submit">

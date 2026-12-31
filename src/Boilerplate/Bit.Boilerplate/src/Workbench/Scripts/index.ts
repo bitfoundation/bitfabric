@@ -7,6 +7,8 @@ import { forceStates } from './states';
 import '../../Client/Boilerplate.Client.Core/Scripts/reconnect';
 // The one-tap button's Google button, as Server.Web's app.js exposes it (See OneTapSignInButton.razor.cs).
 import { GoogleSignIn } from '../../Client/Boilerplate.Client.Core/Scripts/GoogleSignIn';
+// The functions the app's components call, such as a refused form's focus (See AppDataAnnotationsValidator.cs).
+import { App } from '../../Client/Boilerplate.Client.Core/Scripts/App';
 //#if (theme == "Material")
 import '../../Client/Boilerplate.Client.Core/DesignSystems/Material/material';
 //#endif
@@ -17,6 +19,7 @@ import '../../Client/Boilerplate.Client.Core/DesignSystems/Glass/glass';
 /** The window, typed loosely to reach Blazor and the workbench interop object. */
 const host = window as any;
 host.GoogleSignIn = GoogleSignIn;
+host.App = App;
 /** True inside a view's page (/preview/...), false on the shell, the home page and the boards. */
 const isPreview = location.pathname.startsWith('/preview');
 

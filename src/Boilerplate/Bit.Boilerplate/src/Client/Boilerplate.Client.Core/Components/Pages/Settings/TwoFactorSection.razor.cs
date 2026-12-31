@@ -4,6 +4,7 @@ public partial class TwoFactorSection
 {
     private string? qrCode;
     private bool isWaiting;
+    private bool isCodeRefused;
     private bool isLoading = true;
     private bool isLoadFailed;
     private string? sharedKey;
@@ -13,6 +14,7 @@ public partial class TwoFactorSection
     private string[]? recoveryCodes;
     private string? authenticatorUri;
     private string? verificationCode;
+    private BitOtpInput? verificationCodeInput;
     private bool isTwoFactorAuthEnabled;
 
 
@@ -157,6 +159,16 @@ public partial class TwoFactorSection
             isLoading = false;
 
             return response;
+        }
+        catch (BadRequestException e) when (e.Key == nameof(AppStrings.InvalidToken))
+        {
+            isCodeRefused = true;
+            verificationCode = null;
+            if (verificationCodeInput is not null)
+            {
+                await verificationCodeInput.FocusAsync(); // From the last digit to the first.
+            }
+            return null;
         }
         catch (KnownException e)
         {

@@ -285,9 +285,6 @@
   <data name="Add" xml:space="preserve">
     <value>添加</value>
   </data>
-  <data name="Token" xml:space="preserve">
-    <value>令牌</value>
-  </data>
   <data name="EmailPlaceholder" xml:space="preserve">
     <value>输入电子邮件地址</value>
   </data>
@@ -744,9 +741,6 @@
   </data>
     <data name="ElevatedAccessCodeLabel" xml:space="preserve">
     <value>请输入你的 6 位验证码</value>
-  </data>
-    <data name="ElevatedAccessInvalidCode" xml:space="preserve">
-    <value>该验证码无效。请检查后重试。</value>
   </data>
     <data name="ElevatedAccessUseAuthenticatorApp" xml:space="preserve">
     <value>打开你的身份验证器应用，输入它为此账户显示的验证码。</value>

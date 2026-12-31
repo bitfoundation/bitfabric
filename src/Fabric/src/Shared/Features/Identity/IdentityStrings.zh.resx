@@ -208,14 +208,8 @@
   <data name="ProfileSubtitle" xml:space="preserve">
     <value>编辑您的个人资料数据</value>
   </data>
-  <data name="SuccessfulSendChangeEmailTokenMessage" xml:space="preserve">
-    <value>已向您发送更改邮箱的令牌</value>
-  </data>
-  <data name="SuccessfulSendChangePhoneNumberTokenMessage" xml:space="preserve">
-    <value>已向您发送更改电话号码的令牌</value>
-  </data>
   <data name="SuccessfulSendTokenMessage" xml:space="preserve">
-    <value>令牌已发送给您</value>
+    <value>我们已向您发送验证码。</value>
   </data>
   <data name="SessionsTitle" xml:space="preserve">
     <value>会话</value>
@@ -282,7 +276,7 @@
     <value>出生日期不能是将来的日期。</value>
   </data>
   <data name="EitherProvideUserNameOrEmailOrPhoneNumber" xml:space="preserve">
-    <value>请提供用户名、电子邮件或电话号码。</value>
+    <value>请输入您的电子邮件或电话号码。</value>
   </data>
   <data name="InvalidUserCredentials" xml:space="preserve">
     <value>无效的用户凭据</value>
@@ -300,22 +294,22 @@
     <value>不能使用一次性邮箱服务的地址。请使用您长期使用的邮箱地址。</value>
   </data>
   <data name="InvalidToken" xml:space="preserve">
-    <value>无效令牌。</value>
+    <value>该验证码无效。请检查后重试。</value>
   </data>
   <data name="ExpiredToken" xml:space="preserve">
-    <value>令牌已过期。</value>
+    <value>该验证码已过期或已被使用。请重新获取。</value>
   </data>
   <data name="SignInMessageInSignUp" xml:space="preserve">
     <value>已有账户？</value>
   </data>
-  <data name="ConfirmMessageInProfile" xml:space="preserve">
-    <value>已有令牌？</value>
+  <data name="AlreadyHaveCode" xml:space="preserve">
+    <value>已有验证码？</value>
   </data>
   <data name="ConfirmEmailHeaderText" xml:space="preserve">
     <value>电子邮件地址</value>
   </data>
   <data name="ConfirmEmailSubtitle" xml:space="preserve">
-    <value>我们已向您的电子邮件地址发送确认令牌。</value>
+    <value>我们已向您的电子邮件地址发送验证码。</value>
   </data>
   <data name="ConfirmPageTitle" xml:space="preserve">
     <value>确认</value>
@@ -324,10 +318,7 @@
     <value>确认您的账户</value>
   </data>
   <data name="ConfirmEmailMessage" xml:space="preserve">
-    <value>请在此输入令牌以确认您的电子邮件。</value>
-  </data>
-  <data name="EmailToken" xml:space="preserve">
-    <value>代码</value>
+    <value>请在此输入验证码，或点击邮件中的链接。</value>
   </data>
   <data name="EmailTokenConfirmButtonText" xml:space="preserve">
     <value>确认电子邮件地址</value>
@@ -342,22 +333,16 @@
     <value>电话号码</value>
   </data>
   <data name="ConfirmPhoneSubtitle" xml:space="preserve">
-    <value>我们已向您的电话发送确认令牌。</value>
+    <value>我们已向您的手机发送验证码。</value>
   </data>
   <data name="ConfirmPhoneMessage" xml:space="preserve">
-    <value>请在此输入令牌以确认您的电话号码。</value>
-  </data>
-  <data name="PhoneToken" xml:space="preserve">
-    <value>代码</value>
+    <value>请在此输入验证码以确认您的电话号码。</value>
   </data>
   <data name="PhoneTokenConfirmButtonText" xml:space="preserve">
     <value>确认电话号码</value>
   </data>
-  <data name="NotReceivedPhoneMessage" xml:space="preserve">
-    <value>没有在手机上收到令牌吗？</value>
-  </data>
   <data name="ResendPhoneTokenButtonText" xml:space="preserve">
-    <value>重新发送代码</value>
+    <value>重新发送验证码</value>
   </data>
   <data name="PhoneConfirmationSuccessTitle" xml:space="preserve">
     <value>您的电话号码 ({0}) 已确认。</value>
@@ -381,7 +366,7 @@
     <value>忘记密码</value>
   </data>
   <data name="ForgotPasswordMessage" xml:space="preserve">
-    <value>请输入您的电子邮件地址或电话号码，以便我们向您发送重置密码令牌。</value>
+    <value>请输入您的电子邮件或电话号码，我们会向您发送重置密码的验证码。</value>
   </data>
   <data name="GenderMale" xml:space="preserve">
     <value>男</value>
@@ -402,7 +387,7 @@
     <value>没有收到电子邮件吗？</value>
   </data>
   <data name="ResendEmailTokenButtonText" xml:space="preserve">
-    <value>重新发送代码</value>
+    <value>重新发送验证码</value>
   </data>
   <data name="ResetPasswordPageTitle" xml:space="preserve">
     <value>重置密码</value>
@@ -414,10 +399,10 @@
     <value>重置密码</value>
   </data>
   <data name="ResetPasswordSubtitle" xml:space="preserve">
-    <value>我们已向您的电话或电子邮件发送令牌。</value>
+    <value>我们已向您的手机或电子邮件发送验证码。</value>
   </data>
   <data name="ResetPasswordMessage" xml:space="preserve">
-    <value>请在此提交令牌和新密码。</value>
+    <value>请在此输入验证码，并设置新密码。</value>
   </data>
   <data name="ResetPasswordButtonText" xml:space="preserve">
     <value>设置密码</value>
@@ -427,9 +412,6 @@
   </data>
   <data name="ResetPasswordSuccessBody" xml:space="preserve">
     <value>您现在可以使用密码登录。</value>
-  </data>
-  <data name="ResetPasswordMessageInForgot" xml:space="preserve">
-    <value>已有重置密码令牌？</value>
   </data>
   <data name="SignInPageTitle" xml:space="preserve">
     <value>登录</value>
@@ -506,9 +488,6 @@
   <data name="TfaSubtitle" xml:space="preserve">
     <value>管理您的账户多因素认证</value>
   </data>
-  <data name="TwoFactorCode" xml:space="preserve">
-    <value>2FA 代码</value>
-  </data>
   <data name="TfaPanelSubtitle" xml:space="preserve">
     <value>从您的认证器应用获取新代码，或使用您的恢复代码。</value>
   </data>
@@ -520,15 +499,6 @@
   </data>
   <data name="TfaPanelAnotherWayGetCode" xml:space="preserve">
     <value>获取代码</value>
-  </data>
-  <data name="TfaResetSharedKeyError" xml:space="preserve">
-    <value>重置 2FA 共享密钥必须禁用 2FA，直到基于新共享密钥的 2FA 令牌得到验证。</value>
-  </data>
-  <data name="TfaEmptyCodeError" xml:space="preserve">
-    <value>请求未提供 2FA 令牌。要启用 2FA，需要有效的 2FA 令牌。</value>
-  </data>
-  <data name="TfaInvalidCodeError" xml:space="preserve">
-    <value>请求提供的 2FA 令牌无效。要启用 2FA，需要有效的 2FA 令牌。</value>
   </data>
   <data name="TfaConfigureAutAppTitle" xml:space="preserve">
     <value>配置认证器应用</value>
@@ -629,9 +599,6 @@
   <data name="TfaDisable2faButtonText" xml:space="preserve">
     <value>禁用 2FA</value>
   </data>
-  <data name="TfaTokenSentMessage" xml:space="preserve">
-    <value>2FA 令牌已生成并发送给您。</value>
-  </data>
   <data name="ElevatedAccessTokenShortText" xml:space="preserve">
     <value>{0} 是您在 bit Fabric 中的代码。</value>
   </data>
@@ -641,23 +608,20 @@
   <data name="WaitForPhoneNumberTokenRequestResendDelay" xml:space="preserve">
     <value>您已请求确认短信。请在 {0} 后重试</value>
   </data>
-  <data name="WaitForResetPasswordTokenRequestResendDelay" xml:space="preserve">
-    <value>您已请求重置密码令牌。请在 {0} 后重试</value>
+  <data name="WaitForCodeRequestResendDelay" xml:space="preserve">
+    <value>您已请求验证码。请在 {0} 后重试</value>
   </data>
-  <data name="WaitForOtpRequestResendDelay" xml:space="preserve">
-    <value>您已请求 OTP。请在 {0} 后重试</value>
+  <data name="OtpPanelEmailTitle" xml:space="preserve">
+    <value>请查看您的电子邮件</value>
   </data>
-  <data name="WaitForElevatedAccessTokenRequestResendDelay" xml:space="preserve">
-    <value>您已请求提升访问令牌。请在 {0} 后重试</value>
+  <data name="OtpPanelPhoneTitle" xml:space="preserve">
+    <value>请查看您的短信</value>
   </data>
-  <data name="Otp" xml:space="preserve">
-    <value>一次性密码</value>
+  <data name="OtpPanelEmailSubtitle" xml:space="preserve">
+    <value>请输入我们发送至 {0} 的验证码，或点击邮件中的链接。</value>
   </data>
-  <data name="OtpPanelTitle" xml:space="preserve">
-    <value>检查您的 {0}</value>
-  </data>
-  <data name="OtpPanelSubtitle" xml:space="preserve">
-    <value>输入发送到 {1} 的验证码以确认您的 {0}</value>
+  <data name="OtpPanelPhoneSubtitle" xml:space="preserve">
+    <value>请输入我们发送至 {0} 的验证码。</value>
   </data>
   <data name="OtpResendMessage" xml:space="preserve">
     <value>没有收到验证码？</value>
@@ -672,10 +636,10 @@
     <value>重新发送</value>
   </data>
   <data name="SendOtpButtonText" xml:space="preserve">
-    <value>发送验证码</value>
+    <value>发送短信验证码</value>
   </data>
   <data name="SendMagicLinkButtonText" xml:space="preserve">
-    <value>发送魔法链接和验证码</value>
+    <value>通过电子邮件发送链接和验证码</value>
   </data>
   <data name="SignInByPassword" xml:space="preserve">
     <value>使用密码</value>
@@ -684,10 +648,7 @@
     <value>使用验证码</value>
   </data>
   <data name="EitherProvidePasswordOrOtp" xml:space="preserve">
-    <value>请提供密码或验证码</value>
-  </data>
-  <data name="WaitForTwoFactorTokenRequestResendDelay" xml:space="preserve">
-    <value>您已请求 2FA 令牌邮件。请在 {0} 后重试。</value>
+    <value>请输入您的密码。</value>
   </data>
   <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
     <value>bit Fabric 中的您的验证码是 {0}。</value>

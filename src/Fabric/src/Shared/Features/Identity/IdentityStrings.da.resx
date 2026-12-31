@@ -187,14 +187,8 @@
   <data name="ProfileSubtitle" xml:space="preserve">
     <value>Rediger dine profiloplysninger</value>
   </data>
-  <data name="SuccessfulSendChangeEmailTokenMessage" xml:space="preserve">
-    <value>Koden til ændring af e-mail er sendt til dig</value>
-  </data>
-  <data name="SuccessfulSendChangePhoneNumberTokenMessage" xml:space="preserve">
-    <value>Koden til ændring af telefonnummer er sendt til dig</value>
-  </data>
   <data name="SuccessfulSendTokenMessage" xml:space="preserve">
-    <value>Koden er sendt til dig</value>
+    <value>Vi har sendt dig en kode.</value>
   </data>
   <data name="SessionsTitle" xml:space="preserve">
     <value>Sessioner</value>
@@ -261,7 +255,7 @@ Enheder ud over det logger ind med færre funktioner.</value>
     <value>Fødselsdatoen kan ikke ligge i fremtiden.</value>
   </data>
   <data name="EitherProvideUserNameOrEmailOrPhoneNumber" xml:space="preserve">
-    <value>Angiv enten brugernavn, e-mail eller telefonnummer.</value>
+    <value>Indtast din e-mail eller dit telefonnummer.</value>
   </data>
   <data name="InvalidUserCredentials" xml:space="preserve">
     <value>Ugyldige loginoplysninger</value>
@@ -279,15 +273,15 @@ Enheder ud over det logger ind med færre funktioner.</value>
     <value>Adresser fra engangs-e-mailtjenester kan ikke bruges. Brug en e-mailadresse, du beholder.</value>
   </data>
   <data name="InvalidToken" xml:space="preserve">
-    <value>Ugyldig kode.</value>
+    <value>Koden virkede ikke. Tjek den, og prøv igen.</value>
   </data>
   <data name="ExpiredToken" xml:space="preserve">
-    <value>Koden er udløbet.</value>
+    <value>Koden er udløbet eller allerede brugt. Bed om en ny.</value>
   </data>
   <data name="SignInMessageInSignUp" xml:space="preserve">
     <value>Har du allerede en konto?</value>
   </data>
-  <data name="ConfirmMessageInProfile" xml:space="preserve">
+  <data name="AlreadyHaveCode" xml:space="preserve">
     <value>Har du allerede en kode?</value>
   </data>
   <data name="ConfirmEmailHeaderText" xml:space="preserve">
@@ -303,10 +297,7 @@ Enheder ud over det logger ind med færre funktioner.</value>
     <value>Bekræft din konto</value>
   </data>
   <data name="ConfirmEmailMessage" xml:space="preserve">
-    <value>Bekræft din e-mail ved at indtaste koden her.</value>
-  </data>
-  <data name="EmailToken" xml:space="preserve">
-    <value>Kode</value>
+    <value>Indtast koden her, eller tryk på linket i e-mailen.</value>
   </data>
   <data name="EmailTokenConfirmButtonText" xml:space="preserve">
     <value>Bekræft e-mailadresse</value>
@@ -324,16 +315,10 @@ Enheder ud over det logger ind med færre funktioner.</value>
     <value>Vi har sendt en bekræftelseskode til din telefon.</value>
   </data>
   <data name="ConfirmPhoneMessage" xml:space="preserve">
-    <value>Bekræft dit telefonnummer ved at indtaste koden her.</value>
-  </data>
-  <data name="PhoneToken" xml:space="preserve">
-    <value>Kode</value>
+    <value>Indtast koden her for at bekræfte dit telefonnummer.</value>
   </data>
   <data name="PhoneTokenConfirmButtonText" xml:space="preserve">
     <value>Bekræft telefonnummer</value>
-  </data>
-  <data name="NotReceivedPhoneMessage" xml:space="preserve">
-    <value>Har du ikke modtaget koden på din telefon?</value>
   </data>
   <data name="ResendPhoneTokenButtonText" xml:space="preserve">
     <value>Send kode igen</value>
@@ -396,7 +381,7 @@ Enheder ud over det logger ind med færre funktioner.</value>
     <value>Vi har sendt en kode til din telefon eller e-mail.</value>
   </data>
   <data name="ResetPasswordMessage" xml:space="preserve">
-    <value>Indsend koden sammen med din nye adgangskode her.</value>
+    <value>Indtast den her, og vælg en ny adgangskode.</value>
   </data>
   <data name="ResetPasswordButtonText" xml:space="preserve">
     <value>Angiv adgangskode</value>
@@ -406,9 +391,6 @@ Enheder ud over det logger ind med færre funktioner.</value>
   </data>
   <data name="ResetPasswordSuccessBody" xml:space="preserve">
     <value>Du kan nu logge ind med din adgangskode.</value>
-  </data>
-  <data name="ResetPasswordMessageInForgot" xml:space="preserve">
-    <value>Har du allerede en kode til nulstilling af adgangskoden?</value>
   </data>
   <data name="SignInPageTitle" xml:space="preserve">
     <value>Log ind</value>
@@ -485,9 +467,6 @@ Enheder ud over det logger ind med færre funktioner.</value>
   <data name="TfaSubtitle" xml:space="preserve">
     <value>Administrer din kontos flerfaktorgodkendelse</value>
   </data>
-  <data name="TwoFactorCode" xml:space="preserve">
-    <value>2FA-kode</value>
-  </data>
   <data name="TfaPanelSubtitle" xml:space="preserve">
     <value>Hent en ny kode fra din godkendelsesapp, eller brug din gendannelseskode.</value>
   </data>
@@ -499,15 +478,6 @@ Enheder ud over det logger ind med færre funktioner.</value>
   </data>
   <data name="TfaPanelAnotherWayGetCode" xml:space="preserve">
     <value>Få kode</value>
-  </data>
-  <data name="TfaResetSharedKeyError" xml:space="preserve">
-    <value>Nulstilling af den delte 2FA-nøgle skal deaktivere 2FA, indtil en 2FA-kode baseret på den nye delte nøgle er valideret.</value>
-  </data>
-  <data name="TfaEmptyCodeError" xml:space="preserve">
-    <value>Anmodningen indeholdt ingen 2FA-kode. En gyldig 2FA-kode er påkrævet for at aktivere 2FA.</value>
-  </data>
-  <data name="TfaInvalidCodeError" xml:space="preserve">
-    <value>2FA-koden i anmodningen var ugyldig. En gyldig 2FA-kode er påkrævet for at aktivere 2FA.</value>
   </data>
   <data name="TfaConfigureAutAppTitle" xml:space="preserve">
     <value>Konfigurer godkendelsesapp</value>
@@ -608,9 +578,6 @@ Enheder ud over det logger ind med færre funktioner.</value>
   <data name="TfaDisable2faButtonText" xml:space="preserve">
     <value>Deaktiver 2FA</value>
   </data>
-  <data name="TfaTokenSentMessage" xml:space="preserve">
-    <value>2FA-koden er genereret og sendt til dig.</value>
-  </data>
   <data name="ElevatedAccessTokenShortText" xml:space="preserve">
     <value>{0} er din kode i bit Fabric.</value>
   </data>
@@ -620,23 +587,20 @@ Enheder ud over det logger ind med færre funktioner.</value>
   <data name="WaitForPhoneNumberTokenRequestResendDelay" xml:space="preserve">
     <value>Du har allerede anmodet om bekræftelses-sms'en. Prøv igen om {0}</value>
   </data>
-  <data name="WaitForResetPasswordTokenRequestResendDelay" xml:space="preserve">
-    <value>Du har allerede anmodet om en kode til nulstilling af adgangskoden. Prøv igen om {0}</value>
+  <data name="WaitForCodeRequestResendDelay" xml:space="preserve">
+    <value>Du har allerede bedt om en kode. Prøv igen om {0}</value>
   </data>
-  <data name="WaitForOtpRequestResendDelay" xml:space="preserve">
-    <value>Du har allerede anmodet om en engangskode. Prøv igen om {0}</value>
+  <data name="OtpPanelEmailTitle" xml:space="preserve">
+    <value>Tjek din e-mail</value>
   </data>
-  <data name="WaitForElevatedAccessTokenRequestResendDelay" xml:space="preserve">
-    <value>Du har allerede anmodet om en kode til udvidet adgang. Prøv igen om {0}</value>
+  <data name="OtpPanelPhoneTitle" xml:space="preserve">
+    <value>Tjek dine sms'er</value>
   </data>
-  <data name="Otp" xml:space="preserve">
-    <value>Engangskode</value>
+  <data name="OtpPanelEmailSubtitle" xml:space="preserve">
+    <value>Indtast koden, vi har sendt til {0}, eller tryk på linket i e-mailen.</value>
   </data>
-  <data name="OtpPanelTitle" xml:space="preserve">
-    <value>Tjek din {0}</value>
-  </data>
-  <data name="OtpPanelSubtitle" xml:space="preserve">
-    <value>Bekræft din {0} ved at indtaste koden, der er sendt til {1}</value>
+  <data name="OtpPanelPhoneSubtitle" xml:space="preserve">
+    <value>Indtast koden, vi har sendt til {0}.</value>
   </data>
   <data name="OtpResendMessage" xml:space="preserve">
     <value>Har du ikke fået koden?</value>
@@ -651,22 +615,19 @@ Enheder ud over det logger ind med færre funktioner.</value>
     <value>Send igen</value>
   </data>
   <data name="SendOtpButtonText" xml:space="preserve">
-    <value>Send engangskode</value>
+    <value>Send kode på sms</value>
   </data>
   <data name="SendMagicLinkButtonText" xml:space="preserve">
-    <value>Send magisk link og engangskode</value>
+    <value>Send link og kode på e-mail</value>
   </data>
   <data name="SignInByPassword" xml:space="preserve">
     <value>Brug adgangskode</value>
   </data>
   <data name="SignInByOtp" xml:space="preserve">
-    <value>Brug engangskode</value>
+    <value>Brug en kode</value>
   </data>
   <data name="EitherProvidePasswordOrOtp" xml:space="preserve">
-    <value>Angiv enten adgangskode eller engangskode</value>
-  </data>
-  <data name="WaitForTwoFactorTokenRequestResendDelay" xml:space="preserve">
-    <value>Du har allerede anmodet om e-mailen med 2FA-koden. Prøv igen om {0}.</value>
+    <value>Indtast din adgangskode.</value>
   </data>
   <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
     <value>{0} er din kode i bit Fabric.</value>

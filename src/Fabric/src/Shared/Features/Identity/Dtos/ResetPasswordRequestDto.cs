@@ -17,6 +17,6 @@ public partial class ResetPasswordRequestDto : IdentityRequestDto
     [Display(Name = nameof(AppStrings.ConfirmNewPassword))]
     public string? ConfirmPassword { get; set; }
 
-    [Display(Name = nameof(AppStrings.TwoFactorCode))]
+    [Display(Name = nameof(AppStrings.Code))]
     public string? TwoFactorCode { get; set; }
 }

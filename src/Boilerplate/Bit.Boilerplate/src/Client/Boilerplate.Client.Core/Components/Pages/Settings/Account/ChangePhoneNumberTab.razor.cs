@@ -30,6 +30,7 @@ public partial class ChangePhoneNumberTab
     private bool isPhoneNumberUnavailable = true;
     private readonly SendPhoneTokenRequestDto sendModel = new();
     private readonly ChangePhoneNumberRequestDto changeModel = new();
+    private AppDataAnnotationsValidator? changeValidatorRef;
 
 
     protected override async Task OnInitAsync()
@@ -83,10 +84,11 @@ public partial class ChangePhoneNumberTab
             showConfirmation = true;
             isPhoneNumberUnavailable = false;
             changeModel.PhoneNumber = sendModel.PhoneNumber;
+            changeValidatorRef?.EmptyCode(nameof(ChangePhoneNumberRequestDto.Token));
             phoneCodeSentTo = sendModel.PhoneNumber;
             phoneCodeSentCount++;
 
-            SnackBarService.Success(Localizer[nameof(AppStrings.SuccessfulSendChangePhoneNumberTokenMessage)]);
+            SnackBarService.Success(Localizer[nameof(AppStrings.SuccessfulSendTokenMessage)]);
         }
         catch (KnownException e)
         {
@@ -127,6 +129,8 @@ public partial class ChangePhoneNumberTab
         }
         catch (KnownException e)
         {
+            if (changeValidatorRef?.DisplayRefusedCode(nameof(ChangePhoneNumberRequestDto.Token), e) is true) return;
+
             SnackBarService.Error(e.Message);
         }
         finally

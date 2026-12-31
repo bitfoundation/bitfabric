@@ -208,14 +208,8 @@
   <data name="ProfileSubtitle" xml:space="preserve">
     <value>Editar los datos de tu perfil</value>
   </data>
-  <data name="SuccessfulSendChangeEmailTokenMessage" xml:space="preserve">
-    <value>El token para cambiar el correo electrónico ha sido enviado</value>
-  </data>
-  <data name="SuccessfulSendChangePhoneNumberTokenMessage" xml:space="preserve">
-    <value>El token para cambiar el número de teléfono ha sido enviado</value>
-  </data>
   <data name="SuccessfulSendTokenMessage" xml:space="preserve">
-    <value>El token ha sido enviado</value>
+    <value>Te hemos enviado un código.</value>
   </data>
   <data name="SessionsTitle" xml:space="preserve">
     <value>Sesiones</value>
@@ -285,7 +279,7 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
     <value>La fecha de nacimiento no puede estar en el futuro.</value>
   </data>
   <data name="EitherProvideUserNameOrEmailOrPhoneNumber" xml:space="preserve">
-    <value>Proporciona nombre de usuario, correo electrónico o número de teléfono.</value>
+    <value>Escribe tu correo electrónico o tu número de teléfono.</value>
   </data>
   <data name="InvalidUserCredentials" xml:space="preserve">
     <value>Credenciales de usuario inválidas</value>
@@ -306,22 +300,22 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
     <value>No se pueden usar direcciones de servicios de correo desechable. Usa una dirección de correo que vayas a conservar.</value>
   </data>
   <data name="InvalidToken" xml:space="preserve">
-    <value>Token inválido.</value>
+    <value>Ese código no funcionó. Compruébalo e inténtalo de nuevo.</value>
   </data>
   <data name="ExpiredToken" xml:space="preserve">
-    <value>Token expirado.</value>
+    <value>Este código ha caducado o ya se ha usado. Pide uno nuevo.</value>
   </data>
   <data name="SignInMessageInSignUp" xml:space="preserve">
     <value>¿Ya tienes una cuenta?</value>
   </data>
-  <data name="ConfirmMessageInProfile" xml:space="preserve">
-    <value>¿Ya tienes un token?</value>
+  <data name="AlreadyHaveCode" xml:space="preserve">
+    <value>¿Ya tienes un código?</value>
   </data>
   <data name="ConfirmEmailHeaderText" xml:space="preserve">
     <value>Dirección de correo electrónico</value>
   </data>
   <data name="ConfirmEmailSubtitle" xml:space="preserve">
-    <value>Hemos enviado un token de confirmación a tu dirección de correo electrónico.</value>
+    <value>Hemos enviado un código de confirmación a tu dirección de correo electrónico.</value>
   </data>
   <data name="ConfirmPageTitle" xml:space="preserve">
     <value>Confirmar</value>
@@ -330,10 +324,7 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
     <value>Confirmar tu cuenta</value>
   </data>
   <data name="ConfirmEmailMessage" xml:space="preserve">
-    <value>Confirma tu correo electrónico escribiendo el token aquí.</value>
-  </data>
-  <data name="EmailToken" xml:space="preserve">
-    <value>Código</value>
+    <value>Escribe el código aquí o pulsa el enlace del correo.</value>
   </data>
   <data name="EmailTokenConfirmButtonText" xml:space="preserve">
     <value>Confirmar dirección de correo electrónico</value>
@@ -348,19 +339,13 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
     <value>Número de teléfono</value>
   </data>
   <data name="ConfirmPhoneSubtitle" xml:space="preserve">
-    <value>Hemos enviado un token de confirmación a tu teléfono.</value>
+    <value>Hemos enviado un código de confirmación a tu teléfono.</value>
   </data>
   <data name="ConfirmPhoneMessage" xml:space="preserve">
-    <value>Confirma tu número de teléfono escribiendo el token aquí.</value>
-  </data>
-  <data name="PhoneToken" xml:space="preserve">
-    <value>Código</value>
+    <value>Escribe el código aquí para confirmar tu número de teléfono.</value>
   </data>
   <data name="PhoneTokenConfirmButtonText" xml:space="preserve">
     <value>Confirmar número de teléfono</value>
-  </data>
-  <data name="NotReceivedPhoneMessage" xml:space="preserve">
-    <value>¿No has recibido el token en tu teléfono?</value>
   </data>
   <data name="ResendPhoneTokenButtonText" xml:space="preserve">
     <value>Reenviar código</value>
@@ -390,7 +375,7 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
     <value>¿Olvidaste tu contraseña?</value>
   </data>
   <data name="ForgotPasswordMessage" xml:space="preserve">
-    <value>Ingresa tu dirección de correo electrónico o número de teléfono para que podamos enviarte un token de restablecimiento de contraseña.</value>
+    <value>Escribe tu correo electrónico o tu número de teléfono y te enviaremos un código para restablecer tu contraseña.</value>
   </data>
   <data name="GenderMale" xml:space="preserve">
     <value>Masculino</value>
@@ -423,10 +408,10 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
     <value>Restablecer contraseña</value>
   </data>
   <data name="ResetPasswordSubtitle" xml:space="preserve">
-    <value>Hemos enviado un token a tu teléfono o correo electrónico.</value>
+    <value>Hemos enviado un código a tu teléfono o correo electrónico.</value>
   </data>
   <data name="ResetPasswordMessage" xml:space="preserve">
-    <value>Envía el token junto con tu nueva contraseña aquí.</value>
+    <value>Escríbelo aquí y elige una contraseña nueva.</value>
   </data>
   <data name="ResetPasswordButtonText" xml:space="preserve">
     <value>Establecer contraseña</value>
@@ -436,9 +421,6 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
   </data>
   <data name="ResetPasswordSuccessBody" xml:space="preserve">
     <value>Ahora puedes iniciar sesión con tu contraseña.</value>
-  </data>
-  <data name="ResetPasswordMessageInForgot" xml:space="preserve">
-    <value>¿Ya tienes un token de restablecimiento de contraseña?</value>
   </data>
   <data name="SignInPageTitle" xml:space="preserve">
     <value>Iniciar sesión</value>
@@ -521,9 +503,6 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
   <data name="TfaSubtitle" xml:space="preserve">
     <value>Administra la autenticación multifactor de tu cuenta</value>
   </data>
-  <data name="TwoFactorCode" xml:space="preserve">
-    <value>Código 2FA</value>
-  </data>
   <data name="TfaPanelTitle" xml:space="preserve">
     <value>Autenticación de dos factores</value>
   </data>
@@ -538,15 +517,6 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
   </data>
   <data name="TfaPanelAnotherWayGetCode" xml:space="preserve">
     <value>Obtener código</value>
-  </data>
-  <data name="TfaResetSharedKeyError" xml:space="preserve">
-    <value>Restablecer la clave compartida 2FA debe deshabilitar 2FA hasta que se valide un token 2FA basado en la nueva clave compartida.</value>
-  </data>
-  <data name="TfaEmptyCodeError" xml:space="preserve">
-    <value>La solicitud no proporcionó un token 2FA. Se requiere un token 2FA válido para habilitar 2FA.</value>
-  </data>
-  <data name="TfaInvalidCodeError" xml:space="preserve">
-    <value>El token 2FA proporcionado por la solicitud era inválido. Se requiere un token 2FA válido para habilitar 2FA.</value>
   </data>
   <data name="TfaConfigureAutAppTitle" xml:space="preserve">
     <value>Configurar app autenticadora</value>
@@ -647,9 +617,6 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
   <data name="TfaDisable2faButtonText" xml:space="preserve">
     <value>Deshabilitar 2FA</value>
   </data>
-  <data name="TfaTokenSentMessage" xml:space="preserve">
-    <value>El token 2FA ha sido generado y enviado.</value>
-  </data>
   <data name="ElevatedAccessTokenShortText" xml:space="preserve">
     <value>{0} es tu código en Boilerplate.</value>
   </data>
@@ -659,23 +626,20 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
   <data name="WaitForPhoneNumberTokenRequestResendDelay" xml:space="preserve">
     <value>Ya has solicitado el SMS de confirmación. Intenta de nuevo en {0}</value>
   </data>
-  <data name="WaitForResetPasswordTokenRequestResendDelay" xml:space="preserve">
-    <value>Ya has solicitado el token de restablecimiento de contraseña. Intenta de nuevo en {0}</value>
+  <data name="WaitForCodeRequestResendDelay" xml:space="preserve">
+    <value>Ya has solicitado un código. Intenta de nuevo en {0}</value>
   </data>
-  <data name="WaitForOtpRequestResendDelay" xml:space="preserve">
-    <value>Ya has solicitado un OTP. Intenta de nuevo en {0}</value>
+  <data name="OtpPanelEmailTitle" xml:space="preserve">
+    <value>Revisa tu correo electrónico</value>
   </data>
-  <data name="WaitForElevatedAccessTokenRequestResendDelay" xml:space="preserve">
-    <value>Ya has solicitado un token de acceso elevado. Intenta de nuevo en {0}</value>
+  <data name="OtpPanelPhoneTitle" xml:space="preserve">
+    <value>Revisa tus SMS</value>
   </data>
-  <data name="Otp" xml:space="preserve">
-    <value>OTP</value>
+  <data name="OtpPanelEmailSubtitle" xml:space="preserve">
+    <value>Escribe el código que enviamos a {0} o pulsa el enlace del correo.</value>
   </data>
-  <data name="OtpPanelTitle" xml:space="preserve">
-    <value>Verifica tu {0}</value>
-  </data>
-  <data name="OtpPanelSubtitle" xml:space="preserve">
-    <value>Confirma tu {0} ingresando el código enviado a {1}</value>
+  <data name="OtpPanelPhoneSubtitle" xml:space="preserve">
+    <value>Escribe el código que enviamos a {0}.</value>
   </data>
   <data name="OtpResendMessage" xml:space="preserve">
     <value>¿No recibiste el código?</value>
@@ -690,22 +654,19 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
     <value>Reenviar</value>
   </data>
   <data name="SendOtpButtonText" xml:space="preserve">
-    <value>Enviar OTP</value>
+    <value>Enviar código por SMS</value>
   </data>
   <data name="SendMagicLinkButtonText" xml:space="preserve">
-    <value>Enviar enlace mágico y OTP</value>
+    <value>Enviar enlace y código</value>
   </data>
   <data name="SignInByPassword" xml:space="preserve">
     <value>Usar contraseña</value>
   </data>
   <data name="SignInByOtp" xml:space="preserve">
-    <value>Usar OTP</value>
+    <value>Usar un código</value>
   </data>
   <data name="EitherProvidePasswordOrOtp" xml:space="preserve">
-    <value>Proporciona contraseña o OTP</value>
-  </data>
-  <data name="WaitForTwoFactorTokenRequestResendDelay" xml:space="preserve">
-    <value>Ya has solicitado el correo del token 2FA. Intenta de nuevo en {0}.</value>
+    <value>Escribe tu contraseña.</value>
   </data>
   <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
     <value>{0} es tu código en Boilerplate.</value>

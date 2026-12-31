@@ -293,9 +293,6 @@
   <data name="Add" xml:space="preserve">
     <value>Hinzufügen</value>
   </data>
-  <data name="Token" xml:space="preserve">
-    <value>Token</value>
-  </data>
   <data name="EmailPlaceholder" xml:space="preserve">
     <value>E-Mail-Adresse eingeben</value>
   </data>
@@ -673,9 +670,6 @@
   </data>
     <data name="ElevatedAccessCodeLabel" xml:space="preserve">
     <value>Geben Sie Ihren 6-stelligen Code ein</value>
-  </data>
-    <data name="ElevatedAccessInvalidCode" xml:space="preserve">
-    <value>Dieser Code hat nicht funktioniert. Prüfen Sie ihn und versuchen Sie es erneut.</value>
   </data>
     <data name="ElevatedAccessUseAuthenticatorApp" xml:space="preserve">
     <value>Öffnen Sie Ihre Authenticator-App und geben Sie den Code ein, den sie für dieses Konto anzeigt.</value>

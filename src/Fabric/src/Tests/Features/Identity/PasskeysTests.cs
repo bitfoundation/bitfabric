@@ -51,7 +51,7 @@ public class PasskeysTests : AppPageTest
         await Expect(Page.Locator(".bit-prs.persona").First).ToContainTextAsync(email);
 
         await StartMovingToANewEmail();
-        await Expect(BitSnackBarUtils.GetSnackBar(Page, AppStrings.SuccessfulSendChangeEmailTokenMessage)).ToBeVisibleAsync();
+        await Expect(BitSnackBarUtils.GetSnackBar(Page, AppStrings.SuccessfulSendTokenMessage)).ToBeVisibleAsync();
 
         // After a password sign-in, the same change asks for the step-up, and takes the passkey instead of a code.
         await TestAccountUtils.SetPassword(server, userId, cancellationToken);
@@ -61,7 +61,7 @@ public class PasskeysTests : AppPageTest
 
         await StartMovingToANewEmail();
         await StepUpPrompt.Locator(".passkey-card").GetByRole(AriaRole.Button, new() { Name = AppStrings.Verify }).ClickAsync();
-        await Expect(BitSnackBarUtils.GetSnackBar(Page, AppStrings.SuccessfulSendChangeEmailTokenMessage)).ToBeVisibleAsync();
+        await Expect(BitSnackBarUtils.GetSnackBar(Page, AppStrings.SuccessfulSendTokenMessage)).ToBeVisibleAsync();
 
         var stepUpCodesMailed = server.ApiApp.Services.GetRequiredService<EmailCaptureStore>().Captured.Count(e => e.IsTo(email) && e.Kind is CapturedEmailKind.ElevatedAccess);
         Assert.AreEqual(0, stepUpCodesMailed, "A step-up code was mailed, though every step-up was given by a sign-in or her passkey.");

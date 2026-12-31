@@ -46,7 +46,7 @@ public partial class ElevatedAccessForm
         get
         {
             if (isCodeInvalid)
-                return Localizer[nameof(AppStrings.ElevatedAccessInvalidCode)];
+                return Localizer[nameof(AppStrings.InvalidToken)];
 
             if (deliveryMessage is not null)
                 return deliveryMessage;

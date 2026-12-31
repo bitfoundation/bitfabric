@@ -285,9 +285,6 @@
     <data name="Add" xml:space="preserve">
     <value>اضافه کردن</value>
   </data>
-    <data name="Token" xml:space="preserve">
-    <value>توکن</value>
-  </data>
     <data name="EmailPlaceholder" xml:space="preserve">
     <value>آدرس ایمیل را وارد کنید</value>
   </data>
@@ -744,9 +741,6 @@
   </data>
     <data name="ElevatedAccessCodeLabel" xml:space="preserve">
     <value>کد ۶ رقمی خود را وارد کنید</value>
-  </data>
-    <data name="ElevatedAccessInvalidCode" xml:space="preserve">
-    <value>این کد درست نبود. بررسی کنید و دوباره تلاش کنید.</value>
   </data>
     <data name="ElevatedAccessUseAuthenticatorApp" xml:space="preserve">
     <value>برنامهٔ احراز هویت خود را باز کنید و کدی را که برای این حساب نشان می‌دهد وارد کنید.</value>

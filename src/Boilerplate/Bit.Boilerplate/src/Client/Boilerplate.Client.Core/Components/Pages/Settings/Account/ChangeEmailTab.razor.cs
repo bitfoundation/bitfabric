@@ -28,6 +28,7 @@ public partial class ChangeEmailTab
     private bool isEmailUnavailable = true;
     private readonly ChangeEmailRequestDto changeModel = new();
     private readonly SendEmailTokenRequestDto sendModel = new();
+    private AppDataAnnotationsValidator? changeValidatorRef;
 
 
     protected override async Task OnInitAsync()
@@ -81,8 +82,9 @@ public partial class ChangeEmailTab
             showConfirmation = true;
             isEmailUnavailable = false;
             changeModel.Email = sendModel.Email;
+            changeValidatorRef?.EmptyCode(nameof(ChangeEmailRequestDto.Token));
 
-            SnackBarService.Success(Localizer[nameof(AppStrings.SuccessfulSendChangeEmailTokenMessage)]);
+            SnackBarService.Success(Localizer[nameof(AppStrings.SuccessfulSendTokenMessage)]);
         }
         catch (KnownException e)
         {
@@ -118,6 +120,8 @@ public partial class ChangeEmailTab
         }
         catch (KnownException e)
         {
+            if (changeValidatorRef?.DisplayRefusedCode(nameof(ChangeEmailRequestDto.Token), e) is true) return;
+
             SnackBarService.Error(e.Message);
         }
         finally

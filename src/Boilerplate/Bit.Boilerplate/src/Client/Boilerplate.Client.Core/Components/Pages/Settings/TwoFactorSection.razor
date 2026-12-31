@@ -60,9 +60,13 @@
                 <li>
                     <BitStack>
                         @Localizer[nameof(AppStrings.TfaConfigureAutAppStep3)]
-                        <BitOtpInput @bind-Value="verificationCode"
+                        <BitOtpInput @ref="verificationCodeInput"
+                                     @bind-Value="verificationCode"
                                      Loading="isWaiting"
                                      AutoFocus
+                                     Invalid="isCodeRefused"
+                                     Description="@(isCodeRefused ? Localizer[nameof(AppStrings.InvalidToken)] : null)"
+                                     OnChange="@(_ => isCodeRefused = false)"
                                      OnFill="WrapHandled(EnableTwoFactorAuth)"
                                      Label="@Localizer[nameof(AppStrings.TfaConfigureAutAppVerificationCodeLabel)]" />
                         <BitButton AutoLoading OnClick="WrapHandled(EnableTwoFactorAuth)">
