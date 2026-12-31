@@ -38,7 +38,9 @@ public partial class TenantSwitchList
 
     private IEnumerable<TenantDto> FoundTargets => string.IsNullOrWhiteSpace(searchText)
         ? switchTargets
-        : switchTargets.Where(tenant => GetDisplayName(tenant)?.Contains(searchText.Trim(), StringComparison.CurrentCultureIgnoreCase) is true);
+        : switchTargets.Where(tenant => Has(tenant.Title) || Has(tenant.Name));
+
+    private bool Has(string? text) => text?.Contains(searchText!.Trim(), StringComparison.CurrentCultureIgnoreCase) is true;
 
     private bool IsDisabledIn(TenantDto tenant) => IsGlobalAdmin is false && tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Disabled;
 

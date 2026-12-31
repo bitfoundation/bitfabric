@@ -137,10 +137,13 @@
     <value>Quitter l’équipe</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>Êtes-vous sûr de vouloir quitter l’équipe {0} ?</value>
+    <value>Êtes-vous sûr de vouloir quitter l’équipe {0} ? Votre accès et vos groupes y prennent fin maintenant. L’invitation reste ouverte : vous pourrez revenir comme membre.</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>Désactiver</value>
+  </data>
+  <data name="TenantActiveHint" xml:space="preserve">
+    <value>Si vous désactivez ceci, tout le monde sort aussitôt de cette équipe.</value>
   </data>
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
     <value>Voulez-vous vraiment désactiver {0} ? Toutes les personnes qui s'y trouvent sont déconnectées dès maintenant, et personne ne pourra l'ouvrir tant qu'il n'est pas de nouveau actif.</value>
@@ -167,7 +170,7 @@
     <value>par ex. my-team</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>Saisissez le titre de l’équipe</value>
+    <value>Saisissez le titre de l’équipe (facultatif)</value>
   </data>
   <data name="TeamBrandHint" xml:space="preserve">
     <value>Vos pages de statut affichent le logo, la couleur et le site web de votre équipe. Sur votre propre domaine, elles n'affichent rien de bit Fabric.</value>
@@ -188,7 +191,7 @@
     <value>{0} vous a invité à rejoindre {1}. Ouvrez {2} et connectez-vous, puis appuyez sur « Accepter ».</value>
   </data>
   <data name="Switch" xml:space="preserve">
-    <value>Changer</value>
+    <value>Aller à cette équipe</value>
   </data>
   <data name="AcceptInvitation" xml:space="preserve">
     <value>Accepter</value>
@@ -254,7 +257,7 @@
     <value>Comment l'IA travaille dans {0}</value>
   </data>
   <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
-    <value>Changez le fonctionnement de {0}, sans nouveau déploiement</value>
+    <value>L'apparence, le nom et les fonctionnalités de {0}</value>
   </data>
   <data name="AppSettingsOfTenantHint" xml:space="preserve">
     <value>Ils s'appliquent à {0} seulement, à la place des valeurs de toute l'app.</value>

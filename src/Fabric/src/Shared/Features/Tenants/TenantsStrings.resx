@@ -137,10 +137,13 @@
     <value>Leave team</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>Are you sure you want to leave the {0} team?</value>
+    <value>Are you sure you want to leave the {0} team? Your access and your groups there end now. The invitation stays open, so you can come back as a member.</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>Deactivate</value>
+  </data>
+  <data name="TenantActiveHint" xml:space="preserve">
+    <value>Turning this off takes everyone out of this team at once.</value>
   </data>
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
     <value>Are you sure you want to deactivate {0}? Everyone in it is signed out now, and nobody can open it until it is active again.</value>
@@ -167,7 +170,7 @@
     <value>e.g. my-team</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>Enter team title</value>
+    <value>Enter team title (optional)</value>
   </data>
   <data name="TeamBrandHint" xml:space="preserve">
     <value>Your status pages show your team's logo, color and website. On your own domain, they show nothing of bit Fabric's.</value>
@@ -254,7 +257,7 @@
     <value>How the AI works in {0}</value>
   </data>
   <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
-    <value>Change how {0} works, without a deployment</value>
+    <value>The look, name and features of {0}</value>
   </data>
   <data name="AppSettingsOfTenantHint" xml:space="preserve">
     <value>These apply to {0} only, over the whole app's values.</value>

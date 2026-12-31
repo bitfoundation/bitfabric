@@ -137,10 +137,13 @@
     <value>Quitter l'entreprise</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>Êtes-vous sûr de vouloir quitter l'entreprise {0} ?</value>
+    <value>Êtes-vous sûr de vouloir quitter l'entreprise {0} ? Votre accès et vos groupes y prennent fin maintenant. L'invitation reste ouverte : vous pourrez revenir comme membre.</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>Désactiver</value>
+  </data>
+  <data name="TenantActiveHint" xml:space="preserve">
+    <value>Si vous désactivez ceci, tout le monde sort aussitôt de cette entreprise et son adresse est fermée.</value>
   </data>
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
     <value>Voulez-vous vraiment désactiver {0} ? Toutes les personnes qui s'y trouvent sont déconnectées dès maintenant, et personne ne pourra l'ouvrir tant qu'elle n'est pas de nouveau active.</value>
@@ -176,10 +179,10 @@
     <value>Aussi son adresse web, par ex. my-company</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>Saisissez le titre de l'entreprise</value>
+    <value>Saisissez le titre de l'entreprise (facultatif)</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
-    <value>par ex. myapp.com</value>
+    <value>par ex. myapp.com (facultatif)</value>
   </data>
   <data name="TenantDomainRegexPatternError" xml:space="preserve">
     <value>{0} doit être un nom de domaine valide sans schéma ni chemin (par ex. myapp.com).</value>
@@ -197,7 +200,7 @@
     <value>Vérifié</value>
   </data>
   <data name="TenantDomainAddTxtRecord" xml:space="preserve">
-    <value>Pour prouver que {0} vous appartient, ajoutez cet enregistrement TXT à son DNS, puis vérifiez-le. D'ici là, le domaine n'ouvre pas cette entreprise.</value>
+    <value>Pour prouver que {0} vous appartient, ajoutez cet enregistrement TXT à son DNS, puis vérifiez-le. D'ici là, le domaine n'ouvre pas cette entreprise. Si votre fournisseur DNS ajoute lui-même le domaine au nom, saisissez seulement _app-verification comme nom.</value>
   </data>
   <data name="TenantDomainRecordName" xml:space="preserve">
     <value>Nom de l'enregistrement TXT</value>
@@ -227,7 +230,7 @@
     <value>{0} vous a invité à rejoindre {1}. Ouvrez {2} et connectez-vous, puis appuyez sur « Accepter ».</value>
   </data>
   <data name="Switch" xml:space="preserve">
-    <value>Changer</value>
+    <value>Aller à cette entreprise</value>
   </data>
   <data name="AcceptInvitation" xml:space="preserve">
     <value>Accepter</value>
@@ -344,7 +347,7 @@
     <value>Ce que les gens ont demandé à {0} dans le chat IA. Ils y lisent votre réponse avec le code de la demande.</value>
   </data>
   <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
-    <value>Changez le fonctionnement de {0}, sans nouveau déploiement</value>
+    <value>L'apparence, le nom et les fonctionnalités de {0}</value>
   </data>
   <data name="AppSettingsOfTenantHint" xml:space="preserve">
     <value>Ils s'appliquent à {0} seulement, à la place des valeurs de toute l'app.</value>

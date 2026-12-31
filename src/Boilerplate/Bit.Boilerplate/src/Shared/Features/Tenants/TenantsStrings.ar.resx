@@ -137,10 +137,13 @@
     <value>مغادرة الشركة</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>هل أنت متأكد أنك تريد مغادرة الشركة {0}؟</value>
+    <value>هل أنت متأكد أنك تريد مغادرة الشركة {0}؟ ينتهي وصولك ومجموعاتك فيها الآن. تبقى الدعوة مفتوحة، فيمكنك العودة كعضو.</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>إلغاء التنشيط</value>
+  </data>
+  <data name="TenantActiveHint" xml:space="preserve">
+    <value>إيقاف هذا يُخرج الجميع من هذه الشركة فورًا ويغلق عنوانها.</value>
   </data>
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
     <value>هل أنت متأكد من أنك تريد إلغاء تنشيط {0}؟ سيتم تسجيل خروج جميع من فيها الآن، ولن يتمكن أحد من فتحها حتى تصبح نشطة مرة أخرى.</value>
@@ -176,10 +179,10 @@
     <value>وهو أيضًا عنوانها على الويب، مثل my-company</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>أدخل عنوان الشركة</value>
+    <value>أدخل عنوان الشركة (اختياري)</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
-    <value>مثل myapp.com</value>
+    <value>مثل myapp.com (اختياري)</value>
   </data>
   <data name="TenantDomainRegexPatternError" xml:space="preserve">
     <value>يجب أن يكون {0} اسم نطاق صالحًا بدون مخطط أو مسار (مثل myapp.com).</value>
@@ -197,7 +200,7 @@
     <value>تم التحقق</value>
   </data>
   <data name="TenantDomainAddTxtRecord" xml:space="preserve">
-    <value>لإثبات أن {0} ملكك، أضف سجل TXT هذا إلى DNS الخاص به، ثم تحقق منه. وحتى ذلك الحين، لا يفتح النطاق هذه الشركة.</value>
+    <value>لإثبات أن {0} ملكك، أضف سجل TXT هذا إلى DNS الخاص به، ثم تحقق منه. وحتى ذلك الحين، لا يفتح النطاق هذه الشركة. إذا كان مزوّد DNS يضيف النطاق إلى الاسم تلقائيًا، فأدخل _app-verification فقط كاسم.</value>
   </data>
   <data name="TenantDomainRecordName" xml:space="preserve">
     <value>اسم سجل TXT</value>
@@ -344,7 +347,7 @@
     <value>ما طلبه الناس من {0} في دردشة الذكاء الاصطناعي. يقرؤون ردّك هناك باستخدام رمز الطلب.</value>
   </data>
   <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
-    <value>غيّر طريقة عمل {0}، دون نشر جديد</value>
+    <value>مظهر {0} واسمه وميزاته</value>
   </data>
   <data name="AppSettingsOfTenantHint" xml:space="preserve">
     <value>تنطبق هذه على {0} فقط، بدلًا من قيم التطبيق كله.</value>

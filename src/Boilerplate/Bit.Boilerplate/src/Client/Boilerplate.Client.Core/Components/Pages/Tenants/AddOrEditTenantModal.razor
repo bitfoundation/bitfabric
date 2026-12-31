@@ -59,8 +59,8 @@
                     }
                     @if (tenant.Id != default)
                     {
-                        @* Deactivating a tenant kicks out all of its accepted users immediately. *@
                         <BitToggle @bind-Value="tenant.IsActive" Label="@Localizer[nameof(AppStrings.Active)]" />
+                        <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.TenantActiveHint)]</BitText>
                         <br />
                     }
                     <BitStack Horizontal HorizontalAlign="BitAlignment.End">

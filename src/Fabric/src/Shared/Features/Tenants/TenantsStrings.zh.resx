@@ -137,10 +137,13 @@
     <value>离开团队</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>您确定要离开 {0} 团队吗？</value>
+    <value>您确定要离开 {0} 团队吗？您在其中的访问权限和群组会立即终止。邀请仍然有效，您可以作为成员回来。</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>停用</value>
+  </data>
+  <data name="TenantActiveHint" xml:space="preserve">
+    <value>关闭后，所有人会立即退出此团队。</value>
   </data>
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
     <value>确定要停用 {0} 吗？其中的所有人会立即退出登录，重新启用之前任何人都无法打开它。</value>
@@ -167,7 +170,7 @@
     <value>例如 my-team</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>输入团队标题</value>
+    <value>输入团队标题（可选）</value>
   </data>
   <data name="TeamBrandHint" xml:space="preserve">
     <value>你的状态页会显示团队的徽标、颜色和网站。在你自己的域名上，页面不会出现任何 bit Fabric 的标识。</value>
@@ -254,7 +257,7 @@
     <value>AI 在 {0} 中如何工作</value>
   </data>
   <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
-    <value>无需重新部署，即可改变 {0} 的运作方式</value>
+    <value>{0} 的外观、名称和功能</value>
   </data>
   <data name="AppSettingsOfTenantHint" xml:space="preserve">
     <value>这些设置只适用于 {0}，取代整个应用的值。</value>

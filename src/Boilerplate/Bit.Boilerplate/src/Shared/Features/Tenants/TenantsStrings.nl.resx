@@ -137,10 +137,13 @@
     <value>Bedrijf verlaten</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>Weet je zeker dat je het bedrijf {0} wilt verlaten?</value>
+    <value>Weet je zeker dat je het bedrijf {0} wilt verlaten? Je toegang en je groepen daar eindigen nu. De uitnodiging blijft open, dus je kunt als lid terugkomen.</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>Deactiveren</value>
+  </data>
+  <data name="TenantActiveHint" xml:space="preserve">
+    <value>Zet je dit uit, dan gaat iedereen meteen uit dit bedrijf en sluit het adres ervan.</value>
   </data>
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
     <value>Weet je zeker dat je {0} wilt deactiveren? Iedereen erin wordt nu uitgelogd en niemand kan het openen tot het weer actief is.</value>
@@ -176,10 +179,10 @@
     <value>Ook het webadres, bijv. my-company</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>Voer de bedrijfstitel in</value>
+    <value>Voer de bedrijfstitel in (optioneel)</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
-    <value>bijv. myapp.com</value>
+    <value>bijv. myapp.com (optioneel)</value>
   </data>
   <data name="TenantDomainRegexPatternError" xml:space="preserve">
     <value>{0} moet een geldige domeinnaam zijn zonder schema of pad (bijv. myapp.com).</value>
@@ -197,7 +200,7 @@
     <value>Geverifieerd</value>
   </data>
   <data name="TenantDomainAddTxtRecord" xml:space="preserve">
-    <value>Om te bewijzen dat {0} van jou is, voeg je dit TXT-record toe aan de DNS ervan en verifieer je het daarna. Tot die tijd opent het domein dit bedrijf niet.</value>
+    <value>Om te bewijzen dat {0} van jou is, voeg je dit TXT-record toe aan de DNS ervan en verifieer je het daarna. Tot die tijd opent het domein dit bedrijf niet. Voegt je DNS-provider het domein zelf aan de naam toe, vul dan alleen _app-verification in als naam.</value>
   </data>
   <data name="TenantDomainRecordName" xml:space="preserve">
     <value>Naam van het TXT-record</value>
@@ -344,7 +347,7 @@
     <value>Wat mensen {0} in de AI-chat hebben gevraagd. Ze lezen je antwoord daar, met de code van het verzoek.</value>
   </data>
   <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
-    <value>Verander hoe {0} werkt, zonder nieuwe deployment</value>
+    <value>Uiterlijk, naam en functies van {0}</value>
   </data>
   <data name="AppSettingsOfTenantHint" xml:space="preserve">
     <value>Deze gelden alleen voor {0}, in plaats van de waarden van de hele app.</value>

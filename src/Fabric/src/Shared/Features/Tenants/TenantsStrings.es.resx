@@ -137,10 +137,13 @@
     <value>Abandonar el equipo</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>¿Estás seguro de que quieres abandonar el equipo {0}?</value>
+    <value>¿Estás seguro de que quieres abandonar el equipo {0}? Tu acceso y tus grupos allí terminan ahora. La invitación sigue abierta, así que puedes volver como miembro.</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>Desactivar</value>
+  </data>
+  <data name="TenantActiveHint" xml:space="preserve">
+    <value>Al desactivarlo, todos salen de este equipo de inmediato.</value>
   </data>
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
     <value>¿Seguro que quieres desactivar {0}? Se cerrará ahora la sesión de todas las personas que lo usan y nadie podrá abrirlo hasta que vuelva a estar activo.</value>
@@ -167,7 +170,7 @@
     <value>p. ej. my-team</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>Introduce el título del equipo</value>
+    <value>Introduce el título del equipo (opcional)</value>
   </data>
   <data name="TeamBrandHint" xml:space="preserve">
     <value>Tus páginas de estado muestran el logotipo, el color y el sitio web de tu equipo. En tu propio dominio no muestran nada de bit Fabric.</value>
@@ -188,7 +191,7 @@
     <value>{0} te ha invitado a unirte a {1}. Abre {2} e inicia sesión, y luego pulsa «Aceptar».</value>
   </data>
   <data name="Switch" xml:space="preserve">
-    <value>Cambiar</value>
+    <value>Ir a este equipo</value>
   </data>
   <data name="AcceptInvitation" xml:space="preserve">
     <value>Aceptar</value>
@@ -254,7 +257,7 @@
     <value>Cómo trabaja la IA en {0}</value>
   </data>
   <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
-    <value>Cambia cómo funciona {0}, sin un nuevo despliegue</value>
+    <value>El aspecto, el nombre y las funciones de {0}</value>
   </data>
   <data name="AppSettingsOfTenantHint" xml:space="preserve">
     <value>Se aplican solo a {0}, en lugar de los valores de toda la app.</value>

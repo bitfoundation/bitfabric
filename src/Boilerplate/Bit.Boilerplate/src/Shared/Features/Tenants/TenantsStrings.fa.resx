@@ -137,10 +137,13 @@
     <value>ترک شرکت</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>آیا مطمئن هستید که می‌خواهید شرکت {0} را ترک کنید؟</value>
+    <value>آیا مطمئن هستید که می‌خواهید شرکت {0} را ترک کنید؟ دسترسی و گروه‌های شما در آن همین حالا تمام می‌شود. دعوت باز می‌ماند و می‌توانید به‌عنوان عضو برگردید.</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>غیرفعال کردن</value>
+  </data>
+  <data name="TenantActiveHint" xml:space="preserve">
+    <value>با خاموش کردن این، همه فوراً از این شرکت خارج می‌شوند و آدرسش بسته می‌شود.</value>
   </data>
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
     <value>آیا مطمئن هستید که می‌خواهید {0} را غیرفعال کنید؟ همهٔ اعضای آن همین حالا خارج می‌شوند و تا دوباره فعال نشود کسی نمی‌تواند بازش کند.</value>
@@ -176,10 +179,10 @@
     <value>نشانی وب آن هم هست، مثلا my-company</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>عنوان شرکت را وارد کنید</value>
+    <value>عنوان شرکت را وارد کنید (اختیاری)</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
-    <value>مثلا myapp.com</value>
+    <value>مثلا myapp.com (اختیاری)</value>
   </data>
   <data name="TenantDomainRegexPatternError" xml:space="preserve">
     <value>{0} باید یک نام دامنه معتبر بدون طرح (scheme) یا مسیر باشد (مثلا myapp.com).</value>
@@ -197,7 +200,7 @@
     <value>تأیید شده</value>
   </data>
   <data name="TenantDomainAddTxtRecord" xml:space="preserve">
-    <value>برای اثبات اینکه {0} مال شماست، این رکورد TXT را به DNS آن اضافه کنید و بعد تأییدش کنید. تا آن موقع، این دامنه این شرکت را باز نمی‌کند.</value>
+    <value>برای اثبات اینکه {0} مال شماست، این رکورد TXT را به DNS آن اضافه کنید و بعد تأییدش کنید. تا آن موقع، این دامنه این شرکت را باز نمی‌کند. اگر پنل DNS شما خودش دامنه را به نام اضافه می‌کند، در نام فقط _app-verification را وارد کنید.</value>
   </data>
   <data name="TenantDomainRecordName" xml:space="preserve">
     <value>نام رکورد TXT</value>
@@ -227,7 +230,7 @@
     <value>{0} شما را برای پیوستن به {1} دعوت کرده است. {2} را باز کنید و وارد شوید، بعد «پذیرفتن» را بزنید.</value>
   </data>
   <data name="Switch" xml:space="preserve">
-    <value>تغییر</value>
+    <value>ورود به این شرکت</value>
   </data>
   <data name="AcceptInvitation" xml:space="preserve">
     <value>پذیرفتن</value>
@@ -344,7 +347,7 @@
     <value>آنچه افراد در چت AI از {0} خواسته‌اند. پاسخ شما را همان‌جا با کد درخواست می‌خوانند.</value>
   </data>
   <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
-    <value>نحوه‌ی کار {0} را بدون deploy عوض کنید</value>
+    <value>ظاهر، نام و قابلیت‌های {0}</value>
   </data>
   <data name="AppSettingsOfTenantHint" xml:space="preserve">
     <value>این‌ها فقط برای {0}، به‌جای مقادیر کل اپ، اعمال می‌شوند.</value>

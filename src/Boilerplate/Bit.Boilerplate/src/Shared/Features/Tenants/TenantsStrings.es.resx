@@ -137,10 +137,13 @@
     <value>Abandonar empresa</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>¿Estás seguro de que quieres abandonar la empresa {0}?</value>
+    <value>¿Estás seguro de que quieres abandonar la empresa {0}? Tu acceso y tus grupos allí terminan ahora. La invitación sigue abierta, así que puedes volver como miembro.</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>Desactivar</value>
+  </data>
+  <data name="TenantActiveHint" xml:space="preserve">
+    <value>Al desactivarlo, todos salen de esta empresa de inmediato y se cierra su dirección.</value>
   </data>
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
     <value>¿Seguro que quieres desactivar {0}? Se cerrará ahora la sesión de todas las personas que la usan y nadie podrá abrirla hasta que vuelva a estar activa.</value>
@@ -176,10 +179,10 @@
     <value>También su dirección web, p. ej. my-company</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>Introduce el título de la empresa</value>
+    <value>Introduce el título de la empresa (opcional)</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
-    <value>p. ej. myapp.com</value>
+    <value>p. ej. myapp.com (opcional)</value>
   </data>
   <data name="TenantDomainRegexPatternError" xml:space="preserve">
     <value>{0} debe ser un nombre de dominio válido sin esquema ni ruta (p. ej. myapp.com).</value>
@@ -197,7 +200,7 @@
     <value>Verificado</value>
   </data>
   <data name="TenantDomainAddTxtRecord" xml:space="preserve">
-    <value>Para demostrar que {0} es tuyo, añade este registro TXT a su DNS y luego verifícalo. Hasta entonces, el dominio no abre esta empresa.</value>
+    <value>Para demostrar que {0} es tuyo, añade este registro TXT a su DNS y luego verifícalo. Hasta entonces, el dominio no abre esta empresa. Si tu proveedor de DNS añade el dominio al nombre por sí mismo, escribe solo _app-verification como nombre.</value>
   </data>
   <data name="TenantDomainRecordName" xml:space="preserve">
     <value>Nombre del registro TXT</value>
@@ -227,7 +230,7 @@
     <value>{0} te ha invitado a unirte a {1}. Abre {2} e inicia sesión, y luego pulsa «Aceptar».</value>
   </data>
   <data name="Switch" xml:space="preserve">
-    <value>Cambiar</value>
+    <value>Ir a esta empresa</value>
   </data>
   <data name="AcceptInvitation" xml:space="preserve">
     <value>Aceptar</value>
@@ -344,7 +347,7 @@
     <value>Lo que la gente ha pedido a {0} en el chat de IA. Allí leen tu respuesta con el código de la solicitud.</value>
   </data>
   <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
-    <value>Cambia cómo funciona {0}, sin un nuevo despliegue</value>
+    <value>El aspecto, el nombre y las funciones de {0}</value>
   </data>
   <data name="AppSettingsOfTenantHint" xml:space="preserve">
     <value>Se aplican solo a {0}, en lugar de los valores de toda la app.</value>

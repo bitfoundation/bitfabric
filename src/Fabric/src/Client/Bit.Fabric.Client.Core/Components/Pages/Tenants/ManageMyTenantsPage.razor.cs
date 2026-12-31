@@ -16,6 +16,7 @@ public partial class ManageMyTenantsPage
     private bool isGlobalAdmin;
     private Guid? editingTenantId;
     private Guid? leavingTenantId;
+    private Guid? switchingTenantId;
     private TenantDto? tenantToLeave;
     private bool isLeaveTenantDialogOpen;
     private TenantDto? currentTenant;
@@ -100,9 +101,18 @@ public partial class ManageMyTenantsPage
     /// </summary>
     private async Task SwitchTo(TenantDto tenant)
     {
-        if (IsSelected(tenant)) return;
+        if (switchingTenantId is not null || IsSelected(tenant)) return;
 
-        await AuthManager.SwitchTenant(tenant.Id, CurrentCancellationToken);
+        switchingTenantId = tenant.Id;
+
+        try
+        {
+            await AuthManager.SwitchTenant(tenant.Id, CurrentCancellationToken);
+        }
+        finally
+        {
+            switchingTenantId = null;
+        }
     }
 
     /// <summary>Opens the tenant's own tab of App settings, after entering the tenant when it isn't the current one.</summary>

@@ -30,7 +30,7 @@ public partial class TenantsPersonalDataSource : IPersonalDataSource
             .Select(tenantUser => new
             {
                 tenantUser.TenantId,
-                TenantTitle = tenantUser.Tenant!.Title,
+                TenantTitle = tenantUser.Tenant!.Title ?? tenantUser.Tenant.Name,
                 // Null while the invitation is still open, or after you left the team.
                 tenantUser.AcceptedOn,
                 tenantUser.InvitedAs,

@@ -5,12 +5,13 @@
     <EditForm Model="request" OnValidSubmit="WrapHandled(InviteUser)" novalidate>
         <AppDataAnnotationsValidator @ref="validatorRef" />
         <BitStack Gap="0.5rem">
+            @* The invitee's address and number, so neither the browser nor the Android app offers the user's own *@
             <BitTextField @bind-Value="request.Email"
                           Type="BitInputType.Email" FullWidth
+                          AutoComplete="off"
                           Label="@Localizer[nameof(AppStrings.Email)]"
                           Placeholder="@Localizer[nameof(AppStrings.EmailPlaceholder)]" />
             <ValidationMessage For="() => request.Email" />
-            @* The invitee's number, so neither the browser nor the Android app offers the user's own *@
             <BitPhoneInput @bind-Value="request.PhoneNumber"
                            AutoComplete="off"
                            Label="@Localizer[nameof(AppStrings.PhoneNumber)]"

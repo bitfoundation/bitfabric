@@ -137,10 +137,13 @@
     <value>Unternehmen verlassen</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>Sind Sie sicher, dass Sie das Unternehmen {0} verlassen möchten?</value>
+    <value>Sind Sie sicher, dass Sie das Unternehmen {0} verlassen möchten? Ihr Zugriff und Ihre Gruppen dort enden jetzt. Die Einladung bleibt offen, Sie können also als Mitglied zurückkommen.</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>Deaktivieren</value>
+  </data>
+  <data name="TenantActiveHint" xml:space="preserve">
+    <value>Wenn Sie dies ausschalten, werden alle sofort aus diesem Unternehmen herausgenommen und seine Adresse wird geschlossen.</value>
   </data>
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
     <value>Sind Sie sicher, dass Sie {0} deaktivieren möchten? Alle darin werden sofort abgemeldet, und niemand kann {0} öffnen, bis es wieder aktiv ist.</value>
@@ -176,10 +179,10 @@
     <value>Auch die Webadresse, z. B. my-company</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>Unternehmenstitel eingeben</value>
+    <value>Unternehmenstitel eingeben (optional)</value>
   </data>
   <data name="EnterTenantDomain" xml:space="preserve">
-    <value>z. B. myapp.com</value>
+    <value>z. B. myapp.com (optional)</value>
   </data>
   <data name="TenantDomainRegexPatternError" xml:space="preserve">
     <value>{0} muss ein gültiger Domainname ohne Schema oder Pfad sein (z. B. myapp.com).</value>
@@ -197,7 +200,7 @@
     <value>Bestätigt</value>
   </data>
   <data name="TenantDomainAddTxtRecord" xml:space="preserve">
-    <value>Um zu zeigen, dass {0} Ihnen gehört, fügen Sie diesen TXT-Eintrag in seinem DNS hinzu und bestätigen ihn dann. Bis dahin öffnet die Domain dieses Unternehmen nicht.</value>
+    <value>Um zu zeigen, dass {0} Ihnen gehört, fügen Sie diesen TXT-Eintrag in seinem DNS hinzu und bestätigen ihn dann. Bis dahin öffnet die Domain dieses Unternehmen nicht. Wenn Ihr DNS-Anbieter die Domain selbst an den Namen anhängt, geben Sie als Namen nur _app-verification ein.</value>
   </data>
   <data name="TenantDomainRecordName" xml:space="preserve">
     <value>Name des TXT-Eintrags</value>
@@ -344,7 +347,7 @@
     <value>Was Menschen im KI-Chat von {0} erbeten haben. Dort lesen sie Ihre Antwort mit dem Code der Anfrage.</value>
   </data>
   <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
-    <value>Ändern Sie, wie {0} arbeitet, ohne neues Deployment</value>
+    <value>Aussehen, Name und Funktionen von {0}</value>
   </data>
   <data name="AppSettingsOfTenantHint" xml:space="preserve">
     <value>Diese gelten nur für {0}, anstelle der Werte der ganzen App.</value>

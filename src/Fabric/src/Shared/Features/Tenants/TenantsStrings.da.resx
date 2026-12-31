@@ -137,10 +137,13 @@
     <value>Forlad team</value>
   </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>Er du sikker på, at du vil forlade teamet {0}?</value>
+    <value>Er du sikker på, at du vil forlade teamet {0}? Din adgang og dine grupper der ophører nu. Invitationen forbliver åben, så du kan vende tilbage som medlem.</value>
   </data>
   <data name="DeactivateTenant" xml:space="preserve">
     <value>Deaktiver</value>
+  </data>
+  <data name="TenantActiveHint" xml:space="preserve">
+    <value>Slår du dette fra, bliver alle straks sendt ud af teamet.</value>
   </data>
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
     <value>Er du sikker på, at du vil deaktivere {0}? Alle i den logges ud nu, og ingen kan åbne den, før den er aktiv igen.</value>
@@ -167,7 +170,7 @@
     <value>f.eks. my-team</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
-    <value>Indtast teamets titel</value>
+    <value>Indtast teamets titel (valgfrit)</value>
   </data>
   <data name="TeamBrandHint" xml:space="preserve">
     <value>Dine statussider viser dit teams logo, farve og websted. På dit eget domæne viser de intet fra bit Fabric.</value>
@@ -254,7 +257,7 @@
     <value>Sådan arbejder AI'en i {0}</value>
   </data>
   <data name="AppSettingsOfTenantSubtitle" xml:space="preserve">
-    <value>Skift hvordan {0} fungerer, uden en ny udrulning</value>
+    <value>Udseende, navn og funktioner for {0}</value>
   </data>
   <data name="AppSettingsOfTenantHint" xml:space="preserve">
     <value>De gælder kun for {0}, i stedet for hele appens værdier.</value>
