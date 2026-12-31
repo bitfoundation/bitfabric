@@ -14,7 +14,7 @@ namespace Boilerplate.Tests.Features.Todo;
 
 /// <summary>
 /// To-do items and their photos between the devices of a user, each an <see cref="AppClient"/> with the app's own
-/// <see cref="OfflineDb"/>, kept in memory here instead of the browser's storage or files. <see cref="OfflineTodoSyncTests"/>
+/// <see cref="OfflineDb"/>, kept in a temp folder of its own here, as on Blazor Server. <see cref="OfflineTodoSyncTests"/>
 /// does it in a browser.
 /// </summary>
 [TestClass]
@@ -203,6 +203,89 @@ public class OfflineTodoDevicesTests
 
         Assert.AreEqual(1, await dbContext.SyncedFiles.CountAsync(file => file.UserId == userId, TestContext.CancellationToken));
         Assert.IsNotNull(await device.TodoItems.GetAsync(id, TestContext.CancellationToken), "What the server had no room for left the device.");
+    }
+
+    /// <summary>The data export names a photo's file by its id.</summary>
+    [TestMethod, TestCategory("FastTest")]
+    [DataRow("019b4a8e0a5c7d2e", true)]
+    [DataRow("a-B_1", true)]
+    [DataRow("../../photo", false)]
+    [DataRow("photo.png", false)]
+    public void APhotosId_Should_BeLettersAndDigits(string id, bool isValid)
+    {
+        OfflineTodoItemDto item = new() { Title = "Buy milk", Photos = [new(id, new('0', 64), 1, "image/png", "photo.png")] };
+
+        Assert.AreEqual(isValid, Validator.TryValidateObject(item, new ValidationContext(item), validationResults: null, validateAllProperties: true));
+    }
+
+    /// <summary>The restored database knows nothing of what the devices sent after the backup, and doesn't know that it lost it.</summary>
+    [TestMethod, DoNotParallelize] // Every device of the database starts over.
+    public async Task DevicesOfARestoredDatabase_Should_ShowWhatTheServerHas()
+    {
+        await using var server = new AppTestServer();
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var (_, userId) = await CreateUser(client);
+        var device = await Open(client);
+        await device.TodoItems.SaveAsync(new() { Title = "Added after the backup" }, TestContext.CancellationToken);
+        await Sync(device);
+
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        var userScope = userId.ToString();
+        var feeds = dbContext.Set<BsyncFeedRow>().Where(feed => feed.Scope == userScope);
+        var feedId = (await feeds.SingleAsync(TestContext.CancellationToken)).FeedId;
+
+        // The backup is older than all of the user's items.
+        await dbContext.Set<BsyncDocumentRow>().Where(row => row.FeedId == feedId).ExecuteDeleteAsync(TestContext.CancellationToken);
+        await dbContext.Set<BsyncReceiptRow>().Where(row => row.FeedId == feedId).ExecuteDeleteAsync(TestContext.CancellationToken);
+        await feeds.ExecuteDeleteAsync(TestContext.CancellationToken);
+        await dbContext.TodoItems.IgnoreQueryFilters().Where(item => item.UserId == userId).ExecuteDeleteAsync(TestContext.CancellationToken);
+
+        // As deploy.agent.md says, by a container of its own beside the running server.
+        await using (var migrations = new AppTestServer())
+        {
+            await migrations.Build().ApiApp.Services.BeginNewSyncEpoch(TestContext.CancellationToken);
+        }
+
+        await device.TodoItems.SaveAsync(new() { Title = "Added since" }, TestContext.CancellationToken);
+        await Sync(device);
+
+        var onServer = await dbContext.TodoItems.IgnoreQueryFilters().Where(item => item.UserId == userId).Select(item => item.Title).ToArrayAsync(TestContext.CancellationToken);
+        Assert.AreSequenceEqual(new[] { "Added since" }, onServer);
+        Assert.AreSequenceEqual(onServer, (await device.GetTodoItems(TestContext.CancellationToken)).Select(item => item.Title));
+    }
+
+    [TestMethod]
+    public async Task TheMarkOfADeletedItem_Should_GoOnceNoOfflineDeviceNeedsIt()
+    {
+        await using var server = new AppTestServer();
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var (_, userId) = await CreateUser(client);
+        var device = await Open(client);
+        var deletedId = (await device.TodoItems.SaveAsync(new() { Title = "Buy milk" }, TestContext.CancellationToken)).Id;
+        var keptId = (await device.TodoItems.SaveAsync(new() { Title = "Buy bread" }, TestContext.CancellationToken)).Id;
+        await Sync(device);
+        await device.TodoItems.DeleteAsync(deletedId, TestContext.CancellationToken);
+        await Sync(device);
+
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        var userScope = userId.ToString();
+        var feed = await dbContext.Set<BsyncFeedRow>().AsNoTracking().SingleAsync(feed => feed.Scope == userScope, TestContext.CancellationToken);
+        var rows = dbContext.Set<BsyncDocumentRow>().Where(row => row.FeedId == feed.FeedId).Select(row => row.Id);
+
+        await server.RunRecurringJobNow(OfflineSyncRetentionJobRunner.RecurringJobId, TestContext.CancellationToken);
+        Assert.AreSequenceEqual(new[] { deletedId, keptId }, await rows.ToArrayAsync(TestContext.CancellationToken), SequenceOrder.InAnyOrder);
+
+        // As if the run above had been that long ago.
+        var longAgo = (DateTimeOffset.UtcNow - OfflineSyncRetentionJobRunner.OfflineHorizon - TimeSpan.FromDays(1)).ToUnixTimeMilliseconds();
+        await dbContext.Set<BsyncHeadSampleRow>().Where(row => row.FeedId == feed.FeedId).ExecuteUpdateAsync(setters => setters.SetProperty(row => row.RecordedAt, longAgo), TestContext.CancellationToken);
+        await server.RunRecurringJobNow(OfflineSyncRetentionJobRunner.RecurringJobId, TestContext.CancellationToken);
+        Assert.AreSequenceEqual(new[] { keptId }, await rows.ToArrayAsync(TestContext.CancellationToken));
     }
 
     [TestMethod]

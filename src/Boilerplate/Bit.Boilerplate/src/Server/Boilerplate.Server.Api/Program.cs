@@ -1,4 +1,8 @@
 //+:cnd:noEmit
+//#if (offlineDb == true)
+using Boilerplate.Server.Api.Features.OfflineSync;
+//#endif
+
 namespace Boilerplate.Server.Api;
 
 public static partial class Program
@@ -51,6 +55,12 @@ public static partial class Program
             await dbContext.Database.ExecuteSqlRawAsync("PRAGMA journal_mode=WAL;");
             //#endif
         }
+
+        //#if (offlineDb == true)
+        // Asked for by hand, after a backup was restored (See deploy.agent.md).
+        if (migrateDatabaseAndExit && app.Configuration.GetValue<bool>("BeginNewSyncEpoch"))
+            await app.Services.BeginNewSyncEpoch();
+        //#endif
 
         if (migrateDatabaseAndExit)
             return;

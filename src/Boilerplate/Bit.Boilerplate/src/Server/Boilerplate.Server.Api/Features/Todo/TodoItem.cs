@@ -1,6 +1,9 @@
 //+:cnd:noEmit
 namespace Boilerplate.Server.Api.Features.Todo;
 
+//#if (offlineDb == true)
+/// <remarks>The devices hear of a change the server makes here only once it's published to them (See OfflineSyncExtensions.AddUserItems).</remarks>
+//#endif
 public partial class TodoItem
 {
     public string Id { get; set; } = default!;

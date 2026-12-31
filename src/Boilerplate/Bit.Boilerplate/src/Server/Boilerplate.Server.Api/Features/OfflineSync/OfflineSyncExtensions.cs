@@ -121,12 +121,28 @@ public static class OfflineSyncExtensions
         {
             RequireProtocolHeader = true,
             MaxSize = OfflineTodoItemDto.MaxPhotoSizeBytes,
+            MaxPartialBytesPerScope = OfflineTodoItemDto.MaxPhotosCount * OfflineTodoItemDto.MaxPhotoSizeBytes, // They wait on the server's own disk, and count in no quota.
             AuthorizeUploadAsync = (caller, _, size, cancellationToken) => filesAccess.HasRoomAsync(caller, size, cancellationToken)
         }, OfflineSyncRoutes.Files)
             .RequireAuthorization(AuthPolicies.PRIVILEGED_ACCESS, AppFeatures.Todo.Todo_Manage_Self)
             .ExcludeFromDescription();
 
         return app;
+    }
+
+    /// <summary>
+    /// Makes every device compare what it has with the server again, once after the database was restored from a backup:
+    /// until then they say that they are synced, though the server lost what came after the backup.
+    /// </summary>
+    public static async Task BeginNewSyncEpoch(this IServiceProvider services, CancellationToken cancellationToken = default)
+    {
+        // Above every version the lost changes had, as those count up by one.
+        var versionFloor = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+
+        foreach (var items in services.GetServices<IBsyncRetentionTarget>().Cast<IBsyncAdministration>())
+        {
+            await items.BeginNewEpochAsync(versionFloor, cancellationToken);
+        }
     }
 
     /// <summary>Keeps only the id of a deleted item: the user's other devices need no more to delete it.</summary>
