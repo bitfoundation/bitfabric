@@ -459,7 +459,7 @@
   </data>
   <!--#if (sample == true || offlineDb == true) -->
   <data name="Todo" xml:space="preserve">
-    <value>Taak</value>
+    <value>Te doen</value>
   </data>
   <!--#endif -->
   <!--#if (module == "Admin" || module == "Sales") -->
