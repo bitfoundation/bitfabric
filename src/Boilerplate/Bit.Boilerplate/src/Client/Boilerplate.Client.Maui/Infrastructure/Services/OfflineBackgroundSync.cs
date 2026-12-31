@@ -78,6 +78,7 @@ public sealed class OfflineBackgroundSync(IServiceProvider services, ILogger<Off
 
     private async Task<IBsyncBackgroundAccountScope?> Open(string storageKey, CancellationToken cancellationToken)
     {
+        // The system started the app for this job, and the new process's dispatcher runs only what was requested in it.
         await Dispatcher.RequestAsync(job, new RunningNow(), cancellationToken);
 
         return this;

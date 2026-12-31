@@ -12,6 +12,9 @@ public partial class OfflineSyncRetentionJobRunner
 
     public static readonly TimeSpan OfflineHorizon = TimeSpan.FromDays(45);
 
+    /// <summary>For how long an upload that stopped can continue. After that it starts again.</summary>
+    public static readonly TimeSpan UnfinishedUploadRetention = TimeSpan.FromDays(1);
+
     [AutoInject] private AppDbContext dbContext = default!;
     [AutoInject] private TimeProvider timeProvider = default!;
     [AutoInject] private IBsyncBlobStore filesStore = default!;
@@ -28,7 +31,9 @@ public partial class OfflineSyncRetentionJobRunner
             .Where(file => file.LastUsedOn < unusedSince)
             .ExecuteDeleteAsync(cancellationToken);
 
-        var (files, uploads) = await BsyncBlobCollector.CollectAsync(filesStore, async ct =>
+        var uploads = await filesStore.PurgePartialsAsync(timeProvider.GetUtcNow() - UnfinishedUploadRetention, cancellationToken);
+
+        var (files, _) = await BsyncBlobCollector.CollectAsync(filesStore, async ct =>
             (await dbContext.SyncedFiles.Select(file => file.Sha256).Distinct().ToArrayAsync(ct)).ToHashSet(), OfflineHorizon, timeProvider, cancellationToken);
 
         if (files + uploads > 0)

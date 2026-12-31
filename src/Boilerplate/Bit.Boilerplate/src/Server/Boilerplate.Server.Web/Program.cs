@@ -2,6 +2,9 @@
 //#if (api == "Integrated")
 using Microsoft.EntityFrameworkCore;
 using Boilerplate.Server.Api.Infrastructure.Data;
+//#if (offlineDb == true)
+using Boilerplate.Server.Api.Features.OfflineSync;
+//#endif
 //#endif
 using Boilerplate.Server.Web.Infrastructure.Services;
 
@@ -57,6 +60,12 @@ public static partial class Program
             await dbContext.Database.ExecuteSqlRawAsync("PRAGMA journal_mode=WAL;");
             //#endif
         }
+
+        //#if (offlineDb == true)
+        // Asked for by hand, after a backup was restored (See deploy.agent.md).
+        if (migrateDatabaseAndExit && app.Configuration.GetValue<bool>("BeginNewSyncEpoch"))
+            await app.Services.BeginNewSyncEpoch();
+        //#endif
 
         if (migrateDatabaseAndExit)
             return;

@@ -20,6 +20,7 @@ using FluentStorage.Storage;
 using Boilerplate.Shared.Features.Attachments;
 //#endif
 //#if (offlineDb == true)
+using Bit.Bsync;
 using Boilerplate.Server.Api.Features.Todo;
 using Boilerplate.Server.Api.Features.OfflineSync;
 //#endif
@@ -188,6 +189,16 @@ public class RetentionJobsTests
 
             await dbContext.SaveChangesAsync(TestContext.CancellationToken);
         }
+
+        // An upload that stopped can go on the next day, but doesn't wait on the server's disk for longer.
+        var (stoppedUpload, runningUpload) = (NewSha256(), NewSha256());
+        var filesStore = server.ApiApp.Services.GetRequiredService<IBsyncBlobStore>();
+        await filesStore.AppendAsync(stoppedUpload, 0, new MemoryStream([1]), limit: 2, TestContext.CancellationToken);
+        await filesStore.AppendAsync(runningUpload, 0, new MemoryStream([1]), limit: 2, TestContext.CancellationToken);
+        foreach (var file in Directory.EnumerateFiles(Path.Combine(Path.GetTempPath(), "offline-sync-uploads"), $"*{stoppedUpload}*", SearchOption.AllDirectories))
+        {
+            File.SetLastWriteTimeUtc(file, (now - OfflineSyncRetentionJobRunner.UnfinishedUploadRetention - TimeSpan.FromMinutes(1)).UtcDateTime);
+        }
         //#endif
 
         try
@@ -234,6 +245,8 @@ public class RetentionJobsTests
             //#if (offlineDb == true)
 
             Assert.AreSequenceEqual(new[] { photoInUse, photoJustRemoved }, await dbContext.SyncedFiles.Where(file => file.UserId == codeOwnerId).Select(file => file.Sha256).ToArrayAsync(TestContext.CancellationToken), SequenceOrder.InAnyOrder);
+            Assert.AreEqual(0, await filesStore.GetReceivedAsync(stoppedUpload, TestContext.CancellationToken), "An upload nobody goes on with is kept.");
+            Assert.AreEqual(1, await filesStore.GetReceivedAsync(runningUpload, TestContext.CancellationToken), "An upload that can still go on is deleted.");
             //#endif
         }
         finally

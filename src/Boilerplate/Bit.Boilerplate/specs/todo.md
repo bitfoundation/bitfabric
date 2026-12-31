@@ -39,7 +39,7 @@ It is also the sample of working offline: the list and its photos live on the de
 ## Decisions
 
 - **bit Bsync syncs and bit BlazeDb stores, with no EF Core on the device.** An item is one JSON document there, so a new field needs no migration on the device, and an app that doesn't know it yet sends it back untouched. The server keeps ordinary EF Core tables, and bit Bsync's own ones, such as `Documents`, are beside them in the `sync` schema, saved in the same transaction. MySQL, where a schema is a database of its own, and SQLite, which has none, keep them with the app's tables.
-- **To-do items are the first class of offline data, not the only one.** `OfflineSyncExtensions.AddUserItems` on the server and `OfflineAccount.AddCollections` on the device take another class in a few lines, and it is opened, synced, paused, sent in the background and deleted with the others. Its properties are copied to its table by their names and checked by the DTO's own attributes; only what a class has beyond that, such as an item's photos (`OfflineTodoItemPhotosWriteHandler`), is code of its own.
+- **To-do items are the first class of offline data, not the only one.** `OfflineSyncExtensions.AddUserItems` on the server and `OfflineAccount.AddCollections` on the device take another class in a few lines, which the Workbench's Offline data board goes through, and it is opened, synced, paused, sent in the background and deleted with the others. Its properties are copied to its table by their names and checked by the DTO's own attributes; only what a class has beyond that, such as an item's photos (`OfflineTodoItemPhotosWriteHandler`), is code of its own.
 - **Each class asks for its own feature.** All of them sync at one address, which asks for a privileged session alone. A user without a class's feature gets none of its items, what their devices send is refused, and a device whose user loses the feature drops the items it had.
   - Acceptance: a user who loses `Todo_Manage_Self` has no synced item left on the device after the next sync, and a new one is refused.
 - **Photos go through `Bit.Bsync.Attachments`, not inside the item.** An item names a photo by its SHA-256, so the list stays small, a photo two items share is stored once, and the upload can stop and continue. The server keeps the files where it keeps the app's others, up to 2 GB for each user (`SyncedFilesAccess.MaxSizePerUserBytes`); above that a new photo and its item stay on the device.
@@ -49,6 +49,8 @@ It is also the sample of working offline: the list and its photos live on the de
 - **A change made through one server reaches the devices connected to another at once**: PostgreSQL's `NOTIFY` tells every server of each commit (`UsePostgreSqlCommitHints`), and the poll beside it finds what a lost notification leaves out.
 <!--#endif-->
 - **What the server itself changes in an item is published to the devices** with `IBsyncPublisher<OfflineTodoItemDto>`, which the `IBsyncAuthority<OfflineTodoItemDto>` is: a plain `SaveChanges` changes the table, and no device hears of it.
+- **An upload that stopped can continue for a day**, and starts again after that.
+- **A restored database starts a new sync epoch.** The devices hold changes newer than the backup and would say that they are synced, so the owner runs the `migrations` container once with `BeginNewSyncEpoch=true`. Every device then compares all it has with the server: what it hasn't sent yet is sent, and synced items the backup doesn't have leave its list.
 
 <!--#endif-->
 ## Open questions

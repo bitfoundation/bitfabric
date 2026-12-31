@@ -229,8 +229,8 @@ domain and the services of section 5. Then go through the steps with them.
 - Plan the backups with the user. Every Docker volume of the Compose project that holds data needs a copy off the VM:
   the database's, and the files' if they stay on disk.
 <!--#if (offlineDb == true)-->
-  After restoring the database, call `BeginNewEpochAsync` of bit Bsync's `IBsyncAdministration` once, before users open
-  the app: their devices hold changes newer than the backup, and only then do they compare everything again.
+  After restoring the database, run `docker compose run --rm -e BeginNewSyncEpoch=true migrations` once, before users
+  open the app: their devices hold changes newer than the backup, and only then do they compare everything again.
 <!--#endif-->
 
 ## 4. How the web app is served

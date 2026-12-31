@@ -148,6 +148,7 @@ public sealed class OfflineAccount : IAsyncDisposable
             new BsyncDelegateConflictHandler<OfflineTodoItemDto>(OfflineTodoItemConflicts.Resolve), item => item.Photos));
     }
 
+    // The generic methods below have no lambda and aren't async, or the web app doesn't start (See OfflineDb's remarks).
     private void AddCollection<TDto>(BsyncClientBuilder bsync, string name, Func<BsyncSessionOptions<TDto>, BsyncSessionOptions<TDto>> configure)
         where TDto : class, IBsyncEntity
     {
