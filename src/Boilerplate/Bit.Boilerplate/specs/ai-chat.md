@@ -40,6 +40,7 @@ An assistant on every page of the app, behind a floating button, that answers qu
 - A user who has trouble watching an ad is taken to the chat with that problem, and the prompt gives device-specific fixes for ad blockers and tracking prevention (`ads.md`).
 <!--#endif-->
 - **Bounded cost.** A question over 10,000 characters is refused, with the limit in the answer, and not offered again. A user, or a signed-out address, gets 20 questions a minute, and the addresses of one IPv6 network (a /64) count as one; past that the panel says how long to wait and offers the question again then. Only the newest 40 messages go up and reach the model, at most 60,000 characters of them, an over-long one among them is dropped, a question gets at most 8 rounds of tools before its answer, an answer that ends with its suggestions asks the model nothing more, and answers are capped at `AI:ChatOptions:MaxOutputTokens` (2000), one cut off there saying so. Dictation, read aloud and starting a call are limited to 10 a minute per user and 100 per address. A provider that refuses or fails is asked at most twice more, with a growing pause.
+- **A rating under an answer is counted**, up or down (`chatbot.rated_answers`, by `chatbot.rating`), and nothing else of it is kept. A thumb taken back isn't counted.
 - **The conversation stays on the device**, without what the tools told the model, its newest 40 messages under the user's id, so a reload or a change of language doesn't start it over. Signing in part way through carries it on; signing out erases it from the device, and another account starts a fresh one. A question is kept as it's sent, before its answer is complete. Clear, the panel's button or `/clear`, stops the answer, the reading and the call, and deletes it from the device. A browser that refuses to store it still chats. A stopped or failed answer stays on screen but never reaches the model again, a message sent while an answer streams stops that answer, `/regenerate` answers again, and each answer can be rated good or bad.
 - **The System prompts page** (`SystemPrompts_Write`, elevated access, `sessions.md`) edits each prompt as markdown, a tab per `PromptKind`. A saved Support prompt is used from the next question on, and by voice calls from the next call: a call keeps the prompt it started with.
   - Acceptance: the seeded prompts name only tools the chatbot has and variables it fills in.
@@ -77,6 +78,6 @@ An assistant on every page of the app, behind a floating button, that answers qu
 
 ## Open questions
 
-- An answer's rating is only logged: storing it is left to the project.
+- An answer's rating is only counted: storing it with its question, to learn what was wrong, is left to the project.
 - One agent answers everything, with one long prompt and every tool; separate agents for search, support and app guidance, with a coordinator picking one, aren't built.
 - In a voice call, a tool that acts on the app reaches the session's most recently connected tab, which may not be the tab on the call.
