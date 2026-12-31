@@ -382,11 +382,8 @@ public static partial class Program
         //#endif
         else
         {
-            // Use Redis as SignalR backplane for scaling out across multiple server instances
-            signalRBuilder.AddStackExchangeRedis(options =>
-            {
-                options.Configuration.ChannelPrefix = RedisChannel.Literal("Boilerplate:SignalR:");
-            });
+            // Redis as SignalR backplane, for scaling out across multiple server instances (See AppRedisCacheConfigurator for its connection).
+            signalRBuilder.AddStackExchangeRedis();
         }
         //#if (IsInsideProjectTemplate == true)
         */
