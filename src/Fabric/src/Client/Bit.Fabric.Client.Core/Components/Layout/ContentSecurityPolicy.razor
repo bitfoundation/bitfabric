@@ -16,5 +16,5 @@
 
 @if (AppEnvironment.IsDevelopment() is false && (AppPlatform.IsBlazorHybrid || AppPlatform.IsWasmStandalone))
 {
-    <meta http-equiv="Content-Security-Policy" content="@CspContent">
+    <meta http-equiv="Content-Security-Policy" content="@BuildCspString(settings, absoluteServerAddressProvider, configuration)">
 }

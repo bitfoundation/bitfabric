@@ -58,7 +58,7 @@ project, which the app reads through its `AppCertificateDirectory` setting, befo
 > The file ships with the template as a *development* default and is therefore tracked in git, so a production key
 > written over it goes along with the next `git add -A`. Anyone who can read the repository can
 > then mint a valid token for any user - including the global administrator - offline, and decrypt the Data Protection
-> key ring; there is no key id, no revocation list and no server-side state that would stop them. Deliver the key out
+> key ring; there is no revocation list and no server-side state that would stop them. Deliver the key out
 > of band instead (a CI/CD secret, Azure Key Vault, AWS Secrets Manager, the OS certificate store - see *Why PEM over
 > PFX* below), and keep it out of the repository, e.g. `git rm --cached AppCertificate.key` plus a `.gitignore` entry.
 
@@ -105,10 +105,10 @@ Two independent clocks have to run out, not one:
 
 1. **Tokens** - every access and refresh token signed by it must have expired, i.e. at least
    `Identity:RefreshTokenExpiration` (14 days by default) after the rotation.
-2. **The Data Protection key ring** - every persisted key encrypted to it must be gone. This is the longer and less
-   obvious one: the ring keeps old keys around to decrypt payloads that are still in circulation, so deleting the
-   certificate early makes those rows permanently unreadable. Wait until no key protected by the retired certificate
-   remains in the `DataProtectionKeys` table, or re-encrypt the ring to the active certificate first.
+2. **The Data Protection key ring** - the newest key in the `DataProtectionKeys` table may be encrypted to it, and is
+   used for up to 90 days from the day it was made. This is the longer and less obvious one: wait 90 days after the
+   rotation, and every key the app still protects something with is encrypted to the active certificate. The older rows
+   stay in the table, and what was protected with them can't be read once the retired pair is deleted.
 
 Until both have elapsed the old private key can still mint tokens this app accepts - so if you are rotating *because
 the old key leaked*, skip the overlap entirely, delete the retired pair immediately and accept the sign-out and the

@@ -115,11 +115,8 @@ public static partial class Program
         services.AddScoped<PhoneCodeChannelsService>();
         services.AddScoped<WhatsAppCodeSender>();
         services.AddScoped<TelegramCodeSender>();
-#pragma warning disable EXTEXP0001 // RemoveAllResilienceHandlers is still marked experimental.
-        // No retries: a retried send could deliver the code twice, while the user waits for the answer on the page.
-        services.AddHttpClient(WhatsAppCodeSender.HttpClientName, httpClient => httpClient.Timeout = TimeSpan.FromSeconds(15)).RemoveAllResilienceHandlers();
-        services.AddHttpClient(TelegramCodeSender.HttpClientName, httpClient => httpClient.Timeout = TimeSpan.FromSeconds(15)).RemoveAllResilienceHandlers();
-#pragma warning restore EXTEXP0001
+        services.AddHttpClient(WhatsAppCodeSender.HttpClientName, httpClient => httpClient.Timeout = TimeSpan.FromSeconds(15));
+        services.AddHttpClient(TelegramCodeSender.HttpClientName, httpClient => httpClient.Timeout = TimeSpan.FromSeconds(15));
         services.AddScoped<UserErasureService>();
         services.AddScoped<UserSessionsRetentionJobRunner>();
         services.AddScoped<Features.Audit.AuditEntriesRetentionJobRunner>();
@@ -301,8 +298,7 @@ public static partial class Program
                                                         ))
                       .AllowAnyHeader()
                       .AllowAnyMethod()
-                      .WithExposedHeaders(HeaderNames.RequestId,
-                            HeaderNames.Age, "App-Cache-Response", "X-App-Platform", "X-App-Version", "X-Origin");
+                      .WithExposedHeaders(HeaderNames.RequestId, HeaderNames.Age, "App-Cache-Response");
             });
         });
 
@@ -386,11 +382,8 @@ public static partial class Program
         //#endif
         else
         {
-            // Use Redis as SignalR backplane for scaling out across multiple server instances
-            signalRBuilder.AddStackExchangeRedis(options =>
-            {
-                options.Configuration.ChannelPrefix = RedisChannel.Literal("Boilerplate:SignalR:");
-            });
+            // Redis as SignalR backplane, for scaling out across multiple server instances (See AppRedisCacheConfigurator for its connection).
+            signalRBuilder.AddStackExchangeRedis();
         }
         //#if (IsInsideProjectTemplate == true)
         */
@@ -878,9 +871,6 @@ public static partial class Program
         var services = builder.Services;
         var configuration = builder.Configuration;
         var env = builder.Environment;
-        ServerApiSettings appSettings = new();
-        configuration.Bind(appSettings);
-
         services.AddIdentity<User, Features.Identity.Models.Role>()
             .AddEntityFrameworkStores<AppDbContext>()
             .AddDefaultTokenProviders()

@@ -28,8 +28,6 @@ public static class WebApplicationBuilderExtensions
             var services = builder.Services;
             var configuration = builder.Configuration;
 
-            services.AddSharedProjectServices(configuration);
-
             builder.AddServiceDefaults();
 
             ServerSharedSettings settings = new();
@@ -51,7 +49,7 @@ public static class WebApplicationBuilderExtensions
                 services.AddSingleton<AspNetCore.Antiforgery.IAntiforgery, SharedResponseCacheCompatibleAntiforgery>();
             }
 
-            // Add optional Redis connection for caching (ephemeral Redis without persistence)
+            // Add Redis connection for caching (ephemeral Redis without persistence)
             builder.AddKeyedRedisClient("redis-cache", settings => settings.DisableTracing = true /*FusionCache is already handling cache traces*/);
 
             // Losing the cache only costs speed (FusionCache keeps serving from memory), so it degrades the instance instead of draining it.
@@ -86,7 +84,7 @@ public static class WebApplicationBuilderExtensions
 
             services.AddFusionOutputCache(); // For ASP.NET Core Output Caching with FusionCache
 
-            // Registering Microsoft's IDistributedCache here doesn't mean you have to use it in your code. It's only for libraries that might rely on it.
+            // FusionCache's second level with Redis (See WithRegisteredDistributedCache), and what a library that asks for IDistributedCache gets. The app's own code uses HybridCache or FusionCache.
             services.AddStackExchangeRedisCache(_ => { });
 
             services.AddHttpContextAccessor();
@@ -118,10 +116,7 @@ public static class WebApplicationBuilderExtensions
         }
 
         /// <summary>
-        /// Also knows as AddServiceDefaults
-        /// Adds common services for API: service discovery, resilience, health checks, and telemetry.
-        /// This project should be referenced by each service project in your solution.
-        /// To learn more about using this project, see https://aka.ms/dotnet/aspire/service-defaults
+        /// Telemetry, service discovery and the defaults of every HttpClient (https://aka.ms/dotnet/aspire/service-defaults).
         /// </summary>
         private TBuilder AddServiceDefaults()
         {

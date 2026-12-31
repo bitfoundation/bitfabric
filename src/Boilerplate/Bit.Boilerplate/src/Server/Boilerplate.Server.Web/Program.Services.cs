@@ -225,7 +225,7 @@ public static partial class Program
         services.AddScoped<HttpClient>(sp =>
         {
             // This HTTP client is utilized during pre-rendering and within Blazor Auto/Server sessions for API calls. 
-            // Key headers such as Authorization and AcceptLanguage headers are added in Client/Core/Services/HttpMessageHandlers. 
+            // Key headers such as Authorization and AcceptLanguage headers are added in Client.Core's Infrastructure/Services/HttpMessageHandlers. 
             // Additionally, forwarded headers are handled to ensure proper forwarding, if the backend is hosted behind a CDN. 
             // User agent and referrer headers are also included to provide the API with necessary request context. 
 

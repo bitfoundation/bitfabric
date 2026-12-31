@@ -96,31 +96,6 @@ public static class RemoteAuthenticationOptionsExtensions
                 httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("Bit.Fabric-Client");
             });
 
-            services.AddHttpClient("Apple", httpClient =>
-            {
-
-            });
-
-            services.AddHttpClient("Google", httpClient =>
-            {
-
-            });
-
-            services.AddHttpClient("Twitter", httpClient =>
-            {
-
-            });
-
-            services.AddHttpClient("Facebook", httpClient =>
-            {
-
-            });
-
-            services.AddHttpClient("AzureAD", httpClient =>
-            {
-
-            });
-
             services.TryAddEnumerable(ServiceDescriptor.Singleton<IPostConfigureOptions<GoogleOptions>, RemoteAuthenticationOptionsConfigurator>());
             services.TryAddEnumerable(ServiceDescriptor.Singleton<IPostConfigureOptions<TwitterOptions>, RemoteAuthenticationOptionsConfigurator>());
             services.TryAddEnumerable(ServiceDescriptor.Singleton<IPostConfigureOptions<FacebookOptions>, RemoteAuthenticationOptionsConfigurator>());

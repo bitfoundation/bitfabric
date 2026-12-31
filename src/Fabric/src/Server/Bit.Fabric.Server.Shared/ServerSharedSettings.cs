@@ -82,7 +82,8 @@ public partial class ServerSharedSettings : SharedSettings
     }
 
     /// <summary>
-    /// Blazor Hybrid's webview, localhost and its sub-domains, the Android emulator's address of this computer, devtunnels, github codespaces, cloudflare quick tunnels.
+    /// Every build trusts Blazor Hybrid's webview and this computer. The Development build also trusts the sub-domains of dev.localhost, the
+    /// Android emulator's address of this computer, devtunnels, github codespaces and cloudflare quick tunnels.
     /// </summary>
 #if Development
     [GeneratedRegex(@"^(http|https|app):\/\/(localhost|[\w\-]+(\.[\w\-]+)*\.dev\.localhost|0\.0\.0\.0|0\.0\.0\.1|127\.0\.0\.1|10\.0\.2\.2|[\w\-]+(\.[\w\-]+)*\.devtunnels\.ms|[\w\-]+(\.[\w\-]+)*\.github\.dev|[\w\-]+(\.[\w\-]+)*\.trycloudflare\.com)(:\d+)?(\/.*)?$")]

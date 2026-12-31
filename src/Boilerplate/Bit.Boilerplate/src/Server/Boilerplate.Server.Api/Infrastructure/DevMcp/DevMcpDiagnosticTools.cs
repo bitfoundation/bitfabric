@@ -218,6 +218,8 @@ public partial class DevMcpDiagnosticTools
         return new
         {
             Sms = settings.Sms?.Configured is true,
+            WhatsApp = settings.WhatsApp?.Configured is true,
+            Telegram = settings.Telegram?.Configured is true,
             //#if (notification == true)
             Firebase = string.IsNullOrWhiteSpace(settings.AdsPushFirebase?.PrivateKey) is false,
             Apns = string.IsNullOrWhiteSpace(settings.AdsPushAPNS?.P8PrivateKey) is false,

@@ -22,6 +22,11 @@ using Boilerplate.Server.Api.Features.Tenants;
 
 namespace Boilerplate.Server.Api;
 
+//#if (api == "Integrated")
+// [mirror] the api's middlewares and endpoints - keep in sync with:
+// - src/Server/Boilerplate.Server.Web/Program.Middlewares.cs
+// The app runs Server.Web's, which hosts the api. This one runs when Server.Api starts by itself, such as to write the OpenAPI document.
+//#endif
 public static partial class Program
 {
     /// <summary>
@@ -31,9 +36,6 @@ public static partial class Program
     {
         var configuration = app.Configuration;
         var env = app.Environment;
-
-        ServerApiSettings settings = new();
-        configuration.Bind(settings);
 
         app.UseAppForwardedHeaders();
 

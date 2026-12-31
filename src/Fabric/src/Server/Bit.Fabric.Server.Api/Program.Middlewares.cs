@@ -25,9 +25,6 @@ public static partial class Program
         var configuration = app.Configuration;
         var env = app.Environment;
 
-        ServerApiSettings settings = new();
-        configuration.Bind(settings);
-
         app.UseAppForwardedHeaders();
 
         app.UseLocalization();

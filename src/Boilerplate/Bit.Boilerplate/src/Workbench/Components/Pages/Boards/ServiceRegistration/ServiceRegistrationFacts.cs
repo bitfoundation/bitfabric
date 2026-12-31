@@ -404,13 +404,11 @@ public static class ServiceRegistrationFacts
             //#if (api == "Integrated")
             new(2, "AddServerApiProjectServices()", ServerApiFile, "the whole api, which Server.Web hosts too: the database, Identity, email, Hangfire and the rest", ServerLayer),
             new(3, "AddServerSharedServices()", ServerSharedFile, "both servers': Aspire's service defaults (health checks, telemetry, resilience), output caching and the cache", ServerLayer),
-            new(4, "AddSharedProjectServices()", SharedFile, "everyone's, again", SharedLayer),
             //#else
             //#if (IsInsideProjectTemplate == true)
             /*
             //#endif
             new(2, "AddServerSharedServices()", ServerSharedFile, "both servers': Aspire's service defaults (health checks, telemetry, resilience), output caching and the cache", ServerLayer),
-            new(3, "AddSharedProjectServices()", SharedFile, "everyone's, again", SharedLayer),
             new(2, "AddAuthentication().AddJwtBearer()", ServerWebFile, "checks the tokens the api issues, since the api runs on its own", ServerLayer),
             //#if (IsInsideProjectTemplate == true)
             */
@@ -449,7 +447,7 @@ public static class ServiceRegistrationFacts
             new(0, "Program.Main", ServerApiProgramFile, "calls both of these:", AppLayer),
             new(1, "AddSharedProjectServices()", SharedFile, "everyone's: settings, TimeProvider, the authorization policies, localization and the memory cache", SharedLayer),
             new(1, "AddServerApiProjectServices()", ServerApiFile, "the api's own, through helpers in the same file:", ServerLayer),
-            new(2, "AddServerSharedServices()", ServerSharedFile, "both servers': Aspire's service defaults (health checks, telemetry, resilience), output caching and the cache, with AddSharedProjectServices again", ServerLayer),
+            new(2, "AddServerSharedServices()", ServerSharedFile, "both servers': Aspire's service defaults (health checks, telemetry, resilience), output caching and the cache", ServerLayer),
             new(2, "AddIdentity()", ServerApiFile, "Identity, its tokens and the external sign-in providers that are configured", ServerLayer),
             new(2, "the rest of the method", ServerApiFile, "the database, email, SMS, AI, Hangfire" + PushOnServer, ServerLayer)
         ])

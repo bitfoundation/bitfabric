@@ -9,11 +9,6 @@ namespace Boilerplate.Server.Web;
 
 public partial class ServerWebSettings : ClientWebSettings
 {
-    /// <summary>
-    /// Specifies the allowed origins for CORS requests, URLs returned after external sign-in and email confirmation, and permitted origins for Web Auth, as well as forwarded headers middleware in ASP.NET Core.
-    /// Each entry may contain the <c>*</c> wildcard (e.g. <c>https://*.myapp.com</c>) so a single entry can trust every tenant subdomain.
-    /// </summary>
-    public string[] TrustedOrigins { get; set; } = [];
     [Required]
     public WebAppRenderOptions WebAppRender { get; set; } = default!;
 
@@ -116,8 +111,8 @@ public partial class WebAppRenderOptions
 
     /// <summary>
     /// What <c>?no-prerender</c> renders with: the configured mode, only without pre-rendering. It deliberately does
-    /// NOT force WebAssembly - the flag says "skip pre-rendering", not "change how this app runs", and the shipped
-    /// service worker requests the app shell with that flag on every published deployment.
+    /// NOT force WebAssembly - the flag says "skip pre-rendering", not "change how this app runs", and the
+    /// service worker requests the app shell with that flag in the modes that keep no pre-rendered shell.
     /// </summary>
     public IComponentRenderMode? NoPrerenderRenderMode => GetRenderMode(prerenderEnabled: false);
 

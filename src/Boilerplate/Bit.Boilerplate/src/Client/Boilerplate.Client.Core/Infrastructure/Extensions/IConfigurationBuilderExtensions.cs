@@ -10,29 +10,16 @@ public static partial class IConfigurationBuilderExtensions
     extension(IConfigurationBuilder builder)
     {
         /// <summary>
-        /// Configuration priority (Lowest to highest) =>
-        /// Shared/appsettings.json
-        /// Shared/appsettings.{environment}.json (If present)
-        /// Client/Core/appsettings.json
-        /// Client/Core/appsettings.{environment}.json (If present)
-        ///     Server.Web (blazor server and pre-rendering) and/or Server.Api only =>
-        ///         Server/appsettings.json
-        ///         Server/appsettings.{environment}.json (If present)
-        ///         https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration#default-application-configuration-sources
-        ///     Blazor WebAssembly only =>
-        ///         Client/Client.Web/appsettings.json
-        ///         Client/Client.Web/appsettings.{environment}.json (If present)
-        ///         Client/Client.Web/wwwroot/appsettings.json (If present)
-        ///         Client/Client.Web/wwwroot/{environment}.json (If present)
-        ///     Maui only =>
-        ///         Client/Client.Maui/appsettings.json
-        ///         Client/Client.Maui/appsettings.{environment}.json (If present)
-        ///     Windows only =>
-        ///         Client/Client.Windows/appsettings.json
-        ///         Client/Client.Windows/appsettings.{environment}.json (If present)
-        ///     Linux only =>
-        ///         Client/Client.Linux/appsettings.json
-        ///         Client/Client.Linux/appsettings.{environment}.json (If present)
+        /// Which value wins, from the lowest to the highest. Each file is followed by its appsettings.{environment}.json, if there is one:
+        /// 1. Shared/appsettings.json
+        /// 2. Client/Client.Core/appsettings.json
+        /// 3. The app's own appsettings.json, in Client.Web, Client.Maui, Client.Windows or Client.Linux. Server.Web reads Client.Web's.
+        /// 4. Server.Web => ASP.NET Core's own sources: the server's appsettings.json, the user secrets in Development, environment variables and the command line
+        ///        https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration#default-application-configuration-sources
+        ///    Blazor WebAssembly => Client.Web/wwwroot/appsettings.json
+        ///    Windows => environment variables
+        /// 5. What was saved on the App settings page (See AppSettingsConfigurationProvider)
+        /// A server that runs only the api reads 1, 4 and 5 (See AddSharedConfigurations).
         /// </summary>
         public IConfigurationBuilder AddClientConfigurations(string clientEntryAssemblyName)
         {
@@ -60,15 +47,12 @@ public static partial class IConfigurationBuilderExtensions
 
             var clientEntryAssembly = Assembly.Load(clientEntryAssemblyName);
 
-            if (clientEntryAssembly is not null)
-            {
-                configBuilder.AddJsonStream(clientEntryAssembly.GetManifestResourceStream($"{clientEntryAssemblyName}.appsettings.json")!);
+            configBuilder.AddJsonStream(clientEntryAssembly.GetManifestResourceStream($"{clientEntryAssemblyName}.appsettings.json")!);
 
-                var envAppSettings = clientEntryAssembly.GetManifestResourceStream($"{clientEntryAssemblyName}.appsettings.{AppEnvironment.Current}.json");
-                if (envAppSettings != null)
-                {
-                    configBuilder.AddJsonStream(envAppSettings);
-                }
+            var envAppSettings = clientEntryAssembly.GetManifestResourceStream($"{clientEntryAssemblyName}.appsettings.{AppEnvironment.Current}.json");
+            if (envAppSettings != null)
+            {
+                configBuilder.AddJsonStream(envAppSettings);
             }
 
             if (AppPlatform.IsBrowser)

@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text.Json;
+using Bit.Belemetry;
 using Bit.Fabric.Shared.Features.Diagnostic;
 using Bit.Fabric.Shared.Infrastructure.Services;
 using Microsoft.AspNetCore.Authorization;
@@ -194,7 +195,8 @@ public static class DeploymentConfigurationReader
 
     public static bool IsOtlpExporterConfigured(IConfiguration configuration)
         => string.IsNullOrWhiteSpace(configuration["OTEL_EXPORTER_OTLP_ENDPOINT"]) is false
-           || string.IsNullOrWhiteSpace(configuration["OTEL_EXPORTER_OTLP_LOGS_ENDPOINT"]) is false;
+           || string.IsNullOrWhiteSpace(configuration["OTEL_EXPORTER_OTLP_LOGS_ENDPOINT"]) is false
+           || configuration.GetBelemetryOtlpEndpoint() is not null;
 
 
     public static bool IsAzureMonitorConfigured(IConfiguration configuration) => string.IsNullOrWhiteSpace(configuration["ApplicationInsights:ConnectionString"]) is false;

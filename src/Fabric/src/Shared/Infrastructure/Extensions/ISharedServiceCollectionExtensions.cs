@@ -60,11 +60,11 @@ public static partial class ISharedServiceCollectionExtensions
 
             foreach (var g in AppFeatures.GetGlobalAdminFeatures().GroupBy(p => p.Value).Where(g => g.Count() > 1))
             {
-                duplicateFeaturesReportString.Append(string.Join(Environment.NewLine, g.Select(p => $"{p.Group.Name}-{p.Name}-{p.Value}")));
+                duplicateFeaturesReportString.AppendLine().Append(string.Join(", ", g.Select(p => $"{p.Group.Name}-{p.Name}-{p.Value}")));
             }
 
             if (duplicateFeaturesReportString.Length > 0)
-                throw new Exception($"Duplicate feature values found. Please ensure all feature values are unique{duplicateFeaturesReportString}");
+                throw new Exception($"Duplicate feature values found. Please ensure all feature values are unique:{duplicateFeaturesReportString}");
 
             services.AddSingleton<IAuthorizationHandler, FeatureRequirementHandler>();
 
