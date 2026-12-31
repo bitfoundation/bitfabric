@@ -39,6 +39,9 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
     [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task<SystemPromptDto> UpdateSystemPrompt(SystemPromptDto dto, CancellationToken cancellationToken)
     {
+        if (dto.Markdown!.Length > SystemPromptDto.MarkdownMaxLength)
+            throw new ResourceValidationException((nameof(SystemPromptDto.Markdown), [Localizer[nameof(AppStrings.MaxLengthAttribute_ValidationError), nameof(SystemPromptDto.Markdown), SystemPromptDto.MarkdownMaxLength]]));
+
         var entityToUpdate = await DbContext.SystemPrompts.FirstOrDefaultAsync(sp => sp.PromptKind == dto.PromptKind, cancellationToken)
             ?? throw new ResourceNotFoundException();
 

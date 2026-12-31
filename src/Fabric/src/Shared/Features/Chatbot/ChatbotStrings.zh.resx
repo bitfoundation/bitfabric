@@ -121,6 +121,9 @@
   <data name="SystemPromptsSubTitle" xml:space="preserve">
     <value>在此查看聊天机器人的系统提示。</value>
   </data>
+  <data name="SystemPromptSaved" xml:space="preserve">
+    <value>已保存。</value>
+  </data>
   <data name="PromptKindAnalyzeProductImage" xml:space="preserve">
     <value>分析产品图片</value>
   </data>

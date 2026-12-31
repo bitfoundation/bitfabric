@@ -121,6 +121,9 @@
   <data name="SystemPromptsSubTitle" xml:space="preserve">
     <value>Se systemprompts til chatbotten her.</value>
   </data>
+  <data name="SystemPromptSaved" xml:space="preserve">
+    <value>Gemt.</value>
+  </data>
   <data name="PromptKindAnalyzeProductImage" xml:space="preserve">
     <value>Analysér produktbillede</value>
   </data>

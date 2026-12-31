@@ -89,8 +89,6 @@ public partial class AppAiChatPanel
         //#if(ads == true)
         unsubAdHaveTrouble = PubSubService.Subscribe(ClientAppMessages.AD_HAVE_TROUBLE, async _ =>
         {
-            if (isOpen) return;
-
             await OpenAndSend(Localizer[nameof(AppStrings.UpgradeAdHaveTroublePrompt)]);
         });
         //#endif

@@ -91,6 +91,8 @@ public partial class AppAiChat : IAppAiChat
             new BitAiVoiceInputParams { MaxRecordingSize = MaxRecordingSize },
             // At the start of the line, rather than after the room of actions that show only under the pointer
             new BitAiMessageActionsParams { Styles = new() { Time = "order:-1" } },
+            // In the chat's language, which the app's may not share: its question mark stays at the sentence's end
+            new BitAiChatMessageParams { Styles = new() { FollowUpButton = new() { Primary = "unicode-bidi:plaintext" } } },
             new BitAiToolApprovalParams { DetailTemplate = ApprovalDetails },
             // A step's title already says what it called, in the user's language; the tags would repeat it by the tool's name
             new BitAiAgentRunViewParams { Classes = new() { Step = new() { ToolCalls = "step-tool-calls" } } },

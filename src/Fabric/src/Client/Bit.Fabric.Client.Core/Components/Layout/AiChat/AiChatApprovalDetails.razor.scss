@@ -3,12 +3,6 @@
 // The theme's spacing step, at its density.
 $space: calc(#{$bit-spacing-scaling-factor} * #{$bit-layout-density-scale});
 
-.approval-details {
-    gap: $space;
-    display: flex;
-    flex-direction: column;
-}
-
 ::deep {
     .approval-consequences {
         margin: 0;

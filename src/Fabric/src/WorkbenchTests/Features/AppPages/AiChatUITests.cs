@@ -68,4 +68,33 @@ public class AiChatUITests : AppViewPageTest
 
         await Expect(View().GetByRole(AriaRole.Button, new() { Name = AppStrings.ResourceManager.GetString(buttonKey), Exact = true }).First).ToBeVisibleAsync();
     }
+
+    [TestMethod]
+    public async Task AnApproval_Should_SayItsReasonOnce()
+    {
+        await Open("approval");
+
+        await Expect(View().GetByText(AppStrings.AiChatApprovalClearAppFilesSignOut, new() { Exact = true })).ToBeVisibleAsync();
+        await Expect(View().GetByText(AppStrings.AiChatApprovalClearAppFilesDescription)).ToHaveCountAsync(1);
+    }
+
+    [TestMethod]
+    public async Task ANextQuestionInAnotherLanguage_Should_KeepItsQuestionMarkAtTheEnd()
+    {
+        await OpenWorkbench(AiChatHost.PageKey, $"?culture=fa-IR&{WorkbenchScenario.SwitchQueryPrefix}{AiChatHost.AnswerSwitch}=steps");
+        await Expect(View().Locator("html")).ToHaveAttributeAsync("dir", "rtl");
+
+        var question = View().Locator(".bit-aicms-fup button").First;
+        await Expect(question).ToBeVisibleAsync();
+
+        Assert.IsTrue(await question.EvaluateAsync<bool>("""
+            button => {
+                const walker = document.createTreeWalker(button, NodeFilter.SHOW_TEXT, node => node.data.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP);
+                const text = walker.nextNode();
+                text.data = 'How long does it take?';
+                const at = index => { const range = document.createRange(); range.setStart(text, index); range.setEnd(text, index + 1); return range.getBoundingClientRect().left; };
+                return at(text.data.length - 1) > at(0);
+            }
+            """), "The question mark of an English question stands before it.");
+    }
 }
