@@ -315,6 +315,14 @@ public partial class ProjectMonitoringTests
         var slowProject = await Connect(slowClient.GetController<IMonitoringsController>(), slowApp, "slow.example");
         var (rounds, slowRounds) = (await RoundsOf(server, project.Id), await RoundsOf(server, slowProject.Id));
 
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            // Each run would check every project the tests before this one left, and reach these two after them.
+            await scope.ServiceProvider.GetRequiredService<AppDbContext>().Monitorings.IgnoreQueryFilters()
+                .Where(other => other.Id != project.Id && other.Id != slowProject.Id)
+                .ExecuteUpdateAsync(setters => setters.SetProperty(other => other.ConnectionStatus, ProjectConnectionStatus.Disconnected), TestContext.CancellationToken);
+        }
+
         var asked = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var answer = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         slowApp.BeforeSending = async _ =>
