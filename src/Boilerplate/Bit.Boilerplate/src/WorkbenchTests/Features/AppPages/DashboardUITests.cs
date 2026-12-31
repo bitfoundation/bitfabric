@@ -61,7 +61,7 @@ public class DashboardUITests : AppViewPageTest
             await OpenWorkbench("dashboard", $"?user={user}");
 
             await Expect(Kpis).ToBeVisibleAsync();
-            await Expect(View().GetByText(AppStrings.YouAreNotAuthorized)).ToHaveCountAsync(0);
+            await Expect(View().GetByText(AppStrings.NotAuthorizedSignedOutTitle)).ToHaveCountAsync(0);
         }
     }
 

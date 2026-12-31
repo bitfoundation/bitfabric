@@ -287,13 +287,13 @@
     <value>Bliv medlem af {0} på bit Fabric</value>
   </data>
   <data name="TeamInvitationPreheader" xml:space="preserve">
-    <value>Åbn invitationen, og log ind for at blive medlem.</value>
+    <value>Åbn invitationen og log ind, og tryk så på Accepter.</value>
   </data>
   <data name="TeamInvitationBody" xml:space="preserve">
-    <value>{0} har inviteret dig til at blive medlem af teamet {1}. Åbn invitationen, og log ind for at blive medlem.</value>
+    <value>{0} har inviteret dig til at blive medlem af teamet {1}. Åbn invitationen og log ind, og tryk så på Accepter.</value>
   </data>
   <data name="TeamInvitationButton" xml:space="preserve">
-    <value>Bliv medlem af teamet</value>
+    <value>Åbn invitationen</value>
   </data>
   <data name="TeamInvitationWhy" xml:space="preserve">
     <value>Du har fået denne e-mail, fordi {0} indtastede din e-mailadresse. Hvis du ikke kender personen, kan du ignorere denne e-mail.</value>

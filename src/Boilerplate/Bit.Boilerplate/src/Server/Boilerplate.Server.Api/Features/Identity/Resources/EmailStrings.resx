@@ -287,13 +287,13 @@
     <value>Join {0} on Boilerplate</value>
   </data>
   <data name="TenantInvitationPreheader" xml:space="preserve">
-    <value>Open the invitation and sign in to join.</value>
+    <value>Open the invitation and sign in, then press Accept.</value>
   </data>
   <data name="TenantInvitationBody" xml:space="preserve">
-    <value>{0} invited you to join {1}. Open the invitation and sign in to join.</value>
+    <value>{0} invited you to join {1}. Open the invitation and sign in, then press Accept.</value>
   </data>
   <data name="TenantInvitationButton" xml:space="preserve">
-    <value>Accept the invitation</value>
+    <value>Open the invitation</value>
   </data>
   <data name="TenantInvitationWhy" xml:space="preserve">
     <value>You got this because {0} entered your email address. If you don't know them, you can ignore this email.</value>

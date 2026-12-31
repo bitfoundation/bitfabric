@@ -137,7 +137,7 @@ public class ShowcaseStatesTests
 
         var cut = Render(ctx, pageKey, new() { Auth = WorkbenchAuthState.SignedOut });
 
-        cut.WaitForAssertion(() => Assert.Contains(AppStrings.YouAreNotAuthorized, cut.Markup), timeout);
+        cut.WaitForAssertion(() => Assert.Contains(AppStrings.NotAuthorizedSignedOutTitle, cut.Markup), timeout);
     }
 
     //#if (IsInsideProjectTemplate == true)

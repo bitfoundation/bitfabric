@@ -287,13 +287,13 @@
     <value>انضم إلى {0} على bit Fabric</value>
   </data>
   <data name="TeamInvitationPreheader" xml:space="preserve">
-    <value>افتح الدعوة وسجّل الدخول للانضمام.</value>
+    <value>افتح الدعوة وسجّل الدخول، ثم اضغط «قبول».</value>
   </data>
   <data name="TeamInvitationBody" xml:space="preserve">
-    <value>دعاك {0} للانضمام إلى فريق {1}. افتح الدعوة وسجّل الدخول للانضمام.</value>
+    <value>دعاك {0} للانضمام إلى فريق {1}. افتح الدعوة وسجّل الدخول، ثم اضغط «قبول».</value>
   </data>
   <data name="TeamInvitationButton" xml:space="preserve">
-    <value>انضم إلى الفريق</value>
+    <value>افتح الدعوة</value>
   </data>
   <data name="TeamInvitationWhy" xml:space="preserve">
     <value>وصلتك هذه الرسالة لأن {0} أدخل عنوان بريدك الإلكتروني. إذا كنت لا تعرفه، يمكنك تجاهل هذه الرسالة.</value>

@@ -25,7 +25,7 @@ public partial class WebErrorPageTests : AppTestBase
         var response = await Page.GotoAsync(TestSite.Page(PageUrls.Settings).ToString());
 
         Assert.AreEqual((int)HttpStatusCode.Unauthorized, response!.Status, $"{response.Url} answered {response.Status}.");
-        await Expect(Page.GetByText(AppStrings.YouAreNotAuthorized, new() { Exact = true })).ToBeVisibleAsync();
+        await Expect(Page.GetByText(AppStrings.NotAuthorizedSignedOutTitle, new() { Exact = true })).ToBeVisibleAsync();
         await Expect(Page).ToHaveURLAsync(new Regex($"return-url={Regex.Escape(Uri.EscapeDataString(PageUrls.Settings))}"));
     }
 }

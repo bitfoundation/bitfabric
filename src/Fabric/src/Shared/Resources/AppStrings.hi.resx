@@ -548,8 +548,8 @@
   <data name="NoUserSelectedMessage" xml:space="preserve">
     <value>कृपया पहले एक उपयोगकर्ता चुनें</value>
   </data>
-  <data name="YouAreNotAuthorized" xml:space="preserve">
-    <value>आप अधिकृत नहीं हैं</value>
+  <data name="NotAuthorizedSignedOutTitle" xml:space="preserve">
+    <value>आपने साइन इन नहीं किया है</value>
   </data>
   <data name="ImageTooSmall" xml:space="preserve">
     <value>छवि बहुत छोटी है। न्यूनतम आवश्यक आयाम {0}x{1} हैं, लेकिन वर्तमान आयाम {2}x{3} हैं।</value>
@@ -605,8 +605,8 @@
     <data name="TeamAccentColor" xml:space="preserve">
     <value>मुख्य रंग</value>
   </data>
-    <data name="SelectTenantMessage" xml:space="preserve">
-    <value>आपने अभी तक कोई टीम नहीं चुनी है। शुरू करने के लिए अपनी किसी टीम पर स्विच करें या नई टीम बनाएं।</value>
+    <data name="NoTenantMessage" xml:space="preserve">
+    <value>यहीं एक बनाएँ, या अपनी टीम से आमंत्रण माँगें।</value>
   </data>
     <data name="PendingInvitation" xml:space="preserve">
     <value>लंबित आमंत्रण</value>

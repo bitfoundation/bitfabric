@@ -32,7 +32,7 @@ public class AndroidErrorPageTests : AppTestBase
     {
         var page = await LaunchByLink(app, PageUrls.Settings);
 
-        await Expect(page.GetByText(AppStrings.YouAreNotAuthorized, new() { Exact = true }))
+        await Expect(page.GetByText(AppStrings.NotAuthorizedSignedOutTitle, new() { Exact = true }))
             .ToBeVisibleAsync(new() { Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds });
 
         await Expect(page).ToHaveURLAsync(new Regex($"{Regex.Escape(PageUrls.Settings)}/?$"));

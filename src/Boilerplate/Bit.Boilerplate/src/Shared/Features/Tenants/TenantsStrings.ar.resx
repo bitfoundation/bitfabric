@@ -173,7 +173,7 @@
     <value>يجب أن يكون {0} اسم نطاق فرعي صالحًا يتكون من أحرف صغيرة وأرقام وشرطات (مثل my-business).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>أدخل اسم الشركة</value>
+    <value>وهو أيضًا عنوانها على الويب، مثل my-company</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
     <value>أدخل عنوان الشركة</value>
@@ -224,7 +224,7 @@
     <value>اسم الشركة ينشئ نطاقًا فرعيًا من نطاقك أنت، ويبقى تحت سيطرتك. أما النطاق المخصص فيتحكم فيه عميلك، وروابط تسجيل الدخول وإعادة تعيين كلمة المرور التي يرسلها تطبيقك إلى المستخدمين بالبريد الإلكتروني تُفتح عليه. لذا قيّده في مشروعك، مثلًا لعملاء خطتك المدفوعة فقط. يترك هذا المشروع القرار لك، لأنه يعتمد على نشاطك التجاري.</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>قام {0} بدعوتك للانضمام إلى {1}. افتح {2} وسجل الدخول لتكون في هذه الشركة.</value>
+    <value>قام {0} بدعوتك للانضمام إلى {1}. افتح {2} وسجّل الدخول، ثم اضغط «قبول».</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>تبديل</value>
@@ -300,6 +300,9 @@
   </data>
   <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
     <value>تعرض هذه الصفحة بيانات شركة واحدة. اختر شركتك وستُفتح هنا مباشرة.</value>
+  </data>
+  <data name="NoTenantMessage" xml:space="preserve">
+    <value>أنشئ شركة هنا، أو اطلب من شركتك أن تدعوك.</value>
   </data>
   <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
     <value>تعرض هذه الصفحة بيانات شركة واحدة. أنشئ شركة أو اطلب دعوة من شركتك، ثم عد إلى هنا.</value>

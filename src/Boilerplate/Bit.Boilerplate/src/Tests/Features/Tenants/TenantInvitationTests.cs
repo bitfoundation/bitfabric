@@ -71,8 +71,10 @@ public partial class TenantInvitationTests : AppPageTest
 
         await invitedPage.GotoAsync(new Uri(server.WebAppAddress, invitation.Link.PathAndQuery).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await invitedPage.WaitForBlazorInteractive();
-        await invitedPage.Locator("section").Filter(new() { HasText = AppStrings.YouAreNotAuthorized })
+        await invitedPage.Locator("section").Filter(new() { HasText = AppStrings.NotAuthorizedSignedOutTitle })
             .GetByRole(AriaRole.Button, new() { Name = AppStrings.SignIn }).ClickAsync();
+
+        await Expect(invitedPage.GetByPlaceholder(AppStrings.EmailPlaceholder)).ToHaveValueAsync(invitedEmail);
 
         // Her first sign-in, as a self-registered user's: an account an invitation created is a real account.
         await MagicLinkSignInUtils.RequestMagicLinkAndOtpOnCurrentPanel(invitedPage, invitedEmail);

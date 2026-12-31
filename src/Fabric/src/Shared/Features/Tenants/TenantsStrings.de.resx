@@ -164,7 +164,7 @@
     <value>{0} muss aus Kleinbuchstaben, Ziffern und Bindestrichen bestehen (z. B. my-team).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>Teamnamen eingeben</value>
+    <value>z. B. my-team</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
     <value>Teamtitel eingeben</value>
@@ -185,7 +185,7 @@
     <value>Standardfarbe verwenden</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} hat Sie eingeladen, {1} beizutreten. Öffnen Sie {2} und melden Sie sich an, um in diesem Team zu sein.</value>
+    <value>{0} hat Sie eingeladen, {1} beizutreten. Öffnen Sie {2} und melden Sie sich an, dann tippen Sie auf „Annehmen“.</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>Wechseln</value>

@@ -78,7 +78,7 @@ public class TwoFactorSignInInTheBrowserTests : AppPageTest
         await thirdPage.GetByText(AppStrings.Delete, new() { Exact = true }).ClickAsync();
         await thirdPage.GetByRole(AriaRole.Button, new() { Name = AppStrings.DeleteAccount }).ClickAsync();
         await thirdPage.GetByRole(AriaRole.Button, new() { Name = AppStrings.Delete, Exact = true }).ClickAsync();
-        await Expect(thirdPage).ToHaveTitleAsync(AppStrings.NotAuthorizedPageTitle);
+        await Expect(thirdPage).ToHaveTitleAsync(AppStrings.SignIn);
 
         var emails = server.ApiApp.Services.GetRequiredService<EmailCaptureStore>().Captured;
         Assert.ContainsSingle(email => email.IsTo(user.Email) && email.Kind is CapturedEmailKind.ElevatedAccess, emails,

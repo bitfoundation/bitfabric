@@ -30,6 +30,6 @@ public abstract class ErrorPageTestsBase : AppTestBase
 
         await GoToWhenInteractive(page, PageUrls.Settings);
 
-        await Expect(page.GetByText(AppStrings.YouAreNotAuthorized, new() { Exact = true })).ToBeVisibleAsync();
+        await Expect(page.GetByText(AppStrings.NotAuthorizedSignedOutTitle, new() { Exact = true })).ToBeVisibleAsync();
     }
 }

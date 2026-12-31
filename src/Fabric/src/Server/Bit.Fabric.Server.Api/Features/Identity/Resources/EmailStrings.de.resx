@@ -287,13 +287,13 @@
     <value>Treten Sie {0} auf bit Fabric bei</value>
   </data>
   <data name="TeamInvitationPreheader" xml:space="preserve">
-    <value>Öffnen Sie die Einladung und melden Sie sich an, um beizutreten.</value>
+    <value>Öffnen Sie die Einladung und melden Sie sich an, dann tippen Sie auf „Annehmen“.</value>
   </data>
   <data name="TeamInvitationBody" xml:space="preserve">
-    <value>{0} hat Sie eingeladen, dem Team {1} beizutreten. Öffnen Sie die Einladung und melden Sie sich an, um beizutreten.</value>
+    <value>{0} hat Sie eingeladen, dem Team {1} beizutreten. Öffnen Sie die Einladung und melden Sie sich an, dann tippen Sie auf „Annehmen“.</value>
   </data>
   <data name="TeamInvitationButton" xml:space="preserve">
-    <value>Dem Team beitreten</value>
+    <value>Einladung öffnen</value>
   </data>
   <data name="TeamInvitationWhy" xml:space="preserve">
     <value>Sie erhalten diese E-Mail, weil {0} Ihre E-Mail-Adresse eingegeben hat. Falls Sie diese Person nicht kennen, können Sie diese E-Mail ignorieren.</value>

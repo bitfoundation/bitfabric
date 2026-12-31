@@ -56,6 +56,7 @@ Where a user is signed in, and how much each of those places may do. Every sign-
   - **The Management pages take it to open and to read**: their endpoints refuse a read without it as they refuse a change. Acceptance: signed in with a password alone, a global admin's every read behind a Management page answers 403, and all of them answer after the step-up.
   - A Management page left open past the 30 minutes stays as it is, what was typed included, and its next read or change asks first. Several at once ask once, and closing the prompt closes nothing else. What a page reads by itself, as Background jobs does every few seconds, stops until then and never asks.
 - **The not-authorized page gives what the page asks for right there**, one step at a time (`/pages/not-authorized`), and the page the user asked for opens at the same address once nothing is missing:
+  - An account: a signed-out visitor reads that they aren't signed in, never that they aren't authorized, and signs in from there.
 <!--#if (multitenant == true)-->
   - A tenant: it lists the user's tenants and invitations to enter (`tenants.md`).
 <!--#endif-->

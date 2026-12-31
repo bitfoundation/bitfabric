@@ -287,13 +287,13 @@
     <value>Gå med i {0} på Boilerplate</value>
   </data>
   <data name="TenantInvitationPreheader" xml:space="preserve">
-    <value>Öppna inbjudan och logga in för att gå med.</value>
+    <value>Öppna inbjudan och logga in, och tryck sedan på Acceptera.</value>
   </data>
   <data name="TenantInvitationBody" xml:space="preserve">
-    <value>{0} har bjudit in dig att gå med i {1}. Öppna inbjudan och logga in för att gå med.</value>
+    <value>{0} har bjudit in dig att gå med i {1}. Öppna inbjudan och logga in, och tryck sedan på Acceptera.</value>
   </data>
   <data name="TenantInvitationButton" xml:space="preserve">
-    <value>Acceptera inbjudan</value>
+    <value>Öppna inbjudan</value>
   </data>
   <data name="TenantInvitationWhy" xml:space="preserve">
     <value>Du får det här mejlet eftersom {0} angav din e-postadress. Om du inte känner personen kan du ignorera det här mejlet.</value>

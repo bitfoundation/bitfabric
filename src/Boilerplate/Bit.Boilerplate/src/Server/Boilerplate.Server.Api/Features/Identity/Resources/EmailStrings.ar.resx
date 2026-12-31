@@ -287,13 +287,13 @@
     <value>انضم إلى {0} على Boilerplate</value>
   </data>
   <data name="TenantInvitationPreheader" xml:space="preserve">
-    <value>افتح الدعوة وسجّل الدخول للانضمام.</value>
+    <value>افتح الدعوة وسجّل الدخول، ثم اضغط «قبول».</value>
   </data>
   <data name="TenantInvitationBody" xml:space="preserve">
-    <value>دعاك {0} للانضمام إلى {1}. افتح الدعوة وسجّل الدخول للانضمام.</value>
+    <value>دعاك {0} للانضمام إلى {1}. افتح الدعوة وسجّل الدخول، ثم اضغط «قبول».</value>
   </data>
   <data name="TenantInvitationButton" xml:space="preserve">
-    <value>قبول الدعوة</value>
+    <value>افتح الدعوة</value>
   </data>
   <data name="TenantInvitationWhy" xml:space="preserve">
     <value>وصلتك هذه الرسالة لأن {0} أدخل عنوان بريدك الإلكتروني. إذا كنت لا تعرف هذا الشخص، يمكنك تجاهل هذه الرسالة.</value>

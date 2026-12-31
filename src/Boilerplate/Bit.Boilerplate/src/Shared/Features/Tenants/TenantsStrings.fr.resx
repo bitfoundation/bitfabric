@@ -173,7 +173,7 @@
     <value>{0} doit être un nom de sous-domaine valide composé de lettres minuscules, de chiffres et de tirets (par ex. my-business).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>Saisissez le nom de l'entreprise</value>
+    <value>Aussi son adresse web, par ex. my-company</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
     <value>Saisissez le titre de l'entreprise</value>
@@ -224,7 +224,7 @@
     <value>Le nom d'une entreprise crée un sous-domaine de votre propre domaine, qui reste entre vos mains. Un domaine personnalisé est entre les mains de votre client, et c'est là que s'ouvrent les liens de connexion et de réinitialisation du mot de passe que votre application envoie par e-mail. Limitez-le donc dans votre projet, par exemple aux clients de votre offre payante. Ce projet vous laisse cette décision, car elle dépend de votre activité.</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} vous a invité à rejoindre {1}. Ouvrez {2} et connectez-vous pour être dans cette entreprise.</value>
+    <value>{0} vous a invité à rejoindre {1}. Ouvrez {2} et connectez-vous, puis appuyez sur « Accepter ».</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>Changer</value>
@@ -300,6 +300,9 @@
   </data>
   <data name="NotAuthorizedSelectTenantMessage" xml:space="preserve">
     <value>Cette page affiche les données d’une seule entreprise. Choisissez la vôtre et elle s’ouvrira ici même.</value>
+  </data>
+  <data name="NoTenantMessage" xml:space="preserve">
+    <value>Créez-en une ici, ou demandez à votre entreprise de vous inviter.</value>
   </data>
   <data name="NotAuthorizedNoTenantMessage" xml:space="preserve">
     <value>Cette page affiche les données d’une seule entreprise. Créez une entreprise, ou demandez à la vôtre de vous inviter, puis revenez.</value>

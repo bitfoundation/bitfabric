@@ -193,7 +193,9 @@ public partial class TenantController : AppControllerBase, ITenantController
 
         if (byEmail)
         {
-            sendMessagesTasks.Add(emailService.SendTenantInvitation(user, inviterDisplayName, tenantTitle, invitationLink, cancellationToken));
+            // The sign-in form is filled with the address that was invited, which may be one of several they have.
+            var emailedLink = new Uri(invitationLink, $"?email={Uri.EscapeDataString(user.Email!)}");
+            sendMessagesTasks.Add(emailService.SendTenantInvitation(user, inviterDisplayName, tenantTitle, emailedLink, cancellationToken));
         }
 
         if (bySms)

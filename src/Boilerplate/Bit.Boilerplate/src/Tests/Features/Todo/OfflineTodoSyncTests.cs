@@ -150,7 +150,7 @@ public partial class OfflineTodoSyncTests : AppPageTest
         await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Delete, Exact = true }).ClickAsync();
         var stepUpCode = await server.WaitForCapturedEmail(user.Email, e => e.Kind is CapturedEmailKind.ElevatedAccess, TestContext.CancellationToken);
         await BitOtpInputUtils.FillOtpInputs(Page.Locator(".elevated-access"), stepUpCode.Token!);
-        await Expect(Page).ToHaveTitleAsync(AppStrings.NotAuthorizedPageTitle);
+        await Expect(Page).ToHaveTitleAsync(AppStrings.SignIn);
 
         Assert.IsFalse(await IsOnTheDevice(title), "The item is still on the device.");
     }

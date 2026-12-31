@@ -623,8 +623,8 @@
   <data name="NoUserSelectedMessage" xml:space="preserve">
     <value>请先选择用户</value>
   </data>
-  <data name="YouAreNotAuthorized" xml:space="preserve">
-    <value>您未获授权</value>
+  <data name="NotAuthorizedSignedOutTitle" xml:space="preserve">
+    <value>你尚未登录</value>
   </data>
   <data name="ImageTooSmall" xml:space="preserve">
     <value>图像太小。最小要求尺寸为 {0}x{1}，当前尺寸为 {2}x{3}。</value>

@@ -287,13 +287,13 @@
     <value>Gå med i {0} på bit Fabric</value>
   </data>
   <data name="TeamInvitationPreheader" xml:space="preserve">
-    <value>Öppna inbjudan och logga in för att gå med.</value>
+    <value>Öppna inbjudan och logga in, och tryck sedan på Acceptera.</value>
   </data>
   <data name="TeamInvitationBody" xml:space="preserve">
-    <value>{0} har bjudit in dig att gå med i teamet {1}. Öppna inbjudan och logga in för att gå med.</value>
+    <value>{0} har bjudit in dig att gå med i teamet {1}. Öppna inbjudan och logga in, och tryck sedan på Acceptera.</value>
   </data>
   <data name="TeamInvitationButton" xml:space="preserve">
-    <value>Gå med i teamet</value>
+    <value>Öppna inbjudan</value>
   </data>
   <data name="TeamInvitationWhy" xml:space="preserve">
     <value>Du fick det här eftersom {0} angav din e-postadress. Om du inte känner personen kan du ignorera mejlet.</value>

@@ -164,7 +164,7 @@
     <value>{0} måste bestå av små bokstäver, siffror och bindestreck (t.ex. my-team).</value>
   </data>
   <data name="EnterTenantName" xml:space="preserve">
-    <value>Ange teamnamn</value>
+    <value>t.ex. my-team</value>
   </data>
   <data name="EnterTenantTitle" xml:space="preserve">
     <value>Ange teamtitel</value>
@@ -185,7 +185,7 @@
     <value>Använd standardfärgen</value>
   </data>
   <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} har bjudit in dig att gå med i {1}. Öppna {2} och logga in för att vara med i det teamet.</value>
+    <value>{0} har bjudit in dig att gå med i {1}. Öppna {2} och logga in, och tryck sedan på Acceptera.</value>
   </data>
   <data name="Switch" xml:space="preserve">
     <value>Byt</value>

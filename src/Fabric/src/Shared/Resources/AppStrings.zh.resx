@@ -548,8 +548,8 @@
   <data name="NoUserSelectedMessage" xml:space="preserve">
     <value>请先选择用户</value>
   </data>
-  <data name="YouAreNotAuthorized" xml:space="preserve">
-    <value>您未获授权</value>
+  <data name="NotAuthorizedSignedOutTitle" xml:space="preserve">
+    <value>你尚未登录</value>
   </data>
   <data name="ImageTooSmall" xml:space="preserve">
     <value>图像太小。最小要求尺寸为 {0}x{1}，当前尺寸为 {2}x{3}。</value>
@@ -605,8 +605,8 @@
     <data name="TeamAccentColor" xml:space="preserve">
     <value>强调色</value>
   </data>
-    <data name="SelectTenantMessage" xml:space="preserve">
-    <value>您尚未选择任何团队。切换到您的某个团队，或创建一个新团队即可开始。</value>
+    <data name="NoTenantMessage" xml:space="preserve">
+    <value>在这里创建一个，或请你的团队邀请你。</value>
   </data>
     <data name="PendingInvitation" xml:space="preserve">
     <value>待处理的邀请</value>

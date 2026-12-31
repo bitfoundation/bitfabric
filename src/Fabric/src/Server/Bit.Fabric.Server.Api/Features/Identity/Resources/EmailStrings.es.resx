@@ -287,13 +287,13 @@
     <value>Únete a {0} en bit Fabric</value>
   </data>
   <data name="TeamInvitationPreheader" xml:space="preserve">
-    <value>Abre la invitación e inicia sesión para unirte.</value>
+    <value>Abre la invitación e inicia sesión, y luego pulsa «Aceptar».</value>
   </data>
   <data name="TeamInvitationBody" xml:space="preserve">
-    <value>{0} te ha invitado a unirte al equipo {1}. Abre la invitación e inicia sesión para unirte.</value>
+    <value>{0} te ha invitado a unirte al equipo {1}. Abre la invitación e inicia sesión, y luego pulsa «Aceptar».</value>
   </data>
   <data name="TeamInvitationButton" xml:space="preserve">
-    <value>Unirme al equipo</value>
+    <value>Abrir la invitación</value>
   </data>
   <data name="TeamInvitationWhy" xml:space="preserve">
     <value>Recibes esto porque {0} introdujo tu dirección de correo. Si no conoces a esa persona, puedes ignorar este correo.</value>
