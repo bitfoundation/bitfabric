@@ -450,7 +450,7 @@ public partial class ATenantSeesOnlyItsOwnDataTests
             httpContext.User = new(new ClaimsIdentity(claims, authenticationType: "Bearer"));
         }
 
-        var policy = new AppResponseCachePolicy(new ProductionEnvironment(), new ServerSharedSettings());
+        var policy = new AppResponseCachePolicy(new ProductionEnvironment(), new ServerSharedSettings { ResponseCaching = new() { EnableOutputCaching = true, EnableCdnEdgeCaching = true } });
 
         await policy.CacheRequestAsync(new OutputCacheContext { HttpContext = httpContext }, CancellationToken.None);
 

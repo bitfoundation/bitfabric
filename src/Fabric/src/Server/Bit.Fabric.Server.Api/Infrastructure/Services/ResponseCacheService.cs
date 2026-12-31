@@ -12,9 +12,9 @@ namespace Bit.Fabric.Server.Api.Infrastructure.Services;
 /// 2. Caching JSON and dynamic files responses on CDN edge servers and ASP.NET Core's Output Cache by using `AppResponseCache` attribute in controllers like `StatisticsController`, `AttachmentController` and minimal apis.
 /// 3. Caching pre-rendered HTML results of Blazor pages on CDN edge servers and ASP.NET Core's Output by using `AppResponseCache` attribute in pages like HomePage.razor
 ///
-/// - Note: Both the output cache and the CDN edge cache are purged by tag, and the tag is the request path alone
-///   (See <see cref="AppResponseCachePolicy.CreateCacheTag(string)"/>). So the path passed to <see cref="PurgeCache(string[])"/>
-///   must match the request path exactly, while its query string is irrelevant: every variant of the path is purged at once.
+/// - Note: Both the output cache and the CDN edge cache are purged by tag: the request path (<see cref="PurgeCache"/>) or,
+///   for a response with an <see cref="AppResponseCacheAttribute.CacheTagTemplate"/>, that template
+///   (<see cref="PurgeCacheTags"/>). One purge clears every query string and language of it.
 /// </summary>
 public partial class ResponseCacheService
 {
@@ -31,7 +31,7 @@ public partial class ResponseCacheService
     [AutoInject] private IBackgroundJobClientV2 backgroundJobClient = default!;
     [AutoInject] private ApiServerExceptionHandler serverExceptionHandler = default!;
 
-    /// <summary>For responses tagged by their path, which is the default.</summary>
+    /// <summary>For responses tagged by their path, which is the default, such as <c>/terms</c>.</summary>
     public async Task PurgeCache(params string[] relativePaths)
     {
         await PurgeCacheTags([.. relativePaths.Select(AppResponseCachePolicy.CreateCacheTag)]);

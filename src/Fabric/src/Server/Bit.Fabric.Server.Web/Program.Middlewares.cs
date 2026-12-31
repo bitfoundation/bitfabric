@@ -262,7 +262,10 @@ public static partial class Program
                         httpContext.Request.Path.StartsWithSegments("/_framework") is false &&
                         httpContext.Request.Path.StartsWithSegments("/_content") is false)
                     {
-                        httpContext.Response.Redirect($"{PageUrls.NotFound}{QueryString.Create("url", httpContext.Request.GetEncodedPathAndQuery())}");
+                        var notFoundUrl = new Uri(httpContext.Request.GetEncodedUrl()).GetCulture() is string culture
+                            ? $"/{culture}{PageUrls.NotFound}"
+                            : PageUrls.NotFound;
+                        httpContext.Response.Redirect($"{notFoundUrl}{QueryString.Create("url", httpContext.Request.GetEncodedPathAndQuery())}");
                     }
                 }
             });

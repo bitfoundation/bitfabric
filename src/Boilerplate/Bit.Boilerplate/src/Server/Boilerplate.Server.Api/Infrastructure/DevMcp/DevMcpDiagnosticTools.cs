@@ -68,8 +68,8 @@ public partial class DevMcpDiagnosticTools
             //#endif
             Caching = new
             {
-                settings.ResponseCaching?.EnableOutputCaching,
-                settings.ResponseCaching?.EnableCdnEdgeCaching,
+                settings.ResponseCaching.EnableOutputCaching,
+                settings.ResponseCaching.EnableCdnEdgeCaching,
                 //#if (cloudflare == true)
                 CloudflareZoneConfigured = settings.Cloudflare?.Configured is true
                 //#endif

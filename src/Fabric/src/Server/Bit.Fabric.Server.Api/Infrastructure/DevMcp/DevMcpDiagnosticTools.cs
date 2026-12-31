@@ -64,8 +64,8 @@ public partial class DevMcpDiagnosticTools
             },
             Caching = new
             {
-                settings.ResponseCaching?.EnableOutputCaching,
-                settings.ResponseCaching?.EnableCdnEdgeCaching,
+                settings.ResponseCaching.EnableOutputCaching,
+                settings.ResponseCaching.EnableCdnEdgeCaching,
                 CloudflareZoneConfigured = settings.Cloudflare?.Configured is true
             },
             Identity = new
