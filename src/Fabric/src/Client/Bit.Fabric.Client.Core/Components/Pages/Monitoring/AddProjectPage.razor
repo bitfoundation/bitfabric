@@ -43,7 +43,7 @@
     {
         <section class="panel" aria-labelledby="address-title">
             <BitText Typography="BitTypography.H6" Element="h2" Id="address-title">@Localizer[nameof(AppStrings.MonitoringYourAppAddress)]</BitText>
-            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringYourAppAddressHelp)]</BitText>
+            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@(MonitoringId is null ? Localizer[nameof(AppStrings.MonitoringYourAppAddressHelp)] : Localizer[nameof(AppStrings.MonitoringMovedAppHelp)])</BitText>
 
             <div class="address-form">
                 <BitTextField @bind-Value="address" @bind-Value:after="WrapHandled(ForgetResult)" Immediate Placeholder="yourapp.com" InputMode="BitInputMode.Url" Dir="BitDir.Ltr" Class="address"
@@ -75,7 +75,7 @@
                                 </BitText>
                                 @if (probe.IsAlreadyAdded)
                                 {
-                                    <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringAlreadyWatched), probe.WatchedProjectName ?? ""]</BitText>
+                                    <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@(probe.WatchedAddress is { } old && old != probe.Address ? Localizer[nameof(AppStrings.MonitoringApprovingMovesIt), probe.WatchedProjectName ?? "", Isolate(Host(old))] : Localizer[nameof(AppStrings.MonitoringAlreadyWatched), probe.WatchedProjectName ?? ""])</BitText>
                                 }
                                 @if (ProjectId is null)
                                 {
@@ -155,6 +155,10 @@
                         </div>
                         break;
                 }
+            }
+            else if (connectError is not null)
+            {
+                <BitMessage Color="BitColor.Error" Variant="BitVariant.Outline" Multiline>@connectError</BitMessage>
             }
         </section>
 

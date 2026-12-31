@@ -46,6 +46,9 @@ public partial class AddProjectPage
     /// <summary>The project the environment joins, from its page's "Add an environment"; empty for a new project.</summary>
     [Parameter, SupplyParameterFromQuery(Name = "project")] public Guid? ProjectId { get; set; }
 
+    /// <summary>The environment to reconnect, from its Reconnect button; empty when adding one.</summary>
+    [Parameter, SupplyParameterFromQuery(Name = "monitoring")] public Guid? MonitoringId { get; set; }
+
     [AutoInject] private Bit.Fabric.Shared.Features.Projects.IProjectsController projectsController = default!;
 
     /// <summary>The project the environment joins, by its name; null for a new project.</summary>
@@ -67,6 +70,7 @@ public partial class AddProjectPage
 
     /// <summary>A reconnect and a new environment aren't new projects, and are called what they are.</summary>
     private string Title => probe is { IsAlreadyAdded: true } ? Localizer[nameof(AppStrings.MonitoringReconnectProject), probe.WatchedProjectName ?? ""]
+        : MonitoringId is not null ? Localizer[nameof(AppStrings.MonitoringReconnect)]
         : joining is not null ? Localizer[nameof(AppStrings.MonitoringAddAnEnvironmentTo), joining.Name ?? ""]
         : Localizer[nameof(AppStrings.MonitoringAddAProject)];
 
@@ -127,7 +131,7 @@ public partial class AddProjectPage
 
         try
         {
-            var found = await monitoringsController.ProbeAddress(new() { Address = asked }, CurrentCancellationToken);
+            var found = await monitoringsController.ProbeAddress(new() { Address = asked, MonitoringId = MonitoringId }, CurrentCancellationToken);
 
             if (address != asked)
                 return; // Another address was typed meanwhile.
@@ -135,6 +139,10 @@ public partial class AddProjectPage
             probe = found;
             name = found.WatchedProjectName ?? found.AppTitle ?? (Host(found.Address) is { Length: > 100 } host ? host[..100] : Host(found.Address));
             environment = EnvironmentOf(found);
+        }
+        catch (BadRequestException exp) when (address == asked)
+        {
+            ShowError(exp);
         }
         finally
         {
@@ -183,6 +191,7 @@ public partial class AddProjectPage
                 Address = probe.Address,
                 Name = name,
                 ProjectId = ProjectId,
+                MonitoringId = MonitoringId,
                 Environment = string.IsNullOrWhiteSpace(environment) ? null : environment.Trim(),
                 LocalHttpPort = port is -1 ? null : port,
                 LocalHttpNonce = localHttpServer.CreateExternalSignInNonce()
@@ -254,7 +263,7 @@ public partial class AddProjectPage
 
     /// <summary>The form again, as a new page: this one stays the same component, which looks for the address only as it opens.</summary>
     private void TryAgain()
-        => NavigationManager.NavigateTo(NavigationManager.GetUriWithQueryParameters(PageUrls.AddProject, new Dictionary<string, object?> { ["address"] = Address, ["project"] = ProjectId }), forceLoad: true);
+        => NavigationManager.NavigateTo(NavigationManager.GetUriWithQueryParameters(PageUrls.AddProject, new Dictionary<string, object?> { ["address"] = Address, ["project"] = ProjectId, ["monitoring"] = MonitoringId }), forceLoad: true);
 
     /// <summary>
     /// The last step, in place of the approval's answer in the address, which can't be spent twice. It gets the project a new

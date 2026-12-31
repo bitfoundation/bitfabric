@@ -47,9 +47,12 @@ public static class ProjectChecks
     public static int OrderOf(string group)
         => Array.FindIndex(Groups, known => known.Name == group) is var index and >= 0 ? index * 2 : (Groups.Length - 1) * 2 - 1;
 
-    /// <summary>Approving bit Fabric in the app again, with whoever signs in there: the add page, the app's address looked for at once.</summary>
+    /// <summary>
+    /// Approving bit Fabric in the app again, with whoever signs in there: the add page, the app's address looked for at once,
+    /// or typed anew for an app that moved.
+    /// </summary>
     public static string ReconnectHref(MonitoringDto project)
-        => $"{PageUrls.AddProject}?address={Uri.EscapeDataString(Uri.TryCreate(project.Address, UriKind.Absolute, out var address) ? address.Authority : project.Address ?? "")}";
+        => $"{PageUrls.AddProject}?address={Uri.EscapeDataString(Uri.TryCreate(project.Address, UriKind.Absolute, out var address) ? address.Authority : project.Address ?? "")}&monitoring={project.Id}";
 
     /// <summary>What the app calls a part; its report key when the app says nothing.</summary>
     public static string TitleOf(ProjectCheckDto check)

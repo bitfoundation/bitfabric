@@ -179,16 +179,46 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
         if (result.Address is not null)
         {
             // A reconnect keeps the environment's project and name (See CompleteConnect), so the page shows them.
-            var watched = await DbContext.Monitorings.Where(project => project.Address == result.Address)
-                                                     .Select(project => new { ProjectName = project.Project!.Name, project.Environment })
-                                                     .FirstOrDefaultAsync(cancellationToken);
+            var watched = await FindWatched(request.MonitoringId, result, cancellationToken);
 
             result.IsAlreadyAdded = watched is not null;
-            result.WatchedProjectName = watched?.ProjectName;
+            result.WatchedProjectName = watched?.Project!.Name;
             result.WatchedEnvironment = watched?.Environment;
+            result.WatchedAddress = watched?.Address;
         }
 
         return result;
+    }
+
+    /// <summary>
+    /// The environment that approving the app found would reconnect: the one asked for, which moves when the app is at another
+    /// address, else the one at the address found. An address of another environment is refused, connected or not; whether it
+    /// is the same project only the report tells, once approved (See CompleteConnect).
+    /// </summary>
+    private async Task<ProjectMonitoring?> FindWatched(Guid? monitoringId, AddressProbeResultDto found, CancellationToken cancellationToken)
+    {
+        var monitorings = DbContext.Monitorings.AsNoTracking().Include(monitoring => monitoring.Project);
+        var atAddress = await monitorings.FirstOrDefaultAsync(monitoring => monitoring.Address == found.Address, cancellationToken);
+
+        if (monitoringId is null || atAddress?.Id == monitoringId)
+            return atAddress;
+
+        var moving = await monitorings.FirstOrDefaultAsync(monitoring => monitoring.Id == monitoringId, cancellationToken)
+            ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.ResourceNotFoundException)]);
+
+        if (found.Outcome is not AddressProbeOutcome.Found)
+            return moving;
+
+        if (atAddress is not null)
+            throw new BadRequestException(Localizer[nameof(AppStrings.MonitoringAddressAlreadyConnected), atAddress.Name!]);
+
+        // As the app itself said it last, since the team can name the environment otherwise.
+        var environment = moving.Settings is { } settings ? JsonSerializer.Deserialize(settings, AppJsonContext.Default.BitFabricSettingsDto)?.Deployment.Environment : null;
+
+        if (string.Equals(found.Environment, environment ?? moving.Environment, StringComparison.OrdinalIgnoreCase) is false)
+            throw new BadRequestException(Localizer[nameof(AppStrings.MonitoringAnotherAppAtAddress), moving.Name!]);
+
+        return moving;
     }
 
     [HttpPost, EnableRateLimiting(RateLimitOptionsExtensions.APP_ADDRESS)]
@@ -199,7 +229,7 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
         if (resource is null)
             throw new BadRequestException(Localizer[nameof(AppStrings.MonitoringHealthReportNotFoundAtAddress)]);
 
-        var existing = await DbContext.Monitorings.AsNoTracking().FirstOrDefaultAsync(project => project.Address == found.Address, cancellationToken);
+        var existing = await FindWatched(request.MonitoringId, found, cancellationToken);
 
         // A new environment of a project of the team's own, by its page's "Add an environment".
         if (request.ProjectId is { } projectId && await DbContext.Projects.AnyAsync(project => project.Id == projectId, cancellationToken) is false)
@@ -236,6 +266,7 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
             ServerAddress = found.ServerAddress,
             Name = string.IsNullOrWhiteSpace(request.Name) ? found.AppTitle ?? ProjectProber.Truncate(new Uri(found.Address!).Host, 100) : request.Name.Trim(),
             ProjectId = existing is null ? request.ProjectId : null,
+            MonitoringId = request.MonitoringId,
             Environment = environment,
             TemplateVersion = found.TemplateVersion,
             HasStaticFrontEnd = found.HasStaticFrontEnd,
@@ -312,7 +343,23 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
 
         var now = TimeProvider.GetUtcNow();
 
-        var project = await DbContext.Monitorings.Include(p => p.Connection).FirstOrDefaultAsync(p => p.Address == pending.Address, cancellationToken);
+        if (pending.MonitoringId is { } reconnectedId)
+        {
+            var reconnected = await DbContext.Monitorings.AsNoTracking().FirstOrDefaultAsync(p => p.Id == reconnectedId, cancellationToken)
+                ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.ResourceNotFoundException)]);
+
+            if (reconnected.Address != pending.Address)
+            {
+                var report = await prober.ReadReport(pending.Resource!, token.Answer.AccessToken!, cancellationToken)
+                    ?? throw new BadRequestException(Localizer[nameof(AppStrings.MonitoringHealthReportNotFoundAtAddress)]);
+
+                if (report.ProjectId is null || report.ProjectId != reconnected.ReportedProjectId)
+                    throw new BadRequestException(Localizer[nameof(AppStrings.MonitoringAnotherAppAtAddress), reconnected.Name!]);
+            }
+        }
+
+        var project = await DbContext.Monitorings.Include(p => p.Connection)
+                                                 .FirstOrDefaultAsync(p => pending.MonitoringId == null ? p.Address == pending.Address : p.Id == pending.MonitoringId, cancellationToken);
         var isReconnect = project is not null;
 
         if (project is null)
@@ -336,7 +383,6 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
                 TenantId = pending.TenantId,
                 ProjectId = parent.Id,
                 Environment = pending.Environment ?? ProjectMonitoring.Production,
-                Address = pending.Address,
                 Name = ProjectMonitoring.NameOf(parent.Name, pending.Environment),
                 CreatedOn = now,
                 Health = ProjectHealth.NoData,
@@ -357,6 +403,7 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
             ], cancellationToken);
         }
 
+        project.Address = pending.Address;
         project.ServerAddress = pending.ServerAddress;
         project.TemplateVersion = pending.TemplateVersion;
         project.HasStaticFrontEnd = pending.HasStaticFrontEnd;

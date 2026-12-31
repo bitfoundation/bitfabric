@@ -319,6 +319,18 @@
   <data name="MonitoringReconnectProject" xml:space="preserve">
     <value>{0} neu verbinden</value>
   </data>
+  <data name="MonitoringMovedAppHelp" xml:space="preserve">
+    <value>Ist deine App umgezogen, gib ihre neue Adresse ein. Der Verlauf bleibt.</value>
+  </data>
+  <data name="MonitoringApprovingMovesIt" xml:space="preserve">
+    <value>Mit der Freigabe zieht {0} von {1} hierher um, mit dem ganzen Verlauf.</value>
+  </data>
+  <data name="MonitoringAddressAlreadyConnected" xml:space="preserve">
+    <value>{0} ist unter dieser Adresse bereits verbunden.</value>
+  </data>
+  <data name="MonitoringAnotherAppAtAddress" xml:space="preserve">
+    <value>Unter dieser Adresse läuft eine andere App oder Umgebung, daher wurde {0} nicht umgezogen.</value>
+  </data>
   <data name="MonitoringCacheAnswersForHomePage" xml:space="preserve">
     <value>Ein Cache antwortet für deine Startseite</value>
   </data>

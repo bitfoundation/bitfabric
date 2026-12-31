@@ -319,6 +319,18 @@
   <data name="MonitoringReconnectProject" xml:space="preserve">
     <value>اتصال دوبارهٔ {0}</value>
   </data>
+  <data name="MonitoringMovedAppHelp" xml:space="preserve">
+    <value>اگر آدرس اپ شما عوض شده، آدرس جدیدش را بنویسید. تاریخچه‌اش می‌ماند.</value>
+  </data>
+  <data name="MonitoringApprovingMovesIt" xml:space="preserve">
+    <value>با تأیید شما، {0} با همهٔ تاریخچه‌اش از {1} به اینجا می‌آید.</value>
+  </data>
+  <data name="MonitoringAddressAlreadyConnected" xml:space="preserve">
+    <value>{0} از قبل با همین آدرس وصل است.</value>
+  </data>
+  <data name="MonitoringAnotherAppAtAddress" xml:space="preserve">
+    <value>در این آدرس، اپ یا محیط دیگری است، پس {0} جابه‌جا نشد.</value>
+  </data>
   <data name="MonitoringCacheAnswersForHomePage" xml:space="preserve">
     <value>یک Cache به جای صفحهٔ اصلی شما جواب می‌دهد</value>
   </data>

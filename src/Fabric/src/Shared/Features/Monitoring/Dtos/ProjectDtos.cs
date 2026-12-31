@@ -50,6 +50,9 @@ public partial class ProbeAddressRequestDto
     [MaxLength(300, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
     [Display(Name = nameof(AppStrings.MonitoringYourAppAddress))]
     public string? Address { get; set; }
+
+    /// <summary>The environment to reconnect, whose app may have moved to <see cref="Address"/>; null when adding one.</summary>
+    public Guid? MonitoringId { get; set; }
 }
 
 public partial class AddressProbeResultDto
@@ -82,6 +85,9 @@ public partial class AddressProbeResultDto
 
     /// <summary>The environment already watching this address, such as Test, which approving again keeps.</summary>
     public string? WatchedEnvironment { get; set; }
+
+    /// <summary>The address that environment has now, which differs from <see cref="Address"/> when reconnecting moves it.</summary>
+    public string? WatchedAddress { get; set; }
 }
 
 [DtoResourceType(typeof(AppStrings))]
@@ -100,6 +106,9 @@ public partial class StartConnectRequestDto
     /// <see cref="Name"/>. Either way, a project of the team with the id the app reports takes it instead.
     /// </summary>
     public Guid? ProjectId { get; set; }
+
+    /// <inheritdoc cref="ProbeAddressRequestDto.MonitoringId"/>
+    public Guid? MonitoringId { get; set; }
 
     /// <summary>Production, Test, Staging or a name the team gives; when empty, the one the app says it is, else Production.</summary>
     [MaxLength(50, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]

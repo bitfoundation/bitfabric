@@ -319,6 +319,18 @@
   <data name="MonitoringReconnectProject" xml:space="preserve">
     <value>Reconnect {0}</value>
   </data>
+  <data name="MonitoringMovedAppHelp" xml:space="preserve">
+    <value>If your app has moved, type its new address. Its history stays.</value>
+  </data>
+  <data name="MonitoringApprovingMovesIt" xml:space="preserve">
+    <value>Approving moves {0} here from {1}, with all its history.</value>
+  </data>
+  <data name="MonitoringAddressAlreadyConnected" xml:space="preserve">
+    <value>{0} is already connected at this address.</value>
+  </data>
+  <data name="MonitoringAnotherAppAtAddress" xml:space="preserve">
+    <value>Another app or environment is at this address, so {0} didn't move.</value>
+  </data>
   <data name="MonitoringCacheAnswersForHomePage" xml:space="preserve">
     <value>A cache answers for your home page</value>
   </data>

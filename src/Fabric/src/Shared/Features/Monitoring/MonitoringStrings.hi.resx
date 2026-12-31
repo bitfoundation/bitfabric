@@ -319,6 +319,18 @@
   <data name="MonitoringReconnectProject" xml:space="preserve">
     <value>{0} को फिर से जोड़ें</value>
   </data>
+  <data name="MonitoringMovedAppHelp" xml:space="preserve">
+    <value>अगर आपका ऐप नए पते पर चला गया है, तो उसका नया पता लिखें। इसका इतिहास बना रहता है।</value>
+  </data>
+  <data name="MonitoringApprovingMovesIt" xml:space="preserve">
+    <value>स्वीकृत करने पर {0} अपने पूरे इतिहास के साथ {1} से यहाँ आ जाता है।</value>
+  </data>
+  <data name="MonitoringAddressAlreadyConnected" xml:space="preserve">
+    <value>{0} इस पते पर पहले से जुड़ा है।</value>
+  </data>
+  <data name="MonitoringAnotherAppAtAddress" xml:space="preserve">
+    <value>इस पते पर कोई दूसरा ऐप या environment है, इसलिए {0} को नहीं बदला गया।</value>
+  </data>
   <data name="MonitoringCacheAnswersForHomePage" xml:space="preserve">
     <value>आपके होम पेज की जगह एक कैश जवाब देता है</value>
   </data>

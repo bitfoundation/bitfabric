@@ -319,6 +319,18 @@
   <data name="MonitoringReconnectProject" xml:space="preserve">
     <value>Forbind {0} igen</value>
   </data>
+  <data name="MonitoringMovedAppHelp" xml:space="preserve">
+    <value>Er din app flyttet, så skriv dens nye adresse. Historikken bliver.</value>
+  </data>
+  <data name="MonitoringApprovingMovesIt" xml:space="preserve">
+    <value>Når du godkender, flyttes {0} hertil fra {1} med hele historikken.</value>
+  </data>
+  <data name="MonitoringAddressAlreadyConnected" xml:space="preserve">
+    <value>{0} er allerede forbundet på denne adresse.</value>
+  </data>
+  <data name="MonitoringAnotherAppAtAddress" xml:space="preserve">
+    <value>Der er en anden app eller et andet miljø på denne adresse, så {0} blev ikke flyttet.</value>
+  </data>
   <data name="MonitoringCacheAnswersForHomePage" xml:space="preserve">
     <value>En cache svarer for din forside</value>
   </data>

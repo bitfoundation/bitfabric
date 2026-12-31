@@ -319,6 +319,18 @@
   <data name="MonitoringReconnectProject" xml:space="preserve">
     <value>{0} opnieuw verbinden</value>
   </data>
+  <data name="MonitoringMovedAppHelp" xml:space="preserve">
+    <value>Is je app verhuisd, typ dan het nieuwe adres. De geschiedenis blijft.</value>
+  </data>
+  <data name="MonitoringApprovingMovesIt" xml:space="preserve">
+    <value>Na je goedkeuring verhuist {0} van {1} hierheen, met de hele geschiedenis.</value>
+  </data>
+  <data name="MonitoringAddressAlreadyConnected" xml:space="preserve">
+    <value>{0} is al verbonden op dit adres.</value>
+  </data>
+  <data name="MonitoringAnotherAppAtAddress" xml:space="preserve">
+    <value>Op dit adres staat een andere app of omgeving, dus {0} is niet verhuisd.</value>
+  </data>
   <data name="MonitoringCacheAnswersForHomePage" xml:space="preserve">
     <value>Een cache antwoordt namens je startpagina</value>
   </data>

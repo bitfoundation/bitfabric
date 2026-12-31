@@ -55,7 +55,8 @@ public partial class MonitoringClientController : AppControllerBase
             ["iss"] = iss,
             // For the page to start over with, when it opens anew for the answer.
             ["address"] = pending?.Address,
-            ["project"] = pending?.ProjectId?.ToString()
+            ["project"] = pending?.ProjectId?.ToString(),
+            ["monitoring"] = pending?.MonitoringId?.ToString()
         }.Where(parameter => parameter.Value is not null));
 
         var interop = $"{PageUrls.WebInteropApp}?actionName=ExternalSignInCallback&url={Uri.EscapeDataString(answer)}";

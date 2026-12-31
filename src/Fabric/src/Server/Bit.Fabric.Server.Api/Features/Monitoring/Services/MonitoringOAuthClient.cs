@@ -308,6 +308,8 @@ public sealed class PendingConnection
     public string? Name { get; set; }
     /// <summary>The project the environment joins; null for a new one named <see cref="Name"/>.</summary>
     public Guid? ProjectId { get; set; }
+    /// <summary>The environment to reconnect; null when adding one.</summary>
+    public Guid? MonitoringId { get; set; }
     public string? Environment { get; set; }
     public string? TemplateVersion { get; set; }
     public bool HasStaticFrontEnd { get; set; }
