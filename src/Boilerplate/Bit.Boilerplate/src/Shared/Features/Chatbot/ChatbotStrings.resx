@@ -152,7 +152,10 @@
     <value>{0} is busy. Try again in {1} seconds.</value>
   </data>
   <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
-    <value>Leave your contact details and a human operator will follow up with you.</value>
+    <value>Someone will get back to you.</value>
+  </data>
+  <data name="AiChatHumanFollowUpVisitorPrompt" xml:space="preserve">
+    <value>Leave your email or phone number, and someone will get back to you.</value>
   </data>
   <data name="AiChatHumanFollowUpConversationSummary" xml:space="preserve">
     <value>Conversation summary</value>

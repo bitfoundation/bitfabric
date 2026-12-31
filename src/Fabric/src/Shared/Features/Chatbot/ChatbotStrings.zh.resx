@@ -149,7 +149,10 @@
     <value>助手正忙。请在 {0} 秒后重试。</value>
   </data>
   <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
-    <value>留下你的联系方式，人工客服会与你联系。</value>
+    <value>会有专人与你联系。</value>
+  </data>
+  <data name="AiChatHumanFollowUpVisitorPrompt" xml:space="preserve">
+    <value>留下你的电子邮件或电话号码，会有专人与你联系。</value>
   </data>
   <data name="AiChatHumanFollowUpConversationSummary" xml:space="preserve">
     <value>对话摘要</value>
@@ -284,7 +287,7 @@
     <value>回答过长，到此为止。你可以让它继续。</value>
   </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>您好{0}！我是来让您的应用体验更棒的！有问题或需要帮助吗？</value>
+    <value>您好{0}！我是 {1}。有什么可以帮您？</value>
   </data>
   <data name="AiChatNoModelAnswer" xml:space="preserve">
     <value>这个助手还没有配置好，暂时不能回答问题。添加它的 AI 密钥后就可以回答了。</value>

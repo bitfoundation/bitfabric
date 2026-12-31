@@ -149,7 +149,10 @@
     <value>The assistant is busy. Try again in {0} seconds.</value>
   </data>
   <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
-    <value>Leave your contact details and a human operator will follow up with you.</value>
+    <value>Someone will get back to you.</value>
+  </data>
+  <data name="AiChatHumanFollowUpVisitorPrompt" xml:space="preserve">
+    <value>Leave your email or phone number, and someone will get back to you.</value>
   </data>
   <data name="AiChatHumanFollowUpConversationSummary" xml:space="preserve">
     <value>Conversation summary</value>
@@ -284,7 +287,7 @@
     <value>The answer got too long and stops here. Ask for the rest.</value>
   </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>Greetings{0}! I'm here to make your app experience awesome! Got a question or need a hand?</value>
+    <value>Hi{0}! I'm {1}. What can I help you with?</value>
   </data>
   <data name="AiChatNoModelAnswer" xml:space="preserve">
     <value>This assistant isn't set up yet, so it can't answer questions. It will once its AI key is added.</value>

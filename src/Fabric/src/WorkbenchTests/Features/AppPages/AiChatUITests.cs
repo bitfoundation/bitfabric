@@ -38,7 +38,7 @@ public class AiChatUITests : AppViewPageTest
     {
         await OpenWorkbench(AiChatHost.PageKey, $"?auth={auth}");
 
-        var greeting = AppStrings.AiChatPanelInitialResponse.Replace("{0}", name);
+        var greeting = AppStrings.AiChatPanelInitialResponse.Replace("{0}", name).Replace("{1}", "Ava");
         await Expect(View().GetByText(new Regex($"^{Regex.Escape(greeting)}"))).ToBeVisibleAsync();
     }
 

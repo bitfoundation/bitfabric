@@ -88,6 +88,27 @@ public class HumanFollowUpTests
         Assert.Contains("are their account's", email.Body);
     }
 
+    /// <summary>Such an account comes from an outside sign-in that gives neither, and its request's code reads the answer in the chat.</summary>
+    [TestMethod]
+    public async Task ASignedInUsersRequest_Should_BeKept_WithoutAnEmailOrPhoneOfTheirs()
+    {
+        var emails = new HeldEmails();
+        await using var server = await StartServer(emails);
+        var account = await TestUsers.SignUp(server, TestContext.CancellationToken);
+        await using var client = server.CreateAppClient();
+        await client.AuthManager.SignIn(new() { Email = account, Password = TestUsers.Password }, TestContext.CancellationToken);
+
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            await scope.ServiceProvider.GetRequiredService<AppDbContext>().Users.Where(user => user.Email == account)
+                .ExecuteUpdateAsync(user => user.SetProperty(u => u.Email, (string?)null).SetProperty(u => u.NormalizedEmail, (string?)null), TestContext.CancellationToken);
+        }
+
+        var code = (await client.GetController<IChatbotController>().RequestHumanFollowUp(new() { ConversationSummary = "The export fails." }, TestContext.CancellationToken)).Code;
+
+        Assert.Contains(code!, emails.Single().Body);
+    }
+
     private async Task<AppTestServer> StartServer(HeldEmails emails, Action<ConfigurationManager>? configure = null)
     {
         var server = new AppTestServer();

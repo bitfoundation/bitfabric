@@ -15,7 +15,8 @@ public partial class ChatbotController
     /// <summary>
     /// Keeps the request of somebody the AI chat couldn't help (See HumanFollowUpCard), tells the team of it by email
     /// (Email:HumanFollowUpTo) and answers with its code. A signed-in user's own email and phone number are used rather than
-    /// any the request names; an anonymous person gives at least one of them.
+    /// any the request names, and without either the code still reads the answer in the chat; an anonymous person gives at
+    /// least one of them.
     /// </summary>
     [HttpPost]
     [AllowAnonymous]
@@ -35,9 +36,10 @@ public partial class ChatbotController
 
             (name, email, phoneNumber) = (user.DisplayName, user.Email, user.PhoneNumber);
         }
-
-        if (string.IsNullOrWhiteSpace(email) && string.IsNullOrWhiteSpace(phoneNumber))
+        else if (string.IsNullOrWhiteSpace(email) && string.IsNullOrWhiteSpace(phoneNumber))
+        {
             throw new BadRequestException(Localizer[nameof(AppStrings.EitherProvideEmailOrPhoneNumber)]);
+        }
 
         var code = SupportRequest.NewCode();
 

@@ -152,7 +152,10 @@
     <value>{0} مشغول الآن. حاول مرة أخرى بعد {1} ثانية.</value>
   </data>
   <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
-    <value>اترك بيانات التواصل الخاصة بك وسيتواصل معك أحد موظفي الدعم.</value>
+    <value>سيتواصل معك أحد أفراد فريقنا.</value>
+  </data>
+  <data name="AiChatHumanFollowUpVisitorPrompt" xml:space="preserve">
+    <value>اترك بريدك الإلكتروني أو رقم هاتفك وسيتواصل معك أحد أفراد فريقنا.</value>
   </data>
   <data name="AiChatHumanFollowUpConversationSummary" xml:space="preserve">
     <value>ملخص المحادثة</value>

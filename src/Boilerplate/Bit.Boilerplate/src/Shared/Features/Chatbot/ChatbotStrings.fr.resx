@@ -152,7 +152,10 @@
     <value>{0} n'est pas disponible pour le moment. Réessayez dans {1} secondes.</value>
   </data>
   <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
-    <value>Laissez vos coordonnées et un conseiller vous recontactera.</value>
+    <value>Quelqu’un vous recontactera.</value>
+  </data>
+  <data name="AiChatHumanFollowUpVisitorPrompt" xml:space="preserve">
+    <value>Laissez votre e-mail ou votre numéro de téléphone et quelqu’un vous recontactera.</value>
   </data>
   <data name="AiChatHumanFollowUpConversationSummary" xml:space="preserve">
     <value>Résumé de la conversation</value>
