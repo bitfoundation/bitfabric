@@ -16,7 +16,8 @@ public class ServerSideCallsCarryOnlyWhatTheyShouldTests
     /// Server.Web calls the api on a visitor's behalf while it pre-renders and in Blazor Server, and passes the visitor's
     /// <c>X-</c> headers on. It sends the client ip the server resolved, never the one the caller typed, since that ip is
     /// what the sign-in rate limiter counts and what a user's session list shows; one <c>X-Origin</c>, since a second one
-    /// made every anonymous page fail; and one user's cookie never goes out with another's call, since all of them share
+    /// made every anonymous page fail; its own version and platform, since it is the app that calls; no value HttpClient
+    /// doesn't send; and one user's cookie never goes out with another's call, since all of them share
     /// one transport.
     /// </summary>
     [TestMethod]
@@ -36,7 +37,11 @@ public class ServerSideCallsCarryOnlyWhatTheyShouldTests
             httpContext.Request.Headers["X-Forwarded-For"] = "203.0.113.7";
             httpContext.Request.Headers["X-Forwarded-Proto"] = "http";
             httpContext.Request.Headers["X-Origin"] = "https://evil.example";
-            httpContext.Request.Headers["X-App-Platform"] = "web";
+            httpContext.Request.Headers["X-App-Version"] = "0.0";
+            httpContext.Request.Headers["X-App-Platform"] = "Android";
+            httpContext.Request.Headers["X-Visit"] = "42";
+            httpContext.Request.Headers["X-City"] = "Zürich";
+            httpContext.Request.Headers.Referer = "https://example.com:zürich/";
             httpContext.Connection.RemoteIpAddress = IPAddress.Parse("198.51.100.9");
             scope.ServiceProvider.GetRequiredService<IHttpContextAccessor>().HttpContext = httpContext;
 
@@ -45,7 +50,9 @@ public class ServerSideCallsCarryOnlyWhatTheyShouldTests
             Assert.AreEqual("198.51.100.9", string.Join(',', headers.GetValues("X-Forwarded-For")), "The caller picks the ip the rate limiter counts and the one written to the user's sessions.");
             Assert.IsFalse(headers.Contains("X-Forwarded-Proto"), "The caller picks the scheme of the links the api e-mails.");
             Assert.AreSequenceEqual(new[] { "https://app.example.com/" }, headers.GetValues("X-Origin").ToArray(), "The caller adds an X-Origin of its own, and anonymous pages fail.");
-            Assert.AreEqual("web", string.Join(',', headers.GetValues("X-App-Platform")), "The visitor's own headers no longer reach the api.");
+            Assert.AreEqual("42", string.Join(',', headers.GetValues("X-Visit")), "The visitor's own headers no longer reach the api.");
+            Assert.IsFalse(headers.Contains("X-App-Version") || headers.Contains("X-App-Platform"), "The calls don't name the app that makes them.");
+            Assert.IsFalse(headers.Contains("X-City") || headers.Contains(HeaderNames.Referer), "A value HttpClient doesn't send fails every call of the page.");
         }
 
         await using (var server = new AppTestServer())

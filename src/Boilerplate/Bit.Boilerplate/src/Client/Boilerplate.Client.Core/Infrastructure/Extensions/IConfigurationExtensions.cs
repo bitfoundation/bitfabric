@@ -10,9 +10,8 @@ public static partial class IConfigurationExtensions
     {
         public string GetServerAddress()
         {
-            ClientCoreSettings settings = new();
-            configuration.Bind(settings);
-            var serverAddress = settings.ServerAddress;
+            // One value, as the pages ask for it for every picture they show.
+            var serverAddress = configuration[nameof(ClientCoreSettings.ServerAddress)] ?? throw new InvalidOperationException($"{nameof(ClientCoreSettings.ServerAddress)} is not set");
 
             if (AppEnvironment.IsDevelopment() &&
                 AppPlatform.IsAndroid &&

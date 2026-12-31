@@ -249,35 +249,23 @@ public static partial class Program
                 BaseAddress = serverAddress
             };
 
-            var forwardedHeadersSection = configuration.GetSection("ForwardedHeaders");
-            var forwardedHeadersOptions = forwardedHeadersSection.Exists() ? forwardedHeadersSection.DynamicBind<ForwardedHeadersOptions>() : null;
-
             // Headers that describe WHO the caller is are decided here, never forwarded from what the caller sent:
             // the api resolves the client ip (and therefore the identity rate limiter's partition and UserSession.IP)
-            // from X-Forwarded-For, the request scheme from X-Forwarded-Proto, and the web app's origin from X-Origin.
-            // The names are literals on purpose - deriving them from forwardedHeadersOptions would skip the exclusion
-            // entirely whenever the ForwardedHeaders section is absent and that object is null.
-            HashSet<string> clientControlledForwardingHeaders = new(StringComparer.OrdinalIgnoreCase)
-            {
-                "X-Forwarded-For", "X-Forwarded-Proto", "X-Forwarded-Host", "X-Forwarded-Prefix", "X-Origin"
-            };
-            if (forwardedHeadersOptions is not null)
-            {
-                clientControlledForwardingHeaders.Add(forwardedHeadersOptions.ForwardedForHeaderName);
-                clientControlledForwardingHeaders.Add(forwardedHeadersOptions.ForwardedProtoHeaderName);
-                clientControlledForwardingHeaders.Add(forwardedHeadersOptions.ForwardedHostHeaderName);
-                clientControlledForwardingHeaders.Add(forwardedHeadersOptions.ForwardedPrefixHeaderName);
-            }
+            // from X-Forwarded-For, the request scheme from X-Forwarded-Proto, the web app's origin from X-Origin, and
+            // the app that calls it from X-App-Version and X-App-Platform, which RequestHeadersDelegatingHandler adds.
+            // The usual names stay excluded when the ForwardedHeaders section gives others.
+            string[] forwardedHeaders = ["X-Forwarded-For", "X-Forwarded-Proto", "X-Forwarded-Host", "X-Forwarded-Prefix"];
+            string[] headersDecidedHere = [.. forwardedHeaders, .. forwardedHeaders.Select(name => GetForwardedHeaderName(configuration, name)), "X-Origin", "X-App-Version", "X-App-Platform"];
 
             foreach (var xHeader in currentRequest.Headers.Where(h => h.Key.StartsWith("X-", StringComparison.InvariantCultureIgnoreCase) &&
-                                                                      clientControlledForwardingHeaders.Contains(h.Key) is false))
+                                                                      headersDecidedHere.Contains(h.Key, StringComparer.OrdinalIgnoreCase) is false))
             {
-                httpClient.DefaultRequestHeaders.Add(xHeader.Key, string.Join(',', xHeader.Value.AsEnumerable()));
+                AddAsciiHeader(xHeader.Key, string.Join(',', xHeader.Value.AsEnumerable()));
             }
 
             if (currentRequest.HttpContext.Connection.RemoteIpAddress is not null)
             {
-                httpClient.DefaultRequestHeaders.Add(forwardedHeadersOptions?.ForwardedForHeaderName ?? "X-Forwarded-For",
+                httpClient.DefaultRequestHeaders.Add(GetForwardedHeaderName(configuration, "X-Forwarded-For"),
                                                      currentRequest.HttpContext.Connection.RemoteIpAddress.ToString());
             }
 
@@ -287,13 +275,12 @@ public static partial class Program
             }
 
             //#if (cloudflare == true)
-            // Where the CDN placed the visitor, which the api writes to the user's sessions. An ascii value only: a request
-            // header that leaves this server can't carry any other, and one that did would fail the whole call.
+            // Where the CDN placed the visitor, which the api writes to the user's sessions.
             foreach (var locationHeader in (string[])["cf-ipcountry", "cf-ipcity"])
             {
-                if (currentRequest.Headers.TryGetValue(locationHeader, out var location) && System.Text.Ascii.IsValid(location.ToString()))
+                if (currentRequest.Headers.TryGetValue(locationHeader, out var location))
                 {
-                    httpClient.DefaultRequestHeaders.Add(locationHeader, location.ToString());
+                    AddAsciiHeader(locationHeader, location.ToString());
                 }
             }
             //#endif
@@ -308,12 +295,21 @@ public static partial class Program
 
             if (currentRequest.Headers.TryGetValue(HeaderNames.Referer, out headerValues))
             {
-                httpClient.DefaultRequestHeaders.Add(HeaderNames.Referer, string.Join(',', headerValues.AsEnumerable()));
+                AddAsciiHeader(HeaderNames.Referer, string.Join(',', headerValues.AsEnumerable()));
             }
 
             httpClient.DefaultRequestHeaders.Add("X-Origin", currentRequest.GetBaseUrl().ToString());
 
             return httpClient;
+
+            // A request header that leaves this server can't carry any other value, and one that did would fail the whole call.
+            void AddAsciiHeader(string name, string value)
+            {
+                if (System.Text.Ascii.IsValid(value))
+                {
+                    httpClient.DefaultRequestHeaders.TryAddWithoutValidation(name, value);
+                }
+            }
         });
 
         // The addresses the browser follows, such as an image's or an upload's, are the api's public one: the browser can't reach ServerSideHttpClientBaseAddress.
@@ -363,10 +359,16 @@ public static partial class Program
             || Uri.TryCreate(requestBaseUrl, configuration.GetServerAddress(), out var publicServerAddress) is false)
             return [];
 
-        var forwardedHeadersSection = configuration.GetSection("ForwardedHeaders");
-        var forwardedHeadersOptions = forwardedHeadersSection.Exists() ? forwardedHeadersSection.DynamicBind<ForwardedHeadersOptions>() : new();
+        return [(GetForwardedHeaderName(configuration, "X-Forwarded-Proto"), publicServerAddress.Scheme),
+                (GetForwardedHeaderName(configuration, "X-Forwarded-Host"), publicServerAddress.Authority)];
+    }
 
-        return [(forwardedHeadersOptions.ForwardedProtoHeaderName, publicServerAddress.Scheme),
-                (forwardedHeadersOptions.ForwardedHostHeaderName, publicServerAddress.Authority)];
+    /// <summary>
+    /// The name the ForwardedHeaders section gives one of the forwarded headers: its ForwardedForHeaderName for
+    /// X-Forwarded-For. Read by itself, as binding the section goes through reflection and every page asks for it.
+    /// </summary>
+    private static string GetForwardedHeaderName(IConfiguration configuration, string usualName)
+    {
+        return configuration[$"ForwardedHeaders:{usualName[2..].Replace("-", "")}HeaderName"] ?? usualName;
     }
 }
