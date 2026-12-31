@@ -390,6 +390,11 @@
   <data name="SignOutPrompt" xml:space="preserve">
     <value>¿Estás seguro de que deseas cerrar sesión?</value>
   </data>
+  <!--#if (offlineDb == true)-->
+  <data name="SignOutKeepsUnsentChanges" xml:space="preserve">
+    <value>Algunos de tus cambios aún no se han enviado. Se quedan en este dispositivo hasta que vuelvas a iniciar sesión aquí.</value>
+  </data>
+  <!--#endif-->
   <data name="SignUp" xml:space="preserve">
     <value>Registrarse</value>
   </data>

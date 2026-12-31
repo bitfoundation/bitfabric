@@ -205,6 +205,9 @@
                         @*#if (module == "Sales")*@
                         <li><BitText Typography="BitTypography.Body1"><b>Your ratings</b> - a random identifier, made when you first rate or review a product, so rating it again changes your stars instead of counting twice. Strictly necessary for the rating you asked us to keep.</BitText></li>
                         @*#endif*@
+                        @*#if (offlineDb == true)*@
+                        <li><BitText Typography="BitTypography.Body1"><b>Your to-do items and their photos</b> - kept on your device so the list works without a connection. They stay there after you sign out, for the next time you sign in, and are removed when you delete your account on that device. Strictly necessary for the list to work offline.</BitText></li>
+                        @*#endif*@
                         @*#if (signalR == true)*@
                         <li><BitText Typography="BitTypography.Body1"><b>Your conversation with the AI assistant</b>, including the transcript of your voice calls - kept on your device so it is still there next time you open the app, and never sent anywhere it was not already going. Only the most recent messages are kept, only for whoever was signed in when they were written, and they are erased when you sign out or clear the chat. Strictly necessary for the conversation you asked us to keep going.</BitText></li>
                         @*#endif*@

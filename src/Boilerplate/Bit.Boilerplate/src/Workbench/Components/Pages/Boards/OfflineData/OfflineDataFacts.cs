@@ -130,7 +130,7 @@ public static class OfflineDataFacts
 
             await CloseAccount();
 
-            account = await OfflineAccount.Open(userId, GetScope(userId), httpClient, jsRuntime, loggerFactory, GetSignedInUserId);
+            account = await OfflineAccount.Open(userId, GetScope(userId), CreateHttpClient(userId), jsRuntime, loggerFactory, GetSignedInUserId);
             """, [6])),
         new(Device, "OfflineAccount", "One user's items and photos on this device, and the sync that runs by itself.", new(AccountFile, """
             public IBsyncCollection<OfflineTodoItemDto> TodoItems => GetCollection<OfflineTodoItemDto>();

@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using Bit.Bsync;
 using Microsoft.AspNetCore.Components.WebAssembly.Services;
 
@@ -31,6 +32,7 @@ public partial class OfflineDb : IAsyncDisposable
     [AutoInject] private IJSRuntime jsRuntime = default!;
     [AutoInject] private AuthManager authManager = default!;
     [AutoInject] private PubSubService pubSubService = default!;
+    [AutoInject] private IAuthTokenProvider tokenProvider = default!;
     [AutoInject] private ILogger<OfflineDb> logger = default!;
     [AutoInject] private ILoggerFactory loggerFactory = default!;
     [AutoInject] private IStorageService storageService = default!;
@@ -64,7 +66,7 @@ public partial class OfflineDb : IAsyncDisposable
 
             await CloseAccount();
 
-            account = await OfflineAccount.Open(userId, GetScope(userId), httpClient, jsRuntime, loggerFactory, GetSignedInUserId);
+            account = await OfflineAccount.Open(userId, GetScope(userId), CreateHttpClient(userId), jsRuntime, loggerFactory, GetSignedInUserId);
 
             account.PendingChanged += SavePending;
             authManager.AuthenticationStateChanged += AuthenticationStateChanged;
@@ -141,11 +143,14 @@ public partial class OfflineDb : IAsyncDisposable
             }
             else
             {
-                var closedAccount = await OfflineAccount.Open(userId, GetScope(userId), httpClient, jsRuntime, loggerFactory, () => Task.FromResult(userId));
+                var closedAccount = await OfflineAccount.Open(userId, GetScope(userId), CreateHttpClient(userId), jsRuntime, loggerFactory, () => Task.FromResult(userId));
                 await closedAccount.Delete();
             }
 
             await storageService.RemoveItem(PendingKey(userId));
+            //#if (multitenant == true)
+            await storageService.RemoveItem(OfflineSyncHttpHandler.TenantKey(userId));
+            //#endif
         }
         finally
         {
@@ -211,6 +216,17 @@ public partial class OfflineDb : IAsyncDisposable
 
     private BsyncAccountScope GetScope(Guid userId) => new("Boilerplate", httpClient.BaseAddress!.ToString(), userId.ToString());
 
+    private HttpClient CreateHttpClient(Guid userId)
+    {
+        var handler = new OfflineSyncHttpHandler(userId, httpClient, tokenProvider
+            //#if (multitenant == true)
+            , storageService
+            //#endif
+            );
+
+        return new(handler) { BaseAddress = httpClient.BaseAddress };
+    }
+
     private static string PendingKey(Guid userId) => $"offline_changes_{userId}";
 
     private async Task<Guid> GetSignedInUserId()
@@ -246,7 +262,12 @@ public partial class OfflineDb : IAsyncDisposable
             var user = (await task).User;
 
             if (user.IsAuthenticated() && user.GetUserId() == account?.UserId)
+            {
+                //#if (multitenant == true)
+                account.RequestSync(); // It may have waited for this tenant (See OfflineSyncHttpHandler).
+                //#endif
                 return;
+            }
 
             await gate.WaitAsync();
 

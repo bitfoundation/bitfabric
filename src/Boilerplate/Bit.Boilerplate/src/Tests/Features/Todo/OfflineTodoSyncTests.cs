@@ -1,6 +1,7 @@
 //+:cnd:noEmit
 using Bit.Bsync;
 using Boilerplate.Shared.Features.Todo;
+using Boilerplate.Shared.Features.OfflineSync;
 //#if (multitenant == true)
 using Boilerplate.Server.Api.Features.Tenants;
 //#endif
@@ -92,6 +93,39 @@ public partial class OfflineTodoSyncTests : AppPageTest
         await WaitForTodoItemOnServer(server, title, photosCount: 1);
     }
 
+    [TestMethod]
+    public async Task WhatAUserLeavesUnsent_Should_WaitForThemWhileAnotherUsesTheDevice()
+    {
+        var title = $"Unsent {Guid.NewGuid():N}";
+        const string syncRequests = $"**/{OfflineSyncRoutes.Prefix}/**";
+
+        await using var server = new AppTestServer(Context);
+
+        await Start(server, BlazorWebAppMode.BlazorWebAssembly);
+        var owner = await CreateUser(server);
+        await owner.SignIn(Page, server);
+        await OpenOfflineTodoPage(server);
+        await Context.RouteAsync(syncRequests, route => route.AbortAsync());
+        await AddTodoItem(title);
+        await SignOut(hasUnsentChanges: true);
+        await Context.UnrouteAsync(syncRequests);
+
+        await globalAdmin.SignIn(Page, server);
+        await OpenOfflineTodoPage(server);
+        await Expect(Page.GetByText(AppStrings.OfflineTodoSynced)).ToBeVisibleAsync();
+        await SearchTodoItems(title);
+        await Expect(Page.GetByText(string.Format(AppStrings.NothingMatchesSearch, title))).ToBeVisibleAsync();
+        await SignOut(hasUnsentChanges: false);
+        Assert.IsNull(await FindTodoItemOnServer(server, title));
+
+        await owner.SignIn(Page, server);
+        await OpenOfflineTodoPage(server);
+        await WaitForTodoItemOnServer(server, title, photosCount: 0);
+
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        Assert.IsTrue(await scope.ServiceProvider.GetRequiredService<AppDbContext>().TodoItems.IgnoreQueryFilters().AnyAsync(item => item.Title == title && item.UserId == owner.Id, TestContext.CancellationToken));
+    }
+
     /// <summary>From a page loaded anew, where the app hasn't downloaded what reads the data.</summary>
     [TestMethod]
     public async Task ClearingTheAppsFiles_Should_DeleteWhatTheDeviceKeeps()
@@ -107,43 +141,46 @@ public partial class OfflineTodoSyncTests : AppPageTest
         await Page.EvaluateAsync("App.showDevTools()");
         await Page.GetByRole(AriaRole.Button, new() { Name = "Clear app files" }).ClickAsync();
 
-        // The page may load more than once meanwhile, which this wait goes on through.
-        await Page.WaitForFunctionAsync($"text => ({IsOnTheDeviceScript})(text).then(isOnTheDevice => !isOnTheDevice, () => false)", title, new() { PollingInterval = 500 });
+        await WaitUntilGoneFromTheDevice(title);
     }
 
     /// <inheritdoc cref="ClearingTheAppsFiles_Should_DeleteWhatTheDeviceKeeps"/>
     [TestMethod]
-    public async Task DeletingTheAccount_Should_DeleteWhatTheDeviceKeeps()
+    [DataRow(true)]
+    [DataRow(false)]
+    public async Task DeletingTheAccount_Should_DeleteWhatTheDeviceKeeps(bool isOpenInAnotherTab)
     {
         var title = $"Deleted {Guid.NewGuid():N}";
 
         await using var server = new AppTestServer(Context);
 
         await Start(server, BlazorWebAppMode.BlazorWebAssembly);
-        var user = await TestUser.Create(server, TestContext.CancellationToken);
-        //#if (multitenant == true)
-        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
-        {
-            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            await dbContext.TenantMemberships.AddAsync(new() { TenantId = TenantConfiguration.FallbackTenantId, UserId = user.Id, AcceptedOn = DateTimeOffset.UtcNow }, TestContext.CancellationToken);
-            await dbContext.SaveChangesAsync(TestContext.CancellationToken);
-        }
-        //#endif
+        var user = await CreateUser(server);
         await user.SignIn(Page, server);
         await KeepOnTheDevice(server, title);
 
-        // SignalR may sign the user out as soon as the server has deleted the account.
-        await Page.RouteAsync("**/User/Delete*", async route =>
+        if (isOpenInAnotherTab)
         {
-            var response = await route.FetchAsync();
-            await Page.EvaluateAsync("""
-                () => ['access_token', 'refresh_token'].forEach(key => {
-                    localStorage.removeItem(key);
-                    sessionStorage.removeItem(key);
-                })
-                """);
-            await route.FulfillAsync(new() { Response = response });
-        });
+            // Nobody can delete the data before that tab closes it.
+            var otherTab = await Context.NewPageAsync();
+            await otherTab.GotoAsync(new Uri(server.WebAppAddress, PageUrls.OfflineTodo).ToString());
+            await Expect(otherTab.GetByText(title)).ToBeVisibleAsync();
+        }
+        else
+        {
+            // SignalR may sign the user out as soon as the server has deleted the account.
+            await Page.RouteAsync("**/User/Delete*", async route =>
+            {
+                var response = await route.FetchAsync();
+                await Page.EvaluateAsync("""
+                    () => ['access_token', 'refresh_token'].forEach(key => {
+                        localStorage.removeItem(key);
+                        sessionStorage.removeItem(key);
+                    })
+                    """);
+                await route.FulfillAsync(new() { Response = response });
+            });
+        }
 
         await Page.GetByText(AppStrings.Delete, new() { Exact = true }).ClickAsync();
         await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.DeleteAccount }).ClickAsync();
@@ -152,7 +189,7 @@ public partial class OfflineTodoSyncTests : AppPageTest
         await BitOtpInputUtils.FillOtpInputs(Page.Locator(".elevated-access"), stepUpCode.Token!);
         await Expect(Page).ToHaveTitleAsync(AppStrings.NotAuthorizedPageTitle);
 
-        Assert.IsFalse(await IsOnTheDevice(title), "The item is still on the device.");
+        await WaitUntilGoneFromTheDevice(title);
     }
 
     private async Task KeepOnTheDevice(AppTestServer server, string title)
@@ -181,7 +218,47 @@ public partial class OfflineTodoSyncTests : AppPageTest
         }
         """;
 
+    private async Task WaitUntilGoneFromTheDevice(string text)
+    {
+        var deadline = DateTimeOffset.UtcNow + TimeSpan.FromSeconds(30);
+
+        while (await IsStillThere())
+        {
+            if (DateTimeOffset.UtcNow >= deadline)
+                Assert.Fail($"'{text}' stayed on the device.");
+
+            await Task.Delay(TimeSpan.FromMilliseconds(500), TestContext.CancellationToken);
+        }
+
+        async Task<bool> IsStillThere()
+        {
+            try
+            {
+                return await IsOnTheDevice(text);
+            }
+            catch (PlaywrightException)
+            {
+                return true; // The page is loading again, or a file went while it was read.
+            }
+        }
+    }
+
     private Task<bool> IsOnTheDevice(string text) => Page.EvaluateAsync<bool>(IsOnTheDeviceScript, text);
+
+    private async Task<TestUser> CreateUser(AppTestServer server)
+    {
+        var user = await TestUser.Create(server, TestContext.CancellationToken);
+        //#if (multitenant == true)
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            await dbContext.TenantMemberships.AddAsync(new() { TenantId = TenantConfiguration.FallbackTenantId, UserId = user.Id, AcceptedOn = DateTimeOffset.UtcNow }, TestContext.CancellationToken);
+            await dbContext.SaveChangesAsync(TestContext.CancellationToken);
+        }
+        //#endif
+
+        return user;
+    }
 
     private async Task Start(AppTestServer server, BlazorWebAppMode blazorMode)
     {
@@ -201,6 +278,15 @@ public partial class OfflineTodoSyncTests : AppPageTest
         await Page.WaitForBlazorInteractive();
 
         await Expect(Page.Locator(".todo-list")).ToBeVisibleAsync();
+    }
+
+    private async Task SignOut(bool hasUnsentChanges)
+    {
+        await AppMenuUtils.ClickItem(Page, AppStrings.SignOut);
+        await Expect(Page.GetByText(AppStrings.SignOutPrompt)).ToBeVisibleAsync();
+        await Expect(Page.GetByText(AppStrings.SignOutKeepsUnsentChanges)).ToBeVisibleAsync(new() { Visible = hasUnsentChanges });
+        await Page.GetByRole(AriaRole.Alertdialog, new() { Name = AppStrings.SignOut }).GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true }).ClickAsync();
+        await Expect(Page.GetByText(AppStrings.SignOutPrompt)).ToBeHiddenAsync();
     }
 
     /// <summary>The list renders only the items that fit on the screen, and earlier runs left theirs in it.</summary>

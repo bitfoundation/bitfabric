@@ -183,6 +183,54 @@ public class OfflineTodoDevicesTests
         Assert.AreSequenceEqual(new[] { "Buy milk" }, titles);
     }
 
+    //#if (multitenant == true)
+    /// <summary>Unlike one who loses the feature, a user who switches to a tenant that never gave it to them keeps everything.</summary>
+    [TestMethod]
+    public async Task WhatWaitsInATenantWithoutTheFeature_Should_SyncBackInOneThatHasIt()
+    {
+        await using var server = new AppTestServer();
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var (_, userId) = await CreateUser(client);
+        var device = await Open(client);
+
+        var syncedId = (await device.TodoItems.SaveAsync(new() { Title = "Buy milk" }, TestContext.CancellationToken)).Id;
+        await Sync(device);
+
+        Assert.IsTrue(await client.AuthManager.SwitchTenant(await JoinTenantWithoutTheFeature(server, userId), TestContext.CancellationToken));
+
+        // Saved after the switch, or a sync already on its way in the first tenant may take it along.
+        var waitingId = (await device.TodoItems.SaveAsync(new() { Title = "Buy bread" }, TestContext.CancellationToken)).Id;
+        await device.TodoItems.SyncAsync(BsyncGoal.Complete, budget: TimeSpan.FromSeconds(5), cancellationToken: TestContext.CancellationToken);
+
+        var waiting = await device.TodoItems.GetItemStatusAsync(waitingId, TestContext.CancellationToken);
+        Assert.IsNotNull(waiting);
+        Assert.AreEqual(BsyncItemState.Pending, waiting.State);
+        Assert.IsNotNull(await device.TodoItems.GetAsync(syncedId, TestContext.CancellationToken), "The device dropped an item in a tenant without the feature.");
+
+        Assert.IsTrue(await client.AuthManager.SwitchTenant(TenantConfiguration.FallbackTenantId, TestContext.CancellationToken));
+        await Sync(device);
+
+        Assert.AreEqual(BsyncItemState.Synced, (await device.TodoItems.GetItemStatusAsync(waitingId, TestContext.CancellationToken))!.State);
+        Assert.IsNotNull(await device.TodoItems.GetAsync(syncedId, TestContext.CancellationToken));
+    }
+
+    /// <summary>A member of the tenant, but not of its members user group, which gives the feature.</summary>
+    private async Task<Guid> JoinTenantWithoutTheFeature(AppTestServer server, Guid userId)
+    {
+        var tenantId = Guid.NewGuid();
+
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        await dbContext.Tenants.AddAsync(new() { Id = tenantId, Name = $"t{tenantId:N}", Title = "Without to-dos", IsActive = true }, TestContext.CancellationToken);
+        await dbContext.TenantMemberships.AddAsync(new() { TenantId = tenantId, UserId = userId, AcceptedOn = DateTimeOffset.UtcNow }, TestContext.CancellationToken);
+        await dbContext.SaveChangesAsync(TestContext.CancellationToken);
+
+        return tenantId;
+    }
+    //#endif
+
     [TestMethod]
     public async Task AUserWhoseSpaceIsFull_Should_UploadNoMore()
     {

@@ -390,6 +390,11 @@
   <data name="SignOutPrompt" xml:space="preserve">
     <value>Er du sikker på, at du vil logge ud?</value>
   </data>
+  <!--#if (offlineDb == true)-->
+  <data name="SignOutKeepsUnsentChanges" xml:space="preserve">
+    <value>Nogle af dine ændringer er ikke sendt endnu. De bliver på denne enhed, til du logger ind her igen.</value>
+  </data>
+  <!--#endif-->
   <data name="SignUp" xml:space="preserve">
     <value>Opret konto</value>
   </data>

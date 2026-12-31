@@ -31,18 +31,11 @@ public partial class DeleteAccountTab
 
                 await userController.Delete(CurrentCancellationToken);
 
-                //#if (offlineDb == true)
-                try
-                {
-                    await offlineDb.DeleteAccount(userId);
-                }
-                catch (Exception exp)
-                {
-                    ExceptionHandler.Handle(exp, ExceptionDisplayKind.None); // The account is gone already, so the user has to be signed out.
-                }
-                //#endif
-
                 await AuthManager.SignOut(CurrentCancellationToken);
+
+                //#if (offlineDb == true)
+                await offlineDb.DeleteAccount(userId); // Signing out closes the data in the user's other tabs, and it can't be deleted while one has it open.
+                //#endif
             }
         }
         catch (KnownException e)

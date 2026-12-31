@@ -1,3 +1,4 @@
+using System.Reflection;
 using Bit.Bsync;
 using Bit.BlazeDb;
 using Boilerplate.Shared.Features.Todo;
@@ -20,14 +21,18 @@ namespace Boilerplate.Client.Core.Infrastructure.Services.OfflineSync;
 /// </summary>
 public sealed class OfflineAccount : IAsyncDisposable
 {
-    public static readonly string RootDirectory = AppPlatform.IsBlazorHybrid
-        ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.Create), "Boilerplate.OfflineData")
-        : Path.Combine(Path.GetTempPath(), "Boilerplate.OfflineData");
+    /// <summary>
+    /// On Windows and Linux every app keeps its files in one folder, so each environment's executable has a name of its own
+    /// there. Android's backup rules name the other one (See data_extraction_rules.xml).
+    /// </summary>
+    public static readonly string RootDirectory = Path.Combine(
+        AppPlatform.IsBlazorHybrid ? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.Create) : Path.GetTempPath(),
+        $"{(AppPlatform.IsWindows || AppPlatform.IsLinux ? Assembly.GetEntryAssembly()!.GetName().Name : "Boilerplate")}.OfflineData");
 
     private readonly string directory;
     private readonly IJSRuntime jsRuntime;
     private readonly BsyncAccountScope scope;
-    private readonly BsyncCoordinator coordinator = new();
+    private readonly BsyncCoordinator coordinator = new(new() { SharedBackoff = TimeSpan.Zero }); // A sync that is asked for right after a failed one runs at once.
     private readonly List<IAsyncDisposable> disposables = [];
     private readonly List<Func<Task>> collectionOpeners = [];
 
@@ -59,10 +64,8 @@ public sealed class OfflineAccount : IAsyncDisposable
 
         try
         {
-            var bsyncHttpClient = new HttpClient(new OfflineSyncHttpHandler(httpClient)) { BaseAddress = httpClient.BaseAddress };
-
-            await account.OpenFiles(bsyncHttpClient);
-            await account.OpenCollections(bsyncHttpClient, loggerFactory, getSignedInUserId);
+            await account.OpenFiles(httpClient);
+            await account.OpenCollections(httpClient, loggerFactory, getSignedInUserId);
         }
         catch
         {
