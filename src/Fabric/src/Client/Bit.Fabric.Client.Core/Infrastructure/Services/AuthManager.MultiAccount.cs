@@ -1,4 +1,6 @@
 
+using Bit.Fabric.Client.Core.Infrastructure.Services.DiagnosticLog;
+
 namespace Bit.Fabric.Client.Core.Infrastructure.Services;
 
 public partial class AuthManager
@@ -146,6 +148,12 @@ public partial class AuthManager
             notifiedUserId = userId;
 
             var isSwitch = previousUserId is not null && previousUserId != userId;
+
+            if (isSwitch)
+            {
+                DiagnosticLogger.ClearStore();
+            }
+
             notifiedTenantId = state.User.GetTenantId();
             // A tenant switch keeps the user id, so the check above misses it, yet every page loaded before it shows
             // the previous tenant's data while its next requests already go out with the new tenant's token.

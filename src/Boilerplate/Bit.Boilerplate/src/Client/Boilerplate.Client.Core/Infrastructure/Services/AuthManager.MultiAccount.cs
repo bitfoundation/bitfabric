@@ -1,5 +1,7 @@
 //+:cnd:noEmit
 
+using Boilerplate.Client.Core.Infrastructure.Services.DiagnosticLog;
+
 namespace Boilerplate.Client.Core.Infrastructure.Services;
 
 public partial class AuthManager
@@ -155,6 +157,12 @@ public partial class AuthManager
             notifiedUserId = userId;
 
             var isSwitch = previousUserId is not null && previousUserId != userId;
+
+            if (isSwitch)
+            {
+                DiagnosticLogger.ClearStore();
+            }
+
             //#if (multitenant == true)
             notifiedTenantId = state.User.GetTenantId();
             // A tenant switch keeps the user id, so the check above misses it, yet every page loaded before it shows
