@@ -8,6 +8,7 @@ The app runs in the browser and as native apps on Android, iOS, macOS and Window
 
 - **The web app is a PWA.** The browser offers to install it as an app of its own (`manifest.json`). bit Bswup keeps the app's files on the device, so it starts at once and loads the rest as it needs it. A new version downloads in the background, with a small progress ring, and is applied without interrupting the user: at the app's next start, or when they come back after more than two minutes away with nothing typed on the page.
 - **Online or offline.** The user's picture in the header shows whether the app reaches its server, as its own requests find out; back online, what couldn't load, such as the user's profile, loads without a reload.
+  - Acceptance: an app that opens without a connection shows no message about it.
 - **Networks that let no WebSocket through.** A page on Blazor Server turns interactive there too, over SignalR's long polling.
 <!--#if (signalR == true)-->
 - **The app's own SignalR connection falls back to long polling as well**, on the web and in the native apps, so messages from the server and the AI chat reach the user on such a network. When its first try fails, it is started again once the app is back online.
