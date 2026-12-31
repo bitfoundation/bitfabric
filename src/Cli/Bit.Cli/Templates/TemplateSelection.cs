@@ -55,6 +55,9 @@ public sealed class TemplateSelection(TemplateManifest manifest)
         if (parameter is null)
             return $"bit Boilerplate has no '{name}' option.";
 
+        if (value.Length == 0 && parameter.Type is not TemplateParameterType.Bool)
+            return $"--{parameter.Name} needs a value{(parameter.Choices.Count == 0 ? "" : $": {string.Join(", ", parameter.Choices.Select(c => c.Value))}")}.";
+
         var normalized = parameter.Normalize(value);
 
         if (normalized is null)

@@ -98,6 +98,11 @@ public static class SetupCommand
                 return cli.UsageError(error is null ? "properties-invalid" : "platforms-invalid", usageError);
             }
 
+            if (ToolCatalog.UnknownIn(SharedOptions.SplitList(parseResult.GetValue(shared.Tools))) is { } unknownTool)
+            {
+                return cli.UsageError("tool-unknown", unknownTool);
+            }
+
             var (parts, partsError) = repository is null ? projectOptions.Read(parseResult, cli, directory) : (ProjectParts.None, null);
 
             if (partsError is not null)
@@ -188,7 +193,7 @@ public static class SetupCommand
                 NewWorkflow.WriteHardwareWarnings(cli, await hardware, needs);
             }
 
-            var ide = parseResult.GetValue(noOpen) ? IdeLocator.None : parseResult.GetValue(ideOption) ?? DefaultIde(cli, tools);
+            var ide = parseResult.GetValue(noOpen) ? IdeLocator.None : parseResult.GetValue(ideOption) ?? NewWorkflow.DefaultIde(cli, tools);
 
             cli.Telemetry.SetTag(Telemetry.TelemetryFields.Platforms, string.Join(',', platforms.Order().Select(Platforms.Name)));
             cli.Telemetry.SetTag(Telemetry.TelemetryFields.Ide, ide);
@@ -325,16 +330,5 @@ public static class SetupCommand
         return origin.Succeeded && repository.IsSameAs(origin.Output.Trim());
 
         Task<ProcessResult> Git(string[] arguments) => cli.Runner.RunAsync(new ProcessSpec { FileName = "git", Arguments = arguments, WorkingDirectory = directory, Timeout = TimeSpan.FromSeconds(30) }, cancellationToken);
-    }
-
-    /// <summary>VS Code when it's installed, but none in CI or in a dev container or Codespace, which opens the folder itself.</summary>
-    private static string DefaultIde(CliServices cli, IReadOnlyList<ToolCheck> tools)
-    {
-        if (cli.Environment.IsCI || cli.Environment.GetVariable("DEVCONTAINER") is "true" || cli.Environment.GetVariable("CODESPACES") is "true")
-            return IdeLocator.None;
-
-        return IdeLocator.FindVsCode(cli.Environment, cli.Runner) is not null || tools.Any(t => t.Tool.Id is "vscode")
-            ? IdeLocator.VsCode
-            : IdeLocator.None;
     }
 }

@@ -25,7 +25,7 @@ public static class ProjectName
             return "Enter a name, e.g. Contoso.Shop.";
 
         if (name.Length > MaxLength)
-            return $"Keep it under {MaxLength} characters; it ends up in every path and namespace of the project.";
+            return $"Keep it to {MaxLength} characters; it ends up in every path and namespace of the project.";
 
         var segments = name.Split('.');
 

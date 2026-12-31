@@ -27,7 +27,15 @@ public sealed partial class NewWorkflow(CliServices cli)
 
         WriteHeader(cli);
 
-        var manifest = (request.TemplatePackage is not null ? TemplateSource.ReadManifest(Path.GetFullPath(request.TemplatePackage, cli.Environment.CurrentDirectory)) : null) ?? TemplateManifest.Embedded;
+        var package = request.TemplatePackage is null ? null : Path.GetFullPath(request.TemplatePackage, cli.Environment.CurrentDirectory);
+
+        if (package is not null && Path.Exists(package) is false)
+            return cli.UsageError("template-package-missing", $"There's no template package or folder at {package}.");
+
+        if (request.TemplateVersion is { } version && TemplateSource.IsVersion(version) is false)
+            return cli.UsageError("not-a-version", $"'{version}' isn't a bit Boilerplate version, such as {BuildInfo.Version}.");
+
+        var manifest = (package is null ? null : TemplateSource.ReadManifest(package)) ?? TemplateManifest.Embedded;
         var selection = new TemplateSelection(manifest);
 
         foreach (var (option, value) in request.TemplateValues)
@@ -44,8 +52,11 @@ public sealed partial class NewWorkflow(CliServices cli)
         if (name is null)
             return cli.UsageError("name-missing", $"Pass the project name: bit new <name>. {CreateProjectPage} builds the whole command.");
 
-        var typeNames = request.TemplatePackage is null ? TypeNames.Template : TypeNames.FromPackage(Path.GetFullPath(request.TemplatePackage, cli.Environment.CurrentDirectory));
-        var namespaceNames = request.TemplatePackage is null ? NamespaceNames.Template : NamespaceNames.FromPackage(Path.GetFullPath(request.TemplatePackage, cli.Environment.CurrentDirectory));
+        var typeNames = package is null ? TypeNames.Template : TypeNames.FromPackage(package);
+        var namespaceNames = package is null ? NamespaceNames.Template : NamespaceNames.FromPackage(package);
+
+        if (ExtraWords(request.ExtraTemplateArguments) is { Count: > 0 } words)
+            return cli.UsageError("name-invalid", $"bit new takes one name, without spaces, and doesn't know what to do with '{string.Join(' ', words)}'. Try: bit new {ProjectName.Suggest($"{name} {string.Join(' ', words)}", typeNames, namespaceNames)}");
 
         if (ProjectName.Validate(name, typeNames, namespaceNames) is { } nameError)
             return cli.UsageError("name-invalid", $"{nameError} Try: bit new {ProjectName.Suggest(name, typeNames, namespaceNames)}");
@@ -63,6 +74,9 @@ public sealed partial class NewWorkflow(CliServices cli)
         if (request.GitHubRepo && request.NoGit)
             return cli.UsageError("github-repo-no-git", "--github-repo pushes the project's git repository, so it can't go with --no-git.");
 
+        if (request.Output?.StartsWith('-') is true)
+            return cli.UsageError("output-missing", $"--output needs a folder, not '{request.Output}'.");
+
         var (directory, relocated) = ProjectLocation.Choose(cli.Environment, Path.GetFullPath(request.Output ?? name, cli.Environment.CurrentDirectory), name);
 
         if (relocated is not null)
@@ -71,8 +85,18 @@ public sealed partial class NewWorkflow(CliServices cli)
             cli.Log.Write($"Project folder: {relocated}, using {directory}");
         }
 
-        if (Directory.Exists(directory) && Directory.EnumerateFileSystemEntries(directory).Any())
-            return cli.UsageError("folder-not-empty", $"{directory} already exists and isn't empty. Pick another name, or a folder with -o.");
+        if (ProjectLocation.IsInOneDrive(cli.Environment, directory))
+        {
+            cli.Console.Warn($"{directory} is in OneDrive, which uploads every file a build writes. The project builds faster in a folder outside it.");
+        }
+
+        if (File.Exists(directory))
+            return cli.UsageError("folder-not-empty", $"{directory} is a file. Pick another name, or a folder with -o.");
+
+        if (Directory.Exists(directory) && Directory.EnumerateFileSystemEntries(directory).Any(entry => Path.GetFileName(entry) is not (".git" or ".DS_Store" or "desktop.ini")))
+            return cli.UsageError("folder-not-empty", ProjectContext.FindProjectName(directory) is { } existing
+                ? $"{directory} already has the project {existing}. bit setup in that folder gets it ready; for a new one, pick another name, or a folder with -o."
+                : $"{directory} already exists and isn't empty. Pick another name, or a folder with -o.");
 
         var (platforms, platformError) = SharedOptions.ParsePlatforms(request.Platforms, cli.Environment.Os);
 
@@ -85,8 +109,11 @@ public sealed partial class NewWorkflow(CliServices cli)
         if (request.PropertyError is not null)
             return cli.UsageError("properties-invalid", request.PropertyError);
 
+        if (ToolCatalog.UnknownIn(request.Tools) is { } unknownTool)
+            return cli.UsageError("tool-unknown", unknownTool);
+
         var ide = request.NoOpen ? IdeLocator.None : request.Ide;
-        var requirements = (request.TemplatePackage is null ? TemplateRequirements.Embedded : TemplateRequirements.FromPackage(Path.GetFullPath(request.TemplatePackage, cli.Environment.CurrentDirectory))).For(selection);
+        var requirements = (package is null ? TemplateRequirements.Embedded : TemplateRequirements.FromPackage(package)).For(selection);
         var needs = new ToolNeeds { Aspire = selection.Aspire, Containers = selection.AspireContainers(), ContainersRequired = selection.NeedsContainers, GitHubRepo = request.GitHubRepo, Platforms = platforms, Ide = ide, Sdk = requirements.Sdk, NodeMajor = requirements.NodeMajor, AspireVersion = requirements.Aspire };
         var hardware = request.NoSetup ? null : ProbeHardwareAsync(cli, directory, cancellationToken);
         var selectedTools = request.NoTools ? [] : await ChooseToolsAsync(cli, needs, request.Tools, request.ToolsGiven, interactive, hardware, cancellationToken);
@@ -96,7 +123,7 @@ public sealed partial class NewWorkflow(CliServices cli)
             WriteHardwareWarnings(cli, await hardware, needs);
         }
 
-        ide ??= DefaultIde(selectedTools);
+        ide ??= DefaultIde(cli, selectedTools);
 
         var context = new ProjectContext { Name = name, Directory = directory, Platforms = platforms, Template = selection, BuildProperties = request.Properties };
         var administrator = await AdministratorNeeds.FindAsync(cli, selectedTools, needs, request.NoSetup is false && request.NoWorkloads is false, cancellationToken);
@@ -117,7 +144,10 @@ public sealed partial class NewWorkflow(CliServices cli)
         }
 
         if (interactive && cli.Prompter.Confirm("Create it?", true) is false)
+        {
+            cli.Console.Dim("Nothing was created.");
             return CliApp.ExitOk;
+        }
 
         cli.Console.Out.WriteLine();
         ShowAgentIdeas(cli);
@@ -232,7 +262,12 @@ public sealed partial class NewWorkflow(CliServices cli)
     {
         foreach (var token in request.ExtraTemplateArguments.Where(t => t.StartsWith('-')))
         {
-            if (manifest.Takes(token.TrimStart('-').Split('=', ':')[0]))
+            var name = token.TrimStart('-').Split('=', ':')[0];
+
+            if (manifest.Find(name) is { } known && known.Name != name)
+                return $"bit new has no {token} option. Write it --{known.Name}.";
+
+            if (manifest.Takes(name))
                 continue;
 
             var index = request.Arguments.ToList().IndexOf(token);
@@ -244,6 +279,10 @@ public sealed partial class NewWorkflow(CliServices cli)
 
         return null;
     }
+
+    /// <summary>The words that belong to no option: neither one itself nor the value after one bit hands to dotnet new, such as --helpUrl's.</summary>
+    private static List<string> ExtraWords(IReadOnlyList<string> arguments) =>
+        [.. arguments.Where((word, i) => word.StartsWith('-') is false && (i == 0 || arguments[i - 1].StartsWith('-') is false))];
 
     public static void ShowAgentIdeas(CliServices cli)
     {
@@ -426,11 +465,6 @@ public sealed partial class NewWorkflow(CliServices cli)
             if (requested.Any(r => r.Equals("none", StringComparison.OrdinalIgnoreCase)))
                 return [];
 
-            foreach (var unknown in requested.Where(r => ToolCatalog.Find(r) is null))
-            {
-                cli.Console.Warn($"There's no tool called '{unknown}'. Known tools: {string.Join(", ", ToolCatalog.All.Select(t => t.Id))}.");
-            }
-
             return [.. missing.Where(c => requested.Contains(c.Tool.Id, StringComparer.OrdinalIgnoreCase))];
         }
 
@@ -489,12 +523,13 @@ public sealed partial class NewWorkflow(CliServices cli)
         return [Platform.Web, .. chosen];
     }
 
-    private string DefaultIde(IReadOnlyList<ToolCheck> selectedTools)
+    /// <summary>VS Code when it's installed, but none in CI or in a dev container or Codespace, which opens the folder itself.</summary>
+    public static string DefaultIde(CliServices cli, IReadOnlyList<ToolCheck> tools)
     {
-        if (cli.Environment.IsCI)
+        if (cli.Environment.IsCI || cli.Environment.IsDevContainer)
             return IdeLocator.None;
 
-        return IdeLocator.FindVsCode(cli.Environment, cli.Runner) is not null || selectedTools.Any(t => t.Tool.Id is "vscode")
+        return IdeLocator.FindVsCode(cli.Environment, cli.Runner) is not null || tools.Any(t => t.Tool.Id is "vscode")
             ? IdeLocator.VsCode
             : IdeLocator.None;
     }
@@ -595,15 +630,21 @@ public sealed partial class NewWorkflow(CliServices cli)
         if (request.NoMigration is false && request.NoRestore is false && selection.Database is not "Other") stepsList.Add("initial migration");
         if (request.NoFormat is false) stepsList.Add("dotnet format");
         if (request.GitHubRepo) stepsList.Add("private GitHub repository");
-        if (request.NoTrust is false) stepsList.Add("trust for VS Code and AI tools");
+        if (request.NoGit is false) stepsList.Add("git hooks");
         if (ide is IdeLocator.VsCode) stepsList.Add("VS Code extensions");
+        if (request.NoTrust is false) stepsList.Add("trust for VS Code and AI tools");
         if (ide is not IdeLocator.None) stepsList.Add($"open in {IdeLocator.Title(ide)}");
         if (runMode is ProjectRunMode.Once) stepsList.Add("one Aspire start to get its containers ready");
-        if (context.BuildsSolution && request.NoWorkloads is false) stepsList.Add(Platforms.NativeBuildSupport(context.Platforms));
+        if (context.BuildsSolution && request.NoWorkloads is false) stepsList.Add($"{Platforms.NativeBuildSupport(context.Platforms)}, and the Android SDK, whose license terms bit accepts for you");
         if (context.BuildsSolution && cli.Environment.IsMacOS) stepsList.Add("Xcode check");
         if (context.BuildsSolution && (request.NoRestore is false || request.NoBuild is false)) stepsList.Add(RestoreAndBuild("the native apps"));
         else if (context.Platforms.Contains(Platform.Linux) && (request.NoRestore is false || request.NoBuild is false)) stepsList.Add(RestoreAndBuild("the Linux app"));
         Row("Then", string.Join(", ", stepsList));
+
+        if (request.NoRestore is false && request.NoBuild is false)
+        {
+            Row("Takes", "ten minutes or more, and about 2 GB of downloads the first time");
+        }
 
         cli.Console.Out.WriteLine();
         cli.Console.Out.Write(new Panel(grid).Header("[bold]bit new[/]").Border(BoxBorder.Rounded).BorderStyle(new Style(Color.Grey)).Padding(1, 0, 1, 0));
@@ -614,6 +655,9 @@ public sealed partial class NewWorkflow(CliServices cli)
 
     public static void WriteAdministratorNote(CliServices cli, IReadOnlyList<ToolCheck> tools, IReadOnlyList<string> administrator)
     {
+        if (cli.HasTerminal is false)
+            return;
+
         IReadOnlyList<string> needing = administrator.Count > 0 || cli.Environment.IsElevated
             ? administrator
             : [.. tools.Where(t => t.Action?.Elevation is Elevation.Admin).Select(t => t.Tool.Name)];

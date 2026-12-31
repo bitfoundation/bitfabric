@@ -58,6 +58,97 @@ public class NewWorkflowTests
     }
 
     [TestMethod]
+    [DataRow("Contoso Shop", "Try: bit new ContosoShop")]
+    [DataRow("Contoso --github-repo maybe", "'maybe'")]
+    [DataRow("Contoso --offlinedb yes", "Write it --offlineDb.")]
+    [DataRow("Contoso --database", "--database needs a value: SqlServer")]
+    [DataRow("Contoso --apiServerUrl", "--apiServerUrl needs a value.")]
+    [DataRow("Contoso --ide idea", "'idea'")]
+    [DataRow("Contoso --output", "--output needs a folder")]
+    [DataRow("Contoso --template-version 9", "'9' isn't a bit Boilerplate version")]
+    [DataRow("Contoso --tools nodejs", "There's no tool called 'nodejs'")]
+    public async Task ACommandLineThatCantWork_Should_BeRefusedBeforeAnythingRuns(string arguments, string reason)
+    {
+        using var host = new TestHost(HostOs.Linux);
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync(["new", .. arguments.Split(' '), "--yes"]), host.Output);
+        StringAssert.Contains(host.FlatOutput, reason);
+        Assert.IsEmpty(host.Runner.Calls, Calls(host));
+    }
+
+    [TestMethod]
+    public async Task ATemplatePackageThatIsntThere_Should_BeRefusedBeforeAnythingRuns()
+    {
+        using var host = new TestHost(HostOs.Linux);
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("new", "Contoso", "--template-package", "missing.nupkg", "--yes"), host.Output);
+        StringAssert.Contains(host.FlatOutput, "There's no template package or folder at");
+        Assert.IsEmpty(host.Runner.Calls, Calls(host));
+    }
+
+    [TestMethod]
+    public async Task APlaceThatIsTaken_Should_SayWhatIsThere()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        File.WriteAllText(Path.Combine(host.WorkingDirectory, "Notes"), "");
+        WriteProject(Path.Combine(host.WorkingDirectory, "Contoso"), "Contoso");
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("new", "Notes", "--yes"), host.Output);
+        StringAssert.Contains(host.FlatOutput, "is a file");
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("new", "Contoso", "--yes"), host.Output);
+        StringAssert.Contains(host.FlatOutput, "already has the project Contoso. bit setup in that folder");
+        Assert.IsEmpty(host.Runner.Calls, Calls(host));
+    }
+
+    [TestMethod]
+    public async Task TheEmptyCloneOfANewRepository_Should_BecomeTheProjectsFolder()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        GeneratesProjects(host);
+        var clone = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Contoso")).FullName;
+        Directory.CreateDirectory(Path.Combine(clone, ".git"));
+
+        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-package", FakeTemplatePackage(host), "--yes", "--no-setup", "--no-git", "--no-trust"), host.Output);
+        Assert.IsTrue(File.Exists(Path.Combine(clone, "Contoso.slnx")), host.Output);
+    }
+
+    [TestMethod]
+    public async Task AFolderInOneDrive_Should_GiveOneWarning()
+    {
+        using var outside = new TestHost(HostOs.Linux);
+        await outside.RunAsync("new", "Contoso", "--dry-run", "--yes");
+        Assert.DoesNotContain("OneDrive", outside.FlatOutput);
+
+        using var host = new TestHost(HostOs.Linux, new Dictionary<string, string> { ["OneDrive"] = outside.Root });
+        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "-o", Path.Combine(outside.Root, "Contoso"), "--dry-run", "--yes"), host.Output);
+        StringAssert.Contains(host.FlatOutput, "is in OneDrive");
+    }
+
+    [TestMethod]
+    public async Task ThePlan_Should_NameTheTimeTheHooksAndAndroidsLicense()
+    {
+        using var host = new TestHost(HostOs.Linux);
+
+        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--platforms", "android", "--dry-run", "--yes"), host.Output);
+        StringAssert.Contains(host.FlatOutput, "ten minutes or more");
+        StringAssert.Contains(host.FlatOutput, "git hooks");
+        StringAssert.Contains(host.FlatOutput, "license terms");
+    }
+
+    [TestMethod]
+    [DataRow("false", true)]
+    [DataRow("true", false)]
+    public async Task NewInADevContainer_Should_LeaveOpeningTheFolderToIt(string devContainer, bool opens)
+    {
+        using var host = new TestHost(HostOs.Linux, new Dictionary<string, string> { ["DEVCONTAINER"] = devContainer });
+        host.Runner.Executables["code"] = typeof(TestHost).Assembly.Location;
+
+        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--dry-run", "--yes"), host.Output);
+        Assert.AreEqual(opens, host.FlatOutput.Contains("VS Code extensions", StringComparison.Ordinal), host.Output);
+    }
+
+    [TestMethod]
     public async Task YesNoOneAndZero_Should_SetBitNewsOwnYesNoOptions_AsTheTemplatesOptionsTakeThem()
     {
         CollectionAssert.AreEqual(new[] { "--cloudflare", "false" }, await TemplateArgumentsAsync("Contoso", "--github-repo", "no", "--cloudflare", "no"));

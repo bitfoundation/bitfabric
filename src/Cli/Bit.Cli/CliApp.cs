@@ -65,6 +65,9 @@ public static class CliApp
             && await services.SelfUpdate.HandOffToProjectBitAsync(folder, args, CancellationToken.None, CommandPath(parseResult.CommandResult, root).FirstOrDefault()) is { } exitCode)
             return exitCode;
 
+        if (parseResult.Errors is [var error, ..] && AsksAboutBit(parseResult, args) is false && parseResult.CommandResult.Command.Subcommands.Count == 0)
+            return services.UsageError("command-line", error.Message);
+
         if (LicensedFolder(root, parseResult, services, args) is { } licensed
             && await new Licensing.LicenseCheck(services).BeforeCommandAsync(licensed, CancellationToken.None) is false)
         {
