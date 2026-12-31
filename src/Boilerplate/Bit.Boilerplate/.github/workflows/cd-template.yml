@@ -857,6 +857,26 @@ jobs:
             echo "::warning::${LANDING_PAGE_ADDRESS%/}/v1/logs answered $status, so the landing page's browser telemetry doesn't reach the Aspire dashboard."
           fi
 
+#if (cloudflare == true && multitenant == true)
+      # Which business an anonymous answer is for can stand in X-Origin alone. Asked with the header and then without it,
+      # the second answer comes from Cloudflare only when its cache rule's Vary doesn't name x-origin.
+      - name: Check that Cloudflare keeps the businesses' answers apart
+        env:
+          SERVER_ADDRESS: ${{ vars.SERVER_ADDRESS }}
+#if (api == "Standalone")
+          API_ADDRESS: ${{ vars.SERVER_API_ADDRESS }}
+#else
+          API_ADDRESS: ${{ vars.SERVER_ADDRESS }}
+#endif
+        run: |
+          url="${API_ADDRESS%/}/api/v1/Tenant/GetProfile?check=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          curl --silent --output /dev/null --max-time 30 --header "X-Origin: ${SERVER_ADDRESS%/}" "$url" || true
+          headers="$(curl --silent --output /dev/null --dump-header - --max-time 30 "$url" || true)"
+          if [[ "${headers,,}" == *"cf-cache-status: hit"* ]]; then
+            echo "::warning::Cloudflare gives one business's answers to another's visitors: the Vary of the zone's cache rule doesn't name x-origin (See the cache rule in .github/agents/deploy.agent.md)."
+          fi
+
+#endif
       - name: Log out of GitHub Container Registry
         if: always()
         run: docker logout ghcr.io
