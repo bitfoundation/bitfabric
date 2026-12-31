@@ -62,7 +62,13 @@
                 //#else
                 // The appsettings default for this database points at the developer's own machine ((localdb) / localhost),
                 // which is not reachable from inside the container. Add the override this profile needs, for example
+                //#if (database == "PostgreSQL")
+                // "ConnectionStrings__postgresdb": "Host=host.docker.internal;...",
+                //#elif (database == "MySql")
+                // "ConnectionStrings__mysqldb": "Server=host.docker.internal;...",
+                //#else
                 // "ConnectionStrings__mssqldb": "Data Source=host.docker.internal;...",
+                //#endif
                 //#endif
                 "ASPNETCORE_HTTP_PORTS": "5030"
             },

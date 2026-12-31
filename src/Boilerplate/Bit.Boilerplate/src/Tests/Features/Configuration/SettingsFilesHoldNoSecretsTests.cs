@@ -15,7 +15,7 @@ public class SettingsFilesHoldNoSecretsTests
 {
     private static readonly Regex secretName = new("(Password|Secret|SecretKey|PrivateKey|ApiKey|Token)$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
-    private static readonly string[] connectionStringCredentials = ["Password=", "Pwd=", "SecretKey=", "AccountKey=", "SharedAccessKey="];
+    private static readonly string[] connectionStringCredentials = ["Password=", "Pwd=", "SecretKey=", "AccountKey=", "AccessKey="];
 
     [TestMethod, TestCategory("FastTest")]
     public void SettingsFilesHoldNoSecrets()
@@ -35,7 +35,7 @@ public class SettingsFilesHoldNoSecretsTests
         {
             using var document = JsonDocument.Parse(File.ReadAllText(file), new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
 
-            Visit(document.RootElement, "", inConnectionStrings: false, $"{Path.GetRelativePath(src, file)}: ", found);
+            Visit(document.RootElement, "", $"{Path.GetRelativePath(src, file)}: ", found);
         }
 
         Assert.IsEmpty(found, "These settings files are read outside Development, so move these values to appsettings.Development.json " +
@@ -62,7 +62,7 @@ public class SettingsFilesHoldNoSecretsTests
             $"appsettings, or to environment variables:{Environment.NewLine}{string.Join(Environment.NewLine, filledHeaders)}");
     }
 
-    private static void Visit(JsonElement element, string path, bool inConnectionStrings, string file, List<string> found)
+    private static void Visit(JsonElement element, string path, string file, List<string> found)
     {
         if (element.ValueKind is not JsonValueKind.Object)
             return;
@@ -78,7 +78,7 @@ public class SettingsFilesHoldNoSecretsTests
 
             if (property.Value.ValueKind is JsonValueKind.Object)
             {
-                Visit(property.Value, propertyPath, inConnectionStrings || name is "ConnectionStrings", file, found);
+                Visit(property.Value, propertyPath, file, found);
                 continue;
             }
 
@@ -87,7 +87,7 @@ public class SettingsFilesHoldNoSecretsTests
 
             var value = property.Value.GetString()!;
 
-            if (secretName.IsMatch(name) || inConnectionStrings && connectionStringCredentials.Any(credential => value.Contains(credential, StringComparison.OrdinalIgnoreCase)))
+            if (secretName.IsMatch(name) || connectionStringCredentials.Any(credential => value.Contains(credential, StringComparison.OrdinalIgnoreCase)))
             {
                 found.Add($"{file}{propertyPath}");
             }

@@ -8,13 +8,6 @@ public partial class ContentSecurityPolicy
     [AutoInject] private AbsoluteServerAddressProvider absoluteServerAddressProvider = default!;
     [AutoInject] private IConfiguration configuration = default!;
 
-    protected string? CspContent { get; set; }
-
-    protected override void OnInitialized()
-    {
-        CspContent = BuildCspString(settings, absoluteServerAddressProvider, configuration);
-    }
-
     public static string BuildCspString(ClientCoreSettings settings, AbsoluteServerAddressProvider absoluteServerAddressProvider, IConfiguration configuration)
     {
         var apiUrl = absoluteServerAddressProvider.GetAddress().ToString();

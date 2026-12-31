@@ -26,14 +26,6 @@ public static partial class IConfigurationExtensions
         /// <summary>
         /// <inheritdoc cref="IConfigurationExtensions"/>
         /// </summary>
-        public IConfiguration DynamicBind<T>(string sectionName, T options)
-        {
-            return DynamicBind(configuration.GetSection(sectionName), options);
-        }
-
-        /// <summary>
-        /// <inheritdoc cref="IConfigurationExtensions"/>
-        /// </summary>
         public T DynamicBind<T>()
             where T : class, new()
         {

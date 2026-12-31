@@ -96,39 +96,6 @@ public static class RemoteAuthenticationOptionsExtensions
                 httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("Boilerplate-Client");
             });
 
-            services.AddHttpClient("Apple", httpClient =>
-            {
-
-            });
-
-            services.AddHttpClient("Google", httpClient =>
-            {
-
-            });
-
-            services.AddHttpClient("Twitter", httpClient =>
-            {
-
-            });
-
-            services.AddHttpClient("Facebook", httpClient =>
-            {
-
-            });
-
-            // Program.Services.cs also registers a "Keycloak" client (with its BaseAddress, which
-            // AppUserClaimsPrincipalFactory's relative POST depends on). AddHttpClient accumulates rather than
-            // replaces, so both configure actions run; this one exists so the scheme always has a named client.
-            services.AddHttpClient("Keycloak", httpClient =>
-            {
-
-            });
-
-            services.AddHttpClient("AzureAD", httpClient =>
-            {
-
-            });
-
             services.TryAddEnumerable(ServiceDescriptor.Singleton<IPostConfigureOptions<GoogleOptions>, RemoteAuthenticationOptionsConfigurator>());
             services.TryAddEnumerable(ServiceDescriptor.Singleton<IPostConfigureOptions<TwitterOptions>, RemoteAuthenticationOptionsConfigurator>());
             services.TryAddEnumerable(ServiceDescriptor.Singleton<IPostConfigureOptions<FacebookOptions>, RemoteAuthenticationOptionsConfigurator>());

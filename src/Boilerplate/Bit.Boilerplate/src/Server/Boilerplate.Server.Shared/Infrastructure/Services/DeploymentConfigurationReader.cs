@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Text.Json;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
+using Bit.Belemetry;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.AspNetCore.Builder;
@@ -205,7 +206,8 @@ public static class DeploymentConfigurationReader
 
     public static bool IsOtlpExporterConfigured(IConfiguration configuration)
         => string.IsNullOrWhiteSpace(configuration["OTEL_EXPORTER_OTLP_ENDPOINT"]) is false
-           || string.IsNullOrWhiteSpace(configuration["OTEL_EXPORTER_OTLP_LOGS_ENDPOINT"]) is false;
+           || string.IsNullOrWhiteSpace(configuration["OTEL_EXPORTER_OTLP_LOGS_ENDPOINT"]) is false
+           || configuration.GetBelemetryOtlpEndpoint() is not null;
 
     //#if (sentry == true)
     public static bool IsSentryConfigured(IConfiguration configuration) => string.IsNullOrWhiteSpace(configuration["Sentry:Dsn"]) is false;

@@ -6,7 +6,7 @@ namespace Boilerplate.Shared.Infrastructure.Services;
 /// Android, iOS, Windows, macOS and Linux apps do not support the exact same concept. 
 /// To maintain consistency, we introduced <see cref="AppEnvironment"/>.
 /// The environment name is synchronized with ASP.NET Core environment's name in the API, Blazor Server, and Blazor WebAssembly (WASM).
-/// Additionally, in Blazor Hybrid, it stays in sync with the build configuration (Debug, Release).
+/// Additionally, in Blazor Hybrid, it is the MSBuild property Environment: Development for a Debug build and Production for a Release one, unless the build gives another.
 /// </summary>
 public static partial class AppEnvironment
 {
@@ -48,7 +48,7 @@ public static partial class AppEnvironment
 
     public static bool Is(string name)
     {
-        return Current == name;
+        return string.Equals(Current, name, StringComparison.OrdinalIgnoreCase);
     }
 
     public static void Set(string name)

@@ -66,7 +66,7 @@ public partial class WebServerPrerenderStateService : IPrerenderStateService, IA
 
     void Persist<T>(string key, T value)
     {
-        if (NoPersistent || AppPlatform.IsBrowser || inCircuit) return;
+        if (NoPersistent || inCircuit) return;
 
         values[key] = (value, jsonSerializerOptions.GetTypeInfo<T>());
     }

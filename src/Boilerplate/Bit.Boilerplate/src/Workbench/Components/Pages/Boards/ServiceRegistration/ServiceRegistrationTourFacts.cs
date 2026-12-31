@@ -40,8 +40,7 @@ public static class ServiceRegistrationTourFacts
             new GuideText("Client.Web's `Program.Services.cs` holds two methods, and the difference matters. `ConfigureServices` runs only in the browser: the HttpClient, exception handler and prerendered state there are the browser's. `AddClientWebProjectServices` is what the browser and Server.Web share, so a web service a page needs while it prerenders belongs there."),
             new GuideCode(ServiceRegistrationFacts.ClientWebServices),
             new GuideText(ServiceRegistrationFacts.ServerWebNote),
-            new GuideTable(ServiceRegistrationFacts.MatrixHead, ServiceRegistrationFacts.Matrix),
-            new GuideText("Some chains reach Shared twice, the api's through its `Program.cs` and through `AddServerSharedServices`. That's harmless: the same registrations again, and for each service the last one is what's injected (stop 4).")
+            new GuideTable(ServiceRegistrationFacts.MatrixHead, ServiceRegistrationFacts.Matrix)
         ],
         new("prerender", "You register a service in Client.Web's ConfigureServices. It works in the browser, but a page that injects it fails while the server prerenders it. Why?",
         [

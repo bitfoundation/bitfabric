@@ -30,6 +30,10 @@ using Yarp.ReverseProxy.Transforms;
 
 namespace Boilerplate.Server.Web;
 
+//#if (api == "Integrated")
+// [mirror] the api's middlewares and endpoints - keep in sync with:
+// - src/Server/Boilerplate.Server.Api/Program.Middlewares.cs
+//#endif
 public static partial class Program
 {
     extension(WebApplication app)

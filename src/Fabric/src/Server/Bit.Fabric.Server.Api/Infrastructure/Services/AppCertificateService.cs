@@ -67,10 +67,6 @@ public static class AppCertificateService
         var keyPemFilePath = Path.Combine(directory, $"{name}.key");
 
         return X509Certificate2.CreateFromPemFile(certPemFilePath, keyPemFilePath);
-
-        // Load pfx file sample:
-        // var pfxFilePath = Path.Combine(directory, $"{name}.pfx");
-        // return X509CertificateLoader.LoadPkcs12FromFile(pfxFilePath, configuration["Identity:CertificatePassword"]);
     }
 
     /// <summary>

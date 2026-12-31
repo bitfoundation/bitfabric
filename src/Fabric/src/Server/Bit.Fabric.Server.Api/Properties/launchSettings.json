@@ -27,9 +27,10 @@
             "launchUrl": "{Scheme}://{ServiceHost}:{ServicePort}/scalar",
             "DockerfileRunArguments": "-v C:\\DockerVolumes\\BF12BB12-683A-4D41-8F17-82E0B7A256D0:/container_volume",
             "environmentVariables": {
+                "ASPNETCORE_ENVIRONMENT": "Development",
                 // The appsettings default for this database points at the developer's own machine ((localdb) / localhost),
                 // which is not reachable from inside the container. Add the override this profile needs, for example
-                // "ConnectionStrings__mssqldb": "Data Source=host.docker.internal;...",
+                // "ConnectionStrings__postgresdb": "Host=host.docker.internal;...",
                 "ASPNETCORE_HTTP_PORTS": "5023"
             },
             "publishAllPorts": true,
