@@ -1512,4 +1512,40 @@ Meer in [je instellingen](/settings).</value>
     <data name="ErrorCardKnown" xml:space="preserve">
         <value>Met een bericht voor de gebruiker</value>
     </data>
+    <data name="ManagementSwitchOpen" xml:space="preserve">
+        <value>Geopend naast de lijst</value>
+    </data>
+    <data name="ManagementPersonDisabled" xml:space="preserve">
+        <value>Uitgeschakeld, met een lange naam</value>
+    </data>
+    <data name="ManagementPersonPhone" xml:space="preserve">
+        <value>Alleen een telefoonnummer</value>
+    </data>
+    <data name="ManagementPersonDisabledInTenant" xml:space="preserve">
+        <value>Uitgeschakeld in dit bedrijf</value>
+    </data>
+    <data name="ManagementPersonOtherTenant" xml:space="preserve">
+        <value>Alleen in een ander bedrijf</value>
+    </data>
+    <data name="ManagementGroupOperations" xml:space="preserve">
+        <value>Beheer</value>
+    </data>
+    <data name="ManagementSwitchTab" xml:space="preserve">
+        <value>Tabblad</value>
+    </data>
+    <data name="ManagementTabMembers" xml:space="preserve">
+        <value>Leden</value>
+    </data>
+    <data name="ManagementTabFeatures" xml:space="preserve">
+        <value>Functies</value>
+    </data>
+    <data name="ManagementTabQuota" xml:space="preserve">
+        <value>Quota</value>
+    </data>
+    <data name="ManagementTabNotify" xml:space="preserve">
+        <value>Melding sturen</value>
+    </data>
+    <data name="ManagementOpenNothing" xml:space="preserve">
+        <value>Geen</value>
+    </data>
 </root>

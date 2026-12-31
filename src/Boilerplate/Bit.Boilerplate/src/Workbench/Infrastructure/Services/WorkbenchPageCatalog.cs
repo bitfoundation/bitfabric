@@ -26,6 +26,7 @@ using Boilerplate.Workbench.Components.Pages.AppPages.Chatbot;
 using Boilerplate.Workbench.Components.Pages.AppPages.Audit;
 using Boilerplate.Workbench.Components.Pages.AppPages.BackgroundJobs;
 using Boilerplate.Workbench.Components.Pages.AppPages.BackgroundJobs.Data;
+using Boilerplate.Workbench.Components.Pages.AppPages.Management.Data;
 using Boilerplate.Workbench.Components.Pages.AppPages.OAuth.Data;
 //#if (offlineDb == true)
 using Boilerplate.Workbench.Components.Pages.AppPages.OfflineTodo;
@@ -415,8 +416,7 @@ public static class WorkbenchPageCatalog
                     new(NotAuthorizedHost.VerifyCase, nameof(WorkbenchStrings.NotAuthorizedCaseVerify)),
                     new(NotAuthorizedHost.CodeCase, nameof(WorkbenchStrings.NotAuthorizedCaseCode)),
                     new(NotAuthorizedHost.EverythingCase, nameof(WorkbenchStrings.NotAuthorizedCaseEverything)),
-                    new(NotAuthorizedHost.ForbiddenCase, nameof(WorkbenchStrings.NotAuthorizedCaseForbidden)),
-                    new(NotAuthorizedHost.SignedOutCase, nameof(WorkbenchStrings.SignedOut))
+                    new(NotAuthorizedHost.ForbiddenCase, nameof(WorkbenchStrings.NotAuthorizedCaseForbidden))
                 ])
             ]
         },
@@ -691,14 +691,20 @@ public static class WorkbenchPageCatalog
             BitIconName.WorkforceManagement,
             typeof(RolesPage),
             nameof(WorkbenchStrings.CategoryAppPages),
-            ["BitDialog", "BitTextField", "BitShimmer", "BitButton"]),
+            ["BitDialog", "BitTextField", "BitShimmer", "BitButton"])
+        {
+            Switches = ManagementSwitches.Roles
+        },
         new("users",
             nameof(WorkbenchStrings.AppUsersTitle),
             nameof(WorkbenchStrings.AppUsersDescription),
             BitIconName.SecurityGroup,
             typeof(UsersPage),
             nameof(WorkbenchStrings.CategoryAppPages),
-            ["BitPersona", "BitPivot", "BitCard", "BitButton"]),
+            ["BitPersona", "BitPivot", "BitCard", "BitButton"])
+        {
+            Switches = ManagementSwitches.Users
+        },
         new("oauth-clients",
             nameof(WorkbenchStrings.AppOAuthClientsTitle),
             nameof(WorkbenchStrings.AppOAuthClientsDescription),

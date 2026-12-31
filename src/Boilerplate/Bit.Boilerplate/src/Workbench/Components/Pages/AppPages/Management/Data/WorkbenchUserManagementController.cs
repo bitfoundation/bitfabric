@@ -18,11 +18,16 @@ public sealed class WorkbenchUserManagementController(WorkbenchScenarioState sce
     private readonly HashSet<Guid> disabledAccounts = [WorkbenchClaims.UserIdOf(5)];
     //#if (multitenant == true)
     private readonly HashSet<Guid> disabledInTenant = [WorkbenchClaims.UserIdOf(4)];
+    private static readonly Guid otherTenantsUserId = WorkbenchClaims.UserIdOf(ManagementSamples.OtherTenantsUser);
     //#endif
     private readonly HashSet<Guid> revokedSessions = [];
     private readonly Dictionary<Guid, List<ClaimDto>> claims = [];
 
-    private IEnumerable<UserDto> Users => ManagementSamples.Users(key => localizer[key]).Where(user => deleted.Contains(user.Id) is false).Select(user =>
+    private IEnumerable<UserDto> Users => ManagementSamples.Users(key => localizer[key], ScenarioState.Scenario).Where(user => deleted.Contains(user.Id) is false
+        //#if (multitenant == true)
+        && (IsGlobalAdmin || user.Id != otherTenantsUserId)
+        //#endif
+        ).Select(user =>
     {
         user.DisabledOn = disabledAccounts.Contains(user.Id) ? DateTimeOffset.UtcNow : null;
         //#if (multitenant == true)
@@ -100,6 +105,9 @@ public sealed class WorkbenchUserManagementController(WorkbenchScenarioState sce
         => Load("claims", () => new UserClaimsDto
         {
             Groups = [.. ManagementSamples.Roles().Where(role => role.Members.Any(index => WorkbenchClaims.UserIdOf(index) == userId)).Select(role => role.Role)],
+            //#if (multitenant == true)
+            IsInTenant = userId != otherTenantsUserId,
+            //#endif
             Claims = [.. ClaimsOf(userId)],
             GroupClaims = [.. ManagementSamples.Roles().Where(role => role.Members.Any(index => WorkbenchClaims.UserIdOf(index) == userId))
                                                     .SelectMany(role => ManagementSamples.ImpliedBy(role.Role.Name!, settings).Concat(role.Claims)

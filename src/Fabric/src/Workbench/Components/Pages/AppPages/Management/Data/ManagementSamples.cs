@@ -9,6 +9,9 @@ namespace Bit.Fabric.Workbench.Components.Pages.AppPages.Management.Data;
 /// </summary>
 public static class ManagementSamples
 {
+    /// <summary>The index of someone who has an account and is in another tenant.</summary>
+    public const int OtherTenantsUser = 7;
+
     public static Guid RoleId(int number) => new(number, 0, 0, [0, 0, 0, 0, 0, 0, 0, 6]);
 
     /// <summary>Each group, by its id, with the users in it, by the index of their user (See WorkbenchClaims.UserIdOf).</summary>
@@ -16,36 +19,52 @@ public static class ManagementSamples
     [
         (Role(1, AppRoles.GlobalAdmin), [0], []),
         (Role(2, AppRoles.TenantAdmin), [1], []),
-        (Role(3, AppRoles.Members), [0, 1, 2, 4, 5], []),
+        (Role(3, AppRoles.Members), [0, 1, 2, 4, 5, 6, .. Enumerable.Range(8, 992)], [.. AppFeatures.GetMembersFeatures().Select(feature => Feature(feature.Value))]),
         (Role(4, "premium"), [2, 4], [Quota(AppQuotas.MaxPrivilegedSessions, 5)]),
         (Role(5, "early-adopters"), [3], [Feature(AppFeatures.System.Growth_View)]),
-        (Role(6, WorkbenchDemoUsers.SupportRole), [3], [.. WorkbenchDemoUsers.Find(3).Features!.Select(Feature)])
+        (Role(6, WorkbenchDemoUsers.SupportRole), [3], [.. WorkbenchDemoUsers.Find(3).Features!.Select(Feature)]),
+        // Gives what someone who reads it may not have.
+        (Role(7, "operations"), [4], [Feature(AppFeatures.System.Operations_View)])
     ];
 
-    /// <summary>The demo users, then two more members, each with the time they were last seen, in minutes ago.</summary>
-    public static UserDto[] Users(Func<string, string> nameOf)
+    /// <summary>Whether the group belongs to the view's tenant rather than to the whole app.</summary>
+    public static bool IsTheTenants(RoleDto role) => role.Name is not (AppRoles.GlobalAdmin or "premium" or "early-adopters");
+
+    /// <summary>The demo users, then a few more, each with the time they were last seen, in minutes ago, and the rest of the long list.</summary>
+    public static List<UserDto> Users(Func<string, string> nameOf, WorkbenchScenario scenario)
     {
         var now = DateTimeOffset.UtcNow;
 
-        UserDto User(int index, string fullName, string email, string? phone, int minutesAgo) => new()
+        UserDto User(int index, string? fullName, string? email, string? phone, int minutesAgo, Gender? gender = null) => new()
         {
             Id = WorkbenchClaims.UserIdOf(index),
-            UserName = email,
+            UserName = email ?? phone,
             Email = email,
             PhoneNumber = phone,
             FullName = fullName,
+            Gender = gender,
+            BirthDate = gender is null ? null : new DateTimeOffset(1991, 4, 18, 0, 0, 0, TimeSpan.Zero),
             // Someone without a photo shows their initials.
             HasProfileImage = WorkbenchProfileImages.SampleOf(WorkbenchClaims.UserIdOf(index)) is not null,
             LastSeenOn = now.AddMinutes(-minutesAgo).ToUnixTimeSeconds(),
             Version = "0"
         };
 
-        return
+        string[] firstNames = ["Emma", "Noah", "Julia", "Levi", "Mila", "Sem", "Tess", "Finn", "Lotte", "Bram"];
+        string[] lastNames = ["Bakker", "Visser", "Smit", "Meijer", "Mulder", "Bos", "Vos", "Peters", "Hendriks", "Dekker"];
+
+        return WorkbenchSampleRows.Of(scenario,
         [
-            .. WorkbenchDemoUsers.All.Select((user, index) => User(index, nameOf(user.NameKey), user.Email, index is 0 ? "+31648217735" : null, index * 7)),
+            .. WorkbenchDemoUsers.All.Select((user, index) => User(index, nameOf(user.NameKey), user.Email, index is 0 ? "+31648217735" : null, index * 7, index is 2 ? Gender.Female : null)),
             User(4, "Daan de Vries", "daan@example.com", null, 60 * 26),
-            User(5, "Sofia Jansen", "sofia@example.com", "+31687654321", 60 * 24 * 9)
-        ];
+            User(5, "Sofia Alexandra van den Heuvel-Groenewegen", "sofia.alexandra.vandenheuvel-groenewegen@example.com", "+31687654321", 60 * 24 * 9),
+            User(6, null, null, "+31687654321", 60 * 3),
+            User(OtherTenantsUser, "Noor Yilmaz", "noor@example.com", null, 60 * 50)
+        ], number =>
+        {
+            var (firstName, lastName) = (firstNames[number % 10], lastNames[number / 10 % 10]);
+            return User(number - 1, $"{firstName} {lastName}", $"{firstName}.{lastName}.{number}@example.com".ToLowerInvariant(), null, number * 13);
+        });
     }
 
     /// <summary>What a group gives its members by its name alone, as the server's ClaimGrantRules.ImpliedBy adds it.</summary>
