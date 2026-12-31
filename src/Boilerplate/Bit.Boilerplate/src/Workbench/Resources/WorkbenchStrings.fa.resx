@@ -1512,4 +1512,40 @@
     <data name="ErrorCardKnown" xml:space="preserve">
         <value>با پیامی برای کاربر</value>
     </data>
+    <data name="ManagementSwitchOpen" xml:space="preserve">
+        <value>بازشده کنار فهرست</value>
+    </data>
+    <data name="ManagementPersonDisabled" xml:space="preserve">
+        <value>غیرفعال، با نامی بلند</value>
+    </data>
+    <data name="ManagementPersonPhone" xml:space="preserve">
+        <value>فقط شماره تلفن</value>
+    </data>
+    <data name="ManagementPersonDisabledInTenant" xml:space="preserve">
+        <value>غیرفعال در این شرکت</value>
+    </data>
+    <data name="ManagementPersonOtherTenant" xml:space="preserve">
+        <value>فقط در شرکتی دیگر</value>
+    </data>
+    <data name="ManagementGroupOperations" xml:space="preserve">
+        <value>عملیات</value>
+    </data>
+    <data name="ManagementSwitchTab" xml:space="preserve">
+        <value>زبانه</value>
+    </data>
+    <data name="ManagementTabMembers" xml:space="preserve">
+        <value>اعضا</value>
+    </data>
+    <data name="ManagementTabFeatures" xml:space="preserve">
+        <value>امکانات</value>
+    </data>
+    <data name="ManagementTabQuota" xml:space="preserve">
+        <value>ظرفیت</value>
+    </data>
+    <data name="ManagementTabNotify" xml:space="preserve">
+        <value>ارسال اعلان</value>
+    </data>
+    <data name="ManagementOpenNothing" xml:space="preserve">
+        <value>بدون جستجو</value>
+    </data>
 </root>

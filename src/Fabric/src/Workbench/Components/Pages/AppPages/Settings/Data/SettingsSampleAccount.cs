@@ -199,14 +199,14 @@ public sealed class SettingsSampleAccount(WorkbenchScenarioState scenarioState, 
             Session(new(3, 0, 0, new byte[8]), "Utrecht, Netherlands", "198.51.100.7", "App on Google Android 16", now.AddHours(-26), privileged: false, notifications: false),
             Session(new(4, 0, 0, new byte[8]), "Berlin, Germany", "198.51.100.82", "Firefox on Linux", now.AddDays(-4), privileged: false, notifications: false),
             // An assistant the user let read their projects through bit Fabric's MCP tools.
-            Session(new(5, 0, 0, new byte[8]), "Amsterdam, Netherlands", "203.0.113.91", null, now.AddDays(-2), privileged: false, notifications: false,
+            Session(new(5, 0, 0, new byte[8]), null, "203.0.113.91", null, now.AddDays(-2), privileged: false, notifications: false,
                     oAuthClient: ("claude.ai", "Claude", OAuthScopes.Chat))
         ];
 
         return (user, sessions);
     }
 
-    private static UserSessionDto Session(Guid id, string address, string ip, string? device, DateTimeOffset lastSeen, bool privileged, bool notifications,
+    private static UserSessionDto Session(Guid id, string? address, string ip, string? device, DateTimeOffset lastSeen, bool privileged, bool notifications,
                                           (string Id, string Name, string Scope)? oAuthClient = null)
     {
         return new()
@@ -219,7 +219,10 @@ public sealed class SettingsSampleAccount(WorkbenchScenarioState scenarioState, 
             Privileged = privileged,
             AuthenticationMethod = "Password",
             NotificationStatus = notifications ? UserSessionNotificationStatus.Allowed : UserSessionNotificationStatus.Muted,
+            SignalRConnectionId = notifications ? Convert.ToBase64String(id.ToByteArray())[..22] : null,
             CultureName = "en-US",
+            // An application authorized over OAuth reports none.
+            AppVersionCode = oAuthClient is null ? AppVersionCodes.TryEncode("1.4.0") : null,
             OAuthClientId = oAuthClient?.Id,
             OAuthClientName = oAuthClient?.Name,
             OAuthScope = oAuthClient?.Scope

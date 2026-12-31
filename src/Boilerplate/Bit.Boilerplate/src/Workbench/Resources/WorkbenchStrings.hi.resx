@@ -1512,4 +1512,40 @@
     <data name="ErrorCardKnown" xml:space="preserve">
         <value>उपयोगकर्ता के लिए संदेश के साथ</value>
     </data>
+    <data name="ManagementSwitchOpen" xml:space="preserve">
+        <value>सूची के बगल में खुला</value>
+    </data>
+    <data name="ManagementPersonDisabled" xml:space="preserve">
+        <value>अक्षम, लंबे नाम के साथ</value>
+    </data>
+    <data name="ManagementPersonPhone" xml:space="preserve">
+        <value>केवल फ़ोन नंबर</value>
+    </data>
+    <data name="ManagementPersonDisabledInTenant" xml:space="preserve">
+        <value>इस कंपनी में अक्षम</value>
+    </data>
+    <data name="ManagementPersonOtherTenant" xml:space="preserve">
+        <value>केवल किसी अन्य कंपनी में</value>
+    </data>
+    <data name="ManagementGroupOperations" xml:space="preserve">
+        <value>संचालन</value>
+    </data>
+    <data name="ManagementSwitchTab" xml:space="preserve">
+        <value>टैब</value>
+    </data>
+    <data name="ManagementTabMembers" xml:space="preserve">
+        <value>सदस्य</value>
+    </data>
+    <data name="ManagementTabFeatures" xml:space="preserve">
+        <value>विशेषताएं</value>
+    </data>
+    <data name="ManagementTabQuota" xml:space="preserve">
+        <value>कोटा</value>
+    </data>
+    <data name="ManagementTabNotify" xml:space="preserve">
+        <value>सूचना भेजें</value>
+    </data>
+    <data name="ManagementOpenNothing" xml:space="preserve">
+        <value>कोई नहीं</value>
+    </data>
 </root>

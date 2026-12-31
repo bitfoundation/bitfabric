@@ -1512,4 +1512,40 @@
     <data name="ErrorCardKnown" xml:space="preserve">
         <value>带有给用户的消息</value>
     </data>
+    <data name="ManagementSwitchOpen" xml:space="preserve">
+        <value>列表旁打开的内容</value>
+    </data>
+    <data name="ManagementPersonDisabled" xml:space="preserve">
+        <value>已禁用，名字很长</value>
+    </data>
+    <data name="ManagementPersonPhone" xml:space="preserve">
+        <value>只有手机号码</value>
+    </data>
+    <data name="ManagementPersonDisabledInTenant" xml:space="preserve">
+        <value>在此公司中已停用</value>
+    </data>
+    <data name="ManagementPersonOtherTenant" xml:space="preserve">
+        <value>仅在其他公司中</value>
+    </data>
+    <data name="ManagementGroupOperations" xml:space="preserve">
+        <value>运维</value>
+    </data>
+    <data name="ManagementSwitchTab" xml:space="preserve">
+        <value>选项卡</value>
+    </data>
+    <data name="ManagementTabMembers" xml:space="preserve">
+        <value>成员</value>
+    </data>
+    <data name="ManagementTabFeatures" xml:space="preserve">
+        <value>功能</value>
+    </data>
+    <data name="ManagementTabQuota" xml:space="preserve">
+        <value>配额</value>
+    </data>
+    <data name="ManagementTabNotify" xml:space="preserve">
+        <value>通知</value>
+    </data>
+    <data name="ManagementOpenNothing" xml:space="preserve">
+        <value>无</value>
+    </data>
 </root>

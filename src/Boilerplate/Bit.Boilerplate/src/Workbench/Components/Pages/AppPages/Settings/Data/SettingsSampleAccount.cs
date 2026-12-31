@@ -199,15 +199,15 @@ public sealed class SettingsSampleAccount(WorkbenchScenarioState scenarioState, 
             Session(new(2, 0, 0, new byte[8]), "Rotterdam, Netherlands", "2001:db8:85a3::8a2e:370:7334", "Safari on iPhone", now.AddMinutes(-9), privileged: true, notifications: true),
             Session(new(3, 0, 0, new byte[8]), "Utrecht, Netherlands", "198.51.100.7", "App on Google Android 16", now.AddHours(-26), privileged: false, notifications: false),
             Session(new(4, 0, 0, new byte[8]), "Berlin, Germany", "198.51.100.82", "Firefox on Linux", now.AddDays(-4), privileged: false, notifications: false),
-            // bit Fabric, which the user let read the app's health report and settings under /bitfabric, signing in as an external application.
-            Session(new(5, 0, 0, new byte[8]), "Amsterdam, Netherlands", "203.0.113.91", null, now.AddDays(-2), privileged: false, notifications: false,
+            // bit Fabric, which the user let read the app's health report and settings under /bitfabric, signing in as an external application, from a network without a known place.
+            Session(new(5, 0, 0, new byte[8]), null, "203.0.113.91", null, now.AddDays(-2), privileged: false, notifications: false,
                     oAuthClient: ("bitfabric.co", "bit Fabric", OAuthScopes.BitFabric))
         ];
 
         return (user, sessions);
     }
 
-    private static UserSessionDto Session(Guid id, string address, string ip, string? device, DateTimeOffset lastSeen, bool privileged, bool notifications,
+    private static UserSessionDto Session(Guid id, string? address, string ip, string? device, DateTimeOffset lastSeen, bool privileged, bool notifications,
                                           (string Id, string Name, string Scope)? oAuthClient = null)
     {
         return new()
@@ -222,7 +222,12 @@ public sealed class SettingsSampleAccount(WorkbenchScenarioState scenarioState, 
             //#if (signalR == true || notification == true)
             NotificationStatus = notifications ? UserSessionNotificationStatus.Allowed : UserSessionNotificationStatus.Muted,
             //#endif
+            //#if (signalR == true)
+            SignalRConnectionId = notifications ? Convert.ToBase64String(id.ToByteArray())[..22] : null,
+            //#endif
             CultureName = "en-US",
+            // An application authorized over OAuth reports none.
+            AppVersionCode = oAuthClient is null ? AppVersionCodes.TryEncode("1.4.0") : null,
             OAuthClientId = oAuthClient?.Id,
             OAuthClientName = oAuthClient?.Name,
             OAuthScope = oAuthClient?.Scope

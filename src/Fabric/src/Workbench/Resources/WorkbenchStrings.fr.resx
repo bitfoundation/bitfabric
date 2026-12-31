@@ -1040,4 +1040,49 @@ Plus dans [vos paramètres](/settings).</value>
     <data name="ErrorCardKnown" xml:space="preserve">
         <value>Avec un message pour l'utilisateur</value>
     </data>
+    <data name="ManagementSwitchOpen" xml:space="preserve">
+        <value>Ouvert à côté de la liste</value>
+    </data>
+    <data name="ManagementPersonDisabled" xml:space="preserve">
+        <value>Désactivé, avec un nom long</value>
+    </data>
+    <data name="ManagementPersonPhone" xml:space="preserve">
+        <value>Seulement un numéro de téléphone</value>
+    </data>
+    <data name="ManagementPersonDisabledInTenant" xml:space="preserve">
+        <value>Désactivé dans cette équipe</value>
+    </data>
+    <data name="ManagementPersonOtherTenant" xml:space="preserve">
+        <value>Uniquement dans une autre équipe</value>
+    </data>
+    <data name="ManagementGroupOperations" xml:space="preserve">
+        <value>Exploitation</value>
+    </data>
+    <data name="ManagementSwitchTab" xml:space="preserve">
+        <value>Onglet</value>
+    </data>
+    <data name="ManagementTabMembers" xml:space="preserve">
+        <value>Membres</value>
+    </data>
+    <data name="ManagementTabFeatures" xml:space="preserve">
+        <value>Fonctionnalités</value>
+    </data>
+    <data name="ManagementTabQuota" xml:space="preserve">
+        <value>Quota</value>
+    </data>
+    <data name="ManagementTabNotify" xml:space="preserve">
+        <value>Notifier</value>
+    </data>
+    <data name="ManagementOpenNothing" xml:space="preserve">
+        <value>Aucune</value>
+    </data>
+    <data name="SampleRowsSwitchAmount" xml:space="preserve">
+        <value>Combien d'éléments</value>
+    </data>
+    <data name="SampleRowsFew" xml:space="preserve">
+        <value>Quelques-uns</value>
+    </data>
+    <data name="SampleRowsMany" xml:space="preserve">
+        <value>Mille</value>
+    </data>
 </root>

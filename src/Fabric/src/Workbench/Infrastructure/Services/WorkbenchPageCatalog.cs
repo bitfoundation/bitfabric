@@ -17,6 +17,7 @@ using Bit.Fabric.Workbench.Components.Pages.AppPages.BackgroundJobs.Data;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.Chatbot;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.Licensing;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.Licensing.Data;
+using Bit.Fabric.Workbench.Components.Pages.AppPages.Management.Data;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.OAuth.Data;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.Settings.Data;
 using ClientPages = Bit.Fabric.Client.Core.Components.Pages;
@@ -330,8 +331,7 @@ public static class WorkbenchPageCatalog
                     new(NotAuthorizedHost.VerifyCase, nameof(WorkbenchStrings.NotAuthorizedCaseVerify)),
                     new(NotAuthorizedHost.CodeCase, nameof(WorkbenchStrings.NotAuthorizedCaseCode)),
                     new(NotAuthorizedHost.EverythingCase, nameof(WorkbenchStrings.NotAuthorizedCaseEverything)),
-                    new(NotAuthorizedHost.ForbiddenCase, nameof(WorkbenchStrings.NotAuthorizedCaseForbidden)),
-                    new(NotAuthorizedHost.SignedOutCase, nameof(WorkbenchStrings.SignedOut))
+                    new(NotAuthorizedHost.ForbiddenCase, nameof(WorkbenchStrings.NotAuthorizedCaseForbidden))
                 ])
             ]
         },
@@ -535,7 +535,10 @@ public static class WorkbenchPageCatalog
             typeof(RolesPage),
             nameof(WorkbenchStrings.CategoryAppPages),
             ["BitNav", "BitPivot", "BitCheckbox", "BitPersona"],
-            "Who may do what"),
+            "Who may do what")
+        {
+            Switches = ManagementSwitches.Roles
+        },
         new("users",
             "Users",
             "The app's own Users page, with each user's devices, features and quotas",
@@ -543,7 +546,10 @@ public static class WorkbenchPageCatalog
             typeof(UsersPage),
             nameof(WorkbenchStrings.CategoryAppPages),
             ["BitNav", "BitPivot", "BitPersona"],
-            "Everyone, and every device"),
+            "Everyone, and every device")
+        {
+            Switches = ManagementSwitches.Users
+        },
         new("oauth-clients",
             "Applications",
             "The app's own page of the apps users let act for them, with how many grants each holds",

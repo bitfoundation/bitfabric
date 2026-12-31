@@ -1040,4 +1040,49 @@ Mer i [dina inställningar](/settings).</value>
     <data name="ErrorCardKnown" xml:space="preserve">
         <value>Med ett meddelande till användaren</value>
     </data>
+    <data name="ManagementSwitchOpen" xml:space="preserve">
+        <value>Öppnad bredvid listan</value>
+    </data>
+    <data name="ManagementPersonDisabled" xml:space="preserve">
+        <value>Inaktiverad, med ett långt namn</value>
+    </data>
+    <data name="ManagementPersonPhone" xml:space="preserve">
+        <value>Bara ett telefonnummer</value>
+    </data>
+    <data name="ManagementPersonDisabledInTenant" xml:space="preserve">
+        <value>Inaktiverad i det här teamet</value>
+    </data>
+    <data name="ManagementPersonOtherTenant" xml:space="preserve">
+        <value>Bara i ett annat team</value>
+    </data>
+    <data name="ManagementGroupOperations" xml:space="preserve">
+        <value>Drift</value>
+    </data>
+    <data name="ManagementSwitchTab" xml:space="preserve">
+        <value>Flik</value>
+    </data>
+    <data name="ManagementTabMembers" xml:space="preserve">
+        <value>Medlemmar</value>
+    </data>
+    <data name="ManagementTabFeatures" xml:space="preserve">
+        <value>Funktioner</value>
+    </data>
+    <data name="ManagementTabQuota" xml:space="preserve">
+        <value>Kvot</value>
+    </data>
+    <data name="ManagementTabNotify" xml:space="preserve">
+        <value>Skicka notis</value>
+    </data>
+    <data name="ManagementOpenNothing" xml:space="preserve">
+        <value>Ingen</value>
+    </data>
+    <data name="SampleRowsSwitchAmount" xml:space="preserve">
+        <value>Antal poster</value>
+    </data>
+    <data name="SampleRowsFew" xml:space="preserve">
+        <value>Några få</value>
+    </data>
+    <data name="SampleRowsMany" xml:space="preserve">
+        <value>Tusen</value>
+    </data>
 </root>

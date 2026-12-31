@@ -199,14 +199,14 @@ public class NotAuthorizedCasesTests
     }
 
     [TestMethod]
-    public async Task SignedOut_Should_AskForSigningInEvenInASignedInView()
+    public async Task ASignedOutView_Should_AskForSigningInWhateverTheCase()
     {
-        foreach (var auth in new[] { WorkbenchAuthState.SignedIn, WorkbenchAuthState.SignedOut })
+        foreach (var pageCase in new[] { NotAuthorizedHost.ForbiddenCase, NotAuthorizedHost.VerifyCase })
         {
-            await using var page = await CasePage.Open(NotAuthorizedHost.SignedOutCase, new() { Auth = auth });
+            await using var page = await CasePage.Open(pageCase, new() { Auth = WorkbenchAuthState.SignedOut });
 
             page.Shows(AppStrings.NotAuthorizedSignedOutTitle, AppStrings.SignIn);
-            page.DoesNotShow(AppStrings.NotAuthorizedAccessTitle, AppStrings.SignInAsDifferentUser);
+            page.DoesNotShow(AppStrings.NotAuthorizedAccessTitle, AppStrings.SignInAsDifferentUser, AppStrings.ElevatedAccessTitle);
         }
     }
 

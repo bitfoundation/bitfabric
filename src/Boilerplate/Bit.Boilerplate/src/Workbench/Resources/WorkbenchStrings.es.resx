@@ -1512,4 +1512,40 @@ Más en [tus ajustes](/settings).</value>
     <data name="ErrorCardKnown" xml:space="preserve">
         <value>Con un mensaje para el usuario</value>
     </data>
+    <data name="ManagementSwitchOpen" xml:space="preserve">
+        <value>Abierto junto a la lista</value>
+    </data>
+    <data name="ManagementPersonDisabled" xml:space="preserve">
+        <value>Deshabilitado, con un nombre largo</value>
+    </data>
+    <data name="ManagementPersonPhone" xml:space="preserve">
+        <value>Solo un número de teléfono</value>
+    </data>
+    <data name="ManagementPersonDisabledInTenant" xml:space="preserve">
+        <value>Desactivado en esta empresa</value>
+    </data>
+    <data name="ManagementPersonOtherTenant" xml:space="preserve">
+        <value>Solo en otra empresa</value>
+    </data>
+    <data name="ManagementGroupOperations" xml:space="preserve">
+        <value>Operaciones</value>
+    </data>
+    <data name="ManagementSwitchTab" xml:space="preserve">
+        <value>Pestaña</value>
+    </data>
+    <data name="ManagementTabMembers" xml:space="preserve">
+        <value>Miembros</value>
+    </data>
+    <data name="ManagementTabFeatures" xml:space="preserve">
+        <value>Características</value>
+    </data>
+    <data name="ManagementTabQuota" xml:space="preserve">
+        <value>Cuota</value>
+    </data>
+    <data name="ManagementTabNotify" xml:space="preserve">
+        <value>Notificar</value>
+    </data>
+    <data name="ManagementOpenNothing" xml:space="preserve">
+        <value>Ninguna</value>
+    </data>
 </root>

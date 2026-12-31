@@ -29,7 +29,6 @@ public partial class NotAuthorizedHost
     public const string CodeCase = "code";
     public const string EverythingCase = "everything";
     public const string ForbiddenCase = "forbidden";
-    public const string SignedOutCase = "signed-out";
 
     [AutoInject] private WorkbenchAccess access = default!;
 
@@ -76,17 +75,18 @@ public partial class NotAuthorizedHost
     private void ApplyAccess()
     {
         var lacks = access.Case!;
+        var isSignedOut = Scenario.Auth is WorkbenchAuthState.SignedOut;
 
         pageType = pageCase is ForbiddenCase ? typeof(NeedsAGlobalAdmin) : typeof(NeedsEverything);
 
-        isOpened = pageCase is not (SignedOutCase or ForbiddenCase)
+        isOpened = isSignedOut is false && pageCase is not ForbiddenCase
             && lacks is { LacksFeature: false, LacksElevation: false }
             //#if (multitenant == true)
             && lacks.TenantId is not null
             //#endif
             && access.LacksPrivilege is false;
 
-        authenticationState = Task.FromResult(new AuthenticationState(pageCase is SignedOutCase ? new(new ClaimsIdentity()) : UserOf(lacks)));
+        authenticationState = Task.FromResult(new AuthenticationState(isSignedOut ? new(new ClaimsIdentity()) : UserOf(lacks)));
     }
 
     /// <summary>The view's own user by name, with what a tenant's admin may do and what the case takes away.</summary>
