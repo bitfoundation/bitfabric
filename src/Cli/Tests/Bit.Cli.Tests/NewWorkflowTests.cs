@@ -328,6 +328,24 @@ public class NewWorkflowTests
     }
 
     [TestMethod]
+    public async Task GitHubRepo_Should_SignInBeforeTheLongStepsAndFailWithoutARepository()
+    {
+        using var host = new TestHost(HostOs.Linux, prompter: new ScriptedPrompter());
+        host.AllToolsInstalled();
+        host.Runner.Executables["git"] = "git";
+        host.Runner.Executables["gh"] = "gh";
+        host.Runner.On("git", "rev-parse", 128, "fatal: not a git repository");
+        host.Runner.On("gh", "auth status", 1, "You are not logged into any GitHub hosts.");
+        host.Runner.On("gh", "auth login", 1);
+        GeneratesProjects(host);
+
+        Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("new", "Contoso", "--template-package", FakeTemplatePackage(host), "--yes", "--no-setup", "--no-trust", "--github-repo"), host.Output);
+
+        AssertInOrder(host, ["auth login", "new bit-bp"]);
+        Assert.AreEqual(2, host.FlatOutput.Split("gh auth login --web").Length, "It's named once: " + host.Output);
+    }
+
+    [TestMethod]
     public async Task ARefusalOfDotnetNew_Should_BeShownWithItsReasonAndNothingAfterIt()
     {
         using var host = new TestHost(HostOs.Linux);

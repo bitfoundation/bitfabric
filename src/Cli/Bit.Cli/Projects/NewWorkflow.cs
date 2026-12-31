@@ -168,6 +168,12 @@ public sealed partial class NewWorkflow(CliServices cli)
                 await new ToolInstaller(cli, steps).InstallAsync(selectedTools, CreateToolContext(cli, needs), cancellationToken);
             }
 
+            // While somebody is at the terminal, and before the first commit, which can then carry the account's name
+            if (request.GitHubRepo && await projectSteps.CanSignInToGitHubAsync(cancellationToken))
+            {
+                await steps.RunAsync("github-login", "Signing in to GitHub in your browser", projectSteps.GitHubSignInAsync, cancellationToken, needsTerminal: true);
+            }
+
             if (await CreateAsync(steps, context, selection, request, projectId, cancellationToken) is false)
             {
                 WriteTryAgain($"{name} wasn't created", directory, request);
@@ -209,11 +215,6 @@ public sealed partial class NewWorkflow(CliServices cli)
 
             if (request.GitHubRepo)
             {
-                if (context.GitReady && await projectSteps.CanSignInToGitHubAsync(cancellationToken))
-                {
-                    await steps.RunAsync("github-login", "Signing in to GitHub in your browser", projectSteps.GitHubSignInAsync, cancellationToken, needsTerminal: true);
-                }
-
                 await RunProjectStepAsync(steps, context, "github-repo", "Creating a private GitHub repo", projectSteps.GitHubRepositoryAsync, cancellationToken);
             }
 

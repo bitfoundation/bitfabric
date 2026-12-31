@@ -29,21 +29,21 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
     private IProcessRunner Runner => cli.Runner;
 
-    private Dictionary<string, string?> GitWithoutAutoMaintenance
-    {
-        get
-        {
-            var inherited = int.TryParse(cli.Environment.GetVariable("GIT_CONFIG_COUNT"), out var count) && count > 0 ? count : 0;
+    private Dictionary<string, string?> GitWithoutAutoMaintenance => GitSettings(("maintenance.auto", "false"), ("gc.auto", "0"));
 
-            return new()
-            {
-                ["GIT_CONFIG_COUNT"] = $"{inherited + 2}",
-                [$"GIT_CONFIG_KEY_{inherited}"] = "maintenance.auto",
-                [$"GIT_CONFIG_VALUE_{inherited}"] = "false",
-                [$"GIT_CONFIG_KEY_{inherited + 1}"] = "gc.auto",
-                [$"GIT_CONFIG_VALUE_{inherited + 1}"] = "0"
-            };
+    /// <summary>Settings for the git one process runs, after those this process was given the same way.</summary>
+    private Dictionary<string, string?> GitSettings(params (string Key, string Value)[] settings)
+    {
+        var inherited = int.TryParse(cli.Environment.GetVariable("GIT_CONFIG_COUNT"), out var count) && count > 0 ? count : 0;
+        var variables = new Dictionary<string, string?> { ["GIT_CONFIG_COUNT"] = $"{inherited + settings.Length}" };
+
+        foreach (var (index, (key, value)) in settings.Index())
+        {
+            variables[$"GIT_CONFIG_KEY_{inherited + index}"] = key;
+            variables[$"GIT_CONFIG_VALUE_{inherited + index}"] = value;
         }
+
+        return variables;
     }
 
     private IEnumerable<string> BuildProperties => project.BuildProperties.Select(p => $"-p:{p}");
@@ -107,14 +107,14 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         var parentRepository = await Git(["rev-parse", "--show-toplevel"], cancellationToken, Path.GetDirectoryName(project.Directory));
 
         // A project's paths go past Windows' 260 characters; the setting stays in the repository that holds them, not in the user's git configuration
-        if (parentRepository.Succeeded)
+        if (parentRepository.Succeeded && IsHomeDirectory(parentRepository.Output.Trim()) is false)
         {
             if (cli.Environment.IsWindows)
             {
                 await Git(["config", "core.longpaths", "true"], cancellationToken, Path.GetDirectoryName(project.Directory));
             }
 
-            return StepResult.Skipped("Skipped git", $"the project is inside {parentRepository.Output.Trim()}, an existing repository");
+            return StepResult.Skipped("Skipped git", $"the project is inside {parentRepository.Output.Trim()}, an existing repository") with { Hint = "For a repository of its own, run git init -b main in its folder." };
         }
 
         var init = await Git(["init", "-b", "main"], cancellationToken);
@@ -162,7 +162,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             var github = await GitHubIdentityAsync(cancellationToken);
             fromGitHub = github is not null;
             var name = github?.Name ?? cli.Environment.GetVariable("USERNAME") ?? cli.Environment.GetVariable("USER") ?? Path.GetFileName(cli.Environment.HomeDirectory.TrimEnd('/', '\\'));
-            var email = github?.Email ?? $"{(GitEmailRegex().Replace(name, ".").Trim('.') is { Length: > 0 } local ? local : "user")}@git.com";
+            var email = github?.Email ?? $"{(GitEmailRegex().Replace(name, ".").Trim('.') is { Length: > 0 } local ? local : "user")}@users.invalid";
             await Git(["config", "user.name", name], cancellationToken);
             await Git(["config", "user.email", email], cancellationToken);
             commit = await Git(["commit", "-q", "-m", message], cancellationToken);
@@ -208,21 +208,8 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             : null;
     }
 
-    /// <summary>
-    /// The repository's commits from now on as the GitHub account just signed in to, when bit new gave it the user name before gh was
-    /// signed in. The first commit keeps its author: the project's license names that commit.
-    /// </summary>
-    private async Task UseGitHubIdentityAsync(CancellationToken cancellationToken)
-    {
-        var email = await Git(["config", "--local", "user.email"], cancellationToken);
-
-        if (email.Succeeded is false || email.Output.Trim().EndsWith("@git.com", StringComparison.OrdinalIgnoreCase) is false
-            || await GitHubIdentityAsync(cancellationToken) is not { } github)
-            return;
-
-        await Git(["config", "user.name", github.Name], cancellationToken);
-        await Git(["config", "user.email", github.Email], cancellationToken);
-    }
+    /// <summary>A home folder kept in git, such as for its dotfiles, isn't the repository of the projects in it.</summary>
+    private bool IsHomeDirectory(string folder) => string.Equals(RealPath.Of(folder), RealPath.Of(cli.Environment.HomeDirectory), cli.Environment.IsLinux ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase);
 
     public Task<StepResult> GitHooksAsync(Action<string> progress, CancellationToken cancellationToken) => GitHooks.SetUpAsync(cli, project.Directory, cancellationToken);
 
@@ -282,7 +269,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         }
 
         var administrator = needsAdministrator ? cli.Administrator : null;
-        var result = await Dotnet(["workload", "install", .. needed], cancellationToken, progress, TimeSpan.FromMinutes(60), administrator);
+        var result = await OutsideTheProjectAsync(folder => Dotnet(["workload", "install", .. needed], cancellationToken, progress, TimeSpan.FromMinutes(60), administrator, folder));
 
         if (result.Succeeded is false && cli.Environment.IsWindows is false && NeedsElevation(result.Output) && cli.Environment.IsElevated is false && cli.Runner.FindExecutable("sudo") is not null)
         {
@@ -290,13 +277,13 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
             if (sudoReady)
             {
-                result = await Runner.RunAsync(new ProcessSpec
+                result = await OutsideTheProjectAsync(folder => Runner.RunAsync(new ProcessSpec
                 {
                     FileName = "dotnet",
                     Arguments = ["workload", "install", .. needed],
-                    WorkingDirectory = project.Directory,
+                    WorkingDirectory = folder,
                     OnOutputLine = progress
-                }.WithSudo(Runner), cancellationToken);
+                }.WithSudo(Runner), cancellationToken));
             }
             else
             {
@@ -1391,8 +1378,6 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
     private async Task<StepResult> GitHubSignInAsync(string withoutIt, Action<string> progress, CancellationToken cancellationToken)
     {
-        await Gh(["auth", "setup-git", "--hostname", "github.com", "--force"], cancellationToken);
-
         using var signIn = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         var codeShown = 0;
 
@@ -1401,6 +1386,8 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             FileName = "gh",
             Arguments = ["auth", "login", "--web", "--clipboard", "--git-protocol", "https", "--hostname", "github.com"],
             WorkingDirectory = ExistingDirectory,
+            // gh asks whether git should use its sign-in, unless git does already; the user's own git settings change only after the sign-in
+            Environment = GitSettings(("credential.https://github.com.helper", "!gh auth git-credential")),
             Timeout = TimeSpan.FromMinutes(15),
             OnOutputLine = line =>
             {
@@ -1423,16 +1410,20 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         {
             var result = await login;
 
+            if (result.Succeeded)
+            {
+                await Gh(["auth", "setup-git", "--hostname", "github.com"], cancellationToken);
+                return StepResult.Succeeded("Signed in to GitHub");
+            }
+
             if (skipped is false)
-                return result.Succeeded
-                    ? StepResult.Succeeded("Signed in to GitHub")
-                    : StepResult.Warning("Not signed in to GitHub", "the sign-in didn't finish", "gh auth login --web");
+                return StepResult.Warning("Not signed in to GitHub", "the sign-in didn't finish");
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested is false)
         {
         }
 
-        return StepResult.Warning("Skipped signing in to GitHub", "you pressed Esc", "gh auth login --web");
+        return StepResult.Warning("Skipped signing in to GitHub", "you pressed Esc");
     }
 
     private const string GitHubDevicePage = "https://github.com/login/device";
@@ -1454,26 +1445,26 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
     {
         const string title = "Couldn't create the GitHub repo";
         string[] push = ["git push -u origin main", "gh repo edit --default-branch main"];
-        var followUp = InProject([$"gh repo create {project.Name} --private --source . --remote origin", "gh auth setup-git", .. push]);
+        string[] create = [$"gh repo create {project.Name} --private --source . --remote origin", "gh auth setup-git", .. push];
+        var followUp = InProject(create);
 
         if (project.GitReady is false)
-            return StepResult.Skipped("Skipped the GitHub repo", "git has nothing committed to push");
+            return StepResult.Failed(title, "the project has no first commit to push", InProject(["git init -b main", "git add -A", $"git commit -m \"Create {project.Name} with bit new\"", .. create]), resultCode: "github.no-commit");
 
         if (Runner.FindExecutable("gh") is null)
             return StepResult.Failed(title, "the GitHub CLI isn't installed", followUp, resultCode: "tool.gh.missing", hint: "Install it from https://cli.github.com");
 
-        if ((await Gh(["auth", "status"], cancellationToken)).Succeeded is false)
-            return StepResult.Warning("Didn't create the GitHub repo", "you aren't signed in to GitHub", $"gh auth login --web\n{followUp}", resultCode: "github.signin");
+        if (await IsSignedInToGitHubAsync(cancellationToken) is false)
+            return StepResult.Failed(title, "you aren't signed in to GitHub", $"gh auth login --web\n{followUp}", resultCode: "github.signin");
 
-        var create = await Gh(["repo", "create", project.Name, "--private", "--source", ".", "--remote", "origin"], cancellationToken, progress);
+        var created = await Gh(["repo", "create", project.Name, "--private", "--source", ".", "--remote", "origin"], cancellationToken, progress);
 
-        if (create.Succeeded is false)
-            return StepResult.FromProcess(create, "", title, followUp);
+        if (created.Succeeded is false)
+            return StepResult.FromProcess(created, "", title, followUp);
 
-        await UseGitHubIdentityAsync(cancellationToken);
         var lockedDown = await LockDownRepositoryAsync(cancellationToken);
         string[] lockDown = lockedDown ? [] : ["bit pipeline"];
-        await Gh(["auth", "setup-git"], cancellationToken);
+        await Gh(["auth", "setup-git", "--hostname", "github.com"], cancellationToken);
         var pushed = await Git(["push", "-u", "origin", "main"], cancellationToken);
 
         if (pushed.Succeeded is false)
@@ -1521,9 +1512,12 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
     private string DotnetInProject(IEnumerable<string> arguments) => ProcessSpec.DotnetIn(project.Directory, cli.Environment.Os, arguments);
 
+    // Without it gh picks the host itself, such as a company's
+    private static readonly Dictionary<string, string?> gitHubDotCom = new() { ["GH_HOST"] = "github.com" };
+
     private Task<ProcessResult> Gh(string[] arguments, CancellationToken cancellationToken, Action<string>? progress = null)
     {
-        return Runner.RunAsync(new ProcessSpec { FileName = "gh", Arguments = arguments, WorkingDirectory = ExistingDirectory, OnOutputLine = progress, Timeout = TimeSpan.FromMinutes(5) }, cancellationToken);
+        return Runner.RunAsync(new ProcessSpec { FileName = "gh", Arguments = arguments, WorkingDirectory = ExistingDirectory, Environment = gitHubDotCom, OnOutputLine = progress, Timeout = TimeSpan.FromMinutes(5) }, cancellationToken);
     }
 
     /// <summary>The project's folder, or the current one while bit setup has yet to clone the project into it.</summary>
@@ -1640,13 +1634,13 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         return Runner.RunAsync(new ProcessSpec { FileName = "git", Arguments = arguments, WorkingDirectory = workingDirectory ?? project.Directory, Environment = GitWithoutAutoMaintenance, Timeout = TimeSpan.FromMinutes(5) }, cancellationToken);
     }
 
-    private Task<ProcessResult> Dotnet(string[] arguments, CancellationToken cancellationToken, Action<string>? progress, TimeSpan timeout, AdministratorSession? administrator = null)
+    private Task<ProcessResult> Dotnet(string[] arguments, CancellationToken cancellationToken, Action<string>? progress, TimeSpan timeout, AdministratorSession? administrator = null, string? folder = null)
     {
         var spec = new ProcessSpec
         {
             FileName = "dotnet",
             Arguments = arguments,
-            WorkingDirectory = project.Directory,
+            WorkingDirectory = folder ?? project.Directory,
             OnOutputLine = progress,
             Timeout = timeout,
             Environment = new Dictionary<string, string?> { ["DOTNET_NOLOGO"] = "1", ["MSBUILDTERMINALLOGGER"] = "off", ["DOTNET_CLI_UI_LANGUAGE"] = "en" }
@@ -1655,33 +1649,39 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         return administrator is null ? Runner.RunAsync(spec, cancellationToken) : administrator.RunAsync(spec, cancellationToken);
     }
 
-    private async Task<T> WithAndroidInstallerAsync<T>(string[] directories, Func<ProcessSpec, Task<T>> run)
+    private Task<T> WithAndroidInstallerAsync<T>(string[] directories, Func<ProcessSpec, Task<T>> run) => OutsideTheProjectAsync(folder =>
     {
-        var folder = System.IO.Directory.CreateTempSubdirectory("bit-android-").FullName;
+        File.WriteAllText(Path.Combine(folder, "android.csproj"), $"""
+            <Project Sdk="Microsoft.NET.Sdk">
+                <PropertyGroup>
+                    <TargetFramework>{project.TargetFrameworkVersion}-android</TargetFramework>
+                </PropertyGroup>
+            </Project>
+            """);
+
+        return run(new ProcessSpec
+        {
+            FileName = "dotnet",
+            Arguments = ["build", "android.csproj", "-t:InstallAndroidDependencies", "-p:AcceptAndroidSDKLicenses=True", "-noAutoResponse", "-p:ImportDirectoryBuildProps=false", "-p:ImportDirectoryBuildTargets=false", "-p:ImportDirectoryPackagesProps=false", .. directories],
+            WorkingDirectory = folder,
+            Timeout = TimeSpan.FromMinutes(60),
+            Environment = new Dictionary<string, string?> { ["DOTNET_NOLOGO"] = "1", ["MSBUILDTERMINALLOGGER"] = "off", ["DOTNET_CLI_UI_LANGUAGE"] = "en" }
+        });
+    });
+
+    /// <summary>Runs an install in an empty folder with the project's global.json alone, so no other file of the project says what gets installed on the machine.</summary>
+    private async Task<T> OutsideTheProjectAsync<T>(Func<string, Task<T>> run)
+    {
+        var folder = System.IO.Directory.CreateTempSubdirectory("bit-install-").FullName;
 
         try
         {
-            File.WriteAllText(Path.Combine(folder, "android.csproj"), $"""
-                <Project Sdk="Microsoft.NET.Sdk">
-                    <PropertyGroup>
-                        <TargetFramework>{project.TargetFrameworkVersion}-android</TargetFramework>
-                    </PropertyGroup>
-                </Project>
-                """);
-
             if (TemplateRequirements.FromProject(project).Sdk is { } sdk)
             {
                 File.WriteAllText(Path.Combine(folder, "global.json"), sdk.GlobalJson);
             }
 
-            return await run(new ProcessSpec
-            {
-                FileName = "dotnet",
-                Arguments = ["build", "android.csproj", "-t:InstallAndroidDependencies", "-p:AcceptAndroidSDKLicenses=True", "-noAutoResponse", "-p:ImportDirectoryBuildProps=false", "-p:ImportDirectoryBuildTargets=false", "-p:ImportDirectoryPackagesProps=false", .. directories],
-                WorkingDirectory = folder,
-                Timeout = TimeSpan.FromMinutes(60),
-                Environment = new Dictionary<string, string?> { ["DOTNET_NOLOGO"] = "1", ["MSBUILDTERMINALLOGGER"] = "off", ["DOTNET_CLI_UI_LANGUAGE"] = "en" }
-            });
+            return await run(folder);
         }
         finally
         {
