@@ -599,6 +599,12 @@ public partial class ProjectMonitoringTests
                 return $"held-{Guid.NewGuid():N}";
             }
 
+            if (job.Method.Name == nameof(ProjectAlerter.TellNewRecipient))
+            {
+                emails.NewRecipients.Enqueue(job);
+                return $"held-{Guid.NewGuid():N}";
+            }
+
             return inner.Create(job, state);
         }
 
@@ -615,6 +621,9 @@ public partial class ProjectMonitoringTests
         private readonly System.Collections.Concurrent.ConcurrentQueue<HeldEmail> held = [];
 
         public IReadOnlyCollection<HeldEmail> All => held;
+
+        /// <summary>The jobs that tell an admin they get someone's alerts now, for the test to run.</summary>
+        public System.Collections.Concurrent.ConcurrentQueue<Hangfire.Common.Job> NewRecipients { get; } = [];
 
         public void Add(HeldEmail email) => held.Enqueue(email);
     }

@@ -907,6 +907,12 @@
   <data name="MonitoringTestAlertBody" xml:space="preserve">
     <value>bit Fabric 关于 {0} 的警报将发送到这里。</value>
   </data>
+  <data name="MonitoringAlertsNowYoursTitle" xml:space="preserve">
+    <value>您现在会收到 {0} 的警报</value>
+  </data>
+  <data name="MonitoringAlertsNowYoursBody" xml:space="preserve">
+    <value>这些警报原本只发送给 {0}，而此人已不在团队中。要选择由谁接收，请打开项目的“警报”选项卡。</value>
+  </data>
   <data name="MonitoringAlertResolvedTitle" xml:space="preserve">
     <value>已结束：{0}</value>
   </data>

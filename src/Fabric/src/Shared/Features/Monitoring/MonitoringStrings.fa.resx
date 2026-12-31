@@ -907,6 +907,12 @@
   <data name="MonitoringTestAlertBody" xml:space="preserve">
     <value>هشدارهای bit Fabric دربارهٔ {0} اینجا به شما می‌رسد.</value>
   </data>
+  <data name="MonitoringAlertsNowYoursTitle" xml:space="preserve">
+    <value>هشدارهای {0} از این پس به شما می‌رسد</value>
+  </data>
+  <data name="MonitoringAlertsNowYoursBody" xml:space="preserve">
+    <value>این هشدارها فقط به {0} می‌رسید که دیگر در تیم نیست. برای انتخاب گیرنده‌ها، زبانهٔ «هشدارها»ی پروژه را باز کنید.</value>
+  </data>
   <data name="MonitoringAlertResolvedTitle" xml:space="preserve">
     <value>تمام شد: {0}</value>
   </data>

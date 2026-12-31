@@ -907,6 +907,12 @@
   <data name="MonitoringTestAlertBody" xml:space="preserve">
     <value>Hier bereiken de meldingen van bit Fabric over {0} je.</value>
   </data>
+  <data name="MonitoringAlertsNowYoursTitle" xml:space="preserve">
+    <value>Je krijgt nu de meldingen van {0}</value>
+  </data>
+  <data name="MonitoringAlertsNowYoursBody" xml:space="preserve">
+    <value>Ze gingen naar {0}, die niet meer in het team zit, en naar niemand anders. Open het tabblad Meldingen van het project om te kiezen wie ze krijgt.</value>
+  </data>
   <data name="MonitoringAlertResolvedTitle" xml:space="preserve">
     <value>Voorbij: {0}</value>
   </data>

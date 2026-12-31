@@ -907,6 +907,12 @@
   <data name="MonitoringTestAlertBody" xml:space="preserve">
     <value>Det er her, bit Fabrics alarmer om {0} når dig.</value>
   </data>
+  <data name="MonitoringAlertsNowYoursTitle" xml:space="preserve">
+    <value>Du får nu alarmerne for {0}</value>
+  </data>
+  <data name="MonitoringAlertsNowYoursBody" xml:space="preserve">
+    <value>{0} fik dem, men er ikke længere i teamet, og ingen andre fik dem. Åbn projektets fane Alarmer for at vælge, hvem der får dem.</value>
+  </data>
   <data name="MonitoringAlertResolvedTitle" xml:space="preserve">
     <value>Overstået: {0}</value>
   </data>

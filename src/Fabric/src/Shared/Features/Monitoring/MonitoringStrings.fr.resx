@@ -907,6 +907,12 @@
   <data name="MonitoringTestAlertBody" xml:space="preserve">
     <value>C'est ici que les alertes de bit Fabric concernant {0} vous parviennent.</value>
   </data>
+  <data name="MonitoringAlertsNowYoursTitle" xml:space="preserve">
+    <value>Vous recevez désormais les alertes de {0}</value>
+  </data>
+  <data name="MonitoringAlertsNowYoursBody" xml:space="preserve">
+    <value>Elles allaient à {0}, qui n'est plus dans l'équipe, et à personne d'autre. Pour choisir qui les reçoit, ouvrez l'onglet Alertes du projet.</value>
+  </data>
   <data name="MonitoringAlertResolvedTitle" xml:space="preserve">
     <value>Terminé : {0}</value>
   </data>

@@ -100,6 +100,35 @@ public partial class ProjectAlerter
         return alerts;
     }
 
+    /// <summary>
+    /// Tells an admin that they get the alerts of someone who left the team (See TeamDeparture), by push and email, in the
+    /// language their routes have now. One message for all the projects whose routes are still theirs.
+    /// </summary>
+    public async Task TellNewRecipient(Guid userId, Guid[] monitoringIds, string? whoLeft, CancellationToken cancellationToken)
+    {
+        var routes = await dbContext.ProjectAlertRoutes.IgnoreQueryFilters()
+            .Include(route => route.User)
+            .Include(route => route.Monitoring)
+            .Where(route => monitoringIds.Contains(route.MonitoringId) && route.UserId == userId)
+            .OrderBy(route => route.Monitoring!.Name)
+            .ToListAsync(cancellationToken);
+
+        if (routes.Count is 0)
+            return;
+
+        var route = routes[0];
+        var projects = routes.Select(route => route.Monitoring!).DistinctBy(project => project.Id).ToArray();
+        var names = string.Join(", ", projects.Select(project => project.Name));
+
+        var message = InCulture(route.Culture, () => new Message(
+            localizer[nameof(AppStrings.MonitoringAlertsNowYoursTitle), names],
+            localizer[nameof(AppStrings.MonitoringAlertsNowYoursBody), whoLeft ?? "?"],
+            projects is [var project] ? $"{PageUrls.ProjectEnvironment(project.ProjectId, project.Id)}?tab=alerts" : PageUrls.Projects));
+
+        await Push(route, message, cancellationToken);
+        await Email(names, route, message);
+    }
+
     private async Task<List<ProjectAlert>> Send(ProjectMonitoring project, ProjectIncident? incident, ProjectAlertKind kind, List<ProjectAlertRoute> routes, CancellationToken cancellationToken)
     {
         List<ProjectAlert> alerts = [];
@@ -125,7 +154,7 @@ public partial class ProjectAlerter
                 (alert.Succeeded, alert.Problem, alert.ProblemStatusCode) = route.Channel switch
                 {
                     ProjectAlertChannel.Push => await Push(route, message, cancellationToken),
-                    ProjectAlertChannel.Email => await Email(project, route, message),
+                    ProjectAlertChannel.Email => await Email(project.Name, route, message),
                     ProjectAlertChannel.Sms => Sms(route, message),
                     _ => await Webhook(project, incident, kind, route, message, cancellationToken)
                 };
@@ -189,7 +218,7 @@ public partial class ProjectAlerter
         return reached > 0 ? (true, null, null) : (false, ProjectAlertProblem.NoDevice, null);
     }
 
-    private async Task<(bool, ProjectAlertProblem?, int?)> Email(ProjectMonitoring project, ProjectAlertRoute route, Message message)
+    private async Task<(bool, ProjectAlertProblem?, int?)> Email(string? projectName, ProjectAlertRoute route, Message message)
     {
         if (route.User?.Email is not { Length: > 0 } email || route.User.EmailConfirmed is false)
             return (false, ProjectAlertProblem.NoConfirmedEmail, null);
@@ -200,7 +229,7 @@ public partial class ProjectAlerter
         {
             Title = message.Title,
             Body = message.Body,
-            ProjectName = project.Name ?? "",
+            ProjectName = projectName ?? "",
             Link = new Uri($"{webAppUrl.TrimEnd('/')}{message.PagePath}"),
             WebAppUrl = new Uri(webAppUrl)
         }));

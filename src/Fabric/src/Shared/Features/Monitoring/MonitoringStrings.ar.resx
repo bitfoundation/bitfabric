@@ -907,6 +907,12 @@
   <data name="MonitoringTestAlertBody" xml:space="preserve">
     <value>هنا ستصلك تنبيهات bit Fabric بشأن {0}.</value>
   </data>
+  <data name="MonitoringAlertsNowYoursTitle" xml:space="preserve">
+    <value>تصلك الآن تنبيهات {0}</value>
+  </data>
+  <data name="MonitoringAlertsNowYoursBody" xml:space="preserve">
+    <value>كانت تصل إلى {0} الذي لم يعد في الفريق، ولم تكن تصل إلى أحد غيره. لاختيار من تصله، افتح علامة تبويب «التنبيهات» في المشروع.</value>
+  </data>
   <data name="MonitoringAlertResolvedTitle" xml:space="preserve">
     <value>انتهى: {0}</value>
   </data>
