@@ -36,7 +36,13 @@ public partial class RequestHeadersDelegatingHandler(ITelemetryContext telemetry
         }
         else
         {
-            request.Headers.Remove("X-Origin"); // It gets added by default in Program.Services.cs of Client projects and it might be rejected by some external APIs due to CORS limitations.
+            // The headers HttpClient adds by default (See Program.Services.cs of the Client and Server.Web projects) tell our own api who
+            // the visitor is, and a browser may not send them to every external api because of CORS.
+            foreach (var name in request.Headers.Select(header => header.Key)
+                .Where(name => name is "Referer" || name.StartsWith("X-", StringComparison.OrdinalIgnoreCase) || name.StartsWith("cf-", StringComparison.OrdinalIgnoreCase)).ToArray())
+            {
+                request.Headers.Remove(name);
+            }
         }
 
         // UpdateSession, SignOut, Delete and DeleteAccessTokenCookie write the access_token cookie pre-rendering reads, so the Blazor WebAssembly app Server.Web

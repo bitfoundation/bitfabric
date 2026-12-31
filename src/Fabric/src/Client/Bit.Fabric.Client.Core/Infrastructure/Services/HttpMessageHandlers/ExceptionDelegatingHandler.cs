@@ -54,7 +54,7 @@ public partial class ExceptionDelegatingHandler(PubSubService pubSubService,
                     string.IsNullOrWhiteSpace(requestIdValue) is false &&
                     response.Content.Headers.ContentType?.MediaType?.Contains("application/json", StringComparison.InvariantCultureIgnoreCase) is true)
                 {
-                    var problemDetails = (await response.Content.ReadFromJsonAsync(jsonSerializerOptions.GetTypeInfo<AppProblemDetails>(), cancellationToken))!;
+                    var problemDetails = (await response.Content.ReadFromJsonAsync(jsonSerializerOptions.GetTypeInfo<AppProblemDetails>(), timeout.Token))!;
 
                     throw problemDetails;
                 }
@@ -65,7 +65,7 @@ public partial class ExceptionDelegatingHandler(PubSubService pubSubService,
                     response.Content.Headers.ContentType?.MediaType is "text/plain")
                 {
                     // A plain localized message, such as AttachmentController's image validation errors
-                    throw new BadRequestException(await response.Content.ReadAsStringAsync(cancellationToken));
+                    throw new BadRequestException(await response.Content.ReadAsStringAsync(timeout.Token));
                 }
 
                 if (response.StatusCode is HttpStatusCode.Unauthorized)
@@ -83,6 +83,12 @@ public partial class ExceptionDelegatingHandler(PubSubService pubSubService,
 
                 response.EnsureSuccessStatusCode();
 
+                // The generated client reads the answer after this handler is done, where neither the time limit nor the errors below reach it.
+                if (request.HasWholeAnswer())
+                {
+                    await response.Content.LoadIntoBufferAsync(timeout.Token);
+                }
+
                 request.Options.Set(new(RequestOptionNames.LogLevel), LogLevel.Information);
 
                 return response;
@@ -92,12 +98,13 @@ public partial class ExceptionDelegatingHandler(PubSubService pubSubService,
                 pubSubService.Publish(ClientAppMessages.FORCE_UPDATE, persistent: true);
                 throw;
             }
-            catch (Exception exp) when (exceptionHandler.IsTransientException(exp) || (exp is HttpRequestException && serverCommunicationSuccess is false))
+            // What the caller cancelled stays a cancellation, which no page shows.
+            catch (Exception exp) when (cancellationToken.IsCancellationRequested is false
+                && (exceptionHandler.IsTransientException(exp) || (exp is HttpRequestException && serverCommunicationSuccess is false)))
             {
                 serverCommunicationSuccess = false; // Let's treat the server communication as failed if an exception is caught here.
-                var timedOut = timeout.IsCancellationRequested && cancellationToken.IsCancellationRequested is false;
                 // With the cancellation inside it, the error would be ignored (See IgnoreException).
-                throw timedOut
+                throw timeout.IsCancellationRequested
                     ? new TransientException(localizer[nameof(AppStrings.TransientException)])
                     : new TransientException(localizer[nameof(AppStrings.TransientException)], exp);
             }

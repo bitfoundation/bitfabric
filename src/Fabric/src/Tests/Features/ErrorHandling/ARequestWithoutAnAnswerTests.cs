@@ -1,4 +1,6 @@
 using Bit.Fabric.Client.Core.Infrastructure.Services.HttpMessageHandlers;
+using Bit.Fabric.Shared.Features.Diagnostic;
+using Bit.Fabric.Shared.Features.Statistics;
 
 namespace Bit.Fabric.Tests.Features.ErrorHandling;
 
@@ -24,6 +26,7 @@ public class ARequestWithoutAnAnswerTests
 
         var cancelled = await SendToASilentServer(client, timeout: TimeSpan.FromMinutes(1), cancelAfter: TimeSpan.FromMilliseconds(100));
         Assert.IsTrue(exceptionHandler.IgnoreException(cancelled), $"Leaving a page shows an error: {cancelled}");
+        Assert.IsNotInstanceOfType<KnownException>(cancelled, "A page that shows its request's errors itself shows one for being left.");
         Assert.IsEmpty(onlineChanges, "Leaving a page changes the connection's sign.");
 
         var unanswered = await SendToASilentServer(client, timeout: TimeSpan.FromMilliseconds(100), cancelAfter: TimeSpan.FromMinutes(1));
@@ -32,14 +35,48 @@ public class ARequestWithoutAnAnswerTests
         Assert.IsFalse(onlineChanges.Single(), "The app says it is online while its server doesn't answer.");
     }
 
-    private static async Task<Exception> SendToASilentServer(AppClient client, TimeSpan timeout, TimeSpan cancelAfter)
+    /// <summary>The same limit and message for an answer that stops halfway, while one read item by item takes the time it needs.</summary>
+    [TestMethod]
+    public async Task AnAnswerThatStopsHalfway_Should_EndLikeNoAnswer()
     {
-        using var invoker = new HttpMessageInvoker(new ExceptionDelegatingHandler(client.Services.GetRequiredService<PubSubService>(),
+        await using var server = new AppTestServer();
+        await server.Build().Start(TestContext.CancellationToken);
+        await using var client = server.CreateAppClient();
+
+        using var stalled = new HttpMessageInvoker(CreateHandler(client, TimeSpan.FromMilliseconds(100), new HalfwayHandler(new StalledStream())));
+        await Assert.ThrowsExactlyAsync<TransientException>(() => stalled.SendAsync(CreateRequest(client, typeof(IStatisticsController), nameof(IStatisticsController.GetNugetStats), typeof(string)), TestContext.CancellationToken));
+
+        using var streamed = await stalled.SendAsync(CreateRequest(client, typeof(IDiagnosticController), nameof(IDiagnosticController.PerformDiagnostic), typeof(string), typeof(string)), TestContext.CancellationToken);
+        Assert.IsTrue(streamed.IsSuccessStatusCode);
+
+        using var cutOff = new HttpMessageInvoker(CreateHandler(client, TimeSpan.FromMinutes(1), new HalfwayHandler(new CutOffStream())));
+        var error = await Assert.ThrowsExactlyAsync<TransientException>(() => cutOff.SendAsync(CreateRequest(client, typeof(IStatisticsController), nameof(IStatisticsController.GetNugetStats), typeof(string)), TestContext.CancellationToken));
+        Assert.IsNotNull(error.InnerException, "The app doesn't ask for an answer again that was cut off.");
+    }
+
+    private static ExceptionDelegatingHandler CreateHandler(AppClient client, TimeSpan timeout, HttpMessageHandler transport)
+        => new(client.Services.GetRequiredService<PubSubService>(),
             client.Services.GetRequiredService<IStringLocalizer<AppStrings>>(),
             client.Services.GetRequiredService<JsonSerializerOptions>(),
             client.Services.GetRequiredService<ClientExceptionHandlerBase>(),
-            new SilentHandler())
-        { Timeout = timeout });
+            transport)
+        { Timeout = timeout };
+
+    /// <summary>What the generated client of a controller's interface sends.</summary>
+    private static HttpRequestMessage CreateRequest(AppClient client, Type controllerType, string action, params Type[] parameters)
+    {
+        var request = new HttpRequestMessage(HttpMethod.Get, new Uri(client.Server.WebAppAddress, "api/v1/Test"));
+        request.Options.Set(new(RequestOptionNames.LogScopeData), new Dictionary<string, object?>());
+        request.Options.Set(new(RequestOptionNames.IControllerType), controllerType);
+        request.Options.Set(new(RequestOptionNames.ActionName), action);
+        request.Options.Set(new(RequestOptionNames.ActionParametersInfo), parameters.Append(typeof(CancellationToken)).Select((type, index) => (type, index)).ToDictionary(parameter => $"{parameter.index}", parameter => parameter.type));
+
+        return request;
+    }
+
+    private static async Task<Exception> SendToASilentServer(AppClient client, TimeSpan timeout, TimeSpan cancelAfter)
+    {
+        using var invoker = new HttpMessageInvoker(CreateHandler(client, timeout, new SilentHandler()));
 
         using var request = new HttpRequestMessage(HttpMethod.Post, new Uri(client.Server.WebAppAddress, "api/v1/Test"));
         request.Options.Set(new(RequestOptionNames.LogScopeData), new Dictionary<string, object?>());
@@ -55,5 +92,23 @@ public class ARequestWithoutAnAnswerTests
             await Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken);
             throw new InvalidOperationException();
         }
+    }
+
+    private sealed class HalfwayHandler(Stream body) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            => Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StreamContent(body) });
+    }
+
+    private sealed class StalledStream : MemoryStream
+    {
+        public override async Task CopyToAsync(Stream destination, int bufferSize, CancellationToken cancellationToken)
+            => await Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken);
+    }
+
+    private sealed class CutOffStream : MemoryStream
+    {
+        public override Task CopyToAsync(Stream destination, int bufferSize, CancellationToken cancellationToken)
+            => throw new HttpIOException(HttpRequestError.ResponseEnded);
     }
 }

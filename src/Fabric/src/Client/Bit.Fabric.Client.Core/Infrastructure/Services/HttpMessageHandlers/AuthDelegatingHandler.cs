@@ -22,7 +22,8 @@ public partial class AuthDelegatingHandler(IJSRuntime jsRuntime,
                 (request.Headers.Authorization is null || request.RequestUri?.AbsolutePath.EndsWith("/app-hub", StringComparison.Ordinal) is true))
             {
                 var accessToken = await tokenProvider.GetAccessToken();
-                if (string.IsNullOrWhiteSpace(accessToken) is false && request.HasAuthorizedApiAttribute())
+                // An upload can't be sent again after a 401: a picked file is read once.
+                if (string.IsNullOrWhiteSpace(accessToken) is false && (request.HasAuthorizedApiAttribute() || request.Content is MultipartContent))
                 {
                     if (IAuthTokenProvider.ParseAccessToken(accessToken, validateExpiry: true).IsAuthenticated() is false)
                     {

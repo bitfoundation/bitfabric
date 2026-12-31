@@ -2,7 +2,7 @@ namespace System.Net.Http;
 
 public static class HttpRequestExtensions
 {
-    private static readonly ConcurrentDictionary<(Type ControllerType, string ActionName, string ParameterTypes, Type AttributeType), bool> apiAttributes = new();
+    private static readonly ConcurrentDictionary<(Type ControllerType, string ActionName, string ParameterTypes, Type Subject), bool> apiChecks = new();
 
     extension(HttpRequestMessage request)
     {
@@ -15,14 +15,6 @@ public static class HttpRequestExtensions
         }
 
         /// <summary>
-        /// <see cref="NoRetryPolicyAttribute"/>
-        /// </summary>
-        public bool HasNoRetryPolicyAttribute()
-        {
-            return request.HasApiAttribute<NoRetryPolicyAttribute>();
-        }
-
-        /// <summary>
         /// <see cref="ExternalApiAttribute"/>
         /// </summary>
         public bool HasExternalApiAttribute()
@@ -30,8 +22,25 @@ public static class HttpRequestExtensions
             return request.HasApiAttribute<ExternalApiAttribute>();
         }
 
+        /// <summary>
+        /// Whether the caller, a controller's interface, takes the answer as one value. An <see cref="IAsyncEnumerable{T}"/> is
+        /// read item by item, while the server still writes it.
+        /// </summary>
+        public bool HasWholeAnswer()
+        {
+            return request.CheckApi(typeof(IAsyncEnumerable<>),
+                (_, method) => (method.ReturnType.IsGenericType && method.ReturnType.GetGenericTypeDefinition() == typeof(IAsyncEnumerable<>)) is false);
+        }
+
         private bool HasApiAttribute<TApiAttribute>()
             where TApiAttribute : Attribute
+        {
+            return request.CheckApi(typeof(TApiAttribute),
+                (controllerType, method) => controllerType.GetCustomAttribute<TApiAttribute>(inherit: true) is not null || method.GetCustomAttribute<TApiAttribute>() is not null);
+        }
+
+        /// <summary>The kept answer of <paramref name="check"/>, or false for a request no controller's interface sent.</summary>
+        private bool CheckApi(Type subject, Func<Type, MethodInfo, bool> check)
         {
             if (request.Options.TryGetValue(new(RequestOptionNames.IControllerType), out Type? controllerType) is false)
                 return false;
@@ -39,13 +48,8 @@ public static class HttpRequestExtensions
             var actionName = (string)request.Options.GetValueOrDefault(RequestOptionNames.ActionName)!;
             var parameterTypes = ((Dictionary<string, Type>)request.Options.GetValueOrDefault(RequestOptionNames.ActionParametersInfo)!).Select(p => p.Value).ToArray();
 
-            return apiAttributes.GetOrAdd((controllerType!, actionName, string.Join(',', parameterTypes.Select(t => t.FullName)), typeof(TApiAttribute)), _ =>
-            {
-                var method = controllerType!.GetMethod(actionName, parameterTypes)!;
-
-                return controllerType.GetCustomAttribute<TApiAttribute>(inherit: true) is not null ||
-                       method.GetCustomAttribute<TApiAttribute>() is not null;
-            });
+            return apiChecks.GetOrAdd((controllerType!, actionName, string.Join(',', parameterTypes.Select(t => t.FullName)), subject),
+                _ => check(controllerType!, controllerType!.GetMethod(actionName, parameterTypes)!));
         }
     }
 }

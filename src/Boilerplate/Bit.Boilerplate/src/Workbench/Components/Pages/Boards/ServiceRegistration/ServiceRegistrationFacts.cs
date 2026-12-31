@@ -152,7 +152,7 @@ public static class ServiceRegistrationFacts
                     // ... the server's address, and Client.Core's handlers
                 });
                 services.AddScoped<ClientExceptionHandlerBase, WebClientExceptionHandler>();
-                services.AddTransient<IPrerenderStateService, WebClientPrerenderStateService>();
+                services.AddScoped<IPrerenderStateService, WebClientPrerenderStateService>(); // One for every api client, as only the first to ask learns how old the page is.
             }
         }
 

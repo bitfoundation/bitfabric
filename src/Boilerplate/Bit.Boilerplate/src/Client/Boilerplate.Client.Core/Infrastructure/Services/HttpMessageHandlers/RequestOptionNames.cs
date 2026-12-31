@@ -1,8 +1,9 @@
 namespace Boilerplate.Client.Core.Infrastructure.Services.HttpMessageHandlers;
 
 /// <summary>
-/// The generated HTTP client proxy by Bit.SourceGenerators will automatically include these request options in the constructed HttpRequestMessage.
-/// You can access these values within HTTP message handlers, such as  <see cref="HttpRequestExtensions.HasAuthorizedApiAttribute(HttpRequestMessage)"/>.
+/// What the message handlers know of a request. The client Bit.SourceGenerators writes sets the controller, the action and
+/// the types, <see cref="LoggingDelegatingHandler"/> sets <see cref="LogLevel"/> and <see cref="LogScopeData"/>, and a caller
+/// that expects other status codes than a success sets <see cref="AllowedStatusCodes"/>.
 /// </summary>
 public partial class RequestOptionNames
 {

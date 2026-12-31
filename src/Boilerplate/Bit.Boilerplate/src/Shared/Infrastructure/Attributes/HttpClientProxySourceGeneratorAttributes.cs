@@ -37,15 +37,6 @@ internal partial class HttpPatchAttribute(string? template = null) : Attribute
 }
 
 /// <summary>
-/// Avoid retrying the request upon failure.
-/// </summary>
-[AttributeUsage(AttributeTargets.Method | AttributeTargets.Interface, AllowMultiple = false)]
-public partial class NoRetryPolicyAttribute : Attribute
-{
-
-}
-
-/// <summary>
 /// This `optional` attribute enables `client-side` validation of access token expiry before making any requests to the server. 
 /// By checking the token's validity locally, unnecessary server requests that would result in a 401 response are avoided, 
 /// and the refresh token can be invoked immediately if the access token is expired. 

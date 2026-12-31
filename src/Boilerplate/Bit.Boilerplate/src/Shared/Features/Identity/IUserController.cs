@@ -14,7 +14,7 @@ public interface IUserController : IAppController
     [HttpGet]
     Task<List<UserSessionDto>> GetUserSessions(CancellationToken cancellationToken) => default!;
 
-    [HttpPost, NoRetryPolicy]
+    [HttpPost]
     Task SignOut(CancellationToken cancellationToken);
 
     [HttpPost("{id}")]
