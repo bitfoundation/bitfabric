@@ -17,6 +17,9 @@ public sealed partial class TemplateSource(CliEnvironment environment, IProcessR
 
     private const string InstalledMarker = "installed.txt";
 
+    // In English, so its reason is found in what it writes
+    private static readonly Dictionary<string, string?> english = new() { ["DOTNET_CLI_UI_LANGUAGE"] = "en" };
+
     private string TemplatesDirectory => Path.Combine(environment.BitDirectory, "templates");
 
     public async Task<(TemplatePackage? Package, ProcessResult Result)> EnsureInstalledAsync(string? version, string? packagePath, Action<string>? onOutput, CancellationToken cancellationToken)
@@ -101,9 +104,22 @@ public sealed partial class TemplateSource(CliEnvironment environment, IProcessR
             FileName = "dotnet",
             Arguments = ["new", manifest.ShortName, "--name", name, "--output", outputDirectory, "--debug:custom-hive", package.HiveDirectory, .. templateArguments],
             WorkingDirectory = package.HiveDirectory,
+            Environment = english,
             OnOutputLine = onOutput,
             Timeout = TimeSpan.FromMinutes(10)
         }, cancellationToken);
+    }
+
+    /// <summary>A step that failed, with the reason in dotnet new's words, which go on until an empty line, or else in the last line, which is bit's own.</summary>
+    public static StepResult Failed(string title, ProcessResult result)
+    {
+        var failed = StepResult.FromProcess(result.Succeeded ? result with { ExitCode = 1 } : result, "", title, null);
+        var lines = result.Output.Split('\n').Select(line => line.Trim()).ToList();
+        var error = lines.FindIndex(line => line.StartsWith("Error:", StringComparison.Ordinal) || line.StartsWith("Failed to", StringComparison.Ordinal) || line.Contains("could not be installed", StringComparison.Ordinal));
+
+        return result.NotFound || result.TimedOut
+            ? failed
+            : failed with { Detail = null, Hint = error < 0 ? failed.Hint : string.Join(' ', lines.Skip(error).TakeWhile(line => line.Length > 0).Take(3)) };
     }
 
     public static bool IsVersion(string version) => VersionRegex().IsMatch(version);
@@ -181,26 +197,9 @@ public sealed partial class TemplateSource(CliEnvironment environment, IProcessR
             : null;
     }
 
-    private static ProcessResult LockTimedOut => new() { ExitCode = -1, Output = "Another bit has been installing this template for 10 minutes." };
+    private ProcessResult LockTimedOut => new() { ExitCode = -1, Output = $"bit can't write to {TemplatesDirectory}, or another bit has been installing this template there for 10 minutes." };
 
-    private async Task<FileStream?> LockAsync(string hive, CancellationToken cancellationToken)
-    {
-        Directory.CreateDirectory(TemplatesDirectory);
-
-        for (var attempt = 0; attempt < 600; attempt++)
-        {
-            try
-            {
-                return new FileStream(hive + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
-            }
-            catch (IOException)
-            {
-                await Task.Delay(TimeSpan.FromSeconds(1), cancellationToken);
-            }
-        }
-
-        return null;
-    }
+    private static Task<FileStream?> LockAsync(string hive, CancellationToken cancellationToken) => SelfUpdate.LockAsync(hive + ".lock", TimeSpan.FromMinutes(10), cancellationToken);
 
     private static bool IsCompleteInstall(string hive, string package)
     {
@@ -226,7 +225,7 @@ public sealed partial class TemplateSource(CliEnvironment environment, IProcessR
             using var ownHandler = http is null ? new HttpClientHandler() : null;
             using var client = new HttpClient(http ?? ownHandler!, disposeHandler: false) { Timeout = TimeSpan.FromMinutes(5) };
             client.DefaultRequestHeaders.UserAgent.ParseAdd($"bit-cli/{BuildInfo.Version.Split('+')[0]}");
-            using var response = await client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+            using var response = await client.GetAsync(url, cancellationToken);
 
             if (response.IsSuccessStatusCode is false)
                 return new ProcessResult { ExitCode = -1, Output = $"{url} answered {(int)response.StatusCode}." };
@@ -274,6 +273,7 @@ public sealed partial class TemplateSource(CliEnvironment environment, IProcessR
             FileName = "dotnet",
             Arguments = ["new", "install", package, "--debug:custom-hive", hive, "--force"],
             WorkingDirectory = hive,
+            Environment = english,
             OnOutputLine = onOutput,
             Timeout = TimeSpan.FromMinutes(5)
         }, cancellationToken);

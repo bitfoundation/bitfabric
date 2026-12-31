@@ -147,7 +147,7 @@ public static class MigrationCommand
 
             foreach (var report in failed)
             {
-                cli.Console.Out.MarkupLine($"    {Markup.Escape(report.Result.FollowUp!)}");
+                cli.Console.Commands(report.Result.FollowUp!);
             }
 
             if (cli.Log.FilePath is { } logPath)

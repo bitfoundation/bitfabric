@@ -168,7 +168,7 @@ public sealed partial class ProjectCheck(CliServices cli, ProjectContext project
         if (fix is false && result.ExitCode == 2 && broken.Count > 0)
             return StepResult.Failed($"{Count(broken.Count, "file")} break{(broken.Count == 1 ? "s" : "")} .editorconfig's rules", $"{Listed(broken)} ({string.Join(", ", errors.Select(m => m.Groups["code"].Value).Distinct(StringComparer.Ordinal))})", "bit check --fix fixes them.", resultCode: "format");
 
-        return StepResult.FromProcess(result, "", fix ? "Couldn't fix the code style" : "Couldn't check the code style", $"cd {ProcessSpec.Quote(project.Directory)} && dotnet {string.Join(' ', check)} --verify-no-changes");
+        return StepResult.FromProcess(result, "", fix ? "Couldn't fix the code style" : "Couldn't check the code style", ProcessSpec.DotnetIn(project.Directory, cli.Environment.Os, [.. check, "--verify-no-changes"]));
     }
 
     /// <summary>The formatting of the project's own files, not those git ignores or of a working tree inside the project.</summary>
@@ -187,7 +187,7 @@ public sealed partial class ProjectCheck(CliServices cli, ProjectContext project
         if (fix is false && result.ExitCode == 2 && files.Count > 0)
             return StepResult.Failed($"{Count(files.Count, "file")} need{(files.Count == 1 ? "s" : "")} formatting", Listed(files), "bit check --fix formats them.", resultCode: "format");
 
-        return StepResult.FromProcess(result, "", fix ? "Couldn't format the code" : "Couldn't check the formatting", $"cd {ProcessSpec.Quote(project.Directory)} && dotnet {string.Join(' ', arguments)}");
+        return StepResult.FromProcess(result, "", fix ? "Couldn't format the code" : "Couldn't check the formatting", ProcessSpec.DotnetIn(project.Directory, cli.Environment.Os, arguments));
     }
 
     public async Task<StepResult> TestAsync(string testProject, string? filter, Action<string> progress, CancellationToken cancellationToken)
@@ -196,7 +196,7 @@ public sealed partial class ProjectCheck(CliServices cli, ProjectContext project
         var folder = Path.GetDirectoryName(testProject)!;
         var name = Path.GetFileNameWithoutExtension(testProject);
         var result = await cli.Runner.RunAsync(Dotnet(arguments, folder, progress, TimeSpan.FromMinutes(60)), cancellationToken);
-        var followUp = $"cd {ProcessSpec.Quote(folder)} && dotnet {string.Join(' ', arguments.Select(ProcessSpec.Quote))}";
+        var followUp = ProcessSpec.DotnetIn(folder, cli.Environment.Os, arguments);
         var outcome = Outcome(result, folder);
         var summary = outcome is null ? null : $"{outcome.Passed} passed, {outcome.Failed} failed";
 

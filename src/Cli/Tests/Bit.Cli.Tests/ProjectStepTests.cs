@@ -164,6 +164,50 @@ public class ProjectStepTests
     }
 
     [TestMethod]
+    public async Task AFileGitCantAdd_Should_FailTheStepInsteadOfLeavingItOutOfTheCommit()
+    {
+        using var host = new TestHost();
+        host.Runner.Executables["git"] = "git";
+        host.Runner.On("git", "rev-parse", 128, "fatal: not a git repository");
+        host.Runner.On("git", "add -A", 128, "error: open(\"src/App.razor\"): Permission denied\nfatal: adding files failed");
+        var project = CreateFakeProject(host, "Contoso");
+
+        var result = await new ProjectSteps(host.Services, project).GitAsync(_ => { }, CancellationToken.None);
+
+        Assert.AreEqual(StepStatus.Failed, result.Status);
+        Assert.IsFalse(project.GitReady);
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName is "git" && c.Arguments[0] is "commit"));
+    }
+
+    [TestMethod]
+    public async Task ARefusedCommit_Should_BeNamedInTheFormatStep()
+    {
+        using var host = new TestHost();
+        var project = CreateFakeProject(host, "Contoso");
+        project.GitReady = true;
+        host.Runner.On("git", "status", 0, " M src/App.razor.cs");
+        host.Runner.On("git", "commit", 1, "error: gpg failed to sign the data");
+
+        var result = await new ProjectSteps(host.Services, project).FormatAsync(_ => { }, CancellationToken.None);
+
+        StringAssert.Contains(result.Detail, "git refused the commit");
+    }
+
+    [TestMethod]
+    public async Task AStepThatThrowsOrIsSkipped_Should_ShowItsWholeReason()
+    {
+        using var host = new TestHost();
+        var steps = new StepRunner(host.Services);
+        const string reason = "The process can't access the file C:/Users/jane/source/repos/Contoso/bit.json because another process is using it, and it won't let go.";
+
+        await steps.RunAsync("create", "Creating Contoso", (_, _) => throw new IOException(reason), CancellationToken.None);
+        steps.Add("format", StepResult.Skipped("Skipped dotnet format", reason));
+
+        StringAssert.Contains(host.FlatOutput, "Creating Contoso failed");
+        Assert.AreEqual(2, host.FlatOutput.Split(reason).Length - 1, host.Output);
+    }
+
+    [TestMethod]
     [DataRow("Jane.Doe@git.com", true)]
     [DataRow("jane@contoso.com", false)]
     public async Task TheGitHubRepo_Should_CommitAsTheGitHubAccountFromNowOnOnlyInPlaceOfTheUserName(string email, bool switched)
@@ -934,18 +978,19 @@ public class ProjectStepTests
     {
         using var host = new TestHost();
         var project = CreateFakeProject(host, "Contoso");
-        host.Runner.On("dotnet", "restore", 1, "x.csproj : error NU1301: Unable to load the service index for source https://nuget.contoso.local/v3/index.json. [x.csproj]");
+        host.Runner.On("dotnet", "build ", 1, "x.cs(1,1): error CS0246: The type or namespace name 'Contoso' could not be found [x.csproj]");
         host.Runner.LacksWorkloads();
         var steps = new StepRunner(host.Services);
 
-        await NewWorkflow.RunSetupStepsAsync(host.Services, steps, project, new ProjectSteps(host.Services, project), false, false, false, false, CancellationToken.None);
+        var ready = await NewWorkflow.RunSetupStepsAsync(host.Services, steps, project, new ProjectSteps(host.Services, project), false, false, false, false, CancellationToken.None);
 
         var byId = steps.Reports.ToDictionary(r => r.Id, r => r.Result);
-        Assert.AreEqual(StepStatus.Failed, byId["restore"].Status);
-        CollectionAssert.AreEqual(new[] { "NU1301" }, byId["restore"].Codes.ToArray());
-        StringAssert.StartsWith(byId["restore"].Hint, "error NU1301");
-        Assert.AreEqual(StepStatus.Succeeded, byId["build"].Status);
-        StringAssert.Contains(byId["restore"].FollowUp, "dotnet restore Contoso.Web.slnf");
+        Assert.AreEqual(StepStatus.Failed, byId["build"].Status);
+        CollectionAssert.AreEqual(new[] { "CS0246" }, byId["build"].Codes.ToArray());
+        StringAssert.StartsWith(byId["build"].Hint, "error CS0246");
+        StringAssert.Contains(byId["build"].FollowUp, "dotnet build Contoso.Web.slnf");
+        Assert.IsTrue(byId.ContainsKey("playwright"));
+        Assert.IsTrue(ready);
     }
 
     [TestMethod]
@@ -1349,7 +1394,7 @@ public class ProjectStepTests
 
         Assert.AreEqual(StepStatus.Failed, result.Status);
         StringAssert.Contains(result.FollowUp, "git push -u origin main");
-        StringAssert.EndsWith(result.FollowUp, "&& bit pipeline");
+        StringAssert.EndsWith(result.FollowUp, "\nbit pipeline");
     }
 
     [TestMethod]
@@ -1454,7 +1499,7 @@ public class ProjectStepTests
         var result = await new ProjectSteps(host.Services, project).GitHubRepositoryAsync(_ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Failed, result.Status);
-        StringAssert.EndsWith(result.FollowUp, "git push -u origin main && gh repo edit --default-branch main");
+        StringAssert.EndsWith(result.FollowUp, "\ngit push -u origin main\ngh repo edit --default-branch main");
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments is ["repo", "edit", ..]));
     }
 
@@ -1474,7 +1519,7 @@ public class ProjectStepTests
 
         var signedOut = await steps.GitHubRepositoryAsync(_ => { }, CancellationToken.None);
         Assert.AreEqual(StepStatus.Warning, signedOut.Status);
-        StringAssert.StartsWith(signedOut.FollowUp, "gh auth login --web && cd ");
+        StringAssert.StartsWith(signedOut.FollowUp, "gh auth login --web\ncd ");
         StringAssert.Contains(signedOut.FollowUp, "gh repo create Contoso --private --source . --remote origin");
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments is ["repo", "create", ..]));
 

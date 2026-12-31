@@ -58,8 +58,7 @@ public sealed partial class ProjectMigrations(CliServices cli, ProjectContext pr
 
     public string FollowUp(string directory, IReadOnlyList<string> arguments) => FollowUpIn(directory, ["dnx", Tool, "--", .. arguments]);
 
-    /// <summary>Two lines, since not every shell can join them the same way.</summary>
-    private static string FollowUpIn(string directory, IEnumerable<string> arguments) => $"cd {ProcessSpec.Quote(directory)}\n    dotnet {string.Join(' ', arguments.Select(ProcessSpec.Quote))}";
+    private string FollowUpIn(string directory, IEnumerable<string> arguments) => ProcessSpec.DotnetIn(directory, cli.Environment.Os, arguments);
 
     public string Attempt(string directory, IReadOnlyList<string> arguments)
         => $"bit was running EF Core's command-line tool, {Tool.Replace("@", " ", StringComparison.Ordinal)}, in {directory}: dotnet {string.Join(' ', new[] { "dnx", Tool, "--" }.Concat(arguments).Select(ProcessSpec.Quote))}";

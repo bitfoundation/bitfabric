@@ -148,7 +148,8 @@ public static class CopyCommand
 
         foreach (var followUp in steps.Reports.Where(report => report.Id is not "clean" && report.Result.Status is StepStatus.Failed or StepStatus.Warning).Select(report => report.Result.FollowUp).OfType<string>())
         {
-            cli.Console.Out.MarkupLine($"    To finish: {Markup.Escape(followUp)}");
+            cli.Console.Out.MarkupLine("    To finish:");
+            cli.Console.Commands(followUp);
         }
 
         cli.Console.Out.MarkupLine($"    Next: [bold]cd {Markup.Escape(ProcessSpec.Quote(ProjectLocation.ForDisplay(cli.Environment.CurrentDirectory, copy.Directory)))}[/], then [bold]bit setup[/].");

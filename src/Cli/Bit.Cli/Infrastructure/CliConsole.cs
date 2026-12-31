@@ -88,6 +88,9 @@ public sealed partial class CliConsole(IAnsiConsole output, IAnsiConsole error)
         }
     }
 
+    /// <summary>Commands to copy, one a line and never wrapped.</summary>
+    public void Commands(string commands) => WriteUnwrapped(Out, "    ", commands);
+
     public void StepAttempt(string attempt) => WriteUnwrapped(Out, "      ", attempt);
 
     private static void WriteUnwrapped(IAnsiConsole console, string indent, string text)
@@ -111,11 +114,18 @@ public sealed partial class CliConsole(IAnsiConsole output, IAnsiConsole error)
         var durationText = duration is { } d ? FormatDuration(d) : "";
         var titlePart = title.Length < TitleWidth ? title.PadRight(TitleWidth) : title + " ";
         var remaining = Width - 4 - titlePart.Length;
-        var shownDetail = Truncate(detail ?? "", Math.Max(0, remaining - durationText.Length - 2));
+        var room = Math.Max(0, remaining - durationText.Length - 2);
+        var onItsOwnLine = status is not StepStatus.Succeeded && detail?.Length > room;
+        var shownDetail = onItsOwnLine ? "" : Truncate(detail ?? "", room);
         var spaces = new string(' ', Math.Max(1, remaining - shownDetail.Length - durationText.Length));
         var titleMarkup = status is StepStatus.Skipped ? $"[grey]{Markup.Escape(titlePart)}[/]" : Markup.Escape(titlePart);
 
         Out.MarkupLine($"  [{color}]{symbol}[/] {titleMarkup}[grey]{Markup.Escape(shownDetail)}{spaces}{durationText}[/]");
+
+        if (onItsOwnLine)
+        {
+            StepHint(detail!);
+        }
     }
 
     public async Task<T> RunWithStatusAsync<T>(string title, Func<Action<string>, Task<T>> work)

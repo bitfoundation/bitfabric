@@ -1,5 +1,7 @@
 ﻿using System.IO.Compression;
+using Bit.Cli.Commands;
 using Bit.Cli.Infrastructure;
+using Bit.Cli.Projects;
 using Bit.Cli.Templates;
 using Bit.Cli.Tests.Infrastructure;
 
@@ -21,7 +23,9 @@ public class NewWorkflowTests
         Assert.IsTrue(File.Exists(Path.Combine(host.WorkingDirectory, "Contoso", "src", "Server", "Contoso.Server.Api", "AppCertificate.key")));
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "workload" or "restore" or "build" or "dnx"), Calls(host));
         Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName is "git" or "node" or "docker" or "aspire"), Calls(host));
-        StringAssert.Contains(host.Output, "bit setup");
+        StringAssert.Contains(host.FlatOutput, "cd Contoso then bit setup");
+        StringAssert.Contains(host.FlatOutput, "cd Contoso then bit run");
+        Assert.DoesNotContain("Sign in", host.Output, "The project's README names no password.");
         Assert.IsTrue(File.Exists(Path.Combine(host.WorkingDirectory, "Contoso", "Contoso.slnx")));
     }
 
@@ -91,11 +95,16 @@ public class NewWorkflowTests
     {
         using var host = new TestHost(HostOs.Linux);
         File.WriteAllText(Path.Combine(host.WorkingDirectory, "Notes"), "");
-        WriteProject(Path.Combine(host.WorkingDirectory, "Contoso"), "Contoso");
+        var contoso = Path.Combine(host.WorkingDirectory, "Contoso");
+        WriteProject(contoso, "Contoso");
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("new", "Notes", "--yes"), host.Output);
         StringAssert.Contains(host.FlatOutput, "is a file");
 
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("new", "Contoso", "--yes"), host.Output);
+        StringAssert.Contains(host.FlatOutput, "already exists and isn't empty");
+
+        File.WriteAllText(Path.Combine(contoso, "bit.json"), $$"""{ "projectId": "{{Guid.NewGuid()}}" }""");
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("new", "Contoso", "--yes"), host.Output);
         StringAssert.Contains(host.FlatOutput, "already has the project Contoso. bit setup in that folder");
         Assert.IsEmpty(host.Runner.Calls, Calls(host));
@@ -252,11 +261,12 @@ public class NewWorkflowTests
         var package = FakeTemplatePackage(host);
         GeneratesProjects(host);
         host.Runner.LacksWorkloads();
-        host.Runner.On("dotnet", "restore", 1, "Contoso.Web.slnf : error NU1301: Unable to load the service index for source https://nuget.contoso.local/v3/index.json.");
+        host.Runner.On("dotnet", "build Contoso.Web.slnf", 1, "App.razor.cs(3,5): error CS0103: The name 'Shop' does not exist in the current context");
 
         var exitCode = await host.RunAsync("new", "Contoso", "--template-package", package, "--yes", "--no-git", "--no-trust");
 
         Assert.AreEqual(CliApp.ExitFailed, exitCode, host.Output);
+        StringAssert.Contains(host.FlatOutput, "Contoso isn't ready yet, 1 step failed");
 
         var order = new[] { "new install", "new bit-bp", FakeWorkloads.Check, "restore", "build Contoso.Web.slnf", "dnx dotnet-ef", "format Contoso" };
         var dotnetCalls = host.Runner.Calls.Where(c => c.FileName is "dotnet").Select(c => string.Join(' ', c.Arguments)).ToList();
@@ -264,6 +274,57 @@ public class NewWorkflowTests
 
         CollectionAssert.DoesNotContain(positions, -1, string.Join(Environment.NewLine, dotnetCalls));
         CollectionAssert.AreEqual(positions.Order().ToArray(), positions, string.Join(Environment.NewLine, dotnetCalls));
+    }
+
+    [TestMethod]
+    public async Task ARestoreThatFails_Should_EndTheStepsThatNeedThePackages()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        host.AllToolsInstalled();
+        GeneratesProjects(host);
+        host.Runner.On("dotnet", "restore", 1, "Contoso.Web.slnf : error NU1301: Unable to load the service index for source https://nuget.contoso.local/v3/index.json.");
+
+        Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("new", "Contoso", "--template-package", FakeTemplatePackage(host), "--yes", "--no-git", "--no-trust"), host.Output);
+
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName is "aspire" && c.Arguments[0] is "start" || c.Arguments.FirstOrDefault() is "build" or "dnx"), Calls(host));
+        StringAssert.Contains(host.FlatOutput, "To finish Couldn't restore NuGet packages: cd Contoso bit setup");
+    }
+
+    [TestMethod]
+    [DataRow("new bit-bp", "To try again bit new Contoso --yes")]
+    [DataRow("restore", "To finish cd Contoso bit setup")]
+    public async Task ACanceledRun_Should_SayHowToGoOn(string during, string goOn)
+    {
+        using var host = new TestHost(HostOs.Linux);
+        host.AllToolsInstalled();
+        GeneratesProjects(host);
+        using var cancel = new CancellationTokenSource();
+        host.Runner.OnAsync("dotnet", during, async (_, token) =>
+        {
+            await cancel.CancelAsync();
+            await Task.Delay(Timeout.Infinite, token);
+            return new ProcessResult { ExitCode = 0 };
+        });
+
+        var request = new NewRequest { Name = "Contoso", TemplatePackage = FakeTemplatePackage(host), Yes = true, NoGit = true, NoTrust = true, Arguments = ["new", "Contoso", "--yes"] };
+
+        await Assert.ThrowsAsync<OperationCanceledException>(() => new NewWorkflow(host.Services).RunAsync(request, cancel.Token));
+        StringAssert.Contains(host.FlatOutput, goOn);
+    }
+
+    [TestMethod]
+    public async Task ARefusalOfDotnetNew_Should_BeShownWithItsReasonAndNothingAfterIt()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        host.Runner.On("dotnet", "new bit-bp", 127, "Error: Invalid option(s):\n--shop\n   '--shop' is not a valid option\n\nFor more information, run:\n   dotnet new bit-bp -h");
+
+        Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("new", "Contoso", "--template-package", FakeTemplatePackage(host), "--yes", "--no-tools"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "'--shop' is not a valid option");
+        Assert.DoesNotContain("exit code", host.FlatOutput);
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName is "git" && c.Arguments.FirstOrDefault() is "init" or "add"), Calls(host));
+        Assert.DoesNotContain("the project wasn't created", host.FlatOutput);
+        StringAssert.Contains(host.FlatOutput, "To try again bit new Contoso --template-package");
     }
 
     [TestMethod]
@@ -537,7 +598,7 @@ public class NewWorkflowTests
 
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("setup", "https://gitlab.com/contoso/Contoso", "--yes"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "git restore --source=HEAD :/ && bit setup");
+        StringAssert.Contains(host.FlatOutput, "git restore --source=HEAD :/ bit setup");
     }
 
     [TestMethod]
@@ -552,7 +613,7 @@ public class NewWorkflowTests
 
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("setup", "https://github.com/contoso/Contoso", "--yes"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "gh auth login --web && gh auth setup-git && bit setup https://github.com/contoso/Contoso");
+        StringAssert.Contains(host.FlatOutput, "gh auth login --web gh auth setup-git bit setup https://github.com/contoso/Contoso");
     }
 
     [TestMethod]
@@ -620,6 +681,8 @@ public class NewWorkflowTests
 
         Assert.AreEqual(CliApp.ExitFailed, exitCode, host.Output);
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "format" or "dnx"), Calls(host));
+        StringAssert.Contains(host.FlatOutput, "the package does not exist");
+        Assert.DoesNotContain("dotnet new install Bit.Boilerplate@", host.FlatOutput, "bit keeps the template in a folder of its own, where that command doesn't put it.");
     }
 
     [TestMethod]

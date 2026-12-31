@@ -163,7 +163,12 @@ public static class CheckCommand
 
         foreach (var report in failed)
         {
-            cli.Console.Out.MarkupLine($"    {Markup.Escape(report.Result.Title)}{(report.Result.FollowUp is { } followUp ? $": {Markup.Escape(followUp)}" : "")}");
+            cli.Console.Out.MarkupLine($"    {Markup.Escape(report.Result.Title)}");
+
+            if (report.Result.FollowUp is { } followUp)
+            {
+                cli.Console.Commands(followUp);
+            }
         }
 
         if (apiExit != CliApp.ExitOk)

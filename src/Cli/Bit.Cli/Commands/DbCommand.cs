@@ -182,7 +182,7 @@ public static class DbCommand
 
             foreach (var report in steps.Reports.Where(r => r.Result is { Status: StepStatus.Failed, FollowUp: not null }))
             {
-                cli.Console.Out.MarkupLine($"    {Markup.Escape(report.Result.FollowUp!)}");
+                cli.Console.Commands(report.Result.FollowUp!);
             }
 
             return CliApp.ExitFailed;

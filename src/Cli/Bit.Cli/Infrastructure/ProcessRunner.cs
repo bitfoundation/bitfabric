@@ -64,6 +64,11 @@ public sealed record ProcessSpec
 
     public ProcessSpec WithSudo(IProcessRunner runner) => this with { FileName = "sudo", Arguments = ["-n", runner.FindExecutable(FileName) ?? FileName, .. Arguments], Timeout = null };
 
+    /// <summary>Commands to run in a folder, one a line: Windows PowerShell can't read &amp;&amp;.</summary>
+    public static string CommandsIn(string directory, HostOs os, params string[] commands) => string.Join('\n', [$"cd {ShellQuote(directory, os)}", .. commands]);
+
+    public static string DotnetIn(string directory, HostOs os, IEnumerable<string> arguments) => CommandsIn(directory, os, $"dotnet {string.Join(' ', arguments.Select(Quote))}");
+
     public static string Quote(string value)
     {
         if (IsPlain(value))

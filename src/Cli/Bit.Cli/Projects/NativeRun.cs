@@ -119,7 +119,7 @@ public sealed class NativeRun(CliServices cli, ProjectContext project)
     {
         var title = Platforms.Title(platform);
         var missing = $"This machine can't build the {title} app yet";
-        var followUp = $"cd {ProcessSpec.Quote(project.Directory)} && bit setup --platforms {Platforms.Name(platform)}";
+        var followUp = ProcessSpec.CommandsIn(project.Directory, cli.Environment.Os, $"bit setup --platforms {Platforms.Name(platform)}");
         var check = await Dotnet(Workloads.Arguments(project.MauiProject, $"TargetFramework={TargetFramework(platform)}"), _ => { }, TimeSpan.FromMinutes(5), cancellationToken);
 
         if (check.Succeeded && Workloads.ParseMissing(check.Output) is { Count: > 0 })
@@ -163,7 +163,7 @@ public sealed class NativeRun(CliServices cli, ProjectContext project)
     public async Task<StepResult> InstallEmulatorAsync(Action<string> progress, CancellationToken cancellationToken)
     {
         const string failed = "Couldn't install the Android emulator";
-        var setup = $"cd {ProcessSpec.Quote(project.Directory)} && bit setup --platforms android";
+        var setup = ProcessSpec.CommandsIn(project.Directory, cli.Environment.Os, "bit setup --platforms android");
 
         if (CommandLineTool("sdkmanager") is not { } sdkManager)
             return StepResult.Failed(failed, "the Android SDK has no command-line tools", setup, resultCode: "android-sdk.tools-missing");
@@ -217,7 +217,7 @@ public sealed class NativeRun(CliServices cli, ProjectContext project)
         const string failed = "Couldn't create an Android virtual device";
 
         if (CommandLineTool("avdmanager") is not { } avdManager)
-            return StepResult.Failed(failed, "the Android SDK has no command-line tools", $"cd {ProcessSpec.Quote(project.Directory)} && bit setup --platforms android", resultCode: "android-sdk.tools-missing");
+            return StepResult.Failed(failed, "the Android SDK has no command-line tools", ProcessSpec.CommandsIn(project.Directory, cli.Environment.Os, "bit setup --platforms android"), resultCode: "android-sdk.tools-missing");
 
         if (InstalledSystemImage() is not { } image)
             return StepResult.Failed(failed, "its system image isn't installed", CommandLineTool("sdkmanager") is { } sdkManager && SystemImageApis(targetPlatformVersion) is [var api, ..]
@@ -268,7 +268,7 @@ public sealed class NativeRun(CliServices cli, ProjectContext project)
         return turnedOff
             ? StepResult.Succeeded($"Started {name}", $"{booted}, autofill and stylus handwriting turned off")
             : StepResult.Warning($"Started {name}", $"{booted}, but autofill and stylus handwriting are still on",
-                string.Join(" && ", settings.Select(s => $"{ProcessSpec.Quote(AdbPath)} {string.Join(' ', s)}")),
+                string.Join('\n', settings.Select(s => $"{ProcessSpec.Quote(AdbPath)} {string.Join(' ', s)}")),
                 "Google's \"Save password?\" and the keyboard's stylus sheets can cover the app and take Back presses.");
     }
 
@@ -302,7 +302,7 @@ public sealed class NativeRun(CliServices cli, ProjectContext project)
         var result = await Dotnet(arguments, progress, TimeSpan.FromMinutes(60), cancellationToken);
 
         return StepResult.FromProcess(result, $"Started the {title} app", $"Couldn't build and start the {title} app",
-            $"cd {ProcessSpec.Quote(project.Directory)} && dotnet {string.Join(' ', arguments.Select(ProcessSpec.Quote))}", serial is null ? null : $"on {serial}");
+            ProcessSpec.DotnetIn(project.Directory, cli.Environment.Os, arguments), serial is null ? null : $"on {serial}");
     }
 
     public Task<StepResult> WindowsAppAsync(Action<string> progress, CancellationToken cancellationToken) => DesktopAppAsync(Platform.Windows, project.WindowsProject, progress, cancellationToken);
@@ -316,11 +316,11 @@ public sealed class NativeRun(CliServices cli, ProjectContext project)
         var built = await Dotnet(arguments, progress, TimeSpan.FromMinutes(60), cancellationToken);
 
         if (built.Succeeded is false)
-            return StepResult.FromProcess(built, "", $"Couldn't build the {title} app", $"cd {ProcessSpec.Quote(project.Directory)} && dotnet {string.Join(' ', arguments.Select(ProcessSpec.Quote))}");
+            return StepResult.FromProcess(built, "", $"Couldn't build the {title} app", ProcessSpec.DotnetIn(project.Directory, cli.Environment.Os, arguments));
 
         string[] run = ["run", "--project", app, "--no-build", .. project.BuildProperties.Select(p => $"--property:{p}")];
         var environment = new Dictionary<string, string?> { ["DOTNET_NOLOGO"] = "1" };
-        var followUp = $"cd {ProcessSpec.Quote(project.Directory)} && dotnet {string.Join(' ', run.Select(ProcessSpec.Quote))}";
+        var followUp = ProcessSpec.DotnetIn(project.Directory, cli.Environment.Os, run);
 
         // Off the terminal, as the Android emulator is, so the app's output doesn't run into the shell and it outlives the terminal
         var start = cli.Environment.IsWindows
@@ -337,7 +337,7 @@ public sealed class NativeRun(CliServices cli, ProjectContext project)
         if (cli.Environment.GetVariable("WAYLAND_DISPLAY") is null && cli.Environment.GetVariable("DISPLAY") is null)
             return StepResult.Failed("There's no desktop to show the Linux app on", "neither WAYLAND_DISPLAY nor DISPLAY is set", hint: "Run bit run linux in a terminal of your Linux desktop.", resultCode: "linux-display.missing");
 
-        var followUp = $"cd {ProcessSpec.Quote(project.Directory)} && bit setup --platforms linux";
+        var followUp = ProcessSpec.CommandsIn(project.Directory, cli.Environment.Os, "bit setup --platforms linux");
         var (libraries, commands) = await ToolCatalog.MissingForLinuxAppAsync(Runner, cancellationToken);
 
         if (libraries.Count > 0)
