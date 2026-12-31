@@ -1,4 +1,5 @@
 using Boilerplate.Workbench.Components.Pages.AppPages.OfflineTodo;
+using Boilerplate.Workbench.Components.Pages.AppPages.OfflineTodo.Data;
 using Boilerplate.Workbench.Infrastructure.Services.StandIns;
 using Boilerplate.WorkbenchTests.Features.Chrome;
 
@@ -50,8 +51,8 @@ public class OfflineTodoUITests : AppViewPageTest
         await Expect(SyncText(AppStrings.OfflineTodoNeedsDecision)).ToBeVisibleAsync();
         await Expect(View().GetByText(AppStrings.OfflineTodoRejected, new() { Exact = true })).ToBeVisibleAsync();
 
-        await Press(View().GetByRole(AriaRole.Button, new() { Name = AppStrings.Undo, Exact = true }));
-        await Press(View().GetByRole(AriaRole.Button, new() { Name = AppStrings.OfflineTodoChooseTitle, Exact = true }));
+        await Press(View().GetByRole(AriaRole.Button, new() { Name = $"{AppStrings.Undo}: {WorkbenchSyncServer.RefusedItem}", Exact = true }));
+        await Press(View().GetByRole(AriaRole.Button, new() { Name = $"{AppStrings.OfflineTodoChooseTitle}: Email the Model Y buyer", Exact = true }));
         await Press(View().GetByRole(AriaRole.Dialog).GetByText("Call the Model Y buyer on Monday", new() { Exact = true }));
         await Press(View().GetByRole(AriaRole.Dialog).GetByRole(AriaRole.Button, new() { Name = AppStrings.Save, Exact = true }));
 
@@ -87,5 +88,6 @@ public class OfflineTodoUITests : AppViewPageTest
         await Open(OfflineTodoHost.Synced, "&data=loading");
 
         await Expect(SyncText(AppStrings.OfflineTodoSyncing)).ToBeVisibleAsync();
+        await Expect(View().GetByText(AppStrings.NoTodos, new() { Exact = true })).ToBeHiddenAsync();
     }
 }

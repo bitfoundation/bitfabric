@@ -83,6 +83,7 @@ public sealed class WorkbenchSyncServer(WorkbenchScenarioState scenarioState, IW
         }
         catch (WorkbenchSimulatedException exception)
         {
+            IsOffline = true; // Only the first load fails, and Bsync tries again by itself.
             throw new TransientException(AppStrings.TransientException, exception);
         }
 

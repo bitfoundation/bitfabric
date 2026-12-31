@@ -171,7 +171,10 @@
     <value>正在同步…</value>
   </data>
   <data name="OfflineTodoOffline" xml:space="preserve">
-    <value>您已离线。更改会保存在此设备上，联网后自动发送。</value>
+    <value>无法连接到服务器。更改会保存在此设备上，并在应用打开且联网时发送。</value>
+  </data>
+  <data name="OfflineTodoNotSavedOnDevice" xml:space="preserve">
+    <value>未能保存，此设备的存储空间可能已用完。请释放一些空间或重新加载应用，然后重试。</value>
   </data>
   <data name="OfflineTodoSyncFailed" xml:space="preserve">
     <value>无法同步。您的更改已保存在此设备上。</value>

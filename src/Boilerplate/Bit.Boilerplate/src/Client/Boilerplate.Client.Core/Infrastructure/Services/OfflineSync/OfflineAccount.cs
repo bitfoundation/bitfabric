@@ -82,17 +82,24 @@ public sealed class OfflineAccount : IAsyncDisposable
         return account;
     }
 
-    /// <summary>Every item, which the collection gives a page at a time.</summary>
+    /// <summary>
+    /// Every item, taken in one pass through the filter: the collection gives a page at a time, and reads all that is before
+    /// a page again to find where it starts.
+    /// </summary>
     public async Task<List<OfflineTodoItemDto>> GetTodoItems(CancellationToken cancellationToken)
     {
         List<OfflineTodoItemDto> items = [];
 
-        while (true)
+        await TodoItems.QueryAsync(new()
         {
-            var page = await TodoItems.QueryAsync(new() { Skip = items.Count, Limit = BsyncQuery<OfflineTodoItemDto>.MaxLimit }, cancellationToken);
-            items.AddRange(page);
-            if (page.Count < BsyncQuery<OfflineTodoItemDto>.MaxLimit) return items;
-        }
+            Where = item =>
+            {
+                items.Add(item);
+                return false;
+            }
+        }, cancellationToken);
+
+        return items;
     }
 
     /// <summary>The content of a file, downloaded first when this device doesn't have it. Null when it can't be downloaded now.</summary>

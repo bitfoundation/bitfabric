@@ -5,23 +5,7 @@
 
 <section @ref="page" class="app-fill-page" tabindex="-1">
     <BitStack Class="stack app-fill">
-        <BitStack Horizontal AutoHeight VerticalAlign="BitAlignment.Center" Class="app-field-row">
-            <BitTextField @ref="newTodoInput"
-                          Class="app-latin-digits"
-                          Style="flex-grow:1"
-                          @bind-Value="newTodoTitle"
-                          MaxLength="256"
-                          Immediate
-                          Placeholder="@Localizer[nameof(AppStrings.TodoAddPlaceholder)]"
-                          OnEnter="WrapHandled(async (KeyboardEventArgs args) => await AddTodoItem())" />
-
-            <BitButton AutoLoading
-                       OnClick="WrapHandled(AddTodoItem)"
-                       Title="@Localizer[nameof(AppStrings.Add)]"
-                       Disabled="string.IsNullOrWhiteSpace(newTodoTitle) || account is null">
-                @Localizer[nameof(AppStrings.Add)]
-            </BitButton>
-        </BitStack>
+        <NewTodoField OnAdd="AddTodoItem" Disabled="account is null" />
 
         <BitStack Gap="0.25rem" Class="app-fill">
             <BitStack Horizontal Wrap VerticalAlign="BitAlignment.Center" Gap="0.5rem 0.25rem" AutoHeight>
@@ -83,8 +67,17 @@
                 <BitPullToRefresh OnRefresh="WrapHandled(Sync)" ScrollerSelector=".todo-list" FullWidth Class="app-fill">
                     <BitBasicList Items="viewTodoItems" Virtualize ItemSize="90" FullWidth Class="todo-list">
                         <EmptyTemplate>
-                            <BitEmptyState IconName="@(string.IsNullOrWhiteSpace(searchText) ? BitIconName.ToDoLogoOutline : BitIconName.SearchIssue)"
-                                           Title="@EmptyText" />
+                            @if (allTodoItems.Count is 0 && isFirstSyncOver is false)
+                            {
+                                <BitStack Alignment="BitAlignment.Center">
+                                    <BitRingLoading />
+                                </BitStack>
+                            }
+                            else
+                            {
+                                <BitEmptyState IconName="@(string.IsNullOrWhiteSpace(searchText) ? BitIconName.ToDoLogoOutline : BitIconName.SearchIssue)"
+                                               Title="@EmptyText" />
+                            }
                         </EmptyTemplate>
                         <RowTemplate Context="todo">
                             @{
@@ -142,6 +135,7 @@
                                                            IconName="@BitIconName.Photo2Add"
                                                            Color="BitColor.SecondaryForeground"
                                                            Loading="todo.Id == addingPhotosToId"
+                                                           Disabled="addingPhotosToId is not null && todo.Id != addingPhotosToId"
                                                            Title="@Localizer[nameof(AppStrings.OfflineTodoAddPhotos)]"
                                                            AriaLabel="@($"{Localizer[nameof(AppStrings.OfflineTodoAddPhotos)]}: {todo.Title}")"
                                                            OnClick="WrapHandled(() => BrowsePhotos(todo))" />
@@ -188,6 +182,7 @@
                                                        Color="BitColor.Warning"
                                                        Class="todo-choose"
                                                        Variant="BitVariant.Outline"
+                                                       AriaLabel="@($"{Localizer[nameof(AppStrings.OfflineTodoChooseTitle)]}: {todo.Title}")"
                                                        OnClick="WrapHandled(() => OpenConflictDialog(conflict))">
                                                 @Localizer[nameof(AppStrings.OfflineTodoChooseTitle)]
                                             </BitButton>
@@ -204,6 +199,7 @@
                                                            Size="BitSize.Small"
                                                            Color="BitColor.Error"
                                                            Variant="BitVariant.Outline"
+                                                           AriaLabel="@($"{Localizer[nameof(AppStrings.TryAgain)]}: {todo.Title}")"
                                                            OnClick="WrapHandled(() => account.TodoItems.RetryAsync(todo.Id, CurrentCancellationToken))">
                                                     @Localizer[nameof(AppStrings.TryAgain)]
                                                 </BitButton>
@@ -211,7 +207,8 @@
                                                            Size="BitSize.Small"
                                                            Color="BitColor.Error"
                                                            Variant="BitVariant.Text"
-                                                           OnClick="WrapHandled(() => account.TodoItems.RevertAsync(todo.Id, CurrentCancellationToken))">
+                                                           AriaLabel="@($"{Localizer[nameof(AppStrings.Undo)]}: {todo.Title}")"
+                                                           OnClick="WrapHandled(() => Revert(todo.Id))">
                                                     @Localizer[nameof(AppStrings.Undo)]
                                                 </BitButton>
                                             </BitStack>
@@ -269,6 +266,7 @@
                 <BitChoiceGroup FullWidth
                                 Variant="BitVariant.Outline"
                                 @bind-Value="keepsMyTitle"
+                                Classes="@(new() { ItemText = "app-latin-digits" })"
                                 TItem="BitChoiceGroupOption<bool>" TValue="bool"
                                 AriaLabel="@Localizer[nameof(AppStrings.OfflineTodoWhichTitle)]">
                     <BitChoiceGroupOption Value="true"

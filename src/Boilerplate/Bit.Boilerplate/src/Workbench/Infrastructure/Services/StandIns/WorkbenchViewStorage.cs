@@ -56,7 +56,11 @@ public sealed class WorkbenchViewStorage(WorkbenchStorageService browserStorage,
     /// <summary>Who the sign-in items belong to: another user or a sign-in from the inspector starts them over.</summary>
     private (WorkbenchAuthState Auth, int User)? signIn;
 
-    private static bool IsDeviceItem(string key) => deviceKeys.Contains(key, StringComparer.Ordinal);
+    private static bool IsDeviceItem(string key) => deviceKeys.Contains(key, StringComparer.Ordinal)
+        //#if (offlineDb == true)
+        || key.StartsWith("offline_changes_", StringComparison.Ordinal) // OfflineDb's
+                                                                        //#endif
+        ;
 
     private bool IsSignInItem(string key)
     {

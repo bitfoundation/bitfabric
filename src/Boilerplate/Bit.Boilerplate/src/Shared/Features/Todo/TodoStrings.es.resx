@@ -171,7 +171,10 @@
     <value>Sincronizando…</value>
   </data>
   <data name="OfflineTodoOffline" xml:space="preserve">
-    <value>No tienes conexión. Tus cambios se guardan en este dispositivo y se envían cuando vuelvas a tenerla.</value>
+    <value>Sin conexión con el servidor. Tus cambios se guardan en este dispositivo y se envían cuando la aplicación está abierta y conectada.</value>
+  </data>
+  <data name="OfflineTodoNotSavedOnDevice" xml:space="preserve">
+    <value>No se ha guardado, ya que puede que no quede espacio en el dispositivo. Libera espacio o vuelve a cargar la aplicación e inténtalo de nuevo.</value>
   </data>
   <data name="OfflineTodoSyncFailed" xml:space="preserve">
     <value>No se pudo sincronizar. Tus cambios se guardan en este dispositivo.</value>

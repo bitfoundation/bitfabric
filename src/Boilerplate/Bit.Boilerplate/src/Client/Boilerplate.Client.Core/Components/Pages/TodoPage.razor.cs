@@ -20,11 +20,9 @@ public partial class TodoPage
     private TodoItemDto? deletingTodoItem;
     private string? underEditTodoItemTitle;
     private BitSearchBox searchBox = default!;
-    private string newTodoTitle = string.Empty;
     private List<TodoItemDto> allTodoItems = [];
     private List<TodoItemDto> viewTodoItems = [];
     private ElementReference page;
-    private BitTextField newTodoInput = default!;
 
     /// <summary>How many items the tab and the search leave, which a screen reader reads out as it changes.</summary>
     private string? TodosCountText => allTodoItems.Count is 0 ? null
@@ -135,27 +133,13 @@ public partial class TodoPage
         underEditTodoItemTitle = null;
     }
 
-    private async Task AddTodoItem()
+    private async Task AddTodoItem(string title)
     {
-        if (string.IsNullOrWhiteSpace(newTodoTitle)) return;
-
-        var title = newTodoTitle;
-        newTodoTitle = ""; // Before the request, so a second Enter adds nothing and what is typed next stays.
-
-        TodoItemDto addedTodoItem;
-        try
+        var addedTodoItem = await todoItemController.Create(new()
         {
-            addedTodoItem = await todoItemController.Create(new()
-            {
-                Id = Guid.CreateVersion7().ToString(),
-                Title = title
-            }, CancellationToken.None); // Leaving the page doesn't take a change back.
-        }
-        catch
-        {
-            if (string.IsNullOrWhiteSpace(newTodoTitle)) newTodoTitle = title;
-            throw;
-        }
+            Id = Guid.CreateVersion7().ToString(),
+            Title = title
+        }, CancellationToken.None); // Leaving the page doesn't take a change back.
 
         // A load that ended meanwhile already brought it.
         if (allTodoItems.Exists(t => t.Id == addedTodoItem.Id) is false)
@@ -171,9 +155,6 @@ public partial class TodoPage
         }
 
         FilterViewTodoItems();
-
-        CurrentCancellationToken.ThrowIfCancellationRequested(); // The page may be left by now.
-        await newTodoInput.FocusAsync();
     }
 
     private async Task DeleteTodoItem()

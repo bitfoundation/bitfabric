@@ -171,7 +171,10 @@
     <value>در حال همگام‌سازی…</value>
   </data>
   <data name="OfflineTodoOffline" xml:space="preserve">
-    <value>آفلاین هستید. تغییرهایتان روی همین دستگاه می‌ماند و وقتی آنلاین شوید فرستاده می‌شود.</value>
+    <value>ارتباط با سرور برقرار نیست. تغییرهایتان روی همین دستگاه می‌ماند و وقتی برنامه باز و متصل باشد فرستاده می‌شود.</value>
+  </data>
+  <data name="OfflineTodoNotSavedOnDevice" xml:space="preserve">
+    <value>ذخیره نشد، چون شاید فضای خالی دستگاه تمام شده باشد. کمی فضا آزاد کنید یا برنامه را دوباره باز کنید و باز امتحان کنید.</value>
   </data>
   <data name="OfflineTodoSyncFailed" xml:space="preserve">
     <value>همگام‌سازی انجام نشد. تغییرهایتان روی همین دستگاه مانده است.</value>

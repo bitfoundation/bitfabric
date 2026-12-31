@@ -9,23 +9,7 @@
 
 <section @ref="page" class="app-fill-page" tabindex="-1">
     <BitStack Class="stack app-fill">
-        <BitStack Horizontal AutoHeight VerticalAlign="BitAlignment.Center" Class="app-field-row">
-            <BitTextField @ref="newTodoInput"
-                          Class="app-latin-digits"
-                          Style="flex-grow:1"
-                          @bind-Value="newTodoTitle"
-                          MaxLength="256"
-                          Immediate
-                          Placeholder="@Localizer[nameof(AppStrings.TodoAddPlaceholder)]"
-                          OnEnter="WrapHandled(async (KeyboardEventArgs args) => await AddTodoItem())" />
-
-            <BitButton AutoLoading
-                       OnClick="WrapHandled(AddTodoItem)"
-                       Title="@Localizer[nameof(AppStrings.Add)]"
-                       Disabled="string.IsNullOrWhiteSpace(newTodoTitle)">
-                @Localizer[nameof(AppStrings.Add)]
-            </BitButton>
-        </BitStack>
+        <NewTodoField OnAdd="AddTodoItem" />
 
         <BitStack Gap="0.25rem" Class="app-fill">
             <BitStack Horizontal Wrap VerticalAlign="BitAlignment.Center" Gap="0.5rem 0.25rem" AutoHeight>
