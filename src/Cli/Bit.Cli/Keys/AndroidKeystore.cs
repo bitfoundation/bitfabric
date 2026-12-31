@@ -7,6 +7,8 @@ namespace Bit.Cli.Keys;
 
 public sealed record AndroidKeystore(byte[] Content, string Alias, string Password, string Sha256Fingerprint)
 {
+    public const string ForGooglePlay = "Google Play only takes updates signed with the key of the first upload, until you ask Google to reset it. Give Google this key before the first release too, under App Signing > Change key, or add the fingerprint of Google's own key to assetlinks.json: the app from Google Play is signed with that one.";
+
     private static readonly PbeParameters encryption = new(PbeEncryptionAlgorithm.Aes256Cbc, HashAlgorithmName.SHA256, 100_000);
 
     public static AndroidKeystore Create(string alias, string? password = null)
@@ -38,6 +40,24 @@ public sealed record AndroidKeystore(byte[] Content, string Alias, string Passwo
         builder.SealWithMac(password, HashAlgorithmName.SHA256, 100_000);
 
         return new(builder.Encode(), alias, password, Fingerprint(certificate));
+    }
+
+    /// <summary>The keystore in a file; null when it isn't there or the password doesn't open it.</summary>
+    public static AndroidKeystore? Read(string path, string alias, string? password)
+    {
+        if (password is null || File.Exists(path) is false)
+            return null;
+
+        try
+        {
+            var content = File.ReadAllBytes(path);
+            using var certificate = X509CertificateLoader.LoadPkcs12(content, password);
+            return new(content, alias, password, Fingerprint(certificate));
+        }
+        catch (CryptographicException)
+        {
+            return null;
+        }
     }
 
     public static string Fingerprint(X509Certificate2 certificate) => string.Join(':', SHA256.HashData(certificate.RawData).Select(b => b.ToString("X2")));

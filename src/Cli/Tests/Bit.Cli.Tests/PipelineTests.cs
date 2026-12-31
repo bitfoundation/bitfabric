@@ -279,6 +279,7 @@ public class PipelineTests
         }
 
         Assert.HasCount(1, Directory.GetFiles(Path.Combine(host.Home, ".bitplatform", "keys", "contoso-shop"), "com.contoso.shop.*.p12"));
+        CollectionAssert.AreEqual(new[] { "com.contoso.shop App Store", "com.contoso.shop App Store" }, host.Runner.Calls.Where(c => c.Arguments is ["variable", "set", "IOS_CODE_SIGN_PROVISION", ..]).Select(c => c.Arguments[^1]).ToArray());
     }
 
     [TestMethod]
@@ -538,7 +539,7 @@ public class PipelineTests
     }
 
     /// <summary>A bit Boilerplate project whose server has push notifications and Sign in with Apple, deployed as the template's CD does.</summary>
-    private static void PushAndSignInProject(TestHost host)
+    internal static void PushAndSignInProject(TestHost host)
     {
         Workflow(host, "cd.yml", "on: push\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: Production\n    steps:\n      - run: echo ${{ secrets.DATABASE_PASSWORD }} ${{ secrets.GOOGLE_SERVICES_JSON_FILE_BASE64 }}\n        env:\n          SECRETS: ${{ toJSON(secrets) }}\n");
         File.WriteAllText(Path.Combine(host.WorkingDirectory, "Shop.slnx"), "<Solution />");

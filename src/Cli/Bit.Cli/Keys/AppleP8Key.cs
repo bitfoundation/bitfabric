@@ -13,6 +13,9 @@ public static partial class AppleP8Key
     /// <summary>The key's base64 body, without its BEGIN and END lines, white space or escaped line breaks.</summary>
     public static string Body(string key) => NotBodyRegex().Replace(key, "");
 
+    /// <summary>What is wrong with a key or team id somebody typed; null when nothing is, or when it is left empty.</summary>
+    public static string? IdError(string id) => id.Length == 0 || IdRegex().IsMatch(id) ? null : "Apple's ids are ten letters and digits";
+
     /// <summary>Whether the body is a P-256 private key, which every key Apple gives is.</summary>
     public static bool IsValid(string body)
     {
@@ -34,6 +37,9 @@ public static partial class AppleP8Key
             return false;
         }
     }
+
+    [GeneratedRegex("^[A-Za-z0-9]{10}$")]
+    private static partial Regex IdRegex();
 
     [GeneratedRegex(@"-----(BEGIN|END) PRIVATE KEY-----|\\n|\s")]
     private static partial Regex NotBodyRegex();

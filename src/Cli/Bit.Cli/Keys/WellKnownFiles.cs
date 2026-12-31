@@ -59,7 +59,7 @@ public static class WellKnownFiles
         if (File.Exists(path) is false)
             return false;
 
-        var statements = JsonNode.Parse(File.ReadAllText(path)) as JsonArray ?? [];
+        var statements = JsonNode.Parse(File.ReadAllText(path)) as JsonArray ?? throw new InvalidOperationException($"{path} isn't a JSON list.");
         var target = statements.OfType<JsonObject>().Select(s => s["target"] as JsonObject).FirstOrDefault(t => (string?)t?["package_name"] == packageName);
 
         if (target is null)

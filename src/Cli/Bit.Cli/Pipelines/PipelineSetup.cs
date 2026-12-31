@@ -88,7 +88,8 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
     private bool appleSkipped;
     private readonly Dictionary<(string BundleId, string Profile), AppleSigningResult> appleSignings = [];
     private readonly List<string> appleCertificates = [];
-    private HashSet<string> repositorySecrets = new(StringComparer.OrdinalIgnoreCase);
+    /// <summary>The names GitHub has in each environment, and in the repository under "", with the time each was stored.</summary>
+    private readonly Dictionary<string, Dictionary<string, DateTimeOffset?>> stored = new(StringComparer.Ordinal);
     private readonly List<string> changedFiles = [];
     private readonly HashSet<string> saidMissing = new(StringComparer.Ordinal);
     private ProjectContext? project;
@@ -156,12 +157,20 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
             return options.Check && (settingsOff.Count > 0 || settingsUnread) ? CliApp.ExitCheckFailed : failed ? CliApp.ExitFailed : CliApp.ExitOk;
         }
 
-        if (await ListSecretsAsync(null, cancellationToken) is not { } listed)
+        if (await ListAsync(null, cancellationToken) is not { } listed)
             return CliApp.ExitFailed;
 
-        repositorySecrets = listed;
+        stored[""] = listed;
 
-        var existing = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
+        // Those of the organization, where it has one that shares them.
+        if (await Gh(["api", $"repos/{repository}/actions/organization-secrets", "--paginate", "--jq", ".secrets[].name"], cancellationToken) is { Succeeded: true } shared)
+        {
+            foreach (var name in shared.OutputLines)
+            {
+                listed.TryAdd(name.Trim(), null);
+            }
+        }
+
         var newEnvironments = new List<string>();
 
         foreach (var environment in wanted.Select(s => s.Environment).OfType<string>().Distinct(StringComparer.Ordinal))
@@ -170,14 +179,14 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
 
             if (read.Succeeded)
             {
-                if (await ListSecretsAsync(environment, cancellationToken) is not { } secrets)
+                if (await ListAsync(environment, cancellationToken) is not { } secrets)
                     return CliApp.ExitFailed;
 
-                existing[environment] = secrets;
+                stored[environment] = secrets;
             }
             else if (read.Output.Contains("HTTP 404", StringComparison.Ordinal))
             {
-                existing[environment] = [];
+                stored[environment] = [];
                 newEnvironments.Add(environment);
             }
             else
@@ -187,7 +196,7 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
             }
         }
 
-        bool Has(string? environment, string name) => repositorySecrets.Contains(name) || (environment is not null && existing[environment].Contains(name));
+        bool Has(string? environment, string name) => stored[""].ContainsKey(name) || stored[environment ?? ""].ContainsKey(name);
         bool IsSet(WorkflowSecret secret) => SameSetting(secret.Name).Any(name => Has(secret.Environment, name));
 
         var missing = wanted.Where(s => IsSet(s) is false).ToList();
@@ -214,13 +223,14 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
         foreach (var environment in newEnvironments)
         {
             var created = await Gh(["api", "-X", "PUT", $"repos/{repository}/environments/{Uri.EscapeDataString(environment)}", "--silent"], cancellationToken);
-            cli.Console.Step(created.Succeeded ? StepStatus.Succeeded : StepStatus.Failed, created.Succeeded ? $"Created the {environment} environment" : $"Couldn't create the {environment} environment", created.Succeeded ? null : LastLine(created));
 
             if (created.Succeeded is false)
             {
-                cli.Console.StepAttempt(created.Spec!.Attempt);
+                Fail($"Couldn't create the {environment} environment", created);
                 return CliApp.ExitFailed;
             }
+
+            cli.Console.Step(StepStatus.Succeeded, $"Created the {environment} environment");
         }
 
         foreach (var scope in wanted.GroupBy(s => s.Environment))
@@ -228,14 +238,14 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
             var used = scope.Select(s => s.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
             var absent = scope.Where(s => IsSet(s) is false).Select(s => s.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
 
-            if (absent.Count > 0)
-            {
-                await FillAsync(scope.Key, used, absent, cancellationToken);
-            }
-
             if (rotating.Any(s => s.Environment == scope.Key))
             {
                 await RotateAsync(scope.Key, used, cancellationToken);
+            }
+
+            if (absent.Count > 0)
+            {
+                await FillAsync(scope.Key, used, absent, cancellationToken);
             }
         }
 
@@ -243,7 +253,7 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
 
         if (keystore is not null)
         {
-            cli.Console.Out.MarkupLine($"[grey]The Android signing key is kept in[/] {Markup.Escape(Path.Combine(KeyFolder.For(cli.Environment, repository), $"{keystore.Alias}.keystore"))} [grey]with the password[/] {Markup.Escape(keystore.Password)}[grey]. Save both somewhere safe, like a password manager: Google Play only takes updates signed with this key.[/]");
+            cli.Console.Out.MarkupLine($"[grey]The Android signing key is kept in[/] {Markup.Escape(KeystorePath(keystore.Alias))}[grey], with its password in the .password.txt next to it. Save both somewhere safe, like a password manager: GitHub gives neither back. {AndroidKeystore.ForGooglePlay}[/]");
         }
 
         foreach (var certificate in appleCertificates)
@@ -268,6 +278,11 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
             foreach (var (name, value) in new[] { (PublicVapidKey, keys.PublicKey), (PrivateVapidKey, keys.PrivateKey) }.Where(k => used.Contains(k.Item1)))
             {
                 await SetAsync(environment, name, value, absent.Contains(name) ? "created by bit" : "replaced, to match the new pair", cancellationToken);
+
+                if (absent.Contains(name) is false)
+                {
+                    cli.Console.StepWarning("Browsers that subscribed to notifications with the old pair have to subscribe again");
+                }
             }
 
             if (used.Contains(PrivateVapidKey) is false)
@@ -278,9 +293,20 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
 
         if (absent.Contains(AppCertificate))
         {
+            var folder = BackupFolder(environment);
             var pair = AppCertificates.CreateProduction();
-            AppCertificates.Write(BackupFolder(environment), AppCertificates.ActiveName, pair);
-            await SetAsync(environment, AppCertificate, pair.Pem, "created by bit", cancellationToken);
+
+            if (AppCertificates.Read(folder, AppCertificates.ActiveName) is not null)
+            {
+                cli.Console.StepWarning($"bit had a copy of an earlier {AppCertificate} of {Scope(environment)}", $"It is {AppCertificates.Retire(folder, DateTimeOffset.UtcNow)}.crt and .key in {folder} now. Store it as {RetiredAppCertificate} if a server still uses it, or everyone signs in again.");
+            }
+
+            AppCertificates.Write(folder, AppCertificates.ActiveName, pair);
+
+            if (await SetAsync(environment, AppCertificate, pair.Pem, "created by bit", cancellationToken))
+            {
+                SayWhereTheCertificateIs(folder);
+            }
         }
 
         // Letters and digits only: DbGate gets the Redis ones inside a URL that nothing encodes, and StackExchange.Redis
@@ -290,16 +316,16 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
             await SetAsync(environment, name, KeyFolder.NewPassword(), "created by bit", cancellationToken);
         }
 
-        if (absent.Contains(AndroidKeystoreFile))
+        if (absent.Contains(AndroidKeystoreFile) || ((absent.Contains(AndroidKeystorePassword) || absent.Contains(AndroidSigningPassword)) && KeptKeystore() is not null))
         {
-            keystore ??= CreateKeystore();
+            keystore ??= KeptKeystore() ?? CreateKeystore();
 
-            await SetAsync(environment, AndroidKeystoreFile, Convert.ToBase64String(keystore.Content), "created by bit", cancellationToken);
-
-            foreach (var name in new[] { AndroidKeystorePassword, AndroidSigningPassword }.Where(used.Contains))
-            {
-                await SetAsync(environment, name, keystore.Password, absent.Contains(name) ? "created by bit" : "replaced, to match the new key", cancellationToken);
-            }
+            // The app link files need the key and one password as soon as the server is deployed, and the app's job, off until
+            // the app ships, the other one too.
+            await SetAllAsync(environment, cancellationToken,
+                (AndroidKeystorePassword, keystore.Password, "created by bit"),
+                (AndroidSigningPassword, keystore.Password, "created by bit"),
+                (AndroidKeystoreFile, Convert.ToBase64String(keystore.Content), "created by bit"));
 
             await AddFingerprintAsync(environment, keystore, cancellationToken);
             absent.Remove(AndroidKeystorePassword);
@@ -308,7 +334,7 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
 
         if (used.Contains(AppleCertificateFile) && used.Contains(AppleCertificatePassword) && (absent.Contains(AppleCertificateFile) || absent.Contains(AppleCertificatePassword)))
         {
-            await AppleAsync(environment, absent, cancellationToken);
+            await AppleAsync(environment, used, absent, cancellationToken);
         }
 
         foreach (var name in absent.Order(StringComparer.Ordinal))
@@ -327,22 +353,40 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
         }
     }
 
+    private void SayWhereTheCertificateIs(string folder) => cli.Console.StepHint($"bit keeps a copy in {folder}, since GitHub doesn't give it back. It ends on {DateTimeOffset.UtcNow.AddDays(365):yyyy-MM-dd}: replace it before that with bit pipeline --rotate-certificate.");
+
     private async Task RotateAsync(string? environment, HashSet<string> used, CancellationToken cancellationToken)
     {
         var folder = BackupFolder(environment);
+        var what = $"{Scope(environment)}'s {AppCertificate}";
+        var storedOn = StoredOn(environment, AppCertificate);
+
+        // An unfinished rotation, run again, finds the retired one newer than the certificate.
+        if (StoredOn(environment, RetiredAppCertificate) is { } retiredOn && retiredOn <= storedOn && retiredOn > DateTimeOffset.UtcNow.AddDays(-90))
+        {
+            var early = $"It was replaced on {retiredOn:yyyy-MM-dd} already, and what the one before it signed stops working once {RetiredAppCertificate} is replaced.";
+
+            if (CanAsk ? cli.Prompter.Confirm($"Replace {what} again? {early}", false) is false : true)
+            {
+                cli.Console.Step(StepStatus.Failed, $"Didn't replace {what}");
+                cli.Console.StepHint($"{early} To replace it anyway, delete that secret first.");
+                failed = true;
+                return;
+            }
+        }
+
         var current = AppCertificates.Read(folder, AppCertificates.ActiveName);
 
-        if (current is null)
+        // A colleague's rotation on another computer leaves an outdated copy here.
+        if (current is null || storedOn > File.GetLastWriteTimeUtc(Path.Combine(folder, $"{AppCertificates.ActiveName}.crt")).AddHours(1))
         {
-            var why = $"bit has no copy of {Scope(environment)}'s {AppCertificate}";
-            var path = cli.IsInteractive && options.Yes is false
-                ? cli.Prompter.Text($"{why}. Its PEM file, so tokens it signed keep working (empty: everyone signs in again)", "").Trim('"')
-                : null;
+            var why = $"bit has no copy of {what}{(current is null ? "" : ", which changed since the one it has")}";
+            var path = CanAsk ? cli.Prompter.Text($"{why}. Its PEM file, so tokens it signed keep working (empty: everyone signs in again)", "").Trim('"') : null;
             current = File.Exists(path) ? AppCertificates.Parse(await File.ReadAllTextAsync(path, cancellationToken)) : null;
 
             if (current is null && path is not "")
             {
-                cli.Console.Step(StepStatus.Failed, $"Didn't replace {Scope(environment)}'s {AppCertificate}");
+                cli.Console.Step(StepStatus.Failed, $"Didn't replace {what}");
                 cli.Console.StepHint(path is null
                     ? $"{why}, and without one everyone would sign in again. Run this on the computer that created it, or at a terminal, where bit asks for its PEM file."
                     : $"{path} doesn't hold a certificate and its private key.");
@@ -375,30 +419,21 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
         }
 
         AppCertificates.Write(folder, AppCertificates.ActiveName, next);
+        SayWhereTheCertificateIs(folder);
+        cli.Console.StepHint($"The next deployment uses it, and the server trusts the old one as long as {RetiredAppCertificate} is there. If the old one leaked, delete that secret before you deploy: everyone then signs in again.");
     }
 
-    private async Task AppleAsync(string? environment, HashSet<string> absent, CancellationToken cancellationToken)
+    private async Task AppleAsync(string? environment, HashSet<string> used, HashSet<string> absent, CancellationToken cancellationToken)
     {
         appleKey ??= appleSkipped ? null : await AskAppleKeyAsync(cancellationToken);
+        absent.ExceptWith(apple);
 
         if (appleKey is null)
         {
             appleSkipped = true;
             cli.Console.Step(StepStatus.Skipped, "Skipped the App Store signing", Scope(environment));
-            absent.ExceptWith(apple);
             return;
         }
-
-        foreach (var (name, value) in new[] { (AppleIssuerId, appleKey.IssuerId), (AppleKeyId, appleKey.KeyId), (ApplePrivateKey, appleKey.PrivateKey) })
-        {
-            if (absent.Remove(name))
-            {
-                await SetAsync(environment, name, value, null, cancellationToken);
-            }
-        }
-
-        absent.Remove(AppleCertificateFile);
-        absent.Remove(AppleCertificatePassword);
 
         var bundleId = await AppIdAsync(environment, cancellationToken);
 
@@ -413,18 +448,24 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
 
         if (appleSignings.TryGetValue((bundleId, profileName), out var signing) is false)
         {
+            if (cli.Prompter.Confirm($"Create a certificate and the profile {profileName} at Apple for {bundleId}, and register that id if the team doesn't have it? Builds with an earlier certificate for this profile stop working.", true) is false)
+            {
+                cli.Console.Step(StepStatus.Skipped, "Skipped the App Store signing", Scope(environment));
+                return;
+            }
+
             AppleEntitlements? entitlements = null;
 
             try
             {
                 entitlements = project is null ? null : AppleEntitlements.ForProject(project);
-                signing = await new AppleSigning(appleHttp).CreateAppStoreSigningAsync(appleKey, bundleId, profileName, entitlements, cancellationToken);
+                signing = await cli.Console.RunWithStatusAsync($"Creating the App Store signing of {bundleId}", _ => new AppleSigning(appleHttp).CreateAppStoreSigningAsync(appleKey, bundleId, profileName, entitlements, cancellationToken));
             }
             catch (AppleSigningException exp)
             {
                 cli.Console.Step(StepStatus.Failed, "Couldn't create the App Store signing", Scope(environment));
-                cli.Console.StepAttempt($"{AppleSigning.Attempt(appleKey, bundleId, profileName)} {AppleCertificateFile} gets the .p12 in base64, and {AppleCertificatePassword} its password.");
                 cli.Console.StepHint(exp.Message);
+                cli.Console.StepAttempt($"{AppleSigning.Attempt(appleKey, bundleId, profileName)} {AppleCertificateFile} gets the .p12 in base64, and {AppleCertificatePassword} its password.");
                 failed = true;
                 return;
             }
@@ -450,8 +491,8 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
             }
 
             var copy = Path.Combine(KeyFolder.For(cli.Environment, repository), string.Create(CultureInfo.InvariantCulture, $"{bundleId}.{DateTimeOffset.UtcNow:yyyyMMddHHmmss}.p12"));
-            KeyFolder.WriteSecret(copy, signing.Pkcs12);
-            appleCertificates.Add($"The App Store certificate is kept in {copy} with the password {signing.Pkcs12Password}; it expires on {signing.CertificateExpiry:yyyy-MM-dd}.");
+            KeyFolder.WriteSecret(copy, signing.Pkcs12, signing.Pkcs12Password);
+            appleCertificates.Add($"The App Store certificate is kept in {copy}, with its password in the .password.txt next to it; it expires on {signing.CertificateExpiry:yyyy-MM-dd}. To replace it, delete the secret {AppleCertificateFile} and run bit pipeline again.");
 
             if (signing.TeamId is { } teamId)
             {
@@ -459,12 +500,19 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
             }
         }
 
-        await SetAsync(environment, AppleCertificateFile, Convert.ToBase64String(signing.Pkcs12), "created by bit", cancellationToken);
-        await SetAsync(environment, AppleCertificatePassword, signing.Pkcs12Password, "created by bit", cancellationToken);
+        (string Name, string Value, string? Detail)[] secrets =
+        [
+            (AppleIssuerId, appleKey.IssuerId, null),
+            (AppleKeyId, appleKey.KeyId, null),
+            (ApplePrivateKey, appleKey.PrivateKey, null),
+            (AppleCertificatePassword, signing.Pkcs12Password, "created by bit"),
+            (AppleCertificateFile, Convert.ToBase64String(signing.Pkcs12), "created by bit")
+        ];
+        await SetAllAsync(environment, cancellationToken, [.. secrets.Where(s => used.Contains(s.Name))]);
 
         if (configuredProfile is null)
         {
-            cli.Console.Out.MarkupLine($"    [grey]Set the IOS_CODE_SIGN_PROVISION variable of {Markup.Escape(Scope(environment))} to[/] {Markup.Escape(profileName)}[grey], the provisioning profile bit created.[/]");
+            await SetVariableAsync(environment, "IOS_CODE_SIGN_PROVISION", profileName, cancellationToken);
         }
     }
 
@@ -480,33 +528,34 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
         if (issuerId.Length == 0)
             return null;
 
-        var keyId = cli.Prompter.Text("Its key id", "");
-        var path = Path.GetFullPath(cli.Prompter.Text("Its .p8 file", "").Trim('"'), cli.Environment.CurrentDirectory);
+        var keyId = cli.Prompter.Text("Its key id", "", AppleP8Key.IdError);
+        string FullPath(string file) => Path.GetFullPath(file.Trim('"'), cli.Environment.CurrentDirectory);
+        var path = cli.Prompter.Text("Its .p8 file", "", file => file.Length == 0 || File.Exists(FullPath(file)) ? null : $"{FullPath(file)} doesn't exist");
 
-        if (keyId.Length == 0 || File.Exists(path) is false)
-        {
-            cli.Console.Warn(File.Exists(path) ? "The key id is empty." : $"{path} doesn't exist.");
-            return null;
-        }
-
-        return new AppleApiKey(issuerId, keyId, await File.ReadAllTextAsync(path, cancellationToken));
+        return keyId.Length == 0 || path.Length == 0 ? null : new AppleApiKey(issuerId, keyId, await File.ReadAllTextAsync(FullPath(path), cancellationToken));
     }
+
+    private string KeystorePath(string alias) => KeyFolder.Keystore(cli.Environment, repository, alias);
+
+    private string KeyAlias => workflowTexts.Select(t => KeyAliasRegex().Match(t)).FirstOrDefault(m => m.Success)?.Groups["alias"].Value ?? project?.Name ?? "release";
+
+    /// <summary>The key bit pipeline or bit keys android made before, so an environment added later signs with the same one.</summary>
+    private AndroidKeystore? KeptKeystore() => new[] { KeystorePath(KeyAlias), KeyFolder.Keystore(cli.Environment, project?.Name ?? KeyAlias, KeyAlias) }
+        .Select(path => AndroidKeystore.Read(path, KeyAlias, KeyFolder.ReadPassword(path)))
+        .FirstOrDefault(kept => kept is not null);
 
     private AndroidKeystore CreateKeystore()
     {
-        var alias = workflowTexts.Select(t => KeyAliasRegex().Match(t)).FirstOrDefault(m => m.Success)?.Groups["alias"].Value
-            ?? project?.Name
-            ?? "release";
-
+        var alias = KeyAlias;
+        var path = KeystorePath(alias);
         var created = AndroidKeystore.Create(alias);
-        var path = Path.Combine(KeyFolder.For(cli.Environment, repository), $"{alias}.keystore");
 
         if (File.Exists(path))
         {
             File.Move(path, Path.Combine(Path.GetDirectoryName(path)!, string.Create(CultureInfo.InvariantCulture, $"{alias}.{DateTimeOffset.UtcNow:yyyyMMddHHmmss}.keystore")));
         }
 
-        KeyFolder.WriteSecret(path, created.Content);
+        KeyFolder.WriteSecret(path, created.Content, created.Password);
         return created;
     }
 
@@ -604,7 +653,7 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
 
             if (File.Exists(path) is false)
             {
-                cli.Console.Warn($"{path} doesn't exist, so {name} is skipped.");
+                cli.Console.Warn($"The file after @ doesn't exist, so {name} is skipped. A value that starts with @ has to come from a file.");
                 return null;
             }
 
@@ -622,22 +671,43 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
 
         var result = await Runner.RunAsync(new ProcessSpec { FileName = "gh", Arguments = arguments, WorkingDirectory = root, StandardInput = value, Timeout = TimeSpan.FromMinutes(2) }, cancellationToken);
 
-        cli.Console.Step(result.Succeeded ? StepStatus.Succeeded : StepStatus.Failed,
-            result.Succeeded ? $"Stored {name}" : $"Couldn't store {name}",
-            result.Succeeded ? string.Join(", ", new[] { Scope(environment), detail }.OfType<string>()) : LastLine(result));
-
         if (result.Succeeded is false)
         {
-            cli.Console.StepAttempt(result.Spec!.Attempt);
-            failed = true;
+            Fail($"Couldn't store {name}", result);
+            return false;
         }
 
-        if (result.Succeeded && environment is null)
+        cli.Console.Step(StepStatus.Succeeded, $"Stored {name}", string.Join(", ", new[] { Scope(environment), detail }.OfType<string>()));
+
+        if (environment is null)
         {
-            repositorySecrets.Add(name);
+            stored[""][name] = DateTimeOffset.UtcNow;
         }
 
-        return result.Succeeded;
+        return true;
+    }
+
+    private async Task SetVariableAsync(string? environment, string name, string value, CancellationToken cancellationToken)
+    {
+        string[] scope = environment is null ? [] : ["--env", environment];
+        var result = await Runner.RunAsync(new ProcessSpec { FileName = "gh", Arguments = ["variable", "set", name, "--repo", repository, .. scope, "--body", value], WorkingDirectory = root, Timeout = TimeSpan.FromMinutes(2) }, cancellationToken);
+
+        if (result.Succeeded)
+        {
+            cli.Console.Step(StepStatus.Succeeded, $"Set the variable {name}", $"{Scope(environment)}, {value}");
+        }
+        else
+        {
+            Fail($"Couldn't set the variable {name}", result);
+        }
+    }
+
+    private void Fail(string what, ProcessResult result)
+    {
+        cli.Console.Step(StepStatus.Failed, what);
+        cli.Console.StepHint(LastLine(result));
+        cli.Console.StepAttempt(result.Spec!.Attempt);
+        failed = true;
     }
 
     private void Show(IReadOnlyList<WorkflowSecret> wanted, Func<WorkflowSecret, bool> isSet)
@@ -683,19 +753,27 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
         return false;
     }
 
-    private async Task<HashSet<string>?> ListSecretsAsync(string? environment, CancellationToken cancellationToken)
+    private DateTimeOffset? StoredOn(string? environment, string name) => stored[environment ?? ""].GetValueOrDefault(name);
+
+    private async Task<Dictionary<string, DateTimeOffset?>?> ListAsync(string? environment, CancellationToken cancellationToken)
     {
-        string[] arguments = environment is null
-            ? ["secret", "list", "--repo", repository, "--json", "name", "--jq", ".[].name"]
-            : ["secret", "list", "--repo", repository, "--env", environment, "--json", "name", "--jq", ".[].name"];
+        var names = new Dictionary<string, DateTimeOffset?>(StringComparer.OrdinalIgnoreCase);
+        string[] scope = environment is null ? [] : ["--env", environment];
 
-        var result = await Gh(arguments, cancellationToken);
+        var result = await Gh(["secret", "list", "--repo", repository, .. scope, "--json", "name,updatedAt", "--jq", ".[] | .name + \" \" + .updatedAt"], cancellationToken);
 
-        if (result.Succeeded)
-            return result.OutputLines.Select(l => l.Trim()).Where(l => l.Length > 0).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        if (result.Succeeded is false)
+        {
+            cli.Console.Fail($"Couldn't read the secrets of {Scope(environment)}: {LastLine(result)}. Storing secrets needs admin rights on {repository}.", result.Spec?.Attempt);
+            return null;
+        }
 
-        cli.Console.Fail($"Couldn't read the secrets of {Scope(environment)}: {LastLine(result)}. Storing secrets needs admin rights on {repository}.", result.Spec?.Attempt);
-        return null;
+        foreach (var line in result.OutputLines.Select(l => l.Trim().Split(' ')))
+        {
+            names[line[0]] = line.Length > 1 && DateTimeOffset.TryParse(line[1], CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var on) ? on : null;
+        }
+
+        return names;
     }
 
     private async Task<string?> VariableAsync(string? environment, string name, CancellationToken cancellationToken)

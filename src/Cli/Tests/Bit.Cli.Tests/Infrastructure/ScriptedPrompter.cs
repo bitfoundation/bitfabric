@@ -63,7 +63,7 @@ public sealed class ScriptedPrompter : IPrompter
     {
         Record(question, [], []);
 
-        return AnswerFor(question) as string ?? "";
+        return AnswerFor(question) is Func<string> answer ? answer() : AnswerFor(question) as string ?? "";
     }
 
     private object? AnswerFor(string question) => answers.LastOrDefault(a => question.Contains(a.Question, StringComparison.Ordinal)).Answer;

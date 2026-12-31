@@ -42,8 +42,6 @@ public sealed partial class AppleSigning(HttpMessageHandler? handler = null)
 
     public static readonly TimeSpan TokenLifetime = TimeSpan.FromMinutes(10);
 
-    private const string PasswordCharacters = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
-
     public static string DefaultProfileName(string bundleId) => $"{bundleId} App Store";
 
     public static string Attempt(AppleApiKey key, string bundleId, string profileName)
@@ -80,7 +78,7 @@ public sealed partial class AppleSigning(HttpMessageHandler? handler = null)
             try
             {
                 var (name, profile) = await ReplaceProfileAsync(http, key, profileName, bundle.Id, certificateId, cancellationToken);
-                var password = CreatePassword();
+                var password = KeyFolder.NewPassword();
 
                 return new AppleSigningResult(ExportPkcs12(certificate, privateKey, password), password, name, profile, TeamIdOf(certificate) ?? bundle.SeedId, new DateTimeOffset(certificate.NotAfter.ToUniversalTime())) { EnabledCapabilities = enabled };
             }
@@ -107,8 +105,6 @@ public sealed partial class AppleSigning(HttpMessageHandler? handler = null)
     {
         return new CertificateRequest(new X500DistinguishedName("CN=bit CLI"), key, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1).CreateSigningRequestPem();
     }
-
-    internal static string CreatePassword() => RandomNumberGenerator.GetString(PasswordCharacters, 24);
 
     internal static byte[] ExportPkcs12(X509Certificate2 certificate, RSA privateKey, string password)
     {

@@ -50,6 +50,19 @@ public static class KeyFolder
         }
     }
 
+    public static string Keystore(CliEnvironment environment, string project, string alias) => Path.Combine(For(environment, project), $"{alias}.keystore");
+
+    /// <summary>The file, and its password in a .password.txt next to it, before anything else can stop the run.</summary>
+    public static void WriteSecret(string file, byte[] content, string password)
+    {
+        WriteSecret(PasswordFile(file), password);
+        WriteSecret(file, content);
+    }
+
+    public static string? ReadPassword(string file) => File.Exists(PasswordFile(file)) ? File.ReadAllText(PasswordFile(file)).Trim() : null;
+
+    public static string PasswordFile(string file) => $"{file}.password.txt";
+
     public static void WriteSecret(string file, string content) => WriteSecret(file, new System.Text.UTF8Encoding(false).GetBytes(content));
 
     public static string NewPassword() => RandomNumberGenerator.GetString(PasswordCharacters, 32);
@@ -71,7 +84,7 @@ public static class KeyFolder
         if (root.Succeeded is false)
             return null;
 
-        var ignored = await runner.RunAsync(new ProcessSpec { FileName = "git", Arguments = ["check-ignore", "-q", "--no-index", "--", Path.GetFullPath(file)], WorkingDirectory = folder, Timeout = TimeSpan.FromSeconds(30) }, cancellationToken);
+        var ignored = await runner.RunAsync(new ProcessSpec { FileName = "git", Arguments = ["check-ignore", "-q", "--", Path.GetFullPath(file)], WorkingDirectory = folder, Timeout = TimeSpan.FromSeconds(30) }, cancellationToken);
         return ignored.ExitCode == 0 ? null : root.Output.Trim();
     }
 }

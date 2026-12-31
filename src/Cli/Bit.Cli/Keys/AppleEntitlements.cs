@@ -93,7 +93,7 @@ public sealed partial class AppleEntitlements
     public IReadOnlyList<string> Unknown => [.. entries.Select(e => e.Key).Where(key => capabilityTypes.ContainsKey(key) is false && everyProfile.Contains(key) is false)];
 
     public string? UnknownWarning => Unknown is { Count: > 0 } unknown
-        ? $"bit knows no App Store Connect capability of {string.Join(", ", unknown)}, which {Path.GetFileName(FilePath)} asks for. If the profile has to grant {(unknown.Count == 1 ? "it" : "them")}, turn the capability on for the bundle id at {AppleSigning.IdentifiersPage} and make the profile again."
+        ? $"bit knows no App Store Connect capability of {string.Join(", ", unknown)}, which {Path.GetFileName(FilePath)} asks for. If the profile has to grant {(unknown.Count == 1 ? "it" : "them")}, turn the capability on for the bundle id at {AppleSigning.IdentifiersPage}, then edit and save the profile on Apple's site."
         : null;
 
     /// <summary>
