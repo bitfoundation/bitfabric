@@ -220,8 +220,17 @@
   <data name="DisabledInTenant" xml:space="preserve">
     <value>在此团队中已禁用</value>
   </data>
+  <data name="TenantAdminUserGroupHint" xml:space="preserve">
+    <value>其成员是此团队的管理员：他们管理其用户、用户组和设置。</value>
+  </data>
   <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
     <value>确定要在此团队中禁用 {0} 吗？该用户会立即退出此团队，重新启用之前无法打开它。该用户的其他团队不受影响。</value>
+  </data>
+  <data name="DeleteUserInTenantConfirmMessage" xml:space="preserve">
+    <value>确定要将 {0} 从此团队中移除吗？该用户会失去在这里的用户组和功能，需要重新邀请才能回来。该用户的帐户和其他团队不受影响。</value>
+  </data>
+  <data name="UserNotInTenant" xml:space="preserve">
+    <value>{0} 不在 {1} 中。请先邀请该用户，然后才能在这里授予功能。</value>
   </data>
   <data name="TenantAccessDisabled" xml:space="preserve">
     <value>您的访问权限已被禁用</value>

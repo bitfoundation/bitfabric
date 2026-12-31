@@ -10,7 +10,7 @@
 
 <AuthorizeView>
     <Authorized>
-        <AppPageData Title="@Localizer[nameof(AppStrings.NotAuthorizedPageTitle)]" />
+        <AppPageData Title="@PageTitle" />
     </Authorized>
     <NotAuthorized>
         <AppPageData Title="@Localizer[nameof(AppStrings.SignIn)]" />
@@ -28,7 +28,7 @@ else
             <section>
                 <div class="panel">
                     @* What the page misses first, given right here: once nothing is missing, AppRoutes shows the page in this one's place. *@
-                    <div class="intro">
+                    <div class="intro" aria-live="polite">
                         @if (need is Need.Access)
                         {
                             <BitImage Alt="" Src="_content/Boilerplate.Client.Core/images/403.svg" Width="100%" Style="max-width:240px" />

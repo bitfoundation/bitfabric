@@ -445,7 +445,7 @@
     <value>ऑनलाइन</value>
   </data>
   <data name="Recently" xml:space="preserve">
-    <value>हाल ही में</value>
+    <value>कुछ मिनट पहले देखा गया</value>
   </data>
   <data name="Update" xml:space="preserve">
     <value>अपडेट</value>
@@ -1035,7 +1035,7 @@
     <value>उपयोगकर्ता प्रबंधित करें</value>
   </data>
   <data name="FeatureUsersManageDescription" xml:space="preserve">
-    <value>उपयोगकर्ताओं को हटाएं और उन्हें उनके डिवाइस से साइन आउट करें। इसमें उन्हें देखना भी शामिल है।</value>
+    <value>उपयोगकर्ताओं को अक्षम करें, हटाएं और उन्हें उनके डिवाइस से साइन आउट करें। इसमें उन्हें देखना भी शामिल है।</value>
   </data>
   <data name="FeaturePersonalDataExport" xml:space="preserve">
     <value>उपयोगकर्ताओं का व्यक्तिगत डेटा निर्यात करें</value>

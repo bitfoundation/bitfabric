@@ -24,7 +24,7 @@
                 <BitButton IconOnly
                            Variant="BitVariant.Text"
                            IconName="@BitIconName.Add"
-                           OnClick="WrapHandled(() => { newRoleName = null; isNewRoleDialogOpen = true; })"
+                           OnClick="WrapHandled(() => { newRoleName = roleNameError = null; isNewRoleDialogOpen = true; })"
                            Title="@Localizer[nameof(AppStrings.AddRole)]"
                            AriaLabel="@Localizer[nameof(AppStrings.AddRole)]" />
             }
@@ -46,7 +46,7 @@
         <BitVirtualize @ref="rolesList"
                        TItem="RoleDto"
                        ItemsProvider="LoadRoles"
-                       ItemSize="56"
+                       Dynamic EstimatedItemSize="56"
                        ItemKey="r => r.Id"
                        Role="listbox"
                        ItemRole="option"
@@ -55,17 +55,14 @@
                        Class="list"
                        Classes="@(new() { Item = "row" })">
             <ItemTemplate Context="role">
-                <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.75rem">
-                    <BitPersona Size="BitPersonaSize.Size40"
-                                PrimaryText="@role.Name"
-                                CoinVariant="BitVariant.Outline"
-                                Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "name-text app-latin-digits" })" />
-                    @if (AppRoles.IsBuiltInRole(role.Name))
-                    {
-                        <BitSpacer />
-                        <BitTag Size="BitSize.Small" Variant="BitVariant.Outline" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.BuiltInUserGroup)]</BitTag>
-                    }
-                </BitStack>
+                <BitPersona Size="BitPersonaSize.Size40"
+                            PrimaryText="@role.Name"
+                            CoinVariant="BitVariant.Outline"
+                            Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "name-text app-latin-digits" })" />
+                @if (AppRoles.IsBuiltInRole(role.Name))
+                {
+                    <BitTag Size="BitSize.Small" Variant="BitVariant.Outline" Color="BitColor.SecondaryForeground" Class="row-end">@Localizer[nameof(AppStrings.BuiltInUserGroup)]</BitTag>
+                }
             </ItemTemplate>
             <PlaceholderTemplate>
                 <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.75rem" Class="row-placeholder">
@@ -98,11 +95,12 @@
             var isAdminRole = IsAdminRole(selectedRole.Name);
             <div class="details">
                 <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.75rem" Class="details-header">
-                    <BitButton IconOnly
+                    <BitButton @ref="backButton"
+                               IconOnly
                                Class="back-button"
                                Variant="BitVariant.Text"
                                IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.Forward : BitIconName.Back)"
-                               OnClick="WrapHandled(() => SelectRole(null))"
+                               OnClick="WrapHandled(CloseRole)"
                                Title="@Localizer[nameof(AppStrings.UserGroups)]"
                                AriaLabel="@Localizer[nameof(AppStrings.UserGroups)]" />
                     <BitPersona Size="BitPersonaSize.Size72"
@@ -115,7 +113,8 @@
                         <BitButton AutoLoading IconOnly
                                    Variant="BitVariant.Text"
                                    IconName="@BitIconName.Refresh"
-                                   OnClick="WrapHandled(() => SelectRole(selectedRole))"
+                                   OnClick="WrapHandled(RefreshSelectedRole)"
+                                   Class="refresh-button"
                                    Title="@Localizer[nameof(AppStrings.RefreshSelectedUserGroupTitle)]"
                                    AriaLabel="@Localizer[nameof(AppStrings.RefreshSelectedUserGroupTitle)]" />
                         @if (canManageRoles)
@@ -123,7 +122,7 @@
                             <BitButton Variant="BitVariant.Outline"
                                        IconName="@BitIconName.Edit"
                                        Disabled="isBuiltIn"
-                                       OnClick="WrapHandled(() => { editRoleName = selectedRole.Name; isRenameDialogOpen = true; })">
+                                       OnClick="WrapHandled(() => { editRoleName = selectedRole.Name; roleNameError = null; isRenameDialogOpen = true; })">
                                 @Localizer[nameof(AppStrings.Rename)]
                             </BitButton>
                             <BitButton Variant="BitVariant.Outline"
@@ -137,12 +136,12 @@
                     </BitStack>
                 </BitStack>
 
-                @if (selectedRole.Name == AppRoles.Members)
+                @if (RoleHint(selectedRole.Name) is { } roleHint)
                 {
-                    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.MembersUserGroupHint)]</BitText>
+                    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@roleHint</BitText>
                 }
 
-                <BitPivot @key="selectedRole.Id" OverflowBehavior="BitPivotOverflowBehavior.Scroll" Classes="@(new() { Root = "details-tabs", Body = "details-tabs-body" })">
+                <BitPivot @key="selectedRole.Id" DefaultSelectedKey="@TabInUrl" OverflowBehavior="BitPivotOverflowBehavior.Scroll" Classes="@(new() { Root = "details-tabs", Body = "details-tabs-body" })">
                     @if (canManageRoles)
                     {
                         <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.Members)]" Key="members">
@@ -159,14 +158,17 @@
                                                OnClick="WrapHandled(() => { isAddMembersDialogOpen = true; })">
                                         @Localizer[nameof(AppStrings.AddMembers)]
                                     </BitButton>
-                                    <BitButton IconOnly
-                                               Class="remove-all"
-                                               Variant="BitVariant.Text"
-                                               Color="BitColor.Error"
-                                               IconName="@BitIconName.RemoveFrom"
-                                               OnClick="WrapHandled(() => { isRemoveRoleFromAllUsersDialogOpen = true; })"
-                                               Title="@Localizer[nameof(AppStrings.RemoveRoleFromAllUsers)]"
-                                               AriaLabel="@Localizer[nameof(AppStrings.RemoveRoleFromAllUsers)]" />
+                                    @if (selectedRole.Name != AppRoles.GlobalAdmin)
+                                    {
+                                        <BitButton IconOnly
+                                                   Class="remove-all"
+                                                   Variant="BitVariant.Text"
+                                                   Color="BitColor.Error"
+                                                   IconName="@BitIconName.RemoveFrom"
+                                                   OnClick="WrapHandled(() => { isRemoveRoleFromAllUsersDialogOpen = true; })"
+                                                   Title="@Localizer[nameof(AppStrings.RemoveRoleFromAllUsers)]"
+                                                   AriaLabel="@Localizer[nameof(AppStrings.RemoveRoleFromAllUsers)]" />
+                                    }
                                 </BitStack>
 
                                 <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" Class="list-count" aria-live="polite">
@@ -179,7 +181,7 @@
                                 <BitVirtualize @ref="membersList"
                                                TItem="UserDto"
                                                ItemsProvider="LoadMembers"
-                                               ItemSize="56"
+                                               Dynamic EstimatedItemSize="56"
                                                ItemKey="u => u.Id"
                                                AriaLabel="@Localizer[nameof(AppStrings.Members)]"
                                                Class="list"
@@ -194,8 +196,8 @@
                                                     ImageUrl="@user.GetProfileImageUrl(AbsoluteServerAddress)"
                                                     Presence="@user.GetPresence(TimeProvider.GetUtcNow())"
                                                     Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "name-text app-latin-digits", SecondaryTextContainer = "name-text app-latin-digits" })" />
-                                        <BitSpacer />
                                         <BitButton AutoLoading IconOnly
+                                                   Class="row-end"
                                                    Variant="BitVariant.Text"
                                                    IconName="@BitIconName.Cancel"
                                                    OnClick="WrapHandled(() => RemoveMember(user))"
@@ -223,22 +225,36 @@
                             </div>
                         </BitPivotItem>
                         <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.Features)]" Key="features">
-                            <FeaturesEditor Claims="@(isAdminRole ? AdminRoleFeatures(selectedRole.Name) : selectedRoleClaims)"
-                                            Disabled="@(IsSelectedRoleLoaded is false || isAdminRole)"
-                                            Hint="@(isAdminRole ? Localizer[nameof(AppStrings.AdminUserGroupFeaturesHint)].Value : Localizer[nameof(AppStrings.UserGroupFeaturesHint)].Value)"
-                                            OnGrant="AddClaims"
-                                            OnRevoke="DeleteClaims" />
+                            @if (claimsLoadFailed)
+                            {
+                                <LoadFailedMessage OnRetry="WrapHandled(RefreshSelectedRole)" />
+                            }
+                            else
+                            {
+                                <FeaturesEditor Claims="@(isAdminRole ? AdminRoleFeatures(selectedRole.Name) : selectedRoleClaims)"
+                                                Disabled="@(IsSelectedRoleLoaded is false || isAdminRole)"
+                                                Hint="@(isAdminRole ? Localizer[nameof(AppStrings.AdminUserGroupFeaturesHint)].Value : Localizer[nameof(AppStrings.UserGroupFeaturesHint)].Value)"
+                                                OnGrant="AddClaims"
+                                                OnRevoke="DeleteClaims" />
+                            }
                         </BitPivotItem>
                         @if (canSetQuotas)
                         {
                             <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.Quota)]" Key="quota">
-                                <QuotasEditor Claims="@(isAdminRole ? AdminRoleQuotas(selectedRole.Name) : selectedRoleClaims)"
-                                              Defaults="quotaDefaults"
-                                              Disabled="@(IsSelectedRoleLoaded is false || isAdminRole)"
-                                              Hint="@Localizer[nameof(AppStrings.UserGroupQuotaHint)]"
-                                              OnAdd="AddClaims"
-                                              OnUpdate="UpdateClaims"
-                                              OnDelete="DeleteClaims" />
+                                @if (claimsLoadFailed)
+                                {
+                                    <LoadFailedMessage OnRetry="WrapHandled(RefreshSelectedRole)" />
+                                }
+                                else
+                                {
+                                    <QuotasEditor Claims="@(isAdminRole ? AdminRoleQuotas(selectedRole.Name) : selectedRoleClaims)"
+                                                  Defaults="quotaDefaults"
+                                                  Disabled="@(IsSelectedRoleLoaded is false || isAdminRole)"
+                                                  Hint="@(isAdminRole ? Localizer[nameof(AppStrings.AdminUserGroupFeaturesHint)].Value : Localizer[nameof(AppStrings.UserGroupQuotaHint)].Value)"
+                                                  OnAdd="AddClaims"
+                                                  OnUpdate="UpdateClaims"
+                                                  OnDelete="DeleteClaims" />
+                                }
                             </BitPivotItem>
                         }
                     }
@@ -273,13 +289,17 @@
 
 <BitDialog @bind-IsOpen="isNewRoleDialogOpen"
            OnOk="WrapHandled(AddRole)"
+           OnDismissing="KeepUnsavedName"
            OkButtonDisabled="string.IsNullOrWhiteSpace(newRoleName)"
            OkText="@Localizer[nameof(AppStrings.Create)]"
            CancelText="@Localizer[nameof(AppStrings.Cancel)]"
            Title="@Localizer[nameof(AppStrings.AddRole)]"
+           AutoFocusSelector="input"
            MinWidth="min(100%, 24rem)">
     <div class="dialog-body">
         <BitTextField @bind-Value="newRoleName"
+                      @bind-Value:after="() => roleNameError = null"
+                      ErrorMessage="@roleNameError"
                       Immediate DebounceTime="300"
                       Label="@Localizer[nameof(AppStrings.RoleName)]" />
     </div>
@@ -287,13 +307,17 @@
 
 <BitDialog @bind-IsOpen="isRenameDialogOpen"
            OnOk="WrapHandled(EditRole)"
+           OnDismissing="KeepUnsavedName"
            OkButtonDisabled="@(string.IsNullOrWhiteSpace(editRoleName) || editRoleName == selectedRole?.Name)"
            OkText="@Localizer[nameof(AppStrings.Save)]"
            CancelText="@Localizer[nameof(AppStrings.Cancel)]"
            Title="@Localizer[nameof(AppStrings.EditRole)]"
+           AutoFocusSelector="input"
            MinWidth="min(100%, 24rem)">
     <div class="dialog-body">
         <BitTextField @bind-Value="editRoleName"
+                      @bind-Value:after="() => roleNameError = null"
+                      ErrorMessage="@roleNameError"
                       Immediate DebounceTime="300"
                       Label="@Localizer[nameof(AppStrings.RoleName)]" />
     </div>
@@ -320,7 +344,7 @@
             <BitVirtualize @ref="nonMembersList"
                            TItem="UserDto"
                            ItemsProvider="LoadNonMembers"
-                           ItemSize="56"
+                           Dynamic EstimatedItemSize="56"
                            ItemKey="u => u.Id"
                            AriaLabel="@Localizer[nameof(AppStrings.AddMembers)]"
                            Class="list"
@@ -328,16 +352,16 @@
                 <IndexedItemTemplate Context="row">
                     @{
                         var user = row.Item;
-                        var addLabel = Localizer[nameof(AppStrings.AddUserToGroupTitle), user.DisplayName ?? ""];
                         var isAdded = addedUsers.ContainsKey(row.Index);
+                        var addLabel = Localizer[isAdded ? nameof(AppStrings.UserAddedToGroupTitle) : nameof(AppStrings.AddUserToGroupTitle), user.DisplayName ?? ""];
                     }
                     <BitPersona Size="BitPersonaSize.Size40"
                                 PrimaryText="@user.DisplayName"
                                 SecondaryText="@(user.DisplayUserName != user.DisplayName ? user.DisplayUserName : null)"
                                 ImageUrl="@user.GetProfileImageUrl(AbsoluteServerAddress)"
                                 Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "name-text app-latin-digits", SecondaryTextContainer = "name-text app-latin-digits" })" />
-                    <BitSpacer />
                     <BitButton AutoLoading
+                               Class="row-end"
                                Size="BitSize.Small"
                                Variant="@(isAdded ? BitVariant.Text : BitVariant.Outline)"
                                IconName="@(isAdded ? BitIconName.CheckMark : BitIconName.Add)"
@@ -376,7 +400,7 @@
            OkText="@Localizer[nameof(AppStrings.Delete)]"
            CancelText="@Localizer[nameof(AppStrings.Cancel)]"
            Title="@Localizer[nameof(AppStrings.DeleteRole)]"
-           Message="@Localizer.GetString(nameof(AppStrings.AreYouSureWannaDelete), selectedRole?.Name ?? "")"
+           Message="@Localizer.GetString(nameof(AppStrings.DeleteUserGroupConfirmMessage), selectedRole?.Name ?? "")"
            Color="BitColor.Error"
            Classes="@(new() { Message = "app-latin-digits" })" />
 

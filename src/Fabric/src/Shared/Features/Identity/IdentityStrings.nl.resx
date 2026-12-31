@@ -287,9 +287,6 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
   <data name="InvalidUserCredentials" xml:space="preserve">
     <value>Ongeldige gebruikersreferenties</value>
   </data>
-  <data name="AreYouSureWannaDelete" xml:space="preserve">
-    <value>Weet u zeker dat u {0} wilt verwijderen?</value>
-  </data>
   <data name="UserNotFound" xml:space="preserve">
     <value>Gebruiker bestaat niet.</value>
   </data>
@@ -746,6 +743,9 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
   <data name="SendRoleNotification" xml:space="preserve">
     <value>Melding verzenden</value>
   </data>
+  <data name="RoleNotificationSent" xml:space="preserve">
+    <value>Melding verzonden</value>
+  </data>
   <data name="TestRealtimeConnectionMessage" xml:space="preserve">
     <value>Je live verbinding met de server is actief. Dit bericht kwam er binnen, en volgende wijzigingen verschijnen op dezelfde manier, op het moment dat ze gebeuren.</value>
   </data>
@@ -754,6 +754,9 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
   </data>
   <data name="DeleteRole" xml:space="preserve">
     <value>Gebruikersgroep verwijderen</value>
+  </data>
+  <data name="DeleteUserGroupConfirmMessage" xml:space="preserve">
+    <value>Weet je zeker dat je {0} wilt verwijderen? De leden verliezen wat de groep hun geeft, en dit kan niet ongedaan worden gemaakt.</value>
   </data>
   <data name="DeleteUser" xml:space="preserve">
     <value>Gebruiker verwijderen</value>
@@ -819,13 +822,16 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Weet je zeker dat je alle gebruikers wilt verwijderen uit {0}?</value>
   </data>
   <data name="RoleNotificationPageUrlLabel" xml:space="preserve">
-    <value>Paginage-URL</value>
+    <value>Te openen pagina (optioneel), zoals /settings</value>
   </data>
   <data name="InvalidPageUrl" xml:space="preserve">
     <value>De pagina-URL moet een relatieve URL binnen de app zijn, zoals /products.</value>
   </data>
   <data name="AddUserToGroupTitle" xml:space="preserve">
     <value>{0} aan deze gebruikersgroep toevoegen</value>
+  </data>
+  <data name="UserAddedToGroupTitle" xml:space="preserve">
+    <value>{0} is aan deze gebruikersgroep toegevoegd</value>
   </data>
   <data name="RemoveUserFromGroupTitle" xml:space="preserve">
     <value>{0} uit deze gebruikersgroep verwijderen</value>
@@ -1091,6 +1097,9 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
   <data name="MembersUserGroupHint" xml:space="preserve">
     <value>Elk nieuw lid komt in deze groep, dus wat de groep geeft, krijgt elk lid.</value>
   </data>
+  <data name="GlobalAdminUserGroupHint" xml:space="preserve">
+    <value>De leden zijn de beheerders van de app en kunnen er alles in doen.</value>
+  </data>
   <data name="Create" xml:space="preserve">
     <value>Aanmaken</value>
   </data>
@@ -1119,7 +1128,7 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Naam wijzigen</value>
   </data>
   <data name="NotifyUserGroupHint" xml:space="preserve">
-    <value>Stuurt een melding naar elk lid van deze gebruikersgroep.</value>
+    <value>Stuurt een melding naar de leden van deze gebruikersgroep die meldingen toestaan.</value>
   </data>
   <data name="MembersCount" xml:space="preserve">
     <value>{0} leden</value>
@@ -1154,14 +1163,20 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
   <data name="FromUserGroup" xml:space="preserve">
     <value>Via {0}</value>
   </data>
+  <data name="IncludedInFeature" xml:space="preserve">
+    <value>Inbegrepen bij {0}</value>
+  </data>
   <data name="QuotaFromUserGroups" xml:space="preserve">
     <value>Via de gebruikersgroepen: {0} ({1}).</value>
   </data>
   <data name="UserGroupFeaturesHint" xml:space="preserve">
     <value>Wat de leden van deze groep mogen doen. Een wijziging bereikt hen binnen 5 minuten, zonder afmelden.</value>
   </data>
+  <data name="FeaturesYouLack" xml:space="preserve">
+    <value>Ook gegeven, maar je hebt ze zelf niet, dus je kunt ze niet wijzigen: {0}</value>
+  </data>
   <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
-    <value>Deze beheergroep heeft alle functies die mogelijk zijn, en die kunnen niet worden gewijzigd.</value>
+    <value>Deze beheergroep heeft alle functies en de hoogste quota die mogelijk zijn, en die kunnen niet worden gewijzigd.</value>
   </data>
   <data name="UserGroupQuotaHint" xml:space="preserve">
     <value>Hoeveel de leden van deze groep krijgen. Laat een quota leeg voor de standaardwaarde van de app. Een lid krijgt het hoogste getal uit zijn groepen.</value>
@@ -1222,6 +1237,9 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
   </data>
   <data name="DisableUserConfirmMessage" xml:space="preserve">
     <value>Weet je zeker dat je {0} wilt uitschakelen? Deze gebruiker wordt nu overal uitgelogd en kan pas weer inloggen na opnieuw inschakelen.</value>
+  </data>
+  <data name="DeleteUserConfirmMessage" xml:space="preserve">
+    <value>Weet je zeker dat je {0} wilt verwijderen? Het account en wat de app van deze gebruiker bewaart, worden definitief gewist. Schakel het account uit als je ze wilt behouden.</value>
   </data>
   <data name="Enable" xml:space="preserve">
     <value>Inschakelen</value>

@@ -114,7 +114,7 @@ public partial class NotAuthorizedPage
             {
                 await LoadTenants(user);
 
-                if (HasTenantToEnter)
+                if (HasTenantToEnter || loadFailed)
                 {
                     (need, needsLeft) = (Need.OtherTenant, 0);
                     return;
@@ -135,13 +135,16 @@ public partial class NotAuthorizedPage
         _ => BitIconName.Shield
     };
 
+    /// <summary>Who only has a step left for their session may open the page, so nothing says they may not.</summary>
+    private string PageTitle => need is Need.PrivilegedSession or Need.ElevatedAccess ? NeedTitle : Localizer[nameof(AppStrings.NotAuthorizedPageTitle)];
+
     private string NeedTitle => need switch
     {
         Need.Tenant => HasOnlyInvitations ? Localizer[nameof(AppStrings.NotAuthorizedInvitedTitle)]
             : HasTenantToEnter || loadFailed ? Localizer[nameof(AppStrings.SelectATenant)]
             : IsDisabledInTheirTenants ? Localizer[nameof(AppStrings.TenantAccessDisabled)]
             : Localizer[nameof(AppStrings.NotAuthorizedNoTenantTitle)],
-        Need.OtherTenant => Localizer[nameof(AppStrings.NotAuthorizedOtherTenantTitle), CurrentTenantName ?? ""],
+        Need.OtherTenant when loadFailed is false => Localizer[nameof(AppStrings.NotAuthorizedOtherTenantTitle), CurrentTenantName ?? ""],
         Need.PrivilegedSession => Localizer[nameof(AppStrings.NotAuthorizedDevicesTitle)],
         Need.ElevatedAccess => Localizer[nameof(AppStrings.ElevatedAccessTitle)],
         _ => Localizer[nameof(AppStrings.NotAuthorizedAccessTitle)]
@@ -153,7 +156,7 @@ public partial class NotAuthorizedPage
             : HasTenantToEnter || loadFailed ? Localizer[nameof(AppStrings.NotAuthorizedSelectTenantMessage)]
             : IsDisabledInTheirTenants ? null // The list below says where, and whom to ask.
             : Localizer[nameof(AppStrings.NotAuthorizedNoTenantMessage)],
-        Need.OtherTenant => Localizer[nameof(AppStrings.NotAuthorizedOtherTenantMessage)],
+        Need.OtherTenant when loadFailed is false => Localizer[nameof(AppStrings.NotAuthorizedOtherTenantMessage)],
         Need.PrivilegedSession => Localizer[nameof(AppStrings.NotAuthorizedDevicesMessage)],
         Need.ElevatedAccess => Localizer[nameof(AppStrings.NotAuthorizedVerifyMessage)],
         _ => Localizer[nameof(AppStrings.NotAuthorizedAccessMessage)]
@@ -168,18 +171,15 @@ public partial class NotAuthorizedPage
 
     private bool IsDisabledInTheirTenants => HasTenantToEnter is false && tenants.Any(tenant => tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Disabled);
 
-    private string? CurrentTenantName => tenants.FirstOrDefault(tenant => tenant.Id == currentTenantId) is { } tenant
-        ? string.IsNullOrWhiteSpace(tenant.Title) ? tenant.Name : tenant.Title
-        : null;
+    private string? CurrentTenantName => tenants.FirstOrDefault(tenant => tenant.Id == currentTenantId)?.DisplayName;
 
     private async Task LoadTenants(ClaimsPrincipal user)
     {
-        loadFailed = false;
-
         try
         {
             isGlobalAdmin = await AuthorizationService.IsAuthorized(user, AppFeatures.Management.Tenant_Manage_Global);
             tenants = await userController.GetTenants(CurrentCancellationToken);
+            loadFailed = false;
         }
         catch (Exception exp) when (exp is not OperationCanceledException)
         {

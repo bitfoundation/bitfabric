@@ -72,7 +72,7 @@ public class PrivilegedSessionLimitTests : AppPageTest
 
             //#if (module == "Admin" && multitenant == true)
             await Page.GoToInApp(PageUrls.Dashboard);
-            await Expect(Page.GetByText(AppStrings.NotAuthorizedDevicesTitle)).ToBeVisibleAsync();
+            await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = AppStrings.NotAuthorizedDevicesTitle, Level = 2 })).ToBeVisibleAsync();
 
             var otherDevices = Page.GetByRole(AriaRole.List, new() { Name = AppStrings.OtherSessions }).GetByRole(AriaRole.Listitem);
             await Expect(otherDevices).ToHaveCountAsync(limit);

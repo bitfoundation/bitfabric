@@ -1,8 +1,8 @@
 namespace Boilerplate.Tests.Features.Identity;
 
 /// <summary>
-/// On Blazor Server, Ctrl+F focuses the Users list's search box, and the arrow keys, Home and End select its rows. A search
-/// typed while the list is scrolled far down shows the users it found, from the first, and clearing a search that found one
+/// On Blazor Server, Ctrl+F focuses the Users list's search box, the arrow keys, Home and End move through its rows and
+/// Enter opens the one they reached. A search typed while the list is scrolled far down shows the users it found, from the first, and clearing a search that found one
 /// user loads every row the list shows again.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
@@ -50,7 +50,8 @@ public class TheUsersListAnswersItsSearchAndKeysTests : AppPageTest
 
             await rows.First.FocusAsync();
             await Page.Keyboard.PressAsync("End");
-            await Expect(rows.Last).ToHaveAttributeAsync("aria-selected", "true");
+            // Not rows.Last: a user another test adds meanwhile is a row after the one that has the focus.
+            await Expect(list.Locator("[role=option]:focus")).Not.ToHaveAttributeAsync("aria-posinset", "1");
 
             await searchBox.FillAsync(searched);
 
@@ -61,17 +62,22 @@ public class TheUsersListAnswersItsSearchAndKeysTests : AppPageTest
             await rows.First.FocusAsync();
             await Page.Keyboard.PressAsync("ArrowDown");
 
-            await Expect(rows.Nth(1)).ToHaveAttributeAsync("aria-selected", "true");
             await Expect(rows.Nth(1)).ToBeFocusedAsync();
+            await Expect(rows.Nth(1)).ToHaveAttributeAsync("aria-selected", "false");
 
+            await Page.Keyboard.PressAsync("Enter");
+
+            await Expect(rows.Nth(1)).ToHaveAttributeAsync("aria-selected", "true");
+
+            await rows.Nth(1).FocusAsync();
             await Page.Keyboard.PressAsync("Home");
 
-            await Expect(rows.First).ToHaveAttributeAsync("aria-selected", "true");
-            await Expect(rows.Nth(1)).ToHaveAttributeAsync("aria-selected", "false");
+            await Expect(rows.First).ToBeFocusedAsync();
 
             await Page.Keyboard.PressAsync("End");
 
-            await Expect(rows.Last).ToHaveAttributeAsync("aria-selected", "true");
+            await Expect(rows.Last).ToBeFocusedAsync();
+            await Expect(rows.Nth(1)).ToHaveAttributeAsync("aria-selected", "true");
         }
         finally
         {

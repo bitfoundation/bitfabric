@@ -287,9 +287,6 @@
   <data name="InvalidUserCredentials" xml:space="preserve">
     <value>अमान्य उपयोगकर्ता क्रेडेंशियल्स</value>
   </data>
-  <data name="AreYouSureWannaDelete" xml:space="preserve">
-    <value>क्या आप वाकई {0} को हटाना चाहते हैं?</value>
-  </data>
   <data name="UserNotFound" xml:space="preserve">
     <value>उपयोगकर्ता मौजूद नहीं है।</value>
   </data>
@@ -746,6 +743,9 @@
   <data name="SendRoleNotification" xml:space="preserve">
     <value>सूचना भेजें</value>
   </data>
+  <data name="RoleNotificationSent" xml:space="preserve">
+    <value>सूचना भेज दी गई</value>
+  </data>
   <data name="TestRealtimeConnectionMessage" xml:space="preserve">
     <value>सर्वर से आपका लाइव कनेक्शन चालू है। यह संदेश उसी से आया है, और आगे के बदलाव भी इसी तरह उसी पल दिखेंगे।</value>
   </data>
@@ -754,6 +754,9 @@
   </data>
   <data name="DeleteRole" xml:space="preserve">
     <value>उपयोगकर्ता समूह हटाएं</value>
+  </data>
+  <data name="DeleteUserGroupConfirmMessage" xml:space="preserve">
+    <value>क्या आप वाकई {0} को हटाना चाहते हैं? इसके सदस्यों से वह सब चला जाएगा जो यह उन्हें देता है, और इसे वापस नहीं लिया जा सकता।</value>
   </data>
   <data name="DeleteUser" xml:space="preserve">
     <value>उपयोगकर्ता हटाएं</value>
@@ -819,13 +822,16 @@
     <value>क्या आप निश्चित हैं कि आप {0} से सभी उपयोगकर्ताओं को हटाना चाहते हैं?</value>
   </data>
   <data name="RoleNotificationPageUrlLabel" xml:space="preserve">
-    <value>पृष्ठ URL</value>
+    <value>खुलने वाला पृष्ठ (वैकल्पिक), जैसे /settings</value>
   </data>
   <data name="InvalidPageUrl" xml:space="preserve">
     <value>पेज URL ऐप के भीतर एक सापेक्ष URL होना चाहिए, जैसे /products।</value>
   </data>
   <data name="AddUserToGroupTitle" xml:space="preserve">
     <value>{0} को इस उपयोगकर्ता समूह में जोड़ें</value>
+  </data>
+  <data name="UserAddedToGroupTitle" xml:space="preserve">
+    <value>{0} को इस उपयोगकर्ता समूह में जोड़ा गया</value>
   </data>
   <data name="RemoveUserFromGroupTitle" xml:space="preserve">
     <value>{0} को इस उपयोगकर्ता समूह से हटाएं</value>
@@ -1091,6 +1097,9 @@
   <data name="MembersUserGroupHint" xml:space="preserve">
     <value>हर नया सदस्य इस समूह में जुड़ता है, इसलिए यह समूह जो देता है, वह हर सदस्य को मिलता है।</value>
   </data>
+  <data name="GlobalAdminUserGroupHint" xml:space="preserve">
+    <value>इसके सदस्य ऐप के एडमिन हैं और इसमें सब कुछ कर सकते हैं।</value>
+  </data>
   <data name="Create" xml:space="preserve">
     <value>बनाएं</value>
   </data>
@@ -1119,7 +1128,7 @@
     <value>नाम बदलें</value>
   </data>
   <data name="NotifyUserGroupHint" xml:space="preserve">
-    <value>इस उपयोगकर्ता समूह के हर सदस्य को सूचना भेजता है।</value>
+    <value>इस उपयोगकर्ता समूह के उन सदस्यों को सूचना भेजता है जो सूचनाओं की अनुमति देते हैं।</value>
   </data>
   <data name="MembersCount" xml:space="preserve">
     <value>{0} सदस्य</value>
@@ -1154,14 +1163,20 @@
   <data name="FromUserGroup" xml:space="preserve">
     <value>{0} से</value>
   </data>
+  <data name="IncludedInFeature" xml:space="preserve">
+    <value>{0} में शामिल</value>
+  </data>
   <data name="QuotaFromUserGroups" xml:space="preserve">
     <value>उनके उपयोगकर्ता समूहों से: {0} ({1})।</value>
   </data>
   <data name="UserGroupFeaturesHint" xml:space="preserve">
     <value>इस समूह के सदस्य क्या कर सकते हैं। कोई बदलाव 5 मिनट के भीतर उन तक पहुँच जाता है, बिना साइन आउट किए।</value>
   </data>
+  <data name="FeaturesYouLack" xml:space="preserve">
+    <value>ये भी दी गई हैं, लेकिन ये आपके पास स्वयं नहीं हैं, इसलिए आप इन्हें बदल नहीं सकते: {0}</value>
+  </data>
   <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
-    <value>इस एडमिन समूह के पास हर संभव विशेषता है, और इन्हें बदला नहीं जा सकता।</value>
+    <value>इस एडमिन समूह के पास हर संभव विशेषता और अधिकतम कोटा है, और इन्हें बदला नहीं जा सकता।</value>
   </data>
   <data name="UserGroupQuotaHint" xml:space="preserve">
     <value>इस समूह के सदस्यों को कितना मिलता है। ऐप का डिफ़ॉल्ट इस्तेमाल करने के लिए कोटा खाली छोड़ दें। किसी सदस्य को उसके समूहों में से सबसे बड़ी संख्या मिलती है।</value>
@@ -1222,6 +1237,9 @@
   </data>
   <data name="DisableUserConfirmMessage" xml:space="preserve">
     <value>क्या आप वाकई {0} को अक्षम करना चाहते हैं? उन्हें अभी हर जगह से साइन आउट कर दिया जाएगा और फिर से सक्षम किए जाने तक वे साइन इन नहीं कर पाएंगे।</value>
+  </data>
+  <data name="DeleteUserConfirmMessage" xml:space="preserve">
+    <value>क्या आप वाकई {0} को हटाना चाहते हैं? उनका खाता और ऐप में रखी उनकी जानकारी हमेशा के लिए मिटा दी जाएगी। इन्हें बनाए रखने के लिए, इसके बजाय खाते को अक्षम करें।</value>
   </data>
   <data name="Enable" xml:space="preserve">
     <value>सक्षम करें</value>

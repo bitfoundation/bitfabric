@@ -271,8 +271,17 @@
   <data name="DisabledInTenant" xml:space="preserve">
     <value>Deaktiveret i denne virksomhed</value>
   </data>
+  <data name="TenantAdminUserGroupHint" xml:space="preserve">
+    <value>Medlemmerne er denne virksomheds administratorer: de administrerer dens brugere, brugergrupper og indstillinger.</value>
+  </data>
   <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
     <value>Er du sikker på, at du vil deaktivere {0} i denne virksomhed? Brugeren logges ud af den nu og kan ikke åbne den, før vedkommende aktiveres igen. Brugerens andre virksomheder påvirkes ikke.</value>
+  </data>
+  <data name="DeleteUserInTenantConfirmMessage" xml:space="preserve">
+    <value>Er du sikker på, at du vil fjerne {0} fra denne virksomhed? Brugeren mister sine brugergrupper og funktioner her og skal inviteres igen for at komme tilbage. Brugerens konto og andre virksomheder påvirkes ikke.</value>
+  </data>
+  <data name="UserNotInTenant" xml:space="preserve">
+    <value>{0} er ikke i {1}. Inviter vedkommende først for at give funktioner her.</value>
   </data>
   <data name="TenantAccessDisabled" xml:space="preserve">
     <value>Din adgang er deaktiveret</value>

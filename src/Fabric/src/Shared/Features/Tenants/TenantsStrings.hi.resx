@@ -220,8 +220,17 @@
   <data name="DisabledInTenant" xml:space="preserve">
     <value>इस टीम में अक्षम</value>
   </data>
+  <data name="TenantAdminUserGroupHint" xml:space="preserve">
+    <value>इसके सदस्य इस टीम के एडमिन हैं: वे इसके उपयोगकर्ता, उपयोगकर्ता समूह और सेटिंग्स प्रबंधित करते हैं।</value>
+  </data>
   <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
     <value>क्या आप वाकई {0} को इस टीम में अक्षम करना चाहते हैं? उन्हें अभी इससे साइन आउट कर दिया जाएगा और फिर से सक्षम किए जाने तक वे इसे नहीं खोल पाएंगे। उनकी अन्य टीमों पर कोई असर नहीं पड़ेगा।</value>
+  </data>
+  <data name="DeleteUserInTenantConfirmMessage" xml:space="preserve">
+    <value>क्या आप वाकई {0} को इस टीम से हटाना चाहते हैं? यहाँ उनके उपयोगकर्ता समूह और विशेषताएँ चली जाएँगी और लौटने के लिए उन्हें नया आमंत्रण चाहिए होगा। उनके खाते और अन्य टीमों पर कोई असर नहीं पड़ेगा।</value>
+  </data>
+  <data name="UserNotInTenant" xml:space="preserve">
+    <value>{0} {1} में नहीं हैं। यहाँ विशेषताएँ देने के लिए पहले उन्हें आमंत्रित करें।</value>
   </data>
   <data name="TenantAccessDisabled" xml:space="preserve">
     <value>आपकी पहुँच अक्षम है</value>

@@ -429,7 +429,7 @@
     <value>Online</value>
   </data>
   <data name="Recently" xml:space="preserve">
-    <value>Nyligen</value>
+    <value>Sågs för några minuter sedan</value>
   </data>
   <data name="Update" xml:space="preserve">
     <value>Uppdatera</value>
@@ -1137,7 +1137,7 @@
     <value>Hantera användare</value>
   </data>
   <data name="FeatureUsersManageDescription" xml:space="preserve">
-    <value>Ta bort användare och logga ut dem från deras enheter. Inkluderar att se dem.</value>
+    <value>Inaktivera och ta bort användare och logga ut dem från deras enheter. Inkluderar att se dem.</value>
   </data>
   <data name="FeatureTenantManage" xml:space="preserve">
     <value>Hantera teamet</value>

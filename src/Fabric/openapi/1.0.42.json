@@ -14559,6 +14559,10 @@
               "$ref": "#/components/schemas/UserGroupClaimDto"
             },
             "description": "The features and quotas the user gets from their user groups."
+          },
+          "isInTenant": {
+            "type": "boolean",
+            "description": "Whether the user is in the current tenant, whose features only its members are given."
           }
         },
         "description": "What a user holds on the Users page: their user groups, features and quotas."

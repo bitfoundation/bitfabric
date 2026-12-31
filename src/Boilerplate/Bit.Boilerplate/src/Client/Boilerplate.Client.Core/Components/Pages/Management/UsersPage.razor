@@ -58,7 +58,7 @@
         <BitVirtualize @ref="usersList"
                        TItem="UserDto"
                        ItemsProvider="LoadUsers"
-                       ItemSize="56"
+                       Dynamic EstimatedItemSize="56"
                        ItemKey="u => u.Id"
                        Role="listbox"
                        ItemRole="option"
@@ -75,8 +75,7 @@
                             Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "name-text app-latin-digits", SecondaryTextContainer = "name-text app-latin-digits" })" />
                 @if (IsDisabled(user))
                 {
-                    <BitSpacer />
-                    <BitTag Size="BitSize.Small" Variant="BitVariant.Outline" Color="BitColor.Error" Style="flex-shrink:0;margin-inline-start:0.5rem">@Localizer[nameof(AppStrings.Disabled)]</BitTag>
+                    <BitTag Size="BitSize.Small" Variant="BitVariant.Outline" Color="BitColor.Error" Class="row-end">@Localizer[nameof(AppStrings.Disabled)]</BitTag>
                 }
             </ItemTemplate>
             <PlaceholderTemplate>
@@ -108,11 +107,12 @@
         {
             <div class="details">
                 <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.75rem" Class="details-header">
-                    <BitButton IconOnly
+                    <BitButton @ref="backButton"
+                               IconOnly
                                Class="back-button"
                                Variant="BitVariant.Text"
                                IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.Forward : BitIconName.Back)"
-                               OnClick="WrapHandled(() => SelectUser(null))"
+                               OnClick="WrapHandled(CloseUser)"
                                Title="@Localizer[nameof(AppStrings.Users)]"
                                AriaLabel="@Localizer[nameof(AppStrings.Users)]" />
                     <BitPersona Size="BitPersonaSize.Size72"
@@ -137,7 +137,8 @@
                         <BitButton AutoLoading IconOnly
                                    Variant="BitVariant.Text"
                                    IconName="@BitIconName.Refresh"
-                                   OnClick="WrapHandled(() => Task.WhenAll(LoadSessions(selectedUser), LoadClaims(selectedUser)))"
+                                   OnClick="WrapHandled(RefreshSelectedUser)"
+                                   Class="refresh-button"
                                    Title="@Localizer[nameof(AppStrings.RefreshSelectedUserTitle)]"
                                    AriaLabel="@Localizer[nameof(AppStrings.RefreshSelectedUserTitle)]" />
                         @if (canExportPersonalData)
@@ -159,7 +160,7 @@
                                 @Localizer[nameof(AppStrings.Enable)]
                             </BitButton>
                         }
-                        @if (CanDisable(selectedUser))
+                        @if (CanDisable(selectedUser) && selectedUser.Id != currentUserId)
                         {
                             <BitButton Variant="BitVariant.Outline"
                                        Color="BitColor.Error"
@@ -168,7 +169,7 @@
                                 @Localizer[nameof(AppStrings.Disable)]
                             </BitButton>
                         }
-                        @if (canManageUsers)
+                        @if (canManageUsers && selectedUser.Id != currentUserId)
                         {
                             <BitButton Variant="BitVariant.Outline"
                                        Color="BitColor.Error"
@@ -181,7 +182,7 @@
                     </BitStack>
                 </BitStack>
 
-                <BitPivot @key="selectedUser.Id" Class="details-tabs" OverflowBehavior="BitPivotOverflowBehavior.Scroll">
+                <BitPivot @key="selectedUser.Id" DefaultSelectedKey="@TabInUrl" Class="details-tabs" OverflowBehavior="BitPivotOverflowBehavior.Scroll">
                     <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.ProfileTitle)]" Key="profile">
                         <div class="facts">
                             <div class="fact">
@@ -212,7 +213,11 @@
                             {
                                 <div class="fact wide">
                                     <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.UserGroups)]</BitText>
-                                    @if (IsSelectedUserClaimsLoaded is false)
+                                    @if (claimsLoadFailed)
+                                    {
+                                        <LoadFailedMessage OnRetry="WrapHandled(() => LoadClaims(selectedUser))" />
+                                    }
+                                    else if (IsSelectedUserClaimsLoaded is false)
                                     {
                                         <BitShimmer Height="1rem" Width="8rem" />
                                     }
@@ -250,6 +255,10 @@
                         @if (isLoadingSessions)
                         {
                             <SectionLoading />
+                        }
+                        else if (sessionsLoadFailed)
+                        {
+                            <LoadFailedMessage OnRetry="WrapHandled(() => LoadSessions(selectedUser))" />
                         }
                         else if (allUserSessions.Count == 0)
                         {
@@ -430,24 +439,44 @@
                     @if (canManageRoles)
                     {
                         <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.Features)]" Key="features">
-                            <FeaturesEditor Claims="userClaims.Claims"
-                                            GroupClaims="userClaims.GroupClaims"
-                                            Disabled="IsSelectedUserClaimsLoaded is false"
-                                            Hint="@InCurrentTenant(Localizer[nameof(AppStrings.UserFeaturesHint)])"
-                                            OnGrant="AddClaims"
-                                            OnRevoke="DeleteClaims" />
+                            @if (claimsLoadFailed)
+                            {
+                                <LoadFailedMessage OnRetry="WrapHandled(() => LoadClaims(selectedUser))" />
+                            }
+                            @*#if (multitenant == true)*@
+                            else if (userClaims.IsInTenant is false)
+                            {
+                                <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@UserNotInTenantText</BitText>
+                            }
+                            @*#endif*@
+                            else
+                            {
+                                <FeaturesEditor Claims="userClaims.Claims"
+                                                GroupClaims="userClaims.GroupClaims"
+                                                Disabled="IsSelectedUserClaimsLoaded is false"
+                                                Hint="@InCurrentTenant(Localizer[nameof(AppStrings.UserFeaturesHint)])"
+                                                OnGrant="AddClaims"
+                                                OnRevoke="DeleteClaims" />
+                            }
                         </BitPivotItem>
                         @if (canSetQuotas)
                         {
                             <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.Quota)]" Key="quota">
-                                <QuotasEditor Claims="userClaims.Claims"
-                                              GroupClaims="userClaims.GroupClaims"
-                                              Defaults="quotaDefaults"
-                                              Disabled="IsSelectedUserClaimsLoaded is false"
-                                              Hint="@Localizer[nameof(AppStrings.UserQuotaHint)]"
-                                              OnAdd="AddClaims"
-                                              OnUpdate="UpdateClaims"
-                                              OnDelete="DeleteClaims" />
+                                @if (claimsLoadFailed)
+                                {
+                                    <LoadFailedMessage OnRetry="WrapHandled(() => LoadClaims(selectedUser))" />
+                                }
+                                else
+                                {
+                                    <QuotasEditor Claims="userClaims.Claims"
+                                                  GroupClaims="userClaims.GroupClaims"
+                                                  Defaults="quotaDefaults"
+                                                  Disabled="IsSelectedUserClaimsLoaded is false"
+                                                  Hint="@Localizer[nameof(AppStrings.UserQuotaHint)]"
+                                                  OnAdd="AddClaims"
+                                                  OnUpdate="UpdateClaims"
+                                                  OnDelete="DeleteClaims" />
+                                }
                             </BitPivotItem>
                         }
                     }
@@ -462,7 +491,7 @@
            OkText="@Localizer[nameof(AppStrings.Delete)]"
            CancelText="@Localizer[nameof(AppStrings.Cancel)]"
            Title="@Localizer[nameof(AppStrings.DeleteUser)]"
-           Message="@Localizer.GetString(nameof(AppStrings.AreYouSureWannaDelete), selectedUser?.DisplayName ?? "")"
+           Message="@DeleteUserMessage"
            Classes="@(new() { OkButton = "app-danger-button", Message = "app-latin-digits" })" />
 
 <BitDialog OnOk="WrapHandled(DisableUser)"

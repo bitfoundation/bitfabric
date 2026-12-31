@@ -445,7 +445,7 @@
     <value>在线</value>
   </data>
   <data name="Recently" xml:space="preserve">
-    <value>最近</value>
+    <value>几分钟前在线</value>
   </data>
   <data name="Update" xml:space="preserve">
     <value>更新</value>
@@ -1035,7 +1035,7 @@
     <value>管理用户</value>
   </data>
   <data name="FeatureUsersManageDescription" xml:space="preserve">
-    <value>删除用户并将其从设备上退出登录。包括查看用户。</value>
+    <value>禁用和删除用户，并将其从设备上退出登录。包括查看用户。</value>
   </data>
   <data name="FeaturePersonalDataExport" xml:space="preserve">
     <value>导出用户的个人数据</value>

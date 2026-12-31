@@ -62,6 +62,7 @@ Where a user is signed in, and how much each of those places may do. Every sign-
 <!--#endif-->
   - A privileged session: it lists the devices that hold the places and says how many have to be signed out.
   - Elevated access: the prompt's own ways to confirm it's them, on the page. A code is sent only when they ask for one.
+  - While only such a step is left, the browser's title names it, and a screen reader hears each next one.
   - Someone without the page's feature is told so and asked for nothing. Below a line are the other things to do: Home, all their sessions, signing in as someone else.
   - Acceptance: a global admin opens Users from the menu after a password sign-in, asks for the code and types it, and Users opens. A wrong code keeps them there and says so.
 - **The menu hides a page only from someone without its feature**, never for what their session lacks.

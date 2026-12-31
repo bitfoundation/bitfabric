@@ -350,7 +350,7 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
     /// <see cref="ElevatedAccessService"/> if it doesn't. An already elevated session passes silently.
     /// Call it before every request that needs the policy, a read included: a page stays open after the elevation ends.
     /// </summary>
-    public async Task<bool> TryEnterElevatedAccessMode(CancellationToken cancellationToken, bool restoreFocus = true)
+    public async Task<bool> TryEnterElevatedAccessMode(CancellationToken cancellationToken)
     {
         // The elevation outlives the access token that names its deadline, and the request renews an expired token itself.
         var user = IAuthTokenProvider.ParseAccessToken(await tokenProvider.GetAccessToken(), validateExpiry: false);
@@ -358,7 +358,7 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
         if (await authorizationService.IsAuthorized(user, AuthPolicies.ELEVATED_ACCESS))
             return true;
 
-        return await elevatedAccessService.Show(cancellationToken, restoreFocus);
+        return await elevatedAccessService.Show(cancellationToken);
     }
 
     //#if (multitenant == true)

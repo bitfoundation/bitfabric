@@ -37,6 +37,7 @@ public class ARefusedPageOpensRightThereTests : AppPageTest
 
         // A password sign-in hasn't confirmed it's them. The code goes only when they ask for it.
         await Expect(Page.GetByText(AppStrings.NotAuthorizedVerifyMessage)).ToBeVisibleAsync();
+        await Expect(Page).ToHaveTitleAsync(AppStrings.ElevatedAccessTitle);
         await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.ElevatedAccessSendCode, Exact = true }).ClickAsync();
 
         var stepUpCode = await server.WaitForCapturedEmail(user.Email, captured => captured.Kind is CapturedEmailKind.ElevatedAccess, cancellationToken);

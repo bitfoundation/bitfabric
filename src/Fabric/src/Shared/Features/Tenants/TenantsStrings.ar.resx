@@ -220,8 +220,17 @@
   <data name="DisabledInTenant" xml:space="preserve">
     <value>معطّل في هذا الفريق</value>
   </data>
+  <data name="TenantAdminUserGroupHint" xml:space="preserve">
+    <value>أعضاؤها هم مسؤولو هذا الفريق: يديرون مستخدميه ومجموعاته وإعداداته.</value>
+  </data>
   <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
     <value>هل أنت متأكد من أنك تريد تعطيل {0} في هذا الفريق؟ سيتم تسجيل خروجه منه الآن ولن يتمكن من فتحه حتى يُعاد تفعيله. ولن تتأثر فرقه الأخرى.</value>
+  </data>
+  <data name="DeleteUserInTenantConfirmMessage" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد إزالة {0} من هذا الفريق؟ سيفقد مجموعاته وميزاته هنا ويحتاج إلى دعوة جديدة للعودة. ولن يتأثر حسابه ولا فرقه الأخرى.</value>
+  </data>
+  <data name="UserNotInTenant" xml:space="preserve">
+    <value>{0} ليس في {1}. ادعُه أولًا لتمنحه ميزات هنا.</value>
   </data>
   <data name="TenantAccessDisabled" xml:space="preserve">
     <value>وصولك معطّل</value>

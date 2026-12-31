@@ -220,8 +220,17 @@
   <data name="DisabledInTenant" xml:space="preserve">
     <value>غیرفعال در این تیم</value>
   </data>
+  <data name="TenantAdminUserGroupHint" xml:space="preserve">
+    <value>اعضایش مدیران این تیم‌اند: کاربران، گروه‌های کاربری و تنظیماتش را مدیریت می‌کنند.</value>
+  </data>
   <data name="DisableUserInTenantConfirmMessage" xml:space="preserve">
     <value>آیا مطمئن هستید که می‌خواهید {0} را در این تیم غیرفعال کنید؟ همین حالا از آن خارج می‌شود و تا دوباره فعال نشود نمی‌تواند بازش کند. تیم‌های دیگرش تغییری نمی‌کنند.</value>
+  </data>
+  <data name="DeleteUserInTenantConfirmMessage" xml:space="preserve">
+    <value>آیا مطمئن هستید که می‌خواهید {0} را از این تیم حذف کنید؟ گروه‌های کاربری و امکاناتش را در اینجا از دست می‌دهد و برای بازگشت به دعوت تازه نیاز دارد. حساب او و تیم‌های دیگرش تغییری نمی‌کنند.</value>
+  </data>
+  <data name="UserNotInTenant" xml:space="preserve">
+    <value>{0} در {1} نیست. برای دادن امکانات در اینجا، نخست دعوتش کنید.</value>
   </data>
   <data name="TenantAccessDisabled" xml:space="preserve">
     <value>دسترسی شما غیرفعال است</value>

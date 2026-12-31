@@ -1,3 +1,5 @@
+using System.Reflection;
+
 namespace Bit.Fabric.Shared.Infrastructure.Services;
 
 /// <summary>
@@ -132,6 +134,14 @@ public class AppFeatures
             nameof(System) => nameof(AppStrings.FeatureGroupSystem),
             _ => group.Name
         };
+    }
+
+    /// <summary>The <see cref="AppStrings"/> key of a feature's name, or null for a value the app no longer has.</summary>
+    public static string? GetNameKey(string feature)
+    {
+        var (name, _, group) = GetGlobalAdminFeatures().FirstOrDefault(f => f.Value == feature);
+
+        return group?.GetField(name)?.GetCustomAttribute<DisplayAttribute>()?.Name;
     }
 
     /// <summary>The features that include <paramref name="feature"/>.</summary>

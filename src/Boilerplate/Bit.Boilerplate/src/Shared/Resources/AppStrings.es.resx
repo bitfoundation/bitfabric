@@ -445,7 +445,7 @@
     <value>En línea</value>
   </data>
   <data name="Recently" xml:space="preserve">
-    <value>Recientemente</value>
+    <value>Visto hace unos minutos</value>
   </data>
   <data name="Update" xml:space="preserve">
     <value>Actualizar</value>
@@ -1035,7 +1035,7 @@
     <value>Administrar usuarios</value>
   </data>
   <data name="FeatureUsersManageDescription" xml:space="preserve">
-    <value>Eliminar usuarios y cerrar su sesión en sus dispositivos. Incluye verlos.</value>
+    <value>Deshabilitar y eliminar usuarios y cerrar su sesión en sus dispositivos. Incluye verlos.</value>
   </data>
   <data name="FeaturePersonalDataExport" xml:space="preserve">
     <value>Exportar los datos personales de los usuarios</value>

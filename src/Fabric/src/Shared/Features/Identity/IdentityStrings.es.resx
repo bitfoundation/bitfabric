@@ -287,9 +287,6 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
   <data name="InvalidUserCredentials" xml:space="preserve">
     <value>Credenciales de usuario inválidas</value>
   </data>
-  <data name="AreYouSureWannaDelete" xml:space="preserve">
-    <value>¿Estás seguro de que deseas eliminar {0}?</value>
-  </data>
   <data name="UserNotFound" xml:space="preserve">
     <value>El usuario no existe.</value>
   </data>
@@ -746,6 +743,9 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
   <data name="SendRoleNotification" xml:space="preserve">
     <value>Enviar notificación</value>
   </data>
+  <data name="RoleNotificationSent" xml:space="preserve">
+    <value>Notificación enviada</value>
+  </data>
   <data name="TestRealtimeConnectionMessage" xml:space="preserve">
     <value>Tu conexión en vivo con el servidor está activa. Este mensaje llegó por ella, y los próximos cambios aparecerán igual, en el momento en que ocurran.</value>
   </data>
@@ -754,6 +754,9 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
   </data>
   <data name="DeleteRole" xml:space="preserve">
     <value>Eliminar grupo de usuarios</value>
+  </data>
+  <data name="DeleteUserGroupConfirmMessage" xml:space="preserve">
+    <value>¿Seguro que quieres eliminar {0}? Sus miembros pierden lo que les da, y esto no se puede deshacer.</value>
   </data>
   <data name="DeleteUser" xml:space="preserve">
     <value>Eliminar usuario</value>
@@ -819,13 +822,16 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
     <value>¿Estás seguro de que quieres remover todos los usuarios de {0}?</value>
   </data>
   <data name="RoleNotificationPageUrlLabel" xml:space="preserve">
-    <value>URL de la página</value>
+    <value>Página que se abre (opcional), como /settings</value>
   </data>
   <data name="InvalidPageUrl" xml:space="preserve">
     <value>La URL de la página debe ser una URL relativa dentro de la aplicación, como /products.</value>
   </data>
   <data name="AddUserToGroupTitle" xml:space="preserve">
     <value>Agregar a {0} a este grupo de usuarios</value>
+  </data>
+  <data name="UserAddedToGroupTitle" xml:space="preserve">
+    <value>{0} se agregó a este grupo de usuarios</value>
   </data>
   <data name="RemoveUserFromGroupTitle" xml:space="preserve">
     <value>Quitar a {0} de este grupo de usuarios</value>
@@ -1091,6 +1097,9 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
   <data name="MembersUserGroupHint" xml:space="preserve">
     <value>Cada nuevo miembro se une a este grupo, así que todos los miembros reciben lo que da.</value>
   </data>
+  <data name="GlobalAdminUserGroupHint" xml:space="preserve">
+    <value>Sus miembros son los administradores de la aplicación y pueden hacer todo en ella.</value>
+  </data>
   <data name="Create" xml:space="preserve">
     <value>Crear</value>
   </data>
@@ -1119,7 +1128,7 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
     <value>Renombrar</value>
   </data>
   <data name="NotifyUserGroupHint" xml:space="preserve">
-    <value>Envía una notificación a cada miembro de este grupo de usuarios.</value>
+    <value>Envía una notificación a los miembros de este grupo de usuarios que permiten notificaciones.</value>
   </data>
   <data name="MembersCount" xml:space="preserve">
     <value>{0} miembros</value>
@@ -1154,14 +1163,20 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
   <data name="FromUserGroup" xml:space="preserve">
     <value>De {0}</value>
   </data>
+  <data name="IncludedInFeature" xml:space="preserve">
+    <value>Incluida en {0}</value>
+  </data>
   <data name="QuotaFromUserGroups" xml:space="preserve">
     <value>De sus grupos de usuarios: {0} ({1}).</value>
   </data>
   <data name="UserGroupFeaturesHint" xml:space="preserve">
     <value>Lo que pueden hacer los miembros de este grupo. Un cambio les llega en 5 minutos, sin cerrar sesión.</value>
   </data>
+  <data name="FeaturesYouLack" xml:space="preserve">
+    <value>También concedidas, pero tú no las tienes, así que no puedes cambiarlas: {0}</value>
+  </data>
   <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
-    <value>Este grupo de administración tiene todas las características posibles, y no se pueden cambiar.</value>
+    <value>Este grupo de administración tiene todas las características y las cuotas más altas posibles, y no se pueden cambiar.</value>
   </data>
   <data name="UserGroupQuotaHint" xml:space="preserve">
     <value>Cuánto reciben los miembros de este grupo. Deja una cuota en blanco para usar el valor predeterminado de la app. Cada miembro recibe el número más alto entre sus grupos.</value>
@@ -1222,6 +1237,9 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
   </data>
   <data name="DisableUserConfirmMessage" xml:space="preserve">
     <value>¿Seguro que quieres deshabilitar a {0}? Se cerrará su sesión en todas partes ahora y no podrá iniciar sesión hasta que se le vuelva a habilitar.</value>
+  </data>
+  <data name="DeleteUserConfirmMessage" xml:space="preserve">
+    <value>¿Seguro que quieres eliminar a {0}? Su cuenta y lo que la aplicación guarda de esta persona se borran para siempre. Para conservarlos, deshabilita la cuenta.</value>
   </data>
   <data name="Enable" xml:space="preserve">
     <value>Habilitar</value>

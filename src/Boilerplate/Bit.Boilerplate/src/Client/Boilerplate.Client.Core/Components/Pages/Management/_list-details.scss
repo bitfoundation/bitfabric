@@ -36,10 +36,15 @@
         padding-inline: 0.5rem;
     }
 
+    // As tall as its text, which can be large; what doesn't fit beside the name goes under it.
     .row {
         display: flex;
+        flex-wrap: wrap;
+        row-gap: 0.25rem;
+        min-height: 3.5rem;
+        align-content: center;
         align-items: center;
-        padding-inline: 0.5rem;
+        padding: 0.25rem 0.5rem;
         border-radius: $bit-shape-radius-md;
     }
 
@@ -60,7 +65,12 @@
     }
 
     .row-placeholder {
-        height: 100%;
+        min-height: 3.5rem;
+    }
+
+    .row-end {
+        flex-shrink: 0;
+        margin-inline-start: 0.5rem;
     }
 
     .details-pane {
@@ -81,7 +91,7 @@
         justify-content: flex-start;
     }
 
-    .details-actions {
+    .refresh-button {
         margin-inline-start: -0.5rem;
     }
 
@@ -94,6 +104,11 @@
     .list-persona-details {
         min-width: 0;
         max-width: 100%;
+    }
+
+    .list-persona {
+        flex: 1 1 8rem;
+        justify-content: flex-start;
     }
 
     // Each name reads in its own direction, yet all line up on the page's edge: under plaintext, start would follow the name's own.
