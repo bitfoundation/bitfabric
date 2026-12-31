@@ -342,11 +342,12 @@ public static class BlazorModesFacts
             // Host configuration, not app assets: the host consumes them and answers 404, which stalls the offline install.
             /staticwebapp\.config\.json$/,
             /_headers$/,
+            /_redirects$/,
 
             // The standalone app's css bundle; Server.Web serves that css inside its own bundle below instead.
             ...(isServerHosted ? [/Boilerplate\.Client\.Web\.styles\.css$/, /^_framework\/blazor\.webassembly\.js$/] : [])
         ];
-        """, [3, 5, 6, 12, 13]);
+        """, [3, 5, 6, 12, 13, 14]);
 
     public static readonly GuideExcerpt ExternalAssets = new(ServiceWorkerFile, """
         self.externalAssets = [
@@ -367,9 +368,7 @@ public static class BlazorModesFacts
     public static readonly GuideExcerpt ServerHandled = new(ServiceWorkerFile, """
         self.serverHandledUrls = [
             /\/api\//,
-            /\/odata\//,
-            /\/core\//,
-            /\/healthchecks-ui/,
+            /\/openapi\//,
             /\/bitfabric\//,
             /\/health/,
             /\/alive/,
@@ -378,12 +377,14 @@ public static class BlazorModesFacts
             /\/signin-/,
             /\/oauth\//,
             /\/.well-known/,
-            /\/sitemap.xml/,
-            /\/sitemap_index.xml/,
-            /\/llms.txt/,
-            /\/web-interop-app.html/
+            /\/robots\.txt/,
+            /\/sitemap\.xml/,
+            /\/sitemap_index\.xml/,
+            /\/llms\.txt/,
+            /\/deployment-configuration(\?|$)/,
+            /\/web-interop-app\.html/
         ];
-        """, [2, 3, 12]);
+        """, [2, 3, 10]);
 
     public static readonly GuideExcerpt UpdateWhenAway = new(BswupScriptFile, """
         bswup.skipWaiting(); // If update is downloaded, activate it now while the app is not started yet.

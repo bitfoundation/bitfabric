@@ -190,7 +190,7 @@ public static class BlazorModesTourFacts
             new GuideCode(BlazorModesFacts.AssetLists),
             new GuideList(
                 "`assetsExclude` keeps big files no one needs offline out of the cache: the other Fluent themes' stylesheets, and the country flags, hundreds of images in bit BlazorUI Extras and thousands more in Assets' image sets.",
-                "It also skips the hosts' own configuration, `staticwebapp.config.json` and `_headers`, which a host answers with a 404 that would stall an offline install.",
+                "It also skips the hosts' own configuration, `staticwebapp.config.json`, `_headers` and `_redirects`, which a host answers with a 404 that would stall an offline install.",
                 "`assetsInclude` adds files back, and an exclude always wins over it. Each entry is a regular expression, or a string matched anywhere in the address.",
                 "Review the lists against what your users need offline: a big library only some pages use is one to exclude."),
             new GuideText("`externalAssets` are files the build doesn't list, cached on their own: the app's shell (`/`), and on Server.Web its Blazor script and its CSS bundles."),
@@ -199,9 +199,9 @@ public static class BlazorModesTourFacts
             new GuideCode(BlazorModesFacts.ServerHandled),
             new GuideList(
             [
-                "the api (`/api/`, `/odata/`, `/core/`), the health checks' dashboard, the health endpoints `/health` and `/alive`, and what bit Fabric reads (`/bitfabric/`);",
-                "the api's documentation (`/swagger`, `/scalar`), the external sign-in callbacks (`/signin-*`) and OAuth (`/oauth/`);",
-                "what the server writes: `/.well-known`, the sitemaps, `llms.txt` and `web-interop-app.html`.",
+                "the api (`/api/`), the health endpoints `/health` and `/alive`, and what bit Fabric reads (`/bitfabric/`);",
+                "the api's documentation (`/openapi/`, `/swagger`, `/scalar`), the external sign-in callbacks (`/signin-*`) and OAuth (`/oauth/`);",
+                "what the server writes: `/.well-known`, `robots.txt`, the sitemaps, `llms.txt`, `/deployment-configuration` and `web-interop-app.html`.",
                 //#if (module == "Sales")
                 "With the Sales module, `/products.xml` too.",
                 //#endif

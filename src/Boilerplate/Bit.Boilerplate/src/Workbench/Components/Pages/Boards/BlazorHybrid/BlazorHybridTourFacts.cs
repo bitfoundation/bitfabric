@@ -155,7 +155,7 @@ public static class BlazorHybridTourFacts
             new GuideCode(BlazorHybridFacts.IntentFilter),
             new GuideCallout(true, "Every new page goes into DataPathPrefixes", "A page whose route isn't listed opens in the browser on Android, even with the app installed. The culture prefixes (`/en-US`, `/fa-IR` and the rest, in both cases) cover a link that starts with one."),
             new GuideCode(BlazorHybridFacts.OpenDeepLink),
-            new GuideText("On iOS, nothing is listed per page: the app claims every path but the server's own, in the web app's `apple-app-site-association.json`. Server.Web serves it at `/.well-known/apple-app-site-association`, the path without an extension iOS asks for, as JSON, and `staticwebapp.config.json` does the same where the web app is hosted on Azure Static Web Apps."),
+            new GuideText("On iOS, nothing is listed per page: the app claims every path but the server's own, in the web app's `apple-app-site-association.json`. Server.Web serves it at `/.well-known/apple-app-site-association`, the path without an extension iOS asks for, as JSON, and `staticwebapp.config.json` and `_redirects` do the same where the web app is hosted on Azure Static Web Apps or Cloudflare Pages."),
             new GuideCode(BlazorHybridFacts.AppleAssociation),
             new GuideCode(BlazorHybridFacts.Entitlements),
             new GuideText("Before the links work:"),

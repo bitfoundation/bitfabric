@@ -1104,7 +1104,7 @@ Any device past {0} signs in with fewer features.</value>
     <value>Two-factor authentication is on for this account. Enter a code from your authenticator app or one of your recovery codes.</value>
   </data>
   <data name="AccountAlreadyExistsShortText" xml:space="preserve">
-    <value>You already have a Boilerplate account with this phone number. If you just tried to sign up, sign in instead.</value>
+    <value>You already have an account at Boilerplate with this phone number. If you just tried to sign up, sign in instead.</value>
   </data>
   <data name="OAuthConsentTwoFactorRequiredTitle" xml:space="preserve">
     <value>Two-factor authentication is needed</value>

@@ -671,9 +671,8 @@ public static partial class Program
             {
                 RPID = webAppUrl.Host,
                 TimestampDriftTolerance = 1000,
-                RPName = "Boilerplate WebAuthn",
-                Origins = WebAuthnOrigins.For(webAppUrl, env.IsDevelopment()),
-                ServerIcon = new Uri(webAppUrl, "images/icons/bit-logo.png").ToString()
+                RPName = "Boilerplate",
+                Origins = WebAuthnOrigins.For(webAppUrl, env.IsDevelopment())
             };
 
             return options;
