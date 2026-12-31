@@ -2167,9 +2167,6 @@
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
     <value>bit Fabric hat seine Freigabe vergessen und liest nichts. Der Verlauf bleibt und geht weiter, wenn du die App wieder verbindest.</value>
   </data>
-  <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
-    <value>Als jemand anderes neu verbinden</value>
-  </data>
   <data name="MonitoringYesDisconnect" xml:space="preserve">
     <value>Ja, {0} trennen</value>
   </data>

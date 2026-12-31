@@ -40,7 +40,7 @@ public partial class AddProjectPage
     /// <summary>The project just connected, whose first checks the page shows (See ProjectConnected); in the address, so a refresh keeps it.</summary>
     [Parameter, SupplyParameterFromQuery(Name = "connected")] public Guid? Connected { get; set; }
 
-    /// <summary>The app's address, from Settings' "Reconnect as someone else", looked for at once.</summary>
+    /// <summary>The app's address, from Settings' "Reconnect", looked for at once.</summary>
     [Parameter, SupplyParameterFromQuery(Name = "address")] public string? Address { get; set; }
 
     /// <summary>The project the environment joins, from its page's "Add an environment"; empty for a new project.</summary>

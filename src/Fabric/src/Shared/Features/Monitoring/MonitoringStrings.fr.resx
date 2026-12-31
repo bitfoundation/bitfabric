@@ -2167,9 +2167,6 @@
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
     <value>bit Fabric a oublié son autorisation et ne lit plus rien. Son historique reste, et reprend quand vous le reconnectez.</value>
   </data>
-  <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
-    <value>Se reconnecter avec un autre compte</value>
-  </data>
   <data name="MonitoringYesDisconnect" xml:space="preserve">
     <value>Oui, déconnecter {0}</value>
   </data>

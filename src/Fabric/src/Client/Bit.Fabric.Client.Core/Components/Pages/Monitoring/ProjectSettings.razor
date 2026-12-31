@@ -44,7 +44,7 @@
             {
                 <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringApprovalStopsWorkingHelp)]</BitText>
                 <div class="actions">
-                    <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.PlugConnected" Href="@ProjectChecks.ReconnectHref(project)">@Localizer[nameof(AppStrings.MonitoringReconnectAsSomeoneElse)]</BitButton>
+                    <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.PlugConnected" Href="@ProjectChecks.ReconnectHref(project)">@Localizer[nameof(AppStrings.MonitoringReconnect)]</BitButton>
                     <BitButton @ref="disconnectButton" Variant="BitVariant.Text" Color="BitColor.Error" IconName="@BitIconName.PlugDisconnected" Class="disconnect" Disabled="isConfirmingDisconnect" OnClick="() => isConfirmingDisconnect = true">@Localizer[nameof(AppStrings.MonitoringDisconnect)]</BitButton>
                 </div>
                 @if (isConfirmingDisconnect)

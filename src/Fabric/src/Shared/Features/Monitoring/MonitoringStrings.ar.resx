@@ -2167,9 +2167,6 @@
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
     <value>نسي bit Fabric موافقته ولا يقرأ شيئًا. يبقى سجله، ويستمر عندما تعيد ربطه.</value>
   </data>
-  <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
-    <value>أعد التوصيل كشخص آخر</value>
-  </data>
   <data name="MonitoringYesDisconnect" xml:space="preserve">
     <value>نعم، افصل {0}</value>
   </data>

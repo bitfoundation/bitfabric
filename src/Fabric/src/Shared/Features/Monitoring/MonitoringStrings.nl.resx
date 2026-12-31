@@ -2167,9 +2167,6 @@
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
     <value>bit Fabric is zijn goedkeuring vergeten en leest niets. De geschiedenis blijft, en gaat verder wanneer je opnieuw koppelt.</value>
   </data>
-  <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
-    <value>Opnieuw koppelen als iemand anders</value>
-  </data>
   <data name="MonitoringYesDisconnect" xml:space="preserve">
     <value>Ja, {0} ontkoppelen</value>
   </data>

@@ -2168,9 +2168,6 @@
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
     <value>bit Fabric has forgotten its approval and reads nothing. Its history stays, and goes on when you reconnect it.</value>
   </data>
-  <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
-    <value>Reconnect as someone else</value>
-  </data>
   <data name="MonitoringYesDisconnect" xml:space="preserve">
     <value>Yes, disconnect {0}</value>
   </data>

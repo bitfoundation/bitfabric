@@ -2167,9 +2167,6 @@
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
     <value>bit Fabric 已忘记其批准，不再读取任何内容。其历史记录会保留，重新连接后继续记录。</value>
   </data>
-  <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
-    <value>以其他人身份重新连接</value>
-  </data>
   <data name="MonitoringYesDisconnect" xml:space="preserve">
     <value>是，断开 {0}</value>
   </data>

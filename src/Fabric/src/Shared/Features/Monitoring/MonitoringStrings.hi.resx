@@ -2167,9 +2167,6 @@
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
     <value>bit Fabric अपनी मंज़ूरी भूल गया है और कुछ नहीं पढ़ता। इसका इतिहास बना रहता है, और फिर से कनेक्ट करने पर आगे बढ़ता है।</value>
   </data>
-  <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
-    <value>किसी और के रूप में फिर से कनेक्ट करें</value>
-  </data>
   <data name="MonitoringYesDisconnect" xml:space="preserve">
     <value>हाँ, {0} डिस्कनेक्ट करें</value>
   </data>

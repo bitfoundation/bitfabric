@@ -2167,9 +2167,6 @@
   <data name="MonitoringDisconnectedNotice" xml:space="preserve">
     <value>bit Fabric har glemt sin godkendelse og læser intet. Historikken bliver og fortsætter, når du forbinder den igen.</value>
   </data>
-  <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
-    <value>Forbind igen som en anden</value>
-  </data>
   <data name="MonitoringYesDisconnect" xml:space="preserve">
     <value>Ja, afbryd {0}</value>
   </data>
