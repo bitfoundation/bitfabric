@@ -24,11 +24,14 @@ public class ANewSignInAlertsItsOwnerTests
         await owner.SignInFromElsewhere(acceptLanguage: "sv-SE");
 
         var email = owner.Emails.Single();
+        Assert.Contains(owner.UserId.ToString(), email.Link!.Query, "The link opens the account the email is about.");
         Assert.AreEqual(("nl-NL", InDutch(email)), (email.Culture, owner.Texts.Single().MessageText));
-        Assert.AreEqual(InDutch(email), (await owner.WaitForPush()).Payload.Detail.Text);
+        var push = await owner.WaitForPush();
+        Assert.AreEqual(InDutch(email), push.Payload.Detail.Text);
+        Assert.Contains(PageUrls.SettingsSections.Sessions, push.Payload.Parameters["pageUrl"].ToString() ?? "", "A tap on it opens Sessions.");
 
         static string InDutch(CapturedEmail email) =>
-            string.Format(ApiStrings.ResourceManager.GetString(nameof(ApiStrings.NewSignInShortText), CultureInfo.GetCultureInfo("nl-NL"))!, "Chrome on Windows", email.Ip, email.Link);
+            string.Format(ApiStrings.ResourceManager.GetString(nameof(ApiStrings.NewSignInShortText), CultureInfo.GetCultureInfo("nl-NL"))!, "Chrome on Windows", email.Ip, email.Link!.GetLeftPart(UriPartial.Path));
     }
 
     [TestMethod]
@@ -108,8 +111,7 @@ public class ANewSignInAlertsItsOwnerTests
             await dbContext.UserSessions.Where(session => session.UserId == UserId)
                 .ExecuteUpdateAsync(session => session
                     .SetProperty(s => s.CultureName, "nl-NL")
-                    .SetProperty(s => s.NotificationStatus, UserSessionNotificationStatus.Allowed)
-                    .SetProperty(s => s.Trusted, true), cancellationToken);
+                    .SetProperty(s => s.NotificationStatus, UserSessionNotificationStatus.Allowed), cancellationToken);
         }
 
         /// <summary>With her password, over a raw client, as the app's own sends the test host's platform and no User-Agent.</summary>

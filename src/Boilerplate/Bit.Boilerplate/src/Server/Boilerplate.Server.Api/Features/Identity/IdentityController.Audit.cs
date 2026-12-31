@@ -69,12 +69,13 @@ public partial class IdentityController
     }
 
     /// <summary>
-    /// To every confirmed email and phone of the user, and to their trusted sessions. The phone gets a text: WhatsApp and
-    /// Telegram carry only sign-in codes.
+    /// To every confirmed email and phone of the user, and to every session of theirs that allows notifications, since the
+    /// message holds no secret. The phone gets a text: WhatsApp and Telegram carry only sign-in codes.
     /// </summary>
     private async Task SendNewSignInAlert(User user, AuditEntry row, CancellationToken cancellationToken)
     {
-        var sessionsLink = new Uri(HttpContext.Request.GetWebAppUrl(), $"{PageUrls.Settings}/{PageUrls.SettingsSections.Sessions}");
+        var sessionsPage = $"{PageUrls.Settings}/{PageUrls.SettingsSections.Sessions}";
+        var sessionsLink = new Uri(HttpContext.Request.GetWebAppUrl(), sessionsPage);
         var device = Request.GetKnownDevice() ?? "?";
         var ip = row.Ip ?? "?";
         var message = emailLocalizer[nameof(ApiStrings.NewSignInShortText), device, ip, sessionsLink.ToString()].ToString();
@@ -83,7 +84,9 @@ public partial class IdentityController
 
         if (await userManager.IsEmailConfirmedAsync(user))
         {
-            sendMessagesTasks.Add(emailService.SendNewSignIn(user, device, ip, row.At, sessionsLink, cancellationToken));
+            // The browser may have another account in use. The text goes without it, since a longer one costs more.
+            var accountsLink = new Uri(sessionsLink, $"?{DeviceUserSessionDto.QueryParameter}={user.Id}");
+            sendMessagesTasks.Add(emailService.SendNewSignIn(user, device, ip, row.At, accountsLink, cancellationToken));
         }
 
         if (await userManager.IsPhoneNumberConfirmedAsync(user) && await HasTextsLeftToday(user, row, cancellationToken))
@@ -95,8 +98,9 @@ public partial class IdentityController
         sendMessagesTasks.Add(pushNotificationService.RequestPush(new()
         {
             Message = message,
+            PageUrl = sessionsPage,
             UserRelatedPush = true
-        }, customSubscriptionFilter: s => s.UserSession!.UserId == user.Id && s.UserSession.Trusted, cancellationToken: cancellationToken));
+        }, customSubscriptionFilter: s => s.UserSession!.UserId == user.Id, cancellationToken: cancellationToken));
         //#endif
 
         await Task.WhenAll(sendMessagesTasks);
