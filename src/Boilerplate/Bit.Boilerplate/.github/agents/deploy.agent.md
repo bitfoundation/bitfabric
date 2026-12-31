@@ -617,6 +617,9 @@ version stays, the database's container, Redis' and the others go back to what i
   never cached, and the static files' `Vary: Content-Encoding` and the app's `Vary: Origin` are such headers, so every
   `_framework` file would come from the server on every visit. Check it with a versioned file under `_framework`
   requested twice: the second answer is `cf-cache-status: HIT`.
+<!--#if (multitenant == true)-->
+  Each deployment warns when the rule doesn't keep the answers for each `X-Origin` apart.
+<!--#endif-->
   Cloudflare applies every rule that matches and the last one wins, so a rule that turns caching off goes after
   it. Add that one too, for a `User-Agent` containing `Lighthouse`, `Google`, `bingbot` or `BingPreview`: the app gives them a page without its
   scripts, and from the edge they would get the visitors' page instead.
