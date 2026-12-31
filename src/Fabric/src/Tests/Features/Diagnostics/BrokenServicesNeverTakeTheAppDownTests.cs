@@ -116,13 +116,16 @@ public class BrokenServicesNeverTakeTheAppDownTests
             "cloudflare",
             "firebase", "apns",
             "appInsights",
-            "aiChat", "aiEmbedding",
+            "aiChat",
             "aiSpeechToText", "aiTextToSpeech", "aiRealtime",
         })
         {
             Assert.IsTrue(report.Entries.TryGetValue(name, out var entry), $"No '{name}' check ran.");
             Assert.AreEqual(HealthStatus.Degraded, entry.Status, $"'{name}' is down, yet it reports {entry.Status}: {entry.Description}");
         }
+
+        // While semantic search is off, nothing asks for an embedding, so no check does either.
+        Assert.AreEqual(AppDbContext.IsEmbeddingEnabled, report.Entries.ContainsKey("aiEmbedding"));
 
         Assert.DoesNotContain(entry => entry.Value.Status is HealthStatus.Unhealthy, report.Entries,
             $"An outside service reports Unhealthy: {string.Join(", ", report.Entries.Where(entry => entry.Value.Status is HealthStatus.Unhealthy).Select(entry => entry.Key))}");
