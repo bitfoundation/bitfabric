@@ -146,7 +146,9 @@ public partial class OfflineTodoSyncTests : AppPageTest
 
     /// <inheritdoc cref="ClearingTheAppsFiles_Should_DeleteWhatTheDeviceKeeps"/>
     [TestMethod]
-    public async Task DeletingTheAccount_Should_DeleteWhatTheDeviceKeeps()
+    [DataRow(true)]
+    [DataRow(false)]
+    public async Task DeletingTheAccount_Should_DeleteWhatTheDeviceKeeps(bool isOpenInAnotherTab)
     {
         var title = $"Deleted {Guid.NewGuid():N}";
 
@@ -157,23 +159,28 @@ public partial class OfflineTodoSyncTests : AppPageTest
         await user.SignIn(Page, server);
         await KeepOnTheDevice(server, title);
 
-        // Another tab has the data open, and nobody can delete it before that tab closes it.
-        var otherTab = await Context.NewPageAsync();
-        await otherTab.GotoAsync(new Uri(server.WebAppAddress, PageUrls.OfflineTodo).ToString());
-        await Expect(otherTab.GetByText(title)).ToBeVisibleAsync();
-
-        // SignalR may sign the user out as soon as the server has deleted the account.
-        await Page.RouteAsync("**/User/Delete*", async route =>
+        if (isOpenInAnotherTab)
         {
-            var response = await route.FetchAsync();
-            await Page.EvaluateAsync("""
-                () => ['access_token', 'refresh_token'].forEach(key => {
-                    localStorage.removeItem(key);
-                    sessionStorage.removeItem(key);
-                })
-                """);
-            await route.FulfillAsync(new() { Response = response });
-        });
+            // Nobody can delete the data before that tab closes it.
+            var otherTab = await Context.NewPageAsync();
+            await otherTab.GotoAsync(new Uri(server.WebAppAddress, PageUrls.OfflineTodo).ToString());
+            await Expect(otherTab.GetByText(title)).ToBeVisibleAsync();
+        }
+        else
+        {
+            // SignalR may sign the user out as soon as the server has deleted the account.
+            await Page.RouteAsync("**/User/Delete*", async route =>
+            {
+                var response = await route.FetchAsync();
+                await Page.EvaluateAsync("""
+                    () => ['access_token', 'refresh_token'].forEach(key => {
+                        localStorage.removeItem(key);
+                        sessionStorage.removeItem(key);
+                    })
+                    """);
+                await route.FulfillAsync(new() { Response = response });
+            });
+        }
 
         await Page.GetByText(AppStrings.Delete, new() { Exact = true }).ClickAsync();
         await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.DeleteAccount }).ClickAsync();
@@ -225,8 +232,30 @@ public partial class OfflineTodoSyncTests : AppPageTest
         }
         """;
 
-    /// <summary>The page may load more than once meanwhile, which this wait goes on through.</summary>
-    private Task WaitUntilGoneFromTheDevice(string text) => Page.WaitForFunctionAsync($"text => ({IsOnTheDeviceScript})(text).then(isOnTheDevice => !isOnTheDevice, () => false)", text, new() { PollingInterval = 500 });
+    private async Task WaitUntilGoneFromTheDevice(string text)
+    {
+        var deadline = DateTimeOffset.UtcNow + TimeSpan.FromSeconds(30);
+
+        while (await IsStillThere())
+        {
+            if (DateTimeOffset.UtcNow >= deadline)
+                Assert.Fail($"'{text}' stayed on the device.");
+
+            await Task.Delay(TimeSpan.FromMilliseconds(500), TestContext.CancellationToken);
+        }
+
+        async Task<bool> IsStillThere()
+        {
+            try
+            {
+                return await IsOnTheDevice(text);
+            }
+            catch (PlaywrightException)
+            {
+                return true; // The page is loading again, or a file went while it was read.
+            }
+        }
+    }
 
     private Task<bool> IsOnTheDevice(string text) => Page.EvaluateAsync<bool>(IsOnTheDeviceScript, text);
 
