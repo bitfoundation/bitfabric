@@ -28,12 +28,12 @@ public partial class DevMcpQueryTools
     };
 
     [McpServerTool(Name = nameof(QueryEntity), Title = "Query an entity's rows", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false)]
-    [Description("Read-only Dynamic LINQ over the EF Core model, not SQL. Name an entity (CLR type, e.g. User, Product), a required projection (column names of that entity; selecting everything is refused), an optional filter expression, optional orderBy, skip and take. Global query filters are IGNORED, tenant filters included: the caller is a global admin who has no tenant selected - and signing in through an external provider leaves no way to switch into one - so a filtered read would quietly answer for a single tenant, or for none. Rows therefore span every tenant; project TenantId when that matters. Password hashes, security stamps, tokens, WebAuthn credentials, data-protection keys and other credential-shaped properties are rejected as a projection, filter operand or ordering key. take is capped at 100. Command timeout is 15 seconds. Results larger than 256KB are refused. Read background jobs with GetHangfireStats, ListHangfireJobs and GetHangfireJob, not from Hangfire's own tables: those hold the jobs only when this database is Hangfire's storage, and are empty otherwise.")]
+    [Description("Read-only Dynamic LINQ over the EF Core model, not SQL. Name an entity (CLR type, e.g. User, Product), a required projection (column names of that entity; selecting everything is refused), an optional filter expression, optional orderBy, skip and take. Global query filters are IGNORED, tenant filters included: the caller is a global admin who has no tenant selected - and signing in through an external provider leaves no way to switch into one - so a filtered read would quietly answer for a single tenant, or for none. Rows therefore span every tenant; project TenantId when that matters. Password hashes, security stamps, tokens, WebAuthn credentials, data-protection keys and other credential-shaped properties are rejected as a projection, filter operand or ordering key. take is capped at 100. Command timeout is 15 seconds. truncated is true when more rows follow this page: read on with skip, or count them with AggregateEntity. Results larger than 256KB are refused. Read background jobs with GetHangfireStats, ListHangfireJobs and GetHangfireJob, not from Hangfire's own tables: those hold the jobs only when this database is Hangfire's storage, and are empty otherwise.")]
     public async Task<string> QueryEntity(
         [Required, Description("CLR type name, e.g. User or Product")] string entity,
-        [Description("Columns to return. Required. Scalar properties of the entity only.")] string[]? select = null,
+        [Description("Columns to return. Required. Scalar properties of the entity, or of one it links to: User.Email comes back as user_Email.")] string[]? select = null,
         [Description("Dynamic LINQ filter, e.g. Email == \"a@b.c\" && CreatedOn > DateTime(2024,1,1). FullName.Contains(\"mor\"), StartsWith and EndsWith search inside a text column; no other function of a column is taken. Evaluated with global query filters ignored, so it is matched against every tenant's rows; add a TenantId term to narrow it to one.")] string? filter = null,
-        [Description("Dynamic LINQ order, e.g. CreatedOn desc. Defaults to the primary key.")] string? orderBy = null,
+        [Description("Dynamic LINQ order, e.g. CreatedOn desc. The primary key orders the rows that are equal in it, and all of them without one.")] string? orderBy = null,
         [Description("Rows to skip")] int skip = 0,
         [Description("Page size, 1-100")] int take = 25,
         CancellationToken cancellationToken = default)
@@ -49,13 +49,12 @@ public partial class DevMcpQueryTools
         take = Math.Clamp(take, 1, DevMcpLimits.MaxTake);
         skip = Math.Max(skip, 0);
 
-        if (string.IsNullOrWhiteSpace(orderBy))
-        {
-            var primaryKey = entityType.FindPrimaryKey();
-            if (primaryKey is null)
-                return DevMcpJson.Serialize(new { Error = $"Entity '{entityType.ClrType.Name}' has no primary key to order by." });
-            orderBy = string.Join(", ", primaryKey.Properties.Select(property => property.Name));
-        }
+        // Always last in the order, or rows equal in the rest could move from one page to another.
+        var primaryKey = entityType.FindPrimaryKey()?.Properties.Select(property => property.Name) ?? [];
+        orderBy = string.Join(", ", string.IsNullOrWhiteSpace(orderBy) ? primaryKey : primaryKey.Prepend(orderBy));
+
+        if (orderBy.Length is 0)
+            return DevMcpJson.Serialize(new { Error = $"Entity '{entityType.ClrType.Name}' has no primary key to order by." });
 
         try
         {
@@ -67,10 +66,14 @@ public partial class DevMcpQueryTools
 
                 query = query.OrderBy(ParsingConfig, orderBy);
 
-                var projection = "new(" + string.Join(", ", select!.Select(column => $"{column} as {column}")) + ")";
+                var projection = "new(" + string.Join(", ", select!.Select(column => $"{column} as {NameOf(column)}")) + ")";
                 query = query.Select(ProjectionConfig, projection);
 
-                var rows = await query.Skip(skip).Take(take).ToDynamicListAsync(token);
+                var rows = await query.Skip(skip).Take(take + 1).ToDynamicListAsync(token);
+
+                var truncated = rows.Count > take;
+                if (truncated)
+                    rows.RemoveAt(take);
 
                 var payload = DevMcpJson.Serialize(new
                 {
@@ -80,6 +83,7 @@ public partial class DevMcpQueryTools
                     skip,
                     take,
                     Count = rows.Count,
+                    Truncated = truncated,
                     Rows = rows
                 });
 
@@ -106,7 +110,7 @@ public partial class DevMcpQueryTools
     [Description("Read-only counts, sums, averages and the smallest and largest values of an entity's rows, which QueryEntity cannot give without paging through them. Name an entity (CLR type, e.g. User, Product), optional columns to group by, optional aggregates and an optional filter. matchingRows is how many rows the filter matched, so a group's count over it is that group's share. Each row of the result has the group's columns, its Count and one value per aggregate, named like SumOfAmount or CountDistinctOfUserId; a column that is null is left out of its row. Groups are ordered by Count, largest first, and at most 100 are returned; truncated is true when there were more. Global query filters are IGNORED, tenant filters included, as in QueryEntity, so the numbers span every tenant; add a TenantId term to narrow them to one. Credential-shaped properties are rejected as a group, an aggregate's column or a filter operand. Command timeout is 15 seconds.")]
     public async Task<string> AggregateEntity(
         [Required, Description("CLR type name, e.g. User or Product")] string entity,
-        [Description("Columns to group by, e.g. PlatformType. Scalar properties of the entity only. Empty: one result for all the matching rows.")] string[]? groupBy = null,
+        [Description("Columns to group by, e.g. PlatformType. Scalar properties of the entity, or of one it links to, as in QueryEntity. Empty: one result for all the matching rows.")] string[]? groupBy = null,
         [Description("What to work out besides Count: Sum(Column), Average(Column), Min(Column), Max(Column) or CountDistinct(Column), e.g. CountDistinct(UserId).")] string[]? aggregates = null,
         [Description("Dynamic LINQ filter, e.g. CreatedOn > DateTime(2024,1,1), with Contains, StartsWith and EndsWith on a text column as in QueryEntity. Evaluated with global query filters ignored, so it is matched against every tenant's rows; add a TenantId term to narrow it to one.")] string? filter = null,
         CancellationToken cancellationToken = default)
@@ -118,7 +122,7 @@ public partial class DevMcpQueryTools
         var keys = (groupBy ?? []).Where(column => string.IsNullOrWhiteSpace(column) is false).Select(column => column.Trim()).ToArray();
 
         var columns = new List<string>(keys);
-        var projection = keys.Select(column => $"Key.{column} as {column}").Append("Count() as Count").ToList();
+        var projection = keys.Select(column => $"Key.{NameOf(column)} as {NameOf(column)}").Append("Count() as Count").ToList();
 
         foreach (var aggregate in aggregates ?? [])
         {
@@ -151,7 +155,7 @@ public partial class DevMcpQueryTools
                 // Nothing to group or work out: matchingRows is the whole answer.
                 if (columns.Count > 0)
                 {
-                    var key = keys.Length is 0 ? "1" : "new(" + string.Join(", ", keys.Select(column => $"{column} as {column}")) + ")";
+                    var key = keys.Length is 0 ? "1" : "new(" + string.Join(", ", keys.Select(column => $"{column} as {NameOf(column)}")) + ")";
 
                     rows = await query.GroupBy(ProjectionConfig, key)
                         .OrderBy(ParsingConfig, "Count() desc")
@@ -231,6 +235,9 @@ public partial class DevMcpQueryTools
 
     [GeneratedRegex(@"^\s*(CountDistinct|Sum|Average|Min|Max)\(\s*([_A-Za-z][_A-Za-z0-9]*)\s*\)\s*$")]
     private static partial Regex AggregateShape();
+
+    /// <summary>A column's name in the result, where a linked entity's User.Email can't keep its dot.</summary>
+    private static string NameOf(string column) => column.Trim().Replace('.', '_');
 
     private IEntityType? FindEntity(string name)
         => db.Model.GetEntityTypes()

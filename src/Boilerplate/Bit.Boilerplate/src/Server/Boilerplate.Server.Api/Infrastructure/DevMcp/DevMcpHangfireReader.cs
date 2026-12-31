@@ -18,7 +18,7 @@ internal static class DevMcpHangfireReader
         {
             "succeeded" => monitoring.SucceededJobs(from, count).Select(pair => new HangfireJobRow(pair.Key, pair.Value.Job, HangfireText.Utc(pair.Value.SucceededAt), null, "succeeded")),
             "failed" => monitoring.FailedJobs(from, count).Select(pair => new HangfireJobRow(pair.Key, pair.Value.Job, HangfireText.Utc(pair.Value.FailedAt), pair.Value.ExceptionMessage, "failed")),
-            "scheduled" => monitoring.ScheduledJobs(from, count).Select(pair => new HangfireJobRow(pair.Key, pair.Value.Job, HangfireText.Utc(pair.Value.ScheduledAt), null, "scheduled")),
+            "scheduled" => monitoring.ScheduledJobs(from, count).Select(pair => new HangfireJobRow(pair.Key, pair.Value.Job, HangfireText.Utc(pair.Value.EnqueueAt), null, "scheduled")),
             "processing" => monitoring.ProcessingJobs(from, count).Select(pair => new HangfireJobRow(pair.Key, pair.Value.Job, HangfireText.Utc(pair.Value.StartedAt), null, "processing")),
             "deleted" => monitoring.DeletedJobs(from, count).Select(pair => new HangfireJobRow(pair.Key, pair.Value.Job, HangfireText.Utc(pair.Value.DeletedAt), null, "deleted")),
             "enqueued" => monitoring.EnqueuedJobs(string.IsNullOrWhiteSpace(queue) ? "default" : queue, from, count)
