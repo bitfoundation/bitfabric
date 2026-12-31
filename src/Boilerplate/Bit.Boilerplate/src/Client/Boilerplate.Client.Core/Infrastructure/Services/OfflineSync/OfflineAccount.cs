@@ -32,7 +32,7 @@ public sealed class OfflineAccount : IAsyncDisposable
     private readonly string directory;
     private readonly IJSRuntime jsRuntime;
     private readonly BsyncAccountScope scope;
-    private readonly BsyncCoordinator coordinator = new();
+    private readonly BsyncCoordinator coordinator = new(new() { SharedBackoff = TimeSpan.Zero }); // A sync that is asked for right after a failed one runs at once.
     private readonly List<IAsyncDisposable> disposables = [];
     private readonly List<Func<Task>> collectionOpeners = [];
 
@@ -58,16 +58,14 @@ public sealed class OfflineAccount : IAsyncDisposable
 
     public event Func<OfflineAccount, bool, Task>? PendingChanged;
 
-    public static async Task<OfflineAccount> Open(Guid userId, BsyncAccountScope scope, HttpClient httpClient, IAuthTokenProvider tokenProvider, IJSRuntime jsRuntime, ILoggerFactory loggerFactory, Func<Task<Guid>> getSignedInUserId)
+    public static async Task<OfflineAccount> Open(Guid userId, BsyncAccountScope scope, HttpClient httpClient, IJSRuntime jsRuntime, ILoggerFactory loggerFactory, Func<Task<Guid>> getSignedInUserId)
     {
         var account = new OfflineAccount(userId, scope, jsRuntime);
 
         try
         {
-            var bsyncHttpClient = new HttpClient(new OfflineSyncHttpHandler(userId, httpClient, tokenProvider)) { BaseAddress = httpClient.BaseAddress };
-
-            await account.OpenFiles(bsyncHttpClient);
-            await account.OpenCollections(bsyncHttpClient, loggerFactory, getSignedInUserId);
+            await account.OpenFiles(httpClient);
+            await account.OpenCollections(httpClient, loggerFactory, getSignedInUserId);
         }
         catch
         {

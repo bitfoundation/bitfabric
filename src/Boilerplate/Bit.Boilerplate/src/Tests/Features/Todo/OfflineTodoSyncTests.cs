@@ -188,22 +188,8 @@ public partial class OfflineTodoSyncTests : AppPageTest
         var stepUpCode = await server.WaitForCapturedEmail(user.Email, e => e.Kind is CapturedEmailKind.ElevatedAccess, TestContext.CancellationToken);
         await BitOtpInputUtils.FillOtpInputs(Page.Locator(".elevated-access"), stepUpCode.Token!);
         await Expect(Page).ToHaveTitleAsync(AppStrings.NotAuthorizedPageTitle);
+
         await WaitUntilGoneFromTheDevice(title);
-    }
-
-    private async Task<TestUser> CreateUser(AppTestServer server)
-    {
-        var user = await TestUser.Create(server, TestContext.CancellationToken);
-        //#if (multitenant == true)
-        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
-        {
-            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            await dbContext.TenantMemberships.AddAsync(new() { TenantId = TenantConfiguration.FallbackTenantId, UserId = user.Id, AcceptedOn = DateTimeOffset.UtcNow }, TestContext.CancellationToken);
-            await dbContext.SaveChangesAsync(TestContext.CancellationToken);
-        }
-        //#endif
-
-        return user;
     }
 
     private async Task KeepOnTheDevice(AppTestServer server, string title)
@@ -258,6 +244,21 @@ public partial class OfflineTodoSyncTests : AppPageTest
     }
 
     private Task<bool> IsOnTheDevice(string text) => Page.EvaluateAsync<bool>(IsOnTheDeviceScript, text);
+
+    private async Task<TestUser> CreateUser(AppTestServer server)
+    {
+        var user = await TestUser.Create(server, TestContext.CancellationToken);
+        //#if (multitenant == true)
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            await dbContext.TenantMemberships.AddAsync(new() { TenantId = TenantConfiguration.FallbackTenantId, UserId = user.Id, AcceptedOn = DateTimeOffset.UtcNow }, TestContext.CancellationToken);
+            await dbContext.SaveChangesAsync(TestContext.CancellationToken);
+        }
+        //#endif
+
+        return user;
+    }
 
     private async Task Start(AppTestServer server, BlazorWebAppMode blazorMode)
     {

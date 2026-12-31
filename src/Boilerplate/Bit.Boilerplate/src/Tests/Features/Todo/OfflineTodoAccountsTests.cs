@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using Bunit;
 using Boilerplate.Client.Core.Components.Layout.Header;
 using Boilerplate.Client.Core.Infrastructure.Services.OfflineSync;
@@ -23,7 +24,11 @@ public class OfflineTodoAccountsTests
         A.CallTo(() => tokenProvider.GetAccessToken()).ReturnsLazily(() => AccessToken(signedInId));
 
         SentRequests sent = new();
-        using HttpClient httpClient = new(new OfflineSyncHttpHandler(ownerId, new HttpClient(sent), tokenProvider));
+        using HttpClient httpClient = new(new OfflineSyncHttpHandler(ownerId, new HttpClient(sent), tokenProvider
+            //#if (multitenant == true)
+            , new TestStorageService()
+            //#endif
+            ));
 
         using (var response = await httpClient.GetAsync("http://localhost/sync", TestContext.CancellationToken))
         {

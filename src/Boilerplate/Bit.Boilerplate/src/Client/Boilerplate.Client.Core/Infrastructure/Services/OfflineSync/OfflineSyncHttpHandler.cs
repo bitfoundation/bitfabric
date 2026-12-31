@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using System.Net;
 using System.Net.Http.Headers;
 using Boilerplate.Client.Core.Infrastructure.Services.HttpMessageHandlers;
@@ -11,7 +12,11 @@ namespace Boilerplate.Client.Core.Infrastructure.Services.OfflineSync;
 /// The access token is taken here rather than as the request leaves, as the server saves what it brings for the token's user,
 /// who may be another one by then.
 /// </summary>
-public class OfflineSyncHttpHandler(Guid userId, HttpClient httpClient, IAuthTokenProvider tokenProvider) : HttpMessageHandler
+public class OfflineSyncHttpHandler(Guid userId, HttpClient httpClient, IAuthTokenProvider tokenProvider
+    //#if (multitenant == true)
+    , IStorageService storageService
+    //#endif
+    ) : HttpMessageHandler
 {
     private static readonly HttpStatusCode[] answersBsyncReads =
     [
@@ -30,6 +35,11 @@ public class OfflineSyncHttpHandler(Guid userId, HttpClient httpClient, IAuthTok
 
         if (user.IsAuthenticated() is false || user.GetUserId() != userId)
             return new(HttpStatusCode.Unauthorized) { RequestMessage = request };
+
+        //#if (multitenant == true)
+        if (await HasToWaitForAnotherTenant(user))
+            throw new HttpRequestException(HttpRequestError.ConnectionError, "The user's current tenant doesn't have the feature.");
+        //#endif
 
         // An HttpClient refuses a request another one already sent.
         var appRequest = new HttpRequestMessage(request.Method, request.RequestUri) { Content = request.Content };
@@ -66,4 +76,30 @@ public class OfflineSyncHttpHandler(Guid userId, HttpClient httpClient, IAuthTok
             return new(exp.StatusCode.Value) { RequestMessage = request };
         }
     }
+
+    //#if (multitenant == true)
+    /// <summary>The tenant the user's data was last synced in.</summary>
+    public static string TenantKey(Guid userId) => $"offline_tenant_{userId}";
+
+    /// <summary>
+    /// The items are the user's own in every tenant, but the feature comes from the one they are in. Without it the server refuses
+    /// what waits here and has the device drop the rest, which is meant for a user who loses the feature, not for one who switches
+    /// to a tenant that never gave it. So there the sync waits, as it does without a connection.
+    /// </summary>
+    private async Task<bool> HasToWaitForAnotherTenant(ClaimsPrincipal user)
+    {
+        var tenantId = user.GetTenantId()?.ToString();
+        var isLastTenant = tenantId == await storageService.GetItem(TenantKey(userId));
+
+        if (user.HasFeature(AppFeatures.Todo.Todo_Manage_Self) is false)
+            return isLastTenant is false;
+
+        if (isLastTenant is false)
+        {
+            await storageService.SetItem(TenantKey(userId), tenantId);
+        }
+
+        return false;
+    }
+    //#endif
 }
