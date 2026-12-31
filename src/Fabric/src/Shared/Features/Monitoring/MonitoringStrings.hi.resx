@@ -907,6 +907,12 @@
   <data name="MonitoringTestAlertBody" xml:space="preserve">
     <value>{0} के बारे में bit Fabric के अलर्ट आप तक यहीं पहुँचते हैं।</value>
   </data>
+  <data name="MonitoringAlertsNowYoursTitle" xml:space="preserve">
+    <value>अब {0} के अलर्ट आपको मिलेंगे</value>
+  </data>
+  <data name="MonitoringAlertsNowYoursBody" xml:space="preserve">
+    <value>ये सिर्फ़ {0} को मिलते थे, जो अब टीम में नहीं हैं। किसे मिलें, यह चुनने के लिए प्रोजेक्ट का अलर्ट टैब खोलें।</value>
+  </data>
   <data name="MonitoringAlertResolvedTitle" xml:space="preserve">
     <value>खत्म: {0}</value>
   </data>

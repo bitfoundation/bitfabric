@@ -10,10 +10,14 @@ namespace Bit.Fabric.Server.Api.Features.Tenants;
 public partial class TenantsPersonalDataSource : IPersonalDataSource
 {
     [AutoInject] private AppDbContext dbContext = default!;
+    [AutoInject] private Projects.TeamDeparture teamDeparture = default!;
 
     public string Key => "tenants";
 
     public int Order => 50;
+
+    // Before the activity log's, which clears the device and IP address of what this one records.
+    public int ErasureOrder => 50;
 
     public string Purpose => "Deciding which organisation's data you can see, and which you have been invited to.";
 
@@ -39,5 +43,13 @@ public partial class TenantsPersonalDataSource : IPersonalDataSource
             .ToArrayAsync(cancellationToken);
 
         return JsonSerializer.SerializeToNode(memberships, IPersonalDataSource.SerializerOptions);
+    }
+
+    public async Task Erase(PersonalDataErasureContext context, CancellationToken cancellationToken)
+    {
+        dbContext.ChangeTracker.Clear(); // A replayed transaction reads the routes again.
+
+        await teamDeparture.LeaveAll(context.UserId, cancellationToken);
+        await dbContext.SaveChangesAsync(cancellationToken);
     }
 }

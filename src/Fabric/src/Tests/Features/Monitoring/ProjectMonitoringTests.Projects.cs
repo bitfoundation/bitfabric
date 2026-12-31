@@ -1,3 +1,4 @@
+using Bit.Fabric.Server.Api.Features.Monitoring.Services;
 using Bit.Fabric.Server.Api.Features.Tenants;
 using Bit.Fabric.Shared.Features.Audit;
 using Bit.Fabric.Shared.Features.Diagnostic;
@@ -302,6 +303,87 @@ public partial class ProjectMonitoringTests
 
         var sent = await incidents.SendTestAlert(environment.Id, TestContext.CancellationToken);
         Assert.HasCount(ownersRoutes, sent, "The owner's routes get it, and nothing reaches someone who left.");
+    }
+
+    /// <summary>
+    /// Someone whose routes were an environment's only ones hands them to the admin who has been in the team longest, who is
+    /// told in their own language, whichever way that someone goes.
+    /// </summary>
+    [TestMethod]
+    [DataRow("leaves")]
+    [DataRow("is removed")]
+    [DataRow("deletes their account")]
+    public async Task TheLastToHearATeamsAlerts_Should_HandThemToAnAdmin(string how)
+    {
+        var customerApp = new FakeCustomerApp();
+        await using var server = await StartServer(customerApp);
+        await using var owner = await SignInWithATeamOfTheirOwn(server);
+        var team = (await owner.GetController<ILicenseController>().GetTeams(null, TestContext.CancellationToken)).Single().Id;
+        var environment = await Connect(owner.GetController<IMonitoringsController>(), customerApp, "customer.example");
+
+        // An ordinary member who has been in the team longer than any admin, an admin who came later, and the one who goes.
+        var memberId = await JoinTeam(server, await TestUsers.SignUp(server, TestContext.CancellationToken), team);
+        var laterAdminId = await JoinTeam(server, await TestUsers.SignUp(server, TestContext.CancellationToken), team);
+        var colleagueEmail = await TestUsers.SignUp(server, TestContext.CancellationToken);
+        var colleagueId = await JoinTeam(server, colleagueEmail, team);
+
+        var incidents = owner.GetController<IProjectIncidentsController>();
+        var alertSettings = await incidents.GetAlertSettings(environment.Id, TestContext.CancellationToken);
+        var ownerId = alertSettings.Routes[0].UserId!.Value;
+        var channels = alertSettings.Routes.Select(route => (route.Step, route.Channel)).ToArray();
+        alertSettings.Routes = [.. alertSettings.Routes.Select(route => { route.UserId = colleagueId; return route; })];
+        await incidents.SaveAlertSettings(alertSettings, TestContext.CancellationToken);
+
+        string ownerEmail;
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            ownerEmail = await dbContext.Users.Where(user => user.Id == ownerId).Select(user => user.Email!).SingleAsync(TestContext.CancellationToken);
+            var adminRoleId = await dbContext.Roles.IgnoreQueryFilters().Where(role => role.TenantId == team && role.Name == AppRoles.TenantAdmin).Select(role => role.Id).SingleAsync(TestContext.CancellationToken);
+            await dbContext.UserRoles.AddAsync(new() { UserId = laterAdminId, RoleId = adminRoleId, TenantId = team }, TestContext.CancellationToken);
+            await dbContext.SaveChangesAsync(TestContext.CancellationToken);
+            await dbContext.TenantMemberships.Where(membership => membership.TenantId == team && membership.UserId == memberId)
+                .ExecuteUpdateAsync(setters => setters.SetProperty(membership => membership.AcceptedOn, DateTimeOffset.UtcNow.AddYears(-1)), TestContext.CancellationToken);
+            await dbContext.UserSessions.Where(session => session.UserId == ownerId)
+                .ExecuteUpdateAsync(setters => setters.SetProperty(session => session.CultureName, "fa-IR"), TestContext.CancellationToken);
+        }
+
+        await using var colleague = server.CreateAppClient();
+        await colleague.AuthManager.SignIn(new() { Email = colleagueEmail, Password = TestUsers.Password }, TestContext.CancellationToken);
+        await TestAccountUtils.Elevate(how is "is removed" ? owner : colleague, how is "is removed" ? ownerEmail : colleagueEmail, TestContext.CancellationToken);
+        await (how switch
+        {
+            "leaves" => colleague.GetController<IUserController>().LeaveTenant(team, TestContext.CancellationToken),
+            "is removed" => owner.GetController<IUserManagementController>().Delete(colleagueId, TestContext.CancellationToken),
+            _ => colleague.GetController<IUserController>().Delete(TestContext.CancellationToken)
+        });
+
+        var routes = (await incidents.GetAlertSettings(environment.Id, TestContext.CancellationToken)).Routes;
+        Assert.AreSequenceEqual(channels, routes.Select(route => (route.Step, route.Channel)), "They stay as they were set up.");
+        Assert.IsTrue(routes.All(route => route.UserId == ownerId), "They go to the admin who has been in the team longest.");
+
+        // What Hangfire runs a minute later.
+        var held = server.ApiApp.Services.GetRequiredService<HeldEmails>();
+        var job = held.NewRecipients.Single();
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            await (Task)job.Method.Invoke(scope.ServiceProvider.GetRequiredService<ProjectAlerter>(), [.. job.Args.SkipLast(1), TestContext.CancellationToken])!;
+
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            var rows = await dbContext.AuditEntries.IgnoreQueryFilters()
+                .Where(row => row.TenantId == team && row.ItemType == AuditItemType.AlertRoute && row.Action == AuditAction.Updated)
+                .OrderByDescending(row => row.At).Take(routes.Length).ToListAsync(TestContext.CancellationToken);
+            var changes = rows.Select(row => row.Changes.Single(change => change.Field is "User")).ToArray();
+            Assert.HasCount(routes.Length, changes, "The activity log records whose each route is now.");
+            Assert.IsTrue(changes.All(change => change.After == ownerEmail && change.Before == (how is "deletes their account" ? null : colleagueEmail)), "And whose it was, unless that account is deleted.");
+            if (how is "deletes their account")
+                Assert.IsTrue(rows.All(row => row.Ip is null && row.Device is null), "A deleted account leaves no device or address.");
+        }
+
+        var persian = CultureInfo.GetCultureInfo("fa-IR");
+        var email = held.All.Single(email => email.To == ownerEmail && email.Subject == string.Format(persian, AppStrings.ResourceManager.GetString(nameof(AppStrings.MonitoringAlertsNowYoursTitle), persian)!, environment.Name));
+        Assert.Contains(colleagueEmail, email.Body, "It says whose they were.");
+        Assert.Contains("?tab=alerts", email.Body);
     }
 
     /// <summary>
