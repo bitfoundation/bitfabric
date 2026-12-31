@@ -21,7 +21,7 @@ public partial class AppChatbot
 
             var userDateTime = TimeZoneInfo.ConvertTime(timeProvider.GetUtcNow(), timeZone);
 
-            return $"Current date/time in user's timezone ({timeZoneId}) is {userDateTime:o}";
+            return $"Current date/time in user's timezone ({timeZoneId}) is {userDateTime:o}, in the calendar of their language {userDateTime:D}";
         }
         catch
         {
@@ -222,7 +222,10 @@ public partial class AppChatbot
         {
             var accessToken = await scope.ServiceProvider.GetRequiredService<IHubContext<AppHub>>()
                 .Clients.Client(signalRConnectionId!)
-                .InvokeAsync<string>(SharedAppMessages.SHOW_SIGN_IN_MODAL, cancellationToken);
+                .InvokeAsync<string?>(SharedAppMessages.SHOW_SIGN_IN_MODAL, cancellationToken);
+
+            if (string.IsNullOrEmpty(accessToken))
+                return "The user closed the sign-in form without signing in.";
 
             var bearerTokenProtector = bearerTokenOptions.Get(IdentityConstants.BearerScheme).BearerTokenProtector;
             var accessTokenTicket = bearerTokenProtector.Unprotect(accessToken);
@@ -279,25 +282,23 @@ public partial class AppChatbot
     /// <summary>
     /// Changes the user's culture/language setting.
     /// </summary>
-    [Description("Changes the user's culture/language setting. Use this tool only when the user explicitly requests to change the app language. Common LCIDs: 1033=en-US, 1065=fa-IR, 1053=sv-SE, 2057=en-GB, 1043=nl-NL, 1081=hi-IN, 2052=zh-CN, 3082=es-ES, 1036=fr-FR, 1025=ar-SA, 1031=de-DE, 1030=da-DK.")]
+    [Description("Changes the user's culture/language setting. Use this tool only when the user explicitly requests to change the app language.")]
     private async Task<string?> SetApplicationCulture(
-        [Required, Description("Culture LCID (e.g., 1033 for en-US, 1065 for fa-IR)")] int cultureLcid,
+        [Required, Description("The culture's name, such as fr-FR")] string cultureName,
         CancellationToken cancellationToken = default)
     {
+        if (CultureInfoManager.GetCultureInfo(cultureName) is not { } culture)
+            return $"The requested culture is not supported. Available cultures: {string.Join(", ", CultureInfoManager.SupportedCultures.Select(c => c.Culture.Name))}";
+
         await using var scope = serviceProvider.CreateAsyncScope();
 
         try
         {
-            var culture = CultureInfo.GetCultureInfo(cultureLcid);
-
-            if (CultureInfoManager.SupportedCultures.All(c => c.Culture.LCID != cultureLcid))
-                return $"The requested culture is not supported. Available cultures: {string.Join(", ", CultureInfoManager.SupportedCultures.Select(c => c.Culture.NativeName))}";
-
-            _ = await scope.ServiceProvider.GetRequiredService<IHubContext<AppHub>>()
+            var cultureChanged = await scope.ServiceProvider.GetRequiredService<IHubContext<AppHub>>()
                 .Clients.Client(signalRConnectionId!)
-                .InvokeAsync<bool>(SharedAppMessages.CHANGE_CULTURE, cultureLcid, cancellationToken);
+                .InvokeAsync<bool>(SharedAppMessages.CHANGE_CULTURE, culture.LCID, cancellationToken);
 
-            return "Culture/Language changed successfully";
+            return cultureChanged ? "Culture/Language changed successfully" : $"The app is already in {culture.Name}";
         }
         catch (Exception exp)
         {

@@ -434,12 +434,20 @@ public partial class AppClientCoordinator : AppComponentBase
         hubConnection.Remove(SharedAppMessages.CHANGE_CULTURE);
         signalROnDisposables.Add(hubConnection.On(SharedAppMessages.CHANGE_CULTURE, async (int cultureLcid) =>
         {
+            bool cultureChanged = false;
+
             await InvokeAsync(async () =>
             {
                 var culture = CultureInfo.GetCultureInfo(cultureLcid);
-                await cultureService.ChangeCulture(culture.Name);
+
+                if (culture.Name != CultureInfo.CurrentUICulture.Name)
+                {
+                    await cultureService.ChangeCulture(culture.Name);
+                    cultureChanged = true;
+                }
             });
-            return true;
+
+            return cultureChanged;
         }));
 
         hubConnection.Remove(SharedAppMessages.CHANGE_THEME);
@@ -478,8 +486,7 @@ public partial class AppClientCoordinator : AppComponentBase
         hubConnection.Remove(SharedAppMessages.SHOW_SIGN_IN_MODAL);
         signalROnDisposables.Add(hubConnection.On(SharedAppMessages.SHOW_SIGN_IN_MODAL, async () =>
         {
-            await signInModalService.SignIn();
-            return await StorageService.GetItem("access_token");
+            return await signInModalService.SignIn() ? await StorageService.GetItem("access_token") : null;
         }));
 
         hubConnection.Closed += HubConnectionStateChange;
