@@ -10,6 +10,7 @@ public partial class IdentityController
     public async Task SendResetPasswordToken(SendResetPasswordTokenRequestDto request, CancellationToken cancellationToken)
     {
         request.PhoneNumber = phoneService.NormalizePhoneNumber(request.PhoneNumber);
+        phoneService.EnsureCanSendCode(request.PhoneNumber);
         var user = await userManager.FindUser(request);
 
         if (user is null)

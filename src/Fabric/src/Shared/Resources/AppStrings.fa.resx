@@ -335,6 +335,9 @@
   <data name="PhoneNumberHasNoTelegram" xml:space="preserve">
     <value>این شماره تلگرام ندارد.</value>
   </data>
+  <data name="PhoneCodesNotSetUp" xml:space="preserve">
+    <value>این برنامه هنوز نمی‌تواند پیامک بفرستد، برای همین نمی‌تواند به شماره تلفن کد بفرستد.</value>
+  </data>
     <data name="DeleteAccount" xml:space="preserve">
     <value>حذف حساب</value>
   </data>

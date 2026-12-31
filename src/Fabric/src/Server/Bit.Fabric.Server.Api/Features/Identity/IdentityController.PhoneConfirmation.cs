@@ -10,6 +10,7 @@ public partial class IdentityController
     public async Task SendConfirmPhoneToken(SendPhoneTokenRequestDto request, CancellationToken cancellationToken)
     {
         request.PhoneNumber = phoneService.NormalizePhoneNumber(request.PhoneNumber);
+        phoneService.EnsureCanSendCode(request.PhoneNumber);
         var user = await userManager.FindByPhoneNumber(request.PhoneNumber!);
 
         if (user is null || await userManager.IsPhoneNumberConfirmedAsync(user))

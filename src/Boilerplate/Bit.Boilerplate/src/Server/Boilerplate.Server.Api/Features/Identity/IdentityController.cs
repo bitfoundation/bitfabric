@@ -45,6 +45,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     public async Task SignUp(SignUpRequestDto request, CancellationToken cancellationToken)
     {
         request.PhoneNumber = phoneService.NormalizePhoneNumber(request.PhoneNumber);
+        phoneService.EnsureCanSendCode(request.PhoneNumber);
         //#if (captcha == "reCaptcha")
         if (await googleRecaptchaService.Verify(request.GoogleRecaptchaResponse, cancellationToken) is false)
             throw new BadRequestException(Localizer[nameof(AppStrings.InvalidGoogleRecaptchaResponse)]);
@@ -119,6 +120,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     private async Task<User> CreateUser(IdentityRequestDto request, string? password = null)
     {
         EnsureSignUpIsOpen();
+        phoneService.EnsureCanSendCode(request.PhoneNumber);
 
         return await userManager.CreateUserWithMembersRole(request, password);
     }
@@ -642,6 +644,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     public async Task SendOtp(IdentityRequestDto request, string? returnUrl = null, CancellationToken cancellationToken = default)
     {
         request.PhoneNumber = phoneService.NormalizePhoneNumber(request.PhoneNumber);
+        phoneService.EnsureCanSendCode(request.PhoneNumber);
         var user = await userManager.FindUser(request)
                     ?? await CreateUser(request); // Check out SignInModalService for more details
 

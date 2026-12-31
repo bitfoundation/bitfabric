@@ -335,6 +335,9 @@
   <data name="PhoneNumberHasNoTelegram" xml:space="preserve">
     <value>Dette nummer har ikke Telegram.</value>
   </data>
+  <data name="PhoneCodesNotSetUp" xml:space="preserve">
+    <value>Denne app kan endnu ikke sende sms'er, så den kan ikke sende en kode til et telefonnummer.</value>
+  </data>
     <data name="DeleteAccount" xml:space="preserve">
     <value>Slet konto</value>
   </data>

@@ -48,6 +48,15 @@ public partial class PhoneService
         }
     }
 
+    /// <summary>Refuses a phone number while the app can send it no code. In Development the text message is in the log.</summary>
+    public void EnsureCanSendCode(string? phoneNumber)
+    {
+        if (string.IsNullOrEmpty(phoneNumber) || hostEnvironment.IsDevelopment()) return;
+
+        if (appSettings.Sms?.Configured is not true && phoneCodeChannels.ConfiguredChannels is [])
+            throw new BadRequestException(localizer[nameof(AppStrings.PhoneCodesNotSetUp)]);
+    }
+
     public virtual async Task SendSms(string messageText, string phoneNumber)
     {
         if (hostEnvironment.IsDevelopment())

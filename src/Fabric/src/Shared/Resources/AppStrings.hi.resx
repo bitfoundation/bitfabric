@@ -335,6 +335,9 @@
   <data name="PhoneNumberHasNoTelegram" xml:space="preserve">
     <value>इस नंबर पर Telegram नहीं है।</value>
   </data>
+  <data name="PhoneCodesNotSetUp" xml:space="preserve">
+    <value>यह ऐप अभी टेक्स्ट मैसेज नहीं भेज सकता, इसलिए यह फ़ोन नंबर पर कोड नहीं भेज सकता।</value>
+  </data>
   <data name="DeleteAccount" xml:space="preserve">
     <value>खाता हटाएँ</value>
   </data>
