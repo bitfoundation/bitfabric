@@ -11,6 +11,11 @@ public static class WindowsForeground
 {
     public static void BringToFront(nint window)
     {
+        if (IsIconic(window))
+        {
+            ShowWindow(window, SW_RESTORE);
+        }
+
         var foregroundThreadId = GetWindowThreadProcessId(GetForegroundWindow(), out _);
         var currentThreadId = GetCurrentThreadId();
         var attached = foregroundThreadId is not 0 && foregroundThreadId != currentThreadId
@@ -28,6 +33,16 @@ public static class WindowsForeground
             }
         }
     }
+
+    private const int SW_RESTORE = 9;
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool IsIconic(nint hWnd);
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool ShowWindow(nint hWnd, int nCmdShow);
 
     [DllImport("kernel32.dll")]
     private static extern uint GetCurrentThreadId();

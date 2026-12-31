@@ -27,6 +27,14 @@ public partial class Program
     {
         VelopackApp.Build().Run();
 
+        // Two copies would each renew the one saved sign-in, and the server ends a sign-in whose replaced token comes back.
+        using var openedAgain = new EventWaitHandle(false, EventResetMode.AutoReset, $@"Local\{Application.ExecutablePath.Replace('\\', '/')}", out var isFirstCopy);
+        if (isFirstCopy is false)
+        {
+            openedAgain.Set();
+            return;
+        }
+
         Application.ThreadException += (_, e) => LogException(e.Exception, reportedBy: nameof(Application.ThreadException));
         AppDomain.CurrentDomain.UnhandledException += (_, e) => LogException(e.ExceptionObject, reportedBy: nameof(AppDomain.UnhandledException));
         TaskScheduler.UnobservedTaskException += (_, e) => { LogException(e.Exception, reportedBy: nameof(TaskScheduler.UnobservedTaskException)); e.SetObserved(); };
@@ -212,6 +220,8 @@ public partial class Program
         };
 
         form.Controls.Add(blazorWebView);
+
+        form.Shown += (_, _) => ThreadPool.RegisterWaitForSingleObject(openedAgain, (_, _) => form.BeginInvoke(() => WindowsForeground.BringToFront(form.Handle)), null, Timeout.Infinite, executeOnlyOnce: false);
 
         Application.Run(form);
     }
