@@ -14,7 +14,8 @@ namespace Boilerplate.Server.Api.Features.OfflineSync;
 public partial class SyncedFilesStore(IStore blobStorage, string uploadsInProgressFolder)
     : BsyncStagedBlobStore(new BsyncFileSystemBlobStore(uploadsInProgressFolder))
 {
-    private const string FolderPath = "offline-sync";
+    /// <summary>Each environment's own, as the clean-up deletes the files its database doesn't know, and environments may share a storage.</summary>
+    private static string FolderPath => $"offline-sync/{AppEnvironment.Current}";
 
     private static string GetPath(string sha256) => $"{FolderPath}/{ObjectKey(sha256)}";
 

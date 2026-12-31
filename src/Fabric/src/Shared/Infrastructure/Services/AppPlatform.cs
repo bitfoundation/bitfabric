@@ -14,8 +14,9 @@ public static partial class AppPlatform
     [SupportedOSPlatformGuard("android")]
     public static bool IsAndroid => IsBlazorHybrid && OperatingSystem.IsAndroid();
 
+    /// <summary><c>OperatingSystem.IsIOS()</c> is true in the Mac Catalyst app too.</summary>
     [SupportedOSPlatformGuard("ios")]
-    public static bool IsIos => IsBlazorHybrid && OperatingSystem.IsIOS() && !IsIosOnMacOS;
+    public static bool IsIos => IsBlazorHybrid && OperatingSystem.IsIOS() && OperatingSystem.IsMacCatalyst() is false && !IsIosOnMacOS;
 
     [SupportedOSPlatformGuard("windows")]
     public static bool IsWindows => IsBlazorHybrid && OperatingSystem.IsWindows();
@@ -34,7 +35,7 @@ public static partial class AppPlatform
     public static bool IsWasmStandalone { get; set; }
 
     [SupportedOSPlatformGuard("macOS")]
-    public static bool IsMacOS => IsBlazorHybrid && OperatingSystem.IsMacOS() || OperatingSystem.IsMacCatalyst() || IsIosOnMacOS;
+    public static bool IsMacOS => IsBlazorHybrid && (OperatingSystem.IsMacCatalyst() || IsIosOnMacOS);
 
     [SupportedOSPlatformGuard("linux")]
     public static bool IsLinux => IsBlazorHybrid && OperatingSystem.IsLinux();

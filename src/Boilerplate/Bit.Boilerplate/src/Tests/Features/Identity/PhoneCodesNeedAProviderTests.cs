@@ -1,5 +1,9 @@
+//+:cnd:noEmit
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
+//#if (multitenant == true)
+using Boilerplate.Shared.Features.Tenants;
+//#endif
 using Boilerplate.Server.Api;
 using Boilerplate.Server.Api.Infrastructure.Services;
 using Boilerplate.Tests.Infrastructure.Services;
@@ -63,5 +67,15 @@ public class PhoneCodesNeedAProviderTests
 
         await userController.SendChangePhoneNumberToken(new() { PhoneNumber = number }, cancellationToken);
         await server.WaitForCapturedSms(number, cancellationToken);
+        //#if (multitenant == true)
+
+        // An invitation is no code, so it needs the SMS provider.
+        var tenantController = client.GetController<ITenantController>();
+        var tenant = await tenantController.Create(new() { Name = $"t{Guid.NewGuid():N}" }, cancellationToken);
+        Assert.IsTrue(await client.AuthManager.SwitchTenant(tenant.Id, cancellationToken));
+
+        var invitationRefusal = await Assert.ThrowsExactlyAsync<BadRequestException>(() => tenantController.InviteUser(new() { PhoneNumber = $"+1202555{Random.Shared.Next(1000, 10000)}" }, cancellationToken));
+        Assert.AreEqual(nameof(AppStrings.PhoneCodesNotSetUp), invitationRefusal.Key);
+        //#endif
     }
 }

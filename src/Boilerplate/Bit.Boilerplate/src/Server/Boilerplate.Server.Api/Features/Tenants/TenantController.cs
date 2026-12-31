@@ -183,6 +183,7 @@ public partial class TenantController : AppControllerBase, ITenantController
             throw new BadRequestException(Localizer[nameof(AppStrings.EitherProvideEmailOrPhoneNumber)]);
 
         request.PhoneNumber = phoneService.NormalizePhoneNumber(request.PhoneNumber);
+        phoneService.EnsureCanSendSms(request.PhoneNumber);
 
         var tenantId = User.GetTenantId() ?? throw new InvalidOperationException("TenantId is required for inviting a user.");
 
