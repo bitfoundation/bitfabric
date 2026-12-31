@@ -81,7 +81,7 @@ public partial class UsersPage
         canManageRoles = user.HasFeature(AppFeatures.Management.Roles_Manage);
         canSetQuotas = canManageRoles && AppQuotas.SettableBy(user).Length > 0;
         // Under multitenancy an export spans every tenant of the account, so only Users_Manage_Global may take one.
-        canExportPersonalData = user.HasFeature(AppFeatures.Management.PersonalData_Export)
+        canExportPersonalData = user.HasFeature(AppFeatures.System.PersonalData_Export)
             //#if (multitenant == true)
             && user.HasFeature(AppFeatures.Management.Users_Manage_Global)
             //#endif

@@ -131,7 +131,7 @@
     <comment>Error for duplicate emails</comment>
   </data>
   <data name="DuplicateRoleName" xml:space="preserve">
-    <value>Rollenavnet '{0}' er allerede i brug.</value>
+    <value>Brugergruppenavnet '{0}' er allerede i brug.</value>
     <comment>Error for duplicate roles</comment>
   </data>
   <data name="DuplicateUserName" xml:space="preserve">
@@ -143,7 +143,7 @@
     <comment>Invalid email</comment>
   </data>
   <data name="InvalidRoleName" xml:space="preserve">
-    <value>Rollenavnet '{0}' er ugyldigt.</value>
+    <value>Brugergruppenavnet '{0}' er ugyldigt.</value>
     <comment>Error for invalid role names</comment>
   </data>
   <data name="InvalidUserName" xml:space="preserve">
@@ -823,6 +823,12 @@ Enheder ud over det logger ind med færre funktioner.</value>
   </data>
   <data name="UserCantUnassignAllGlobalAdminsErrorMessage" xml:space="preserve">
     <value>Der skal være mindst én global administrator, som ikke er deaktiveret. Tilføj en anden først.</value>
+  </data>
+  <data name="CallerLacksFeatureErrorMessage" xml:space="preserve">
+    <value>Du kan kun gøre dette, hvis du selv har '{0}'.</value>
+  </data>
+  <data name="QuotaAboveCallersLimitErrorMessage" xml:space="preserve">
+    <value>'{0}' kan ikke være højere end din egen grænse, {1}.</value>
   </data>
   <data name="UserCantChangeSuperAdminRoleClaimsErrorMessage" xml:space="preserve">
     <value>Superadministratorens tilladelser kan ikke ændres.</value>

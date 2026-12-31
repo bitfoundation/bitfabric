@@ -27,8 +27,10 @@ public partial class RoleClaimConfiguration : IEntityTypeConfiguration<RoleClaim
         Seed(premiumRoleId, AppClaimTypes.MAX_TENANTS, AppQuotas.UNLIMITED.ToString(CultureInfo.InvariantCulture));
         //#endif
 
+        //#if (module == "Admin")
         var earlyAdoptersRoleId = Guid.Parse("5ff71674-a1d5-4f97-abb7-d87d6b47d5ea");
         Seed(earlyAdoptersRoleId, AppClaimTypes.FEATURES, AppFeatures.AdminPanel.Dashboard_Customize);
+        //#endif
 
         //#if (multitenant == true)
         var summitMembersRoleId = Guid.Parse("9ff71672-a1d5-4f97-abb7-d87d6b47d5e9");

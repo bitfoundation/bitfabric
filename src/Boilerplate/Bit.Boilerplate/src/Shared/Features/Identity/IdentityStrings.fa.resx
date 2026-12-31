@@ -131,7 +131,7 @@
     <comment>Error for duplicate emails</comment>
   </data>
   <data name="DuplicateRoleName" xml:space="preserve">
-    <value>نام نقش '{0}' قبلا گرفته شده است.</value>
+    <value>نام گروه کاربری '{0}' قبلا گرفته شده است.</value>
     <comment>Error for duplicate roles</comment>
   </data>
   <data name="DuplicateUserName" xml:space="preserve">
@@ -143,7 +143,7 @@
     <comment>Invalid email</comment>
   </data>
   <data name="InvalidRoleName" xml:space="preserve">
-    <value>نام نقش '{0}' نامعتبر است.</value>
+    <value>نام گروه کاربری '{0}' نامعتبر است.</value>
     <comment>Error for invalid role names</comment>
   </data>
   <data name="InvalidUserName" xml:space="preserve">
@@ -823,6 +823,12 @@
   </data>
   <data name="UserCantUnassignAllGlobalAdminsErrorMessage" xml:space="preserve">
     <value>باید دست‌کم یک مدیر کل که غیرفعال نشده وجود داشته باشد. ابتدا مدیر کل دیگری اضافه کنید.</value>
+  </data>
+  <data name="CallerLacksFeatureErrorMessage" xml:space="preserve">
+    <value>فقط وقتی می‌توانید این کار را انجام دهید که خودتان «{0}» را داشته باشید.</value>
+  </data>
+  <data name="QuotaAboveCallersLimitErrorMessage" xml:space="preserve">
+    <value>«{0}» نمی‌تواند از سقف خود شما، {1}، بیشتر باشد.</value>
   </data>
   <data name="UserCantChangeSuperAdminRoleClaimsErrorMessage" xml:space="preserve">
     <value>دسترسی‌های گروه کاربری SuperAdmin قابل ویرایش نیست</value>

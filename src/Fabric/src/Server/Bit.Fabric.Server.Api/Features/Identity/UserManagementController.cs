@@ -212,8 +212,8 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
 
     /// <summary>
     /// Removes the user from the current tenant (instead of deleting her account) by deleting her TenantMembership record
-    /// alongside her tenant scoped roles/claims, and revokes the sessions she has signed into the current tenant so
-    /// her already-issued access token can't retain that tenant's access/roles until it expires (mirrors
+    /// alongside her tenant scoped roles/claims, and revokes the sessions she has signed into the current tenant, so
+    /// no refresh gives her that tenant's access/roles again: the access token she already has works until it expires (mirrors
     /// TenantManagementController.KickOutTenantUsers); sessions signed into her other tenants are left intact. Unlike
     /// leaving, the user can't re-join afterwards unless she gets invited again, because the TenantMembership record no longer exists.
     /// </summary>
@@ -223,31 +223,17 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
 
         await DbContext.EnsureTenantKeepsAnAdmin(tenantId!.Value, userId, User, cancellationToken);
 
-        var userSessionsInTenant = await DbContext.UserSessions
-            .Where(us => us.UserId == userId && us.TenantId == tenantId)
-            .Select(us => us.Id)
-            .ToListAsync(cancellationToken);
+        // Every alert route reaching them on the team's projects goes with them (bitfabric-internal/specs/monitoring.md, Leaving a Team ends its alerts).
+        await teamDeparture.Leave(tenantId!.Value, userId, cancellationToken);
 
-        await DbContext.Database.CreateExecutionStrategy().ExecuteAsync(async () =>
-        {
-            await using var transaction = await DbContext.Database.BeginTransactionAsync(cancellationToken);
+        DbContext.TenantMemberships.RemoveRange(await DbContext.TenantMemberships.Where(tm => tm.UserId == userId && tm.TenantId == tenantId).ToListAsync(cancellationToken));
+        DbContext.UserRoles.RemoveRange(await DbContext.UserRoles.Where(ur => ur.UserId == userId && ur.TenantId == tenantId).ToListAsync(cancellationToken));
+        DbContext.UserClaims.RemoveRange(await DbContext.UserClaims.Where(uc => uc.UserId == userId && uc.TenantId == tenantId).ToListAsync(cancellationToken));
+        var userSessions = await DbContext.RemoveSessions(DbContext.UserSessions.Where(us => us.UserId == userId && us.TenantId == tenantId), cancellationToken);
 
-            // Their place on the team's projects and every alert route reaching them there go with them (bitfabric-internal/
-            // specs/monitoring.md, Leaving a Team ends its alerts).
-            await teamDeparture.Leave(tenantId!.Value, userId, cancellationToken);
+        await DbContext.SaveChangesAsync(cancellationToken);
 
-            DbContext.TenantMemberships.RemoveRange(await DbContext.TenantMemberships.Where(tm => tm.UserId == userId && tm.TenantId == tenantId).ToListAsync(cancellationToken));
-            DbContext.UserRoles.RemoveRange(await DbContext.UserRoles.Where(ur => ur.UserId == userId && ur.TenantId == tenantId).ToListAsync(cancellationToken));
-            DbContext.UserClaims.RemoveRange(await DbContext.UserClaims.Where(uc => uc.UserId == userId && uc.TenantId == tenantId).ToListAsync(cancellationToken));
-            await DbContext.SaveChangesAsync(acceptAllChangesOnSuccess: false, cancellationToken);
-            await DbContext.UserSessions.Where(us => us.UserId == userId && us.TenantId == tenantId).ExecuteDeleteAsync(cancellationToken);
-
-            await transaction.CommitAsync(cancellationToken);
-        });
-
-        DbContext.ChangeTracker.AcceptAllChanges();
-
-        await appHubContext.Clients.PublishSessionRevoked(userSessionsInTenant, cancellationToken);
+        await appHubContext.Clients.PublishSessionRevoked(userSessions.Select(us => us.Id), cancellationToken);
     }
 }
 

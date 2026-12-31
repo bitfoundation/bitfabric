@@ -13359,6 +13359,7 @@
             "format": "uuid"
           },
           "name": {
+            "maxLength": 50,
             "type": [
               "null",
               "string"
@@ -13417,6 +13418,7 @@
             "format": "uuid"
           },
           "message": {
+            "maxLength": 1000,
             "type": [
               "null",
               "string"

@@ -115,6 +115,9 @@ public partial class AppDbContext
         }
 
         List<AuditEntry> rows = [];
+        //#if (multitenant == true)
+        HashSet<(Guid TenantId, Guid UserId)>? joined = null;
+        //#endif
         Dictionary<(AuditItemType Type, Guid Owner, AuditAction Action), AuditEntry> grants = [];
 
         foreach (var entry in ChangeTracker.Entries().Where(e => e.State is EntityState.Added or EntityState.Modified or EntityState.Deleted).ToList())
@@ -148,7 +151,7 @@ public partial class AppDbContext
                         );
                     break;
                 case RoleClaim claim when entry.State is not EntityState.Modified:
-                    var role = await FindForAudit<Role>(claim.RoleId, async, cancellationToken);
+                    var role = claim.Role ?? await FindForAudit<Role>(claim.RoleId, async, cancellationToken);
                     RecordClaim(grants, entry.State, AuditItemType.UserGroup, claim.RoleId, role?.Name, claim.ClaimType, claim.ClaimValue, aboutUserId: null
                         //#if (multitenant == true)
                         , tenantId: role?.TenantId
@@ -158,11 +161,11 @@ public partial class AppDbContext
                 case UserRole userRole when entry.State is not EntityState.Modified:
                     //#if (multitenant == true)
                     // The groups an open invitation comes with: the log names nobody who hasn't joined.
-                    if (userRole.TenantId is { } groupTenantId && await HasJoined(groupTenantId, userRole.UserId, async, cancellationToken) is false)
+                    if (userRole.TenantId is { } groupTenantId && (joined ??= await FindJoined(async, cancellationToken)).Contains((groupTenantId, userRole.UserId)) is false)
                         break;
                     //#endif
-                    var group = await FindForAudit<Role>(userRole.RoleId, async, cancellationToken);
-                    var member = await FindForAudit<User>(userRole.UserId, async, cancellationToken);
+                    var group = userRole.Role ?? await FindForAudit<Role>(userRole.RoleId, async, cancellationToken);
+                    var member = userRole.User ?? await FindForAudit<User>(userRole.UserId, async, cancellationToken);
                     rows.Add(MembershipRow(entry.State, AuditItemType.UserGroup, userRole.RoleId, group?.Name, userRole.UserId, member?.DisplayName
                         //#if (multitenant == true)
                         , tenantId: userRole.TenantId
@@ -340,17 +343,21 @@ public partial class AppDbContext
     private static bool HasJoined(EntityEntry membership)
         => membership.State is not EntityState.Deleted && membership.Property(nameof(TenantMembership.AcceptedOn)).CurrentValue is not null;
 
-    /// <summary>Whether the user is in the tenant, before or after the changes being saved.</summary>
-    private async ValueTask<bool> HasJoined(Guid tenantId, Guid userId, bool async, CancellationToken cancellationToken)
+    /// <summary>Of the users being put in a tenant's group or taken out of it, those in that tenant before or after the changes being saved.</summary>
+    private async ValueTask<HashSet<(Guid TenantId, Guid UserId)>> FindJoined(bool async, CancellationToken cancellationToken)
     {
-        if (ChangeTracker.Entries<TenantMembership>().FirstOrDefault(e => e.Entity.TenantId == tenantId && e.Entity.UserId == userId) is { } tracked)
-            return HadJoined(tracked) || HasJoined(tracked);
+        var changed = ChangeTracker.Entries<UserRole>().Where(e => e.State is EntityState.Added or EntityState.Deleted && e.Entity.TenantId is not null).Select(e => e.Entity).ToList();
+        var tenantIds = changed.Select(ur => ur.TenantId!.Value).Distinct().ToArray();
+        var userIds = changed.Select(ur => ur.UserId).Distinct().ToArray();
 
-        var query = TenantMemberships.Where(tm => tm.TenantId == tenantId && tm.UserId == userId && tm.AcceptedOn != null);
+        var query = TenantMemberships.Where(tm => tenantIds.Contains(tm.TenantId) && userIds.Contains(tm.UserId) && tm.AcceptedOn != null).Select(tm => new { tm.TenantId, tm.UserId });
 
 #pragma warning disable NonAsyncEFCoreMethodsUsageAnalyzer // for the synchronous SaveChanges
-        return async ? await query.AnyAsync(cancellationToken) : query.Any();
+        var saved = async ? await query.ToListAsync(cancellationToken) : query.ToList();
 #pragma warning restore NonAsyncEFCoreMethodsUsageAnalyzer
+
+        return [.. saved.Select(tm => (tm.TenantId, tm.UserId)),
+                .. ChangeTracker.Entries<TenantMembership>().Where(HasJoined).Select(e => (e.Entity.TenantId, e.Entity.UserId))];
     }
 
     //#endif

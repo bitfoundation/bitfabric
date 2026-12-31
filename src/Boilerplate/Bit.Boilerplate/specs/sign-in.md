@@ -93,7 +93,7 @@ How people get an account and into it on every platform the app runs on: a passw
 - **The second step never goes through the first step's channel**: a two-step sign-in takes two different methods.
 - **A reset with two-factor on takes the app's code or a recovery code.** A code by email or SMS alone would hand the account to whoever controls that inbox or number.
 - **A provider's email joins the account that has it**, so "Sign in with Google" reaches an account made with a password. It is safe for the shipped providers, which hand out only addresses their owner proved. A provider whose users pick their own unverified address (a self-registering Keycloak realm, Entra with personal accounts, any OpenID Connect provider added later) must check `email_verified` or ask the user to link the account first, or anyone could take an account by claiming its address.
-- **Keycloak is trusted with groups and features**: whoever administers the realm can make someone a global admin, the price of federating identity. The claims the server owns per session (privileged, elevated, the device cap, the tenant) are never taken from it.
+- **Keycloak is trusted with groups and features**: whoever administers the realm can make someone a global admin, quotas included, the price of federating identity. The claims the server owns per session (privileged, elevated, the device cap, the tenant) are never taken from it.
 <!--#if (multitenant == true)-->
   - Its groups name no tenant, so its `t-admin` counts for nothing: it would make an admin of every tenant. A tenant's admin is made in the app.
 <!--#endif-->

@@ -37,9 +37,6 @@ public class AppFeatures
         [Display(Name = nameof(AppStrings.FeatureNotificationsSend), Description = nameof(AppStrings.FeatureNotificationsSendDescription))]
         public const string Notifications_Send = "1.5";
 
-        [Display(Name = nameof(AppStrings.FeaturePersonalDataExport), Description = nameof(AppStrings.FeaturePersonalDataExportDescription))]
-        public const string PersonalData_Export = "1.6";
-
         [Display(Name = nameof(AppStrings.FeatureUsersView), Description = nameof(AppStrings.FeatureUsersViewDescription))]
         public const string Users_View = "1.7";
 
@@ -101,6 +98,12 @@ public class AppFeatures
         /// </summary>
         [Display(Name = nameof(AppStrings.FeatureSupportRequestsManage), Description = nameof(AppStrings.FeatureSupportRequestsManageDescription))]
         public const string SupportRequests_Manage = "2.8";
+
+        /// <summary>
+        /// An export holds all the app keeps of the user, whichever tenant it is from, so no tenant's admin has it.
+        /// </summary>
+        [Display(Name = nameof(AppStrings.FeaturePersonalDataExport), Description = nameof(AppStrings.FeaturePersonalDataExportDescription))]
+        public const string PersonalData_Export = "1.6";
     }
 
     /// <summary>

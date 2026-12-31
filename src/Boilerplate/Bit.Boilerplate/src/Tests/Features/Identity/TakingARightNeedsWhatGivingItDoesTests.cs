@@ -51,7 +51,7 @@ public class TakingARightNeedsWhatGivingItDoesTests
             _ => managersRoles.Delete(groupId, cancellationToken)
         };
 
-        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => TakeAway(richerGroupId), $"A manager took away {what}, which they couldn't give back.");
+        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => TakeAway(richerGroupId), $"A manager took away {what}, which they couldn't give back.");
         Assert.IsTrue(await UserGroupTestUtils.IsInGroup(server, memberId, richerGroupId, cancellationToken));
 
         await TakeAway(leanerGroupId);

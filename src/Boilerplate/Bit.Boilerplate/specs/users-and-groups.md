@@ -6,7 +6,7 @@ Who may do what in the app, and how much of it they get. Admins find the app's u
 
 ## Requirements
 
-- **A feature is something a user may do.** `AppFeatures` declares them in groups (`Management`, `System`, `AdminPanel`, `Todo`), each with a translated name and description that the Features tabs show. A page or an endpoint that needs one names it as its policy, and a user gets the features of every group they are in and their own.
+- **A feature is something a user may do.** `AppFeatures` declares them in groups, such as `Management` and `System`, each with a translated name and description that the Features tabs show. A page or an endpoint that needs one names it as its policy, and a user gets the features of every group they are in and their own.
   - Acceptance: a member of a group with a feature opens its page and calls its endpoints. Once the feature is taken from the group, the same user is refused at the next refresh of their access token, within 5 minutes, without signing out.
 - **A feature can include another.** Whoever holds the including one passes the included one's policy too, so the two are never granted together:
 <!--#if (notification == true || signalR == true)-->
@@ -16,9 +16,15 @@ Who may do what in the app, and how much of it they get. Admins find the app's u
 <!--#if (multitenant == true)-->
   - `Tenant_Manage` includes `Tenant_Invite`, which invites people into the tenant.
 <!--#endif-->
+<!--#if (module == "Admin")-->
   - `ProductCatalog_Manage` includes `ProductCatalog_View`, which sees the products and categories without changing them.
-  - `PersonalData_Export` exports a user's personal data, and `Dashboard_Customize` moves, resizes and hides the dashboard's cards. No other feature includes them.
-  - Acceptance: a user with `Users_View` lists users and their sessions but is refused deleting one or revoking a session, and a user with `ProductCatalog_View` reads the catalog but is refused changing it.
+  - `Dashboard_Customize` moves, resizes and hides the dashboard's cards. No other feature includes it.
+<!--#endif-->
+  - `PersonalData_Export` exports a user's personal data. No other feature includes it, and it is a `System` one, since an export holds all the app keeps of the user.
+  - Acceptance: a user with `Users_View` lists users and their sessions but is refused deleting one or revoking a session.
+<!--#if (module == "Admin")-->
+    A user with `ProductCatalog_View` reads the catalog but is refused changing it.
+<!--#endif-->
 - **A quota is how much a user gets.** Each quota holds one number on a group or on a user. A user gets the highest among their own and their groups', `-1` is no limit where the quota allows it, and a user with none set gets the app-wide default in the server's settings, which the App settings page changes (`app-settings.md`). The quotas:
   - Max privileged sessions (`mx-p-s`, `sessions.md`), default `Identity:MaxPrivilegedSessionsCount`, 3.
 <!--#if (signalR == true)-->
@@ -51,8 +57,11 @@ Who may do what in the app, and how much of it they get. Admins find the app's u
 <!--#endif-->
 - **Sample groups**, which an admin renames, changes or deletes like any other, show that a group is more than a level of access:
   - `premium` gets more of each quota, such as 5 privileged sessions.
-  - `early-adopters` gets a new feature before everyone else: `Dashboard_Customize`, which `members` also has until the feature is meant for some people only.
-- **Nobody grants more than they have.** Granting a feature to a group or a user, or adding someone to a group, needs the caller to hold every feature it gives. A quota above the caller's own, or `-1` when theirs is limited, is refused, except a quota that only a feature's holders set: they set it in any amount, and nobody else sets or removes it. Removing a feature or a quota needs the same: the feature itself, and for a quota, since its holder gets the default back, a number of the caller's own at least as high as the default. Taking someone out of a group, emptying it or deleting it needs every feature and quota it gives, as adding someone does. A feature a group still holds though the app no longer has it gives nothing and stops nobody, and a stored number above what the settings allow now counts as the most they allow. Only a global admin adds someone to `g-admin` or takes them out, disables or deletes a global admin or revokes their sessions.
+  - `early-adopters` gets a new feature before everyone else.
+<!--#if (module == "Admin")-->
+    Its sample is `Dashboard_Customize`, which `members` also has until the feature is meant for some people only.
+<!--#endif-->
+- **Nobody grants more than they have.** Granting a feature to a group or a user, or adding someone to a group, needs the caller to hold every feature it gives. A quota above the caller's own, or `-1` when theirs is limited, is refused, except a quota that only a feature's holders set: they set it in any amount, and nobody else sets or removes it. Removing a feature or a quota needs the same: the feature itself, and for a quota, since its holder gets the default back, a number of the caller's own at least as high as the default. Taking someone out of a group, emptying it or deleting it needs every feature and quota it gives, as adding someone does. A feature a group still holds though the app no longer has it gives nothing and stops nobody, and a stored number above what the settings allow now counts as the most they allow. A refusal names the feature the caller lacks, or their own limit. Only a global admin adds someone to `g-admin` or takes them out, disables or deletes a global admin or revokes their sessions.
 <!--#if (multitenant == true)-->
   In a tenant, only another of its admins, or a holder of `Users_Manage_Global`, disables, removes or signs out one of its admins.
 <!--#endif-->
@@ -67,7 +76,7 @@ Who may do what in the app, and how much of it they get. Admins find the app's u
   - Acceptance: a tenant's admin disables a member, who is then refused that tenant alone; disabling someone outside the tenant is not found. A global admin then disables the account, which every tenant of the user shows, and no tenant's admin can enable it.
 <!--#endif-->
 - **The User groups page** (`AppFeatures.UserGroupsPage`: `Notifications_Send`, which `Roles_Manage` includes, or `Roles_Manage` in an app without notifications) lists the groups. With `Roles_Manage` it creates, renames and deletes them, and shows its other tabs:
-  - **Members** adds and removes users, in lists searched and loaded as they scroll.
+  - **Members** adds and removes users, in lists searched and loaded as they scroll. The lists tell who a user is, not their gender or birth date.
   - **Features** searches the features by name and description, shows how many are granted, and grants or revokes one, or every feature of one of their groups at once.
   - **Quota** sets each quota the caller may set, with the app-wide default shown when the group sets none. Whoever may set none doesn't see the tab, here or on the Users page.
 <!--#if (notification == true || signalR == true)-->
@@ -96,7 +105,7 @@ Who may do what in the app, and how much of it they get. Admins find the app's u
 <!--#if (multitenant == true)-->
 - **A tenant's admin sets none of the app's limits** (2026-12-28, the founder's call, bitfoundation/bitfabric#1262). How many devices have admin access, how long a voice call lasts and how many tenants someone creates are what a plan of the app may sell or what its owner pays for, so an admin who could raise them for their own tenant would undo them. A quota about a tenant's own things, such as how many projects its members open, leaves out `RequiredFeature` in `AppQuotas`: the tenant's admin then sets it.
 <!--#endif-->
-- **Booleans are features, numbers are quotas.** A switch that some people get is a feature, so the Quota tab only ever holds numbers. A feature on or off for everyone is a later change.
+- **Booleans are features, numbers are quotas.** A switch that some people get is a feature, so the Quota tab only ever holds numbers. A feature on or off for everyone is a feature switch, a setting of the App settings page (`app-settings.md`).
 - **A quota's default is a setting on the App settings page** (`app-settings.md`), and a user group's or a user's quota wins over it.
 - **Early access, not A/B testing.** Giving a feature to a group first lets chosen people try it; nothing splits users at random or measures the result, so the texts never call it A/B testing.
 - **An including feature, not a second grant.** `Users_Manage` includes `Users_View` in code, instead of both being stored for every group that had `Users_Manage`, so no data changes and a group can't end up with one without the other.

@@ -8,7 +8,7 @@ namespace Boilerplate.Server.Api.Features.Identity.Services;
 public partial class AppUserClaimsPrincipalFactory(UserClaimsService userClaimsService, UserManager<User> userManager, RoleManager<Role> roleManager,
         IOptions<IdentityOptions> optionsAccessor, IConfiguration configuration, IServiceProvider serviceProvider,
         DistributedLockFactory distributedLockProvider,
-        IHttpContextAccessor httpContextAccessor, TimeProvider timeProvider)
+        IHttpContextAccessor httpContextAccessor, TimeProvider timeProvider, ServerApiSettings settings)
     : UserClaimsPrincipalFactory<User, Role>(userManager, roleManager, optionsAccessor)
 {
     /// <summary>
@@ -104,7 +104,13 @@ public partial class AppUserClaimsPrincipalFactory(UserClaimsService userClaimsS
             //#endif
             .ToList();
 
-        foreach (var claim in keycloakClaims.Where(c => aspnetCoreIdentityClaims.HasClaim(c.Type, c.Value) is false))
+        // UserClaimsService adds these for the groups in the database only.
+        var impliedQuotas = AppQuotas.GetRoleImpliedQuotas(role => keycloakClaims.Any(claim => claim.Type is ClaimTypes.Role && claim.Value == role), settings)
+            .Where(implied => serverManagedClaimTypes.Contains(implied.Quota.ClaimType) is false)
+            .Select(implied => new Claim(implied.Quota.ClaimType, implied.Value.ToString(CultureInfo.InvariantCulture)))
+            .ToList();
+
+        foreach (var claim in keycloakClaims.Concat(impliedQuotas).Where(c => aspnetCoreIdentityClaims.HasClaim(c.Type, c.Value) is false))
             aspnetCoreIdentityClaims.AddClaim(claim);
     }
 

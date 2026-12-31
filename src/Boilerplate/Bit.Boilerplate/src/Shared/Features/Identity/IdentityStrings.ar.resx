@@ -131,7 +131,7 @@
     <comment>Error for duplicate emails</comment>
   </data>
   <data name="DuplicateRoleName" xml:space="preserve">
-    <value>اسم الدور '{0}' مستخدم بالفعل.</value>
+    <value>اسم مجموعة المستخدمين '{0}' مستخدم بالفعل.</value>
     <comment>Error for duplicate roles</comment>
   </data>
   <data name="DuplicateUserName" xml:space="preserve">
@@ -143,7 +143,7 @@
     <comment>Invalid email</comment>
   </data>
   <data name="InvalidRoleName" xml:space="preserve">
-    <value>اسم الدور '{0}' غير صالح.</value>
+    <value>اسم مجموعة المستخدمين '{0}' غير صالح.</value>
     <comment>Error for invalid role names</comment>
   </data>
   <data name="InvalidUserName" xml:space="preserve">
@@ -823,6 +823,12 @@
   </data>
   <data name="UserCantUnassignAllGlobalAdminsErrorMessage" xml:space="preserve">
     <value>يجب أن يبقى مسؤول عام واحد غير معطّل على الأقل. أضف مسؤولًا عامًا آخر أولًا.</value>
+  </data>
+  <data name="CallerLacksFeatureErrorMessage" xml:space="preserve">
+    <value>لا يمكنك فعل ذلك إلا إذا كانت لديك أنت ميزة '{0}'.</value>
+  </data>
+  <data name="QuotaAboveCallersLimitErrorMessage" xml:space="preserve">
+    <value>لا يمكن أن يتجاوز '{0}' حدّك أنت، وهو {1}.</value>
   </data>
   <data name="UserCantChangeSuperAdminRoleClaimsErrorMessage" xml:space="preserve">
     <value>لا يمكن تعديل صلاحيات المشرف الفائق.</value>

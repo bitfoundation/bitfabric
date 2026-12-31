@@ -100,8 +100,8 @@ public class UserFeaturesAndQuotasTests
         {
             var claim = new ClaimDto { ClaimType = forbidden[0], ClaimValue = forbidden[1] };
 
-            await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => users.AddClaims(memberId, [Feature(AppFeatures.Management.Audit_View), claim], cancellationToken), $"{forbidden[0]} was given.");
-            await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => users.UpdateClaims(memberId, [claim], cancellationToken), $"{forbidden[0]} was given.");
+            await Assert.ThrowsExactlyAsync<ForbiddenException>(() => users.AddClaims(memberId, [Feature(AppFeatures.Management.Audit_View), claim], cancellationToken), $"{forbidden[0]} was given.");
+            await Assert.ThrowsExactlyAsync<ForbiddenException>(() => users.UpdateClaims(memberId, [claim], cancellationToken), $"{forbidden[0]} was given.");
         }
 
         Assert.DoesNotContain(c => c.ClaimValue == AppFeatures.Management.Audit_View, (await users.GetClaims(memberId, cancellationToken)).Claims, "A refused request wrote claims.");
@@ -121,26 +121,26 @@ public class UserFeaturesAndQuotasTests
         var defaultPrivilegedSessions = int.Parse((await roles.GetQuotaDefaults(cancellationToken)).Single(c => c.ClaimType == AppClaimTypes.MAX_PRIVILEGED_SESSIONS).ClaimValue!, CultureInfo.InvariantCulture);
 
         await managersUsers.AddClaims(memberId, [Feature(AppFeatures.Management.Roles_Manage)], cancellationToken);
-        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersUsers.UpdateClaims(memberId, [Quota(AppQuotas.MaxPrivilegedSessions, defaultPrivilegedSessions.ToString(CultureInfo.InvariantCulture))], cancellationToken), "Only global admins set it, even to a number she has herself.");
+        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => managersUsers.UpdateClaims(memberId, [Quota(AppQuotas.MaxPrivilegedSessions, defaultPrivilegedSessions.ToString(CultureInfo.InvariantCulture))], cancellationToken), "Only global admins set it, even to a number she has herself.");
 
-        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersUsers.AddClaims(memberId, [Feature(AppFeatures.Management.Users_Manage)], cancellationToken), "She gave a feature she doesn't have.");
-        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersUsers.UpdateClaims(memberId, [Quota(AppQuotas.MaxPrivilegedSessions, (defaultPrivilegedSessions + 1).ToString(CultureInfo.InvariantCulture))], cancellationToken), "She gave a higher number than her own.");
-        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersUsers.UpdateClaims(memberId, [Quota(AppQuotas.MaxPrivilegedSessions, AppQuotas.UNLIMITED.ToString(CultureInfo.InvariantCulture))], cancellationToken));
+        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => managersUsers.AddClaims(memberId, [Feature(AppFeatures.Management.Users_Manage)], cancellationToken), "She gave a feature she doesn't have.");
+        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => managersUsers.UpdateClaims(memberId, [Quota(AppQuotas.MaxPrivilegedSessions, (defaultPrivilegedSessions + 1).ToString(CultureInfo.InvariantCulture))], cancellationToken), "She gave a higher number than her own.");
+        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => managersUsers.UpdateClaims(memberId, [Quota(AppQuotas.MaxPrivilegedSessions, AppQuotas.UNLIMITED.ToString(CultureInfo.InvariantCulture))], cancellationToken));
 
         // Nor takes away what she couldn't give: a feature she lacks, or a lower number of her own, which brings back the default.
         await users.AddClaims(memberId, [Feature(AppFeatures.Management.Users_Manage)], cancellationToken);
-        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersUsers.DeleteClaims(memberId, [Feature(AppFeatures.Management.Users_Manage)], cancellationToken), "She took away a feature she doesn't have.");
+        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => managersUsers.DeleteClaims(memberId, [Feature(AppFeatures.Management.Users_Manage)], cancellationToken), "She took away a feature she doesn't have.");
 
         await users.AddClaims(managerId, [Quota(AppQuotas.MaxPrivilegedSessions, "1")], cancellationToken);
         await RefreshedPrincipal(managerClient);
         await TestAccountUtils.Elevate(managerClient, managerEmail, cancellationToken);
-        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersUsers.DeleteClaims(managerId, [Quota(AppQuotas.MaxPrivilegedSessions, "1")], cancellationToken), "She lifted her own limit back to the default.");
+        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => managersUsers.DeleteClaims(managerId, [Quota(AppQuotas.MaxPrivilegedSessions, "1")], cancellationToken), "She lifted her own limit back to the default.");
 
         // ---- Given in a team, a feature holds only there; a number only global admins set holds in all of them ----
-        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersUsers.UpdateClaims(memberId, [Quota(AppQuotas.MaxTenants, "9")], cancellationToken), "Only global admins set it.");
+        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => managersUsers.UpdateClaims(memberId, [Quota(AppQuotas.MaxTenants, "9")], cancellationToken), "Only global admins set it.");
 
         await users.UpdateClaims(memberId, [Quota(AppQuotas.MaxTenants, "1")], cancellationToken);
-        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersUsers.DeleteClaims(memberId, [Quota(AppQuotas.MaxTenants, "1")], cancellationToken), "Nor take it away.");
+        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => managersUsers.DeleteClaims(memberId, [Quota(AppQuotas.MaxTenants, "1")], cancellationToken), "Nor take it away.");
 
         await using (var scope = server.ApiApp.Services.CreateAsyncScope())
         {
@@ -153,7 +153,7 @@ public class UserFeaturesAndQuotasTests
         }
 
         // ---- Free licenses are given only by those who give them, and count wherever they were given ----
-        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersUsers.UpdateClaims(memberId, [Quota(AppQuotas.MaxFreeLicenses, "7")], cancellationToken));
+        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => managersUsers.UpdateClaims(memberId, [Quota(AppQuotas.MaxFreeLicenses, "7")], cancellationToken));
 
         await users.UpdateClaims(memberId, [Quota(AppQuotas.MaxFreeLicenses, "7")], cancellationToken);
 
@@ -231,10 +231,10 @@ public class UserFeaturesAndQuotasTests
         {
             foreach (var userId in new[] { memberId, tenantAdminId })
             {
-                await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => tenantAdminsUsers.AddClaims(userId, [Quota(quota, "1")], cancellationToken), $"A team admin set {quota.Name}.");
+                await Assert.ThrowsExactlyAsync<ForbiddenException>(() => tenantAdminsUsers.AddClaims(userId, [Quota(quota, "1")], cancellationToken), $"A team admin set {quota.Name}.");
             }
 
-            await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => tenantAdminsRoles.AddClaims(groupId, [Quota(quota, "1")], cancellationToken), $"A team admin set {quota.Name} for a user group.");
+            await Assert.ThrowsExactlyAsync<ForbiddenException>(() => tenantAdminsRoles.AddClaims(groupId, [Quota(quota, "1")], cancellationToken), $"A team admin set {quota.Name} for a user group.");
         }
 
         Assert.DoesNotContain(c => AppQuotas.Find(c.ClaimType) is not null, (await tenantAdminsUsers.GetClaims(tenantAdminId, cancellationToken)).GroupClaims, "The Users page shows a quota her admin group doesn't hold.");

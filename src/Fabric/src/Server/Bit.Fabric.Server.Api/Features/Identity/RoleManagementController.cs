@@ -55,7 +55,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
 
         await DbContext.SetLastSeenOn(page.Items, User, cancellationToken);
 
-        return page;
+        return WithoutPersonalDetails(page);
     }
 
     /// <summary>The confirmed users who aren't in the group.</summary>
@@ -75,7 +75,19 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
             query = query.Where(u => u.TenantMemberships.Any(tm => tm.TenantId == tenantId && tm.AcceptedOn != null));
         }
 
-        return await query.Project().ToPagedResponse(odataQuery, cancellationToken);
+        return WithoutPersonalDetails(await query.Project().ToPagedResponse(odataQuery, cancellationToken));
+    }
+
+    /// <summary>Whoever manages a group needs to know who its users are, not their gender or birth date.</summary>
+    private static PagedResponse<UserDto> WithoutPersonalDetails(PagedResponse<UserDto> page)
+    {
+        foreach (var user in page.Items)
+        {
+            user.Gender = null;
+            user.BirthDate = null;
+        }
+
+        return page;
     }
 
     [Authorize(Policy = AppFeatures.Management.Roles_Manage)]
@@ -158,6 +170,10 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
 
         claimGrantRules.EnsureCallerHolds(User, await WhatItGives(role, cancellationToken));
 
+        // Deleted here rather than by the database, so the activity log tells what the group gave and who was in it.
+        DbContext.RoleClaims.RemoveRange(await DbContext.RoleClaims.Where(rc => rc.RoleId == role.Id).ToListAsync(cancellationToken));
+        DbContext.UserRoles.RemoveRange(await DbContext.UserRoles.Where(ur => ur.RoleId == role.Id).Include(ur => ur.User).ToListAsync(cancellationToken));
+
         await roleManager.DeleteAsync(role);
     }
 
@@ -238,7 +254,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
         var role = await GetRoleById(dto.RoleId, cancellationToken);
 
         if (role.Name == AppRoles.GlobalAdmin && User.IsInRole(AppRoles.GlobalAdmin) is false)
-            throw new UnauthorizedException();
+            throw new ForbiddenException();
 
         // A global admin adds the people of other teams too: the free licenses a group gives hold in every team (See FreeLicenses).
         if (User.HasFeature(AppFeatures.Management.Users_Manage_Global) is false)
@@ -298,7 +314,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
         if (role.Name == AppRoles.GlobalAdmin)
         {
             if (User.IsInRole(AppRoles.GlobalAdmin) is false)
-                throw new UnauthorizedException();
+                throw new ForbiddenException();
 
             throw new BadRequestException(Localizer[nameof(AppStrings.UserCantUnassignAllGlobalAdminsErrorMessage)]);
         }
