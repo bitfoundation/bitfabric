@@ -9,7 +9,7 @@
 @attribute [Authorize(Policy = AppFeatures.Management.Audit_View)]
 @inherits WorkbenchComponentBase
 
-<Boilerplate.Client.Core.Components.Pages.Management.ActivityLogPage Item="Item?.ItemType" ItemKey="@Item?.ItemId" ItemName="@Item?.ItemTitle" />
+<Boilerplate.Client.Core.Components.Pages.Management.ActivityLogPage Item="Item?.Type" ItemKey="@Item?.Id" ItemName="@Item?.Name" />
 
 @* The panel a click on a row opens, on the newest row, for the Row switch. *@
 <Boilerplate.Client.Core.Components.Common.AuditEntryPanel Entry="OpenRow" EntryChanged="CloseRow" />

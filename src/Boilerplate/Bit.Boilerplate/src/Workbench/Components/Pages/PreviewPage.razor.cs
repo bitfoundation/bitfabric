@@ -73,9 +73,11 @@ public partial class PreviewPage
 
         pageInfo = WorkbenchPageCatalog.Find(PageKey);
 
-        // The app's navigation moved this preview to another page: the shell follows it.
+        // The app's navigation moved this preview to another page, whose switches are in its address: the shell follows it.
         if (previous is not null && pageInfo is not null && previous.Key != pageInfo.Key)
         {
+            ScenarioState.Set(WorkbenchScenario.Parse(new Uri(NavigationManager.Uri).Query));
+
             await JSRuntime.InvokeVoidAsync("workbench.reportPage", pageInfo.Key);
         }
     }
@@ -141,7 +143,7 @@ public partial class PreviewPage
         return ValueTask.CompletedTask;
     }
 
-    /// <summary>Opens the catalog's page whose app page the app's router shows at this address, in the view's scenario, with what its query asks of the page.</summary>
+    /// <summary>Opens the catalog's page whose app page the app's router shows at this address, in the view's scenario, with what its address asks of the page.</summary>
     private Func<Task>? FollowToAppPage(Uri target)
     {
         // A link to a part of the page itself.
@@ -153,7 +155,9 @@ public partial class PreviewPage
 
         return () =>
         {
-            NavigationManager.NavigateTo(QueryHelpers.AddQueryString(WorkbenchUrls.Preview(page.Key, Scenario with { Switches = null, Variant = null }, PaneId), QueryHelpers.ParseQuery(target.Query)));
+            var scenario = Scenario with { Switches = null, Variant = null };
+
+            NavigationManager.NavigateTo(QueryHelpers.AddQueryString(WorkbenchUrls.Preview(page.Key, page.ReadAddress?.Invoke(scenario, target) ?? scenario, PaneId), QueryHelpers.ParseQuery(target.Query)));
             return Task.CompletedTask;
         };
     }

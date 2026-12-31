@@ -1,8 +1,10 @@
 //+:cnd:noEmit
+using Boilerplate.Shared.Features.Audit;
 using Boilerplate.Shared.Features.Audit.Dtos;
 using Boilerplate.Client.Core.Components.Common;
 using Boilerplate.Workbench.Components.Pages.AppPages.Audit.Data;
 //#if (module == "Admin" || module == "Sales")
+using Boilerplate.Shared.Features.Products;
 using Boilerplate.Workbench.Components.Pages.AppPages.Catalog.Data;
 //#endif
 
@@ -21,23 +23,44 @@ public partial class ActivityLogHost
     public const string Open = "open";
     public const string OneProduct = "product";
 
-    /// <summary>The items the Item switch opens the log on, by the switch's value.</summary>
-    public static readonly Dictionary<string, string> Items = new()
-    {
-        //#if (module == "Admin" || module == "Sales")
-        [OneProduct] = SampleCatalog.ProductId(1).ToString(),
-        //#endif
-    };
-
     [AutoInject] private WorkbenchAppLinks appLinks = default!;
 
     private IDisposable? linkHandler;
 
-    /// <summary>The newest row about the item the Item switch opens the log on, which gives its kind and title.</summary>
-    private AuditEntryDto? Item => Items.GetValueOrDefault(Scenario.GetSwitch(ItemSwitch) ?? string.Empty) is { } id ? AuditSampleRows.All.FirstOrDefault(row => row.ItemId == id) : null;
+    /// <summary>The item the Item switch opens the log on; null for every item.</summary>
+    private (AuditItemType Type, string Id, string? Name)? Item
+    {
+        get
+        {
+            //#if (module == "Admin" || module == "Sales")
+            if (Scenario.GetSwitch(ItemSwitch) is { } value && SampleCatalog.Products().Find(product => SwitchValueOf(product) == value) is { } product)
+                return (AuditItemType.Product, product.Id.ToString(), product.Name);
 
-    /// <summary>The Item switch's value for an item's id: null for every item, or for one the switch doesn't offer.</summary>
-    public static string? SwitchValueOf(string? itemId) => Items.FirstOrDefault(item => item.Value == itemId).Key;
+            //#endif
+            return null;
+        }
+    }
+
+    /// <summary>The Item switch of a link to the activity log: the product it names, by its number in the sample store, or every item.</summary>
+    public static WorkbenchScenario ReadAddress(WorkbenchScenario scenario, Uri address)
+    {
+        string? item = null;
+        //#if (module == "Admin" || module == "Sales")
+        var itemId = AppQueryStringCollection.Parse(address.Query).GetValueOrDefault(AuditText.ItemIdQueryKey)?.ToString();
+
+        if (SampleCatalog.Products().Find(product => product.Id.ToString() == itemId) is { } product)
+        {
+            item = SwitchValueOf(product);
+        }
+
+        //#endif
+        return scenario.WithSwitch(ItemSwitch, item);
+    }
+    //#if (module == "Admin" || module == "Sales")
+
+    /// <summary>The first product is the switch's own option.</summary>
+    private static string SwitchValueOf(ProductDto product) => product.ShortId is 1 ? OneProduct : $"{OneProduct}-{product.ShortId}";
+    //#endif
 
     private AuditEntryDto? OpenRow => Scenario.GetSwitch(RowSwitch) is Open ? AuditSampleRows.All[0] : null;
 
@@ -54,11 +77,9 @@ public partial class ActivityLogHost
         if (target.GetPath().TrimEnd('/').Equals(PageUrls.ActivityLog, StringComparison.OrdinalIgnoreCase) is false)
             return null;
 
-        var itemId = AppQueryStringCollection.Parse(target.Query).GetValueOrDefault(AuditText.ItemIdQueryKey)?.ToString();
-
         return async () =>
         {
-            await ReportScenario(Scenario.WithSwitch(ItemSwitch, SwitchValueOf(itemId)));
+            await ReportScenario(ReadAddress(Scenario, target));
             StateHasChanged();
         };
     }

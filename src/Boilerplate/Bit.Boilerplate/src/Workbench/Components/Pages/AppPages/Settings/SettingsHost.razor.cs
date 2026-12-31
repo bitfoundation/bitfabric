@@ -66,22 +66,31 @@ public partial class SettingsHost
         StateHasChanged();
     }
 
-    /// <summary>A link to the settings page or one of its sections opens that section here, as the app's router would.</summary>
-    private Func<Task>? FollowSettingsLink(Uri target)
+    /// <summary>The Section switch of a link that opens the settings page from another page.</summary>
+    public static WorkbenchScenario ReadAddress(WorkbenchScenario scenario, Uri address) => scenario.WithSwitch(SectionSwitch, SectionOf(address) is { Length: > 0 } section ? section : null);
+
+    /// <summary>The section a link to the settings page names, or an empty text; null for another address.</summary>
+    private static string? SectionOf(Uri address)
     {
-        var path = target.GetPath().TrimEnd('/');
+        var path = address.GetPath().TrimEnd('/');
 
         if (path.StartsWith(PageUrls.Settings, StringComparison.OrdinalIgnoreCase) is false)
             return null;
 
-        var section = path[PageUrls.Settings.Length..].Trim('/');
+        var section = path[PageUrls.Settings.Length..].Trim('/').ToLowerInvariant();
 
-        if (section.Contains('/'))
+        return section.Contains('/') ? null : section;
+    }
+
+    /// <summary>A link to the settings page or one of its sections opens that section here, as the app's router would.</summary>
+    private Func<Task>? FollowSettingsLink(Uri target)
+    {
+        if (SectionOf(target) is null)
             return null;
 
         return async () =>
         {
-            await ReportScenario(Scenario.WithSwitch(SectionSwitch, section.Length is 0 ? null : section.ToLowerInvariant()));
+            await ReportScenario(ReadAddress(Scenario, target));
             StateHasChanged();
 
             // As the app's router would, so the page opens the section again when the visitor had closed it.

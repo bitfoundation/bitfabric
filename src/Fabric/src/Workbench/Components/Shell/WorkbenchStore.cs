@@ -10,7 +10,7 @@ namespace Bit.Fabric.Workbench.Components.Shell;
 public partial class WorkbenchStore
 {
     // The query keys that carry a scenario; an address without any of them leaves the saved views as they are.
-    private static readonly string[] scenarioKeys = ["data", "theme", "culture", "chrome", "auth", "user", "device", "size", "rotated", "frame", "browser", "backdrop", "caption", "variant", "accent", "text", "motion", "vision", "panes"];
+    private static readonly string[] scenarioKeys = ["data", "theme", "culture", "chrome", "consent", "auth", "user", "device", "size", "rotated", "frame", "browser", "backdrop", "caption", "variant", "accent", "text", "motion", "contrast", "vision", "panes"];
 
     [BlexState] private WorkbenchPane[] _panes = [new("1", new())];
     [BlexState] private string _selectedPaneId = "1";

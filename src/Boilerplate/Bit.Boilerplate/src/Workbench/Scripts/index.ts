@@ -415,7 +415,7 @@ if (!isPreview) {
 
         // Only a view moves the shell to another page; a screen of a board's flow doesn't.
         if (event.data?.type === 'workbench-page' && frame.dataset.paneId) {
-            callShell('ReportPage', String(event.data.pageKey ?? ''));
+            callShell('ReportPage', String(event.data.pageKey ?? ''), String(event.data.query ?? ''));
         }
     });
 }
@@ -774,7 +774,8 @@ host.workbench = {
     /** Tells the shell the view moved to another Workbench page. */
     reportPage(pageKey: string) {
         if (window.parent !== window) {
-            window.parent.postMessage({ type: 'workbench-page', pageKey }, location.origin);
+            // With the switches the page was opened with, such as the product a link of the app named.
+            window.parent.postMessage({ type: 'workbench-page', pageKey, query: location.search }, location.origin);
         }
     },
 

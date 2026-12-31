@@ -20,7 +20,7 @@ public partial class LayoutError
         {
             await JSRuntime.InvokeVoidAsync("workbench.markReady");
         }
-        catch (JSException)
+        catch (Exception exception) when (exception is JSDisconnectedException or JSException or OperationCanceledException)
         {
             // The page has failed already, and nothing else waits on this call.
         }

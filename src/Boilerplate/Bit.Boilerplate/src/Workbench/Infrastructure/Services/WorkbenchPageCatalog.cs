@@ -278,6 +278,7 @@ public static class WorkbenchPageCatalog
             nameof(WorkbenchStrings.ActivityLogCaption))
         {
             AppPageType = typeof(ActivityLogPage),
+            ReadAddress = ActivityLogHost.ReadAddress,
             Switches =
             [
                 //#if (module == "Admin" || module == "Sales")
@@ -358,6 +359,7 @@ public static class WorkbenchPageCatalog
             nameof(WorkbenchStrings.SettingsCaption))
         {
             AppPageType = typeof(SettingsPage),
+            ReadAddress = SettingsHost.ReadAddress,
             Switches =
             [
                 new(SettingsHost.SectionSwitch, nameof(WorkbenchStrings.SettingsSwitchSection),
@@ -580,6 +582,7 @@ public static class WorkbenchPageCatalog
             ["BitTextField", "BitRichTextEditor", "BitFileUpload", "BitSortable"])
         {
             AppPageType = typeof(AddOrEditProductPage),
+            ReadAddress = ProductFormHost.ReadAddress,
             Switches =
             [
                 new(ProductFormHost.ProductSwitch, nameof(WorkbenchStrings.AppProductTitle),
@@ -601,6 +604,7 @@ public static class WorkbenchPageCatalog
             ["BitCard", "BitRating", "BitShimmer"])
         {
             RouteValues = new Dictionary<string, object?> { ["Id"] = 1 },
+            ReadAddress = StoreSwitches.ReadProductAddress,
             Switches = StoreSwitches.Product
         },
         new("coming-soon",
