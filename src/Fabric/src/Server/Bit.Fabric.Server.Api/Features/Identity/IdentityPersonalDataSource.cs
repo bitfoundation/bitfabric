@@ -10,6 +10,7 @@ namespace Bit.Fabric.Server.Api.Features.Identity;
 public partial class IdentityPersonalDataSource : IPersonalDataSource
 {
     [AutoInject] private AppDbContext dbContext = default!;
+    [AutoInject] private ServerApiSettings serverApiSettings = default!;
 
     public string Key => "account";
 
@@ -17,7 +18,7 @@ public partial class IdentityPersonalDataSource : IPersonalDataSource
 
     public string Purpose => "Identifying you, letting you sign in, and contacting you about your account.";
 
-    public string Retention => "For as long as the account exists. An account that is never confirmed is deleted 48 hours after it was created.";
+    public string Retention => $"For as long as the account exists. An account that is never confirmed is deleted {serverApiSettings.Identity.UnconfirmedUsersRetention.TotalHours:0} hours after it was created.";
 
     /// <summary>
     /// The only source with nothing to delete: its data <em>is</em> the <c>Users</c> row, which

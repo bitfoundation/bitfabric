@@ -12,6 +12,7 @@ namespace Boilerplate.Server.Api.Features.Identity;
 public partial class UserSessionsPersonalDataSource : IPersonalDataSource
 {
     [AutoInject] private AppDbContext dbContext = default!;
+    [AutoInject] private ServerApiSettings serverApiSettings = default!;
     //#if (signalR == true)
     [AutoInject] private IHubContext<AppHub> appHubContext = default!;
 
@@ -28,7 +29,7 @@ public partial class UserSessionsPersonalDataSource : IPersonalDataSource
 
     public string Purpose => "Keeping you signed in on each device, showing you where your account is signed in, and letting you sign a device out remotely. An external application you authorized holds one of these too, which is how you can see it and take its access away.";
 
-    public string Retention => "14 days after a session was last renewed - 7 for one held by an external application - then deleted by a daily job. Signing a device out, or revoking an application, deletes its session immediately.";
+    public string Retention => $"{serverApiSettings.Identity.RefreshTokenExpiration.TotalDays:0.#} days after a session was last renewed - {serverApiSettings.OAuth.RefreshTokenExpiration.TotalDays:0.#} for one held by an external application - then deleted by a daily job. Signing a device out, or revoking an application, deletes its session immediately.";
 
     //#if (cloudflare == true)
     public string[] Recipients => ["Cloudflare - sits in front of the application and supplies the country and city recorded below."];
