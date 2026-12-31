@@ -139,6 +139,20 @@ public class GlassUITests : ShowcaseUITest
         Assert.AreEqual("rgb(255, 255, 255) | none", await Page.Locator(".app-bottom-bar .glass-tab-bar").EvaluateAsync<string>(Material));
     }
 
+    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
+    public async Task AListOnePicksFrom_Should_BeMoreOpaqueThanAMenu(WorkbenchSurface surface)
+    {
+        foreach (var (theme, list, menu) in new[] { ("light", "rgba(244, 244, 244, 0.85)", "rgba(244, 244, 244, 0.6)"), ("dark", "rgba(46, 46, 46, 0.85)", "rgba(46, 46, 46, 0.56)") })
+        {
+            foreach (var (overlay, background) in new[] { ("dropdown", list), ("date", list), ("menu", menu) })
+            {
+                await OpenTheThemePage("overlays", theme, query: $"&sw-overlay={overlay}");
+
+                await Expect(Page.Locator(".glass-md:visible").First).ToHaveCSSAsync("background-color", background);
+            }
+        }
+    }
+
     [TestMethod, Surfaces(WorkbenchSurface.PhoneWithoutAgent)]
     public async Task AnIPhonesView_Should_GrowItsLettersAloneAndDrawNoRefraction(WorkbenchSurface surface)
     {
