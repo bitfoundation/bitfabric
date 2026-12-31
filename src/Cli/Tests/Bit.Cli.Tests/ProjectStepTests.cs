@@ -188,7 +188,7 @@ public class ProjectStepTests
         host.Runner.On("git", "status", 0, " M src/App.razor.cs");
         host.Runner.On("git", "commit", 1, "error: gpg failed to sign the data");
 
-        var result = await new ProjectSteps(host.Services, project).FormatAsync(_ => { }, CancellationToken.None);
+        var result = await new ProjectSteps(host.Services, project).FormatAsync(restored: true, _ => { }, CancellationToken.None);
 
         StringAssert.Contains(result.Detail, "git refused the commit");
     }
@@ -357,6 +357,7 @@ public class ProjectStepTests
         var result = await new ProjectSteps(host.Services, project).MigrationAsync(_ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Succeeded, result.Status);
+        StringAssert.EndsWith(result.Detail, "not committed");
         var call = host.Runner.Calls.Single(c => c.Arguments.FirstOrDefault() == "dnx");
         CollectionAssert.AreEqual(new[] { "dnx", "dotnet-ef@10.0.12", "--", "migrations", "add", "Initial", "--output-dir", "Infrastructure/Data/Migrations" }, call.Arguments.ToArray());
         Assert.AreEqual(project.ServerApiDirectory, call.WorkingDirectory);
@@ -801,11 +802,58 @@ public class ProjectStepTests
         WriteAppHost(project, "serverweb");
         host.Runner.On("aspire", "ps", 0, $$"""[{ "appHostPath": {{System.Text.Json.JsonSerializer.Serialize(Path.Combine(project.AppHostDirectory, "Contoso.Server.AppHost.csproj"))}} }]""");
         host.Runner.On("aspire", "start", 1, "The configuration is invalid.");
+        var steps = new ProjectSteps(host.Services, project);
+
+        Assert.AreEqual(StepStatus.Skipped, (await steps.AspireStartAsync(_ => { }, CancellationToken.None)).Status);
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "start"), "Another start would stop the one that runs.");
+
+        Assert.AreEqual(StepStatus.Warning, (await steps.AspireStartAsync(keepRunning: true, _ => { }, CancellationToken.None)).Status);
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() == "stop"), string.Join("\n", host.Runner.Calls.Select(c => c.CommandLine)));
+    }
+
+    [TestMethod]
+    public async Task AspireStart_Should_StopOnlyOnceEveryContainerHasStarted()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        host.Runner.Executables["aspire"] = "aspire";
+        var asked = 0;
+        host.Runner.On("aspire", "describe", _ => new ProcessResult { ExitCode = 0, Output = $$"""{"resources":[{"displayName":"keycloak","resourceType":"Container","state":"{{(++asked < 2 ? "Starting" : "Running")}}"},{"displayName":"dbgate","resourceType":"Container","state":"NotStarted"}]}""" });
+        var project = CreateFakeProject(host, "Contoso");
+        WriteAppHost(project, "serverweb");
 
         var result = await new ProjectSteps(host.Services, project).AspireStartAsync(_ => { }, CancellationToken.None);
 
-        Assert.AreEqual(StepStatus.Warning, result.Status);
-        Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() == "stop"), string.Join("\n", host.Runner.Calls.Select(c => c.CommandLine)));
+        Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail);
+        Assert.AreEqual(2, asked, "dbgate waits for a click, so bit doesn't wait for it.");
+
+        host.Runner.On("aspire", "describe", 0, """{"resources":[{"displayName":"keycloak","resourceType":"Container","state":"FailedToStart"}]}""");
+        var failed = await new ProjectSteps(host.Services, project).AspireStartAsync(_ => { }, CancellationToken.None);
+
+        Assert.AreEqual(StepStatus.Warning, failed.Status);
+        StringAssert.Contains(failed.Detail, "keycloak");
+    }
+
+    [TestMethod]
+    [DataRow("start")]
+    [DataRow("wait")]
+    public async Task ACanceledFirstStart_Should_LeaveTheStopToAProcessThatOutlivesBit(string during)
+    {
+        using var host = new TestHost(HostOs.Linux);
+        host.Runner.Executables["aspire"] = "aspire";
+        using var cancel = new CancellationTokenSource();
+        host.Runner.OnAsync("aspire", during, async (_, token) =>
+        {
+            await cancel.CancelAsync();
+            await Task.Delay(Timeout.Infinite, token);
+            return new ProcessResult { ExitCode = 0 };
+        });
+        var project = CreateFakeProject(host, "Contoso");
+        WriteAppHost(project, "serverweb");
+
+        await Assert.ThrowsAsync<OperationCanceledException>(() => new ProjectSteps(host.Services, project).AspireStartAsync(_ => { }, cancel.Token));
+
+        Assert.AreEqual("stop", host.Runner.Detached.Single().Arguments[0]);
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "stop"));
     }
 
     [TestMethod]
@@ -1435,15 +1483,17 @@ public class ProjectStepTests
     }
 
     [TestMethod]
-    public async Task Format_Should_FormatTheWholeSolutionWithoutRestoringItAgainThenEveryFileTheWayCiChecksIt()
+    [DataRow(true, "format style Contoso.slnx --no-restore", "format whitespace --folder .")]
+    [DataRow(false, "format whitespace --folder .")]
+    public async Task Format_Should_FixTheStyleOfARestoredSolutionThenEveryFileTheWayCiChecksIt(bool restored, params string[] formats)
     {
         using var host = new TestHost();
         var project = CreateFakeProject(host, "Contoso");
 
-        var result = await new ProjectSteps(host.Services, project).FormatAsync(_ => { }, CancellationToken.None);
+        var result = await new ProjectSteps(host.Services, project).FormatAsync(restored, _ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Succeeded, result.Status);
-        CollectionAssert.AreEqual(new[] { "format Contoso.slnx --no-restore --exclude-diagnostics BL0016", "format whitespace --folder ." }, host.Runner.Calls.Where(c => c.FileName is "dotnet").Select(c => string.Join(' ', c.Arguments)).ToArray());
+        CollectionAssert.AreEqual(formats, host.Runner.Calls.Where(c => c.FileName is "dotnet").Select(c => string.Join(' ', c.Arguments)).ToArray());
     }
 
     [TestMethod]

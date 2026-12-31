@@ -93,7 +93,7 @@ public static class NewCommand
         var templatePackageOption = new Option<string?>("--template-package") { Description = "Create the project from a local Bit.Boilerplate .nupkg, or from the template's folder in a bitfabric checkout, the way its CI does." };
         var projectIdOption = new Option<string?>("--project-id") { Description = "Give the project this id instead of a new one, for a project made again on every run that keeps one identity, such as a demo deployed from the template. Its license still has to be one issued for this id and the project's first commit.", HelpName = "guid" };
         var dryRunOption = new Option<bool>("--dry-run") { Description = "Show what would happen, and change nothing." };
-        var noSetup = new Option<bool>("--no-setup") { Description = "Only create the project: no tools, workloads, restore or build. Run bit setup in its folder later." };
+        var noSetup = new Option<bool>("--no-setup") { Description = "Only create the project: no tools, workloads, restore, build or IDE. Run bit setup in its folder later." };
         var noCertificate = new Option<bool>("--no-certificate") { Description = "Keep the template's shared development certificate and web push keys." };
         var noGit = new Option<bool>("--no-git") { Description = "Don't initialize git." };
         var noFormat = new Option<bool>("--no-format") { Description = "Don't run dotnet format." };
@@ -184,7 +184,7 @@ public static class NewCommand
                 NoFormat = Flag(noFormat),
                 NoMigration = Flag(noMigration),
                 NoTrust = Flag(noTrust),
-                NoOpen = Flag(noOpen),
+                NoOpen = Flag(noOpen) || (skipSetup && parseResult.GetValue(ideOption) is null),
                 GitHubRepo = Flag(gitHubRepo),
                 NoUpdate = Flag(noUpdate),
                 NoBrowsers = skipSetup || Flag(shared.NoBrowsers),
