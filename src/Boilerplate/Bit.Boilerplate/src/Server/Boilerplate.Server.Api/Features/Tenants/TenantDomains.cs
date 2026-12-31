@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using Boilerplate.Server.Shared;
 using Boilerplate.Server.Api.Features.Identity.Services;
 using Boilerplate.Shared.Features.Tenants.Dtos;
@@ -108,7 +109,19 @@ public partial class TenantDomains
 
     private async Task TellAdminsRecordIsMissing(Tenant tenant, CancellationToken cancellationToken)
     {
+        //#if (api == "Standalone")
+        //#if (IsInsideProjectTemplate)
+        /*
+        //#endif
         if (Uri.TryCreate(serverApiSettings.WebAppUrl, UriKind.Absolute, out var webAppUrl) is false)
+        //#if (IsInsideProjectTemplate)
+        */
+        //#endif
+        //#else
+        // The web app and the api share an address, so a deployment sets only ServerApiUrl.
+        if (Uri.TryCreate(serverApiSettings.WebAppUrl, UriKind.Absolute, out var webAppUrl) is false
+            && Uri.TryCreate(serverApiSettings.ServerApiUrl, UriKind.Absolute, out webAppUrl) is false)
+        //#endif
         {
             logger.LogWarning("The TXT record of tenant {TenantId}'s domain {Domain} is gone, and its admins got no email about it: {Setting} isn't set.", tenant.Id, tenant.Domain, nameof(ServerApiSettings.WebAppUrl));
             return;

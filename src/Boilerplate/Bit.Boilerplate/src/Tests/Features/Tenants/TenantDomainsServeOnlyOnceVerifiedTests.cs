@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using System.Collections.Concurrent;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Boilerplate.Shared.Features.Tenants;
@@ -109,7 +110,14 @@ public class TenantDomainsServeOnlyOnceVerifiedTests
         var dns = new FakeDomainVerification();
 
         await using var server = new AppTestServer();
-        await server.Build(configureTestServices: services => services.Replace(ServiceDescriptor.Singleton<DomainVerification>(dns))).Start(cancellationToken);
+        await server.Build(configureTestServices: services => services.Replace(ServiceDescriptor.Singleton<DomainVerification>(dns)), configureTestConfiguration: configuration =>
+        {
+            //#if (api == "Integrated")
+            // As a deployment that serves the api and the app at one address has them.
+            configuration["WebAppUrl"] = null;
+            configuration["ServerApiUrl"] = "https://shops.example.com/";
+            //#endif
+        }).Start(cancellationToken);
 
         var origin = new Uri($"https://shop-{Guid.NewGuid():N}.com");
         var tenantProvider = server.ApiApp.Services.GetRequiredService<TenantProvider>();

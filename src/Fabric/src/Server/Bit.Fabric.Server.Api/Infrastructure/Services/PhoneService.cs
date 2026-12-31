@@ -52,6 +52,15 @@ public partial class PhoneService
             throw new BadRequestException(localizer[nameof(AppStrings.PhoneCodesNotSetUp)]);
     }
 
+    /// <summary>Refuses a phone number while the app can text it nothing but a code: WhatsApp and Telegram carry only those.</summary>
+    public void EnsureCanSendSms(string? phoneNumber)
+    {
+        if (string.IsNullOrEmpty(phoneNumber) || hostEnvironment.IsDevelopment()) return;
+
+        if (appSettings.Sms?.Configured is not true)
+            throw new BadRequestException(localizer[nameof(AppStrings.PhoneCodesNotSetUp)]);
+    }
+
     public virtual async Task SendSms(string messageText, string phoneNumber)
     {
         if (hostEnvironment.IsDevelopment())
