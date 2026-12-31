@@ -24,6 +24,9 @@ public partial class OAuthTokenService(AppDbContext dbContext,
     /// <summary>Carried so a refresh detects a changed password or newly enabled 2FA, as <c>IdentityController.Refresh</c> does.</summary>
     private const string SecurityStampClaimType = "AspNet.Identity.SecurityStamp";
 
+    /// <summary>What follows the resource in a refresh token's audience, so it never passes as an access token.</summary>
+    private const string RefreshTokenSuffix = ":RefreshToken";
+
     private HttpContext HttpContext => httpContextAccessor.HttpContext!;
 
     public async Task<OAuthTokenResponse> Exchange(IFormCollection form, CancellationToken cancellationToken)
@@ -123,26 +126,13 @@ public partial class OAuthTokenService(AppDbContext dbContext,
         if (string.IsNullOrWhiteSpace(refreshToken))
             throw new BadRequestException().WithData("Reason", "invalid_request");
 
-        // Read unvalidated only to pick the protector, which then validates everything. It has to be a resource of
-        // ours first, or the app's own refresh token - audience a bare name - would pick a protector that accepts it.
-        var claimedResource = ReadResourceClaim(refreshToken);
-
-        if (OAuthResources.TryNormalize(oauthService.Issuer, claimedResource, out var resource) is false)
-            throw new BadRequestException().WithData("Reason", "invalid_grant");
-
-        var ticket = ProtectorFor($"{resource}:RefreshToken").Unprotect(refreshToken);
-
-        if (ticket?.Principal?.IsAuthenticated() is not true)
-            throw new BadRequestException().WithData("Reason", "invalid_grant");
+        var ticket = ReadToken(refreshToken, RefreshTokenSuffix, out var resource)
+            ?? throw new BadRequestException().WithData("Reason", "invalid_grant");
 
         if ((ticket.Properties.ExpiresUtc ?? DateTimeOffset.MinValue) < timeProvider.GetUtcNow())
             throw new BadRequestException().WithData("Reason", "invalid_grant").WithData("Description", "The approval expired.");
 
-        var clientId = ticket.Principal.GetClaimValue<string?>(AppClaimTypes.OAUTH_CLIENT_ID);
-
-        // The token is bound to the client it was issued to; presenting it as another client is theft, not a mix-up.
-        if (string.IsNullOrEmpty(clientId) || string.Equals(clientId, form["client_id"].ToString(), StringComparison.Ordinal) is false)
-            throw new BadRequestException().WithData("Reason", "invalid_grant");
+        var clientId = EnsureIssuedTo(ticket, form);
 
         var sessionId = ticket.Principal.GetSessionId();
 
@@ -211,6 +201,38 @@ public partial class OAuthTokenService(AppDbContext dbContext,
         return await Issue(user, userSession, resource, scopes, clientId, sessionTenantId, amr, refreshTokenId);
     }
 
+    /// <summary>
+    /// Ends the approval either of its tokens belongs to (RFC 7009), one already replaced included. A token this server
+    /// doesn't know, or one that expired, changes nothing and is no error, since the client can't do anything about it.
+    /// </summary>
+    public async Task Revoke(IFormCollection form, CancellationToken cancellationToken)
+    {
+        var token = form["token"].ToString();
+
+        if (string.IsNullOrWhiteSpace(token))
+            throw new BadRequestException().WithData("Reason", "invalid_request");
+
+        if ((ReadToken(token, RefreshTokenSuffix, out _) ?? ReadToken(token, suffix: "", out _)) is not { } ticket)
+            return;
+
+        EnsureIssuedTo(ticket, form);
+
+        var sessionId = ticket.Principal.GetSessionId();
+
+        await dbContext.UserSessions.Where(session => session.Id == sessionId && session.OAuthGrant != null).ExecuteDeleteAsync(cancellationToken);
+    }
+
+    /// <summary>The token is bound to the client it was issued to; presenting it as another client is theft, not a mix-up.</summary>
+    private static string EnsureIssuedTo(AuthenticationTicket ticket, IFormCollection form)
+    {
+        var clientId = ticket.Principal.GetClaimValue<string?>(AppClaimTypes.OAUTH_CLIENT_ID);
+
+        if (string.IsNullOrEmpty(clientId) || string.Equals(clientId, form["client_id"].ToString(), StringComparison.Ordinal) is false)
+            throw new BadRequestException().WithData("Reason", "invalid_grant");
+
+        return clientId;
+    }
+
     //#if (multitenant == true)
     private async Task EnsureActiveTenantMembership(Guid userId, Guid? tenantId, CancellationToken cancellationToken)
     {
@@ -276,7 +298,7 @@ public partial class OAuthTokenService(AppDbContext dbContext,
         var refreshIdentity = new ClaimsIdentity(identity.Claims, IdentityConstants.BearerScheme, ClaimTypes.NameIdentifier, ClaimTypes.Role);
         refreshIdentity.AddClaim(new Claim(JwtRegisteredClaimNames.Jti, refreshTokenId.ToString()));
 
-        var refreshToken = ProtectorFor($"{resource}:RefreshToken")
+        var refreshToken = ProtectorFor($"{resource}{RefreshTokenSuffix}")
             .Protect(new AuthenticationTicket(new ClaimsPrincipal(refreshIdentity), new AuthenticationProperties { ExpiresUtc = now.Add(appSettings.OAuth.RefreshTokenExpiration) }, IdentityConstants.BearerScheme));
 
         return new OAuthTokenResponse
@@ -317,14 +339,27 @@ public partial class OAuthTokenService(AppDbContext dbContext,
         return ActivatorUtilities.CreateInstance<AppJwtSecureDataFormat>(serviceProvider, tokenType);
     }
 
-    private static string? ReadResourceClaim(string refreshToken)
+    /// <summary>
+    /// A token this server issued to an OAuth client, or null. The audience is read
+    /// unvalidated only to pick the protector, which then validates everything. It has to be a resource of ours first, or
+    /// the app's own token - audience a bare name - would pick a protector that accepts it.
+    /// </summary>
+    private AuthenticationTicket? ReadToken(string token, string suffix, out string resource)
+    {
+        if (OAuthResources.TryNormalize(oauthService.Issuer, ReadResourceClaim(token, suffix), out resource) is false)
+            return null;
+
+        return ProtectorFor($"{resource}{suffix}").Unprotect(token) is { } ticket && ticket.Principal.IsAuthenticated() ? ticket : null;
+    }
+
+    private static string? ReadResourceClaim(string token, string suffix)
     {
         try
         {
-            var audience = new JwtSecurityToken(refreshToken).Audiences.FirstOrDefault();
+            var audience = new JwtSecurityToken(token).Audiences.FirstOrDefault();
 
-            return audience?.EndsWith(":RefreshToken", StringComparison.Ordinal) is true
-                ? audience[..^":RefreshToken".Length]
+            return audience?.EndsWith(suffix, StringComparison.Ordinal) is true
+                ? audience[..^suffix.Length]
                 : null;
         }
         // The caller controls this string, and anything that is not a jwt throws SecurityTokenMalformedException -

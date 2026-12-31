@@ -2174,8 +2174,8 @@
   <data name="MonitoringDisconnectHelp" xml:space="preserve">
     <value>bit Fabric تأیید را فراموش می‌کند و بررسی، هشدار و اسکن را متوقف می‌کند، ولی تاریخچه می‌ماند.</value>
   </data>
-  <data name="MonitoringSignInStays" xml:space="preserve">
-    <value>ورود bit Fabric در اپ شما وقتی منقضی شود تمام می‌شود؛ کسی که تأییدش کرده می‌تواند همین حالا در تنظیمات اپ، بخش نشست‌ها، به آن پایان دهد.</value>
+  <data name="MonitoringSignInEnds" xml:space="preserve">
+    <value>bit Fabric به ورود خودش در اپ شما هم پایان می‌دهد. اگر هنوز در تنظیمات اپ، بخش نشست‌ها، دیده می‌شود، کسی که تأییدش کرده می‌تواند همان‌جا به آن پایان دهد.</value>
   </data>
   <data name="MonitoringCheckingTitle" xml:space="preserve">
     <value>بررسی</value>

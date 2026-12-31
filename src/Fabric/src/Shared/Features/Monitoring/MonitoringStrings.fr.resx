@@ -2173,8 +2173,8 @@
   <data name="MonitoringDisconnectHelp" xml:space="preserve">
     <value>bit Fabric oublie son autorisation et cesse de vérifier, d’alerter et de scanner, mais conserve l’historique.</value>
   </data>
-  <data name="MonitoringSignInStays" xml:space="preserve">
-    <value>La session de bit Fabric dans votre application prend fin à son expiration ; la personne qui l’a approuvée peut y mettre fin tout de suite dans les Paramètres de votre application, sous Sessions.</value>
+  <data name="MonitoringSignInEnds" xml:space="preserve">
+    <value>bit Fabric met aussi fin à sa session dans votre application. Si elle apparaît encore dans les Paramètres de votre application, sous Sessions, la personne qui l’a approuvée peut y mettre fin à cet endroit.</value>
   </data>
   <data name="MonitoringCheckingTitle" xml:space="preserve">
     <value>Vérification</value>

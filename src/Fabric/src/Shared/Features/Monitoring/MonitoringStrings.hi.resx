@@ -2173,8 +2173,8 @@
   <data name="MonitoringDisconnectHelp" xml:space="preserve">
     <value>bit Fabric अपनी मंज़ूरी भूल जाता है और जाँच, अलर्ट और स्कैन करना बंद कर देता है, और इतिहास रखता है।</value>
   </data>
-  <data name="MonitoringSignInStays" xml:space="preserve">
-    <value>आपके ऐप में bit Fabric का साइन-इन उसकी अवधि समाप्त होने पर खत्म होता है; जिसने इसे स्वीकृत किया था, वह इसे आपके ऐप की Settings में, Sessions के अंतर्गत, तुरंत खत्म कर सकता है।</value>
+  <data name="MonitoringSignInEnds" xml:space="preserve">
+    <value>bit Fabric आपके ऐप में अपना साइन-इन भी खत्म कर देता है। अगर वह आपके ऐप की Settings में, Sessions के अंतर्गत, अब भी दिखे, तो जिसने उसे स्वीकृत किया था, वह उसे वहीं खत्म कर सकता है।</value>
   </data>
   <data name="MonitoringCheckingTitle" xml:space="preserve">
     <value>जाँच</value>

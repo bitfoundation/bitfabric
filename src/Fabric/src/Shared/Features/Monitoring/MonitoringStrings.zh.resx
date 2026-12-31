@@ -2173,8 +2173,8 @@
   <data name="MonitoringDisconnectHelp" xml:space="preserve">
     <value>bit Fabric 会忘记其批准，停止检查、提醒和扫描，但保留历史记录。</value>
   </data>
-  <data name="MonitoringSignInStays" xml:space="preserve">
-    <value>bit Fabric 在您应用中的登录会在到期时结束；批准者可以在应用“设置”中的“会话”下立即将其结束。</value>
+  <data name="MonitoringSignInEnds" xml:space="preserve">
+    <value>bit Fabric 也会结束它在您应用中的登录。如果它仍显示在应用“设置”中的“会话”下，批准者可以在那里将其结束。</value>
   </data>
   <data name="MonitoringCheckingTitle" xml:space="preserve">
     <value>检查</value>

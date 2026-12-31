@@ -3,6 +3,7 @@ using System.Net.Http.Headers;
 using System.Security.Cryptography;
 using Bit.Fabric.Server.Api.Features.Monitoring.Models;
 using Bit.Fabric.Shared.Features.Monitoring;
+using Hangfire;
 using Microsoft.AspNetCore.DataProtection;
 
 namespace Bit.Fabric.Server.Api.Features.Monitoring.Services;
@@ -16,6 +17,7 @@ namespace Bit.Fabric.Server.Api.Features.Monitoring.Services;
 public partial class MonitoringOAuthClient(AppDbContext dbContext,
     IHttpClientFactory httpClientFactory,
     IDataProtectionProvider dataProtectionProvider,
+    IBackgroundJobClient backgroundJobClient,
     ServerApiSettings settings,
     TimeProvider timeProvider,
     ILogger<MonitoringOAuthClient> logger)
@@ -132,6 +134,42 @@ public partial class MonitoringOAuthClient(AppDbContext dbContext,
     }
 
     /// <summary>
+    /// Hands the connection's approval back to the app once bit Fabric no longer uses it, in the background, so an app that
+    /// doesn't answer holds nothing up. The token goes to the job as it is stored, protected.
+    /// </summary>
+    public void HandBack(ProjectConnection? connection)
+    {
+        if (connection is { Issuer: { } issuer, ClientId: { } clientId, ProtectedRefreshToken: { } token })
+        {
+            backgroundJobClient.Enqueue<MonitoringOAuthClient>(client => client.Revoke(issuer, clientId, token, default));
+        }
+    }
+
+    /// <summary>
+    /// Ends the approval at the address the app's metadata names for it (RFC 7009), if it names one. An app that doesn't answer
+    /// is asked a few more times; after that the approval ends as it expires there.
+    /// </summary>
+    [AutomaticRetry(Attempts = 5, OnAttemptsExceeded = AttemptsExceededAction.Delete)]
+    public async Task Revoke(string issuer, string clientId, string protectedRefreshToken, CancellationToken cancellationToken)
+    {
+        var metadata = await ReadAuthorizationServer(issuer, cancellationToken)
+            ?? throw new HttpRequestException($"{issuer} doesn't say where its approvals end.");
+
+        if (IsWebAddress(metadata.RevocationEndpoint) is false)
+            return;
+
+        using var form = new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["token"] = Unprotect(protectedRefreshToken),
+            ["token_type_hint"] = "refresh_token",
+            ["client_id"] = clientId
+        });
+
+        using var response = await httpClientFactory.CreateClient(MonitoringHttp.ClientName).PostAsync(metadata.RevocationEndpoint, form, cancellationToken);
+        response.EnsureSuccessStatusCode();
+    }
+
+    /// <summary>
     /// Stores a token answer on the connection. A refresh rotates the refresh token, so the new one replaces the old,
     /// and an answer without one keeps the old (RFC 6749 §6).
     /// </summary>
@@ -243,6 +281,9 @@ public sealed class AuthorizationServerMetadata
     [JsonPropertyName("authorization_endpoint")] public string? AuthorizationEndpoint { get; set; }
 
     [JsonPropertyName("token_endpoint")] public string? TokenEndpoint { get; set; }
+
+    /// <summary>Where an approval is handed back; null from a template made before it had one.</summary>
+    [JsonPropertyName("revocation_endpoint")] public string? RevocationEndpoint { get; set; }
 
     [JsonPropertyName("code_challenge_methods_supported")] public string[]? CodeChallengeMethodsSupported { get; set; }
 }

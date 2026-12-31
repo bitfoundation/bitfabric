@@ -70,11 +70,18 @@ internal static class OAuthTestClient
     /// A form post with no Authorization header, as a client sends it - what AutoCsrfProtectionFilter would refuse, which is
     /// why the token endpoint is a minimal api.
     /// </summary>
-    public static async Task<(HttpStatusCode Status, string Body)> PostToken(AppTestServer server, Dictionary<string, string> form, CancellationToken cancellationToken)
+    public static Task<(HttpStatusCode Status, string Body)> PostToken(AppTestServer server, Dictionary<string, string> form, CancellationToken cancellationToken) =>
+        Post(server, "oauth/token", form, cancellationToken);
+
+    /// <summary>Hands an approval back, as a client that no longer needs it does (RFC 7009).</summary>
+    public static async Task<HttpStatusCode> Revoke(AppTestServer server, string token, CancellationToken cancellationToken, string clientId = ClientId) =>
+        (await Post(server, "oauth/revoke", new() { ["token"] = token, ["client_id"] = clientId }, cancellationToken)).Status;
+
+    private static async Task<(HttpStatusCode Status, string Body)> Post(AppTestServer server, string path, Dictionary<string, string> form, CancellationToken cancellationToken)
     {
         using var httpClient = server.CreateRawHttpClient();
         using var content = new FormUrlEncodedContent(form);
-        using var response = await httpClient.PostAsync("oauth/token", content, cancellationToken);
+        using var response = await httpClient.PostAsync(path, content, cancellationToken);
 
         return (response.StatusCode, await response.Content.ReadAsStringAsync(cancellationToken));
     }

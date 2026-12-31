@@ -140,6 +140,9 @@ public sealed class FakeCustomerApp
 
     public int RefreshCount { get; private set; }
 
+    /// <summary>The refresh tokens bit Fabric handed back, in order (RFC 7009).</summary>
+    public List<string> HandedBack { get; } = [];
+
     /// <summary>Every address it was asked for, in order, to tell one attempt from a retried one; the scans' are apart.</summary>
     public List<string> Requested { get; } = [];
 
@@ -382,9 +385,11 @@ public sealed class FakeCustomerApp
                 ["issuer"] = Server,
                 ["authorization_endpoint"] = $"{Server}/oauth/authorize",
                 ["token_endpoint"] = $"{Server}/oauth/token",
+                ["revocation_endpoint"] = $"{Server}/oauth/revoke",
                 ["code_challenge_methods_supported"] = new[] { "S256" }
             }),
             ("POST", "/oauth/token") when origin == Server => await Token(request, cancellationToken),
+            ("POST", "/oauth/revoke") when origin == Server => await Revoke(request, cancellationToken),
             ("GET", BitFabricPaths.HealthV1) when origin == Server && ServesHealthz is false => new HttpResponseMessage(HttpStatusCode.NotFound),
             ("GET", BitFabricPaths.HealthV1) when origin == Server && HealthzFailsWith is { } healthzStatus => ErrorPage(healthzStatus),
             ("GET", BitFabricPaths.HealthV1) when origin == Server && ApproverLostAccess => new HttpResponseMessage(HttpStatusCode.Forbidden),
@@ -412,6 +417,13 @@ public sealed class FakeCustomerApp
             ("GET", var path) when origin == Address && Pages.TryGetValue(path, out var page) => Text(page, "text/html"),
             _ => new HttpResponseMessage(HttpStatusCode.NotFound)
         };
+    }
+
+    private async Task<HttpResponseMessage> Revoke(HttpRequestMessage request, CancellationToken cancellationToken)
+    {
+        HandedBack.Add(QueryHelpers.ParseQuery(await request.Content!.ReadAsStringAsync(cancellationToken))["token"].ToString());
+
+        return new(HttpStatusCode.OK);
     }
 
     private async Task<HttpResponseMessage> Token(HttpRequestMessage request, CancellationToken cancellationToken)

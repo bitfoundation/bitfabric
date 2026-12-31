@@ -34,6 +34,13 @@ public static class OAuthEndpoints
            .WithTags(Tag)
            .ExcludeFromDescription();
 
+        app.MapPost("/oauth/revoke", Revoke)
+           .AllowAnonymous()
+           .DisableAntiforgery()
+           .RequireRateLimiting(RateLimitOptionsExtensions.IDENTITY)
+           .WithTags(Tag)
+           .ExcludeFromDescription();
+
         app.MapGet("/.well-known/oauth-authorization-server", AuthorizationServerMetadata)
            .AllowAnonymous()
            .WithTags(Tag)
@@ -134,6 +141,24 @@ public static class OAuthEndpoints
         }
     }
 
+    /// <summary>RFC 7009: a client hands back an approval it no longer needs.</summary>
+    private static async Task<IResult> Revoke(HttpRequest httpRequest, OAuthTokenService tokenService, CancellationToken cancellationToken)
+    {
+        if (httpRequest.HasFormContentType is false)
+            return OAuthError("invalid_request");
+
+        try
+        {
+            await tokenService.Revoke(await httpRequest.ReadFormAsync(cancellationToken), cancellationToken);
+
+            return Results.Ok();
+        }
+        catch (BadRequestException exception)
+        {
+            return OAuthError(exception.Data["Reason"]?.ToString() ?? "invalid_request");
+        }
+    }
+
     /// <summary>
     /// RFC 6749 §5.2. <paramref name="description"/> tells the client why, such as a revoked approval, so it can tell its
     /// user what to do instead of guessing.
@@ -154,11 +179,13 @@ public static class OAuthEndpoints
             issuer,
             authorization_endpoint = $"{issuer}/oauth/authorize",
             token_endpoint = $"{issuer}/oauth/token",
+            revocation_endpoint = $"{issuer}/oauth/revoke",
             jwks_uri = $"{issuer}/.well-known/jwks",
             response_types_supported = new[] { "code" },
             grant_types_supported = new[] { "authorization_code", "refresh_token" },
             code_challenge_methods_supported = new[] { "S256" },
             token_endpoint_auth_methods_supported = new[] { "none" },
+            revocation_endpoint_auth_methods_supported = new[] { "none" },
             scopes_supported = OAuthScopes.All,
             // The only way a client with no prior relationship registers: its client_id is the https url of its own
             // metadata document. RFC 7591 is deprecated by MCP and deliberately not implemented.

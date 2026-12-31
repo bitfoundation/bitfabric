@@ -592,6 +592,12 @@ public partial class ProjectMonitoringTests
     {
         public string Create(Hangfire.Common.Job job, Hangfire.States.IState state)
         {
+            if (job.Type == typeof(MonitoringOAuthClient))
+            {
+                emails.HandBacks.Enqueue(job);
+                return $"held-{Guid.NewGuid():N}";
+            }
+
             if (job.Type == typeof(ProjectScanJobRunner))
                 return $"held-{Guid.NewGuid():N}";
 
@@ -620,6 +626,9 @@ public partial class ProjectMonitoringTests
         public IReadOnlyCollection<HeldEmail> All => held;
 
         public void Add(HeldEmail email) => held.Enqueue(email);
+
+        /// <summary>The jobs that hand an approval back to its app, for the test to run.</summary>
+        public System.Collections.Concurrent.ConcurrentQueue<Hangfire.Common.Job> HandBacks { get; } = [];
     }
 
     /// <summary>A new user in a new team, since tests share one database and a project belongs to a team.</summary>
