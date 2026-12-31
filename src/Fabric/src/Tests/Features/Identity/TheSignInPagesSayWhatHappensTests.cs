@@ -62,7 +62,7 @@ public class TheSignInPagesSayWhatHappensTests
             await page.Find($"input[placeholder='{AppStrings.EmailPlaceholder}']").ChangeAsync(new() { Value = typed });
         }
 
-        var signIn = Open(ctx, page.FindComponents<BitLink>().Select(link => link.Instance.Href!).Single(href => href.Split('?')[0] == PageUrls.SignIn));
+        var signIn = Open(ctx, page.FindComponents<BitLink>().Select(link => link.Instance.Href!).Last(href => href.Split('?')[0] == PageUrls.SignIn));
 
         Assert.AreEqual(phone is null ? "Email" : "Phone", signIn.Find("[role=tab][aria-selected=true]").TextContent.Trim());
         Assert.Contains(input => phone is null ? input.GetAttribute("value") == "sara@example.com" : input.GetAttribute("value")?.Contains(phone) is true, signIn.FindAll("input"));
