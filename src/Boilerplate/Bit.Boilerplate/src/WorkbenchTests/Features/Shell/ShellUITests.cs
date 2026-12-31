@@ -349,9 +349,9 @@ public class ShellUITests : ShellPageTest
     [TestMethod]
     public async Task TheShellsMenus_Should_TakeTheProjectsDesignSystemsClasses()
     {
-        var parameters = AppDesignSystems.Current.CreateParameters().ToArray();
+        IBitComponentParams[] parameters = [.. AppDesignSystems.Current.CreateParameters(), .. WorkbenchComponentLooks.Of(AppDesignSystems.Current)];
         var menuCallout = parameters.OfType<BitMenuButtonParams>().SingleOrDefault()?.Classes?.Callout;
-        var dropdownCallout = parameters.OfType<BitDropdownParams<BitDropdownItem<string>, string>>().SingleOrDefault()?.Classes?.Callout;
+        var dropdownCallout = parameters.OfType<BitDropdownParams>().SingleOrDefault()?.Classes?.Callout;
 
         if (menuCallout is null || dropdownCallout is null) Assert.Inconclusive($"{AppDesignSystems.Current.Name} gives a menu's and a dropdown's callout no classes.");
 

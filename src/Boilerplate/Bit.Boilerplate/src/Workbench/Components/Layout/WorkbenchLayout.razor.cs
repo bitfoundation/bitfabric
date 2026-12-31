@@ -11,5 +11,5 @@ public partial class WorkbenchLayout
     private readonly BitDir? currentDir = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? BitDir.Rtl : null;
 
     // The project's design system's defaults alone, not the app's own (a data grid's toolbar, a nav's accent).
-    private readonly IBitComponentParams[] designSystemParameters = [.. AppDesignSystems.Current.CreateParameters()];
+    private readonly IBitComponentParams[] designSystemParameters = [.. AppDesignSystems.Current.CreateParameters(), .. WorkbenchComponentLooks.Of(AppDesignSystems.Current)];
 }

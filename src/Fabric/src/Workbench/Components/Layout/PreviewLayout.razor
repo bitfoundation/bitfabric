@@ -6,7 +6,9 @@
         @* A page that throws shows an error instead, which still tells the shell the view is ready *@
         <PageErrorBoundary>
             <ChildContent>
-                @Body
+                <BitParams Parameters="otherComponentsParameters">
+                    @Body
+                </BitParams>
             </ChildContent>
             <ErrorContent>
                 <LayoutError MarkReady />

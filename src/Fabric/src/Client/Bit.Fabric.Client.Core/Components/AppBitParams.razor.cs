@@ -320,24 +320,7 @@ public partial class AppBitParams
                 ValueFormat = bitBlazorUILocalizer[nameof(AppStrings.DateRangePickerValueFormat)]
             }),
             // A tag's own size leaves its text almost at its border
-            new BitDeferredParams(BitTagParams.ParamName, () => new BitTagParams { Styles = new() { Content = "padding-inline:var(--app-tag-padding,0.5rem)" } }),
-            new BitDeferredParams(BitTimePickerParams.ParamName, () => new BitTimePickerParams
-            {
-                CalloutAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.TimePickerCalloutAriaLabel)],
-                ClearButtonText = bitBlazorUILocalizer[nameof(AppStrings.TimePickerClearButtonText)],
-                ClearButtonTitle = bitBlazorUILocalizer[nameof(AppStrings.TimePickerClearButtonTitle)],
-                CloseButtonTitle = bitBlazorUILocalizer[nameof(AppStrings.TimePickerCloseButtonTitle)],
-                NowButtonText = bitBlazorUILocalizer[nameof(AppStrings.TimePickerNowButtonText)],
-                IncreaseHourTitle = bitBlazorUILocalizer[nameof(AppStrings.TimeIncreaseHourTitle)],
-                DecreaseHourTitle = bitBlazorUILocalizer[nameof(AppStrings.TimeDecreaseHourTitle)],
-                IncreaseMinuteTitle = bitBlazorUILocalizer[nameof(AppStrings.TimeIncreaseMinuteTitle)],
-                DecreaseMinuteTitle = bitBlazorUILocalizer[nameof(AppStrings.TimeDecreaseMinuteTitle)],
-                IncreaseSecondTitle = bitBlazorUILocalizer[nameof(AppStrings.TimeIncreaseSecondTitle)],
-                DecreaseSecondTitle = bitBlazorUILocalizer[nameof(AppStrings.TimeDecreaseSecondTitle)],
-                HourInputAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.TimeHourLabel)],
-                MinuteInputAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.TimeMinuteLabel)],
-                SecondInputAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.TimeSecondLabel)]
-            })
+            new BitDeferredParams(BitTagParams.ParamName, () => new BitTagParams { Styles = new() { Content = "padding-inline:var(--app-tag-padding,0.5rem)" } })
         ];
 
         await base.OnInitAsync();
