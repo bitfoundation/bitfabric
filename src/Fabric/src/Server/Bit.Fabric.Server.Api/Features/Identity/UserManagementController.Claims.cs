@@ -51,7 +51,7 @@ public partial class UserManagementController
     {
         await EnsureUserExists(userId, cancellationToken);
 
-        claimGrantRules.EnsureCallerCanGrant(User, claims);
+        await claimGrantRules.EnsureCallerCanGrant(User, claims, cancellationToken);
 
         ClaimGrantRules.EnsureSingleValuedClaimsAreNotRepeated(claims);
 
@@ -83,7 +83,7 @@ public partial class UserManagementController
     {
         await EnsureUserExists(userId, cancellationToken);
 
-        claimGrantRules.EnsureCallerCanGrant(User, claims);
+        await claimGrantRules.EnsureCallerCanGrant(User, claims, cancellationToken);
 
         ClaimGrantRules.EnsureSingleValuedClaimsAreNotRepeated(claims);
 

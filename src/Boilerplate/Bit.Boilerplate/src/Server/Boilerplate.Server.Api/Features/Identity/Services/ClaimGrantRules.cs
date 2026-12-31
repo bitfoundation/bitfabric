@@ -13,6 +13,14 @@ public partial class ClaimGrantRules
 {
     [AutoInject] private ServerApiSettings settings = default!;
 
+    [AutoInject] private AppDbContext dbContext = default!;
+
+    [AutoInject] private UserClaimsService userClaimsService = default!;
+    //#if (multitenant == true)
+
+    [AutoInject] private IHttpContextAccessor httpContextAccessor = default!;
+    //#endif
+
     /// <summary>
     /// An allow-list rather than a block-list: these claims are copied verbatim into the access token
     /// (AppUserClaimsPrincipalFactory.GenerateClaims), so a caller who could set ClaimType = ClaimTypes.Role,
@@ -42,8 +50,36 @@ public partial class ClaimGrantRules
         };
     }
 
-    public void EnsureCallerCanGrant(ClaimsPrincipal caller, IEnumerable<ClaimDto> claims)
+    /// <summary>
+    /// The caller with the access that is stored for them now. Their token still names what was taken from them a few minutes ago,
+    /// which is long enough to give it back to themselves.
+    /// </summary>
+    private async Task<ClaimsPrincipal> WithStoredAccess(ClaimsPrincipal caller, CancellationToken cancellationToken)
     {
+        var userId = caller.GetUserId();
+
+        // Only the token has what Keycloak gives.
+        if (await dbContext.UserLogins.AnyAsync(login => login.UserId == userId && login.LoginProvider == "Keycloak", cancellationToken))
+            return caller;
+
+        //#if (multitenant == true)
+        httpContextAccessor.HttpContext!.Items[AppClaimTypes.TENANT_ID] = caller.GetTenantId() ?? Guid.Empty;
+        //#endif
+        var claims = await userClaimsService.GetClaims(userId, cancellationToken);
+
+        var impliedFeatures = AppFeatures.GetRoleImpliedFeatures(role => claims.Any(claim => claim.Type is ClaimTypes.Role && claim.Value == role))
+            .Select(feature => new Claim(AppClaimTypes.FEATURES, feature.Value));
+
+        return new(new ClaimsIdentity([.. claims, .. impliedFeatures]));
+    }
+
+    public async Task EnsureCallerCanGrant(ClaimsPrincipal caller, IEnumerable<ClaimDto> claims, CancellationToken cancellationToken)
+    {
+        caller = await WithStoredAccess(caller, cancellationToken);
+
+        if (caller.HasFeature(AppFeatures.Management.Roles_Manage) is false)
+            throw new UnauthorizedException().WithData("Reason", "The caller doesn't manage the access of others any more.");
+
         foreach (var claim in claims)
         {
             if (GrantableClaimTypes.Contains(claim.ClaimType) is false || claim.ClaimValue is null)

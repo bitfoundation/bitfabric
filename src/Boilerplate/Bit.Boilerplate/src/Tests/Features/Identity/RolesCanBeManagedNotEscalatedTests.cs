@@ -137,6 +137,15 @@ public class RolesCanBeManagedNotEscalatedTests
         await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersRoles.ToggleUserRole(new() { UserId = managerId, RoleId = tenantAdminRoleId }, cancellationToken));
         Assert.IsFalse(await IsInRole(server, managerId, tenantAdminRoleId));
         //#endif
+
+        // Taken out of her groups, she can't give anything any more, to herself or to a group, though her token goes on
+        // naming her features for minutes.
+        await roles.ToggleUserRole(new() { UserId = managerId, RoleId = managersRoleId }, cancellationToken);
+        await roles.ToggleUserRole(new() { UserId = managerId, RoleId = leanerRoleId }, cancellationToken);
+
+        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersRoles.ToggleUserRole(new() { UserId = managerId, RoleId = managersRoleId }, cancellationToken));
+        Assert.IsFalse(await IsInRole(server, managerId, managersRoleId));
+        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersRoles.AddClaims(escalationRoleId, [Feature(AppFeatures.Management.Roles_Manage)], cancellationToken));
     }
 
     private static ClaimDto PrivilegedDevices(string value) => new() { ClaimType = AppClaimTypes.MAX_PRIVILEGED_SESSIONS, ClaimValue = value };

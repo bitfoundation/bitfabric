@@ -113,7 +113,7 @@
                 "uma_authorization"
             ],
             "notBefore": 0,
-            "groups": [ "/t-admin" ]
+            "groups": []
         }
     ],
     "groups": [
@@ -121,14 +121,6 @@
             "id": "g-admin-group-id",
             "name": "g-admin",
             "path": "/g-admin",
-            "realmRoles": [],
-            "clientRoles": {},
-            "subGroups": []
-        },
-        {
-            "id": "t-admin-group-id",
-            "name": "t-admin",
-            "path": "/t-admin",
             "realmRoles": [],
             "clientRoles": {},
             "subGroups": []
