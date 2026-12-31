@@ -166,17 +166,24 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
 
         foreach (var environment in wanted.Select(s => s.Environment).OfType<string>().Distinct(StringComparer.Ordinal))
         {
-            if ((await Gh(["api", $"repos/{repository}/environments/{Uri.EscapeDataString(environment)}", "--silent"], cancellationToken)).Succeeded)
+            var read = await Gh(["api", $"repos/{repository}/environments/{Uri.EscapeDataString(environment)}", "--silent"], cancellationToken);
+
+            if (read.Succeeded)
             {
                 if (await ListSecretsAsync(environment, cancellationToken) is not { } secrets)
                     return CliApp.ExitFailed;
 
                 existing[environment] = secrets;
             }
-            else
+            else if (read.Output.Contains("HTTP 404", StringComparison.Ordinal))
             {
                 existing[environment] = [];
                 newEnvironments.Add(environment);
+            }
+            else
+            {
+                cli.Console.Fail($"Couldn't read the {environment} environment: {LastLine(read)}", read.Spec?.Attempt);
+                return CliApp.ExitFailed;
             }
         }
 
@@ -325,17 +332,31 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
         var folder = BackupFolder(environment);
         var current = AppCertificates.Read(folder, AppCertificates.ActiveName);
 
-        if (current is null && cli.IsInteractive && options.Yes is false)
+        if (current is null)
         {
-            var path = cli.Prompter.Text($"bit has no copy of {environment ?? "the repository"}'s {AppCertificate}. Its PEM file, so tokens it signed keep working (empty: everyone signs in again)", "");
-            current = path.Length > 0 && File.Exists(path) ? AppCertificates.Parse(await File.ReadAllTextAsync(path, cancellationToken)) : null;
+            var why = $"bit has no copy of {Scope(environment)}'s {AppCertificate}";
+            var path = cli.IsInteractive && options.Yes is false
+                ? cli.Prompter.Text($"{why}. Its PEM file, so tokens it signed keep working (empty: everyone signs in again)", "").Trim('"')
+                : null;
+            current = File.Exists(path) ? AppCertificates.Parse(await File.ReadAllTextAsync(path, cancellationToken)) : null;
+
+            if (current is null && path is not "")
+            {
+                cli.Console.Step(StepStatus.Failed, $"Didn't replace {Scope(environment)}'s {AppCertificate}");
+                cli.Console.StepHint(path is null
+                    ? $"{why}, and without one everyone would sign in again. Run this on the computer that created it, or at a terminal, where bit asks for its PEM file."
+                    : $"{path} doesn't hold a certificate and its private key.");
+                failed = true;
+                return;
+            }
         }
 
         var next = AppCertificates.CreateProduction();
 
         if (current is not null && used.Contains(RetiredAppCertificate))
         {
-            await SetAsync(environment, RetiredAppCertificate, current.Pem, "the certificate it replaces", cancellationToken);
+            if (await SetAsync(environment, RetiredAppCertificate, current.Pem, "the certificate it replaces", cancellationToken) is false)
+                return;
         }
         else
         {
@@ -344,13 +365,16 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
                 : $"The workflows don't use {RetiredAppCertificate}, so tokens signed by the old app certificate stop working and everyone signs in again");
         }
 
+        // bit's copy stays the one in use until GitHub has the new one: the next rotation retires that copy.
+        if (await SetAsync(environment, AppCertificate, next.Pem, "a new one", cancellationToken) is false)
+            return;
+
         if (AppCertificates.Read(folder, AppCertificates.ActiveName) is not null)
         {
             AppCertificates.Retire(folder, DateTimeOffset.UtcNow);
         }
 
         AppCertificates.Write(folder, AppCertificates.ActiveName, next);
-        await SetAsync(environment, AppCertificate, next.Pem, "a new one", cancellationToken);
     }
 
     private async Task AppleAsync(string? environment, HashSet<string> absent, CancellationToken cancellationToken)
@@ -590,7 +614,7 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
         return answer;
     }
 
-    private async Task SetAsync(string? environment, string name, string value, string? detail, CancellationToken cancellationToken)
+    private async Task<bool> SetAsync(string? environment, string name, string value, string? detail, CancellationToken cancellationToken)
     {
         string[] arguments = environment is null
             ? ["secret", "set", name, "--repo", repository]
@@ -612,6 +636,8 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
         {
             repositorySecrets.Add(name);
         }
+
+        return result.Succeeded;
     }
 
     private void Show(IReadOnlyList<WorkflowSecret> wanted, Func<WorkflowSecret, bool> isSet)

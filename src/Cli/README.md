@@ -218,7 +218,7 @@ bit pipeline --env Production --yes --apns-key AuthKey_2X9R4HXF34.p8 --apple-tea
 
   The key id comes from the `.p8` file's name. The team id comes from `--apple-team-id` or the App Store signing created in the same run, and is asked for otherwise, offering the App ID prefix of the app's entry in `apple-app-site-association.json`. A setting stored as `SERVERWEB__...` counts as set, and is replaced under that name.
 - `--check` changes nothing: it lists the secrets and these settings, and exits with code 3 when a secret is missing or a setting is off. `APP_CERTIFICATE_RETIRED`, `SERVERWEB_SETTINGS` and `SERVERAPI_SETTINGS` are optional, and never asked for; push notifications' and Sign in with Apple's are optional too.
-- `--rotate-certificate` gives each environment a new app certificate and keeps the old one as `APP_CERTIFICATE_RETIRED`, so tokens it signed keep working.
+- `--rotate-certificate` gives each environment a new app certificate and keeps the old one as `APP_CERTIFICATE_RETIRED`, so tokens it signed keep working. It takes the old one from `~/.bitplatform/keys`. On a computer without that copy it asks for its PEM file, and with `--yes` it leaves the certificate as it is and fails.
 
 It needs the GitHub CLI, signed in with admin rights on the repository. For another pipeline, `bit keys` creates the same keys for you to store yourself.
 
