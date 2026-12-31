@@ -238,6 +238,7 @@ custom.aprof
 /src/Client/Bit.Fabric.Client.Maui/Platforms/Android/google-services.json
 
 .env
+*.local.json
 # `aspire publish` and `aspire do` output, which `aspire do prepare-compose` fills with resolved secrets.
 aspire-output/
 .playwright-mcp/

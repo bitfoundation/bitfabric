@@ -12,7 +12,7 @@
         <!-- The Test site's accounts, already kept under this id on the machines that run the suite. -->
         <UserSecretsId>bit-fabric-test-site</UserSecretsId>
         <RunSettingsFilePath>$(MSBuildProjectDirectory)\.runsettings</RunSettingsFilePath>
-        <TestingPlatformCommandLineArguments>--settings $(MSBuildProjectDirectory)/.runsettings --report-trx --report-trx-filename TestResults.trx --results-directory ./TestResults</TestingPlatformCommandLineArguments>
+        <TestingPlatformCommandLineArguments>--settings &quot;$(MSBuildProjectDirectory)/.runsettings&quot; --report-trx --report-trx-filename TestResults.trx --results-directory &quot;$(MSBuildProjectDirectory)/TestResults&quot;</TestingPlatformCommandLineArguments>
         <EnableMSTestRunner>true</EnableMSTestRunner>
     </PropertyGroup>
 

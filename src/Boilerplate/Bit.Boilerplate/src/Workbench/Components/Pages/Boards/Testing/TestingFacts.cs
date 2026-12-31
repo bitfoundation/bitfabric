@@ -594,7 +594,7 @@ public static class TestingFacts
 
     public static readonly GuideExcerpt Csproj = new(CsprojFile, """
         <RunSettingsFilePath>$(MSBuildProjectDirectory)\.runsettings</RunSettingsFilePath>
-        <TestingPlatformCommandLineArguments>--settings ./.runsettings --report-trx --report-trx-filename TestResults.trx --results-directory ./TestResults</TestingPlatformCommandLineArguments>
+        <TestingPlatformCommandLineArguments>--settings &quot;$(MSBuildProjectDirectory)/.runsettings&quot; --report-trx --report-trx-filename TestResults.trx --results-directory &quot;$(MSBuildProjectDirectory)/TestResults&quot;</TestingPlatformCommandLineArguments>
         <EnableMSTestRunner>true</EnableMSTestRunner>
         """, [2]);
 

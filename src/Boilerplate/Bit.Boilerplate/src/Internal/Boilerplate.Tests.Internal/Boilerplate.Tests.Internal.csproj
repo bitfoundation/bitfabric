@@ -10,7 +10,7 @@
         <Nullable>enable</Nullable>
         <UserSecretsId>154C08DF-B089-4D8F-91F3-A95D2A4A27D2</UserSecretsId>
         <RunSettingsFilePath>$(MSBuildProjectDirectory)\.runsettings</RunSettingsFilePath>
-        <TestingPlatformCommandLineArguments>--settings $(MSBuildProjectDirectory)/.runsettings --report-trx --report-trx-filename TestResults.trx --results-directory ./TestResults</TestingPlatformCommandLineArguments>
+        <TestingPlatformCommandLineArguments>--settings &quot;$(MSBuildProjectDirectory)/.runsettings&quot; --report-trx --report-trx-filename TestResults.trx --results-directory &quot;$(MSBuildProjectDirectory)/TestResults&quot;</TestingPlatformCommandLineArguments>
         <EnableMSTestRunner>true</EnableMSTestRunner>
     </PropertyGroup>
 
