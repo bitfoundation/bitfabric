@@ -88,6 +88,7 @@
         <!-- Bundled into workbench.js too (See Scripts/index.ts), so a change to it builds workbench.js again -->
         <TypeScriptFiles Include="..\Client\Bit.Fabric.Client.Core\Scripts\reconnect.ts" />
         <TypeScriptFiles Include="..\Client\Bit.Fabric.Client.Core\Scripts\GoogleSignIn.ts" />
+        <TypeScriptFiles Include="..\Client\Bit.Fabric.Client.Core\Scripts\App.ts" />
     </ItemGroup>
 
     <Target Name="BeforeBuildTasks" BeforeTargets="ResolveProjectStaticWebAssets;ResolveScopedCssInputs" Condition=" '$(DesignTimeBuild)' != 'true' ">
