@@ -208,7 +208,8 @@ public partial class AppComponentBase : OwningComponentBase, IAsyncDisposable
 
 
     /// <summary>
-    /// Executes passed action that catches and handles all exceptions internally, preventing them from triggering the application's error boundary.
+    /// Returns a handler that runs the passed action and handles its exceptions, preventing them from triggering the application's error boundary.
+    /// It runs nothing by itself: give the result to an event, or call it, as in <c>await WrapHandled(Save)();</c>.
     /// </summary>
     public virtual Action WrapHandled(Action action,
         [CallerArgumentExpression("action")] string? argExpression = null,
@@ -229,9 +230,7 @@ public partial class AppComponentBase : OwningComponentBase, IAsyncDisposable
         };
     }
 
-    /// <summary>
-    /// Executes passed action that catches and handles all exceptions internally, preventing them from triggering the application's error boundary.
-    /// </summary>
+    /// <inheritdoc cref="WrapHandled(Action, string, int, string, string)"/>
     public virtual Action<T> WrapHandled<T>(Action<T> func,
         [CallerArgumentExpression("func")] string? argExpression = null,
         [CallerLineNumber] int lineNumber = 0,
@@ -251,9 +250,7 @@ public partial class AppComponentBase : OwningComponentBase, IAsyncDisposable
         };
     }
 
-    /// <summary>
-    /// Executes passed action that catches and handles all exceptions internally, preventing them from triggering the application's error boundary.
-    /// </summary>
+    /// <inheritdoc cref="WrapHandled(Action, string, int, string, string)"/>
     public virtual Func<Task> WrapHandled(Func<Task> func,
         [CallerArgumentExpression("func")] string? argExpression = null,
         [CallerLineNumber] int lineNumber = 0,
@@ -273,9 +270,7 @@ public partial class AppComponentBase : OwningComponentBase, IAsyncDisposable
         };
     }
 
-    /// <summary>
-    /// Executes passed action that catches and handles all exceptions internally, preventing them from triggering the application's error boundary.
-    /// </summary>
+    /// <inheritdoc cref="WrapHandled(Action, string, int, string, string)"/>
     public virtual Func<Task<T>> WrapHandled<T>(Func<Task<T>> func,
         [CallerArgumentExpression("func")] string? argExpression = null,
         [CallerLineNumber] int lineNumber = 0,
@@ -296,9 +291,7 @@ public partial class AppComponentBase : OwningComponentBase, IAsyncDisposable
         };
     }
 
-    /// <summary>
-    /// Executes passed action that catches and handles all exceptions internally, preventing them from triggering the application's error boundary.
-    /// </summary>
+    /// <inheritdoc cref="WrapHandled(Action, string, int, string, string)"/>
     public virtual Func<T, Task> WrapHandled<T>(Func<T, Task> func,
         [CallerArgumentExpression("func")] string? argExpression = null,
         [CallerLineNumber] int lineNumber = 0,

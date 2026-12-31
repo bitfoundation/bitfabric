@@ -18,12 +18,11 @@ public static class RateLimitOptionsExtensions
 
     //#if (signalR == true)
     /// <summary>
-    /// Applied with <c>[EnableRateLimiting(RateLimitOptionsExtensions.SPEECH)]</c> to the two endpoints of the AI chat
-    /// panel that speak and listen: transcribing a recording and synthesising an answer. Only those - a chat message
-    /// and an attached image cost this app's own resources, while these two spend money at a third party on nothing
-    /// more than a button press, so the window is far tighter than <see cref="IDENTITY"/>'s. It partitions per
-    /// signed-in user rather than per ip, since both are authenticated and a shared nat would otherwise throttle a
-    /// whole office as one caller.
+    /// Applied with <c>[EnableRateLimiting(RateLimitOptionsExtensions.SPEECH)]</c> to the endpoints of the AI chat panel
+    /// that speak and listen: transcribing a recording, synthesising an answer and starting a voice call. These spend
+    /// money at a third party on nothing more than a button press, so the window is far tighter than <see cref="IDENTITY"/>'s.
+    /// It partitions per signed-in user, so a shared nat doesn't throttle a whole office as one caller, and per address
+    /// for a visitor, whom the feature switches may let in too.
     /// </summary>
     public const string SPEECH = "speech";
 

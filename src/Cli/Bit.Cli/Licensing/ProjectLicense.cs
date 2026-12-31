@@ -32,7 +32,7 @@ public sealed partial record ProjectLicense
     /// <summary><see cref="TrialPlan"/> or <see cref="FreePlan"/>.</summary>
     public required string Plan { get; init; }
 
-    /// <summary>Empty for a trial; the account's name or email for a free license.</summary>
+    /// <summary>Empty for a trial; the team's name for a free license.</summary>
     public string Holder { get; init; } = "";
 
     public required DateTimeOffset Issued { get; init; }

@@ -12,7 +12,7 @@ public class ChatbotAnswerSigner(IDataProtectionProvider dataProtectionProvider)
     // The Data Protection key ring is shared by every instance and outlives a restart (See Program.Services).
     private readonly IDataProtector protector = dataProtectionProvider.CreateProtector("Bit.Fabric.Chatbot.AnswerSignature");
 
-    /// <summary>Travels to the client on the answer's <c>SharedAppMessages.MESSAGE_PROCESS_SUCCESS</c> marker.</summary>
+    /// <summary>Travels to the client in the answer's metadata (See <c>AiChatProtocol.Signature</c>).</summary>
     public string Sign(string answer) => protector.Protect(Fingerprint(answer));
 
     /// <summary>Whether this app wrote <paramref name="answer"/> word for word.</summary>

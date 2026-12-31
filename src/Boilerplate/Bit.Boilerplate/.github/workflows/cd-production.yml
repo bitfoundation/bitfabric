@@ -1,8 +1,8 @@
 name: Boilerplate Production CD
 
 # Production publishes a version, not a branch: merging into `main` deploys nothing. Once a pull request has raised
-# <Version> in src/Directory.Build.props, push the tag of that version on main's commit (`git tag v1.2.3 && git push
-# origin v1.2.3`) and this deploys it. Run it by hand on an older tag to roll back (`gh workflow run cd-production.yml
+# <Version> in src/Directory.Build.props and added the openapi/<version>.json `bit api release` writes, push the tag of
+# that version on main's commit (`git tag v1.2.3 && git push origin v1.2.3`) and this deploys it. Run it by hand on an older tag to roll back (`gh workflow run cd-production.yml
 # --ref v1.2.2`). When one part of a release failed, run that part alone, on `main`, whose workflows build the tag's code,
 # so a fix to a workflow needs no new tag (`gh workflow run cd-production.yml --ref main -f version=v1.2.3 -f
 # parts=<part>`).

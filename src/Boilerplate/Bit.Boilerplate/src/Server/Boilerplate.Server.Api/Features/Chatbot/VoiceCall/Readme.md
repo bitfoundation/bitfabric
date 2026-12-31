@@ -58,7 +58,7 @@ Finished bubbles are saved to the chat history **unsigned**. So a spoken answer 
 
 The user says *"switch to dark mode"*.
 
-1. OpenAI sends `response.done` on the sideband, with a `function_call { call_id, name, arguments }` in its output. The client receives the same event and ignores it. The runner acts on only two event types: `response.done` and `error`.
+1. OpenAI sends `response.done` on the sideband, with a `function_call { call_id, name, arguments }` in its output. The client receives the same event and ignores it. The runner acts on three event types: `response.done`, the completed transcription of the user's words, whose use it counts, and `error`.
 2. `InvokeTool` looks up the name in the server's own list. **A name that isn't there is not run**; the model gets the output `There is no tool named 'X'.` This matters because the client shares the call and could use `session.update` to declare tools of its own.
 3. The tool runs as the caller. The original request is over, so the runner gives the scope a synthetic `HttpContext` with the caller's cloned user, the request's scheme and host, and `X-Origin` only when that origin is trusted.
 4. Tools that act on the running app (`NavigateToPage`, `SetApplicationTheme`, `SetApplicationCulture`, `CheckLastError`, `ClearAppFiles`, `ShowSignInModal`, and the ones showing cards or suggestions) use SignalR to reach the tab. Before each round of calls, the runner reads the session's current connection id, so a tab that reconnected, even to another instance, still gets them. `ClearAppFiles` waits there for the user to tap its approval card, and the call's events wait with it, for at most the call's remaining time. Tools that stay on the server skip this step.

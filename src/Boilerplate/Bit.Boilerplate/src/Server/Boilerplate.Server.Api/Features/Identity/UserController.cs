@@ -690,7 +690,7 @@ public partial class UserController : AppControllerBase, IUserController
     /// Leaving a membership that is ALREADY pending deletes it instead, which is how an invitation gets declined. There
     /// is no other way to get rid of one: setting AcceptedOn to null again changes nothing while still reporting success,
     /// and the tenant admin cannot remove it either, because UserManagementController.EnsureUserIsInCurrentTenant only
-    /// reaches accepted memberships. Without this, anyone holding Tenant_Manage could pin a tenant card carrying text of
+    /// reaches accepted memberships. Without this, anyone holding Tenant_Invite could pin a tenant card carrying text of
     /// their choosing into an arbitrary user's tenant list, permanently.
     /// </para>
     /// </summary>

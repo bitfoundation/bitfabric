@@ -9,7 +9,7 @@ namespace Boilerplate.Server.Api.Features.Identity.OAuth.Models;
 /// </summary>
 public partial class OAuthGrant
 {
-    /// <summary>Also the primary key: a grant neither outlives its session nor is looked up by anything else.</summary>
+    /// <summary>Also the primary key: a grant doesn't outlive its session.</summary>
     public Guid UserSessionId { get; set; }
 
     public UserSession? UserSession { get; set; }

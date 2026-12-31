@@ -11,7 +11,7 @@ public partial class WindowsExternalNavigationService : IExternalNavigationServi
     {
         // A private-use scheme (vscode://) or a loopback listener belongs to an OAuth client waiting for its callback,
         // and following it in the WebView would replace this app with that program's page. The shell resolves both;
-        // external sign-in keeps to the WebView, because its callback comes back here.
+        // any other address goes through the WebView, which hands it to the browser (See WindowsBlazorWebView.OnNavigationStarting).
         if (Uri.TryCreate(url, UriKind.Absolute, out var uri) && (uri.Scheme is not ("http" or "https") || uri.IsLoopback))
         {
             Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });

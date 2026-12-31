@@ -55,7 +55,7 @@ An assistant on every page of the app, behind a floating button, that answers qu
 
 ## Decisions
 
-- **The server keeps nothing of a conversation between answers.** The panel sends it with every question and keeps it on the device, and the model's provider stores nothing either. Storing it on the server instead means new bodies for `RestoreHistory`, `SaveHistory` and `ForgetHistory` only.
+- **The server keeps nothing of a conversation between answers.** The panel sends it with every question and keeps it on the device, and the chat asks the model's provider not to store its answers (`StoredOutputEnabled = false`, sent only with `ChatUseResponsesApi`). What a provider keeps beyond that, and of dictation, read aloud and calls, is up to its own terms. Storing it on the server instead means new bodies for `RestoreHistory`, `SaveHistory` and `ForgetHistory` only.
 - **The button is drawn in SVG and CSS alone**, so it costs no library, shows before the app starts and takes the project's own accent color. It keeps that color in a call too.
 - **The assistant knows whose it is**: the prompt and a call's name the app through `{{AppName}}`, so it takes a question about what the app offers as its own rather than turning it down.
 <!--#if (multitenant == true)-->

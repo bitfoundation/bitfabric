@@ -361,7 +361,7 @@ public static class IdentityFacts
         new("The signed-in user's tenant claim", "Signed-in requests; the server issued it, so it's trusted", null),
         new("A tenant whose `Domain` is the whole host", "Anonymous requests on a tenant's own domain", null),
         new("A tenant whose `Name` is the host's first label", "Anonymous requests on a sub-domain (a host of three labels or more), like public product pages", "acme"),
-        new("The default tenant, `store`", "Nothing else matched", null)
+        new("The default tenant, `willow`", "Nothing else matched", null)
     ];
     //#endif
 

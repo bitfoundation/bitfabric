@@ -12,9 +12,9 @@ namespace Boilerplate.Client.Core.Infrastructure.Services;
 /// has to exist in C# before the app starts.
 /// </para>
 /// <para>
-/// Customize freely - return your own <c>#RRGGBB</c> literals once a rebrand re-values the page background. What
-/// <see cref="Background"/> returns has to stay equal to the <c>--bit-clr-bg-pri</c> the WebView then paints
-/// with, or the native chrome and the page meet at a visible seam on launch and on every theme switch.
+/// To change the page background, change the <c>ThemePresets</c> of the app's design system (See <see cref="AppDesignSystems.Current"/>)
+/// and the <c>--bit-clr-bg-pri</c> its styles paint: the native chrome and the web page's head read the first. If the two
+/// differ, the chrome and the page meet at a visible seam on launch and on every theme switch.
 /// </para>
 /// </remarks>
 public static class AppThemePresets

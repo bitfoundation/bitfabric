@@ -16,7 +16,7 @@ public partial class TenantProvider
         // Background jobs have no HttpContext, so there's no tenant to resolve: fail loudly instead of silently
         // reading no team's rows. Such jobs have to use IgnoreQueryFilters and scope the query by tenant themselves.
         if (httpContext is null)
-            throw new InvalidOperationException("TenantProvider doesn't function inside background jobs, use IgnoreQueryFilters to prevent it from being called.");
+            throw new InvalidOperationException("There is no current tenant outside a request, such as in a background job. For a query, use IgnoreQueryFilters and filter by TenantId yourself; for a new row, set its TenantId before adding it.");
 
         var user = httpContext.User;
 
