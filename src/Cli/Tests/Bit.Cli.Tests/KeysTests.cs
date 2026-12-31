@@ -10,6 +10,7 @@ using Bit.Cli.Commands;
 using Bit.Cli.Infrastructure;
 using Bit.Cli.Keys;
 using Bit.Cli.Tests.Infrastructure;
+using Spectre.Console.Testing;
 
 namespace Bit.Cli.Tests;
 
@@ -58,9 +59,33 @@ public class KeysTests
     }
 
     [TestMethod]
+    public async Task ALoneHalfOfACertificate_Should_NotBeReplaced()
+    {
+        using var host = new TestHost();
+        var key = Path.Combine(host.WorkingDirectory, "AppCertificate.key");
+        File.WriteAllText(key, "the only copy");
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("keys", "certificate", "-o", host.WorkingDirectory));
+
+        Assert.AreEqual("the only copy", File.ReadAllText(key));
+    }
+
+    [TestMethod]
+    public async Task AProductionCertificate_Should_NotJoinADevelopmentOne()
+    {
+        using var host = new TestHost();
+        AppCertificates.Write(host.WorkingDirectory, AppCertificates.ActiveName, AppCertificates.CreateDevelopment());
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("keys", "certificate", "--production", "--rotate", "-o", host.WorkingDirectory));
+
+        Assert.IsEmpty(Directory.GetFiles(host.WorkingDirectory, "AppCertificate.*.crt"));
+    }
+
+    [TestMethod]
     public async Task AProductionCertificate_Should_StayOutOfTheRepository()
     {
         using var host = new TestHost();
+        host.Out.Width(80);
         host.Runner.Executables["git"] = "git";
         host.Runner.On("git", "rev-parse --show-toplevel", 0, host.WorkingDirectory);
         host.Runner.On("git", "check-ignore", 1);
@@ -84,7 +109,7 @@ public class KeysTests
             Assert.AreEqual(UnixFileMode.UserRead | UnixFileMode.UserWrite, File.GetUnixFileMode(Path.Combine(outside, "AppCertificate.pfx")));
         }
 
-        var password = System.Text.RegularExpressions.Regex.Match(host.Output, @"password (?<value>[A-Za-z0-9]{32})").Groups["value"].Value;
+        var password = System.Text.RegularExpressions.Regex.Match(host.Output, @"password: (?<value>[A-Za-z0-9]{32})").Groups["value"].Value;
         using var pfx = X509CertificateLoader.LoadPkcs12FromFile(Path.Combine(outside, "AppCertificate.pfx"), password);
         Assert.IsTrue(pfx.HasPrivateKey);
     }
@@ -120,6 +145,31 @@ public class KeysTests
         Assert.IsTrue(certificate.NotAfter > DateTime.UtcNow.AddYears(25));
         Assert.AreEqual(AndroidKeystore.Fingerprint(certificate), keystore.Sha256Fingerprint);
         StringAssert.Matches(keystore.Sha256Fingerprint, new System.Text.RegularExpressions.Regex("^([0-9A-F]{2}:){31}[0-9A-F]{2}$"));
+    }
+
+    [TestMethod]
+    public void AnAssetLinksFileThatIsNoList_Should_StayAsItIs()
+    {
+        using var host = new TestHost();
+        var file = Path.Combine(host.Root, "assetlinks.json");
+        File.WriteAllText(file, """{"mine":true}""");
+
+        var (changed, unreadable) = WellKnownFiles.Change([file], f => WellKnownFiles.AddAndroidFingerprint(f, "com.contoso.shop", "AA:BB"));
+
+        Assert.IsEmpty(changed);
+        CollectionAssert.AreEqual(new[] { file }, unreadable.ToArray());
+        Assert.AreEqual("""{"mine":true}""", File.ReadAllText(file));
+    }
+
+    [TestMethod]
+    public async Task KeysVapid_Should_PrintEachKeyOnOneLine()
+    {
+        using var host = new TestHost();
+        host.Out.Width(80);
+
+        Assert.AreEqual(0, await host.RunAsync("keys", "vapid"));
+
+        StringAssert.Matches(host.Output, new System.Text.RegularExpressions.Regex("Public key +[A-Za-z0-9_-]{87}"));
     }
 
     [TestMethod]

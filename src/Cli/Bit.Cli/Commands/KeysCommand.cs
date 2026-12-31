@@ -2,6 +2,7 @@
 using System.Text.RegularExpressions;
 using Bit.Cli.Infrastructure;
 using Bit.Cli.Keys;
+using Bit.Cli.Pipelines;
 using Bit.Cli.Projects;
 using Bit.Cli.Templates;
 using Spectre.Console;
@@ -37,8 +38,8 @@ public static partial class KeysCommand
             var cli = services();
             var keys = VapidKeys.Create();
 
-            cli.Console.Out.MarkupLine($"  [grey]Public key[/]   {keys.PublicKey}");
-            cli.Console.Out.MarkupLine($"  [grey]Private key[/]  {keys.PrivateKey}");
+            cli.Console.UnwrappedLine($"  Public key   {keys.PublicKey}");
+            cli.Console.UnwrappedLine($"  Private key  {keys.PrivateKey}");
             cli.Console.Out.MarkupLine("[grey]The public key goes in AdsPushVapid:PublicKey of Client.Web, the private key in AdsPushVapid:PrivateKey of the server. Keep the private key out of the repository.[/]");
             return CliApp.ExitOk;
         });
@@ -89,6 +90,12 @@ public static partial class KeysCommand
             var existing = AppCertificates.Read(folder, AppCertificates.ActiveName);
             var rotate = parseResult.GetValue(rotateOption);
 
+            if (existing is null && new[] { "crt", "key" }.Select(end => Path.Combine(folder, $"{AppCertificates.ActiveName}.{end}")).FirstOrDefault(File.Exists) is { } half)
+                return cli.UsageError("certificate-half", $"{half} is there without the other half of its pair. Move it away first: it may be the only copy.");
+
+            if (existing is not null && production && AppCertificates.Subject(existing).Contains("OU=Development", StringComparison.Ordinal))
+                return cli.UsageError("certificate-development", $"{folder} has the development certificate, which a deployed server refuses, a retired one too. Pick another folder with -o.");
+
             if (existing is not null && rotate is false)
                 return cli.UsageError("certificate-exists", $"{Path.Combine(folder, AppCertificates.ActiveName)}.crt already exists. --rotate keeps it as a retired certificate and creates a new one.");
 
@@ -118,7 +125,8 @@ public static partial class KeysCommand
                 var password = KeyFolder.NewPassword();
                 var pfx = Path.Combine(folder, $"{AppCertificates.ActiveName}.pfx");
                 KeyFolder.WriteSecret(pfx, AppCertificates.ExportPfx(pair, password));
-                cli.Console.Step(StepStatus.Succeeded, $"Created {AppCertificates.ActiveName}.pfx", $"password {password}");
+                cli.Console.Step(StepStatus.Succeeded, $"Created {AppCertificates.ActiveName}.pfx");
+                cli.Console.UnwrappedLine($"    Its password: {password}");
             }
 
             if (forDeployment)
@@ -156,21 +164,30 @@ public static partial class KeysCommand
             var alias = parseResult.GetValue(aliasOption) ?? project?.Name ?? "release";
             var path = parseResult.GetValue(outputOption) is { } output
                 ? Path.GetFullPath(output, cli.Environment.CurrentDirectory)
-                : Path.Combine(KeyFolder.For(cli.Environment, project?.Name ?? alias), $"{alias}.keystore");
+                : KeyFolder.Keystore(cli.Environment, project?.Name ?? alias, alias);
 
             if (File.Exists(path))
-                return cli.UsageError("keystore-exists", $"{path} already exists. Google Play only takes updates signed with the key you started with, so bit doesn't replace it.");
+                return cli.UsageError("keystore-exists", $"{path} already exists. {AndroidKeystore.ForGooglePlay}");
 
             if (await KeyFolder.TrackedRepositoryAsync(cli.Runner, path, cancellationToken) is { } repository)
                 return cli.UsageError("key-in-repository", $"The keystore would be in the git repository {repository}, where a commit takes it along. Pick a file outside it with -o.");
 
             var keystore = AndroidKeystore.Create(alias);
-            KeyFolder.WriteSecret(path, keystore.Content);
+            var isKept = parseResult.GetValue(outputOption) is null;
+
+            if (isKept)
+            {
+                KeyFolder.WriteSecret(path, keystore.Content, keystore.Password);
+            }
+            else
+            {
+                KeyFolder.WriteSecret(path, keystore.Content);
+            }
 
             cli.Console.Step(StepStatus.Succeeded, "Created the Android signing key", path);
             cli.Console.Out.MarkupLine($"  [grey]Alias[/]     {Markup.Escape(keystore.Alias)}");
-            cli.Console.Out.MarkupLine($"  [grey]Password[/]  {Markup.Escape(keystore.Password)}  [grey](the keystore's and the key's)[/]");
-            cli.Console.Out.MarkupLine($"  [grey]SHA-256[/]   {keystore.Sha256Fingerprint}");
+            cli.Console.Out.MarkupLine($"  [grey]Password[/]  {Markup.Escape(isKept ? $"in {Path.GetFileName(KeyFolder.PasswordFile(path))} next to it" : keystore.Password)}  [grey](the keystore's and the key's)[/]");
+            cli.Console.UnwrappedLine($"  SHA-256   {keystore.Sha256Fingerprint}");
 
             if (project is not null)
             {
@@ -206,7 +223,10 @@ public static partial class KeysCommand
                 }
             }
 
-            cli.Console.Out.MarkupLine("[grey]Save the file and its password somewhere safe, like a password manager: Google Play only takes updates signed with this key.[/]");
+            cli.Console.Out.MarkupLine($"[grey]Save the file and its password somewhere safe, like a password manager. {AndroidKeystore.ForGooglePlay}[/]");
+            cli.Console.Dim(isKept
+                ? "bit pipeline stores them as the secrets of the project's CD."
+                : $"The project's CD reads them from the secrets {PipelineSetup.AndroidKeystoreFile}, the file in base64, and {PipelineSetup.AndroidKeystorePassword} and {PipelineSetup.AndroidSigningPassword}, both the password.");
             return CliApp.ExitOk;
         });
 
@@ -392,18 +412,7 @@ public static partial class KeysCommand
             return CliApp.ExitFailed;
         }
 
-        var options = new FileStreamOptions { Mode = FileMode.CreateNew, Access = FileAccess.Write };
-
-        if (OperatingSystem.IsLinux() || OperatingSystem.IsMacOS())
-        {
-            options.UnixCreateMode = UnixFileMode.UserRead | UnixFileMode.UserWrite;
-        }
-
-        using (var stream = new FileStream(certificatePath, options))
-        {
-            stream.Write(result.Pkcs12);
-        }
-
+        KeyFolder.WriteSecret(certificatePath, result.Pkcs12);
         await File.WriteAllBytesAsync(profilePath, result.Profile, CancellationToken.None);
 
         var console = cli.Console;
@@ -437,7 +446,7 @@ public static partial class KeysCommand
         console.Out.MarkupLine($"  [grey]Profile[/]      {Markup.Escape(profilePath)}");
         console.Out.MarkupLine($"  [grey]Team id[/]      {Markup.Escape(result.TeamId ?? "unknown")}");
         console.Out.WriteLine();
-        console.Dim("The iOS job of the project's CD reads them from these secrets and variables of its GitHub environment:");
+        console.Dim("The iOS job of the project's CD reads them from these secrets and variables of its GitHub environment. bit pipeline makes the signing and stores all of them by itself, once that job is on:");
 
         var grid = new Grid().AddColumn(new GridColumn().NoWrap().PadLeft(2).PadRight(2)).AddColumn();
 

@@ -21,7 +21,10 @@ public sealed partial class PipelineSetup
 
     private const string ServerApiPrefix = "SERVERAPI__";
 
-    /// <summary>The secret that tells whether each one is set, and the option that gives it, in the order bit asks for them.</summary>
+    /// <summary>
+    /// The secret that tells whether each one is set, which is stored after its others, and the option that gives it, in the
+    /// order bit asks for them.
+    /// </summary>
     private static readonly Dictionary<string, Func<PipelineOptions, string?>> pushAndSignIn = new(StringComparer.Ordinal)
     {
         [FirebaseSettings] = o => o.FirebaseServiceAccount,
@@ -31,7 +34,7 @@ public sealed partial class PipelineSetup
     };
 
     /// <summary>A Firebase service account key's fields, and the AdsPushFirebase settings they go to.</summary>
-    private static readonly (string Field, string Setting)[] firebaseFields = [("project_id", "PROJECTID"), ("private_key_id", "PRIVATEKEYID"), ("private_key", "PRIVATEKEY"), ("client_email", "CLIENTEMAIL"), ("client_id", "CLIENTID"), ("client_x509_cert_url", "CLIENTX509CERTURL")];
+    private static readonly (string Field, string Setting)[] firebaseFields = [("project_id", "PROJECTID"), ("private_key_id", "PRIVATEKEYID"), ("client_email", "CLIENTEMAIL"), ("client_id", "CLIENTID"), ("client_x509_cert_url", "CLIENTX509CERTURL"), ("private_key", "PRIVATEKEY")];
 
     private string? appleTeamId;
 
@@ -127,16 +130,23 @@ public sealed partial class PipelineSetup
             return;
         }
 
-        foreach (var (setting, value) in fields)
+        // The deployment refuses a line break, so the private key keeps the \n of its JSON, which the server reads.
+        await SetAllAsync(environment, cancellationToken, [.. firebaseFields.Select(f => ($"{server}__ADSPUSHFIREBASE__{f.Setting}", fields[f.Setting].ReplaceLineEndings("\\n"), $"from {Path.GetFileName(path)}"))]);
+    }
+
+    /// <summary>Stores them in their order, and none after one that couldn't be stored: the last tells whether they are all set.</summary>
+    private async Task SetAllAsync(string? environment, CancellationToken cancellationToken, params (string Name, string Value, string? Detail)[] secrets)
+    {
+        foreach (var (name, value, detail) in secrets)
         {
-            // The deployment refuses a line break, so the private key keeps the \n of its JSON, which the server reads.
-            await SetAsync(environment, $"{server}__ADSPUSHFIREBASE__{setting}", setting is "PRIVATEKEY" ? value.ReplaceLineEndings("\\n") : value, $"from {Path.GetFileName(path)}", cancellationToken);
+            if (await SetAsync(environment, name, value, detail, cancellationToken) is false)
+                return;
         }
     }
 
     private async Task GoogleServicesAsync(string? environment, CancellationToken cancellationToken)
     {
-        if (FileFor(options.GoogleServicesJson, environment, GoogleServicesJson, "Android push: the Android app's google-services.json, from the Firebase project's settings") is not { } path)
+        if (FileFor(options.GoogleServicesJson, environment, GoogleServicesJson, $"Android push: the google-services.json of the Android app{(CanAsk && await AppIdAsync(environment, cancellationToken) is { } id ? $" {id}" : "")}, from the Firebase project's settings") is not { } path)
             return;
 
         var text = await File.ReadAllTextAsync(path, cancellationToken);
@@ -176,9 +186,10 @@ public sealed partial class PipelineSetup
         if (FileFor(options.ApnsKey, environment, what, "iOS push: the APNs key's AuthKey_<key id>.p8") is not { } path || await AppleKeyAsync(path, environment, what, cancellationToken) is not { } key)
             return;
 
-        await SetAsync(environment, $"{server}__ADSPUSHAPNS__P8PRIVATEKEY", key.Body, $"from {Path.GetFileName(path)}", cancellationToken);
-        await SetAsync(environment, $"{server}__ADSPUSHAPNS__P8PRIVATEKEYID", key.KeyId, null, cancellationToken);
-        await SetAsync(environment, $"{server}__ADSPUSHAPNS__TEAMID", key.TeamId, null, cancellationToken);
+        await SetAllAsync(environment, cancellationToken,
+            ($"{server}__ADSPUSHAPNS__P8PRIVATEKEYID", key.KeyId, null),
+            ($"{server}__ADSPUSHAPNS__TEAMID", key.TeamId, null),
+            ($"{server}__ADSPUSHAPNS__P8PRIVATEKEY", key.Body, $"from {Path.GetFileName(path)}"));
 
         if (await VariableAsync(environment, "APP_ID", cancellationToken) is null)
         {
@@ -204,16 +215,17 @@ public sealed partial class PipelineSetup
         if (await AppleKeyAsync(path, environment, what, cancellationToken) is not { } key)
             return;
 
-        await SetAsync(environment, $"{server}__AUTHENTICATION__APPLE__CLIENTID", servicesId, null, cancellationToken);
-        await SetAsync(environment, $"{server}__AUTHENTICATION__APPLE__KEYID", key.KeyId, null, cancellationToken);
-        await SetAsync(environment, $"{server}__AUTHENTICATION__APPLE__TEAMID", key.TeamId, null, cancellationToken);
-        await SetAsync(environment, $"{server}__AUTHENTICATION__APPLE__PRIVATEKEY", key.Body, $"from {Path.GetFileName(path)}", cancellationToken);
+        await SetAllAsync(environment, cancellationToken,
+            ($"{server}__AUTHENTICATION__APPLE__CLIENTID", servicesId, null),
+            ($"{server}__AUTHENTICATION__APPLE__KEYID", key.KeyId, null),
+            ($"{server}__AUTHENTICATION__APPLE__TEAMID", key.TeamId, null),
+            ($"{server}__AUTHENTICATION__APPLE__PRIVATEKEY", key.Body, $"from {Path.GetFileName(path)}"));
 
         var address = await VariableAsync(environment, "SERVER_API_ADDRESS", cancellationToken) ?? await VariableAsync(environment, "SERVER_ADDRESS", cancellationToken);
 
         cli.Console.Out.MarkupLine(SignInWithAppleSite.For(address) is { } site
-            ? $"    [grey]At {AppleSigning.IdentifiersPage}, give the Services ID {Markup.Escape(servicesId)} the domain[/] {Markup.Escape(site.Domain)} [grey]and the return URL[/] {Markup.Escape(site.ReturnUrl)}[grey].[/]"
-            : $"    [grey]Set the SERVER_ADDRESS variable of {Markup.Escape(Scope(environment))}, and give the Services ID {Markup.Escape(servicesId)} its host as a domain and that address with {SignInWithAppleSite.CallbackPath} as a return URL, at {AppleSigning.IdentifiersPage}.[/]");
+            ? $"    [grey]At {AppleSigning.IdentifiersPage}, turn on Sign in with Apple for the Services ID {Markup.Escape(servicesId)}, with the app as its primary App ID, the domain[/] {Markup.Escape(site.Domain)} [grey]and the return URL[/] {Markup.Escape(site.ReturnUrl)}[grey].[/]"
+            : $"    [grey]Set the SERVER_ADDRESS variable of {Markup.Escape(Scope(environment))} to its full https:// address. At {AppleSigning.IdentifiersPage}, turn on Sign in with Apple for the Services ID {Markup.Escape(servicesId)}, with the app as its primary App ID, that address's host as a domain and the address with {SignInWithAppleSite.CallbackPath} as a return URL.[/]");
     }
 
     /// <summary>The key's body on one line, its id from the file's name and the team's id, or null when one of them is missing.</summary>
@@ -228,7 +240,7 @@ public sealed partial class PipelineSetup
         }
 
         var keyId = KeyIdRegex().Match(Path.GetFileName(path)) is { Success: true } match ? match.Groups["id"].Value
-            : CanAsk ? cli.Prompter.Text("Its key id", "").Trim()
+            : CanAsk ? cli.Prompter.Text("Its key id", "", AppleP8Key.IdError).Trim()
             : "";
 
         if (keyId.Length == 0)
@@ -261,7 +273,7 @@ public sealed partial class PipelineSetup
                 ? WellKnownFiles.Files(project, WellKnownFiles.AppleAppSiteAssociation).Select(file => WellKnownFiles.AppIdPrefixOf(file, appId)).FirstOrDefault(prefix => prefix is not null)
                 : null;
 
-            if (cli.Prompter.Text($"Your Apple team id, under Membership details at {AppleSigning.AccountPage}", offered ?? "").Trim() is { Length: > 0 } answer)
+            if (cli.Prompter.Text($"Your Apple team id, under Membership details at {AppleSigning.AccountPage}", offered ?? "", AppleP8Key.IdError).Trim() is { Length: > 0 } answer)
             {
                 appleTeamId = answer;
             }
