@@ -27,6 +27,7 @@ public partial class MainLayout : IAsyncDisposable
     [AutoInject] private IUserController userController = default!;
     //#if (multitenant == true)
     [AutoInject] private ITenantController tenantController = default!;
+    [AutoInject] private NavigationManager navigationManager = default!;
     [AutoInject] private IStringLocalizer<AppStrings> localizer = default!;
     //#endif
     [AutoInject] private BitExtraServices bitExtraServices = default!;
@@ -395,6 +396,10 @@ public partial class MainLayout : IAsyncDisposable
             {
                 PrerenderedTenantProfile = JsonSerializer.Serialize(TenantProfile, jsonSerializerOptions.GetTypeInfo<TenantProfileDto>());
             }
+        }
+        catch (ResourceNotFoundException)
+        {
+            navigationManager.NotFound(); // The sub domain of no tenant, such as a closed or a mistyped one's (See TenantProvider).
         }
         catch (Exception exp) when (cancellationToken.IsCancellationRequested is false)
         {
