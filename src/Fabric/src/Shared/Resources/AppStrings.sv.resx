@@ -335,6 +335,9 @@
   <data name="PhoneNumberHasNoTelegram" xml:space="preserve">
     <value>Det här numret har inte Telegram.</value>
   </data>
+  <data name="PhoneCodesNotSetUp" xml:space="preserve">
+    <value>Den här appen kan inte skicka sms ännu, så den kan inte skicka en kod till ett telefonnummer.</value>
+  </data>
   <data name="DeleteAccount" xml:space="preserve">
     <value>Ta bort konto</value>
   </data>

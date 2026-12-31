@@ -327,6 +327,9 @@
   <data name="PhoneNumberHasNoTelegram" xml:space="preserve">
     <value>Dit nummer heeft geen Telegram.</value>
   </data>
+  <data name="PhoneCodesNotSetUp" xml:space="preserve">
+    <value>Deze app kan nog geen sms-berichten versturen en kan dus geen code naar een telefoonnummer sturen.</value>
+  </data>
   <data name="Edit" xml:space="preserve">
     <value>Bewerken</value>
   </data>

@@ -327,6 +327,9 @@
   <data name="PhoneNumberHasNoTelegram" xml:space="preserve">
     <value>此号码没有 Telegram。</value>
   </data>
+  <data name="PhoneCodesNotSetUp" xml:space="preserve">
+    <value>此应用暂时无法发送短信，因此无法向电话号码发送验证码。</value>
+  </data>
   <data name="Edit" xml:space="preserve">
     <value>编辑</value>
   </data>

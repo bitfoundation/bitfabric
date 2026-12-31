@@ -327,6 +327,9 @@
   <data name="PhoneNumberHasNoTelegram" xml:space="preserve">
     <value>لا يوجد حساب تيليجرام لهذا الرقم.</value>
   </data>
+  <data name="PhoneCodesNotSetUp" xml:space="preserve">
+    <value>لا يستطيع هذا التطبيق إرسال رسائل نصية بعد، لذا لا يمكنه إرسال رمز إلى رقم هاتف.</value>
+  </data>
   <data name="Edit" xml:space="preserve">
     <value>تحرير</value>
   </data>

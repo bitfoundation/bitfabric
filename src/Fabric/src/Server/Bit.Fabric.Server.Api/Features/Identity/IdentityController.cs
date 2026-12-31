@@ -34,6 +34,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     public async Task SignUp(SignUpRequestDto request, CancellationToken cancellationToken)
     {
         request.PhoneNumber = phoneService.NormalizePhoneNumber(request.PhoneNumber);
+        phoneService.EnsureCanSendCode(request.PhoneNumber);
 
         // Before the lookup, so a closed sign-up answers every address alike and tells no one which have an account.
         EnsureSignUpIsOpen();
@@ -223,6 +224,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     private async Task<User> CreateAtSignIn(IdentityRequestDto request, string? password = null)
     {
         EnsureSignUpIsOpen();
+        phoneService.EnsureCanSendCode(request.PhoneNumber);
 
         var user = await userManager.CreateUser(request, password);
         GrowthMetrics.AccountCreated(GrowthMetrics.ViaSignIn);
@@ -607,6 +609,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     public async Task SendOtp(IdentityRequestDto request, string? returnUrl = null, CancellationToken cancellationToken = default)
     {
         request.PhoneNumber = phoneService.NormalizePhoneNumber(request.PhoneNumber);
+        phoneService.EnsureCanSendCode(request.PhoneNumber);
         var user = await userManager.FindUser(request) ?? await CreateAtSignIn(request);
 
         if (await userConfirmation.IsConfirmedAsync(userManager, user) is false)

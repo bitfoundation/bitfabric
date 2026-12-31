@@ -341,6 +341,7 @@ public partial class UserController : AppControllerBase, IUserController
     public async Task SendChangePhoneNumberToken(SendPhoneTokenRequestDto request, CancellationToken cancellationToken)
     {
         request.PhoneNumber = phoneService.NormalizePhoneNumber(request.PhoneNumber);
+        phoneService.EnsureCanSendCode(request.PhoneNumber);
         var user = await userManager.FindByIdAsync(User.GetUserId().ToString());
 
         await EnsureIdentifierIsAvailable(new() { PhoneNumber = request.PhoneNumber }, user!.Id, cancellationToken);
