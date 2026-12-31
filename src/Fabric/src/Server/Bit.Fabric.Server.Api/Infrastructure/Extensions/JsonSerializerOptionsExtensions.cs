@@ -1,5 +1,3 @@
-using FluentEmail.Core;
-
 namespace System.Text.Json;
 
 public static class JsonSerializerOptionsExtensions
@@ -20,9 +18,9 @@ public static class JsonSerializerOptionsExtensions
                 options.Converters.Add(converter);
             }
 
-            options.TypeInfoResolverChain.AddRange([AppJsonContext.Default,
-                IdentityJsonContext.Default,
-                ServerJsonContext.Default]);
+            options.TypeInfoResolverChain.Add(AppJsonContext.Default);
+            options.TypeInfoResolverChain.Add(IdentityJsonContext.Default);
+            options.TypeInfoResolverChain.Add(ServerJsonContext.Default);
         }
     }
 }

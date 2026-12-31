@@ -54,10 +54,10 @@ public partial class EditableSettingDto
 
 public enum AppSettingKind
 {
-    Boolean,
-    Integer,
-    Number,
-    Text,
-    Duration,
-    Choice
+    Boolean = 0,
+    Integer = 1,
+    Number = 2,
+    Text = 3,
+    Duration = 4,
+    Choice = 5
 }

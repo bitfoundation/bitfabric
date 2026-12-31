@@ -7,24 +7,24 @@ namespace Bit.Fabric.Shared.Features.Monitoring.Dtos;
 public enum ProjectHealth
 {
     /// <summary>Nothing read yet, or the connection is lost.</summary>
-    NoData,
-    Operational,
+    NoData = 0,
+    Operational = 1,
     /// <summary>A part fails or is slow while the app itself works.</summary>
-    Degraded,
+    Degraded = 2,
     /// <summary>The app doesn't answer, or a part it can't work without fails.</summary>
-    Down
+    Down = 3
 }
 
 [JsonConverter(typeof(JsonStringEnumConverter<ProjectConnectionStatus>))]
 public enum ProjectConnectionStatus
 {
     /// <summary>Connected, the first rounds not in yet.</summary>
-    FirstChecks,
-    Connected,
+    FirstChecks = 0,
+    Connected = 1,
     /// <summary>Its token was refused or couldn't be refreshed, so only its public health is read; the token is tried again every 15 minutes.</summary>
-    ReconnectNeeded,
+    ReconnectNeeded = 2,
     /// <summary>Someone of the team disconnected it on its Settings tab: bit Fabric forgot its approval and reads nothing, and keeps its history.</summary>
-    Disconnected
+    Disconnected = 3
 }
 
 /// <summary>What the add flow found at an address.</summary>
@@ -32,14 +32,14 @@ public enum ProjectConnectionStatus
 public enum AddressProbeOutcome
 {
     /// <summary>The app says where its server is, and that server serves a health report bit Fabric can read.</summary>
-    Found,
+    Found = 0,
     /// <summary>
     /// Something answers, but it doesn't say it's a bit app, or its server serves no health report bit Fabric can read:
     /// another kind of app, or a bit app too old to say. "Unknown", never "old" (bitfabric-internal/specs/monitoring.md).
     /// </summary>
-    NotFound,
+    NotFound = 1,
     /// <summary>Nothing answered, or the address isn't one bit Fabric may open (not https, not public).</summary>
-    Unreachable
+    Unreachable = 2
 }
 
 [DtoResourceType(typeof(AppStrings))]
@@ -439,10 +439,10 @@ public partial class TroubleshootPromptDto
 public enum TroubleshootPromptKind
 {
     /// <summary>The environment needs reconnecting: why its health report can't be read.</summary>
-    Connection,
+    Connection = 0,
 
     /// <summary>Anything else: how the app is doing, and what fails.</summary>
-    App
+    App = 1
 }
 
 /// <summary>The series of a project's performance that aren't report entries.</summary>

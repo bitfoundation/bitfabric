@@ -4,8 +4,8 @@ namespace Bit.Fabric.Shared.Features.Chatbot;
 
 public enum AiChatMessageRole
 {
-    User,
-    Assistant
+    User = 0,
+    Assistant = 1
 }
 
 /// <summary>

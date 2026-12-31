@@ -1,5 +1,4 @@
 using Bit.Fabric.Server.Api.Features.Identity.OAuth.Services;
-using Bit.Fabric.Shared.Features.Statistics;
 using Fido2NetLib;
 
 namespace Bit.Fabric.Server.Api.Infrastructure.Services;
@@ -13,7 +12,6 @@ namespace Bit.Fabric.Server.Api.Infrastructure.Services;
   GenerationMode = JsonSourceGenerationMode.Default,
   PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase
 )]
-[JsonSerializable(typeof(NugetStatsDto))]
 [JsonSerializable(typeof(CloudflarePurgeResponse))]
 [JsonSerializable(typeof(AuthenticatorResponse))]
 [JsonSerializable(typeof(AuthenticatorAssertionRawResponse))]

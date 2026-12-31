@@ -25,6 +25,7 @@ namespace Bit.Fabric.Shared.Features.Identity;
 [JsonSerializable(typeof(ChangePasswordRequestDto))]
 [JsonSerializable(typeof(ConfirmPhoneRequestDto))]
 [JsonSerializable(typeof(ChangePhoneNumberRequestDto))]
+[JsonSerializable(typeof(ChangeUserNameRequestDto))]
 [JsonSerializable(typeof(SendResetPasswordTokenRequestDto))]
 [JsonSerializable(typeof(ResetPasswordRequestDto))]
 [JsonSerializable(typeof(TwoFactorAuthRequestDto))]

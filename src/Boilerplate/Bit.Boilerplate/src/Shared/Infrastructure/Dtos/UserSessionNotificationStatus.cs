@@ -9,7 +9,7 @@ public enum UserSessionNotificationStatus
     /// <summary>
     /// The default: a session is muted until its device opts in, which also keeps OAuth sessions muted for good.
     /// </summary>
-    Muted,
+    Muted = 0,
 
-    Allowed
+    Allowed = 1
 }

@@ -17,11 +17,6 @@ public static partial class ProductsMapper
 
     public static partial IQueryable<ProductReviewDto> Project(this IQueryable<ProductReview> query);
 
-    // In reality, the utilization of [MapProperty] is unnecessary in this context.
-    // This is because the 'Product' model already possesses a 'Category' property, and the 'Category' property, in turn,
-    // includes a 'Name' property. By concatenating these properties, we naturally obtain 'CategoryName,'
-    // thereby leveraging automatic functionality through mapperly conventions.
-    // Nevertheless, we employ MapProperty in this instance to illustrate its usage
     [MapProperty(nameof(@Product.Category.Name), nameof(@ProductDto.CategoryName))]
     [MapPropertyFromSource(nameof(ProductDto.AverageRating), Use = nameof(GetAverageRating))]
     [MapPropertyFromSource(nameof(ProductDto.RatingsCount), Use = nameof(GetRatingsCount))]

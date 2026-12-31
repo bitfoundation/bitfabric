@@ -21,13 +21,13 @@ public partial class GrowthProjectsDto
 public enum GrowthProjectStatus
 {
     /// <summary>Its Trial still runs and no team holds a License for it.</summary>
-    Trial,
+    Trial = 0,
 
     /// <summary>Its Trial ended and no team holds a License for it.</summary>
-    TrialEnded,
+    TrialEnded = 1,
 
     /// <summary>A team holds a License for it.</summary>
-    Licensed
+    Licensed = 2
 }
 
 /// <summary>

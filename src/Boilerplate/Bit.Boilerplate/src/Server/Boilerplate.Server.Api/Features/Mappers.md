@@ -1,17 +1,16 @@
-When you have an IQueryable of an Entity or Model classes from EntityFrameworkCore, 
-you ultimately need to convert it into an IQueryable of DTO classes and return it to the client.
-The client can also implement pagination during the API call by sending values for $top, $skip and sort by $orderby in request query string.
-Ultimately, the query is executed by aspnetcore and the data gets `streamed` from the database to the client, which is the most optimal case.
-For this, you need to write a `Project` method for each Entity you intend to return a query of DTO class from.
+Mapperly writes the code that copies an entity to a DTO and back. Each feature has one static partial mapper, whose methods the controllers call:
 
-You also write a `Map` for when a DTO is sent to the server for create or update api,
-so you can convert it to an Entity and save it in the database using ef core.
-You also need a Map method to convert DTO to Entity and vice versa.
+- `Project` turns a query of entities into a query of DTOs, so the database reads only the columns the DTO has. Lists use it.
+- `Map` copies one object the server already holds: an entity to the DTO it answers with, or a new DTO to the entity it saves.
+- `Patch` copies a DTO onto an entity the server has just read, for an update. The ones in the Shared project, from a DTO to a DTO, put the server's answer into the object a form is bound to.
 
-You might also need a `Patch` method for the update scenario, to perform update operation, first get the Entity from the database with its Id,
-then patch the latest changes from the DTO sent by the client, and finally save it.
+Members are matched by name. RMG012 and RMG020, the warnings about a member without a match, are off, so a renamed one stays empty silently: name the pair with `[MapProperty]`. `[MapperIgnoreTarget]` says that a member is left out on purpose, and what fills it instead.
 
-These methods (`Project`, `Map` and `Patch`) are gets called in controllers.
+A list answers in one of two ways:
 
-For more information and to learn about customizing the mapping process, visit the website below:
-https://mapperly.riok.app/docs/intro/
+- **A list with a pager**: the action takes `ODataQueryOptions<TDto>` and returns `ToPagedResponse`, which applies `$filter` and `$orderby`, counts the rows that are left and reads the page `$skip` and `$top` ask for.
+- **Any other list**: `[EnableQuery]` on an action that returns `IQueryable<TDto>`. Without `$top` it answers every row, so a list anyone may call also has a largest page: `[EnableQuery(PageSize = 100)]`.
+
+`$filter` and `$orderby` run in the database. A DTO's member that no column fills carries `[NotMapped]`, and a query that names it is refused.
+
+Mapperly's documentation: https://mapperly.riok.app/docs/intro/

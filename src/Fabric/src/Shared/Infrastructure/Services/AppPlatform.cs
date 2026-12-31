@@ -55,10 +55,10 @@ public static partial class AppPlatform
 
 public enum AppPlatformType
 {
-    Web,
-    Ios,
-    MacOS,
-    Linux,
-    Android,
-    Windows
+    Web = 0,
+    Ios = 1,
+    MacOS = 2,
+    Linux = 3,
+    Android = 4,
+    Windows = 5
 }
