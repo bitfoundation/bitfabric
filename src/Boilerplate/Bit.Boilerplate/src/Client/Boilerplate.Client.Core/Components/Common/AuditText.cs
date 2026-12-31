@@ -230,7 +230,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
             AuditItemType.User => PageUrls.Users,
             AuditItemType.UserGroup => PageUrls.Roles,
             AuditItemType.Setting => PageUrls.AppSettings,
-            AuditItemType.BackgroundJob => PageUrls.BackgroundJobs,
+            AuditItemType.BackgroundJob => $"{PageUrls.BackgroundJobs}?id={entry.ItemId}",
             //#if (module == "Admin")
             AuditItemType.Product => $"{PageUrls.AddOrEditProduct}/{entry.ItemId}",
             AuditItemType.Category => PageUrls.Categories,

@@ -11,31 +11,33 @@ public partial class BackgroundJobsHost
     public const string JobSwitch = "job";
     public const string Open = "open";
 
-    [AutoInject] private TimeZoneService timeZoneService = default!;
-    [AutoInject] private TimeProvider timeProvider = default!;
-    [AutoInject] private IBackgroundJobsController backgroundJobsController = default!;
+    /// <summary>The job the page has open (See BackgroundJobsPage).</summary>
+    [SupplyParameterFromQuery(Name = "id")] private string? IdInUrl { get; set; }
 
-    private BackgroundJobsText Text => field ??= new(AppLocalizer, timeZoneService, timeProvider);
+    private string? openedIdInUrl;
 
-    private string? OpenJobId => Scenario.GetSwitch(JobSwitch) is Open ? BackgroundJobsSamples.NewestFailedId : null;
-
-    private async Task Requeue(string id)
+    protected override async Task OnParametersSetAsync()
     {
-        await backgroundJobsController.Retry([id], CurrentCancellationToken);
-        await CloseJob(null);
-    }
+        await base.OnParametersSetAsync();
 
-    private async Task Delete(string id)
-    {
-        await backgroundJobsController.Delete([id], CurrentCancellationToken);
-        await CloseJob(null);
-    }
+        if (IdInUrl == openedIdInUrl)
+            return;
 
-    private async Task CloseJob(string? id)
-    {
-        if (id is null)
+        openedIdInUrl = IdInUrl;
+
+        if (IdInUrl is null)
         {
             await ReportScenario(Scenario.WithSwitch(JobSwitch, null));
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await base.OnAfterRenderAsync(firstRender);
+
+        if (firstRender && Scenario.GetSwitch(JobSwitch) is Open)
+        {
+            NavigationManager.NavigateTo(NavigationManager.GetUriWithQueryParameter("id", BackgroundJobsSamples.NewestFailedId), replace: true);
         }
     }
 }

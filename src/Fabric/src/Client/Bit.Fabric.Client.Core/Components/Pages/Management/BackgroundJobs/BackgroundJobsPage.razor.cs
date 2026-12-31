@@ -15,6 +15,9 @@ public partial class BackgroundJobsPage
 
     [AutoInject] private IBackgroundJobsController backgroundJobsController = default!;
 
+    /// <summary>The open job, so a link and a reload open it.</summary>
+    [SupplyParameterFromQuery(Name = "id")] private string? IdInUrl { get; set; }
+
     private BackgroundJobsOverviewDto? overview;
     private BackgroundJobsHistoryDto? history;
     private bool recurringFailed;
@@ -31,6 +34,7 @@ public partial class BackgroundJobsPage
     private BitDataGrid<BackgroundJobDto>? jobsGrid;
     private IReadOnlyList<BackgroundJobDto> selectedJobs = [];
     private string? openJobId;
+    private string? openedIdInUrl;
 
     private string[] pendingDelete = [];
     private bool isDeleteDialogOpen;
@@ -55,6 +59,15 @@ public partial class BackgroundJobsPage
 
     /// <summary>In a right-to-left language the chart's legend and tooltip read from the right, while time runs left to right.</summary>
     private static BitDir? ChartDir => CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? BitDir.Rtl : null;
+
+    protected override async Task OnParamsSetAsync()
+    {
+        await base.OnParamsSetAsync();
+
+        if (InPrerenderSession || IdInUrl == openedIdInUrl) return;
+
+        openJobId = openedIdInUrl = IdInUrl;
+    }
 
     protected override async Task OnAfterFirstRenderAsync()
     {
@@ -261,15 +274,23 @@ public partial class BackgroundJobsPage
     {
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        openJobId = id;
+        ShowJob(id);
     }
 
     private void CloseJob(string? id)
     {
         if (id is null)
         {
-            openJobId = null;
+            ShowJob(null);
         }
+    }
+
+    private void ShowJob(string? id)
+    {
+        openJobId = id;
+
+        // Replaced, as the open panel is already a step for Back (See AppBitParams).
+        NavigationManager.NavigateTo(NavigationManager.GetUriWithQueryParameter("id", id), replace: true);
     }
 
     private async Task Requeue(string[] ids)
@@ -308,7 +329,7 @@ public partial class BackgroundJobsPage
 
         if (openJobId is not null && ids.Contains(openJobId))
         {
-            openJobId = null;
+            ShowJob(null);
         }
 
         await Refresh(showErrors: true);

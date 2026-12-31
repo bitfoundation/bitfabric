@@ -227,7 +227,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
             AuditItemType.User => PageUrls.Users,
             AuditItemType.UserGroup => PageUrls.Roles,
             AuditItemType.Setting => PageUrls.AppSettings,
-            AuditItemType.BackgroundJob => PageUrls.BackgroundJobs,
+            AuditItemType.BackgroundJob => $"{PageUrls.BackgroundJobs}?id={entry.ItemId}",
             AuditItemType.Tenant => PageUrls.ManageMyTenants,
             AuditItemType.Project => $"{PageUrls.Projects}/{entry.ItemId}",
             AuditItemType.License => PageUrls.Licenses,
