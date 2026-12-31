@@ -205,11 +205,6 @@
     <value>System prompts</value>
   </data>
     <!--#endif-->
-    <!--#if (offlineDb == true) -->
-    <data name="OfflineTodoTitle" xml:space="preserve">
-    <value>Todo (Offline)</value>
-  </data>
-    <!--#endif-->
     <data name="FullName" xml:space="preserve">
     <value>Full name</value>
   </data>

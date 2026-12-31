@@ -197,9 +197,6 @@
   <data name="OfflineTodoOnAnotherDevice" xml:space="preserve">
     <value>En otro dispositivo, {0}</value>
   </data>
-  <data name="OfflineTodoConflictHint" xml:space="preserve">
-    <value>¿No quieres esta pregunta en tu propia app? Pide a tu agente de IA otra regla, como conservar siempre el título más reciente.</value>
-  </data>
   <data name="OfflineTodoRejected" xml:space="preserve">
     <value>El servidor no aceptó este cambio.</value>
   </data>

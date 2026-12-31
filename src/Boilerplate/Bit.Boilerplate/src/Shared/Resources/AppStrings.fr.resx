@@ -205,11 +205,6 @@
     <value>Instructions système</value>
   </data>
   <!--#endif-->
-  <!--#if (offlineDb == true) -->
-  <data name="OfflineTodoTitle" xml:space="preserve">
-    <value>À faire (Hors ligne)</value>
-  </data>
-  <!--#endif-->
   <data name="FullName" xml:space="preserve">
     <value>Nom complet</value>
   </data>

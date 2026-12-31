@@ -262,25 +262,19 @@
     <div class="dialog-body">
         @if (resolvingConflict is not null)
         {
-            <BitStack AutoHeight>
-                <BitChoiceGroup FullWidth
-                                Variant="BitVariant.Outline"
-                                @bind-Value="keepsMyTitle"
-                                Classes="@(new() { ItemText = "app-latin-digits" })"
-                                TItem="BitChoiceGroupOption<bool>" TValue="bool"
-                                AriaLabel="@Localizer[nameof(AppStrings.OfflineTodoWhichTitle)]">
-                    <BitChoiceGroupOption Value="true"
-                                          Text="@resolvingConflict.Local.Title"
-                                          Description="@Localizer[nameof(AppStrings.OfflineTodoOnThisDevice), GetDate(resolvingConflict.Local)]" />
-                    <BitChoiceGroupOption Value="false"
-                                          Text="@resolvingConflict.Server.Title"
-                                          Description="@Localizer[nameof(AppStrings.OfflineTodoOnAnotherDevice), GetDate(resolvingConflict.Server)]" />
-                </BitChoiceGroup>
-
-                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">
-                    @Localizer[nameof(AppStrings.OfflineTodoConflictHint)]
-                </BitText>
-            </BitStack>
+            <BitChoiceGroup FullWidth
+                            Variant="BitVariant.Outline"
+                            @bind-Value="keepsMyTitle"
+                            Classes="@(new() { ItemText = "app-latin-digits" })"
+                            TItem="BitChoiceGroupOption<bool>" TValue="bool"
+                            AriaLabel="@Localizer[nameof(AppStrings.OfflineTodoWhichTitle)]">
+                <BitChoiceGroupOption Value="true"
+                                      Text="@resolvingConflict.Local.Title"
+                                      Description="@Localizer[nameof(AppStrings.OfflineTodoOnThisDevice), GetDate(resolvingConflict.Local)]" />
+                <BitChoiceGroupOption Value="false"
+                                      Text="@resolvingConflict.Server.Title"
+                                      Description="@Localizer[nameof(AppStrings.OfflineTodoOnAnotherDevice), GetDate(resolvingConflict.Server)]" />
+            </BitChoiceGroup>
         }
     </div>
 </BitDialog>

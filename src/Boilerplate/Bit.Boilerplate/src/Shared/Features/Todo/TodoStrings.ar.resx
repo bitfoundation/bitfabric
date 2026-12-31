@@ -197,9 +197,6 @@
   <data name="OfflineTodoOnAnotherDevice" xml:space="preserve">
     <value>على جهاز آخر، {0}</value>
   </data>
-  <data name="OfflineTodoConflictHint" xml:space="preserve">
-    <value>لا تريد هذا السؤال في تطبيقك؟ اطلب من وكيل الذكاء الاصطناعي قاعدة أخرى، مثل الاحتفاظ دائمًا بأحدث عنوان.</value>
-  </data>
   <data name="OfflineTodoRejected" xml:space="preserve">
     <value>لم يقبل الخادم هذا التغيير.</value>
   </data>

@@ -65,7 +65,6 @@ public partial class OfflineTodoSyncTests : AppPageTest
         await Context.SetOfflineAsync(offline: false);
 
         await TodoItem(titleHere).GetByRole(AriaRole.Button, new() { Name = AppStrings.OfflineTodoChooseTitle }).ClickAsync();
-        await Expect(Page.GetByText(AppStrings.OfflineTodoConflictHint)).ToBeVisibleAsync();
         await Expect(Page.GetByRole(AriaRole.Radio, new() { Name = titleThere })).ToBeVisibleAsync();
         await Page.GetByRole(AriaRole.Dialog).GetByText(titleHere).ClickAsync();
         await saveButton.ClickAsync();
@@ -245,7 +244,7 @@ public partial class OfflineTodoSyncTests : AppPageTest
     {
         await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.OfflineTodo).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
 
-        await Expect(Page).ToHaveTitleAsync(AppStrings.OfflineTodoTitle);
+        await Expect(Page).ToHaveTitleAsync(AppStrings.Todo);
         await Expect(Page.GetByPlaceholder(AppStrings.TodoAddPlaceholder)).ToBeVisibleAsync();
 
         // The field being on screen is not the app being ready for it, and the first thing this page is asked to do

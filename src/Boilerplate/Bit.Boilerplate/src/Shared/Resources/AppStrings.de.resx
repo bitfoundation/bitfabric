@@ -205,11 +205,6 @@
     <value>Systemprompts</value>
   </data>
   <!--#endif-->
-  <!--#if (offlineDb == true) -->
-  <data name="OfflineTodoTitle" xml:space="preserve">
-    <value>Zu erledigen (Offline)</value>
-  </data>
-  <!--#endif-->
   <data name="FullName" xml:space="preserve">
     <value>Vollständiger Name</value>
   </data>

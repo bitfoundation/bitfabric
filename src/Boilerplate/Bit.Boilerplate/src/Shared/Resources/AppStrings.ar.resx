@@ -205,11 +205,6 @@
     <value>تلقينات النظام</value>
   </data>
   <!--#endif-->
-  <!--#if (offlineDb == true) -->
-  <data name="OfflineTodoTitle" xml:space="preserve">
-    <value>قائمة أعمال (غير متصل)</value>
-  </data>
-  <!--#endif-->
   <data name="FullName" xml:space="preserve">
     <value>الاسم الكامل</value>
   </data>

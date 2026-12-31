@@ -197,9 +197,6 @@
   <data name="OfflineTodoOnAnotherDevice" xml:space="preserve">
     <value>On another device, {0}</value>
   </data>
-  <data name="OfflineTodoConflictHint" xml:space="preserve">
-    <value>Don't want this question in your own app? Ask your AI agent for another rule, such as always keeping the latest title.</value>
-  </data>
   <data name="OfflineTodoRejected" xml:space="preserve">
     <value>The server didn't accept this change.</value>
   </data>

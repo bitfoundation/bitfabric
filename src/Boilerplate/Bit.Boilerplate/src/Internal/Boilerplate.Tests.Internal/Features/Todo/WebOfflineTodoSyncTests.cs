@@ -35,7 +35,7 @@ public partial class WebOfflineTodoSyncTests : OfflineTodoSyncTestsBase
         await page.GotoAsync(new Uri(new Uri(page.Url), PageUrls.OfflineTodo).ToString());
         await WaitUntilInteractive(page);
 
-        await Expect(page).ToHaveTitleAsync(AppStrings.OfflineTodoTitle);
+        await Expect(page).ToHaveTitleAsync(AppStrings.Todo);
         await Expect(page.GetByPlaceholder(AppStrings.TodoAddPlaceholder)).ToBeVisibleAsync();
         await Expect(page.Locator(".todo-list")).ToBeVisibleAsync();
 

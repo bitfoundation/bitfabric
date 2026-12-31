@@ -33,7 +33,7 @@ public partial class ComingSoonPage
         (nameof(AppStrings.ComingSoonHasPush), null, null),
         //#endif
         //#if (offlineDb == true)
-        (nameof(AppStrings.ComingSoonHasOffline), PageUrls.OfflineTodo, nameof(AppStrings.OfflineTodoTitle)),
+        (nameof(AppStrings.ComingSoonHasOffline), PageUrls.OfflineTodo, nameof(AppStrings.Todo)),
         //#endif
         (nameof(AppStrings.ComingSoonHasLanguages), null, null)
     ];

@@ -13,7 +13,7 @@ It is also the sample of working offline: the list and its photos live on the de
 - **Each user sees only their own items**, and a new item belongs to whoever created it.
 - **The page** adds an item with Enter or Add, checks it off, struck through, edits its title in place (Enter saves, Escape or Cancel leaves), and deletes it after confirmation. It filters All, Active and Completed, searches titles as the user types (Ctrl+F or Cmd+F), says how many items that leaves, sorts by title or date either way, and refreshes when pulled down. An item just added always shows: when the tab or the search would hide it, the page goes back to All without a search. A title keeps the digits it was typed in, in every language. Each item shows when it last changed, in the user's time zone (`languages.md`).
 <!--#if (offlineDb == true)-->
-  - It is Todo (Offline), at `/offline-todo`.
+  - It is Todo, at `/offline-todo`.
   - Starting to edit another item saves the one being edited.
 <!--#else-->
   - It is Todo, at `/todo`.
@@ -32,7 +32,7 @@ It is also the sample of working offline: the list and its photos live on the de
 - **Each item takes up to 10 photos**, picked several at a time, shrunk on the device and without the place they were taken in. A photo is saved on the device before its item names it, uploaded before the item is, and continues where it stopped after a lost connection. Another device downloads a photo when it shows it, keeps it for the next time, and says so when it doesn't have it and is offline. A tap opens the photo in full, or says that it can't be downloaded now, and editing the item removes one. An item two devices added photos to while offline keeps them all, even above 10.
   - Acceptance: a photo added on one device shows on the other; another user who knows a photo's hash can't download it.
 - **One quiet line says how sync stands**: synced, syncing, kept on the device until there is a connection to the server, or that an item needs the user. A lost connection is no error. An item the server refuses stays on the device that sent it and says so, with Try again and Undo; one whose deletion it refuses comes back. Items that need the user stand first, on every tab.
-- **When two devices changed the same item**, changes to different parts of it are merged and the photos added on either stay. When both changed its title, the item asks which one to keep, and the dialog says how a project can keep the last one instead of asking. When one device deleted the item and the other changed it, the later of the two stays.
+- **When two devices changed the same item**, changes to different parts of it are merged and the photos added on either stay. When both changed its title, the item asks which one to keep. When one device deleted the item and the other changed it, the later of the two stays.
   - Acceptance: two devices rename one item, one of them offline; the title the user picks reaches both, and a photo added meanwhile isn't lost.
 - **Each user of a device has data of their own on it.** It closes when they sign out and waits there, unsynced changes included, until they sign in again.
 - **The Android, iOS and macOS apps also sync in the background**: when the user leaves the app with changes waiting, the system is asked to start it once there is a connection. When, or whether, it does is the system's decision, so every app also syncs what waits as it starts, whatever page it opens on.
@@ -47,7 +47,7 @@ It is also the sample of working offline: the list and its photos live on the de
 - **Each class asks for its own feature.** All of them sync at one address, which asks for a privileged session alone. A user without a class's feature gets none of its items, what their devices send is refused, and a device whose user loses the feature drops the items it had.
   - Acceptance: a user who loses `Todo_Manage_Self` has no synced item left on the device after the next sync, and a new one is refused.
 - **Photos go through `Bit.Bsync.Attachments`, not inside the item.** An item names a photo by its SHA-256, so the list stays small, a photo two items share is stored once, and the upload can stop and continue. The server keeps the files where it keeps the app's others, up to 2 GB for each user (`SyncedFilesAccess.MaxSizePerUserBytes`); above that a new photo and its item stay on the device.
-- **Two titles ask, the rest merges.** A title is the user's own words, so neither is dropped without a word. A project that would rather keep the last one changes one line of `OfflineTodoItemConflicts`, which the dialog mentions.
+- **Two titles ask, the rest merges.** A title is the user's own words, so neither is dropped without a word. A project that would rather keep the last one changes one line of `OfflineTodoItemConflicts`.
 - **What only offline devices need is kept for 45 days**: which items were deleted, by their id alone, and the photos no item has any more. A device that was offline for longer gets everything again.
 <!--#if (database == "PostgreSQL")-->
 - **A change made through one server reaches the devices connected to another at once**: PostgreSQL's `NOTIFY` tells every server of each commit (`UsePostgreSqlCommitHints`), and the poll beside it finds what a lost notification leaves out.

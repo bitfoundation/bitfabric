@@ -197,9 +197,6 @@
   <data name="OfflineTodoOnAnotherDevice" xml:space="preserve">
     <value>दूसरे डिवाइस पर, {0}</value>
   </data>
-  <data name="OfflineTodoConflictHint" xml:space="preserve">
-    <value>अपने ऐप में यह सवाल नहीं चाहिए? अपने AI एजेंट से कोई दूसरा नियम लगाने को कहें, जैसे हमेशा सबसे नया शीर्षक रखना।</value>
-  </data>
   <data name="OfflineTodoRejected" xml:space="preserve">
     <value>सर्वर ने यह बदलाव स्वीकार नहीं किया।</value>
   </data>

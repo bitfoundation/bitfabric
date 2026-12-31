@@ -197,9 +197,6 @@
   <data name="OfflineTodoOnAnotherDevice" xml:space="preserve">
     <value>På en anden enhed, {0}</value>
   </data>
-  <data name="OfflineTodoConflictHint" xml:space="preserve">
-    <value>Vil du ikke have dette spørgsmål i din egen app? Bed din AI-agent om en anden regel, for eksempel altid at beholde den nyeste titel.</value>
-  </data>
   <data name="OfflineTodoRejected" xml:space="preserve">
     <value>Serveren accepterede ikke denne ændring.</value>
   </data>

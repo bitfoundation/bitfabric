@@ -34,7 +34,7 @@
 
     @*#if (offlineDb == true)*@
     <AuthorizeView Policy="@AppFeatures.Todo.Todo_Manage_Self">
-        <AppNavItem Text="@Localizer[nameof(AppStrings.OfflineTodoTitle)]" IconName="@BitIconName.ToDoLogoOutline" Url="@PageUrls.OfflineTodo" />
+        <AppNavItem Text="@Localizer[nameof(AppStrings.Todo)]" IconName="@BitIconName.ToDoLogoOutline" Url="@PageUrls.OfflineTodo" />
     </AuthorizeView>
     @*#elseif (sample == true)*@
     <AuthorizeView Policy="@AppFeatures.Todo.Todo_Manage_Self">
@@ -102,7 +102,7 @@
 
     @*#if (offlineDb == true)*@
     <AuthorizeView Policy="@AppFeatures.Todo.Todo_Manage_Self">
-        <AppNavItem Text="@Localizer[nameof(AppStrings.OfflineTodoTitle)]" IconName="@BitIconName.ToDoLogoOutline" Url="@PageUrls.OfflineTodo" />
+        <AppNavItem Text="@Localizer[nameof(AppStrings.Todo)]" IconName="@BitIconName.ToDoLogoOutline" Url="@PageUrls.OfflineTodo" />
     </AuthorizeView>
     @*#elseif (sample == true)*@
     <AuthorizeView Policy="@AppFeatures.Todo.Todo_Manage_Self">

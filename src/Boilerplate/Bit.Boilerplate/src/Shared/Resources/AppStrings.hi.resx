@@ -205,11 +205,6 @@
     <value>सिस्टम प्रॉम्प्ट्स</value>
   </data>
   <!--#endif-->
-  <!--#if (offlineDb == true) -->
-  <data name="OfflineTodoTitle" xml:space="preserve">
-    <value>कार्य सूची (ऑफ़लाइन)</value>
-  </data>
-  <!--#endif-->
   <data name="FullName" xml:space="preserve">
     <value>पूरा नाम</value>
   </data>

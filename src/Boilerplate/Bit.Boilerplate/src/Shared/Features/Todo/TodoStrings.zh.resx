@@ -197,9 +197,6 @@
   <data name="OfflineTodoOnAnotherDevice" xml:space="preserve">
     <value>在另一台设备上，{0}</value>
   </data>
-  <data name="OfflineTodoConflictHint" xml:space="preserve">
-    <value>不想在自己的应用中出现这个问题？让您的 AI 代理换一条规则，例如始终保留最新的标题。</value>
-  </data>
   <data name="OfflineTodoRejected" xml:space="preserve">
     <value>服务器未接受此更改。</value>
   </data>

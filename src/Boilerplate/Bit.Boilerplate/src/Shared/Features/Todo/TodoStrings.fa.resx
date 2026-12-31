@@ -197,9 +197,6 @@
   <data name="OfflineTodoOnAnotherDevice" xml:space="preserve">
     <value>روی دستگاه دیگر، {0}</value>
   </data>
-  <data name="OfflineTodoConflictHint" xml:space="preserve">
-    <value>این سؤال را در اپ خودتان نمی‌خواهید؟ به AI agent خود بگویید قانون دیگری بگذارد، مثلاً همیشه آخرین عنوان بماند.</value>
-  </data>
   <data name="OfflineTodoRejected" xml:space="preserve">
     <value>سرور این تغییر را نپذیرفت.</value>
   </data>

@@ -197,9 +197,6 @@
   <data name="OfflineTodoOnAnotherDevice" xml:space="preserve">
     <value>Auf einem anderen Gerät, {0}</value>
   </data>
-  <data name="OfflineTodoConflictHint" xml:space="preserve">
-    <value>Sie möchten diese Frage nicht in Ihrer App? Bitten Sie Ihren KI-Agenten um eine andere Regel, zum Beispiel immer den neuesten Titel zu behalten.</value>
-  </data>
   <data name="OfflineTodoRejected" xml:space="preserve">
     <value>Der Server hat diese Änderung nicht angenommen.</value>
   </data>
