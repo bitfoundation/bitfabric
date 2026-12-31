@@ -320,6 +320,9 @@ Any device past {0} signs in with fewer features.</value>
   <data name="ConfirmEmailMessage" xml:space="preserve">
     <value>Type the code here, or press the link in the email.</value>
   </data>
+  <data name="ConfirmEmailHaveAccount" xml:space="preserve">
+    <value>Already have an account with this address? Then the message has a link to sign in.</value>
+  </data>
   <data name="EmailTokenConfirmButtonText" xml:space="preserve">
     <value>Confirm Email Address</value>
   </data>
@@ -337,6 +340,9 @@ Any device past {0} signs in with fewer features.</value>
   </data>
   <data name="ConfirmPhoneMessage" xml:space="preserve">
     <value>Type the code here to confirm your phone number.</value>
+  </data>
+  <data name="ConfirmPhoneHaveAccount" xml:space="preserve">
+    <value>Already have an account with this number? Then sign in instead.</value>
   </data>
   <data name="PhoneTokenConfirmButtonText" xml:space="preserve">
     <value>Confirm Phone Number</value>
@@ -598,6 +604,9 @@ Any device past {0} signs in with fewer features.</value>
   </data>
   <data name="TfaDisable2faButtonText" xml:space="preserve">
     <value>Disable 2FA</value>
+  </data>
+  <data name="NoOtherWayForTwoFactorToken" xml:space="preserve">
+    <value>There's no other way to send you a code. Use your authenticator app or a recovery code.</value>
   </data>
   <data name="ElevatedAccessTokenShortText" xml:space="preserve">
     <value>{0} is your code in bit Fabric.</value>

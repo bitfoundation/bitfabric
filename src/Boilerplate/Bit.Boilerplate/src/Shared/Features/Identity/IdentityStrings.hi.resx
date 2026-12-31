@@ -326,6 +326,9 @@
   <data name="ConfirmEmailMessage" xml:space="preserve">
     <value>कोड यहाँ डालें, या ईमेल में दिया लिंक दबाएँ।</value>
   </data>
+  <data name="ConfirmEmailHaveAccount" xml:space="preserve">
+    <value>क्या इस पते से आपका पहले से खाता है? तो संदेश में साइन इन करने का लिंक है।</value>
+  </data>
   <data name="EmailTokenConfirmButtonText" xml:space="preserve">
     <value>ईमेल पता पुष्टि करें</value>
   </data>
@@ -343,6 +346,9 @@
   </data>
   <data name="ConfirmPhoneMessage" xml:space="preserve">
     <value>अपने फ़ोन नंबर की पुष्टि के लिए कोड यहाँ डालें।</value>
+  </data>
+  <data name="ConfirmPhoneHaveAccount" xml:space="preserve">
+    <value>क्या इस नंबर से आपका पहले से खाता है? तो इसके बजाय साइन इन करें।</value>
   </data>
   <data name="PhoneTokenConfirmButtonText" xml:space="preserve">
     <value>फ़ोन नंबर पुष्टि करें</value>
@@ -616,6 +622,9 @@
   </data>
   <data name="TfaDisable2faButtonText" xml:space="preserve">
     <value>2FA अक्षम करें</value>
+  </data>
+  <data name="NoOtherWayForTwoFactorToken" xml:space="preserve">
+    <value>आपको कोड भेजने का कोई और तरीका नहीं है। अपना ऑथेंटिकेटर ऐप या कोई रिकवरी कोड उपयोग करें।</value>
   </data>
   <data name="ElevatedAccessTokenShortText" xml:space="preserve">
     <value>{0} आपका Boilerplate में कोड है।</value>

@@ -128,10 +128,10 @@
     <value>يجب أن تكون قيمة Length في MaxLengthAttribute أكبر من صفر. استخدم MaxLength() بدون معاملات للإشارة إلى أن السلسلة أو المصفوفة يمكن أن تكون بأقصى طول مسموح.</value>
   </data>
   <data name="MaxLengthAttribute_ValidationError" xml:space="preserve">
-    <value>يجب أن يكون حقل {0} من نوع سلسلة أو مصفوفة بطول أقصى '{1}'</value>
+    <value>الحد الأقصى لطول {0} هو {1} حرفًا.</value>
   </data>
   <data name="MinLengthAttribute_ValidationError" xml:space="preserve">
-    <value>يجب أن يكون حقل {0} من نوع سلسلة أو مصفوفة بطول أدنى '{1}'</value>
+    <value>الحد الأدنى لطول {0} هو {1} أحرف.</value>
   </data>
   <data name="RangeAttribute_ValidationError" xml:space="preserve">
     <value>يجب أن يكون حقل {0} بين {1} و{2}</value>

@@ -326,6 +326,9 @@ Enheter utöver det loggar in med färre funktioner.</value>
   <data name="ConfirmEmailMessage" xml:space="preserve">
     <value>Skriv in koden här eller tryck på länken i e-postmeddelandet.</value>
   </data>
+  <data name="ConfirmEmailHaveAccount" xml:space="preserve">
+    <value>Har du redan ett konto med den här adressen? Då finns en länk för att logga in i meddelandet.</value>
+  </data>
   <data name="EmailTokenConfirmButtonText" xml:space="preserve">
     <value>Bekräfta e-postadress</value>
   </data>
@@ -343,6 +346,9 @@ Enheter utöver det loggar in med färre funktioner.</value>
   </data>
   <data name="ConfirmPhoneMessage" xml:space="preserve">
     <value>Skriv in koden här för att bekräfta ditt telefonnummer.</value>
+  </data>
+  <data name="ConfirmPhoneHaveAccount" xml:space="preserve">
+    <value>Har du redan ett konto med det här numret? Logga då in i stället.</value>
   </data>
   <data name="PhoneTokenConfirmButtonText" xml:space="preserve">
     <value>Bekräfta telefonnummer</value>
@@ -616,6 +622,9 @@ Enheter utöver det loggar in med färre funktioner.</value>
   </data>
   <data name="TfaDisable2faButtonText" xml:space="preserve">
     <value>Inaktivera 2FA</value>
+  </data>
+  <data name="NoOtherWayForTwoFactorToken" xml:space="preserve">
+    <value>Det finns inget annat sätt att skicka en kod till dig. Använd din autentiseringsapp eller en återställningskod.</value>
   </data>
   <data name="ElevatedAccessTokenShortText" xml:space="preserve">
     <value>{0} är din kod i Boilerplate.</value>

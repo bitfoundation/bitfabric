@@ -326,6 +326,9 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
   <data name="ConfirmEmailMessage" xml:space="preserve">
     <value>Escribe el código aquí o pulsa el enlace del correo.</value>
   </data>
+  <data name="ConfirmEmailHaveAccount" xml:space="preserve">
+    <value>¿Ya tienes una cuenta con esta dirección? Entonces el mensaje incluye un enlace para iniciar sesión.</value>
+  </data>
   <data name="EmailTokenConfirmButtonText" xml:space="preserve">
     <value>Confirmar dirección de correo electrónico</value>
   </data>
@@ -343,6 +346,9 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
   </data>
   <data name="ConfirmPhoneMessage" xml:space="preserve">
     <value>Escribe el código aquí para confirmar tu número de teléfono.</value>
+  </data>
+  <data name="ConfirmPhoneHaveAccount" xml:space="preserve">
+    <value>¿Ya tienes una cuenta con este número? Entonces inicia sesión.</value>
   </data>
   <data name="PhoneTokenConfirmButtonText" xml:space="preserve">
     <value>Confirmar número de teléfono</value>
@@ -616,6 +622,9 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
   </data>
   <data name="TfaDisable2faButtonText" xml:space="preserve">
     <value>Deshabilitar 2FA</value>
+  </data>
+  <data name="NoOtherWayForTwoFactorToken" xml:space="preserve">
+    <value>No hay otra forma de enviarte un código. Usa tu app autenticadora o un código de recuperación.</value>
   </data>
   <data name="ElevatedAccessTokenShortText" xml:space="preserve">
     <value>{0} es tu código en Boilerplate.</value>

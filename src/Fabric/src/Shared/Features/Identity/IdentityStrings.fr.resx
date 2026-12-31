@@ -320,6 +320,9 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
   <data name="ConfirmEmailMessage" xml:space="preserve">
     <value>Saisissez le code ici ou cliquez sur le lien dans l’e-mail.</value>
   </data>
+  <data name="ConfirmEmailHaveAccount" xml:space="preserve">
+    <value>Vous avez déjà un compte avec cette adresse ? Le message contient alors un lien pour vous connecter.</value>
+  </data>
   <data name="EmailTokenConfirmButtonText" xml:space="preserve">
     <value>Confirmer l’adresse e-mail</value>
   </data>
@@ -337,6 +340,9 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
   </data>
   <data name="ConfirmPhoneMessage" xml:space="preserve">
     <value>Saisissez le code ici pour confirmer votre numéro de téléphone.</value>
+  </data>
+  <data name="ConfirmPhoneHaveAccount" xml:space="preserve">
+    <value>Vous avez déjà un compte avec ce numéro ? Connectez-vous plutôt.</value>
   </data>
   <data name="PhoneTokenConfirmButtonText" xml:space="preserve">
     <value>Confirmer le numéro de téléphone</value>
@@ -598,6 +604,9 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
   </data>
   <data name="TfaDisable2faButtonText" xml:space="preserve">
     <value>Désactiver la 2FA</value>
+  </data>
+  <data name="NoOtherWayForTwoFactorToken" xml:space="preserve">
+    <value>Il n’y a pas d’autre moyen de vous envoyer un code. Utilisez votre application d’authentification ou un code de récupération.</value>
   </data>
   <data name="ElevatedAccessTokenShortText" xml:space="preserve">
     <value>{0} est votre code dans bit Fabric.</value>

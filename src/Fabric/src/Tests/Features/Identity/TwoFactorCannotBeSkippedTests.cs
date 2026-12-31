@@ -66,6 +66,11 @@ public class TwoFactorCannotBeSkippedTests
         Assert.IsTrue(await authManager.SignIn(new() { Email = email, Otp = otp.Token }, cancellationToken));
         Assert.AreEqual(sessionsBefore, await CountSessions(server, userId), "A one-time code opened a session before the second factor.");
 
+        // The second step never uses the first one's way, and this account has no other: Get code says so, rather than that a
+        // code is on its way, and starts no wait for the next one.
+        var noOtherWay = await Assert.ThrowsExactlyAsync<BadRequestException>(() => identityController.SendTwoFactorToken(new() { Email = email, Otp = otp.Token }, cancellationToken));
+        Assert.AreEqual(nameof(AppStrings.NoOtherWayForTwoFactorToken), noOtherWay.Key);
+
         // A second-factor code sent by e-mail signs in once, and only once.
         await identityController.SendTwoFactorToken(new() { Email = email, Password = TestAccountUtils.Password }, cancellationToken);
         var mailedSecondFactor = await server.WaitForCapturedEmail(email, e => e.Kind is CapturedEmailKind.TwoFactor, cancellationToken);

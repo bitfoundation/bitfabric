@@ -83,9 +83,11 @@ public partial class SignInPanel
             CloseTfaAndOtpPanels(); // An open code box would cut the long token to six digits.
             model.Otp = OtpQueryString;
 
-            if (InPrerenderSession is false &&
-                (string.IsNullOrWhiteSpace(model.Email) is false ||
-                 string.IsNullOrWhiteSpace(model.PhoneNumber) is false))
+            var hasIdentifier = string.IsNullOrWhiteSpace(model.Email) is false || string.IsNullOrWhiteSpace(model.PhoneNumber) is false;
+
+            isWaiting = InPrerenderSession && hasIdentifier; // The page is drawn busy until the app runs and signs in.
+
+            if (InPrerenderSession is false && hasIdentifier)
             {
                 // CleanModel keeps only the identifier of the tab picked, so the tab follows the one this code came with.
                 currentTab = string.IsNullOrWhiteSpace(model.Email) ? SignInPanelTab.Phone : SignInPanelTab.Email;

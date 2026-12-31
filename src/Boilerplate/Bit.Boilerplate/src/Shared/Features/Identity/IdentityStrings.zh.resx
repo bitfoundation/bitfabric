@@ -326,6 +326,9 @@
   <data name="ConfirmEmailMessage" xml:space="preserve">
     <value>请在此输入验证码，或点击邮件中的链接。</value>
   </data>
+  <data name="ConfirmEmailHaveAccount" xml:space="preserve">
+    <value>已经用此地址注册过账户？那么邮件中会有登录链接。</value>
+  </data>
   <data name="EmailTokenConfirmButtonText" xml:space="preserve">
     <value>确认电子邮件地址</value>
   </data>
@@ -343,6 +346,9 @@
   </data>
   <data name="ConfirmPhoneMessage" xml:space="preserve">
     <value>请在此输入验证码以确认您的电话号码。</value>
+  </data>
+  <data name="ConfirmPhoneHaveAccount" xml:space="preserve">
+    <value>已经用此号码注册过账户？请直接登录。</value>
   </data>
   <data name="PhoneTokenConfirmButtonText" xml:space="preserve">
     <value>确认电话号码</value>
@@ -616,6 +622,9 @@
   </data>
   <data name="TfaDisable2faButtonText" xml:space="preserve">
     <value>禁用 2FA</value>
+  </data>
+  <data name="NoOtherWayForTwoFactorToken" xml:space="preserve">
+    <value>没有其他方式可以向您发送代码。请使用您的认证器应用或恢复代码。</value>
   </data>
   <data name="ElevatedAccessTokenShortText" xml:space="preserve">
     <value>{0} 是您在 Boilerplate 中的代码。</value>

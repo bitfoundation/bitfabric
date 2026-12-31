@@ -326,6 +326,9 @@
   <data name="ConfirmEmailMessage" xml:space="preserve">
     <value>اكتب الرمز هنا، أو اضغط على الرابط في الرسالة.</value>
   </data>
+  <data name="ConfirmEmailHaveAccount" xml:space="preserve">
+    <value>هل لديك حساب بهذا العنوان بالفعل؟ ستجد إذن في الرسالة رابطًا لتسجيل الدخول.</value>
+  </data>
   <data name="EmailTokenConfirmButtonText" xml:space="preserve">
     <value>تأكيد عنوان البريد الإلكتروني</value>
   </data>
@@ -343,6 +346,9 @@
   </data>
   <data name="ConfirmPhoneMessage" xml:space="preserve">
     <value>اكتب الرمز هنا لتأكيد رقم هاتفك.</value>
+  </data>
+  <data name="ConfirmPhoneHaveAccount" xml:space="preserve">
+    <value>هل لديك حساب بهذا الرقم بالفعل؟ سجّل الدخول إذن بدلًا من ذلك.</value>
   </data>
   <data name="PhoneTokenConfirmButtonText" xml:space="preserve">
     <value>تأكيد رقم الهاتف</value>
@@ -616,6 +622,9 @@
   </data>
   <data name="TfaDisable2faButtonText" xml:space="preserve">
     <value>تعطيل 2FA</value>
+  </data>
+  <data name="NoOtherWayForTwoFactorToken" xml:space="preserve">
+    <value>لا توجد طريقة أخرى لإرسال كود إليك. استخدم تطبيق المصادقة أو كود الاسترداد.</value>
   </data>
   <data name="ElevatedAccessTokenShortText" xml:space="preserve">
     <value>{0} هو كودك في Boilerplate</value>

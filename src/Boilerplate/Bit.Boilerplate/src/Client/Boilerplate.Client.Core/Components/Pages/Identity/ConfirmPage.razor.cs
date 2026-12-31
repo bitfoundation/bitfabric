@@ -47,10 +47,8 @@ public partial class ConfirmPage
             if (string.IsNullOrWhiteSpace(EmailTokenQueryString) is false)
             {
                 emailModel.Token = EmailTokenQueryString;
-                if (InPrerenderSession is false)
-                {
-                    await ConfirmEmail();
-                }
+                isWaiting = InPrerenderSession; // The page is drawn busy until the app runs and confirms.
+                await ConfirmEmail();
             }
         }
 
@@ -68,10 +66,8 @@ public partial class ConfirmPage
             if (string.IsNullOrWhiteSpace(PhoneTokenQueryString) is false)
             {
                 phoneModel.Token = PhoneTokenQueryString;
-                if (InPrerenderSession is false)
-                {
-                    await ConfirmPhone();
-                }
+                isWaiting = InPrerenderSession;
+                await ConfirmPhone();
             }
         }
 

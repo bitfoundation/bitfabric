@@ -326,6 +326,9 @@ Enheder ud over det logger ind med færre funktioner.</value>
   <data name="ConfirmEmailMessage" xml:space="preserve">
     <value>Indtast koden her, eller tryk på linket i e-mailen.</value>
   </data>
+  <data name="ConfirmEmailHaveAccount" xml:space="preserve">
+    <value>Har du allerede en konto med denne adresse? Så er der et link til at logge ind i beskeden.</value>
+  </data>
   <data name="EmailTokenConfirmButtonText" xml:space="preserve">
     <value>Bekræft e-mailadresse</value>
   </data>
@@ -343,6 +346,9 @@ Enheder ud over det logger ind med færre funktioner.</value>
   </data>
   <data name="ConfirmPhoneMessage" xml:space="preserve">
     <value>Indtast koden her for at bekræfte dit telefonnummer.</value>
+  </data>
+  <data name="ConfirmPhoneHaveAccount" xml:space="preserve">
+    <value>Har du allerede en konto med dette nummer? Så log ind i stedet.</value>
   </data>
   <data name="PhoneTokenConfirmButtonText" xml:space="preserve">
     <value>Bekræft telefonnummer</value>
@@ -616,6 +622,9 @@ Enheder ud over det logger ind med færre funktioner.</value>
   </data>
   <data name="TfaDisable2faButtonText" xml:space="preserve">
     <value>Deaktivér 2FA</value>
+  </data>
+  <data name="NoOtherWayForTwoFactorToken" xml:space="preserve">
+    <value>Der er ingen anden måde at sende dig en kode på. Brug din godkendelsesapp eller en gendannelseskode.</value>
   </data>
   <data name="ElevatedAccessTokenShortText" xml:space="preserve">
     <value>{0} er din kode i Boilerplate.</value>
