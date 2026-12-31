@@ -43,19 +43,19 @@ public partial class EditableSettingsMetadataAttribute(string propertyName, Type
 
 public enum AppSettingGroup
 {
-    Brand,
-    General,
-    Features,
-    Security,
-    AI,
-    Advanced
+    Brand = 0,
+    General = 1,
+    Features = 2,
+    Security = 3,
+    AI = 4,
+    Advanced = 5
 }
 
 public enum AppSettingScope
 {
     /// <summary>The whole app has one value, which only global admins see and change.</summary>
-    Global,
+    Global = 0,
 
     /// <summary>The whole app has a value, and each tenant may have its own on top.</summary>
-    Tenant
+    Tenant = 1
 }

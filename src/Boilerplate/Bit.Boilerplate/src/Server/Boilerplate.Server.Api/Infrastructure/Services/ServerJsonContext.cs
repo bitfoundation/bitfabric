@@ -1,6 +1,5 @@
 //+:cnd:noEmit
 using Fido2NetLib;
-using Boilerplate.Shared.Features.Statistics;
 using Boilerplate.Server.Api.Features.Identity.OAuth.Services;
 
 namespace Boilerplate.Server.Api.Infrastructure.Services;
@@ -14,7 +13,6 @@ namespace Boilerplate.Server.Api.Infrastructure.Services;
   GenerationMode = JsonSourceGenerationMode.Default,
   PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase
 )]
-[JsonSerializable(typeof(NugetStatsDto))]
 //#if (captcha == "reCaptcha")
 [JsonSerializable(typeof(GoogleRecaptchaVerificationResponse))]
 //#endif

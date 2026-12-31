@@ -5,62 +5,62 @@ namespace Bit.Fabric.Shared.Features.Monitoring.Dtos;
 [JsonConverter(typeof(JsonStringEnumConverter<ProjectIncidentKind>))]
 public enum ProjectIncidentKind
 {
-    Incident,
+    Incident = 0,
     /// <summary>Something the team tells the app's users, such as a new feature or a change, with no impact.</summary>
-    Announcement
+    Announcement = 1
 }
 
 [JsonConverter(typeof(JsonStringEnumConverter<ProjectIncidentPhase>))]
 public enum ProjectIncidentPhase
 {
-    Investigating,
-    Identified,
-    Monitoring,
-    Resolved
+    Investigating = 0,
+    Identified = 1,
+    Monitoring = 2,
+    Resolved = 3
 }
 
 [JsonConverter(typeof(JsonStringEnumConverter<ProjectAlertChannel>))]
 public enum ProjectAlertChannel
 {
-    Push,
-    Email,
-    Sms,
-    Webhook
+    Push = 0,
+    Email = 1,
+    Sms = 2,
+    Webhook = 3
 }
 
 /// <summary>The shape a webhook's body takes: Slack's and Discord's incoming webhooks, a Microsoft Teams workflow's Adaptive Card, or plain JSON.</summary>
 [JsonConverter(typeof(JsonStringEnumConverter<ProjectWebhookFormat>))]
 public enum ProjectWebhookFormat
 {
-    Slack,
-    Discord,
-    Teams,
-    Json
+    Slack = 0,
+    Discord = 1,
+    Teams = 2,
+    Json = 3
 }
 
 /// <summary>Why an alert didn't reach its route; the page words it in the reader's language.</summary>
 [JsonConverter(typeof(JsonStringEnumConverter<ProjectAlertProblem>))]
 public enum ProjectAlertProblem
 {
-    Failed,
+    Failed = 0,
     /// <summary>None of the member's devices allows notifications from bit Fabric.</summary>
-    NoDevice,
-    NoConfirmedEmail,
-    NoConfirmedPhoneNumber,
-    InvalidWebhook,
+    NoDevice = 1,
+    NoConfirmedEmail = 2,
+    NoConfirmedPhoneNumber = 3,
+    InvalidWebhook = 4,
     /// <summary>The webhook answered with an error, its status code in <c>ProblemStatusCode</c>.</summary>
-    WebhookRefused
+    WebhookRefused = 5
 }
 
 [JsonConverter(typeof(JsonStringEnumConverter<ProjectAlertKind>))]
 public enum ProjectAlertKind
 {
-    Opened,
-    Escalated,
-    Resolved,
+    Opened = 0,
+    Escalated = 1,
+    Resolved = 2,
     /// <summary>The app stopped accepting bit Fabric's approval, so someone has to reconnect it.</summary>
-    ConnectionLost,
-    Test
+    ConnectionLost = 3,
+    Test = 4
 }
 
 /// <summary>An incident as the project's page shows it, its texts in the reader's language.</summary>

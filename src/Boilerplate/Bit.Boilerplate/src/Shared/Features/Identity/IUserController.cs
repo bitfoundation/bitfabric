@@ -61,7 +61,7 @@ public interface IUserController : IAppController
 
     [HttpPost]
     [Route("~/api/v1/[controller]/2fa")]
-    Task<TwoFactorAuthResponseDto> TwoFactorAuth(TwoFactorAuthRequestDto request, CancellationToken cancellationToken) => default!;
+    Task<TwoFactorAuthResponseDto> TwoFactorAuth(TwoFactorAuthRequestDto request, CancellationToken cancellationToken);
 
     [HttpPost]
     Task<ElevatedAccessTokenSentDto> SendElevatedAccessToken(CancellationToken cancellationToken);

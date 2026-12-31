@@ -26,10 +26,10 @@ public interface IProductViewController : IAppController
 
     /// <summary>Anyone rates a product once, signed in or not, and rating it again changes it. The answer is the product with the rating counted in.</summary>
     [HttpPost("{id}")]
-    Task<ProductDto> Rate(int id, ProductRatingDto dto, CancellationToken cancellationToken) => default!;
+    Task<ProductDto> Rate(int id, ProductRatingDto dto, CancellationToken cancellationToken);
 
     /// <summary>Takes a signed-in shopper. The review shows once an admin approves it, and takes the place of the one they sent before.</summary>
     /// <param name="visitorId"><inheritdoc cref="ProductRatingDto.VisitorId"/></param>
-    [HttpPost("{id}/{visitorId}")]
-    Task AddReview(int id, Guid visitorId, ProductReviewDto dto, CancellationToken cancellationToken) => default!;
+    [HttpPost("{id}/{visitorId}"), AuthorizedApi]
+    Task AddReview(int id, Guid visitorId, ProductReviewDto dto, CancellationToken cancellationToken);
 }

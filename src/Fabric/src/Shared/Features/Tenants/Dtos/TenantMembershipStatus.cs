@@ -2,8 +2,8 @@ namespace Bit.Fabric.Shared.Features.Tenants.Dtos;
 
 public enum TenantMembershipStatus
 {
-    None,
-    Invited,
-    Member,
-    Disabled
+    None = 0,
+    Invited = 1,
+    Member = 2,
+    Disabled = 3
 }

@@ -123,12 +123,12 @@ public partial class LicenseTeamDto
 public enum LicenseState
 {
     /// <summary>In force, with more than a month to go.</summary>
-    InForce,
+    InForce = 0,
     /// <summary>In force, ending within a month: time to renew it.</summary>
-    EndingSoon,
+    EndingSoon = 1,
     /// <summary>Ended, within the two weeks bit CLI keeps working after.</summary>
-    InGrace,
-    Ended
+    InGrace = 2,
+    Ended = 3
 }
 
 /// <summary>A license a team holds, as the Licenses page lists it.</summary>
@@ -171,13 +171,13 @@ public partial class LicenseDto
 public enum ProjectLicenseKind
 {
     /// <summary>bit Fabric doesn't know the project's id yet: its app hasn't reported one and the team got no license for it.</summary>
-    Unknown,
+    Unknown = 0,
     /// <summary>The project's id is known, without a trial or a license.</summary>
-    None,
-    Trial,
-    TrialEnded,
-    Licensed,
-    LicenseEnded
+    None = 1,
+    Trial = 2,
+    TrialEnded = 3,
+    Licensed = 4,
+    LicenseEnded = 5
 }
 
 /// <summary>A project's license as the projects' Licenses tab shows it.</summary>

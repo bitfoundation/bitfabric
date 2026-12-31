@@ -20,8 +20,8 @@ public static partial class UriExtensions
 
         /// <summary>
         /// Reads culture from either route segment or query string.
-        /// https://adminpanel.bitpaltform.dev/en-US/categories
-        /// https://adminpanel.bitpaltform.dev/categories?culture=en-US
+        /// https://example.com/en-US/categories
+        /// https://example.com/categories?culture=en-US
         /// </summary>
         public string? GetCulture()
         {
@@ -96,9 +96,9 @@ public static partial class UriExtensions
         /// <c>?otp=</c> - and <c>ITelemetryContext.PageUrl</c> is copied into the scope of every error record, which
         /// `DiagnosticLogger` keeps, the chatbot's `CheckLastError` tool reads, and Sentry/App Insights/OTLP export.
         /// <br/>
-        /// Masking every value rather than a list of known-sensitive names is deliberate: this is a template, and a
-        /// consumer's own token-carrying route would not be on any list this file could ship. The parameter names are
-        /// kept because they are what makes a log record diagnosable.
+        /// Masking every value rather than a list of known-sensitive names is deliberate: a new token-carrying route
+        /// would be missing from any such list. The parameter names are kept because they are what makes a log record
+        /// diagnosable.
         /// </remarks>
         public string GetUrlWithMaskedQueryValues()
         {

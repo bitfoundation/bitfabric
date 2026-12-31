@@ -131,7 +131,7 @@ public static partial class IClientCoreServiceCollectionExtensions
             services.AddSessioned<OfflineDb>();
             //#endif
 
-            services.AddTypedHttpClients(); // See Boilerplate.Shared/Controllers/Readme.md
+            services.AddTypedHttpClients(); // See src/Shared/Features/Readme.md
 
             //#if (signalR == true)
             services.AddScoped<IRetryPolicy, SignalRInfiniteRetryPolicy>();

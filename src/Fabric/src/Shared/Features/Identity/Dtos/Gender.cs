@@ -2,7 +2,7 @@ namespace Bit.Fabric.Shared.Features.Identity.Dtos;
 
 public enum Gender
 {
-    Other,
-    Male,
-    Female,
+    Other = 0,
+    Male = 1,
+    Female = 2,
 }

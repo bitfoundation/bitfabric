@@ -1,62 +1,39 @@
-**Bit.SourceGenerator interface based HttpClient proxy generator**
+# How the app calls the api
 
-Getting started:
-
-1- Creating a Custom Interface:
-Define an interface, for instance, `IUserController`, extending `IAppController`.
+An interface in this project describes a controller, and Bit.SourceGenerators writes the client that calls it. A component injects the interface and calls its methods:
 
 ```csharp
-public interface IUserController : IAppController
+[AutoInject] private IUserController userController = default!;
 ```
 
-2- Simply inject these interfaces into your client side classes, and you're all set!
+While a page is prerendered, the answers are kept for the browser, so a page needs no `PersistentComponentState` or `[PersistentState]` of its own.
 
-3- `Optionaly` implement that interface in server project.
+## Adding an endpoint
 
-```csharp
-public class UserController : AppControllerBase, IUserController
-```
-Interface implementation on the server-side is not mandatory nor possible in some situations (For example ASP.NET Core Minimal API)
+1. **The interface**, next to its DTOs: `[Route("api/v1/[controller]/[action]/")] public interface IUserController : IAppController`. A method takes a `CancellationToken` and has the verb and the parameters of its address: `[HttpGet("{id}")]` for a part of the path, `[HttpGet("{?from,to}")]` for the query string.
+2. **`[AuthorizedApi]`** on the interface, or on the methods that need a signed-in user. Without it, a call with an expired token first goes to the server, gets a 401 and is sent again.
+3. **The controller**, in Server.Api: `public partial class UserController : AppControllerBase, IUserController`. Implementing the interface makes the build fail when a method is missing, but not when the verb or the address differs: that answers 404 or 405.
+4. **Who may call it**: `[Authorize(Policy = AppFeatures...)]` or `[AllowAnonymous]` on the controller or the action, and `[ApiVersion(1)]` on the controller.
+5. **JSON**: a `[JsonSerializable]` line for every type a method takes or returns, `List<T>` and `PagedResponse<T>` included, in `AppJsonContext`, or in `IdentityJsonContext` for identity's. `EveryCallFindsItsJsonTypesTests` fails without it.
+6. **A refusal** is a `BadRequestException`, a `ResourceNotFoundException` or another `RestException`: the client throws the same exception again, with its message translated.
 
-There are no restrictions when designing server-side APIs. You can leverage features such as Api versioning, OData, ASP.NET Core Minimal API,
-custom middleware, and more. On the client side, use HttpClient and optionally employ Bit.SourceGenerators.
+A method the server can't write the same way, such as `Refresh`, which returns an `ActionResult`, or a list that takes `ODataQueryOptions`, ends with `=> default!` in the interface, so the controller builds without it:
 
-**Note:** If you implement the interface on the server-side, C# compiler ensure
-that methods seen by the client in `IUserController` are present in `UserController` during build.
-
-**Note:** Server-side methods may have conditions that make direct definition in the client-side interface challenging.
-For example, an `Upload` method in `AttachmentController` has `IFormFile`,
-and `Refresh` method of `IdentityController` returns `ActionResult` and these types are not present in client side.
-In this case you can still use `Bit.SourceGenerators`, but in order to prevent C# compiler's build error, write the followings:
 ```csharp
 [HttpPost]
 Task<TokenResponseDto> Refresh(RefreshTokenRequestDto request, CancellationToken cancellationToken) => default!;
 ```
-instead of
+
+## Asking for a page, a filter or an order
+
+`WithQuery` adds to a call's query string, and `ODataQuery` writes OData's options:
+
 ```csharp
-[HttpPost]
-Task<TokenResponseDto> Refresh(RefreshTokenRequestDto request, CancellationToken cancellationToken);
+await userManagementController.WithQuery(new ODataQuery { Top = 10, Skip = 20, OrderBy = nameof(UserDto.FullName) }).GetUsers(CurrentCancellationToken);
 ```
 
-**Convention Over Configuration:**
+`src/Server/Boilerplate.Server.Api/Features/Mappers.md` says how the server answers it.
 
-While following the Convention over Configuration principle, methods like `GetCurrentUser` in `IUserController` send requests to `api/v1/User/GetCurrentUser`,
-you are not bound by this convention. Use any `RoutePrefix` you prefer, as long as your API is accepting/returning json you're all set!
+## Calling something else
 
-**Important**: IAppControllers support pre-render state internally using `IPrerenderStateService`, so you don't need to handle it manually using `PersistentComponentState` or `[PersistentState]`.
-
-**Advanced sample**:
-Explore `IMinimalApiSampleController` for example of ASP.NET Core Minimal API that has the following characteristics:
-
-1- No server-side web api controllers because of ASP.NET Core Minimal API.
-
-2- Receiving output as `JsonElement`.
-
-3- Example of Query String.
-
-Another advanced example is the direct GitHub API call made at client-side by `IStatisticsController.GetGitHubStats`,
-which combines an absolute `[Route]` with `[ExternalApi]` so the client's message handlers skip it (no access token,
-no `X-Origin`, no exception translation).
-
-**Note:** We support [RFC6570](https://datatracker.ietf.org/doc/html/rfc6570) for request url templates thanks to [DoLess.UriTemplates](https://github.com/letsar/DoLess.UriTemplates?tab=readme-ov-file#examples)!
-
+`IMinimalApiSampleController` calls a minimal API, which has no controller to implement the interface, and reads the answer as a `JsonElement`. `IStatisticsController.GetGitHubStats` calls GitHub from the client: an absolute `[Route]`, and `[ExternalApi]`, so it carries no access token and none of the app's headers. A failure still arrives as one of the app's exceptions.
