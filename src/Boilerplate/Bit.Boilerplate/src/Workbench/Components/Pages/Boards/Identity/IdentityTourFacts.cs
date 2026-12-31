@@ -160,7 +160,7 @@ public static class IdentityTourFacts
         "Both ride in the access token, so checking them costs nothing; a change shows at the next refresh.",
         [
             new GuideText($"Roles are coarse groups, and a user can hold several: {IdentityFacts.Roles}. Features are fine-grained permissions, kept as `features` claims on a user or a role, and a user gets those of every role they hold. Both are read again each time a token is issued, at sign-in and at every refresh, and written into it. So a check costs nothing per request, and a change shows within the access token's 5 minutes, at the next refresh."),
-            new GuideText("`AppFeatures` declares the app's features in groups: `Management`, `System`, `AdminPanel` and `Todo`. The app makes one policy per feature by itself, so declaring a feature is all it takes to `[Authorize]` on it. Their values are short, like `\"1.1\"`, because every one rides in every JWT; each must be unique, or the app refuses to start."),
+            new GuideText("`AppFeatures` declares the app's features in groups, such as `Management` and `System`. The app makes one policy per feature by itself, so declaring a feature is all it takes to `[Authorize]` on it. Their values are short, like `\"1.1\"`, because every one rides in every JWT; each must be unique, or the app refuses to start."),
             new GuideCode(IdentityFacts.Features),
             new GuideText("Grant a feature to a role, or to one user, on the roles and users pages. Apply it like any other policy, and stack them: every attribute has to pass."),
             new GuideCode(IdentityFacts.UsersPage),

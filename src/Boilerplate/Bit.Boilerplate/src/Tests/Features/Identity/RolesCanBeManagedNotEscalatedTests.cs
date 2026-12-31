@@ -52,9 +52,9 @@ public class RolesCanBeManagedNotEscalatedTests
         Assert.Contains(takenName, refusal.Message, "The admin isn't told what was refused.");
 
         // Changing one of a role's features leaves its others in place.
-        var featuresRoleId = await CreateRole(roles, AppFeatures.AdminPanel.Dashboard_View, AppFeatures.Todo.Todo_Manage_Self);
-        await roles.UpdateClaims(featuresRoleId, [Feature(AppFeatures.AdminPanel.Dashboard_View)], cancellationToken);
-        Assert.AreSequenceEqual(new[] { AppFeatures.AdminPanel.Dashboard_View, AppFeatures.Todo.Todo_Manage_Self }, await ReadClaimValues(server, featuresRoleId, AppClaimTypes.FEATURES), SequenceOrder.InAnyOrder);
+        var featuresRoleId = await CreateRole(roles, AppFeatures.Management.Audit_View, AppFeatures.Todo.Todo_Manage_Self);
+        await roles.UpdateClaims(featuresRoleId, [Feature(AppFeatures.Management.Audit_View)], cancellationToken);
+        Assert.AreSequenceEqual(new[] { AppFeatures.Management.Audit_View, AppFeatures.Todo.Todo_Manage_Self }, await ReadClaimValues(server, featuresRoleId, AppClaimTypes.FEATURES), SequenceOrder.InAnyOrder);
 
         // The global admin role can't be emptied with one click, while any other role can.
         var globalAdminRoleId = await ReadRoleId(server, AppRoles.GlobalAdmin);
@@ -86,9 +86,9 @@ public class RolesCanBeManagedNotEscalatedTests
         {
             var claim = new ClaimDto { ClaimType = forbidden[0], ClaimValue = forbidden[1] };
 
-            await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => roles.AddClaims(escalationRoleId, [claim], cancellationToken), $"{forbidden[0]} was granted.");
-            await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => roles.UpdateClaims(escalationRoleId, [claim], cancellationToken), $"{forbidden[0]} was granted.");
-            await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => roles.AddClaims(escalationRoleId, [Feature(AppFeatures.AdminPanel.Dashboard_View), claim], cancellationToken), $"{forbidden[0]} was granted along with a feature.");
+            await Assert.ThrowsExactlyAsync<ForbiddenException>(() => roles.AddClaims(escalationRoleId, [claim], cancellationToken), $"{forbidden[0]} was granted.");
+            await Assert.ThrowsExactlyAsync<ForbiddenException>(() => roles.UpdateClaims(escalationRoleId, [claim], cancellationToken), $"{forbidden[0]} was granted.");
+            await Assert.ThrowsExactlyAsync<ForbiddenException>(() => roles.AddClaims(escalationRoleId, [Feature(AppFeatures.Management.Audit_View), claim], cancellationToken), $"{forbidden[0]} was granted along with a feature.");
         }
 
         Assert.AreEqual(0, await CountClaims(server, escalationRoleId), "A refused request wrote claims.");
@@ -122,7 +122,7 @@ public class RolesCanBeManagedNotEscalatedTests
         await managersRoles.SetUserRole(new() { UserId = managerId, RoleId = leanerRoleId, IsInRole = true }, cancellationToken);
         Assert.IsTrue(await IsInRole(server, managerId, leanerRoleId));
 
-        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersRoles.SetUserRole(new() { UserId = managerId, RoleId = richerRoleId, IsInRole = true }, cancellationToken));
+        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => managersRoles.SetUserRole(new() { UserId = managerId, RoleId = richerRoleId, IsInRole = true }, cancellationToken));
         Assert.IsFalse(await IsInRole(server, managerId, richerRoleId));
 
         //#if (multitenant == true)
@@ -136,7 +136,7 @@ public class RolesCanBeManagedNotEscalatedTests
                 .SingleAsync(cancellationToken);
         }
 
-        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersRoles.SetUserRole(new() { UserId = managerId, RoleId = tenantAdminRoleId, IsInRole = true }, cancellationToken));
+        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => managersRoles.SetUserRole(new() { UserId = managerId, RoleId = tenantAdminRoleId, IsInRole = true }, cancellationToken));
         Assert.IsFalse(await IsInRole(server, managerId, tenantAdminRoleId));
         //#endif
 
@@ -145,9 +145,9 @@ public class RolesCanBeManagedNotEscalatedTests
         await roles.SetUserRole(new() { UserId = managerId, RoleId = managersRoleId, IsInRole = false }, cancellationToken);
         await roles.SetUserRole(new() { UserId = managerId, RoleId = leanerRoleId, IsInRole = false }, cancellationToken);
 
-        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersRoles.SetUserRole(new() { UserId = managerId, RoleId = managersRoleId, IsInRole = true }, cancellationToken));
+        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => managersRoles.SetUserRole(new() { UserId = managerId, RoleId = managersRoleId, IsInRole = true }, cancellationToken));
         Assert.IsFalse(await IsInRole(server, managerId, managersRoleId));
-        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersRoles.AddClaims(escalationRoleId, [Feature(AppFeatures.Management.Roles_Manage)], cancellationToken));
+        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => managersRoles.AddClaims(escalationRoleId, [Feature(AppFeatures.Management.Roles_Manage)], cancellationToken));
     }
 
     private static ClaimDto PrivilegedDevices(string value) => new() { ClaimType = AppClaimTypes.MAX_PRIVILEGED_SESSIONS, ClaimValue = value };

@@ -1,3 +1,4 @@
+using Boilerplate.Shared.Features.Audit;
 using Boilerplate.Shared.Features.Identity.Dtos;
 using Boilerplate.Server.Api.Features.Tenants;
 
@@ -52,6 +53,30 @@ public class ManagingUsersStaysInTheTenantTests
 
         await using var scope = server.ApiApp.Services.CreateAsyncScope();
         Assert.IsFalse(await scope.ServiceProvider.GetRequiredService<AppDbContext>().UserSessions.AnyAsync(session => session.UserId == adminId, cancellationToken));
+    }
+
+    [TestMethod]
+    public async Task ARemovedMembersSessions_Should_EndInTheActivityLogToo()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        await using var ownerClient = server.CreateAppClient();
+        var (tenantId, ownerId) = await TenantTestUtils.CreateTenant(ownerClient, cancellationToken);
+
+        await using var memberClient = server.CreateAppClient();
+        var memberId = await TenantTestUtils.Join(memberClient, ownerClient, tenantId, cancellationToken);
+
+        await ownerClient.GetController<IUserManagementController>().Delete(memberId, cancellationToken);
+
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        Assert.IsFalse(await dbContext.UserSessions.AnyAsync(session => session.UserId == memberId, cancellationToken));
+
+        var ended = await dbContext.AuditEntries.SingleAsync(row => row.AboutUserId == memberId && row.Action == AuditAction.SessionRevoked, cancellationToken);
+        Assert.AreEqual((ownerId, tenantId), (ended.UserId, ended.TenantId));
     }
 
     [TestMethod]

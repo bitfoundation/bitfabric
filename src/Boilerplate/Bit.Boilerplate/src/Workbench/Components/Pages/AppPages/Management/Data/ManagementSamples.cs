@@ -21,7 +21,9 @@ public static class ManagementSamples
         //#endif
         (Role(3, AppRoles.Members), [0, 1, 2, 4, 5], [Feature(AppFeatures.Todo.Todo_Manage_Self)]),
         (Role(4, AppRoles.Premium), [2, 4], [Quota(AppQuotas.MaxPrivilegedSessions, 5)]),
+        //#if (module == "Admin")
         (Role(5, AppRoles.EarlyAdopters), [3], [Feature(AppFeatures.AdminPanel.Dashboard_Customize)]),
+        //#endif
         (Role(6, WorkbenchDemoUsers.SupportRole), [3], [.. WorkbenchDemoUsers.Find(3).Features!.Select(Feature)])
     ];
 

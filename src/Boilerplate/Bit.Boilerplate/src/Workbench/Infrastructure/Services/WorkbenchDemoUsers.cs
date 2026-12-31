@@ -15,7 +15,12 @@ public static class WorkbenchDemoUsers
         new(nameof(WorkbenchStrings.DemoUserSaleh), "saleh@bitfabric.co", StoreManagerRole),
         new(nameof(WorkbenchStrings.DemoUserZahra), "zahra@bitfabric.co", AppRoles.Members),
         new(nameof(WorkbenchStrings.DemoUserMina), "mina@bitfabric.co", SupportRole,
-            [AppFeatures.Management.Users_View, AppFeatures.UserGroupsPage, AppFeatures.AdminPanel.Dashboard_View, AppFeatures.AdminPanel.ProductCatalog_View]),
+            [
+                //#if (module == "Admin")
+                AppFeatures.AdminPanel.Dashboard_View, AppFeatures.AdminPanel.ProductCatalog_View,
+                //#endif
+                AppFeatures.Management.Users_View, AppFeatures.UserGroupsPage
+            ]),
     ];
 
     public static IReadOnlyList<string> TenantKeys { get; } =

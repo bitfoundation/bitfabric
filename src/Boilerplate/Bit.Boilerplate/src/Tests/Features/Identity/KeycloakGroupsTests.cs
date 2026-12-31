@@ -42,6 +42,12 @@ public class KeycloakGroupsTests
         Assert.IsTrue(user.IsInRole(AppRoles.GlobalAdmin));
         Assert.IsTrue(user.IsInRole("support"));
         //#if (multitenant == true)
+        Assert.AreEqual(AppQuotas.UNLIMITED, user.GetQuota(AppQuotas.MaxTenants), "The group's features came without its quotas.");
+        //#endif
+        //#if (signalR == true)
+        Assert.AreEqual(client.Services.GetRequiredService<SharedSettings>().MaxVoiceCallMinutes, user.GetQuota(AppQuotas.MaxVoiceCallMinutes), "The group's features came without its quotas.");
+        //#endif
+        //#if (multitenant == true)
         Assert.IsFalse(user.IsInRole(AppRoles.TenantAdmin), "Keycloak's groups name no tenant, so this one would make an admin of every tenant.");
         //#endif
     }

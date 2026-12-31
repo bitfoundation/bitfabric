@@ -23,10 +23,11 @@ public class AppRoles
     /// Roles the system itself depends on, so they may not be renamed or deleted.
     /// <see cref="Members"/> is included because a team's invitees are assigned to it by name
     /// (See UserManagerExtensions.AssignMembersRole).
+    /// A name in other capitals is the same one to some databases.
     /// </summary>
     public static bool IsBuiltInRole(string name)
     {
-        return name is GlobalAdmin
+        return name.ToLowerInvariant() is GlobalAdmin
             or TenantAdmin
             or Members
             ;

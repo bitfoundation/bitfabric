@@ -247,6 +247,7 @@
                             <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.NotifyUserGroupHint)]</BitText>
                             <BitTextField @bind-Value="@notificationMessage"
                                           FullWidth
+                                          MaxLength="SendNotificationToRoleDto.MaxMessageLength"
                                           Multiline Rows="3"
                                           Immediate DebounceTime="300"
                                           Label="@Localizer[nameof(AppStrings.RoleNotificationLabel)]" />

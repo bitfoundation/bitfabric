@@ -131,7 +131,7 @@
     <comment>Error for duplicate emails</comment>
   </data>
   <data name="DuplicateRoleName" xml:space="preserve">
-    <value>Role name '{0}' is already taken.</value>
+    <value>User group name '{0}' is already taken.</value>
     <comment>Error for duplicate roles</comment>
   </data>
   <data name="DuplicateUserName" xml:space="preserve">
@@ -143,7 +143,7 @@
     <comment>Invalid email</comment>
   </data>
   <data name="InvalidRoleName" xml:space="preserve">
-    <value>Role name '{0}' is invalid.</value>
+    <value>User group name '{0}' is invalid.</value>
     <comment>Error for invalid role names</comment>
   </data>
   <data name="InvalidUserName" xml:space="preserve">
@@ -823,6 +823,12 @@ Any device past {0} signs in with fewer features.</value>
   </data>
   <data name="UserCantUnassignAllGlobalAdminsErrorMessage" xml:space="preserve">
     <value>There must be at least one global admin who isn't disabled. Add another one first.</value>
+  </data>
+  <data name="CallerLacksFeatureErrorMessage" xml:space="preserve">
+    <value>You can only do this if you have '{0}' yourself.</value>
+  </data>
+  <data name="QuotaAboveCallersLimitErrorMessage" xml:space="preserve">
+    <value>'{0}' can't go above your own limit, {1}.</value>
   </data>
   <data name="UserCantChangeSuperAdminRoleClaimsErrorMessage" xml:space="preserve">
     <value>Super admin permissions may not be modified.</value>

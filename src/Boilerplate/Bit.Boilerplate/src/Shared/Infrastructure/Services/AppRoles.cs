@@ -28,7 +28,7 @@ public class AppRoles
     public const string Premium = "premium";
 
     /// <summary>
-    /// An example of a group that gets a feature before everyone (See <see cref="AppFeatures.AdminPanel.Dashboard_Customize"/>). Seeded, not built in.
+    /// An example of a group that gets a feature before everyone. Seeded, not built in.
     /// </summary>
     public const string EarlyAdopters = "early-adopters";
 
@@ -36,10 +36,11 @@ public class AppRoles
     /// Roles the system itself depends on, so they may not be renamed or deleted.
     /// <see cref="Members"/> is included because new accounts are assigned to it by name during sign-up
     /// (See UserManagerExtensions.CreateUserWithMembersRole).
+    /// A name in other capitals is the same one to some databases.
     /// </summary>
     public static bool IsBuiltInRole(string name)
     {
-        return name is GlobalAdmin
+        return name.ToLowerInvariant() is GlobalAdmin
             //#if (multitenant == true)
             or TenantAdmin
             //#endif

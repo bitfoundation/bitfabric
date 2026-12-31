@@ -118,8 +118,8 @@ public partial class LicenseTests
         var ownersRoles = owner.GetController<IRoleManagementController>();
 
         var ownGroup = await ownersRoles.Create(new() { Id = Guid.CreateVersion7(), Name = $"friends-{Guid.NewGuid():N}" }, TestContext.CancellationToken);
-        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => ownersRoles.AddClaims(ownGroup.Id, [FreeLicensesClaim("10")], TestContext.CancellationToken));
-        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => ownersRoles.UpdateClaims(ownGroup.Id, [FreeLicensesClaim("10")], TestContext.CancellationToken));
+        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => ownersRoles.AddClaims(ownGroup.Id, [FreeLicensesClaim("10")], TestContext.CancellationToken));
+        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => ownersRoles.UpdateClaims(ownGroup.Id, [FreeLicensesClaim("10")], TestContext.CancellationToken));
 
         await using var admin = server.CreateAppClient();
         var (adminEmail, adminId) = await TestAccountUtils.CreateAndSignIn(admin, TestContext.CancellationToken);
@@ -132,7 +132,7 @@ public partial class LicenseTests
         await adminsRoles.AddClaims(partners.Id, [FreeLicensesClaim("10")], TestContext.CancellationToken);
 
         var ownerId = await UserIdOf(server, ownerEmail);
-        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => ownersRoles.SetUserRole(new() { RoleId = partners.Id, UserId = ownerId, IsInRole = true }, TestContext.CancellationToken));
+        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => ownersRoles.SetUserRole(new() { RoleId = partners.Id, UserId = ownerId, IsInRole = true }, TestContext.CancellationToken));
 
         Assert.Contains(AppFeatures.System.FreeLicenses_Manage, AppFeatures.GetGlobalAdminFeatures().Select(feature => feature.Value).ToArray());
         Assert.DoesNotContain(AppFeatures.System.FreeLicenses_Manage, AppFeatures.GetTenantAdminFeatures().Select(feature => feature.Value).ToArray());

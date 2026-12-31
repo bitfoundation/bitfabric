@@ -49,9 +49,6 @@ public class AppFeatures
         public const string Notifications_Send = "1.5";
         //#endif
 
-        [Display(Name = nameof(AppStrings.FeaturePersonalDataExport), Description = nameof(AppStrings.FeaturePersonalDataExportDescription))]
-        public const string PersonalData_Export = "1.6";
-
         [Display(Name = nameof(AppStrings.FeatureUsersView), Description = nameof(AppStrings.FeatureUsersViewDescription))]
         public const string Users_View = "1.7";
 
@@ -95,22 +92,34 @@ public class AppFeatures
 
         [Display(Name = nameof(AppStrings.FeatureOperationsView), Description = nameof(AppStrings.FeatureOperationsViewDescription))]
         public const string Operations_View = "2.4";
+
+        /// <summary>
+        /// An export holds all the app keeps of the user, whichever tenant it is from, so no tenant's admin has it.
+        /// </summary>
+        [Display(Name = nameof(AppStrings.FeaturePersonalDataExport), Description = nameof(AppStrings.FeaturePersonalDataExportDescription))]
+        public const string PersonalData_Export = "1.6";
     }
+    //#if (module == "Admin" || module == "Sales")
 
     public class AdminPanel
     {
+        //#if (module == "Admin")
         [Display(Name = nameof(AppStrings.FeatureDashboardView), Description = nameof(AppStrings.FeatureDashboardViewDescription))]
         public const string Dashboard_View = "3.0";
 
+        //#endif
         [Display(Name = nameof(AppStrings.FeatureProductCatalogManage), Description = nameof(AppStrings.FeatureProductCatalogManageDescription))]
         public const string ProductCatalog_Manage = "3.1";
+        //#if (module == "Admin")
 
         [Display(Name = nameof(AppStrings.FeatureDashboardCustomize), Description = nameof(AppStrings.FeatureDashboardCustomizeDescription))]
         public const string Dashboard_Customize = "3.2";
 
         [Display(Name = nameof(AppStrings.FeatureProductCatalogView), Description = nameof(AppStrings.FeatureProductCatalogViewDescription))]
         public const string ProductCatalog_View = "3.3";
+        //#endif
     }
+    //#endif
 
     public class Todo
     {
@@ -148,7 +157,9 @@ public class AppFeatures
         [Management.Tenant_Manage] = [Management.Tenant_Invite],
         [Management.Users_Manage_Global] = [Management.Users_Manage, Management.Users_View],
         //#endif
+        //#if (module == "Admin")
         [AdminPanel.ProductCatalog_Manage] = [AdminPanel.ProductCatalog_View],
+        //#endif
     };
 
     /// <summary>The <see cref="AppStrings"/> key of each group's name.</summary>
@@ -158,7 +169,9 @@ public class AppFeatures
         {
             nameof(Management) => nameof(AppStrings.FeatureGroupManagement),
             nameof(System) => nameof(AppStrings.FeatureGroupSystem),
+            //#if (module == "Admin" || module == "Sales")
             nameof(AdminPanel) => nameof(AppStrings.FeatureGroupAdminPanel),
+            //#endif
             nameof(Todo) => nameof(AppStrings.FeatureGroupTodo),
             _ => group.Name
         };

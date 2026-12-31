@@ -1,4 +1,5 @@
 //+:cnd:noEmit
+using System.Reflection;
 //#if (signalR == true)
 using Boilerplate.Server.Api.Features.Chatbot.VoiceCall;
 //#endif
@@ -12,6 +13,8 @@ namespace Boilerplate.Server.Api.Features.Identity.Services;
 public partial class ClaimGrantRules
 {
     [AutoInject] private ServerApiSettings settings = default!;
+
+    [AutoInject] private IStringLocalizer<AppStrings> localizer = default!;
 
     [AutoInject] private AppDbContext dbContext = default!;
 
@@ -77,8 +80,7 @@ public partial class ClaimGrantRules
     {
         caller = await WithStoredAccess(caller, cancellationToken);
 
-        if (caller.HasFeature(AppFeatures.Management.Roles_Manage) is false)
-            throw new UnauthorizedException().WithData("Reason", "The caller doesn't manage the access of others any more.");
+        EnsureCallerHasFeature(caller, AppFeatures.Management.Roles_Manage);
 
         EnsureCallerHolds(caller, claims);
     }
@@ -92,20 +94,18 @@ public partial class ClaimGrantRules
         foreach (var claim in claims)
         {
             if (GrantableClaimTypes.Contains(claim.ClaimType) is false || claim.ClaimValue is null)
-                throw new UnauthorizedException().WithData("Reason", $"The claim type '{claim.ClaimType}' cannot be granted.");
+                throw new ForbiddenException().WithData("Reason", $"The claim type '{claim.ClaimType}' cannot be granted.");
 
             if (claim.ClaimType is AppClaimTypes.FEATURES)
             {
-                if (caller.HasFeature(claim.ClaimValue) is false)
-                    throw new UnauthorizedException().WithData("Reason", $"Caller does not have the feature claim '{claim.ClaimValue}' and cannot grant it.");
-
+                EnsureCallerHasFeature(caller, claim.ClaimValue);
                 continue;
             }
 
             var quota = AppQuotas.Find(claim.ClaimType)!;
 
-            if (quota.RequiredFeature is not null && caller.HasFeature(quota.RequiredFeature) is false)
-                throw new UnauthorizedException().WithData("Reason", $"Only the holders of '{quota.RequiredFeature}' may set '{quota.ClaimType}'.");
+            if (quota.RequiredFeature is not null)
+                EnsureCallerHasFeature(caller, quota.RequiredFeature);
 
             if (int.TryParse(claim.ClaimValue, CultureInfo.InvariantCulture, out var value) is false
                 || (value is AppQuotas.UNLIMITED ? quota.AllowsUnlimited is false : value < quota.Min || value > quota.MaxIn(settings)))
@@ -119,7 +119,7 @@ public partial class ClaimGrantRules
             var callersValue = caller.GetQuota(quota) ?? GetDefault(quota);
 
             if (callersValue is not AppQuotas.UNLIMITED && (value is AppQuotas.UNLIMITED || value > callersValue))
-                throw new UnauthorizedException().WithData("Reason", $"Caller cannot grant a '{quota.ClaimType}' value higher than their own.");
+                throw AboveCallersLimit(quota, callersValue);
         }
     }
 
@@ -136,9 +136,7 @@ public partial class ClaimGrantRules
 
             if (claim.ClaimType is AppClaimTypes.FEATURES)
             {
-                if (caller.HasFeature(claim.ClaimValue) is false)
-                    throw new UnauthorizedException().WithData("Reason", $"Caller does not have the feature claim '{claim.ClaimValue}' and cannot remove it.");
-
+                EnsureCallerHasFeature(caller, claim.ClaimValue);
                 continue;
             }
 
@@ -146,9 +144,7 @@ public partial class ClaimGrantRules
 
             if (quota.RequiredFeature is not null)
             {
-                if (caller.HasFeature(quota.RequiredFeature) is false)
-                    throw new UnauthorizedException().WithData("Reason", $"Only the holders of '{quota.RequiredFeature}' may remove '{quota.ClaimType}'.");
-
+                EnsureCallerHasFeature(caller, quota.RequiredFeature);
                 continue;
             }
 
@@ -159,8 +155,24 @@ public partial class ClaimGrantRules
             var callersValue = caller.GetQuota(quota) ?? defaultValue;
 
             if (callersValue is not AppQuotas.UNLIMITED && (defaultValue is AppQuotas.UNLIMITED || callersValue < defaultValue))
-                throw new UnauthorizedException().WithData("Reason", $"Removing '{quota.ClaimType}' gives back the default, which is higher than the caller's own.");
+                throw AboveCallersLimit(quota, callersValue);
         }
+    }
+
+    private void EnsureCallerHasFeature(ClaimsPrincipal caller, string feature)
+    {
+        if (caller.HasFeature(feature))
+            return;
+
+        var (name, _, group) = AppFeatures.GetGlobalAdminFeatures().FirstOrDefault(f => f.Value == feature);
+        var nameKey = group?.GetField(name)?.GetCustomAttribute<DisplayAttribute>()?.Name;
+
+        throw new ForbiddenException(localizer[nameof(AppStrings.CallerLacksFeatureErrorMessage), nameKey is null ? feature : localizer[nameKey]]);
+    }
+
+    private ForbiddenException AboveCallersLimit(AppQuota quota, int callersValue)
+    {
+        return new(localizer[nameof(AppStrings.QuotaAboveCallersLimitErrorMessage), localizer[quota.Name], callersValue]);
     }
 
     //#if (multitenant == true)

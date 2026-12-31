@@ -7,7 +7,7 @@ public class AuthPolicies
     /// Having this policy/claim in access token means the user is allowed to view pages that require privileged access:
     /// the Todo, AdminPanel and management pages.
     ///
-    /// By default, each user is limited to 3 active sessions.
+    /// By default, each user is limited to 3 privileged sessions.
     /// The user's max privileged sessions' value is stored in <see cref="AppClaimTypes.MAX_PRIVILEGED_SESSIONS"/> claim.
     /// 
     /// Important: Do not apply this policy to the settings page, as users need access to manage and revoke their sessions there.

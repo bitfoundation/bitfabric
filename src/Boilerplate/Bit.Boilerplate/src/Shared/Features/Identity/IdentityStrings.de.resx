@@ -131,7 +131,7 @@
     <comment>Error for duplicate emails</comment>
   </data>
   <data name="DuplicateRoleName" xml:space="preserve">
-    <value>Rollenname '{0}' ist bereits vergeben.</value>
+    <value>Benutzergruppenname '{0}' ist bereits vergeben.</value>
     <comment>Error for duplicate roles</comment>
   </data>
   <data name="DuplicateUserName" xml:space="preserve">
@@ -143,7 +143,7 @@
     <comment>Invalid email</comment>
   </data>
   <data name="InvalidRoleName" xml:space="preserve">
-    <value>Rollenname '{0}' ist ungültig.</value>
+    <value>Benutzergruppenname '{0}' ist ungültig.</value>
     <comment>Error for invalid role names</comment>
   </data>
   <data name="InvalidUserName" xml:space="preserve">
@@ -823,6 +823,12 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
   </data>
   <data name="UserCantUnassignAllGlobalAdminsErrorMessage" xml:space="preserve">
     <value>Es muss mindestens einen globalen Admin geben, der nicht deaktiviert ist. Fügen Sie zuerst einen weiteren hinzu.</value>
+  </data>
+  <data name="CallerLacksFeatureErrorMessage" xml:space="preserve">
+    <value>Sie können das nur tun, wenn Sie selbst '{0}' haben.</value>
+  </data>
+  <data name="QuotaAboveCallersLimitErrorMessage" xml:space="preserve">
+    <value>'{0}' darf nicht über Ihrem eigenen Limit von {1} liegen.</value>
   </data>
   <data name="UserCantChangeSuperAdminRoleClaimsErrorMessage" xml:space="preserve">
     <value>Super-Admin-Berechtigungen dürfen nicht geändert werden.</value>
