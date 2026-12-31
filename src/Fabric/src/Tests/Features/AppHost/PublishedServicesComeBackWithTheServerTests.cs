@@ -4,7 +4,8 @@ using Aspire.Hosting.Testing;
 namespace Bit.Fabric.Tests.Features.AppHost;
 
 /// <summary>
-/// Docker leaves a container stopped after the server restarts unless its service says otherwise.
+/// Docker leaves a container stopped after the server restarts unless its service says otherwise, one the team adds to
+/// the app host included.
 /// </summary>
 [TestClass]
 public class PublishedServicesComeBackWithTheServerTests
@@ -20,6 +21,8 @@ public class PublishedServicesComeBackWithTheServerTests
         {
             var builder = await DistributedApplicationTestingBuilder.CreateAsync<Program>(
                 ["--operation", "publish", "--step", "publish-compose", "--output-path", folder.FullName], TestContext.CancellationToken);
+
+            builder.AddContainer("added-by-the-team", "nginx");
 
             await using var app = await builder.BuildAsync(TestContext.CancellationToken);
             await app.RunAsync(TestContext.CancellationToken);

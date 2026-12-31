@@ -312,7 +312,7 @@ public static class DockerComposePublishingExtensions
                     // Docker keeps all of a container's output otherwise, and the database's container stays for months.
                     service.Logging = new() { Driver = "json-file", Options = new() { ["max-size"] = "10m", ["max-file"] = "3" } };
 
-                    // The Aspire dashboard's too, or it stays down after the server restarts.
+                    // For a container added without a policy of its own, which would stay down after the server restarts.
                     service.Restart ??= "unless-stopped";
 
                     foreach (var (name, dependency) in service.DependsOn)
