@@ -175,6 +175,7 @@
     --bit-DatePicker-selected-background: #{fluent2(colorBrandBackgroundInvertedSelected)};
     --bit-DatePicker-selected-color: #{fluent2(colorNeutralForeground1Static)};
     --bit-DatePicker-selected-border-color: var(--bit-clr-pri);
+    --bit-DatePicker-invalid-color: #{fluent2(colorPaletteRedBorder2)};
     --bit-DateRangePicker-input-border-color: var(--bit-clr-brd-sec);
     --bit-DateRangePicker-placeholder-color: #{fluent2(colorNeutralForeground4)};
     --bit-DateRangePicker-icon-color: var(--bit-clr-fg-ter);

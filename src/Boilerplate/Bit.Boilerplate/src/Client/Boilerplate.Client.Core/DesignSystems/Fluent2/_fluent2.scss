@@ -1,7 +1,15 @@
+@use "sass:map";
+@use "sass:list";
+
 // The Fluent 2 design system's layer over bit BlazorUI's fluent2 preset. Its selectors weigh what the preset's do, so a
 // later rule of app.scss still overrides them.
 @import 'fluent2-tokens';
 @import 'fluent2-components';
+
+// The color the first dot of the accent color switcher gives back (See AppAccentColorSwitcher).
+:root:where([data-design-system="fluent2"]) {
+    --app-brand-color: #{list.nth(map.get($fluent2-colors, colorBrandBackground), 1)};
+}
 
 :root:where([data-design-system="fluent2"]):is([bit-theme="fluent2"], [bit-theme="fluent2-light"]),
 :root:where([data-design-system="fluent2"]) :is([bit-theme="fluent2"], [bit-theme="fluent2-light"]) {

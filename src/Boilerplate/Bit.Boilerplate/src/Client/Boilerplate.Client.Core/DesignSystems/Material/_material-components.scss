@@ -174,7 +174,6 @@
     // The fields below take the outlined text field's box; .m3-field-box draws its 2dp primary outline of focus.
     --bit-Dropdown-min-height: 3.5rem;
     --bit-Dropdown-font-size: 1rem;
-    --bit-Dropdown-radius: 0.25rem;
     --bit-Dropdown-border-color: #{md(outline)};
     --bit-Dropdown-hover-border-color: #{md(on-surface)};
     --bit-Dropdown-background: transparent;
@@ -332,7 +331,6 @@
     --bit-TagsInput-min-height: 3.5rem;
     --bit-TagsInput-font-size: 1rem;
     --bit-TagsInput-padding: 0.5rem 1rem;
-    --bit-TagsInput-radius: 0.25rem;
     --bit-TagsInput-background: transparent;
     --bit-TagsInput-border-color: #{md(outline)};
     --bit-TagsInput-hover-border-color: #{md(on-surface)};
@@ -370,7 +368,6 @@
 
     // Each code cell is an outlined field of its own.
     --bit-OtpInput-gap: 0.5rem;
-    --bit-OtpInput-radius: 0.25rem;
     --bit-OtpInput-font-weight: 400;
     --bit-OtpInput-color: #{md(on-surface)};
     --bit-OtpInput-background: transparent;
@@ -397,7 +394,6 @@
     // The phone and time zone fields: an outlined field whose list is an Expressive menu.
     --bit-PhoneInput-min-height: 3.5rem;
     --bit-PhoneInput-font-size: 1rem;
-    --bit-PhoneInput-radius: 0.25rem;
     --bit-PhoneInput-background: transparent;
     --bit-PhoneInput-border-color: #{md(outline)};
     --bit-PhoneInput-hover-border-color: #{md(on-surface)};
@@ -433,7 +429,6 @@
     @each $picker in TimeZonePicker, CountryPicker {
         --bit-#{$picker}-min-height: 3.5rem;
         --bit-#{$picker}-font-size: 1rem;
-        --bit-#{$picker}-radius: 0.25rem;
         --bit-#{$picker}-background: transparent;
         --bit-#{$picker}-border-color: #{md(outline)};
         --bit-#{$picker}-hover-border-color: #{md(on-surface)};
@@ -809,7 +804,6 @@
     --bit-FileUpload-label-color: #{md(primary)};
     --bit-FileUpload-label-font-size: 0.875rem;
     --bit-FileUpload-label-font-weight: 500;
-    --bit-FileUpload-label-radius: #{$bit-shape-radius-full};
     --bit-FileUpload-label-hover-background: color-mix(in srgb, #{md(primary)} 8%, transparent);
     --bit-FileUpload-label-hover-color: #{md(primary)};
     --bit-FileUpload-label-active-background: color-mix(in srgb, #{md(primary)} 10%, transparent);
@@ -865,7 +859,6 @@
     --bit-ColorPicker-invalid-color: #{md(error)};
     --bit-ColorPicker-focus-color: #{md(secondary)};
     --bit-ColorPicker-button-color: #{md(on-surface-variant)};
-    --bit-ColorPicker-button-radius: #{$bit-shape-radius-full};
     --bit-ColorPicker-button-hover-background: color-mix(in srgb, #{md(on-surface-variant)} 8%, transparent);
     --bit-ColorPicker-button-active-background: color-mix(in srgb, #{md(on-surface-variant)} 10%, transparent);
 
@@ -1022,14 +1015,8 @@
 
 $material-scope: '[data-design-system="material"]';
 
-// The full corner as more than half of any button's height, so a press morphs to 8dp instead of jumping.
-$material-button-corner: 1.75rem;
-
 #{$material-scope} {
     .m3-button {
-        --bit-Button-radius: #{$material-button-corner};
-        --bit-ActionButton-radius: #{$material-button-corner};
-        --bit-ToggleButton-radius: #{$material-button-corner};
         transition: color var(--md-sys-motion-spring-default-effects-duration) var(--md-sys-motion-spring-default-effects),
                     border-color var(--md-sys-motion-spring-default-effects-duration) var(--md-sys-motion-spring-default-effects),
                     background-color var(--md-sys-motion-spring-default-effects-duration) var(--md-sys-motion-spring-default-effects),

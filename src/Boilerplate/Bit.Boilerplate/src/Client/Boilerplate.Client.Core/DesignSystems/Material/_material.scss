@@ -9,6 +9,11 @@
 $material-root: ':root:where([data-design-system="material"])';
 $material-dark: '[bit-theme$="dark"]';
 
+// The color the first dot of the accent color switcher gives back (See AppAccentColorSwitcher).
+#{$material-root} {
+    --app-brand-color: ##{$material-seed};
+}
+
 // The roles of the project's seed, then of each accent the switcher offers, in light and in dark.
 #{$material-root}:not(#{$material-dark}),
 #{$material-root} [bit-theme]:not(#{$material-dark}) {

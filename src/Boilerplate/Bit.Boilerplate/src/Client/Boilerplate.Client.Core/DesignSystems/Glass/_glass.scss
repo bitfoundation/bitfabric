@@ -11,6 +11,11 @@
 $glass-root: ':root:where([data-design-system="glass"])';
 $glass-dark: '[bit-theme$="dark"]';
 
+// The color the first dot of the accent color switcher gives back (See AppAccentColorSwitcher).
+#{$glass-root} {
+    --app-brand-color: ##{$glass-seed};
+}
+
 #{$glass-root}:not(#{$glass-dark}),
 #{$glass-root} [bit-theme]:not(#{$glass-dark}) {
     @include glass-role-colors(1);

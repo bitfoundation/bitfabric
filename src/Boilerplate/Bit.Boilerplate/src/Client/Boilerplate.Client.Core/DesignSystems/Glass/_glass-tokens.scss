@@ -275,10 +275,10 @@ $glass-spring-bouncy: linear(0, 0.075, 0.241, 0.436, 0.62, 0.772, 0.887, 0.965, 
     --glass-spring-snappy-duration: #{glass-duration(696ms)};
     --glass-spring-bouncy: #{$glass-spring-bouncy};
     --glass-spring-bouncy-duration: #{glass-duration(818ms)};
-    --glass-radius-card: 1.625rem;
-    --glass-radius-menu: 2rem;
-    --glass-radius-alert: 2.125rem;
-    --glass-radius-sheet: 2.375rem;
+    --glass-radius-card: #{$bit-shape-radius-surface};
+    --glass-radius-menu: #{$bit-shape-radius-popup};
+    --glass-radius-alert: #{$bit-shape-radius-dialog};
+    --glass-radius-sheet: #{$bit-shape-radius-sheet};
     --glass-sheet-inset: 0.5rem;
     --glass-tint-fill-hover: color-mix(in srgb, #{glass(tint-fill)} 92%, #000000);
     --glass-tint-fill-active: color-mix(in srgb, #{glass(tint-fill)} 80%, #000000);
