@@ -59,10 +59,10 @@ public partial class UserManagementController
             await EnableInCurrentTenant(user, cancellationToken);
             return;
         }
-        //#endif
-
+        //#else
         if (user.DisabledOn is null)
             return;
+        //#endif
 
         user.DisabledOn = null;
 
@@ -72,8 +72,8 @@ public partial class UserManagementController
     }
 
     /// <summary>
-    /// Not the caller, who could be disabled themselves with an access token still valid for minutes, and a global admin
-    /// only for another one.
+    /// Not the caller, who could be disabled themselves with an access token still valid for minutes, and an admin only for
+    /// another one (See EnsureCallerCanManage).
     /// </summary>
     private async Task<User> FindUserToDisable(Guid userId, CancellationToken cancellationToken)
     {
@@ -85,8 +85,8 @@ public partial class UserManagementController
         await EnsureUserIsInCurrentTenant(userId, cancellationToken);
         //#endif
 
-        await EnsureCallerCanRevokeSessionsOf(userId, cancellationToken,
-                                              Localizer[nameof(AppStrings.UserCantDisableGlobalAdminErrorMessage)]);
+        await EnsureCallerCanManage(userId, cancellationToken,
+                                    Localizer[nameof(AppStrings.UserCantDisableGlobalAdminErrorMessage)]);
 
         return await userManager.FindByIdAsync(userId.ToString())
             ?? throw new ResourceNotFoundException().WithData("Reason", "User not found.");

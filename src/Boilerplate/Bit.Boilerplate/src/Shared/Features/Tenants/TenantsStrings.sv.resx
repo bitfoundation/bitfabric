@@ -160,6 +160,9 @@
   <data name="TenantNeedsAnAdminErrorMessage" xml:space="preserve">
     <value>Utse först en annan administratör, eftersom det alltid måste finnas minst en aktiv administratör.</value>
   </data>
+  <data name="UserCantManageTenantAdminErrorMessage" xml:space="preserve">
+    <value>Den här användaren är administratör här, så bara en annan administratör kan göra detta.</value>
+  </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
     <value>Den här användaren är redan medlem i företaget.</value>
   </data>

@@ -160,6 +160,9 @@
   <data name="TenantNeedsAnAdminErrorMessage" xml:space="preserve">
     <value>Udpeg først en anden administrator, da der altid skal være mindst én aktiv administrator.</value>
   </data>
+  <data name="UserCantManageTenantAdminErrorMessage" xml:space="preserve">
+    <value>Denne bruger er administrator her, så kun en anden administrator kan gøre dette.</value>
+  </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
     <value>Denne bruger er allerede medlem af virksomheden.</value>
   </data>

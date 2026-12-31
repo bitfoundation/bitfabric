@@ -64,7 +64,7 @@ public static class TestAccountUtils
     /// <summary>
     /// Grants the seeded <c>g-admin</c> role to <paramref name="userId"/> and refreshes the token pair so the new role is
     /// actually in the access token. The role row is written directly because the only endpoint that could grant it
-    /// (<c>ToggleUserRole</c>) refuses unless the caller is already a global admin - which is the thing being set up.
+    /// (<c>SetUserRole</c>) refuses unless the caller is already a global admin - which is the thing being set up.
     /// <para>
     /// <b>Dispose the returned handle</b> (<c>await using</c>) so the grant is revoked afterwards. The database outlives
     /// the run, so a leftover grant is not an inert orphan - it is a real global administrator sitting in the developer's

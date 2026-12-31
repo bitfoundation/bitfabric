@@ -409,6 +409,9 @@ public partial class UserController : AppControllerBase, IUserController
     [HttpDelete, Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task Delete(CancellationToken cancellationToken)
     {
+        if (await userManager.IsLastGlobalAdmin(User.GetUserId(), cancellationToken))
+            throw new BadRequestException(Localizer[nameof(AppStrings.UserCantUnassignAllGlobalAdminsErrorMessage)]);
+
         await userErasureService.Erase(User.GetUserId(), exceptSessionId: User.GetSessionId(), cancellationToken);
 
         await signInManager.SignOutAsync();

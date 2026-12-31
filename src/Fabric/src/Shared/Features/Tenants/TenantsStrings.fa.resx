@@ -157,6 +157,9 @@
   <data name="TenantNeedsAnAdminErrorMessage" xml:space="preserve">
     <value>ابتدا مدیر دیگری تعیین کنید، چون همیشه باید دست‌کم یک مدیر فعال وجود داشته باشد.</value>
   </data>
+  <data name="UserCantManageTenantAdminErrorMessage" xml:space="preserve">
+    <value>این کاربر اینجا مدیر است و فقط مدیر دیگری می‌تواند این کار را انجام دهد.</value>
+  </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
     <value>این کاربر هم‌اکنون عضو تیم است.</value>
   </data>

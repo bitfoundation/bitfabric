@@ -61,9 +61,11 @@ public class RolesCanBeManagedNotEscalatedTests
         await Assert.ThrowsExactlyAsync<BadRequestException>(() => roles.RemoveAllUsersFromRole(globalAdminRoleId, cancellationToken));
         Assert.IsTrue(await IsInRole(server, adminId, globalAdminRoleId), "A refused call removed global admins.");
 
-        await roles.ToggleUserRole(new() { RoleId = featuresRoleId, UserId = adminId }, cancellationToken);
+        await using var memberClient = server.CreateAppClient();
+        var (_, memberId) = await UserGroupTestUtils.SignInWithFeatures(memberClient, cancellationToken);
+        await roles.SetUserRole(new() { RoleId = featuresRoleId, UserId = memberId, IsInRole = true }, cancellationToken);
         await roles.RemoveAllUsersFromRole(featuresRoleId, cancellationToken);
-        Assert.IsFalse(await IsInRole(server, adminId, featuresRoleId));
+        Assert.IsFalse(await IsInRole(server, memberId, featuresRoleId));
 
         // Only the two claim types the roles page sets can be granted, by add or by update, even by a global admin: a role
         // claim, a session's own claims, anything else would let a role manager make herself whatever she likes. One such
@@ -108,7 +110,7 @@ public class RolesCanBeManagedNotEscalatedTests
         }
         //#endif
 
-        await roles.ToggleUserRole(new() { UserId = managerId, RoleId = managersRoleId }, cancellationToken);
+        await roles.SetUserRole(new() { UserId = managerId, RoleId = managersRoleId, IsInRole = true }, cancellationToken);
 
         //#if (multitenant == true)
         Assert.IsTrue(await managerClient.AuthManager.SwitchTenant(TenantConfiguration.FallbackTenantId, cancellationToken));
@@ -117,10 +119,10 @@ public class RolesCanBeManagedNotEscalatedTests
         await TestAccountUtils.Elevate(managerClient, managerEmail, cancellationToken);
         var managersRoles = managerClient.GetController<IRoleManagementController>();
 
-        await managersRoles.ToggleUserRole(new() { UserId = managerId, RoleId = leanerRoleId }, cancellationToken);
+        await managersRoles.SetUserRole(new() { UserId = managerId, RoleId = leanerRoleId, IsInRole = true }, cancellationToken);
         Assert.IsTrue(await IsInRole(server, managerId, leanerRoleId));
 
-        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersRoles.ToggleUserRole(new() { UserId = managerId, RoleId = richerRoleId }, cancellationToken));
+        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersRoles.SetUserRole(new() { UserId = managerId, RoleId = richerRoleId, IsInRole = true }, cancellationToken));
         Assert.IsFalse(await IsInRole(server, managerId, richerRoleId));
 
         //#if (multitenant == true)
@@ -134,16 +136,16 @@ public class RolesCanBeManagedNotEscalatedTests
                 .SingleAsync(cancellationToken);
         }
 
-        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersRoles.ToggleUserRole(new() { UserId = managerId, RoleId = tenantAdminRoleId }, cancellationToken));
+        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersRoles.SetUserRole(new() { UserId = managerId, RoleId = tenantAdminRoleId, IsInRole = true }, cancellationToken));
         Assert.IsFalse(await IsInRole(server, managerId, tenantAdminRoleId));
         //#endif
 
         // Taken out of her groups, she can't give anything any more, to herself or to a group, though her token goes on
         // naming her features for minutes.
-        await roles.ToggleUserRole(new() { UserId = managerId, RoleId = managersRoleId }, cancellationToken);
-        await roles.ToggleUserRole(new() { UserId = managerId, RoleId = leanerRoleId }, cancellationToken);
+        await roles.SetUserRole(new() { UserId = managerId, RoleId = managersRoleId, IsInRole = false }, cancellationToken);
+        await roles.SetUserRole(new() { UserId = managerId, RoleId = leanerRoleId, IsInRole = false }, cancellationToken);
 
-        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersRoles.ToggleUserRole(new() { UserId = managerId, RoleId = managersRoleId }, cancellationToken));
+        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersRoles.SetUserRole(new() { UserId = managerId, RoleId = managersRoleId, IsInRole = true }, cancellationToken));
         Assert.IsFalse(await IsInRole(server, managerId, managersRoleId));
         await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => managersRoles.AddClaims(escalationRoleId, [Feature(AppFeatures.Management.Roles_Manage)], cancellationToken));
     }

@@ -157,6 +157,9 @@
   <data name="TenantNeedsAnAdminErrorMessage" xml:space="preserve">
     <value>पहले किसी और को एडमिन बनाएँ, क्योंकि हमेशा कम से कम एक सक्रिय एडमिन होना चाहिए।</value>
   </data>
+  <data name="UserCantManageTenantAdminErrorMessage" xml:space="preserve">
+    <value>यह उपयोगकर्ता यहाँ एडमिन है, इसलिए केवल कोई दूसरा एडमिन ही यह कर सकता है।</value>
+  </data>
   <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
     <value>यह उपयोगकर्ता पहले से ही टीम का सदस्य है।</value>
   </data>

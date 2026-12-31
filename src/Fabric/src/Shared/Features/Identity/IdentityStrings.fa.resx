@@ -774,7 +774,7 @@
     <value>آیا برای حذف تمام نشست‌های کاربر {0} مطمئن هستید؟ برنامه‌های مجاز شده حذف نمی‌شوند.</value>
   </data>
   <data name="UserCantUnassignAllGlobalAdminsErrorMessage" xml:space="preserve">
-    <value>شما نمی‌توانید گروه کاربری مدیر کل را از این کاربر بگیرید</value>
+    <value>باید دست‌کم یک مدیر کل که غیرفعال نشده وجود داشته باشد. ابتدا مدیر کل دیگری اضافه کنید.</value>
   </data>
   <data name="UserCantChangeSuperAdminRoleClaimsErrorMessage" xml:space="preserve">
     <value>دسترسی‌های گروه کاربری SuperAdmin قابل ویرایش نیست</value>

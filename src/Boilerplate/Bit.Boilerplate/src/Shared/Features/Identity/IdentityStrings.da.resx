@@ -822,7 +822,7 @@ Enheder ud over det logger ind med færre funktioner.</value>
     <value>Er du sikker på, at du vil tilbagekalde alle sessioner for {0}? Godkendte applikationer bevares.</value>
   </data>
   <data name="UserCantUnassignAllGlobalAdminsErrorMessage" xml:space="preserve">
-    <value>Du kan ikke fjerne denne bruger fra brugergruppen for globale administratorer.</value>
+    <value>Der skal være mindst én global administrator, som ikke er deaktiveret. Tilføj en anden først.</value>
   </data>
   <data name="UserCantChangeSuperAdminRoleClaimsErrorMessage" xml:space="preserve">
     <value>Superadministratorens tilladelser kan ikke ændres.</value>

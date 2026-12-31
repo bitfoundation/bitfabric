@@ -68,14 +68,11 @@ public sealed class WorkbenchRoleManagementController(WorkbenchScenarioState sce
     public Task DeleteClaims(Guid roleId, List<ClaimDto> roleClaims, CancellationToken cancellationToken)
         => Save(() => Find(roleId).Claims.RemoveAll(claim => roleClaims.Any(deleted => deleted.ClaimType == claim.ClaimType && deleted.ClaimValue == claim.ClaimValue)), cancellationToken);
 
-    public Task ToggleUserRole(UserRoleDto dto, CancellationToken cancellationToken)
+    public Task SetUserRole(UserRoleDto dto, CancellationToken cancellationToken)
         => Save(() =>
         {
             var members = Find(dto.RoleId).Members;
-            if (members.Remove(dto.UserId) is false)
-            {
-                members.Add(dto.UserId);
-            }
+            _ = dto.IsInRole ? members.Add(dto.UserId) : members.Remove(dto.UserId);
         }, cancellationToken);
 
     public Task RemoveAllUsersFromRole(Guid roleId, CancellationToken cancellationToken)

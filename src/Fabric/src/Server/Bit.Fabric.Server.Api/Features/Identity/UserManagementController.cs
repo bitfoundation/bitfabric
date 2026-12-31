@@ -89,8 +89,8 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
         // The guard has to run here, ahead of the multitenant branch below: that branch deletes the target's
         // UserSession rows for the current tenant, so moving the check after it would re-open the denial of
         // service the guard exists to prevent. Only the message differs - the caller pressed Delete, not Revoke.
-        await EnsureCallerCanRevokeSessionsOf(userId, cancellationToken,
-                                              Localizer[nameof(AppStrings.UserCantRemoveGlobalAdminErrorMessage)]);
+        await EnsureCallerCanManage(userId, cancellationToken,
+                                    Localizer[nameof(AppStrings.UserCantRemoveGlobalAdminErrorMessage)]);
 
         if (User.HasFeature(AppFeatures.Management.Users_Manage_Global) is false)
         {
@@ -117,7 +117,7 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
         // the current tenant - that difference answers "is this user a global admin?" across tenants (See Delete).
         await EnsureUserIsInCurrentTenant(entityToDelete.UserId, cancellationToken);
 
-        await EnsureCallerCanRevokeSessionsOf(entityToDelete.UserId, cancellationToken);
+        await EnsureCallerCanManage(entityToDelete.UserId, cancellationToken);
 
         // Without Users_Manage_Global, a user may only revoke the sessions that are signed into the current tenant (See GetUserSessions).
         if (User.HasFeature(AppFeatures.Management.Users_Manage_Global) is false && entityToDelete.TenantId != User.GetTenantId())
@@ -138,7 +138,7 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
         // Before the global-admin guard, for the reason Delete spells out: the two throw different status codes.
         await EnsureUserIsInCurrentTenant(userId, cancellationToken);
 
-        await EnsureCallerCanRevokeSessionsOf(userId, cancellationToken);
+        await EnsureCallerCanManage(userId, cancellationToken);
 
         var userSessionId = User.GetSessionId();
 
@@ -161,15 +161,12 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
     }
 
     /// <summary>
-    /// Only a global admin may act on another global admin - the rule <see cref="Delete"/> already applies, extended to
-    /// the session revocation endpoints.
+    /// Only a global admin may delete, disable or sign out another global admin.
     /// <para>
     /// <see cref="AppFeatures.Management.Users_Manage"/> is delegable: a global admin can grant it to any user-group, so
-    /// its holder is normally NOT a global admin herself. Revoking a session deletes the <see cref="UserSession"/> row,
-    /// which kills both the access and the refresh token bound to it. So without this check a delegated user manager
-    /// could call <see cref="RevokeAllUserSessions"/> against the global admin in a loop: every time he signs in he is
-    /// thrown out again within a second, and he can never complete the several requests it takes to reach the roles page
-    /// and revoke that delegation. The one account able to undo the attack is exactly the one being denied service.
+    /// its holder is normally NOT a global admin herself. Without this check a delegated user manager could call
+    /// <see cref="RevokeAllUserSessions"/> against the global admin in a loop, and the one account able to take that
+    /// delegation back would keep being signed out.
     /// </para>
     /// </summary>
     /// <remarks>
@@ -178,13 +175,22 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
     /// other role can be renamed to it, and <c>Delete</c> refuses to remove it. Hence the single membership query -
     /// there is no "which g-admin role" question to answer and no missing-role case to handle.
     /// </remarks>
-    private async Task EnsureCallerCanRevokeSessionsOf(Guid targetUserId, CancellationToken cancellationToken, string? errorMessage = null)
+    private async Task EnsureCallerCanManage(Guid targetUserId, CancellationToken cancellationToken, string? errorMessage = null)
     {
         if (User.IsInRole(AppRoles.GlobalAdmin))
             return;
 
         if (await DbContext.UserRoles.AnyAsync(ur => ur.UserId == targetUserId && ur.Role!.Name == AppRoles.GlobalAdmin, cancellationToken))
             throw new BadRequestException(errorMessage ?? Localizer[nameof(AppStrings.UserCantRevokeGlobalAdminSessionsErrorMessage)]);
+
+        // The same goes for the current tenant's admins.
+        if (User.IsInRole(AppRoles.TenantAdmin) || User.HasFeature(AppFeatures.Management.Users_Manage_Global))
+            return;
+
+        var tenantId = User.GetTenantId();
+
+        if (await DbContext.UserRoles.AnyAsync(ur => ur.UserId == targetUserId && ur.TenantId == tenantId && ur.Role!.Name == AppRoles.TenantAdmin, cancellationToken))
+            throw new BadRequestException(Localizer[nameof(AppStrings.UserCantManageTenantAdminErrorMessage)]);
     }
 
     /// <summary>
@@ -192,13 +198,16 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
     /// </summary>
     private async Task EnsureUserIsInCurrentTenant(Guid userId, CancellationToken cancellationToken)
     {
-        if (User.HasFeature(AppFeatures.Management.Users_Manage_Global))
-            return;
+        if (User.HasFeature(AppFeatures.Management.Users_Manage_Global) is false)
+            await EnsureUserIsMember(userId, cancellationToken);
+    }
 
+    private async Task EnsureUserIsMember(Guid userId, CancellationToken cancellationToken)
+    {
         var tenantId = User.GetTenantId();
 
         if (await DbContext.TenantMemberships.AnyAsync(tm => tm.UserId == userId && tm.TenantId == tenantId && tm.AcceptedOn != null, cancellationToken) is false)
-            throw new ResourceNotFoundException().WithData("Reason", "Without Users_Manage_Global, a user may only manage the users of the current tenant that have accepted their invitation.");
+            throw new ResourceNotFoundException().WithData("Reason", "The user isn't in the current tenant or hasn't accepted the invitation.");
     }
 
     /// <summary>

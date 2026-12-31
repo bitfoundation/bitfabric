@@ -4053,11 +4053,12 @@
         ]
       }
     },
-    "/api/v1/RoleManagement/ToggleUserRole": {
+    "/api/v1/RoleManagement/SetUserRole": {
       "post": {
         "tags": [
           "RoleManagement"
         ],
+        "summary": "Puts the user in the group or takes them out of it, and does nothing when that is so already.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -14694,6 +14695,10 @@
           "userId": {
             "type": "string",
             "format": "uuid"
+          },
+          "isInRole": {
+            "type": "boolean",
+            "description": "Whether the user is to be in the group or out of it."
           }
         }
       },

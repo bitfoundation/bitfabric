@@ -74,7 +74,7 @@ public class UserFeaturesAndQuotasTests
 
         var groupId = (await roles.Create(new() { Id = Guid.CreateVersion7(), Name = $"ops-{Guid.NewGuid():N}" }, cancellationToken)).Id;
         await roles.AddClaims(groupId, [Quota(AppQuotas.MaxPrivilegedSessions, "6"), Feature(AppFeatures.Management.Audit_View)], cancellationToken);
-        await roles.ToggleUserRole(new() { RoleId = groupId, UserId = memberId }, cancellationToken);
+        await roles.SetUserRole(new() { RoleId = groupId, UserId = memberId, IsInRole = true }, cancellationToken);
 
         claims = await users.GetClaims(memberId, cancellationToken);
         Assert.Contains(c => c.ClaimType == AppClaimTypes.FEATURES && c.ClaimValue == AppFeatures.Management.Audit_View, claims.GroupClaims, "The user page shows what her groups give her.");
@@ -113,7 +113,7 @@ public class UserFeaturesAndQuotasTests
         await using var managerClient = server.CreateAppClient();
         var (managerEmail, managerId) = await TestAccountUtils.CreateAndSignIn(managerClient, cancellationToken);
         await JoinTheSeededTenant(server, managerClient, managerId);
-        await roles.ToggleUserRole(new() { RoleId = managersGroupId, UserId = managerId }, cancellationToken);
+        await roles.SetUserRole(new() { RoleId = managersGroupId, UserId = managerId, IsInRole = true }, cancellationToken);
         await RefreshedPrincipal(managerClient);
         await TestAccountUtils.Elevate(managerClient, managerEmail, cancellationToken);
 

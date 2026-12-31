@@ -45,13 +45,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
         var canManageAllTenants = User.HasFeature(AppFeatures.Management.Tenant_Manage_Global);
 
         return roleManager.Roles
-                          // Non Global admins may only see the roles of the current tenant.
-                          .WhereIf(canManageAllTenants is false, r => r.TenantId == currentTenantId)
-                          // A global admin sees every tenant's roles only while NO tenant is selected; once one is, the
-                          // list narrows to that tenant's roles plus the global ones (g-admin), which is the same
-                          // scoping UserClaimsService applies when it builds a token. Otherwise the page grows by one
-                          // t-admin (and one members, ...) per tenant and stops being usable.
-                          .WhereIf(canManageAllTenants && currentTenantId is not null, r => r.TenantId == null || r.TenantId == currentTenantId)
+                          .Where(r => r.TenantId == currentTenantId || (canManageAllTenants && r.TenantId == null))
                           .Project();
         //#endif
         //#if (IsInsideProjectTemplate == true)
@@ -73,14 +67,14 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     [HttpGet("{roleId}")]
     public async Task<PagedResponse<UserDto>> GetMembers(Guid roleId, ODataQueryOptions<UserDto> odataQuery, CancellationToken cancellationToken)
     {
-        var query = userManager.Users.Where(u => u.Roles.Any(r => r.RoleId == roleId));
+        var role = await GetRoleById(roleId, cancellationToken);
+
+        var query = userManager.Users.Where(u => u.Roles.Any(r => r.RoleId == role.Id));
 
         //#if (multitenant == true)
-        if (User.HasFeature(AppFeatures.Management.Tenant_Manage_Global) is false)
+        foreach (var tenantId in TenantsToBeIn(role, joining: false))
         {
-            var tenantId = User.GetTenantId();
-            query = query.Where(u => u.Roles.Any(r => r.RoleId == roleId && r.Role!.TenantId == tenantId)
-                                     && u.TenantMemberships.Any(tm => tm.TenantId == tenantId && tm.AcceptedOn != null));
+            query = query.Where(u => u.TenantMemberships.Any(tm => tm.TenantId == tenantId && tm.AcceptedOn != null));
         }
         //#endif
 
@@ -91,20 +85,20 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
         return page;
     }
 
-    /// <summary>The confirmed users who aren't in the group.</summary>
+    /// <summary>The confirmed users who aren't in the group and may join it.</summary>
     [Authorize(Policy = AppFeatures.Management.Roles_Manage)]
     [HttpGet("{roleId}")]
     public async Task<PagedResponse<UserDto>> GetNonMembers(Guid roleId, ODataQueryOptions<UserDto> odataQuery, CancellationToken cancellationToken)
     {
+        var role = await GetRoleById(roleId, cancellationToken);
+
         var query = userManager.Users
                           .Where(u => u.EmailConfirmed || u.PhoneNumberConfirmed || u.Logins.Any() /*External sign-in*/)
-                          .Where(u => u.Roles.Any(r => r.RoleId == roleId) == false);
+                          .Where(u => u.Roles.Any(r => r.RoleId == role.Id) == false);
 
         //#if (multitenant == true)
-        if (User.HasFeature(AppFeatures.Management.Tenant_Manage_Global) is false)
+        foreach (var tenantId in TenantsToBeIn(role, joining: true))
         {
-            // Non Global admins may only see the users of the current tenant that have accepted their invitation.
-            var tenantId = User.GetTenantId();
             query = query.Where(u => u.TenantMemberships.Any(tm => tm.TenantId == tenantId && tm.AcceptedOn != null));
         }
         //#endif
@@ -194,6 +188,8 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
         if (AppRoles.IsBuiltInRole(role.Name!))
             throw new BadRequestException(Localizer[nameof(AppStrings.CanNotChangeBuiltInRole), role.Name!]);
 
+        claimGrantRules.EnsureCallerHolds(User, await WhatItGives(role, cancellationToken));
+
         await roleManager.DeleteAsync(role);
     }
 
@@ -201,44 +197,17 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     [Authorize(Policy = AppFeatures.Management.Roles_Manage)]
     public async Task AddClaims(Guid roleId, List<ClaimDto> claims, CancellationToken cancellationToken)
     {
-        List<RoleClaim> entities = [];
-
         var role = await GetRoleById(roleId, cancellationToken);
 
         EnsureRoleClaimsAreEditable(role);
 
         await claimGrantRules.EnsureCallerCanGrant(User, claims, cancellationToken);
 
-        // A role may hold at most one row of a single valued claim type, which is what lets every reader (and the roles
-        // page) treat it as a single value. Two rows have to be rejected rather than silently accepted - the unique
-        // index on (RoleId, ClaimType, ClaimValue) only stops an identical duplicate, not two different values.
-        // Both sources have to be checked: what the role already holds, AND what this one request carries twice.
-        ClaimGrantRules.EnsureSingleValuedClaimsAreNotRepeated(claims);
+        var missing = ClaimGrantRules.ExceptStored(claims, await DbContext.RoleClaims.Where(rc => rc.RoleId == role.Id).Project().ToListAsync(cancellationToken));
 
-        foreach (var claimType in ClaimGrantRules.SingleValuedClaimTypesIn(claims))
-        {
-            if (await DbContext.RoleClaims.AnyAsync(rc => rc.RoleId == role.Id && rc.ClaimType == claimType, cancellationToken))
-                throw new BadRequestException().WithData("Reason", $"The role already has a '{claimType}' claim. Use UpdateClaims to change its value.");
-        }
+        await DbContext.RoleClaims.AddRangeAsync(missing.Select(claim => new RoleClaim { RoleId = role.Id, ClaimType = claim.ClaimType, ClaimValue = claim.ClaimValue }), cancellationToken);
 
-        var duplicatePairInRequest = claims.GroupBy(c => (c.ClaimType, c.ClaimValue)).FirstOrDefault(g => g.Count() > 1);
-
-        if (duplicatePairInRequest is not null)
-            throw new BadRequestException().WithData("Reason", $"The claim '{duplicatePairInRequest.Key.ClaimType}' with value '{duplicatePairInRequest.Key.ClaimValue}' is listed more than once.");
-
-        foreach (var claim in claims)
-        {
-            if (await DbContext.RoleClaims.AnyAsync(rc => rc.RoleId == role.Id && rc.ClaimType == claim.ClaimType && rc.ClaimValue == claim.ClaimValue, cancellationToken))
-                throw new BadRequestException().WithData("Reason", $"The role already has the claim '{claim.ClaimType}' with value '{claim.ClaimValue}'.");
-        }
-
-        foreach (var claim in claims)
-        {
-            var result = await roleManager.AddClaimAsync(role, new(claim.ClaimType!, claim.ClaimValue!));
-
-            if (result.Succeeded is false)
-                throw new ResourceValidationException(result.Errors.Select(e => new LocalizedString(e.Code, e.Description)).ToArray());
-        }
+        await DbContext.SaveChangesAsync(cancellationToken);
     }
 
     [HttpPost("{roleId}")]
@@ -255,9 +224,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
 
         foreach (var claim in claims)
         {
-            var existing = await (ClaimGrantRules.IsSingleValued(claim.ClaimType)
-                ? DbContext.RoleClaims.Where(rc => rc.RoleId == role.Id && rc.ClaimType == claim.ClaimType)
-                : DbContext.RoleClaims.Where(rc => rc.RoleId == role.Id && rc.ClaimType == claim.ClaimType && rc.ClaimValue == claim.ClaimValue)).ToListAsync(cancellationToken);
+            var existing = await StoredClaims(role.Id, claim).ToListAsync(cancellationToken);
 
             if (existing is [var same] && same.ClaimValue == claim.ClaimValue)
                 continue;
@@ -286,95 +253,71 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
 
         foreach (var claim in claims)
         {
-            var result = await roleManager.RemoveClaimAsync(role, new(claim.ClaimType!, claim.ClaimValue!));
-
-            if (result.Succeeded is false)
-                throw new ResourceValidationException(result.Errors.Select(e => new LocalizedString(e.Code, e.Description)).ToArray());
+            DbContext.RoleClaims.RemoveRange(await StoredClaims(role.Id, claim).ToListAsync(cancellationToken));
         }
+
+        await DbContext.SaveChangesAsync(cancellationToken);
     }
 
+    /// <summary>Puts the user in the group or takes them out of it, and does nothing when that is so already.</summary>
     [HttpPost]
     [Authorize(Policy = AppFeatures.Management.Roles_Manage)]
-    public async Task ToggleUserRole(UserRoleDto dto, CancellationToken cancellationToken)
+    public async Task SetUserRole(UserRoleDto dto, CancellationToken cancellationToken)
     {
         var user = await userManager.FindByIdAsync(dto.UserId.ToString())
             ?? throw new ResourceNotFoundException().WithData("Reason", "User not found.");
 
         var role = await GetRoleById(dto.RoleId, cancellationToken);
 
-        var isGlobalAdminRole = role.Name == AppRoles.GlobalAdmin;
-        var isGlobalAdminUser = User.IsInRole(AppRoles.GlobalAdmin);
-
-        if (isGlobalAdminRole && isGlobalAdminUser is false)
+        if (role.Name == AppRoles.GlobalAdmin && User.IsInRole(AppRoles.GlobalAdmin) is false)
             throw new UnauthorizedException();
 
         //#if (multitenant == true)
-        // Non Global admins may only toggle roles on users of the current tenant that have accepted their invitation.
-        if (User.HasFeature(AppFeatures.Management.Tenant_Manage_Global) is false)
+        foreach (var tenantId in TenantsToBeIn(role, joining: dto.IsInRole))
         {
-            var tenantId = User.GetTenantId();
-
             if (await DbContext.TenantMemberships.AnyAsync(tm => tm.UserId == user.Id && tm.TenantId == tenantId && tm.AcceptedOn != null, cancellationToken) is false)
-                throw new ResourceNotFoundException().WithData("Reason", "User not found in the current tenant.");
+                throw new ResourceNotFoundException().WithData("Reason", "User not found in the tenant.");
         }
 
         // userManager.AddToRoleAsync/RemoveFromRoleAsync find the role by its name which is not unique under multi-tenant
         // (each tenant has its own t-admin role for example), so the UserRoles are managed directly here.
+        //#endif
         var userRole = await DbContext.UserRoles.FirstOrDefaultAsync(ur => ur.UserId == user.Id && ur.RoleId == role.Id, cancellationToken);
 
-        if (userRole is not null)
+        if (dto.IsInRole == userRole is not null)
+            return;
+
+        var given = await WhatItGives(role, cancellationToken);
+
+        if (userRole is null)
         {
-            if (isGlobalAdminRole)
+            await claimGrantRules.EnsureCallerCanGrant(User, given, cancellationToken);
+
+            await DbContext.UserRoles.AddAsync(new()
             {
-                var otherGlobalAdminsCount = await userManager.Users.CountAsync(u => u.Roles.Any(r => r.RoleId == role.Id) && u.Id != user.Id && u.DisabledOn == null, cancellationToken);
+                UserId = user.Id,
+                RoleId = role.Id,
+                //#if (multitenant == true)
+                TenantId = role.TenantId
+                //#endif
+            }, cancellationToken);
+        }
+        else
+        {
+            claimGrantRules.EnsureCallerHolds(User, given);
 
-                if (otherGlobalAdminsCount == 0)
-                    throw new BadRequestException(Localizer[nameof(AppStrings.UserCantUnassignAllGlobalAdminsErrorMessage)]);
-            }
+            if (role.Name == AppRoles.GlobalAdmin && await userManager.IsLastGlobalAdmin(user.Id, cancellationToken))
+                throw new BadRequestException(Localizer[nameof(AppStrings.UserCantUnassignAllGlobalAdminsErrorMessage)]);
 
+            //#if (multitenant == true)
             if (role.Name == AppRoles.TenantAdmin)
                 await DbContext.EnsureTenantKeepsAnAdmin(role.TenantId!.Value, user.Id, User, cancellationToken);
+            //#endif
 
             DbContext.UserRoles.Remove(userRole);
         }
-        else
-        {
-            await EnsureCallerCanGrantRole(role, cancellationToken);
-
-            await DbContext.UserRoles.AddAsync(new() { UserId = user.Id, RoleId = role.Id, TenantId = role.TenantId }, cancellationToken);
-        }
 
         await DbContext.SaveChangesAsync(cancellationToken);
-        //#endif
-        //#if (IsInsideProjectTemplate == true)
-        /*
-        //#endif
-        //#if (multitenant != true)
-        if (await userManager.IsInRoleAsync(user, role.Name!))
-        {
-            if (isGlobalAdminRole)
-            {
-                var otherGlobalAdminsCount = await userManager.Users.CountAsync(u => u.Roles.Any(r => r.RoleId == role.Id) && u.Id != user.Id && u.DisabledOn == null, cancellationToken);
-
-                if (otherGlobalAdminsCount == 0)
-                    throw new BadRequestException(Localizer[nameof(AppStrings.UserCantUnassignAllGlobalAdminsErrorMessage)]);
-            }
-            var result = await userManager.RemoveFromRoleAsync(user, role.Name!);
-            if (result.Succeeded is false)
-                throw new ResourceValidationException(result.Errors.Select(e => new LocalizedString(e.Code, e.Description)).ToArray());
-        }
-        else
-        {
-            await EnsureCallerCanGrantRole(role, cancellationToken);
-
-            var result = await userManager.AddToRoleAsync(user, role.Name!);
-            if (result.Succeeded is false)
-                throw new ResourceValidationException(result.Errors.Select(e => new LocalizedString(e.Code, e.Description)).ToArray());
-        }
-        //#endif
-        //#if (IsInsideProjectTemplate == true)
-        */
-        //#endif
     }
 
     [HttpPost("{roleId}")]
@@ -385,7 +328,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
 
         // Emptying any other role - including members - is a legitimate bulk operation. g-admin is not: this
         // deletes every assignment at once, so it always removes the LAST global admin, which is exactly what
-        // ToggleUserRole refuses to do one row at a time. Afterwards nobody can grant g-admin back either, because
+        // SetUserRole refuses to do one row at a time. Afterwards nobody can grant g-admin back either, because
         // doing so itself requires being a global admin - so the deployment is locked out with no in-app way back.
         if (role.Name == AppRoles.GlobalAdmin)
         {
@@ -399,6 +342,8 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
         if (role.Name == AppRoles.TenantAdmin && User.IsInRole(AppRoles.GlobalAdmin) is false)
             throw new BadRequestException(Localizer[nameof(AppStrings.TenantNeedsAnAdminErrorMessage)]);
         //#endif
+
+        claimGrantRules.EnsureCallerHolds(User, await WhatItGives(role, cancellationToken));
 
         // With their users, so each member's row names them without a query of its own.
         DbContext.UserRoles.RemoveRange(await DbContext.UserRoles.Where(ur => ur.RoleId == role.Id).Include(ur => ur.User).ToListAsync(cancellationToken));
@@ -483,14 +428,29 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
             throw new BadRequestException(Localizer[nameof(AppStrings.UserCantChangeSuperAdminRoleClaimsErrorMessage)]);
     }
 
-    /// <summary>Joining a role hands over everything it grants, so the caller must be able to grant each of its claims and the features and quotas its name implies.</summary>
-    private async Task EnsureCallerCanGrantRole(Role role, CancellationToken cancellationToken)
+    //#if (multitenant == true)
+    /// <summary>
+    /// The tenants a user has to be an accepted member of: the caller's own unless they hold Users_Manage_Global, and to join
+    /// a tenant's group that tenant, since the group gives nothing outside it.
+    /// </summary>
+    private IEnumerable<Guid?> TenantsToBeIn(Role role, bool joining)
     {
-        var roleClaims = await DbContext.RoleClaims
-            .Where(rc => rc.RoleId == role.Id)
-            .Select(rc => new ClaimDto { ClaimType = rc.ClaimType, ClaimValue = rc.ClaimValue })
-            .ToListAsync(cancellationToken);
+        Guid?[] tenantIds = [User.HasFeature(AppFeatures.Management.Users_Manage_Global) ? null : User.GetTenantId(), joining ? role.TenantId : null];
 
-        await claimGrantRules.EnsureCallerCanGrant(User, claimGrantRules.ImpliedBy(role.Name, roleClaims), cancellationToken);
+        return tenantIds.Where(id => id is not null).Distinct();
+    }
+    //#endif
+
+    /// <summary>What joining the group hands over, and leaving it takes away.</summary>
+    private async Task<IEnumerable<ClaimDto>> WhatItGives(Role role, CancellationToken cancellationToken)
+    {
+        return claimGrantRules.ImpliedBy(role.Name, await DbContext.RoleClaims.Where(rc => rc.RoleId == role.Id).Project().ToListAsync(cancellationToken));
+    }
+
+    /// <summary>The rows that hold the claim: one feature, or whatever number the quota has now, since the caller's page may show an earlier one.</summary>
+    private IQueryable<RoleClaim> StoredClaims(Guid roleId, ClaimDto claim)
+    {
+        return DbContext.RoleClaims.Where(rc => rc.RoleId == roleId && rc.ClaimType == claim.ClaimType)
+                                   .WhereIf(ClaimGrantRules.IsSingleValued(claim.ClaimType) is false, rc => rc.ClaimValue == claim.ClaimValue);
     }
 }

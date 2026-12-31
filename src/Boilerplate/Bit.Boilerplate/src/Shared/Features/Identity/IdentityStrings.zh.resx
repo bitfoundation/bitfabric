@@ -822,7 +822,7 @@
     <value>您确定要撤销 {0} 的所有会话吗？已授权的应用会保留。</value>
   </data>
   <data name="UserCantUnassignAllGlobalAdminsErrorMessage" xml:space="preserve">
-    <value>您不能从全局管理员用户组中移除此用户。</value>
+    <value>必须至少有一位未被禁用的全局管理员。请先添加另一位。</value>
   </data>
   <data name="UserCantChangeSuperAdminRoleClaimsErrorMessage" xml:space="preserve">
     <value>超级管理员权限不可修改。</value>
