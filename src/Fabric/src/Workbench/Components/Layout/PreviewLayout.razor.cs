@@ -11,4 +11,11 @@ public partial class PreviewLayout
 
     /// <summary>The app's own (MainLayout.ModalParameters): its modals carry the class the app's styles give them.</summary>
     private static readonly BitModalParameters modalParameters = new() { Classes = new() { Root = "modal", Overlay = "modal-overlay" } };
+
+    /// <summary>Of the components only the Workbench's own pages draw.</summary>
+    private IBitComponentParams[] otherComponentsParameters = [];
+
+    [AutoInject] private IStringLocalizer<AppStrings> localizer = default!;
+
+    protected override void OnInitialized() => otherComponentsParameters = WorkbenchComponentLooks.TextsOf(localizer);
 }

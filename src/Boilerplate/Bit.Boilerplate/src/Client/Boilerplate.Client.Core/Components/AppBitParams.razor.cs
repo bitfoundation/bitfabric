@@ -9,9 +9,9 @@ public partial class AppBitParams
 
     // The search box and the rows of the pickers' lists: a hairline between the two, one height for Latin and Persian text, and
     // names cut at their own end in either direction.
-    private static readonly string pickerSearchBoxStyle = $"border-block-end-color:var({BitCss.Var.Color.Border.Tertiary.Main})";
-    private const string PickerTextStyle = "line-height:1.5";
-    private const string PickerNameStyle = "unicode-bidi:plaintext";
+    public static readonly string PickerSearchBoxStyle = $"border-block-end-color:var({BitCss.Var.Color.Border.Tertiary.Main})";
+    public const string PickerTextStyle = "line-height:1.5";
+    public const string PickerNameStyle = "unicode-bidi:plaintext";
 
     [AutoInject] private IStringLocalizer<AppStrings> bitBlazorUILocalizer = default!;
 
@@ -55,16 +55,11 @@ public partial class AppBitParams
                 Class = "app-latin-digits",
                 DefaultCountry = BitCountries.Current,
                 SearchBoxPlaceholder = bitBlazorUILocalizer[nameof(AppStrings.SearchBoxSearchButtonAriaLabel)],
-                Styles = new() { SearchBox = pickerSearchBoxStyle, Item = PickerTextStyle, ItemName = PickerNameStyle }
-            }),
-            new BitDeferredParams(BitCountryPickerParams.ParamName, () => new BitCountryPickerParams
-            {
-                SearchBoxPlaceholder = bitBlazorUILocalizer[nameof(AppStrings.SearchBoxSearchButtonAriaLabel)],
-                Styles = new() { SearchBox = pickerSearchBoxStyle, Item = PickerTextStyle, ItemName = PickerNameStyle }
+                Styles = new() { SearchBox = PickerSearchBoxStyle, Item = PickerTextStyle, ItemName = PickerNameStyle }
             }),
             new BitDeferredParams(BitTimeZonePickerParams.ParamName, () => new BitTimeZonePickerParams
             {
-                Styles = new() { Text = PickerTextStyle, SearchBox = pickerSearchBoxStyle, Item = PickerTextStyle, ItemName = "flex-shrink:0.01" }
+                Styles = new() { Text = PickerTextStyle, SearchBox = PickerSearchBoxStyle, Item = PickerTextStyle, ItemName = "flex-shrink:0.01" }
             }),
             new BitDeferredParams(BitMarkdownViewerParams.ParamName, () => new BitMarkdownViewerParams
             {
@@ -164,6 +159,7 @@ public partial class AppBitParams
                     SeriesPositionFormat = bitBlazorUILocalizer[nameof(AppStrings.ChartSeriesPositionFormat)]
                 }
             }),
+            //#if (module == "Sales")
             new BitDeferredParams(BitCarouselParams.ParamName, () => new BitCarouselParams
             {
                 DotAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.CarouselDotAriaLabel)],
@@ -171,6 +167,7 @@ public partial class AppBitParams
                 PauseButtonAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.CarouselPauseButtonAriaLabel)],
                 PlayButtonAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.CarouselPlayButtonAriaLabel)]
             }),
+            //#endif
             // Its technical labels, like HEX, RGB, R, G and B, read the same in every language
             new BitDeferredParams(BitColorPickerParams.ParamName, () => new BitColorPickerParams
             {
@@ -337,60 +334,6 @@ public partial class AppBitParams
                 TimePickerHourTitle = bitBlazorUILocalizer[nameof(AppStrings.TimeHourLabel)],
                 TimePickerMinuteTitle = bitBlazorUILocalizer[nameof(AppStrings.TimeMinuteLabel)],
                 TimePickerSecondTitle = bitBlazorUILocalizer[nameof(AppStrings.TimeSecondLabel)]
-            }),
-            new BitDeferredParams(BitDateRangePickerParams.ParamName, () => new BitDateRangePickerParams
-            {
-                CalloutAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.CalendarAriaLabel)],
-                GoToNextMonthTitle = bitBlazorUILocalizer[nameof(AppStrings.CalendarGoToNextMonthTitle)],
-                GoToPrevMonthTitle = bitBlazorUILocalizer[nameof(AppStrings.CalendarGoToPrevMonthTitle)],
-                GoToNextYearTitle = bitBlazorUILocalizer[nameof(AppStrings.CalendarGoToNextYearTitle)],
-                GoToPrevYearTitle = bitBlazorUILocalizer[nameof(AppStrings.CalendarGoToPrevYearTitle)],
-                GoToNextYearRangeTitle = bitBlazorUILocalizer[nameof(AppStrings.CalendarGoToNextYearRangeTitle)],
-                GoToPrevYearRangeTitle = bitBlazorUILocalizer[nameof(AppStrings.CalendarGoToPrevYearRangeTitle)],
-                GoToTodayTitle = bitBlazorUILocalizer[nameof(AppStrings.CalendarGoToTodayTitle)],
-                MonthPickerToggleTitle = bitBlazorUILocalizer[nameof(AppStrings.CalendarMonthPickerToggleTitle)],
-                YearPickerToggleTitle = bitBlazorUILocalizer[nameof(AppStrings.CalendarYearPickerToggleTitle)],
-                YearRangePickerToggleTitle = bitBlazorUILocalizer[nameof(AppStrings.CalendarYearRangePickerToggleTitle)],
-                WeekNumbersHeaderTitle = bitBlazorUILocalizer[nameof(AppStrings.CalendarWeekNumbersHeaderTitle)],
-                WeekNumberTitle = bitBlazorUILocalizer[nameof(AppStrings.CalendarWeekNumberTitle)],
-                ShowTimePickerTitle = bitBlazorUILocalizer[nameof(AppStrings.CalendarShowTimePickerTitle)],
-                HideTimePickerTitle = bitBlazorUILocalizer[nameof(AppStrings.CalendarHideTimePickerTitle)],
-                ApplyButtonText = bitBlazorUILocalizer[nameof(AppStrings.DateRangePickerApplyButtonText)],
-                CancelButtonText = bitBlazorUILocalizer[nameof(AppStrings.DateRangePickerCancelButtonText)],
-                ClearButtonTitle = bitBlazorUILocalizer[nameof(AppStrings.DateRangePickerClearButtonTitle)],
-                CloseButtonTitle = bitBlazorUILocalizer[nameof(AppStrings.DateRangePickerCloseButtonTitle)],
-                PresetsAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.DateRangePickerPresetsAriaLabel)],
-                SelectedDateAriaAtomic = bitBlazorUILocalizer[nameof(AppStrings.DateRangePickerSelectedDateAriaAtomic)],
-                StartTimeIncreaseHourTitle = bitBlazorUILocalizer[nameof(AppStrings.DateRangePickerStartTimeIncreaseHourTitle)],
-                StartTimeDecreaseHourTitle = bitBlazorUILocalizer[nameof(AppStrings.DateRangePickerStartTimeDecreaseHourTitle)],
-                StartTimeIncreaseMinuteTitle = bitBlazorUILocalizer[nameof(AppStrings.DateRangePickerStartTimeIncreaseMinuteTitle)],
-                StartTimeDecreaseMinuteTitle = bitBlazorUILocalizer[nameof(AppStrings.DateRangePickerStartTimeDecreaseMinuteTitle)],
-                EndTimeIncreaseHourTitle = bitBlazorUILocalizer[nameof(AppStrings.DateRangePickerEndTimeIncreaseHourTitle)],
-                EndTimeDecreaseHourTitle = bitBlazorUILocalizer[nameof(AppStrings.DateRangePickerEndTimeDecreaseHourTitle)],
-                EndTimeIncreaseMinuteTitle = bitBlazorUILocalizer[nameof(AppStrings.DateRangePickerEndTimeIncreaseMinuteTitle)],
-                EndTimeDecreaseMinuteTitle = bitBlazorUILocalizer[nameof(AppStrings.DateRangePickerEndTimeDecreaseMinuteTitle)],
-                StartTimeHourInputAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.DateRangePickerStartHourLabel)],
-                StartTimeMinuteInputAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.DateRangePickerStartMinuteLabel)],
-                EndTimeHourInputAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.DateRangePickerEndHourLabel)],
-                EndTimeMinuteInputAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.DateRangePickerEndMinuteLabel)],
-                ValueFormat = bitBlazorUILocalizer[nameof(AppStrings.DateRangePickerValueFormat)]
-            }),
-            new BitDeferredParams(BitTimePickerParams.ParamName, () => new BitTimePickerParams
-            {
-                CalloutAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.TimePickerCalloutAriaLabel)],
-                ClearButtonText = bitBlazorUILocalizer[nameof(AppStrings.TimePickerClearButtonText)],
-                ClearButtonTitle = bitBlazorUILocalizer[nameof(AppStrings.TimePickerClearButtonTitle)],
-                CloseButtonTitle = bitBlazorUILocalizer[nameof(AppStrings.TimePickerCloseButtonTitle)],
-                NowButtonText = bitBlazorUILocalizer[nameof(AppStrings.TimePickerNowButtonText)],
-                IncreaseHourTitle = bitBlazorUILocalizer[nameof(AppStrings.TimeIncreaseHourTitle)],
-                DecreaseHourTitle = bitBlazorUILocalizer[nameof(AppStrings.TimeDecreaseHourTitle)],
-                IncreaseMinuteTitle = bitBlazorUILocalizer[nameof(AppStrings.TimeIncreaseMinuteTitle)],
-                DecreaseMinuteTitle = bitBlazorUILocalizer[nameof(AppStrings.TimeDecreaseMinuteTitle)],
-                IncreaseSecondTitle = bitBlazorUILocalizer[nameof(AppStrings.TimeIncreaseSecondTitle)],
-                DecreaseSecondTitle = bitBlazorUILocalizer[nameof(AppStrings.TimeDecreaseSecondTitle)],
-                HourInputAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.TimeHourLabel)],
-                MinuteInputAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.TimeMinuteLabel)],
-                SecondInputAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.TimeSecondLabel)]
             })
         ];
 

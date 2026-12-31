@@ -16,6 +16,7 @@ public partial class PreviewLayout
     private AppDesignSystem designSystem = AppDesignSystems.Current;
 
     [AutoInject] private NavigationManager navigationManager = default!;
+    [AutoInject] private IStringLocalizer<AppStrings> localizer = default!;
 
-    protected override void OnInitialized() => designSystem = WorkbenchScenario.Parse(new Uri(navigationManager.Uri).Query).DesignSystem;
+    protected override void OnInitialized() => designSystem = WorkbenchScenario.Parse(new Uri(navigationManager.Uri).Query).DesignSystem.WithEveryComponent(localizer);
 }

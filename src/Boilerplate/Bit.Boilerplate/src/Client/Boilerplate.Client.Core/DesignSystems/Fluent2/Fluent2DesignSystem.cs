@@ -32,6 +32,10 @@ public static class Fluent2DesignSystem
     private static string UnderWhite(string fill) => TenantAccentStyle.MixUntil(fill, "#000000", color => BitThemeColorContrast.GetContrastRatio("#FFFFFF", color) >= 4.5);
 
     //#endif
+    /// <summary>
+    /// Only of the components a page of the app draws, as naming one adds it to the app's download. The others' are in the
+    /// Workbench's <c>WorkbenchComponentLooks</c>: when a page starts using one, move its line here.
+    /// </summary>
     public static IEnumerable<IBitComponentParams> CreateParameters()
     {
         BitNavClassStyles navClasses = new() { SelectedItemContainer = "fluent2-nav-selected bit-icon-filled", SelectedItem = "fluent2-nav-selected-text" };
@@ -46,15 +50,9 @@ public static class Fluent2DesignSystem
             new BitSearchBoxParams { FixedIcon = true, Classes = new() { InputContainer = "fluent2-field" } },
             new BitNumberFieldParams { Classes = new() { InputContainer = "fluent2-field" } },
             new BitDatePickerParams { Classes = new() { InputContainer = "fluent2-field fluent2-date-field", Icon = "fluent2-date-icon", ClearButton = "fluent2-date-clear" } },
-            new BitDateRangePickerParams { Classes = new() { InputContainer = "fluent2-field fluent2-date-field", Icon = "fluent2-date-icon", ClearButton = "fluent2-date-clear" } },
-            new BitTimePickerParams { Classes = new() { InputContainer = "fluent2-field fluent2-date-field", Icon = "fluent2-date-icon", InputClearButton = "fluent2-date-clear" } },
-            new BitCircularTimePickerParams { Classes = new() { InputContainer = "fluent2-field fluent2-date-field", Icon = "fluent2-date-icon" } },
-            new BitTagsInputParams { Classes = new() { InputContainer = "fluent2-field" } },
             new BitDropdownParams { Classes = new() { Container = "fluent2-field", Callout = "fluent2-list", ResponsiveLabelContainer = "fluent2-list-title", ItemButton = "fluent2-list-item" } },
-            new BitMenuButtonParams { Classes = new() { Text = "fluent2-control-text", OperatorButtonText = "fluent2-control-text", Callout = "fluent2-menu-popup", ItemButton = "fluent2-list-item" } },
             new BitCheckboxParams { Classes = new() { Box = "fluent2-checkbox-box" } },
             new BitToggleParams { Classes = new() { Button = "fluent2-toggle-track" } },
-            new BitSliderParams { Classes = new() { Root = "fluent2-slider" } },
             new BitDataGridParams { Classes = new() { Root = "fluent2-grid", Row = "app-grid-row", Empty = "app-grid-message", Loading = "app-grid-message", ReadError = "app-grid-message" } },
             new BitMessageParams
             {
@@ -105,10 +103,11 @@ public static class Fluent2DesignSystem
                     SelectedPreset = "fluent2-swatch-selected"
                 }
             },
+            //#if (module == "Sales")
             new BitCarouselParams { Classes = new() { Buttons = "fluent2-carousel-button", ButtonIcons = "fluent2-carousel-button-icon" } },
+            //#endif
             new BitPhoneInputParams { Classes = new() { FieldGroup = "fluent2-field", List = "fluent2-list", Item = "fluent2-list-item" } },
             new BitTimeZonePickerParams { Classes = new() { Field = "fluent2-field", List = "fluent2-list", Item = "fluent2-list-item" } },
-            new BitCountryPickerParams { Classes = new() { Field = "fluent2-field", List = "fluent2-list", Item = "fluent2-list-item" } },
             new BitMarkdownEditorParams { Classes = new() { Root = "fluent2-field", TextArea = "fluent2-editor-input" } },
             new BitRichTextEditorParams { Classes = new() { Root = "fluent2-field", Editor = "fluent2-editor-input" } },
             new BitAccentColorSwitcherParams { Classes = new() { Swatch = "fluent2-swatch", ActiveSwatch = "fluent2-swatch-selected" } },
