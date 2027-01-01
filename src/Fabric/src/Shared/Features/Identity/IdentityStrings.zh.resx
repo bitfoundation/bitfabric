@@ -648,7 +648,7 @@
     <value>发送短信验证码</value>
   </data>
   <data name="SendMagicLinkButtonText" xml:space="preserve">
-    <value>通过电子邮件发送链接和验证码</value>
+    <value>给我发送登录验证码</value>
   </data>
   <data name="SignInByPassword" xml:space="preserve">
     <value>使用密码</value>
@@ -1137,10 +1137,7 @@
     <value>该用户可获得的额度。将配额留空则按其用户组或应用的默认值。以最高数值为准。</value>
   </data>
   <data name="SignUpClosed" xml:space="preserve">
-    <value>此应用目前不接受新账户。</value>
-  </data>
-  <data name="SignUpClosedInvitationHint" xml:space="preserve">
-    <value>如果你受到了邀请，请使用收到邀请的电子邮件或电话号码登录。</value>
+    <value>此应用目前不接受新账户。如果你已有账户或邀请，请使用对应的电子邮件或电话号码登录。</value>
   </data>
   <data name="AuditActivityTitle" xml:space="preserve">
     <value>您的活动</value>

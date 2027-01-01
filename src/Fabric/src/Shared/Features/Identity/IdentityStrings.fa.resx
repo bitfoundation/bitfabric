@@ -648,7 +648,7 @@
     <value>ارسال کد با پیامک</value>
   </data>
   <data name="SendMagicLinkButtonText" xml:space="preserve">
-    <value>ارسال کد و لینک ورود</value>
+    <value>ارسال کد ورود</value>
   </data>
   <data name="SignInByPassword" xml:space="preserve">
     <value>استفاده از رمز</value>
@@ -1137,10 +1137,7 @@
     <value>این کاربر چقدر دریافت می‌کند. ظرفیت را خالی بگذارید تا طبق گروه‌های کاربری‌اش یا پیش‌فرض برنامه باشد. بالاترین عدد اعمال می‌شود.</value>
   </data>
   <data name="SignUpClosed" xml:space="preserve">
-    <value>این اپ فعلاً حساب جدید نمی‌پذیرد.</value>
-  </data>
-  <data name="SignUpClosedInvitationHint" xml:space="preserve">
-    <value>اگر دعوت شده‌اید، با همان ایمیل یا شماره تلفنی وارد شوید که دعوت‌نامه به آن ارسال شده است.</value>
+    <value>این اپ فعلاً حساب جدید نمی‌پذیرد. اگر از قبل حساب یا دعوت‌نامه دارید، با همان ایمیل یا شماره تلفنی وارد شوید که برای آن ثبت شده است.</value>
   </data>
   <data name="AuditActivityTitle" xml:space="preserve">
     <value>فعالیت شما</value>

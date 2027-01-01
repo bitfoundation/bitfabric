@@ -666,7 +666,7 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
     <value>Enviar código por SMS</value>
   </data>
   <data name="SendMagicLinkButtonText" xml:space="preserve">
-    <value>Enviar enlace y código</value>
+    <value>Enviarme un código de acceso</value>
   </data>
   <data name="SignInByPassword" xml:space="preserve">
     <value>Usar contraseña</value>
@@ -1221,10 +1221,7 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
     <value>Eso es todo lo del último año.</value>
   </data>
   <data name="SignUpClosed" xml:space="preserve">
-    <value>Esta aplicación no acepta cuentas nuevas en este momento.</value>
-  </data>
-  <data name="SignUpClosedInvitationHint" xml:space="preserve">
-    <value>Si te invitaron, inicia sesión con el correo electrónico o el número de teléfono al que se envió la invitación.</value>
+    <value>Esta aplicación no acepta cuentas nuevas en este momento. Si ya tienes una cuenta o una invitación, inicia sesión con el correo electrónico o el número de teléfono asociado a ella.</value>
   </data>
   <data name="AccountDisabled" xml:space="preserve">
     <value>Cuenta deshabilitada</value>

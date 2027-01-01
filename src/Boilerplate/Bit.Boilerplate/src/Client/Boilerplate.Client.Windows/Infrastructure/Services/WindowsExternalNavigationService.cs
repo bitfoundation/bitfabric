@@ -18,6 +18,6 @@ public partial class WindowsExternalNavigationService : IExternalNavigationServi
             return;
         }
 
-        navigationManager.NavigateTo(url, forceLoad: true, replace: true);
+        navigationManager.NavigateTo(url, forceLoad: true);
     }
 }

@@ -666,7 +666,7 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
     <value>Envoyer le code par SMS</value>
   </data>
   <data name="SendMagicLinkButtonText" xml:space="preserve">
-    <value>Envoyer le lien et le code</value>
+    <value>M’envoyer un code de connexion</value>
   </data>
   <data name="SignInByPassword" xml:space="preserve">
     <value>Par mot de passe</value>
@@ -1221,10 +1221,7 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
     <value>C'est tout pour l'année écoulée.</value>
   </data>
   <data name="SignUpClosed" xml:space="preserve">
-    <value>Cette application n’accepte pas de nouveaux comptes pour le moment.</value>
-  </data>
-  <data name="SignUpClosedInvitationHint" xml:space="preserve">
-    <value>Si vous avez été invité, connectez-vous avec l’adresse e-mail ou le numéro de téléphone auquel l’invitation a été envoyée.</value>
+    <value>Cette application n’accepte pas de nouveaux comptes pour le moment. Si vous avez déjà un compte ou une invitation, connectez-vous avec l’adresse e-mail ou le numéro de téléphone correspondant.</value>
   </data>
   <data name="AccountDisabled" xml:space="preserve">
     <value>Compte désactivé</value>
