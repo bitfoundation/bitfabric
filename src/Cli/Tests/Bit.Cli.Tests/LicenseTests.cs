@@ -1038,6 +1038,7 @@ public class LicenseTests
         File.WriteAllText(bitJsonPath, bitJson.ToJsonString());
 
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync([.. aCommand, "--project", directory]), host.Output);
+        StringAssert.Contains(host.FlatOutput, "The command didn't run, as the project needs its license first.");
     }
 
     /// <summary>

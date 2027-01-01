@@ -171,14 +171,14 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
     private async Task<ProcessResult> RunCoreAsync(ProcessSpec spec, CancellationToken cancellationToken)
     {
         var stopwatch = Stopwatch.StartNew();
-        var executable = FindExecutable(spec.FileName) ?? spec.FileName;
 
         if (spec.Quiet is false)
         {
             log.Write($"> {spec.CommandLine}{(spec.WorkingDirectory is null ? "" : $"   (in {spec.WorkingDirectory})")}");
         }
 
-        if (IsAppleStandIn(Path.IsPathRooted(executable) ? executable : $"/usr/bin/{executable}"))
+        // A bare name would also be looked for in the current folder, where a project could have put one.
+        if (FindExecutable(spec.FileName) is not { } executable)
             return NotFound(spec, stopwatch);
 
         var startInfo = CreateStartInfo(executable, spec);
@@ -294,7 +294,13 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
     {
         log.Write($"> {spec.CommandLine}   (detached)");
 
-        var startInfo = CreateStartInfo(FindExecutable(spec.FileName) ?? spec.FileName, spec);
+        if (FindExecutable(spec.FileName) is not { } executable)
+        {
+            log.Write($"  {spec.FileName} was not found");
+            return false;
+        }
+
+        var startInfo = CreateStartInfo(executable, spec);
         startInfo.UseShellExecute = false;
         startInfo.WorkingDirectory = spec.WorkingDirectory ?? environment.CurrentDirectory;
         startInfo.CreateNoWindow = true;

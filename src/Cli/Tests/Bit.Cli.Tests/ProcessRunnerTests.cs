@@ -113,6 +113,29 @@ public class ProcessRunnerTests
     }
 
     [TestMethod]
+    public async Task AProgramOnlyTheCurrentFolderHas_Should_NotRun()
+    {
+        var folder = Directory.CreateTempSubdirectory("bit-cli-tests-").FullName;
+        var name = OperatingSystem.IsWindows() ? "bit-cli-stray.exe" : "bit-cli-stray";
+        File.Copy(OperatingSystem.IsWindows() ? Path.Combine(Environment.SystemDirectory, "whoami.exe") : "/bin/ls", Path.Combine(folder, name));
+        var current = Directory.GetCurrentDirectory();
+
+        try
+        {
+            Directory.SetCurrentDirectory(folder);
+            var runner = new ProcessRunner(CliEnvironment.FromProcess(), CliLog.None);
+
+            Assert.IsTrue((await runner.RunAsync(new ProcessSpec { FileName = "bit-cli-stray" })).NotFound);
+            Assert.IsFalse(runner.StartDetached(new ProcessSpec { FileName = "bit-cli-stray" }));
+        }
+        finally
+        {
+            Directory.SetCurrentDirectory(current);
+            Directory.Delete(folder, recursive: true);
+        }
+    }
+
+    [TestMethod]
     public void Executables_Should_BeFoundOnThePath()
     {
         using var host = new TestHost(variables: new Dictionary<string, string> { ["PATH"] = Environment.GetEnvironmentVariable("PATH") ?? "" });
