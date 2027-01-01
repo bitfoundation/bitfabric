@@ -127,6 +127,15 @@
   <data name="PromptKindAnalyzeProductImage" xml:space="preserve">
     <value>उत्पाद छवि का विश्लेषण करें</value>
   </data>
+  <data name="Leave" xml:space="preserve">
+    <value>छोड़ें</value>
+  </data>
+  <data name="LeaveWithoutSaving" xml:space="preserve">
+    <value>सहेजे बिना छोड़ें?</value>
+  </data>
+  <data name="SystemPromptsNotSaved" xml:space="preserve">
+    <value>सिस्टम प्रॉम्प्ट्स में आपके बदलाव सहेजे नहीं गए हैं।</value>
+  </data>
   <data name="Canceled" xml:space="preserve">
     <value>रद्द</value>
   </data>

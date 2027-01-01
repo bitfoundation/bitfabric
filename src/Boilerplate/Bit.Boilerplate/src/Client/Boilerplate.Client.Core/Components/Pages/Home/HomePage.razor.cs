@@ -7,6 +7,20 @@ public partial class HomePage
 {
     [CascadingParameter] public BitDir? CurrentDir { get; set; }
 
+    /// <summary>What the frame shows as the page's heading: nothing over the store, whose headline is the page's own.</summary>
+    private string? Heading =>
+        //#if (module != "Sales")
+        Localizer[nameof(AppStrings.Home)];
+    //#else
+    //#if (IsInsideProjectTemplate == true)
+    /*
+    //#endif
+    null;
+    //#if (IsInsideProjectTemplate == true)
+    */
+    //#endif
+    //#endif
+
     /// <summary>
     /// The site itself, as JSON-LD. The home page is the one a crawler treats as the site, and it describes no entity
     /// of its own - so a WebSite and the Organization publishing it, where <c>ProductPage</c> carries a Product.

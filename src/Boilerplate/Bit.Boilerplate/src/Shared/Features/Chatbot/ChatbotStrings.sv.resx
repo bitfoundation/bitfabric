@@ -127,6 +127,15 @@
   <data name="PromptKindAnalyzeProductImage" xml:space="preserve">
     <value>Analysera produktbild</value>
   </data>
+  <data name="Leave" xml:space="preserve">
+    <value>Lämna</value>
+  </data>
+  <data name="LeaveWithoutSaving" xml:space="preserve">
+    <value>Lämna utan att spara?</value>
+  </data>
+  <data name="SystemPromptsNotSaved" xml:space="preserve">
+    <value>Dina ändringar i systemprompterna är inte sparade.</value>
+  </data>
   <data name="Canceled" xml:space="preserve">
     <value>Avbrutet</value>
   </data>

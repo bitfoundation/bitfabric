@@ -12,6 +12,9 @@
 
 <AppPageData Title="@Localizer[nameof(AppStrings.SystemPromptsTitle)]"
              SubTitle="@SubTitle" />
+
+<NavigationLock ConfirmExternalNavigation="HasUnsavedPrompt" OnBeforeInternalNavigation="ConfirmLeaving" />
+
 <section class="app-fill-page">
     @if (isLoading)
     {
@@ -42,3 +45,10 @@
         </BitPivot>
     }
 </section>
+
+<BitDialog @ref="leaveDialog"
+           CloseOnBack="false"
+           OkText="@Localizer[nameof(AppStrings.Leave)]"
+           Title="@Localizer[nameof(AppStrings.LeaveWithoutSaving)]"
+           CancelText="@Localizer[nameof(AppStrings.Cancel)]"
+           Message="@Localizer[nameof(AppStrings.SystemPromptsNotSaved)]" />

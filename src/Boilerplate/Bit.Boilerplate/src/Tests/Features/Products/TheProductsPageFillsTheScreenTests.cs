@@ -34,4 +34,27 @@ public class TheProductsPageFillsTheScreenTests : AppPageTest
 
         Assert.AreEqual(onItsOwn!.Y, afterProducts!.Y, 1, "The products page, out of sight, still lays out the page opened after it.");
     }
+
+    /// <summary>The form goes back to the address the menu opens the list at, whose page is kept.</summary>
+    [TestMethod]
+    public async Task TheList_Should_StayOnItsPage_WhileAProductIsEdited()
+    {
+        await using var server = new AppTestServer(Context);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await new TestUser(Guid.Empty, "willow-admin@bitfabric.co", "12345678").SignIn(Page, server);
+
+        var culture = CultureInfoManager.InvariantGlobalization ? null : CultureInfoManager.DefaultCulture.Name;
+        await Page.GoToInApp(PageUrls.Products, culture);
+
+        var grid = Page.Locator(".products-grid:visible");
+        await grid.GetByRole(AriaRole.Button, new() { Name = AppStrings.DataGridNextPageLabel, Exact = true }).ClickAsync();
+        var secondPage = grid.GetByText(new Regex("^Page 2 of ")).Last; // The first says it to a screen reader.
+        await Expect(secondPage).ToBeVisibleAsync();
+
+        await grid.GetByRole(AriaRole.Link, new() { NameRegex = new($"^{AppStrings.Edit}: ") }).First.ClickAsync();
+        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Cancel, Exact = true }).ClickAsync();
+
+        await Expect(secondPage).ToBeVisibleAsync();
+    }
 }

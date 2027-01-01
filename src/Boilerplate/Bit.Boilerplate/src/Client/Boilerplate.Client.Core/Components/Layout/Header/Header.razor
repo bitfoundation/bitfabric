@@ -19,9 +19,10 @@
                            Title="@Localizer[nameof(AppStrings.Back)]"
                            AriaLabel="@Localizer[nameof(AppStrings.Back)]" />
             }
-            <BitText Typography="BitTypography.H5" Element="h1">
-                @pageTitle
-            </BitText>
+            @if (string.IsNullOrWhiteSpace(pageTitle) is false)
+            {
+                <BitText Typography="BitTypography.H5" Element="h1">@pageTitle</BitText>
+            }
         </BitStack>
         @if (string.IsNullOrWhiteSpace(pageSubtitle) is false)
         {
@@ -57,9 +58,10 @@
                                Title="@Localizer[nameof(AppStrings.Back)]"
                                AriaLabel="@Localizer[nameof(AppStrings.Back)]" />
                 }
-                <BitText Typography="BitTypography.H5" Element="h1">
-                    @pageTitle
-                </BitText>
+                @if (string.IsNullOrWhiteSpace(pageTitle) is false)
+                {
+                    <BitText Typography="BitTypography.H5" Element="h1">@pageTitle</BitText>
+                }
             </BitStack>
             @if (string.IsNullOrWhiteSpace(pageSubtitle) is false)
             {

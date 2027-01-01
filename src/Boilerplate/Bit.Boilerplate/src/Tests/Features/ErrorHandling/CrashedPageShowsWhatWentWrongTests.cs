@@ -57,12 +57,23 @@ public class CrashedPageShowsWhatWentWrongTests
         await cut.WaitForAssertionAsync(() => Assert.Contains(KnownExceptionThrower.Message, cut.Markup, "The crashed page doesn't say what went wrong."), TimeSpan.FromSeconds(10));
 
         Assert.AreEqual(0, Volatile.Read(ref shownModals), "The message went to a message box, which the boundary's page leaves nowhere to show.");
+
+        // The address changes, as Back does, and the page of that address shows.
+        KnownExceptionThrower.Throws = false;
+        ctx.Services.GetRequiredService<NavigationManager>().NavigateTo("/another-page");
+
+        await cut.WaitForAssertionAsync(() => Assert.DoesNotContain(KnownExceptionThrower.Message, cut.Markup, "The error stays over the next page."), TimeSpan.FromSeconds(10));
     }
 
     private sealed class KnownExceptionThrower : ComponentBase
     {
         public const string Message = "The order has already been shipped.";
 
-        protected override void OnInitialized() => throw new DomainLogicException(Message);
+        public static bool Throws { get; set; } = true;
+
+        protected override void OnInitialized()
+        {
+            if (Throws) throw new DomainLogicException(Message);
+        }
     }
 }

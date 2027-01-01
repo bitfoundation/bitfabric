@@ -106,7 +106,7 @@ public partial class AddOrEditProductPage
 
     private void GoBack()
     {
-        NavigationManager.NavigateTo(PageUrls.Products);
+        NavigationManager.NavigateTo(CultureInfoManager.GetCurrentCultureUrl(PageUrls.Products)); // The menu's address, whose page is kept (See AppRoutes)
     }
 
     private async Task Reload()

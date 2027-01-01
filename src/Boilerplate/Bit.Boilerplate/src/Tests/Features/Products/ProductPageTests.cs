@@ -167,6 +167,23 @@ public class ProductPageTests : AppPageTest
     /// A product of its own, in the sample catalogue's first category, so it has products of its category and similar ones.
     /// Its price and alt texts are its own too: the other tests' products show up in its lists.
     /// </summary>
+    /// <summary>A link opens the product as the app's first page, so there is no page of the store before it.</summary>
+    [TestMethod]
+    public async Task TheBackButton_Should_LeadHome_WhenTheProductWasOpenedFirst()
+    {
+        await using var server = new AppTestServer(Context);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        var (product, _) = await AddProductWithPictures(server);
+
+        await Page.GotoAsync(new Uri(server.WebAppAddress, ProductUrl(product.ShortId)).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+
+        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Back, Exact = true }).ClickAsync();
+
+        await Expect(Page).ToHaveURLAsync(new Uri(server.WebAppAddress, CultureInfoManager.GetCurrentCultureUrl(PageUrls.Home)).ToString());
+    }
+
     private async Task<(Product Product, string CategoryName)> AddProductWithPictures(AppTestServer server)
     {
         var cancellationToken = TestContext.CancellationToken;

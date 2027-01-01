@@ -4,7 +4,7 @@
 @attribute [AppResponseCache(SharedMaxAge = 3600 * 24, MaxAge = 60 * 5)]
 @inherits AppPageBase
 
-<AppPageData Title="@Localizer[nameof(AppStrings.Home)]"
+<AppPageData Title="@Heading"
              PageTitle="@Localizer[nameof(AppStrings.HomePageTitle)]">
     <Head>
         <script type="application/ld+json">@((MarkupString)BuildSiteJsonLd())</script>

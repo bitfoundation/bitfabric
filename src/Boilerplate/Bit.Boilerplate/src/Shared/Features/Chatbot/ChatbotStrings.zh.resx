@@ -127,6 +127,15 @@
   <data name="PromptKindAnalyzeProductImage" xml:space="preserve">
     <value>分析产品图片</value>
   </data>
+  <data name="Leave" xml:space="preserve">
+    <value>离开</value>
+  </data>
+  <data name="LeaveWithoutSaving" xml:space="preserve">
+    <value>不保存就离开？</value>
+  </data>
+  <data name="SystemPromptsNotSaved" xml:space="preserve">
+    <value>您对系统提示的更改尚未保存。</value>
+  </data>
   <data name="Canceled" xml:space="preserve">
     <value>已取消</value>
   </data>
