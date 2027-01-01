@@ -203,10 +203,10 @@
     <value>निष्क्रिय</value>
   </data>
   <data name="DeclineInvitation" xml:space="preserve">
-    <value>निमंत्रण अस्वीकार करें</value>
+    <value>आमंत्रण अस्वीकार करें</value>
   </data>
   <data name="DeclineInvitationConfirmMessage" xml:space="preserve">
-    <value>{0} का निमंत्रण अस्वीकार करें? इसे पूर्ववत नहीं किया जा सकता - शामिल होने के लिए आपको नए निमंत्रण की आवश्यकता होगी।</value>
+    <value>{0} का आमंत्रण अस्वीकार करें? इसे पूर्ववत नहीं किया जा सकता - शामिल होने के लिए आपको नए आमंत्रण की आवश्यकता होगी।</value>
   </data>
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>आप पहले से {0} टीमों के एडमिन हैं, जो आपकी अधिकतम सीमा है।</value>
@@ -266,7 +266,7 @@
     <value>सहेजा गया।</value>
   </data>
   <data name="TenantOpenInvitations" xml:space="preserve">
-    <value>खुले निमंत्रण</value>
+    <value>खुले आमंत्रण</value>
   </data>
   <data name="TakeInvitationBack" xml:space="preserve">
     <value>वापस लें</value>
@@ -275,6 +275,6 @@
     <value>छोड़ चुके हैं और वापस आ सकते हैं</value>
   </data>
   <data name="TenantInvitationCouldNotBeFound" xml:space="preserve">
-    <value>यह निमंत्रण अब खुला नहीं है।</value>
+    <value>यह आमंत्रण अब खुला नहीं है।</value>
   </data>
 </root>

@@ -242,7 +242,7 @@
     <value>Bestelling plaatsen</value>
   </data>
     <data name="AppHomePlan" xml:space="preserve">
-    <value>Abonnement</value>
+    <value>Plan</value>
   </data>
     <data name="AppHomePointTheCameraAtACode" xml:space="preserve">
     <value>Richt de camera op een code...</value>
@@ -377,7 +377,7 @@
     <value>Ons team maakt gemiddeld meer dan 500 verbeteringen per maand. Je AI brengt ze in je project en behoudt je eigen wijzigingen.</value>
   </data>
     <data name="AppHomePort" xml:space="preserve">
-    <value>Poort</value>
+    <value>Overzetten</value>
   </data>
     <data name="AppHomeRebrand" xml:space="preserve">
     <value>Rebranding</value>

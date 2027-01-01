@@ -219,7 +219,7 @@
     <value>Vollständiger Name</value>
   </data>
   <data name="Terms" xml:space="preserve">
-    <value>Nutzungsbedingungen</value>
+    <value>Bedingungen</value>
   </data>
   <data name="Email" xml:space="preserve">
     <value>E-Mail</value>
@@ -1131,7 +1131,7 @@
     <value>Benutzergruppen verwalten</value>
   </data>
   <data name="FeatureRolesManageDescription" xml:space="preserve">
-    <value>Benutzergruppen erstellen, umbenennen und löschen, ihre Mitglieder hinzufügen und entfernen und Gruppen und Benutzern Funktionen und Quoten geben.</value>
+    <value>Benutzergruppen erstellen, umbenennen und löschen, ihre Mitglieder hinzufügen und entfernen und Gruppen und Benutzern Funktionen und Kontingente geben.</value>
   </data>
   <data name="FeatureUsersManage" xml:space="preserve">
     <value>Benutzer verwalten</value>
@@ -1305,7 +1305,7 @@
     <value>Geräte mit Admin-Zugang</value>
   </data>
   <data name="AppSettingMaxPrivilegedSessionsCountDescription" xml:space="preserve">
-    <value>Wie viele Geräte eines Benutzers gleichzeitig die Seiten öffnen können, die eine privilegierte Sitzung brauchen, etwa diese Admin-Seiten. Die Quote einer Benutzergruppe oder eines Benutzers hat Vorrang.</value>
+    <value>Wie viele Geräte eines Benutzers gleichzeitig die Seiten öffnen können, die eine privilegierte Sitzung brauchen, etwa diese Admin-Seiten. Das Kontingent einer Benutzergruppe oder eines Benutzers hat Vorrang.</value>
   </data>
   <data name="AppSettingPrerenderEnabled" xml:space="preserve">
     <value>Seiten vorrendern</value>
@@ -1335,13 +1335,13 @@
     <value>Teams, die ein Benutzer erstellen kann</value>
   </data>
   <data name="AppSettingMaxTenantsCountDescription" xml:space="preserve">
-    <value>Für wie viele Teams ein Benutzer Admin sein kann. Die Quote einer Benutzergruppe oder eines Benutzers hat Vorrang.</value>
+    <value>Für wie viele Teams ein Benutzer Admin sein kann. Das Kontingent einer Benutzergruppe oder eines Benutzers hat Vorrang.</value>
   </data>
   <data name="AppSettingMaxVoiceCallMinutes" xml:space="preserve">
     <value>Längster Sprachanruf (Minuten)</value>
   </data>
   <data name="AppSettingMaxVoiceCallMinutesDescription" xml:space="preserve">
-    <value>Keine Benutzergruppe und kein Benutzer bekommt längere KI-Sprachanrufe als diese, egal was ihre Quote sagt.</value>
+    <value>Keine Benutzergruppe und kein Benutzer bekommt längere KI-Sprachanrufe als diese, egal was ihr Kontingent sagt.</value>
   </data>
   <data name="AppSettingRealtimeMaxCallDuration" xml:space="preserve">
     <value>Dauer eines Sprachanrufs</value>

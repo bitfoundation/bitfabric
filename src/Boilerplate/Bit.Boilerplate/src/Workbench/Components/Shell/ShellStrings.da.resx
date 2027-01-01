@@ -193,10 +193,10 @@
         <value>Intet matcher din søgning.</value>
     </data>
     <data name="ToggleWorkbenchTheme" xml:space="preserve">
-        <value>Skift arbejdsbænken mellem lys og mørk</value>
+        <value>Skift Workbench mellem lys og mørk</value>
     </data>
     <data name="WorkbenchLanguage" xml:space="preserve">
-        <value>Arbejdsbænkens sprog</value>
+        <value>Workbenchs sprog</value>
     </data>
     <data name="Backdrop" xml:space="preserve">
         <value>Baggrund</value>
@@ -319,10 +319,10 @@
         <value>Gennemgangsstatus</value>
     </data>
     <data name="NoAgentListening" xml:space="preserve">
-        <value>Ingen agent lytter. Bed din agent om at gennemgå kommentarerne i arbejdsbænken, så svarer den på hver enkelt her.</value>
+        <value>Ingen agent lytter. Bed din agent om at gennemgå kommentarerne i Workbench, så svarer den på hver enkelt her.</value>
     </data>
     <data name="CommentWaitsForAgent" xml:space="preserve">
-        <value>Modtaget. Så snart en AI-agent opretter forbindelse, tager den sig af det for dig. Du forbinder en ved bare at bede den AI, du bruger, om at køre arbejdsbænken.</value>
+        <value>Modtaget. Så snart en AI-agent opretter forbindelse, tager den sig af det for dig. Du forbinder en ved bare at bede den AI, du bruger, om at køre Workbench.</value>
     </data>
     <data name="CommentStaysInTab" xml:space="preserve">
         <value>Dette link er kun til at se med, så din kommentar bliver i denne fane og er væk, når den genindlæses. Den, der delte det, kan sende dig et link til at kommentere.</value>
@@ -415,7 +415,7 @@
         <value>Tjek af siden {0}</value>
     </data>
     <data name="ChecksPromptIntro" xml:space="preserve">
-        <value>Arbejdsbænken tjekkede siden {0} i visningen {1}, som bestemmer dens enhed, tema, sprog og data. Den åbnede sidens faner, paneler og menuer én efter én, og et fund i en af dem angiver hvilken.</value>
+        <value>Workbench tjekkede siden {0} i visningen {1}, som bestemmer dens enhed, tema, sprog og data. Den åbnede sidens faner, paneler og menuer én efter én, og et fund i en af dem angiver hvilken.</value>
     </data>
     <data name="ChecksPromptAsk" xml:space="preserve">
         <value>Ret det, som sidens egen markup forårsager, og kør derefter {0} for at tjekke igen. Rapportér et fund, der kommer inde fra en bit BlazorUI-komponent eller appens ramme, i stedet for at omgå det på siden. En farve, der repræsenterer data, f.eks. en kategoris, skal i den brugerdefinerede CSS-egenskab --data-color.</value>
@@ -553,7 +553,7 @@
         <value>Behold pladsholderne i tuborgklammer, som originalteksten har dem, ellers kan siden ikke vise denne tekst.</value>
     </data>
     <data name="MuteReplySound" xml:space="preserve">
-        <value>Slå arbejdsbænkens lyde fra</value>
+        <value>Slå Workbenchs lyde fra</value>
     </data>
     <data name="ComponentPanelNote" xml:space="preserve">
         <value>Kun til hurtige/enkle ændringer. Skriv alt andet under fanen Gennemgang, så tager agenten sig af det.</value>
@@ -631,7 +631,7 @@
         <value>Begrænset oplevelse</value>
     </data>
     <data name="AgentNotConnectedHint" xml:space="preserve">
-        <value>Du kan se dig omkring, skifte visning, tage skærmbilleder og skrive kommentarer. For at ændre noget andet skal en AI-agent køre arbejdsbænken.</value>
+        <value>Du kan se dig omkring, skifte visning, tage skærmbilleder og skrive kommentarer. For at ændre noget andet skal en AI-agent køre Workbench.</value>
     </data>
     <data name="ProgressGroupNeedsYou" xml:space="preserve">
         <value>Venter på dig</value>
@@ -679,10 +679,10 @@
         <value>Dikteringen startede ikke. Prøv igen, eller skriv i stedet.</value>
     </data>
     <data name="WorkbenchSections" xml:space="preserve">
-        <value>Arbejdsbænkens afsnit</value>
+        <value>Workbenchs afsnit</value>
     </data>
     <data name="ShareTitle" xml:space="preserve">
-        <value>Del arbejdsbænken</value>
+        <value>Del Workbench</value>
     </data>
     <data name="ShareSharedWith" xml:space="preserve">
         <value>Delt med {0}</value>
@@ -697,7 +697,7 @@
         <value>Kun {0} kan åbne det.</value>
     </data>
     <data name="ShareNotTaken" xml:space="preserve">
-        <value>Ingen agent har taget den endnu. Gør din det ikke, så bed den i chatten om at dele arbejdsbænken med bit share.</value>
+        <value>Ingen agent har taget den endnu. Gør din det ikke, så bed den i chatten om at dele Workbench med bit share.</value>
     </data>
     <data name="ShareNotMade" xml:space="preserve">
         <value>Din agent har taget opgaven, men har ikke sendt linket endnu. Spørg den i chatten, eller annullér og bed om det igen.</value>
@@ -718,7 +718,7 @@
         <value>Åbn</value>
     </data>
     <data name="ShareReadyNote" xml:space="preserve">
-        <value>Kun {0} kan åbne det, hver efter en kode, som Cloudflare mailer dem. Det virker, så længe denne computer, arbejdsbænken og agentens bit share kører.</value>
+        <value>Kun {0} kan åbne det, hver efter en kode, som Cloudflare mailer dem. Det virker, så længe denne computer, Workbench og agentens bit share kører.</value>
     </data>
     <data name="ShareCanDo" xml:space="preserve">
         <value>Med dette link kan de</value>
@@ -751,7 +751,7 @@
         <value>Agenten kunne ikke lave linket</value>
     </data>
     <data name="ShareLead" xml:space="preserve">
-        <value>Din agent laver et offentligt link til denne arbejdsbænk med bit share. Kun e-mailadresserne nedenfor kan åbne det: Cloudflare mailer først hver af dem en kode.</value>
+        <value>Din agent laver et offentligt link til denne Workbench med bit share. Kun e-mailadresserne nedenfor kan åbne det: Cloudflare mailer først hver af dem en kode.</value>
     </data>
     <data name="ShareWho" xml:space="preserve">
         <value>Hvem kan åbne det</value>
@@ -763,7 +763,7 @@
         <value>Skriv e-mailadresser, såsom you@example.com, eller *@ og et domæne.</value>
     </data>
     <data name="ShareNoAgent" xml:space="preserve">
-        <value>Ingen AI-agent er forbundet til arbejdsbænken. Bed din om at køre den.</value>
+        <value>Ingen AI-agent er forbundet til Workbench. Bed din om at køre den.</value>
     </data>
     <data name="ShareMayHaveStopped" xml:space="preserve">
         <value>Ingen AI-agent er forbundet, så dette link er måske holdt op med at virke. Åbn det for at tjekke, før du sender det.</value>
@@ -775,7 +775,7 @@
         <value>Lav linket</value>
     </data>
     <data name="ShareReady" xml:space="preserve">
-        <value>Dit link til arbejdsbænken er klar</value>
+        <value>Dit link til Workbench er klar</value>
     </data>
     <data name="SectionShowAll" xml:space="preserve">
         <value>Vis alle {0}</value>

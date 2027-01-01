@@ -145,7 +145,7 @@
         <value>Design und Komponenten</value>
     </data>
     <data name="ThemeSubtitle" xml:space="preserve">
-        <value>Alles hier stammt aus dem Design der App. Probieren Sie die Designoptionen der Werkbank aus, um zu sehen, wie es sich ändert.</value>
+        <value>Alles hier stammt aus dem Design der App. Probieren Sie die Designoptionen der Workbench aus, um zu sehen, wie es sich ändert.</value>
     </data>
     <data name="ThemePrimary" xml:space="preserve">
         <value>Primär</value>

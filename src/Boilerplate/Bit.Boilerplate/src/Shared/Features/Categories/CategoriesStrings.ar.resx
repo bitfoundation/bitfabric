@@ -122,7 +122,7 @@
     <value>لون مخصص</value>
   </data>
   <data name="CategoryCouldNotBeFound" xml:space="preserve">
-    <value>لم يتم العثور على كيان الفئة</value>
+    <value>لم يتم العثور على الفئة</value>
   </data>
   <data name="EditCategory" xml:space="preserve">
     <value>تعديل الفئة</value>

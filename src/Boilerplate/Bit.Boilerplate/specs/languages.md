@@ -29,6 +29,7 @@ The app speaks to each user in their own language, in its direction, with dates 
 - **Adding a language** takes four lists that can't share code: `CultureInfoManager.SupportedCultures`, the language paths of the Android app's links (`MainActivity`'s `DataPathPrefixes`, in both casings), the cultures in the web app's `index.html`, and `SupportedLanguages` in `Bit.ResxTranslator.json`.
   - Acceptance: a language in `SupportedCultures` but missing from any of the other three fails a test.
 - **Translations.** `bit translate` asks an AI model for every key a language lacks and keeps every translation already there, so a person's wording stays. The deploy runs it before it publishes.
+  - A language addresses its reader one way in every text: "je" in Dutch, "tú" in Spanish, "您" in Chinese.
 - **One language only.** `InvariantGlobalization` set to true in `src/Directory.Build.props` builds the app in English only: no language picker, no redirect, and a language in an address is the not found page.
 
 ## Decisions

@@ -118,7 +118,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
     <data name="WorkbenchTitle" xml:space="preserve">
-        <value>Werkbank</value>
+        <value>Workbench</value>
     </data>
     <data name="DemoUserYas" xml:space="preserve">
         <value>Yas</value>
@@ -536,7 +536,7 @@
         <value>Geen opmerkingen.</value>
     </data>
     <data name="ReviewSheetMade" xml:space="preserve">
-        <value>Gemaakt op de werkbank, {0}</value>
+        <value>Gemaakt op de Workbench, {0}</value>
     </data>
     <data name="ThemePageTitle" xml:space="preserve">
         <value>Thema en componenten</value>
@@ -829,7 +829,7 @@
         <value>Nog geen taak. Als een agent aan iets langs werkt, zoals een uitrol of een nieuwe functie, verschijnen hier de stappen en de vragen voor jou.</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>De taken van de agents zie je alleen op de computer waarop deze werkbank draait, en als beoordelaar die hij uitnodigt.</value>
+        <value>De taken van de agents zie je alleen op de computer waarop deze Workbench draait, en als beoordelaar die hij uitnodigt.</value>
     </data>
     <data name="ProgressNeedsYouCount" xml:space="preserve">
         <value>{0} wachten op jou</value>

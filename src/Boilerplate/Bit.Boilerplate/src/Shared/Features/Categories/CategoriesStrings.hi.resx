@@ -122,7 +122,7 @@
     <value>कस्टम रंग</value>
   </data>
   <data name="CategoryCouldNotBeFound" xml:space="preserve">
-    <value>श्रेणी इकाई नहीं मिली</value>
+    <value>श्रेणी नहीं मिली</value>
   </data>
   <data name="EditCategory" xml:space="preserve">
     <value>श्रेणी संपादित करें</value>

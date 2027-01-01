@@ -149,7 +149,7 @@
     <value>العام الماضي</value>
   </data>
   <data name="AuditRowsCount" xml:space="preserve">
-    <value>{0} صفوف</value>
+    <value>عدد الصفوف: {0}</value>
   </data>
   <data name="AuditRowsCountOne" xml:space="preserve">
     <value>{0} صف</value>

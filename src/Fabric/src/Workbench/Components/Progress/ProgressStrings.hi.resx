@@ -277,7 +277,7 @@
         <value>सहेज लिया गया। {0} इसे कभी देखे बिना आगे बढ़ता है।</value>
     </data>
     <data name="ProgressSecretOnlyHere" xml:space="preserve">
-        <value>सीक्रेट सिर्फ़ वही कंप्यूटर ले सकता है जिस पर यह वर्कबेंच चल रहा है।</value>
+        <value>सीक्रेट सिर्फ़ वही कंप्यूटर ले सकता है जिस पर यह Workbench चल रहा है।</value>
     </data>
     <data name="ProgressSecretAnswered" xml:space="preserve">
         <value>सहेजा गया, कभी दिखाया नहीं जाता</value>
@@ -316,10 +316,10 @@
         <value>ज़रूरत पड़ने पर वह आपको बुलाता है</value>
     </data>
     <data name="ProgressGuideSoundText" xml:space="preserve">
-        <value>जब कोई एजेंट आपसे कुछ पूछता है तो आवाज़ बजती है, जब तक वर्कबेंच म्यूट न हो, और टैब का शीर्षक गिनता है कि कितनी चीज़ें आपका इंतज़ार कर रही हैं। किसी दूसरे ऐप में रहते हुए भी सूचना पाने के लिए किसी काम की गतिविधि में या किसी पेज के रिव्यू टैब में सूचनाएँ चालू करें।</value>
+        <value>जब कोई एजेंट आपसे कुछ पूछता है तो आवाज़ बजती है, जब तक Workbench म्यूट न हो, और टैब का शीर्षक गिनता है कि कितनी चीज़ें आपका इंतज़ार कर रही हैं। किसी दूसरे ऐप में रहते हुए भी सूचना पाने के लिए किसी काम की गतिविधि में या किसी पेज के रिव्यू टैब में सूचनाएँ चालू करें।</value>
     </data>
     <data name="ProgressRunningFrom" xml:space="preserve">
-        <value>यह वर्कबेंच {0} का कोड दिखा रहा है</value>
+        <value>यह Workbench {0} का कोड दिखा रहा है</value>
     </data>
     <data name="ProgressReport" xml:space="preserve">
         <value>रिपोर्ट</value>

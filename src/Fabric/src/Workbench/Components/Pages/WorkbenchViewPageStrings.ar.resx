@@ -121,10 +121,10 @@
         <value>لقطات شاشة لكل العروض (ZIP)</value>
     </data>
     <data name="PageNotFound" xml:space="preserve">
-        <value>هذه الصفحة غير موجودة في منضدة العمل.</value>
+        <value>هذه الصفحة غير موجودة في Workbench.</value>
     </data>
     <data name="BackToHome" xml:space="preserve">
-        <value>العودة إلى الصفحة الرئيسية لمنضدة العمل</value>
+        <value>العودة إلى الصفحة الرئيسية لـ Workbench</value>
     </data>
     <data name="Tools" xml:space="preserve">
         <value>الأدوات</value>
@@ -199,10 +199,10 @@
         <value>لا شيء هنا يتصل بواجهة API أو بقاعدة البيانات الخاصة بك، لذا فإن تجربة فكرة جديدة لا تُعطّل تطبيقك أو بياناتك أبدًا.</value>
     </data>
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
-        <value>خصّص منضدة العمل نفسها بالذكاء الاصطناعي</value>
+        <value>خصّص Workbench نفسها بالذكاء الاصطناعي</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
-        <value>يمكنك تغيير الأداة نفسها، لا صفحاتها فقط. اطلب من وكيل الذكاء الاصطناعي تغيير ميزات منضدة العمل أو إضافة الأدوات والأجهزة والحالات التي يحتاجها فريقك.</value>
+        <value>يمكنك تغيير الأداة نفسها، لا صفحاتها فقط. اطلب من وكيل الذكاء الاصطناعي تغيير ميزات Workbench أو إضافة الأدوات والأجهزة والحالات التي يحتاجها فريقك.</value>
     </data>
     <data name="CompareVariants" xml:space="preserve">
         <value>خيارات التصميم</value>

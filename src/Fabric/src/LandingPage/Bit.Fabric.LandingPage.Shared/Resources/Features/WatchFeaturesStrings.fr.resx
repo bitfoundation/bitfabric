@@ -218,7 +218,7 @@
     <value>Urgent</value>
   </data>
     <data name="AppHomeWorking" xml:space="preserve">
-    <value>En cours</value>
+    <value>Fonctionne</value>
   </data>
     <data name="AppHomeYourAppSStatus" xml:space="preserve">
     <value>L’état de votre application</value>
@@ -365,10 +365,10 @@
     <value>Tout ce que vous faites tourner, même un blog WordPress</value>
   </data>
   <data name="AppHomeListYourLandingPageBlogAndDocsIn" xml:space="preserve">
-    <value>Listez votre page d’accueil, votre blog et votre documentation dans votre application, et bit Fabric les surveille avec elle, quelle que soit la technologie utilisée.</value>
+    <value>Listez votre landing page, votre blog et votre documentation dans votre application, et bit Fabric les surveille avec elle, quelle que soit la technologie utilisée.</value>
   </data>
   <data name="AppHomeYourLandingPageBlogAndDocsWatchedWith" xml:space="preserve">
-    <value>Votre page d’accueil, votre blog et votre documentation, surveillés avec votre application</value>
+    <value>Votre landing page, votre blog et votre documentation, surveillés avec votre application</value>
   </data>
   <data name="AppHomeYourBlogStopsAnswering" xml:space="preserve">
     <value>Votre blog ne répond plus</value>
@@ -383,7 +383,7 @@
     <value>blog.yourapp.com répond 503 Service Unavailable</value>
   </data>
   <data name="AppHomeLandingPage" xml:space="preserve">
-    <value>Page d’accueil</value>
+    <value>Landing page</value>
   </data>
   <data name="AppHomeDocs" xml:space="preserve">
     <value>Documentation</value>

@@ -145,7 +145,7 @@
         <value>پوسته و کامپوننت‌ها</value>
     </data>
     <data name="ThemeSubtitle" xml:space="preserve">
-        <value>همه‌چیز این‌جا از پوسته خود برنامه می‌آید. گزینه‌های پوستهٔ میز کار را امتحان کنید تا تغییرش را ببینید.</value>
+        <value>همه‌چیز این‌جا از پوسته خود برنامه می‌آید. گزینه‌های پوستهٔ Workbench را امتحان کنید تا تغییرش را ببینید.</value>
     </data>
     <data name="ThemePrimary" xml:space="preserve">
         <value>اصلی</value>

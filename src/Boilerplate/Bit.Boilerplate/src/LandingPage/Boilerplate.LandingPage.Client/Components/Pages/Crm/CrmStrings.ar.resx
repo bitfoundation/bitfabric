@@ -604,7 +604,7 @@
         <value>على المكتب وفي الجيب</value>
     </data>
     <data name="AppsLede" xml:space="preserve">
-        <value>حساب واحد ومسار المبيعات نفسه في المتصفح، وعلى Windows وMac، وعلى iPhone وiPad وAndroid.</value>
+        <value>حساب واحد ومسار المبيعات نفسه في المتصفح، وعلى Windows وMac وLinux، وعلى iPhone وiPad وAndroid.</value>
     </data>
     <data name="AppsWebDetail" xml:space="preserve">
         <value>أي متصفح حديث. لا شيء لتثبيته.</value>
@@ -1426,7 +1426,7 @@
         <value>برمجيات B2B</value>
     </data>
     <data name="CardSummary" xml:space="preserve">
-        <value>نظام CRM لفرق المبيعات الصغيرة، متاح على الويب وWindows وMac وiPhone وAndroid: مسار مبيعات يمكنك تحريكه، وخطط بثلاث عملات، ومقارنة صادقة مع جداول البيانات.</value>
+        <value>نظام CRM لفرق المبيعات الصغيرة، متاح على الويب وWindows وMac وLinux وiPhone وAndroid: مسار مبيعات يمكنك تحريكه، وخطط بثلاث عملات، ومقارنة صادقة مع جداول البيانات.</value>
     </data>
     <data name="CardTag1" xml:space="preserve">
         <value>مسار المبيعات في القسم الرئيسي</value>

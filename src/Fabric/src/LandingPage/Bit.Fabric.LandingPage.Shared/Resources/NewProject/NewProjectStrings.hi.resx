@@ -128,7 +128,7 @@
     <value>चरण</value>
   </data>
     <data name="NewProjectStepOf" xml:space="preserve">
-    <value>चरण {0} में से {1}: {2}</value>
+    <value>{1} में से चरण {0}: {2}</value>
   </data>
     <data name="NewProjectLede" xml:space="preserve">
     <value>कुछ सवाल आसान शब्दों में, फिर चिपकाने के लिए एक पंक्ति। किसी खाते की ज़रूरत नहीं है और आपका कोड आपके अपने कंप्यूटर पर बनाया जाता है।</value>
@@ -584,7 +584,7 @@
     <value>आपका डेटा कहाँ रहना चाहिए?</value>
   </data>
     <data name="NewProjectDatabaseTryNote" xml:space="preserve">
-    <value>जल्दी आज़माने पर आपका डेटा एक फ़ाइल (SQLite) में रहता है, इसलिए कोई डेटाबेस सेट अप करने की ज़रूरत नहीं होती। डेटाबेस चुनने के लिए “मेरा वास्तविक प्रोडक्ट” चुनें।</value>
+    <value>जल्दी आज़माने पर आपका डेटा एक फ़ाइल (SQLite) में रहता है, इसलिए कोई डेटाबेस सेट अप करने की ज़रूरत नहीं होती। डेटाबेस चुनने के लिए “मेरा असली उत्पाद” चुनें।</value>
   </data>
     <data name="NewProjectSqlServerWarning" xml:space="preserve">
     <value>Linux सर्वर पर केवल SQL Server Express मुफ़्त है: हर डेटाबेस के लिए 50 GB तक, और कोई शेड्यूल किए गए बैकअप नहीं।</value>

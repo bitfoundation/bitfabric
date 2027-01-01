@@ -170,7 +170,7 @@
     <value>输入团队标题</value>
   </data>
   <data name="TeamBrandHint" xml:space="preserve">
-    <value>你的状态页会显示团队的徽标、颜色和网站。在你自己的域名上，页面不会出现任何 bit Fabric 的标识。</value>
+    <value>您的状态页会显示团队的徽标、颜色和网站。在您自己的域名上，页面不会出现任何 bit Fabric 的标识。</value>
   </data>
   <data name="UploadTeamLogo" xml:space="preserve">
     <value>上传徽标</value>

@@ -119,7 +119,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ProductCouldNotBeFound" xml:space="preserve">
-    <value>لم يتم العثور على كيان المنتج</value>
+    <value>لم يتم العثور على المنتج</value>
   </data>
   <data name="AltText" xml:space="preserve">
     <value>النص البديل</value>
@@ -179,7 +179,7 @@
     <value>التقييمات</value>
   </data>
   <data name="ProductRatingAndReviews" xml:space="preserve">
-    <value>{0} ({1} تقييمًا)</value>
+    <value>{0} (التقييمات: {1})</value>
   </data>
   <data name="ProductStarCount" xml:space="preserve">
     <value>تقييمات بدرجة {0}</value>
@@ -284,22 +284,22 @@
     <value>التوصيل في اليوم التالي</value>
   </data>
   <data name="ProductDeliveredInDays" xml:space="preserve">
-    <value>التوصيل خلال {0} أيام</value>
+    <value>مدة التوصيل بالأيام: {0}</value>
   </data>
   <data name="ProductReturnsWithinDays" xml:space="preserve">
-    <value>يمكنك إرجاعه خلال {0} يومًا</value>
+    <value>مدة الإرجاع بالأيام: {0}</value>
   </data>
   <data name="ProductWarrantyYears" xml:space="preserve">
-    <value>ضمان {0} سنة</value>
+    <value>مدة الضمان بالسنوات: {0}</value>
   </data>
   <data name="ProductWarrantyMonths" xml:space="preserve">
-    <value>ضمان {0} شهرًا</value>
+    <value>مدة الضمان بالأشهر: {0}</value>
   </data>
   <data name="ProductOneRating" xml:space="preserve">
     <value>تقييم واحد</value>
   </data>
   <data name="ProductRatingsCount" xml:space="preserve">
-    <value>{0} تقييمات</value>
+    <value>عدد التقييمات: {0}</value>
   </data>
   <data name="ProductRateIt" xml:space="preserve">
     <value>لديك هذا المنتج؟ قيّمه</value>

@@ -145,7 +145,7 @@
         <value>المظهر والمكونات</value>
     </data>
     <data name="ThemeSubtitle" xml:space="preserve">
-        <value>كل ما هنا يأتي من مظهر التطبيق نفسه. جرّب خيارات المظهر في منضدة العمل لترى كيف يتغير.</value>
+        <value>كل ما هنا يأتي من مظهر التطبيق نفسه. جرّب خيارات المظهر في Workbench لترى كيف يتغير.</value>
     </data>
     <data name="ThemePrimary" xml:space="preserve">
         <value>الأساسي</value>

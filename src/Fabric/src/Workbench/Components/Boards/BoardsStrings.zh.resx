@@ -121,7 +121,7 @@
         <value>搜索展板</value>
     </data>
     <data name="OpenInWorkbench" xml:space="preserve">
-        <value>在工作台中打开</value>
+        <value>在 Workbench 中打开</value>
     </data>
     <data name="PreviousScreen" xml:space="preserve">
         <value>上一个屏幕</value>

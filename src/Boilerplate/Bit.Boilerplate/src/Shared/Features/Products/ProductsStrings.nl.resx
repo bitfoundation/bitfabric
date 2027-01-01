@@ -119,7 +119,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ProductCouldNotBeFound" xml:space="preserve">
-    <value>Product-entiteit niet gevonden</value>
+    <value>Product niet gevonden</value>
   </data>
   <data name="AltText" xml:space="preserve">
     <value>Alt-tekst</value>
@@ -302,37 +302,37 @@
     <value>{0} beoordelingen</value>
   </data>
   <data name="ProductRateIt" xml:space="preserve">
-    <value>Hebt u het al? Beoordeel het</value>
+    <value>Heb je het al? Beoordeel het</value>
   </data>
   <data name="ProductThanksForRating" xml:space="preserve">
-    <value>Bedankt voor uw beoordeling</value>
+    <value>Bedankt voor je beoordeling</value>
   </data>
   <data name="ProductReviewAwaitsApproval" xml:space="preserve">
-    <value>Uw beoordeling staat hier zodra de winkel die goedkeurt.</value>
+    <value>Je beoordeling staat hier zodra de winkel die goedkeurt.</value>
   </data>
   <data name="ProductWriteReview" xml:space="preserve">
     <value>Schrijf een beoordeling</value>
   </data>
   <data name="ProductYourReview" xml:space="preserve">
-    <value>Uw beoordeling</value>
+    <value>Je beoordeling</value>
   </data>
   <data name="ProductYourRating" xml:space="preserve">
-    <value>Uw sterren</value>
+    <value>Je sterren</value>
   </data>
   <data name="ProductChooseStars" xml:space="preserve">
-    <value>Kies hoeveel sterren u geeft.</value>
+    <value>Kies hoeveel sterren je geeft.</value>
   </data>
   <data name="ProductReviewQuestion" xml:space="preserve">
-    <value>Wat vindt u ervan?</value>
+    <value>Wat vind je ervan?</value>
   </data>
   <data name="ProductReviewPlaceholder" xml:space="preserve">
-    <value>Wat u goed vindt, wat niet en hoe u het gebruikt</value>
+    <value>Wat je goed vindt, wat niet en hoe je het gebruikt</value>
   </data>
   <data name="ProductNoReviewsYet" xml:space="preserve">
     <value>Nog geen beoordelingen</value>
   </data>
   <data name="ProductBeFirstToReview" xml:space="preserve">
-    <value>Zeg als eerste wat u ervan vindt.</value>
+    <value>Zeg als eerste wat je ervan vindt.</value>
   </data>
   <data name="ProductShowMoreReviews" xml:space="preserve">
     <value>Meer beoordelingen tonen</value>
@@ -347,10 +347,10 @@
     <value>Deze beoordeling is er niet meer. Misschien heeft de klant een nieuwe gestuurd.</value>
   </data>
   <data name="ProductOneReviewWaits" xml:space="preserve">
-    <value>Er wacht een beoordeling op uw antwoord.</value>
+    <value>Er wacht een beoordeling op je antwoord.</value>
   </data>
   <data name="ProductReviewsWait" xml:space="preserve">
-    <value>Er wachten {0} beoordelingen op uw antwoord.</value>
+    <value>Er wachten {0} beoordelingen op je antwoord.</value>
   </data>
   <data name="ProductSeeWaitingReviews" xml:space="preserve">
     <value>Bekijken</value>
@@ -377,7 +377,7 @@
     <value>De winkel toont het als niet op voorraad.</value>
   </data>
   <data name="ProductDeliveryHint" xml:space="preserve">
-    <value>Wat u leeg laat, toont de winkel niet.</value>
+    <value>Wat je leeg laat, toont de winkel niet.</value>
   </data>
   <data name="ProductDaysUnit" xml:space="preserve">
     <value>dagen</value>
@@ -401,7 +401,7 @@
     <value>In de winkel tonen</value>
   </data>
   <data name="ProductPublishedHint" xml:space="preserve">
-    <value>Zet dit uit zolang u er nog aan werkt.</value>
+    <value>Zet dit uit zolang je er nog aan werkt.</value>
   </data>
   <data name="ProductFeatured" xml:space="preserve">
     <value>Uitlichten op de startpagina</value>
@@ -458,7 +458,7 @@
     <value>Als hoofdfoto gebruiken</value>
   </data>
   <data name="ProductReviewsHint" xml:space="preserve">
-    <value>De winkel toont een beoordeling zodra u die goedkeurt.</value>
+    <value>De winkel toont een beoordeling zodra je die goedkeurt.</value>
   </data>
   <data name="ProductReviewWaiting" xml:space="preserve">
     <value>In afwachting</value>
@@ -476,13 +476,13 @@
     <value>Meer tonen</value>
   </data>
   <data name="ProductNoWaitingReviews" xml:space="preserve">
-    <value>Er wacht geen beoordeling op u.</value>
+    <value>Er wacht geen beoordeling op je.</value>
   </data>
   <data name="ProductNoApprovedReviews" xml:space="preserve">
     <value>Nog geen goedgekeurde beoordelingen.</value>
   </data>
   <data name="ProductNoRejectedReviews" xml:space="preserve">
-    <value>U hebt er geen geweigerd.</value>
+    <value>Je hebt er geen geweigerd.</value>
   </data>
   <data name="ProductReviewApprovedMessage" xml:space="preserve">
     <value>Goedgekeurd. De winkel toont die nu.</value>

@@ -326,10 +326,10 @@
     <value>Code verzenden</value>
   </data>
     <data name="AppHomeServed" xml:space="preserve">
-    <value>Geserveerd</value>
+    <value>Doorgelaten</value>
   </data>
     <data name="AppHomeShipTheSpringMenu" xml:space="preserve">
-    <value>Het voorjaarsmenu verzenden</value>
+    <value>Het voorjaarsmenu publiceren</value>
   </data>
     <data name="AppHomeSignInWithFaceID" xml:space="preserve">
     <value>Inloggen met Face ID</value>

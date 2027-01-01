@@ -120,16 +120,16 @@
   </resheader>
   <!-- Exceptions -->
   <data name="BadRequestException" xml:space="preserve">
-    <value>Ugyldig anmodning</value>
+    <value>Noget i denne anmodning er ikke rigtigt. Tjek det, og prøv igen.</value>
   </data>
   <data name="ConflictException" xml:space="preserve">
-    <value>Anmodningen kunne ikke behandles på grund af en konflikt i anmodningen</value>
+    <value>Det er i konflikt med noget, der allerede findes. Genindlæs siden, og prøv igen.</value>
   </data>
   <data name="NotAuthorizedPageTitle" xml:space="preserve">
     <value>Ingen adgang</value>
   </data>
   <data name="ForbiddenException" xml:space="preserve">
-    <value>Adgang til den anmodede ressource er forbudt</value>
+    <value>Du har ikke adgang til dette.</value>
   </data>
   <data name="ResourceValidationException" xml:space="preserve">
     <value>Anmodningens data er ikke gyldige</value>
@@ -138,7 +138,7 @@
     <value>Der opstod en fejl under kommunikationen med serveren</value>
   </data>
   <data name="UnauthorizedException" xml:space="preserve">
-    <value>Din anmodning mangler gyldige godkendelsesoplysninger</value>
+    <value>Log ind, og prøv igen.</value>
   </data>
   <data name="UnknownException" xml:space="preserve">
     <value>Der er opstået en ukendt fejl</value>
@@ -150,7 +150,7 @@
     <value>Dette blev ændret et andet sted, efter at du åbnede det, så din ændring blev ikke gemt.</value>
   </data>
   <data name="ResourceNotFoundException" xml:space="preserve">
-    <value>Ressourcen blev ikke fundet</value>
+    <value>Vi kunne ikke finde dette. Det kan være slettet.</value>
   </data>
   <data name="TooManyRequestsException" xml:space="preserve">
     <value>For mange anmodninger. Vent et minut, og prøv igen.</value>
@@ -1233,7 +1233,7 @@
     <value>Åbn {0}</value>
   </data>
   <data name="AuditRowsAreKept" xml:space="preserve">
-    <value>Rækker kan ikke ændres eller slettes. De fjernes efter et år.</value>
+    <value>Ingen kan ændre eller slette en række. Gamle rækker fjernes automatisk.</value>
   </data>
   <data name="AuditSomeoneFailedToSignIn" xml:space="preserve">
     <value>Nogen forsøgte at logge ind på {0} uden held.</value>
@@ -1789,7 +1789,7 @@
     <value>Hvem der må gøre hvad i appen</value>
   </data>
     <data name="NavMenuUsersLine" xml:space="preserve">
-    <value>Alle med en konto</value>
+    <value>De personer, der kan logge ind her</value>
   </data>
     <data name="NavMenuAppSettingsLine" xml:space="preserve">
     <value>Indstillinger og kontakter, ændret uden en ny udgivelse</value>

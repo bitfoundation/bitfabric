@@ -167,7 +167,7 @@
     <comment>Error when passwords do not have a lowercase letter</comment>
   </data>
   <data name="PasswordRequiresNonAlphanumeric" xml:space="preserve">
-    <value>رمزهای عبور باید حداقل یک کاراکتر غیر عددی داشته باشند.</value>
+    <value>رمز عبور باید دست‌کم یک نماد داشته باشد، مثل ! یا @.</value>
     <comment>Error when password does not have enough non alphanumeric characters</comment>
   </data>
   <data name="PasswordRequiresUpper" xml:space="preserve">
@@ -387,7 +387,7 @@
     <value>مرد</value>
   </data>
   <data name="GenderOther" xml:space="preserve">
-    <value>غیره</value>
+    <value>سایر</value>
   </data>
   <data name="GoToToday" xml:space="preserve">
     <value>برو به امروز</value>
@@ -480,7 +480,7 @@
     <value>امروز آغاز کنید</value>
   </data>
   <data name="SignUpPanelSubtitle" xml:space="preserve">
-    <value>ساخت حساب جدید با</value>
+    <value>ساخت حساب جدید</value>
   </data>
   <data name="Submit" xml:space="preserve">
     <value>ارسال</value>
@@ -501,10 +501,10 @@
     <value>مرا به خاطر بسپار</value>
   </data>
   <data name="TfaTitle" xml:space="preserve">
-    <value>احراز هویت دو عاملی</value>
+    <value>ورود دو مرحله‌ای</value>
   </data>
   <data name="TfaSubtitle" xml:space="preserve">
-    <value>احراز هویت چند عاملی حساب کاربری خود را مدیریت کنید</value>
+    <value>ورود دو مرحله‌ای حساب کاربری خود را مدیریت کنید</value>
   </data>
   <data name="TwoFactorCode" xml:space="preserve">
     <value>کد 2-عاملی</value>
@@ -537,13 +537,13 @@
     <value>برای استفاده از برنامه احراز هویت مراحل زیر را طی کنید:</value>
   </data>
   <data name="TfaConfigureAutAppStep1" xml:space="preserve">
-    <value>دانلود یک برنامه احراز هویت دو مرحله‌ای مانند Google Authenticator برای {0} و {1}.</value>
+    <value>دانلود یک برنامه احراز هویت مانند Google Authenticator برای {0} و {1}.</value>
   </data>
   <data name="TfaConfigureAutAppStep2" xml:space="preserve">
-    <value>کد QR را اسکن یا کلیک کنید یا کلید زیر را در برنامه احراز هویت دو عاملی خود وارد کنید (فاصله‌ها و بزرگی و کوچکی حروف مهم نیستند):</value>
+    <value>کد QR را اسکن یا کلیک کنید یا کلید زیر را در برنامه احراز هویت خود وارد کنید (فاصله‌ها و بزرگی و کوچکی حروف مهم نیستند):</value>
   </data>
   <data name="TfaConfigureAutAppStep3" xml:space="preserve">
-    <value>هنگامی که کد QR را اسکن کردید یا کلید بالا را وارد کردید، برنامه احراز هویت دو عاملی شما یک کد منحصر به فرد را در اختیار شما قرار می‌دهد. کد را در کادر تایید زیر وارد کنید.</value>
+    <value>هنگامی که کد QR را اسکن کردید یا کلید بالا را وارد کردید، برنامه احراز هویت شما یک کد منحصر به فرد را در اختیار شما قرار می‌دهد. کد را در کادر تایید زیر وارد کنید.</value>
   </data>
   <data name="SignOutOfAllDevicesWarningMessage" xml:space="preserve">
     <value>به‌دلیل مسائل امنیتی، طی چند دقیقه‌ی آینده از همه‌ی دستگاه‌های شما، از جمله همین دستگاه، خارج خواهید شد. لطفاً دوباره وارد شوید.</value>
@@ -555,10 +555,10 @@
     <value>رمز عبور شما با موفقیت تغییر کرد.</value>
   </data>
   <data name="TwoFactorAuthenticationEnabled" xml:space="preserve">
-    <value>احراز هویت دو مرحله‌ای فعال شد.</value>
+    <value>ورود دو مرحله‌ای فعال شد.</value>
   </data>
   <data name="TwoFactorAuthenticationDisabled" xml:space="preserve">
-    <value>احراز هویت دو مرحله‌ای غیرفعال شد.</value>
+    <value>ورود دو مرحله‌ای غیرفعال شد.</value>
   </data>
   <data name="TfaConfigureAutAppVerificationCodeLabel" xml:space="preserve">
     <value>کد تایید:</value>
@@ -606,7 +606,7 @@
     <value>کدهای بازیابی:</value>
   </data>
   <data name="TfaAuthAppHeader" xml:space="preserve">
-    <value>برنامه</value>
+    <value>برنامه احراز هویت</value>
   </data>
   <data name="TfaAuthAppWarningTitle" xml:space="preserve">
     <value>اگر کلید احراز هویت خود را بازنشانی کنید، برنامه احراز هویت شما تا زمانی که آن را دوباره پیکربندی نکنید، کار نخواهد کرد.</value>
@@ -1032,13 +1032,13 @@
     <value>فضای کاری</value>
   </data>
   <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
-    <value>شما عضو فضای کاری‌ای که این برنامه خواسته نیستید.</value>
+    <value>شما عضو تیمی که این برنامه خواسته نیستید.</value>
   </data>
   <data name="OAuthScopeChatDescription" xml:space="preserve">
     <value>استفاده از دستیار این برنامه از طرف شما - پرسیدن سؤال و جست‌وجو در چیزهایی که می‌تواند جست‌وجو کند. نمی‌تواند روی دستگاه شما کاری انجام دهد.</value>
   </data>
   <data name="ResetPasswordTwoFactorCodeRequired" xml:space="preserve">
-    <value>احراز هویت دو مرحله‌ای برای این حساب فعال است. کدی از برنامه احراز هویت خود یا یکی از کدهای بازیابی خود را وارد کنید.</value>
+    <value>ورود دو مرحله‌ای برای این حساب فعال است. کدی از برنامه احراز هویت خود یا یکی از کدهای بازیابی خود را وارد کنید.</value>
   </data>
   <data name="AccountAlreadyExistsShortText" xml:space="preserve">
     <value>شما قبلاً با این شماره تلفن یک حساب bit Fabric دارید. اگر همین حالا قصد ثبت‌نام داشتید، به‌جای آن وارد شوید.</value>

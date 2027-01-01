@@ -118,7 +118,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
     <data name="WorkbenchTitle" xml:space="preserve">
-        <value>Arbetsbänk</value>
+        <value>Workbench</value>
     </data>
     <data name="DemoUserYas" xml:space="preserve">
         <value>Yas</value>
@@ -358,7 +358,7 @@
         <value>Inga kommentarer.</value>
     </data>
     <data name="ReviewSheetMade" xml:space="preserve">
-        <value>Skapad på arbetsbänken, {0}</value>
+        <value>Skapad på Workbench, {0}</value>
     </data>
     <data name="ThemePageTitle" xml:space="preserve">
         <value>Tema och komponenter</value>
@@ -568,7 +568,7 @@
         <value>På, en återställningskod kvar</value>
     </data>
     <data name="SettingsSwitchPasskey" xml:space="preserve">
-        <value>Nyckel</value>
+        <value>Lösenordsnyckel</value>
     </data>
     <data name="SettingsPasskeyOff" xml:space="preserve">
         <value>Ingen</value>
@@ -655,7 +655,7 @@
         <value>Ingen uppgift än. När en agent arbetar med något långt, som en driftsättning eller en ny funktion, visas dess steg och dess frågor till dig här.</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>Agenternas uppgifter visas bara på datorn som den här arbetsbänken körs på, och för de granskare den bjuder in.</value>
+        <value>Agenternas uppgifter visas bara på datorn som den här Workbench körs på, och för de granskare den bjuder in.</value>
     </data>
     <data name="Boards" xml:space="preserve">
         <value>Tavlor</value>
@@ -697,7 +697,7 @@
         <value>Vad vi driftsätter, och hur</value>
     </data>
     <data name="DeploymentsBoardSummary" xml:space="preserve">
-        <value>Varje demo, webbplats, arbetsbänk och app som bitfabric och bitplatform driftsätter, med vad var och en körs på; välj faktorer för att lysa upp dem som har alla</value>
+        <value>Varje demo, webbplats, Workbench och app som bitfabric och bitplatform driftsätter, med vad var och en körs på; välj faktorer för att lysa upp dem som har alla</value>
     </data>
     <data name="DeploymentsBoardVersion1" xml:space="preserve">
         <value>Första versionen: allt som bitfabric och bitplatform driftsätter, med vad var och en körs på.</value>
@@ -879,7 +879,7 @@ Mer i [dina inställningar](/settings).</value>
         <value>Inga</value>
     </data>
     <data name="SignInSwitchPasskey" xml:space="preserve">
-        <value>Nyckel på den här enheten</value>
+        <value>Lösenordsnyckel på den här enheten</value>
     </data>
     <data name="SignInPasskeyYes" xml:space="preserve">
         <value>Ja</value>

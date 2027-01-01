@@ -329,7 +329,7 @@
     <value>Lorsqu’elle ne peut pas aider, un humain prend le relais.</value>
   </data>
     <data name="AppHomeFocused" xml:space="preserve">
-    <value>Axé</value>
+    <value>Reste sur le sujet</value>
   </data>
     <data name="AppHomeHumanInTheLoop" xml:space="preserve">
     <value>L’humain dans la boucle</value>

@@ -277,7 +277,7 @@
         <value>Guardado. {0} sigue sin verlo nunca.</value>
     </data>
     <data name="ProgressSecretOnlyHere" xml:space="preserve">
-        <value>Solo el equipo donde se ejecuta este banco de trabajo puede recibir un secreto.</value>
+        <value>Solo el equipo donde se ejecuta este Workbench puede recibir un secreto.</value>
     </data>
     <data name="ProgressSecretAnswered" xml:space="preserve">
         <value>Guardado, nunca se muestra</value>
@@ -316,10 +316,10 @@
         <value>Te llama cuando te necesita</value>
     </data>
     <data name="ProgressGuideSoundText" xml:space="preserve">
-        <value>Suena un aviso cuando un agente te pregunta algo, salvo que el banco de trabajo esté en silencio, y el título de la pestaña cuenta lo que te espera. Activa las notificaciones en la actividad de una tarea o en la pestaña de revisión de una página para recibirlas incluso en otra aplicación.</value>
+        <value>Suena un aviso cuando un agente te pregunta algo, salvo que el Workbench esté en silencio, y el título de la pestaña cuenta lo que te espera. Activa las notificaciones en la actividad de una tarea o en la pestaña de revisión de una página para recibirlas incluso en otra aplicación.</value>
     </data>
     <data name="ProgressRunningFrom" xml:space="preserve">
-        <value>Este banco de trabajo muestra el código de {0}</value>
+        <value>Este Workbench muestra el código de {0}</value>
     </data>
     <data name="ProgressReport" xml:space="preserve">
         <value>Informe</value>

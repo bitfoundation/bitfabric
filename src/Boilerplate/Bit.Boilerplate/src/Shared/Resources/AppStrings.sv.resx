@@ -120,16 +120,16 @@
   </resheader>
   <!-- Exceptions -->
   <data name="BadRequestException" xml:space="preserve">
-    <value>Ogiltig förfrågan</value>
+    <value>Något i den här begäran stämmer inte. Kontrollera den och försök igen.</value>
   </data>
   <data name="ConflictException" xml:space="preserve">
-    <value>Begäran kunde inte behandlas på grund av en konflikt</value>
+    <value>Det här krockar med något som redan finns. Ladda om sidan och försök igen.</value>
   </data>
   <data name="NotAuthorizedPageTitle" xml:space="preserve">
     <value>Inte auktoriserad</value>
   </data>
   <data name="ForbiddenException" xml:space="preserve">
-    <value>Åtkomst till den begärda resursen är förbjuden</value>
+    <value>Du har inte åtkomst till det här.</value>
   </data>
   <data name="ResourceValidationException" xml:space="preserve">
     <value>Ogiltig data i begäran</value>
@@ -138,7 +138,7 @@
     <value>Ett fel uppstod vid kommunikation med servern</value>
   </data>
   <data name="UnauthorizedException" xml:space="preserve">
-    <value>Din förfrågan saknar giltiga autentiseringsuppgifter</value>
+    <value>Logga in och försök igen.</value>
   </data>
   <data name="UnknownException" xml:space="preserve">
     <value>Ett okänt fel har uppstått</value>
@@ -150,7 +150,7 @@
     <value>Detta ändrades någon annanstans efter att du öppnade det, så din ändring sparades inte.</value>
   </data>
   <data name="ResourceNotFoundException" xml:space="preserve">
-    <value>Resursen hittades inte</value>
+    <value>Det gick inte att hitta. Det kan ha tagits bort.</value>
   </data>
   <data name="TooManyRequestsException" xml:space="preserve">
     <value>För många förfrågningar. Vänta en minut och försök igen.</value>
@@ -436,7 +436,7 @@
     <value>Kopierad</value>
   </data>
   <data name="TwoFactorRecoveryCode" xml:space="preserve">
-    <value>Återställningkod</value>
+    <value>Återställningskod</value>
   </data>
   <data name="Code" xml:space="preserve">
     <value>Kod</value>
@@ -464,7 +464,7 @@
   </data>
   <!--#if (sample == true || offlineDb == true) -->
   <data name="Todo" xml:space="preserve">
-    <value>Uppgift</value>
+    <value>Uppgifter</value>
   </data>
   <!--#endif -->
   <!--#if (module == "Admin" || module == "Sales") -->
@@ -596,10 +596,10 @@
     <value>Stäng av notiser</value>
   </data>
   <data name="TestPushNotificationTitle" xml:space="preserve">
-    <value>Aviseringar är på</value>
+    <value>Notiser är på</value>
   </data>
   <data name="TestPushNotificationMessage" xml:space="preserve">
-    <value>Vi skickade den här så att du kan se att aviseringar når den här enheten. Tryck på den för att läsa vår integritetspolicy.</value>
+    <value>Vi skickade den här så att du kan se att notiser når den här enheten. Tryck på den för att läsa vår integritetspolicy.</value>
   </data>
   <!--#endif -->
   <data name="IP" xml:space="preserve">
@@ -1233,7 +1233,7 @@
     <value>Öppna {0}</value>
   </data>
   <data name="AuditRowsAreKept" xml:space="preserve">
-    <value>Rader kan inte ändras eller tas bort. De rensas efter ett år.</value>
+    <value>Ingen kan ändra eller ta bort en rad. Gamla rader rensas automatiskt.</value>
   </data>
   <data name="AuditSomeoneFailedToSignIn" xml:space="preserve">
     <value>Någon försökte logga in på {0} men misslyckades.</value>
@@ -1437,7 +1437,7 @@
     <value>Extern inloggning</value>
   </data>
   <data name="AuditMethodWebAuthn" xml:space="preserve">
-    <value>Nyckel</value>
+    <value>Lösenordsnyckel</value>
   </data>
   <data name="AuditSecondFactorAuthenticator" xml:space="preserve">
     <value>Autentiseringsapp</value>
@@ -1674,7 +1674,7 @@
     <value>Hur länge en ny kund använder den betalda planen gratis.</value>
   </data>
   <data name="ExampleSwitchNewDashboard" xml:space="preserve">
-    <value>Ny instrumentpanel (beta)</value>
+    <value>Ny översikt (beta)</value>
   </data>
   <data name="ExampleSwitchNewDashboardDescription" xml:space="preserve">
     <value>Prova en ny sida med inloggade användare innan alla får den.</value>
@@ -1789,7 +1789,7 @@
     <value>Vem som får göra vad i appen</value>
   </data>
     <data name="NavMenuUsersLine" xml:space="preserve">
-    <value>Alla med ett konto</value>
+    <value>De som kan logga in här</value>
   </data>
     <data name="NavMenuAppSettingsLine" xml:space="preserve">
     <value>Inställningar och brytare som ändras utan ny release</value>
@@ -1820,7 +1820,7 @@
     <value>Redan i din app</value>
   </data>
     <data name="ComingSoonHasIdentity" xml:space="preserve">
-    <value>En komplett identitetslösning, från inloggning med sociala konton och passkeys till tvåfaktorsautentisering</value>
+    <value>En komplett identitetslösning, från inloggning med sociala konton och lösenordsnycklar till tvåfaktorsautentisering</value>
   </data>
     <data name="ComingSoonHasApps" xml:space="preserve">
     <value>Appar för webben, Android, iOS, Windows och macOS från en kodbas</value>

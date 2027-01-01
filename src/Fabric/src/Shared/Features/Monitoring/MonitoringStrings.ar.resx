@@ -269,7 +269,7 @@
     <value>الموافقة في تطبيقك</value>
   </data>
   <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>يطلب منك تطبيقك تسجيل الدخول بالتحقق بخطوتين والموافقة على ما يقرؤه bit Fabric، وهو مذكور أدناه.</value>
+    <value>يطلب منك تطبيقك تسجيل الدخول بالمصادقة الثنائية والموافقة على ما يقرؤه bit Fabric، وهو مذكور أدناه.</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>لم يستجب أي تطبيق bit Fabric هناك</value>
@@ -578,13 +578,13 @@
     <value>الآن</value>
   </data>
   <data name="MonitoringSecondsAgo" xml:space="preserve">
-    <value>قبل {0} ثانية</value>
+    <value>قبل {0} ث</value>
   </data>
   <data name="MonitoringMinutesAgo" xml:space="preserve">
-    <value>قبل {0} دقيقة</value>
+    <value>قبل {0} د</value>
   </data>
   <data name="MonitoringHoursAgo" xml:space="preserve">
-    <value>قبل {0} ساعة</value>
+    <value>قبل {0} س</value>
   </data>
   <data name="MonitoringLessThanOneMs" xml:space="preserve">
     <value>&lt;1 مللي ثانية</value>
@@ -674,13 +674,13 @@
     <value>أقل من دقيقة</value>
   </data>
   <data name="MonitoringDurationMinutes" xml:space="preserve">
-    <value>{0} دقيقة</value>
+    <value>{0} د</value>
   </data>
   <data name="MonitoringDurationHours" xml:space="preserve">
-    <value>{0} ساعة</value>
+    <value>{0} س</value>
   </data>
   <data name="MonitoringDurationHoursMinutes" xml:space="preserve">
-    <value>{0} ساعة و{1} دقيقة</value>
+    <value>{0} س و{1} د</value>
   </data>
   <data name="MonitoringDurationDaysHours" xml:space="preserve">
     <value>{0} يوم و{1} ساعة</value>
@@ -1481,7 +1481,7 @@
     <value>{0} قبل أن يبدأ bit Fabric مراقبة تطبيقك.</value>
   </data>
   <data name="MonitoringDurationDays" xml:space="preserve">
-    <value>{0} يوم</value>
+    <value>{0} ي</value>
   </data>
   <data name="MonitoringSlaPdfTitle" xml:space="preserve">
     <value>{0}: تقرير SLA لشهر {1}</value>
@@ -2885,7 +2885,7 @@
     <value>منذ يوم</value>
   </data>
   <data name="MonitoringDaysAgo" xml:space="preserve">
-    <value>منذ {0} أيام</value>
+    <value>منذ {0} ي</value>
   </data>
   <data name="MonitoringAppVersion" xml:space="preserve">
     <value>إصدار التطبيق</value>
@@ -2963,7 +2963,7 @@
     <value>سياسات تحديد المعدل</value>
   </data>
   <data name="MonitoringSettingTwoFactorRequired" xml:space="preserve">
-    <value>تسجيل الدخول بخطوتين للجميع</value>
+    <value>المصادقة الثنائية للجميع</value>
   </data>
   <data name="MonitoringSettingPasskeys" xml:space="preserve">
     <value>مفاتيح المرور</value>

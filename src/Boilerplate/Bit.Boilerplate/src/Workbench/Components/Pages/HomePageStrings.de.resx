@@ -124,7 +124,7 @@
         <value>Hier starten</value>
     </data>
     <data name="HomeWhyButton" xml:space="preserve">
-        <value>Warum eine Werkbank?</value>
+        <value>Warum eine Workbench?</value>
     </data>
     <data name="HomeFactNoServer" xml:space="preserve">
         <value>Keine API, Datenbank oder Anmeldung nötig</value>
@@ -169,25 +169,25 @@
         <value>Bauen Sie das freigegebene Design in Ihrer App so nach, wie der Rest der App gebaut ist, und verbinden Sie es mit echten Daten. Ihr KI-Agent folgt denselben Schritten.</value>
     </data>
     <data name="HomePagesTitle" xml:space="preserve">
-        <value>Seiten auf dieser Werkbank</value>
+        <value>Seiten auf dieser Workbench</value>
     </data>
     <data name="HomePagesSubtitle" xml:space="preserve">
         <value>Beginnen Sie mit diesen und fügen Sie dann Ihre eigenen Seiten daneben hinzu.</value>
     </data>
     <data name="HomeFooter" xml:space="preserve">
-        <value>Die Werkbank gehört zu jedem Projekt, das aus der bit-Projektvorlage erstellt wird. Sie läuft nur auf Ihrem Rechner, sofern Sie sie nicht veröffentlichen.</value>
+        <value>Die Workbench gehört zu jedem Projekt, das aus der bit-Projektvorlage erstellt wird. Sie läuft nur auf Ihrem Rechner, sofern Sie sie nicht veröffentlichen.</value>
     </data>
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>Ihre nächste Seite beginnt hier</value>
     </data>
     <data name="HomeCtaText" xml:space="preserve">
-        <value>Bitten Sie Ihren KI-Agenten, die Seite auf der Werkbank zu entwerfen. Er baut sie mit Beispieldaten, prüft jeden Zustand in einem echten Browser und zeigt Ihnen Screenshots, bevor überhaupt Backend-Code geschrieben wird.</value>
+        <value>Bitten Sie Ihren KI-Agenten, die Seite auf der Workbench zu entwerfen. Er baut sie mit Beispieldaten, prüft jeden Zustand in einem echten Browser und zeigt Ihnen Screenshots, bevor überhaupt Backend-Code geschrieben wird.</value>
     </data>
     <data name="HomeCtaOpen" xml:space="preserve">
-        <value>Werkbank öffnen</value>
+        <value>Workbench öffnen</value>
     </data>
     <data name="HomeCtaPrompt" xml:space="preserve">
-        <value>Entwirf auf der Werkbank eine Seite für den Bestellverlauf, mit Lade-, Leer- und Fehlerzustand, und zeig mir Screenshots für Smartphone und Desktop.</value>
+        <value>Entwirf auf der Workbench eine Seite für den Bestellverlauf, mit Lade-, Leer- und Fehlerzustand, und zeig mir Screenshots für Smartphone und Desktop.</value>
     </data>
     <data name="HomeCtaCopy" xml:space="preserve">
         <value>Kopieren</value>
@@ -262,7 +262,7 @@
         <value>Boards öffnen</value>
     </data>
     <data name="HomeAgentPageTitle" xml:space="preserve">
-        <value>Werkbank · Wo Ihr KI-Agent an der App arbeitet und Sie ihn steuern</value>
+        <value>Workbench · Wo Ihr KI-Agent an der App arbeitet und Sie ihn steuern</value>
     </data>
     <data name="HomeAgentHeadline" xml:space="preserve">
         <value>Wo Ihr KI-Agent an der App arbeitet und Sie ihn steuern.</value>
@@ -271,7 +271,7 @@
         <value>Ihr KI-Agent baut hier jede Seite auf Beispieldaten, in jedem Szenario und jedem Zustand, und prüft sie nach späteren Änderungen erneut. Er erklärt Ihnen Dinge als interaktive Boards, und Sie zeigen, was sich ändern soll, auch per Stimme, verfolgen seine langen Aufgaben, entscheiden und antworten. Alles in Ihrem Projekt, mit den Komponenten und dem Theme Ihrer App.</value>
     </data>
     <data name="HomeForWhoTitle" xml:space="preserve">
-        <value>Für wen die Werkbank ist</value>
+        <value>Für wen die Workbench ist</value>
     </data>
     <data name="HomeForWhoSubtitle" xml:space="preserve">
         <value>Vor allem für Ihren KI-Agenten. Sie schauen vorbei, um zu zeigen, zu entscheiden, zu antworten und sich anzusehen, was er erklärt.</value>
@@ -352,7 +352,7 @@
         <value>Claude Code, Codex, Copilot, Gemini, Junie oder Cursor. Claude Design oder Figma sind nicht nötig.</value>
     </data>
     <data name="HomeCardCustomizeTitle" xml:space="preserve">
-        <value>Die Werkbank selbst ändern</value>
+        <value>Die Workbench selbst ändern</value>
     </data>
     <data name="HomeCardCustomizeText" xml:space="preserve">
         <value>Bitten Sie Ihren Agenten, die Werkzeuge, Geräte und Zustände hinzuzufügen, die Ihr Team braucht.</value>

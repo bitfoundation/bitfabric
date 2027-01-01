@@ -208,7 +208,7 @@
         <value>Planera arbetet i 6 uppgifter</value>
     </data>
     <data name="SampleFeatureStepDesign" xml:space="preserve">
-        <value>Godkänn designen i arbetsbänken</value>
+        <value>Godkänn designen i Workbench</value>
     </data>
     <data name="SampleFeatureStepLedger" xml:space="preserve">
         <value>Bygga poängliggaren och dess API</value>

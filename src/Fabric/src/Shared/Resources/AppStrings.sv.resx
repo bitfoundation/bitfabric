@@ -417,7 +417,7 @@
     <value>Kopierad</value>
   </data>
   <data name="TwoFactorRecoveryCode" xml:space="preserve">
-    <value>Återställningkod</value>
+    <value>Återställningskod</value>
   </data>
   <data name="TfaPanelTitle" xml:space="preserve">
     <value>Tvåfaktorsautentisering</value>
@@ -519,10 +519,10 @@
     <value>Stäng av notiser</value>
   </data>
   <data name="TestPushNotificationTitle" xml:space="preserve">
-    <value>Aviseringar är på</value>
+    <value>Notiser är på</value>
   </data>
   <data name="TestPushNotificationMessage" xml:space="preserve">
-    <value>Vi skickade den här så att du kan se att aviseringar når den här enheten. Tryck på den för att öppna appen.</value>
+    <value>Vi skickade den här så att du kan se att notiser når den här enheten. Tryck på den för att öppna appen.</value>
   </data>
   <data name="AppVersion" xml:space="preserve">
     <value>Appversion</value>
@@ -1626,7 +1626,7 @@
     <value>Extern inloggning</value>
   </data>
   <data name="AuditMethodWebAuthn" xml:space="preserve">
-    <value>Nyckel</value>
+    <value>Lösenordsnyckel</value>
   </data>
   <data name="AuditSecondFactorAuthenticator" xml:space="preserve">
     <value>Autentiseringsapp</value>

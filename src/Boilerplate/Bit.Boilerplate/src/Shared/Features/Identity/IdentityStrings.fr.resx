@@ -179,7 +179,7 @@
     <comment>Error message for passwords that are too short</comment>
   </data>
   <data name="RecoveryCodeRedemptionFailed" xml:space="preserve">
-    <value>Échec de la rédemption du code de récupération.</value>
+    <value>Ce code de récupération n’a pas été accepté.</value>
     <comment>Error when a recovery code is not redeemed.</comment>
   </data>
   <data name="UserAlreadyHasPassword" xml:space="preserve">
@@ -495,7 +495,7 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
     <value>Commencez aujourd’hui</value>
   </data>
   <data name="SignUpPanelSubtitle" xml:space="preserve">
-    <value>Créer un nouveau compte avec</value>
+    <value>Créer un nouveau compte</value>
   </data>
   <data name="Submit" xml:space="preserve">
     <value>Soumettre</value>
@@ -627,7 +627,7 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
     <value>Authentificateur</value>
   </data>
   <data name="TfaAuthAppWarningTitle" xml:space="preserve">
-    <value>Si vous réinitialisez votre clé d’authentificateur, l’application ne fonctionnera pas avant reconfiguration.</value>
+    <value>Si vous réinitialisez votre clé d’authentificateur, votre application d’authentification ne fonctionnera pas avant reconfiguration.</value>
   </data>
   <data name="TfaAuthAppWarning" xml:space="preserve">
     <value>Ce processus désactive la 2FA jusqu’à vérification de l’application d’authentification. Sans achèvement, vous risquez de perdre l’accès à votre compte.</value>
@@ -816,7 +816,7 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
     <value>Aucune session utilisateur</value>
   </data>
   <data name="RevokeAllSessions" xml:space="preserve">
-    <value>Révoker toutes les sessions</value>
+    <value>Révoquer toutes les sessions</value>
   </data>
   <data name="RevokeAllSessionsConfrimMessage" xml:space="preserve">
     <value>Êtes-vous sûr de vouloir révoquer toutes les sessions de {0} ? Les applications autorisées sont conservées.</value>
@@ -1095,7 +1095,7 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
     <value>Espace de travail</value>
   </data>
   <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
-    <value>Vous n'êtes pas membre de l'espace de travail demandé par cette application.</value>
+    <value>Vous n'êtes pas membre de l'entreprise demandée par cette application.</value>
   </data>
   <data name="OAuthScopeChatDescription" xml:space="preserve">
     <value>Utiliser l'assistant de cette application en votre nom - lui poser des questions et rechercher ce qu'il peut rechercher. Il ne peut pas agir sur votre appareil.</value>
@@ -1227,7 +1227,7 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
     <value>Vos modifications, connexions et événements de sécurité</value>
   </data>
   <data name="AuditMineSubtitle" xml:space="preserve">
-    <value>Ce que vous avez fait, et ce qui a été fait sur votre compte. Conservé un an.</value>
+    <value>Ce que vous avez fait, et ce qui a été fait sur votre compte.</value>
   </data>
   <data name="AuditShow" xml:space="preserve">
     <value>Afficher</value>
@@ -1248,7 +1248,7 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
     <value>Afficher plus ancien</value>
   </data>
   <data name="AuditMineEnd" xml:space="preserve">
-    <value>C'est tout pour l'année écoulée.</value>
+    <value>C'est tout.</value>
   </data>
   <data name="SignUpClosed" xml:space="preserve">
     <value>Cette application n’accepte pas de nouveaux comptes pour le moment.</value>

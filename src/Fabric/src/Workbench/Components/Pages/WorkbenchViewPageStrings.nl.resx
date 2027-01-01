@@ -121,10 +121,10 @@
         <value>Schermafbeeldingen van alle weergaven (ZIP)</value>
     </data>
     <data name="PageNotFound" xml:space="preserve">
-        <value>Deze pagina staat niet op de werkbank.</value>
+        <value>Deze pagina staat niet op de Workbench.</value>
     </data>
     <data name="BackToHome" xml:space="preserve">
-        <value>Terug naar de start van de werkbank</value>
+        <value>Terug naar de start van de Workbench</value>
     </data>
     <data name="Tools" xml:space="preserve">
         <value>Gereedschap</value>
@@ -190,7 +190,7 @@
         <value>Een voorsprong van bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>De werkbank begint met kant-en-klare pagina's, zoals een AI-assistent en de instellingenpagina van je eigen app. Hergebruik wat past, leer van de rest en zet daarna je eigen pagina's ernaast.</value>
+        <value>De Workbench begint met kant-en-klare pagina's, zoals een AI-assistent en de instellingenpagina van je eigen app. Hergebruik wat past, leer van de rest en zet daarna je eigen pagina's ernaast.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>Veilig om te experimenteren</value>
@@ -199,10 +199,10 @@
         <value>Niets hier praat met je API of database, dus een nieuw idee uitproberen maakt nooit je app of je gegevens kapot.</value>
     </data>
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
-        <value>Pas de werkbank zelf aan met AI</value>
+        <value>Pas de Workbench zelf aan met AI</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
-        <value>Je kunt de tool zelf veranderen, niet alleen de pagina's erin. Vraag je AI-agent om de functies van de werkbank te veranderen of de tools, apparaten en toestanden toe te voegen die je team nodig heeft.</value>
+        <value>Je kunt de tool zelf veranderen, niet alleen de pagina's erin. Vraag je AI-agent om de functies van de Workbench te veranderen of de tools, apparaten en toestanden toe te voegen die je team nodig heeft.</value>
     </data>
     <data name="CompareVariants" xml:space="preserve">
         <value>Ontwerpopties</value>

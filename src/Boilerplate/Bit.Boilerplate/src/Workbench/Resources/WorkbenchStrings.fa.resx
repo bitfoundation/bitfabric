@@ -118,7 +118,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
     <data name="WorkbenchTitle" xml:space="preserve">
-        <value>میز کار</value>
+        <value>Workbench</value>
     </data>
     <data name="DemoUserYas" xml:space="preserve">
         <value>یاس</value>
@@ -829,7 +829,7 @@
         <value>هنوز کاری نیست. وقتی عاملی روی کار طولانی‌ای مثل یک استقرار یا یک قابلیت جدید کار کند، مرحله‌ها و سؤال‌هایش از شما اینجا نشان داده می‌شود.</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>کارهای عامل‌ها فقط روی کامپیوتری نشان داده می‌شود که این میز کار روی آن اجرا می‌شود، و به بازبین‌هایی که دعوت کرده است.</value>
+        <value>کارهای عامل‌ها فقط روی کامپیوتری نشان داده می‌شود که این Workbench روی آن اجرا می‌شود، و به بازبین‌هایی که دعوت کرده است.</value>
     </data>
     <data name="ProgressNeedsYouCount" xml:space="preserve">
         <value>{0} مورد منتظر شما</value>

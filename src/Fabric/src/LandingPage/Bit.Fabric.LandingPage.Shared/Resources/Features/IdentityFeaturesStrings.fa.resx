@@ -392,7 +392,7 @@
     <value>ترافیک</value>
   </data>
     <data name="AppHomeUnlockedFor500" xml:space="preserve">
-    <value>باز تا ۵:۰۰</value>
+    <value>باز برای ۵ دقیقه</value>
   </data>
     <data name="AppHomeUpdateThePrices" xml:space="preserve">
     <value>قیمت‌ها را به‌روز کن</value>

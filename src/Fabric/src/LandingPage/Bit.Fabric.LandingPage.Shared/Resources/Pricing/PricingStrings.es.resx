@@ -275,7 +275,7 @@
     <value>Los planes</value>
   </data>
   <data name="PricingPlansNote" xml:space="preserve">
-    <value>Cada proyecto nuevo empieza con una prueba de {0} días de su licencia, sin cuenta y sin tarjeta. Un proyecto es una aplicación creada a partir de nuestra plantilla de proyecto, que tiene aplicaciones para Android, iOS, Windows, macOS y web, un servidor, una página de inicio, un Workbench y pruebas automatizadas, funcionando en cada entorno, como Test y Production. Precios en euros, IVA no incluido.</value>
+    <value>Cada proyecto nuevo empieza con una prueba de {0} días de su licencia, sin cuenta y sin tarjeta. Un proyecto es una aplicación creada a partir de nuestra plantilla de proyecto, que tiene aplicaciones para Android, iOS, Windows, macOS y web, un servidor, una página de destino, un Workbench y pruebas automatizadas, funcionando en cada entorno, como Test y Production. Precios en euros, IVA no incluido.</value>
   </data>
   <data name="PricingPerMonth" xml:space="preserve">
     <value>al mes</value>
@@ -401,7 +401,7 @@
     <value>Tus especificaciones, documentación y decisiones son archivos en tu cuenta gratuita de GitHub, así que puedes pasarte a la mejor oferta de IA, Claude, Codex u otra, sin perder nada de contexto.</value>
   </data>
   <data name="PricingSavingHonest" xml:space="preserve">
-    <value>¿Vas a hacer una página de inicio o una aplicación pequeña y sencilla? Para eso, un creador alojado cuesta menos y es la mejor opción.</value>
+    <value>¿Vas a hacer una página de destino o una aplicación pequeña y sencilla? Para eso, un creador alojado cuesta menos y es la mejor opción.</value>
   </data>
   <data name="PricingLicenseTitle" xml:space="preserve">
     <value>Lo que pagas</value>
@@ -449,7 +449,7 @@
     <value>¿Qué cuenta como un proyecto?</value>
   </data>
   <data name="PricingAnswerProject" xml:space="preserve">
-    <value>Un proyecto es una aplicación creada a partir de nuestra plantilla de proyecto, que tiene aplicaciones para Android, iOS, Windows, macOS y web, un servidor, una página de inicio, un Workbench y pruebas automatizadas, funcionando en cada entorno, como Test y Production. Una aplicación nueva creada a partir de él, copiándolo y renombrándolo, o creada a partir de la plantilla de proyecto con nuestra CLI o con cualquier otra CLI, es un proyecto nuevo y necesita su propia licencia.</value>
+    <value>Un proyecto es una aplicación creada a partir de nuestra plantilla de proyecto, que tiene aplicaciones para Android, iOS, Windows, macOS y web, un servidor, una página de destino, un Workbench y pruebas automatizadas, funcionando en cada entorno, como Test y Production. Una aplicación nueva creada a partir de él, copiándolo y renombrándolo, o creada a partir de la plantilla de proyecto con nuestra CLI o con cualquier otra CLI, es un proyecto nuevo y necesita su propia licencia.</value>
   </data>
   <data name="PricingQuestionWhichPlan" xml:space="preserve">
     <value>Pro o Scale: ¿cuál es el mío?</value>
@@ -467,7 +467,7 @@
     <value>¿Es un creador alojado más barato en algún caso?</value>
   </data>
   <data name="PricingAnswerCheaper" xml:space="preserve">
-    <value>Sí, para una página de inicio o una aplicación pequeña y sencilla. Para un producto serio, uno cuyo futuro te importa, bit Fabric cuesta mucho menos: tu plan de IA y tu servidor vienen directamente de quienes los ofrecen, tus pruebas se ejecutan en el ordenador que ya tienes, y la licencia cuesta {0} o {1} al mes.</value>
+    <value>Sí, para una página de destino o una aplicación pequeña y sencilla. Para un producto serio, uno cuyo futuro te importa, bit Fabric cuesta mucho menos: tu plan de IA y tu servidor vienen directamente de quienes los ofrecen, tus pruebas se ejecutan en el ordenador que ya tienes, y la licencia cuesta {0} o {1} al mes.</value>
   </data>
   <data name="PricingQuestionFreeLicense" xml:space="preserve">
     <value>¿Necesito una licencia si no pago nada?</value>

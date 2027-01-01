@@ -193,10 +193,10 @@
         <value>Niets komt overeen met je zoekopdracht.</value>
     </data>
     <data name="ToggleWorkbenchTheme" xml:space="preserve">
-        <value>Werkbank wisselen tussen licht en donker</value>
+        <value>Workbench wisselen tussen licht en donker</value>
     </data>
     <data name="WorkbenchLanguage" xml:space="preserve">
-        <value>Taal van de werkbank</value>
+        <value>Taal van de Workbench</value>
     </data>
     <data name="Backdrop" xml:space="preserve">
         <value>Achtergrond</value>
@@ -319,7 +319,7 @@
         <value>Beoordelingsstatus</value>
     </data>
     <data name="NoAgentListening" xml:space="preserve">
-        <value>Er luistert geen agent. Vraag je agent om de beoordelingsopmerkingen op de werkbank door te nemen, dan beantwoordt hij ze hier een voor een.</value>
+        <value>Er luistert geen agent. Vraag je agent om de beoordelingsopmerkingen op de Workbench door te nemen, dan beantwoordt hij ze hier een voor een.</value>
     </data>
     <data name="CommentWaitsForAgent" xml:space="preserve">
         <value>Begrepen. Zodra een AI-agent verbinding maakt, regelt hij dit voor je. Vraag daarvoor gewoon de AI die je gebruikt om het project Workbench te starten.</value>
@@ -553,7 +553,7 @@
         <value>Laat de plaatsaanduidingen tussen accolades staan zoals in de oorspronkelijke tekst, anders kan de pagina deze tekst niet tonen.</value>
     </data>
     <data name="MuteReplySound" xml:space="preserve">
-        <value>Geluiden van de werkbank dempen</value>
+        <value>Geluiden van de Workbench dempen</value>
     </data>
     <data name="ComponentPanelNote" xml:space="preserve">
         <value>Alleen voor snelle/eenvoudige wijzigingen. Schrijf al het andere in het tabblad Beoordeling, dan regelt de agent het.</value>
@@ -679,10 +679,10 @@
         <value>Dicteren is niet gestart. Probeer het opnieuw of typ.</value>
     </data>
     <data name="WorkbenchSections" xml:space="preserve">
-        <value>Onderdelen van de werkbank</value>
+        <value>Onderdelen van de Workbench</value>
     </data>
     <data name="ShareTitle" xml:space="preserve">
-        <value>De werkbank delen</value>
+        <value>De Workbench delen</value>
     </data>
     <data name="ShareSharedWith" xml:space="preserve">
         <value>Gedeeld met {0}</value>
@@ -697,7 +697,7 @@
         <value>Alleen {0} kan hem openen.</value>
     </data>
     <data name="ShareNotTaken" xml:space="preserve">
-        <value>Nog geen agent heeft het opgepakt. Doet de jouwe dat niet, vraag hem dan in de chat om de werkbank te delen met bit share.</value>
+        <value>Nog geen agent heeft het opgepakt. Doet de jouwe dat niet, vraag hem dan in de chat om de Workbench te delen met bit share.</value>
     </data>
     <data name="ShareNotMade" xml:space="preserve">
         <value>Je agent heeft dit opgepakt, maar de link nog niet gestuurd. Vraag het hem in de chat, of annuleer en vraag het opnieuw.</value>
@@ -718,7 +718,7 @@
         <value>Openen</value>
     </data>
     <data name="ShareReadyNote" xml:space="preserve">
-        <value>Alleen {0} kan hem openen, ieder na een code die Cloudflare mailt. Hij werkt zolang deze computer, de werkbank en de bit share van de agent blijven draaien.</value>
+        <value>Alleen {0} kan hem openen, ieder na een code die Cloudflare mailt. Hij werkt zolang deze computer, de Workbench en de bit share van de agent blijven draaien.</value>
     </data>
     <data name="ShareCanDo" xml:space="preserve">
         <value>Met deze link kunnen ze</value>
@@ -751,7 +751,7 @@
         <value>De agent kon de link niet maken</value>
     </data>
     <data name="ShareLead" xml:space="preserve">
-        <value>Je agent maakt met bit share een openbare link naar deze werkbank. Alleen de e-mailadressen hieronder kunnen hem openen: Cloudflare mailt elk adres eerst een code.</value>
+        <value>Je agent maakt met bit share een openbare link naar deze Workbench. Alleen de e-mailadressen hieronder kunnen hem openen: Cloudflare mailt elk adres eerst een code.</value>
     </data>
     <data name="ShareWho" xml:space="preserve">
         <value>Wie hem kan openen</value>
@@ -763,7 +763,7 @@
         <value>Schrijf e-mailadressen, zoals you@example.com, of *@ en een domein.</value>
     </data>
     <data name="ShareNoAgent" xml:space="preserve">
-        <value>Er is geen AI-agent met de werkbank verbonden. Vraag de jouwe om hem te starten.</value>
+        <value>Er is geen AI-agent met de Workbench verbonden. Vraag de jouwe om hem te starten.</value>
     </data>
     <data name="ShareMayHaveStopped" xml:space="preserve">
         <value>Er is geen AI-agent verbonden, dus deze link werkt misschien niet meer. Open hem om dat te controleren voordat je hem stuurt.</value>
@@ -775,7 +775,7 @@
         <value>Link maken</value>
     </data>
     <data name="ShareReady" xml:space="preserve">
-        <value>Je link naar de werkbank is klaar</value>
+        <value>Je link naar de Workbench is klaar</value>
     </data>
     <data name="SectionShowAll" xml:space="preserve">
         <value>Alle {0} tonen</value>

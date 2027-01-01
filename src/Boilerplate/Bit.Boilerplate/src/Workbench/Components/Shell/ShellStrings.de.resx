@@ -193,10 +193,10 @@
         <value>Nichts passt zu deiner Suche.</value>
     </data>
     <data name="ToggleWorkbenchTheme" xml:space="preserve">
-        <value>Werkbank zwischen hell und dunkel umschalten</value>
+        <value>Workbench zwischen hell und dunkel umschalten</value>
     </data>
     <data name="WorkbenchLanguage" xml:space="preserve">
-        <value>Sprache der Werkbank</value>
+        <value>Sprache der Workbench</value>
     </data>
     <data name="Backdrop" xml:space="preserve">
         <value>Hintergrund</value>
@@ -319,7 +319,7 @@
         <value>Review-Status</value>
     </data>
     <data name="NoAgentListening" xml:space="preserve">
-        <value>Kein Agent hört zu. Bitten Sie Ihren Agenten, die Review-Kommentare auf der Werkbank durchzugehen, dann beantwortet er hier jeden einzelnen.</value>
+        <value>Kein Agent hört zu. Bitten Sie Ihren Agenten, die Review-Kommentare auf der Workbench durchzugehen, dann beantwortet er hier jeden einzelnen.</value>
     </data>
     <data name="CommentWaitsForAgent" xml:space="preserve">
         <value>Verstanden. Sobald sich ein KI-Agent verbindet, erledigt er das für Sie. Dazu bitten Sie einfach die KI, die Sie verwenden, das Projekt Workbench auszuführen.</value>
@@ -553,7 +553,7 @@
         <value>Behalten Sie die Platzhalter in geschweiften Klammern so bei, wie sie im Originaltext stehen, sonst kann die Seite diesen Text nicht anzeigen.</value>
     </data>
     <data name="MuteReplySound" xml:space="preserve">
-        <value>Töne der Werkbank stummschalten</value>
+        <value>Töne der Workbench stummschalten</value>
     </data>
     <data name="ComponentPanelNote" xml:space="preserve">
         <value>Nur für schnelle/einfache Änderungen. Alles andere schreiben Sie in den Tab „Review“, der Agent kümmert sich darum.</value>
@@ -679,10 +679,10 @@
         <value>Das Diktieren hat nicht begonnen. Versuchen Sie es erneut oder tippen Sie stattdessen.</value>
     </data>
     <data name="WorkbenchSections" xml:space="preserve">
-        <value>Bereiche der Werkbank</value>
+        <value>Bereiche der Workbench</value>
     </data>
     <data name="ShareTitle" xml:space="preserve">
-        <value>Werkbank teilen</value>
+        <value>Workbench teilen</value>
     </data>
     <data name="ShareSharedWith" xml:space="preserve">
         <value>Geteilt mit {0}</value>
@@ -697,7 +697,7 @@
         <value>Nur {0} kann ihn öffnen.</value>
     </data>
     <data name="ShareNotTaken" xml:space="preserve">
-        <value>Noch hat kein Agent die Anfrage übernommen. Falls Ihrer es nicht tut, bitten Sie ihn im Chat, die Werkbank mit bit share zu teilen.</value>
+        <value>Noch hat kein Agent die Anfrage übernommen. Falls Ihrer es nicht tut, bitten Sie ihn im Chat, die Workbench mit bit share zu teilen.</value>
     </data>
     <data name="ShareNotMade" xml:space="preserve">
         <value>Ihr Agent hat die Anfrage übernommen, aber den Link noch nicht geschickt. Fragen Sie ihn im Chat, oder brechen Sie ab und fragen Sie erneut an.</value>
@@ -718,7 +718,7 @@
         <value>Öffnen</value>
     </data>
     <data name="ShareReadyNote" xml:space="preserve">
-        <value>Nur {0} kann ihn öffnen, jeweils nach einem Code, den Cloudflare per E-Mail schickt. Er funktioniert, solange dieser Computer, die Werkbank und das bit share des Agenten laufen.</value>
+        <value>Nur {0} kann ihn öffnen, jeweils nach einem Code, den Cloudflare per E-Mail schickt. Er funktioniert, solange dieser Computer, die Workbench und das bit share des Agenten laufen.</value>
     </data>
     <data name="ShareCanDo" xml:space="preserve">
         <value>Mit diesem Link können sie</value>
@@ -751,7 +751,7 @@
         <value>Der Agent konnte den Link nicht erstellen</value>
     </data>
     <data name="ShareLead" xml:space="preserve">
-        <value>Ihr Agent erstellt mit bit share einen öffentlichen Link zu dieser Werkbank. Nur die E-Mail-Adressen unten können ihn öffnen: Cloudflare schickt jeder zuerst einen Code.</value>
+        <value>Ihr Agent erstellt mit bit share einen öffentlichen Link zu dieser Workbench. Nur die E-Mail-Adressen unten können ihn öffnen: Cloudflare schickt jeder zuerst einen Code.</value>
     </data>
     <data name="ShareWho" xml:space="preserve">
         <value>Wer ihn öffnen kann</value>
@@ -763,7 +763,7 @@
         <value>Schreiben Sie E-Mail-Adressen wie you@example.com oder *@ und eine Domain.</value>
     </data>
     <data name="ShareNoAgent" xml:space="preserve">
-        <value>Kein KI-Agent ist mit der Werkbank verbunden. Bitten Sie Ihren, sie zu starten.</value>
+        <value>Kein KI-Agent ist mit der Workbench verbunden. Bitten Sie Ihren, sie zu starten.</value>
     </data>
     <data name="ShareMayHaveStopped" xml:space="preserve">
         <value>Kein KI-Agent ist verbunden, daher funktioniert dieser Link vielleicht nicht mehr. Öffnen Sie ihn zur Probe, bevor Sie ihn verschicken.</value>
@@ -775,7 +775,7 @@
         <value>Link erstellen</value>
     </data>
     <data name="ShareReady" xml:space="preserve">
-        <value>Ihr Link zur Werkbank ist bereit</value>
+        <value>Ihr Link zur Workbench ist bereit</value>
     </data>
     <data name="SectionShowAll" xml:space="preserve">
         <value>Alle {0} anzeigen</value>

@@ -208,7 +208,7 @@
         <value>برنامه‌ریزی کار در ۶ بخش</value>
     </data>
     <data name="SampleFeatureStepDesign" xml:space="preserve">
-        <value>تأیید طراحی در میز کار</value>
+        <value>تأیید طراحی در Workbench</value>
     </data>
     <data name="SampleFeatureStepLedger" xml:space="preserve">
         <value>ساختن دفتر امتیازها و API آن</value>

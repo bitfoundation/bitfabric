@@ -212,7 +212,7 @@
     <value>Alguien ha pedido iniciar sesión en bit Fabric con esta dirección de correo. Si no has sido tú, puedes ignorar este correo.</value>
   </data>
   <data name="TwoFactorCodeSubject" xml:space="preserve">
-    <value>{0} es tu código de verificación en dos pasos de bit Fabric</value>
+    <value>{0} es tu código de autenticación en dos pasos de bit Fabric</value>
   </data>
   <data name="TwoFactorHeading" xml:space="preserve">
     <value>Termina de iniciar sesión</value>

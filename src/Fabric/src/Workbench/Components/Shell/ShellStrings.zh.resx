@@ -199,7 +199,7 @@
         <value>没有与你的搜索匹配的内容。</value>
     </data>
     <data name="ToggleWorkbenchTheme" xml:space="preserve">
-        <value>在浅色和深色之间切换工作台</value>
+        <value>在浅色和深色之间切换 Workbench</value>
     </data>
     <data name="Backdrop" xml:space="preserve">
         <value>背景</value>
@@ -310,7 +310,7 @@
         <value>评审状态</value>
     </data>
     <data name="NoAgentListening" xml:space="preserve">
-        <value>没有智能体在监听。请让您的智能体处理工作台里的评论，它会在这里逐条回复。</value>
+        <value>没有智能体在监听。请让您的智能体处理 Workbench 里的评论，它会在这里逐条回复。</value>
     </data>
     <data name="CommentWaitsForAgent" xml:space="preserve">
         <value>已收到。一旦有 AI 智能体连接，它就会为您处理。要连接智能体，只需让您使用的 AI 运行 Workbench 项目。</value>
@@ -490,7 +490,7 @@
         <value>请保留原文中花括号内的占位符，否则页面无法显示这段文字。</value>
     </data>
     <data name="MuteReplySound" xml:space="preserve">
-        <value>关闭工作台的声音</value>
+        <value>关闭 Workbench 的声音</value>
     </data>
     <data name="ComponentPanelNote" xml:space="preserve">
         <value>仅用于快速/简单的修改。其他需求请写在“评审”标签页，智能体会处理。</value>
@@ -571,7 +571,7 @@
         <value>你可以浏览、切换视图、截图和写评论。要进行其他修改，需要由 AI 智能体运行 Workbench。</value>
     </data>
     <data name="WorkbenchLanguage" xml:space="preserve">
-        <value>工作台语言</value>
+        <value>Workbench 语言</value>
     </data>
     <data name="ChecksExportAll" xml:space="preserve">
         <value>全部导出</value>
@@ -658,10 +658,10 @@
         <value>语音输入未能启动。请重试，或改用打字。</value>
     </data>
     <data name="WorkbenchSections" xml:space="preserve">
-        <value>工作台的各部分</value>
+        <value>Workbench 的各部分</value>
     </data>
     <data name="ShareTitle" xml:space="preserve">
-        <value>分享工作台</value>
+        <value>分享 Workbench</value>
     </data>
     <data name="ShareSharedWith" xml:space="preserve">
         <value>已与 {0} 分享</value>
@@ -676,7 +676,7 @@
         <value>只有 {0} 可以打开它。</value>
     </data>
     <data name="ShareNotTaken" xml:space="preserve">
-        <value>还没有智能体接手。如果您的智能体没有接手，请在聊天中让它用 bit share 分享工作台。</value>
+        <value>还没有智能体接手。如果您的智能体没有接手，请在聊天中让它用 bit share 分享 Workbench。</value>
     </data>
     <data name="ShareNotMade" xml:space="preserve">
         <value>您的智能体已接手，但还没有发来链接。请在聊天中询问它，或取消后重新请求。</value>
@@ -697,7 +697,7 @@
         <value>打开</value>
     </data>
     <data name="ShareReadyNote" xml:space="preserve">
-        <value>只有 {0} 可以打开它，每个人都要先输入 Cloudflare 通过邮件发送的验证码。只要这台电脑、工作台和智能体的 bit share 保持运行，它就可用。</value>
+        <value>只有 {0} 可以打开它，每个人都要先输入 Cloudflare 通过邮件发送的验证码。只要这台电脑、Workbench 和智能体的 bit share 保持运行，它就可用。</value>
     </data>
     <data name="ShareCanDo" xml:space="preserve">
         <value>通过此链接，他们可以</value>
@@ -730,7 +730,7 @@
         <value>智能体无法生成链接</value>
     </data>
     <data name="ShareLead" xml:space="preserve">
-        <value>您的智能体会用 bit share 为这个工作台生成一个公开链接。只有下面的邮箱地址可以打开它：Cloudflare 会先给每个地址发送一个验证码。</value>
+        <value>您的智能体会用 bit share 为这个 Workbench 生成一个公开链接。只有下面的邮箱地址可以打开它：Cloudflare 会先给每个地址发送一个验证码。</value>
     </data>
     <data name="ShareWho" xml:space="preserve">
         <value>谁可以打开</value>
@@ -742,7 +742,7 @@
         <value>请填写邮箱地址，例如 you@example.com，或 *@ 加域名。</value>
     </data>
     <data name="ShareNoAgent" xml:space="preserve">
-        <value>没有 AI 智能体连接到工作台。请让您的智能体运行它。</value>
+        <value>没有 AI 智能体连接到 Workbench。请让您的智能体运行它。</value>
     </data>
     <data name="ShareMayHaveStopped" xml:space="preserve">
         <value>没有 AI 智能体连接，因此此链接可能已失效。发送之前请先打开确认。</value>
@@ -754,7 +754,7 @@
         <value>生成链接</value>
     </data>
     <data name="ShareReady" xml:space="preserve">
-        <value>您的工作台链接已就绪</value>
+        <value>您的 Workbench 链接已就绪</value>
     </data>
     <data name="SectionShowAll" xml:space="preserve">
         <value>显示全部 {0} 个</value>

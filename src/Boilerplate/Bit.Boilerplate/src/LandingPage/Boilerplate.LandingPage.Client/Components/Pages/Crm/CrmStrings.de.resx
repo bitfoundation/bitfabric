@@ -604,7 +604,7 @@
         <value>Auf dem Schreibtisch und in der Tasche</value>
     </data>
     <data name="AppsLede" xml:space="preserve">
-        <value>Ein Konto und dieselbe Pipeline im Browser, auf Windows und Mac sowie auf iPhone, iPad und Android.</value>
+        <value>Ein Konto und dieselbe Pipeline im Browser, auf Windows, Mac und Linux sowie auf iPhone, iPad und Android.</value>
     </data>
     <data name="AppsWebDetail" xml:space="preserve">
         <value>Jeder aktuelle Browser. Nichts zu installieren.</value>
@@ -1426,7 +1426,7 @@
         <value>B2B-Software</value>
     </data>
     <data name="CardSummary" xml:space="preserve">
-        <value>Ein CRM für kleine Vertriebsteams, live im Web, auf Windows, Mac, iPhone und Android: eine Pipeline zum Verschieben, Tarife in drei Währungen und ein ehrlicher Vergleich mit Tabellen.</value>
+        <value>Ein CRM für kleine Vertriebsteams, live im Web, auf Windows, Mac, Linux, iPhone und Android: eine Pipeline zum Verschieben, Tarife in drei Währungen und ein ehrlicher Vergleich mit Tabellen.</value>
     </data>
     <data name="CardTag1" xml:space="preserve">
         <value>Pipeline im Hero</value>

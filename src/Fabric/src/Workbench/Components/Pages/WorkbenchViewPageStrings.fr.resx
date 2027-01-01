@@ -121,10 +121,10 @@
         <value>Captures d’écran de toutes les vues (ZIP)</value>
     </data>
     <data name="PageNotFound" xml:space="preserve">
-        <value>Cette page n’est pas sur l’établi.</value>
+        <value>Cette page n’est pas sur le Workbench.</value>
     </data>
     <data name="BackToHome" xml:space="preserve">
-        <value>Retour à l’accueil de l’établi</value>
+        <value>Retour à l’accueil du Workbench</value>
     </data>
     <data name="Tools" xml:space="preserve">
         <value>Outils</value>
@@ -190,7 +190,7 @@
         <value>Une longueur d’avance grâce à bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>L’établi est livré avec des pages prêtes à l’emploi, comme un assistant IA et la page de paramètres de votre propre application. Réutilisez ce qui vous convient, inspirez-vous du reste, puis ajoutez vos propres pages à côté.</value>
+        <value>Le Workbench est livré avec des pages prêtes à l’emploi, comme un assistant IA et la page de paramètres de votre propre application. Réutilisez ce qui vous convient, inspirez-vous du reste, puis ajoutez vos propres pages à côté.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>Expérimentez sans risque</value>
@@ -199,10 +199,10 @@
         <value>Rien ici ne communique avec votre API ni votre base de données, donc tester une nouvelle idée ne casse jamais votre application ni vos données.</value>
     </data>
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
-        <value>Personnalisez l’établi lui-même avec l’IA</value>
+        <value>Personnalisez le Workbench lui-même avec l’IA</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
-        <value>Vous pouvez modifier l’outil lui-même, pas seulement ses pages. Demandez à votre agent IA de changer les fonctions de l’établi ou d’ajouter les outils, appareils et états dont votre équipe a besoin.</value>
+        <value>Vous pouvez modifier l’outil lui-même, pas seulement ses pages. Demandez à votre agent IA de changer les fonctions du Workbench ou d’ajouter les outils, appareils et états dont votre équipe a besoin.</value>
     </data>
     <data name="CompareVariants" xml:space="preserve">
         <value>Options de design</value>
@@ -259,7 +259,7 @@
         <value>Un concepteur pour plusieurs applications</value>
     </data>
     <data name="HomeWhyManyAppsText" xml:space="preserve">
-        <value>Ajoutez ici vos différentes applications, chacune avec son propre thème, comme ce Workbench garde une page d'accueil avec son propre style à côté des pages de l'application.</value>
+        <value>Ajoutez ici vos différentes applications, chacune avec son propre thème, comme ce Workbench garde une landing page avec son propre style à côté des pages de l'application.</value>
     </data>
     <data name="HomeWhyProgressTitle" xml:space="preserve">
         <value>Suivez les longues tâches, répondez d’un clic</value>

@@ -119,7 +119,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ProductCouldNotBeFound" xml:space="preserve">
-    <value>未找到产品实体</value>
+    <value>未找到产品</value>
   </data>
   <data name="AltText" xml:space="preserve">
     <value>替代文本</value>
@@ -155,10 +155,10 @@
     <value>无法加载此产品。</value>
   </data>
   <data name="SimilarProducts" xml:space="preserve">
-    <value>相似产品</value>
+    <value>相似商品</value>
   </data>
   <data name="NoProductsToShow" xml:space="preserve">
-    <value>暂无可显示的产品。</value>
+    <value>暂无可显示的商品。</value>
   </data>
   <data name="ProductsCouldNotBeLoaded" xml:space="preserve">
     <value>无法加载产品。</value>
@@ -305,25 +305,25 @@
     <value>已经拥有它？来评分吧</value>
   </data>
   <data name="ProductThanksForRating" xml:space="preserve">
-    <value>感谢你的评分</value>
+    <value>感谢您的评分</value>
   </data>
   <data name="ProductReviewAwaitsApproval" xml:space="preserve">
-    <value>商店批准后，你的评价会显示在这里。</value>
+    <value>商店批准后，您的评价会显示在这里。</value>
   </data>
   <data name="ProductWriteReview" xml:space="preserve">
     <value>写评价</value>
   </data>
   <data name="ProductYourReview" xml:space="preserve">
-    <value>你的评价</value>
+    <value>您的评价</value>
   </data>
   <data name="ProductYourRating" xml:space="preserve">
-    <value>你的评分</value>
+    <value>您的评分</value>
   </data>
   <data name="ProductChooseStars" xml:space="preserve">
-    <value>请选择你要给的星级。</value>
+    <value>请选择您要给的星级。</value>
   </data>
   <data name="ProductReviewQuestion" xml:space="preserve">
-    <value>你觉得它怎么样？</value>
+    <value>您觉得它怎么样？</value>
   </data>
   <data name="ProductReviewPlaceholder" xml:space="preserve">
     <value>喜欢什么、不喜欢什么、怎么使用它</value>
@@ -347,10 +347,10 @@
     <value>这条评价已不存在，顾客可能提交了新的评价。</value>
   </data>
   <data name="ProductOneReviewWaits" xml:space="preserve">
-    <value>有 1 条评价等待你处理。</value>
+    <value>有 1 条评价等待您处理。</value>
   </data>
   <data name="ProductReviewsWait" xml:space="preserve">
-    <value>有 {0} 条评价等待你处理。</value>
+    <value>有 {0} 条评价等待您处理。</value>
   </data>
   <data name="ProductSeeWaitingReviews" xml:space="preserve">
     <value>查看</value>
@@ -416,7 +416,7 @@
     <value>顾客会在 5 分钟内看到已保存的更改。点击此按钮可立即显示。</value>
   </data>
   <data name="ProductCacheInvalidated" xml:space="preserve">
-    <value>商店现在显示已保存的产品。</value>
+    <value>商店现在显示已保存的商品。</value>
   </data>
   <data name="ProductDiscountHint" xml:space="preserve">
     <value>商店显示优惠 {0}%。</value>
@@ -458,7 +458,7 @@
     <value>设为主图</value>
   </data>
   <data name="ProductReviewsHint" xml:space="preserve">
-    <value>你批准后，商店才会显示评价。</value>
+    <value>您批准后，商店才会显示评价。</value>
   </data>
   <data name="ProductReviewWaiting" xml:space="preserve">
     <value>待处理</value>
@@ -476,13 +476,13 @@
     <value>显示更多</value>
   </data>
   <data name="ProductNoWaitingReviews" xml:space="preserve">
-    <value>没有等待你处理的评价。</value>
+    <value>没有等待您处理的评价。</value>
   </data>
   <data name="ProductNoApprovedReviews" xml:space="preserve">
     <value>还没有已批准的评价。</value>
   </data>
   <data name="ProductNoRejectedReviews" xml:space="preserve">
-    <value>你还没有拒绝过评价。</value>
+    <value>您还没有拒绝过评价。</value>
   </data>
   <data name="ProductReviewApprovedMessage" xml:space="preserve">
     <value>已批准，商店现在会显示它。</value>

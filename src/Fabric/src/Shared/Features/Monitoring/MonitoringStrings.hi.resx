@@ -269,7 +269,7 @@
     <value>अपने ऐप में मंज़ूरी दें</value>
   </data>
   <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>आपका ऐप आपसे दो-चरणीय सत्यापन के साथ साइन इन करने और नीचे दी गई वे चीज़ें स्वीकृत करने को कहता है जिन्हें bit Fabric पढ़ता है।</value>
+    <value>आपका ऐप आपसे दो-कारक प्रमाणीकरण के साथ साइन इन करने और नीचे दी गई वे चीज़ें स्वीकृत करने को कहता है जिन्हें bit Fabric पढ़ता है।</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>वहाँ किसी bit Fabric ऐप ने जवाब नहीं दिया</value>
@@ -1055,7 +1055,7 @@
     <value>{0} (मुख्य)</value>
   </data>
   <data name="MonitoringWhatYouTellTheAppsUsers" xml:space="preserve">
-    <value>आप ऐप के यूज़र्स को क्या बताते हैं</value>
+    <value>आप ऐप के उपयोगकर्ताओं को क्या बताते हैं</value>
   </data>
   <data name="MonitoringDraftOtherLanguagesWithAI" xml:space="preserve">
     <value>बाकी भाषाओं का ड्राफ़्ट AI से बनाएँ</value>
@@ -1088,7 +1088,7 @@
     <value>इसके अपने शब्द, जैसे "सभी सिस्टम चालू हैं", bit Fabric की सभी भाषाओं में आते हैं; विज़िटर अपनी भाषा चुनते हैं। आप जो पोस्ट करते हैं, वह उन्हीं भाषाओं में दिखता है जिनमें आप उसे लिखते हैं।</value>
   </data>
   <data name="MonitoringPartsAsYourUsersKnowThem" xml:space="preserve">
-    <value>ऐप के हिस्से, जैसे आपके यूज़र्स उन्हें जानते हैं</value>
+    <value>ऐप के हिस्से, जैसे आपके उपयोगकर्ता उन्हें जानते हैं</value>
   </data>
   <data name="MonitoringPartsAsYourUsersKnowThemHelp" xml:space="preserve">
     <value>हर हिस्सा हेल्थ रिपोर्ट की जाँचों से बना है: उनमें से किसी एक से जुड़ा इंसिडेंट उसी हिस्से पर दिखता है।</value>
@@ -1877,7 +1877,7 @@
     <value>स्क्रिप्ट साइन-इन कुकी पढ़ सकती हैं: {0}</value>
   </data>
   <data name="ScanFindingCookieNotHttpOnlyWhy" xml:space="preserve">
-    <value>जिस सेशन कुकी को JavaScript पढ़ सकती है, वह किसी के द्वारा डाली गई पहली स्क्रिप्ट से ही चोरी हो जाती है।</value>
+    <value>जिस सत्र कुकी को JavaScript पढ़ सकती है, वह किसी के द्वारा डाली गई पहली स्क्रिप्ट से ही चोरी हो जाती है।</value>
   </data>
   <data name="ScanFindingCookieNotHttpOnlyFix" xml:space="preserve">
     <value>इन कुकी पर HttpOnly सेट करें (उनके विकल्पों में HttpOnly = true), जब तक कि ऐप की अपनी स्क्रिप्ट को सच में उन्हें पढ़ने की ज़रूरत न हो।</value>
@@ -2231,10 +2231,10 @@
     <value>इस डिवाइस पर अलर्ट</value>
   </data>
   <data name="MonitoringNextAlertsText" xml:space="preserve">
-    <value>जब आपके ऐप का कोई हिस्सा टूटता है तो एक मिनट के अंदर पुश। और किसे और कैसे पता चलता है, यह Alerts टैब पर है।</value>
+    <value>जब आपके ऐप का कोई हिस्सा टूटता है तो एक मिनट के अंदर पुश। और किसे और कैसे पता चलता है, यह अलर्ट टैब पर है।</value>
   </data>
   <data name="MonitoringPushBlockedOnThisDevice" xml:space="preserve">
-    <value>यह डिवाइस bit Fabric की सूचनाओं की अनुमति नहीं देता। उसकी सेटिंग्स में इन्हें अनुमति दें, या Alerts टैब पर ईमेल से अलर्ट पाएँ।</value>
+    <value>यह डिवाइस bit Fabric की सूचनाओं की अनुमति नहीं देता। उसकी सेटिंग्स में इन्हें अनुमति दें, या अलर्ट टैब पर ईमेल से अलर्ट पाएँ।</value>
   </data>
   <data name="MonitoringAlertsAreOn" xml:space="preserve">
     <value>चालू</value>
@@ -2291,7 +2291,7 @@
     <value>स्कैन खोलें</value>
   </data>
   <data name="MonitoringScansEmailWhy" xml:space="preserve">
-    <value>आपको यह ईमेल हफ़्ते में एक बार मिलता है क्योंकि आप bit Fabric पर {0} टीम में हैं। किसी प्रोजेक्ट को बाहर रखने के लिए, उसके Scans टैब पर "हर हफ़्ते टीम को ईमेल करें" बंद करें।</value>
+    <value>आपको यह ईमेल हफ़्ते में एक बार मिलता है क्योंकि आप bit Fabric पर {0} टीम में हैं। किसी प्रोजेक्ट को बाहर रखने के लिए, उसके स्कैन टैब पर "हर हफ़्ते टीम को ईमेल करें" बंद करें।</value>
   </data>
   <data name="ScanFindingLcpSlow" xml:space="preserve">
     <value>फ़ोन पर मुख्य कंटेंट दिखने में {0} s लगते हैं</value>
@@ -2810,13 +2810,13 @@
     <value>bit Fabric अभी आपके डिप्लॉयमेंट नहीं देख सकता</value>
   </data>
   <data name="MonitoringDeploymentsNeedConnectionHelp" xml:space="preserve">
-    <value>यह आपके ऐप की दी गई मंज़ूरी से हर डिप्लॉयमेंट, और उसके बाद आपके ऐप की सेटिंग्स पढ़ता है। Settings टैब पर इसे फिर से कनेक्ट करें, और आपका अगला डिप्लॉयमेंट यहाँ दिखेगा।</value>
+    <value>यह आपके ऐप की दी गई मंज़ूरी से हर डिप्लॉयमेंट, और उसके बाद आपके ऐप की सेटिंग्स पढ़ता है। सेटिंग्स टैब पर इसे फिर से कनेक्ट करें, और आपका अगला डिप्लॉयमेंट यहाँ दिखेगा।</value>
   </data>
   <data name="MonitoringDeploymentsPaused" xml:space="preserve">
-    <value>bit Fabric अभी आपका ऐप नहीं पढ़ सकता, इसलिए Settings टैब पर फिर से कनेक्ट होने तक कोई नया डिप्लॉयमेंट यहाँ नहीं दिखेगा।</value>
+    <value>bit Fabric अभी आपका ऐप नहीं पढ़ सकता, इसलिए सेटिंग्स टैब पर फिर से कनेक्ट होने तक कोई नया डिप्लॉयमेंट यहाँ नहीं दिखेगा।</value>
   </data>
   <data name="MonitoringGoToSettings" xml:space="preserve">
-    <value>Settings पर जाएँ</value>
+    <value>सेटिंग्स पर जाएँ</value>
   </data>
   <data name="MonitoringRunningNow" xml:space="preserve">
     <value>अभी चल रहा है</value>
@@ -2963,7 +2963,7 @@
     <value>Rate limit नीतियाँ</value>
   </data>
   <data name="MonitoringSettingTwoFactorRequired" xml:space="preserve">
-    <value>सभी के लिए दो-चरणीय साइन-इन</value>
+    <value>सभी के लिए दो-कारक साइन-इन</value>
   </data>
   <data name="MonitoringSettingPasskeys" xml:space="preserve">
     <value>Passkeys</value>

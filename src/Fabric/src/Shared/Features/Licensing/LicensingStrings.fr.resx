@@ -221,7 +221,7 @@
     <value>La licence a pris fin le {0}</value>
   </data>
   <data name="LicenseInGraceHelp" xml:space="preserve">
-    <value>bit continue de fonctionner pendant deux semaines. Renouvelez-la, gratuitement, depuis le lien que bit affiche.</value>
+    <value>bit continue de fonctionner pendant deux semaines après cette date. Renouvelez-la, gratuitement, depuis le lien que bit affiche.</value>
   </data>
   <data name="LicensedUntil" xml:space="preserve">
     <value>Sous licence jusqu’au {0}</value>

@@ -121,10 +121,10 @@
         <value>Capturas de pantalla de todas las vistas (ZIP)</value>
     </data>
     <data name="PageNotFound" xml:space="preserve">
-        <value>Esta página no está en el banco de trabajo.</value>
+        <value>Esta página no está en el Workbench.</value>
     </data>
     <data name="BackToHome" xml:space="preserve">
-        <value>Volver al inicio del banco de trabajo</value>
+        <value>Volver al inicio del Workbench</value>
     </data>
     <data name="Tools" xml:space="preserve">
         <value>Herramientas</value>
@@ -202,10 +202,10 @@
         <value>Nada aquí se comunica con tu API ni con tu base de datos, así que probar una idea nueva nunca rompe tu app ni tus datos.</value>
     </data>
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
-        <value>Personaliza el propio banco de trabajo con IA</value>
+        <value>Personaliza el propio Workbench con IA</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
-        <value>Puedes cambiar la propia herramienta, no solo sus páginas. Pide a tu agente de IA que cambie las funciones del banco de trabajo o que añada las herramientas, los dispositivos y los estados que tu equipo necesita.</value>
+        <value>Puedes cambiar la propia herramienta, no solo sus páginas. Pide a tu agente de IA que cambie las funciones del Workbench o que añada las herramientas, los dispositivos y los estados que tu equipo necesita.</value>
     </data>
     <data name="CompareVariants" xml:space="preserve">
         <value>Opciones de diseño</value>

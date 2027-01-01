@@ -130,7 +130,7 @@
         <value>کارهای عامل‌هایتان به‌محض شروع اینجا می‌آیند. تا آن موقع با این‌ها امتحان کنید: به یک سؤال جواب بدهید، یک مرحله را تمام کنید یا برای عامل بنویسید.</value>
     </data>
     <data name="ProgressSamplesVisitorText" xml:space="preserve">
-        <value>کارهای عامل‌های این میز کار فقط روی همان کامپیوتری دیده می‌شوند که میز کار روی آن اجرا شده. این نمونه‌ها نشان می‌دهند آنجا چه می‌بینید.</value>
+        <value>کارهای عامل‌های این Workbench فقط روی همان کامپیوتری دیده می‌شوند که Workbench روی آن اجرا شده. این نمونه‌ها نشان می‌دهند آنجا چه می‌بینید.</value>
     </data>
     <data name="ProgressAllTasks" xml:space="preserve">
         <value>همه کارها</value>
@@ -295,7 +295,7 @@
         <value>ذخیره شد. {0} بی‌آنکه آن را ببیند ادامه می‌دهد.</value>
     </data>
     <data name="ProgressSecretOnlyHere" xml:space="preserve">
-        <value>فقط کامپیوتری که این میز کار روی آن اجرا می‌شود می‌تواند کلید و رمز بگیرد.</value>
+        <value>فقط کامپیوتری که این Workbench روی آن اجرا می‌شود می‌تواند کلید و رمز بگیرد.</value>
     </data>
     <data name="ProgressSecretAnswered" xml:space="preserve">
         <value>ذخیره شد، هیچ‌وقت نشان داده نمی‌شود</value>
@@ -334,10 +334,10 @@
         <value>هر وقت لازم باشد صدایتان می‌زند</value>
     </data>
     <data name="ProgressGuideSoundText" xml:space="preserve">
-        <value>وقتی عاملی از شما چیزی بپرسد صدایی پخش می‌شود، مگر اینکه میز کار بی‌صدا باشد، و عنوان زبانه تعداد چیزهای منتظر شما را نشان می‌دهد. اعلان‌ها را در بخش فعالیت یک کار یا در زبانه بازبینی یک صفحه روشن کنید تا وقتی در برنامه دیگری هستید هم خبردار شوید.</value>
+        <value>وقتی عاملی از شما چیزی بپرسد صدایی پخش می‌شود، مگر اینکه Workbench بی‌صدا باشد، و عنوان زبانه تعداد چیزهای منتظر شما را نشان می‌دهد. اعلان‌ها را در بخش رویدادهای یک کار یا در زبانه بازبینی یک صفحه روشن کنید تا وقتی در برنامه دیگری هستید هم خبردار شوید.</value>
     </data>
     <data name="ProgressRunningFrom" xml:space="preserve">
-        <value>این میز کار کدِ {0} را نشان می‌دهد</value>
+        <value>این Workbench کدِ {0} را نشان می‌دهد</value>
     </data>
     <data name="ProgressReport" xml:space="preserve">
         <value>گزارش</value>

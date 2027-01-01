@@ -130,7 +130,7 @@
         <value>Dine agenters opgaver vises her, så snart en af dem starter. Indtil da kan du prøve disse: besvar et spørgsmål, sæt flueben ved et trin, eller skriv til agenten.</value>
     </data>
     <data name="ProgressSamplesVisitorText" xml:space="preserve">
-        <value>Opgaverne for de agenter, der arbejder på denne arbejdsbænk, vises kun på den computer, den kører på. Disse eksempler viser, hvad du ville se der.</value>
+        <value>Opgaverne for de agenter, der arbejder på denne Workbench, vises kun på den computer, den kører på. Disse eksempler viser, hvad du ville se der.</value>
     </data>
     <data name="ProgressAllTasks" xml:space="preserve">
         <value>Alle opgaver</value>
@@ -295,7 +295,7 @@
         <value>Gemt. {0} fortsætter uden nogensinde at se den.</value>
     </data>
     <data name="ProgressSecretOnlyHere" xml:space="preserve">
-        <value>Kun den computer, som denne arbejdsbænk kører på, kan tage imod en hemmelighed.</value>
+        <value>Kun den computer, som denne Workbench kører på, kan tage imod en hemmelighed.</value>
     </data>
     <data name="ProgressSecretAnswered" xml:space="preserve">
         <value>Gemt, vises aldrig</value>
@@ -334,10 +334,10 @@
         <value>Den kalder på dig, når den har brug for dig</value>
     </data>
     <data name="ProgressGuideSoundText" xml:space="preserve">
-        <value>Der afspilles en lyd, når en agent spørger dig om noget, medmindre arbejdsbænken er slået på lydløs, og fanens titel tæller det, der venter på dig. Slå notifikationer til i en opgaves aktivitet eller på en sides fane Gennemgang for at få en, selv når du er i en anden app.</value>
+        <value>Der afspilles en lyd, når en agent spørger dig om noget, medmindre Workbench er slået på lydløs, og fanens titel tæller det, der venter på dig. Slå notifikationer til i en opgaves aktivitet eller på en sides fane Gennemgang for at få en, selv når du er i en anden app.</value>
     </data>
     <data name="ProgressRunningFrom" xml:space="preserve">
-        <value>Denne arbejdsbænk viser koden fra {0}</value>
+        <value>Denne Workbench viser koden fra {0}</value>
     </data>
     <data name="ProgressReport" xml:space="preserve">
         <value>Rapport</value>

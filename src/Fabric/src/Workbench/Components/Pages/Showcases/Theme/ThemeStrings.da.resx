@@ -121,7 +121,7 @@
         <value>Tema og komponenter</value>
     </data>
     <data name="ThemeSubtitle" xml:space="preserve">
-        <value>Alt her kommer fra appens eget tema. Prøv arbejdsbænkens temaindstillinger for at se det ændre sig.</value>
+        <value>Alt her kommer fra appens eget tema. Prøv Workbenchs temaindstillinger for at se det ændre sig.</value>
     </data>
     <data name="ThemePrimary" xml:space="preserve">
         <value>Primær</value>

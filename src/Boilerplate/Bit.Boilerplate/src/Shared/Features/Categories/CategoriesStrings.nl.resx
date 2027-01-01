@@ -122,7 +122,7 @@
     <value>Aangepaste kleur</value>
   </data>
   <data name="CategoryCouldNotBeFound" xml:space="preserve">
-    <value>Categorie-entiteit niet gevonden</value>
+    <value>Categorie niet gevonden</value>
   </data>
   <data name="EditCategory" xml:space="preserve">
     <value>Categorie bewerken</value>

@@ -143,7 +143,7 @@
     <value>Deactiveren</value>
   </data>
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
-    <value>Weet je zeker dat je {0} wilt deactiveren? Iedereen erin wordt nu uitgelogd en niemand kan het openen tot het weer actief is.</value>
+    <value>Weet je zeker dat je {0} wilt deactiveren? Iedereen erin wordt nu afgemeld en niemand kan het openen tot het weer actief is.</value>
   </data>
   <data name="InviteUserToTenant" xml:space="preserve">
     <value>Gebruiker uitnodigen voor {0}</value>
@@ -242,7 +242,7 @@
     <value>Uitnodiging afwijzen</value>
   </data>
   <data name="DeclineInvitationConfirmMessage" xml:space="preserve">
-    <value>De uitnodiging voor {0} afwijzen? Dit kan niet ongedaan worden gemaakt - u hebt een nieuwe uitnodiging nodig om deel te nemen.</value>
+    <value>De uitnodiging voor {0} afwijzen? Dit kan niet ongedaan worden gemaakt - je hebt een nieuwe uitnodiging nodig om deel te nemen.</value>
   </data>
   <data name="MaxTenantsReached" xml:space="preserve">
     <value>Je bent al beheerder van {0} tenants, het maximum dat je kunt hebben.</value>

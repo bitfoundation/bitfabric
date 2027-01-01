@@ -275,7 +275,7 @@
     <value>Les forfaits</value>
   </data>
   <data name="PricingPlansNote" xml:space="preserve">
-    <value>Chaque nouveau projet commence par un essai de {0} jours de sa licence, sans compte ni carte. Un projet est une application créée à partir de notre template de projet, qui comprend des applications Android, iOS, Windows, macOS et web, un serveur, une page d’accueil, un Workbench et des tests automatisés, et qui tourne dans tous les environnements, comme Test et Production. Prix en euros, hors TVA.</value>
+    <value>Chaque nouveau projet commence par un essai de {0} jours de sa licence, sans compte ni carte. Un projet est une application créée à partir de notre template de projet, qui comprend des applications Android, iOS, Windows, macOS et web, un serveur, une landing page, un Workbench et des tests automatisés, et qui tourne dans tous les environnements, comme Test et Production. Prix en euros, hors TVA.</value>
   </data>
   <data name="PricingPerMonth" xml:space="preserve">
     <value>par mois</value>
@@ -401,7 +401,7 @@
     <value>Vos spécifications, votre documentation et vos décisions sont des fichiers dans votre compte GitHub gratuit : vous pouvez donc passer à la meilleure offre IA, Claude, Codex ou une autre, sans perdre aucun contexte.</value>
   </data>
   <data name="PricingSavingHonest" xml:space="preserve">
-    <value>Vous créez une page d’accueil ou une petite application simple ? Un générateur hébergé coûte moins cher pour cela, et c’est le meilleur choix.</value>
+    <value>Vous créez une landing page ou une petite application simple ? Un générateur hébergé coûte moins cher pour cela, et c’est le meilleur choix.</value>
   </data>
   <data name="PricingLicenseTitle" xml:space="preserve">
     <value>Ce que vous payez</value>
@@ -449,7 +449,7 @@
     <value>Qu’est-ce qui compte comme un projet ?</value>
   </data>
   <data name="PricingAnswerProject" xml:space="preserve">
-    <value>Un projet est une application créée à partir de notre template de projet, qui comprend des applications Android, iOS, Windows, macOS et web, un serveur, une page d’accueil, un Workbench et des tests automatisés, et qui tourne dans tous les environnements, comme Test et Production. Une nouvelle application créée à partir de lui, en le copiant et en le renommant, ou créée à partir du template de projet avec notre CLI ou toute autre CLI, est un nouveau projet et nécessite sa propre licence.</value>
+    <value>Un projet est une application créée à partir de notre template de projet, qui comprend des applications Android, iOS, Windows, macOS et web, un serveur, une landing page, un Workbench et des tests automatisés, et qui tourne dans tous les environnements, comme Test et Production. Une nouvelle application créée à partir de lui, en le copiant et en le renommant, ou créée à partir du template de projet avec notre CLI ou toute autre CLI, est un nouveau projet et nécessite sa propre licence.</value>
   </data>
   <data name="PricingQuestionWhichPlan" xml:space="preserve">
     <value>Pro ou Scale : lequel est le mien ?</value>
@@ -467,7 +467,7 @@
     <value>Un générateur hébergé est-il parfois moins cher ?</value>
   </data>
   <data name="PricingAnswerCheaper" xml:space="preserve">
-    <value>Oui, pour une page d’accueil ou une petite application simple. Pour un produit sérieux, dont l’avenir compte pour vous, bit Fabric coûte bien moins cher : votre abonnement IA et votre serveur viennent directement de leurs fournisseurs, vos tests tournent sur l’ordinateur que vous avez déjà, et la licence coûte {0} ou {1} par mois.</value>
+    <value>Oui, pour une landing page ou une petite application simple. Pour un produit sérieux, dont l’avenir compte pour vous, bit Fabric coûte bien moins cher : votre abonnement IA et votre serveur viennent directement de leurs fournisseurs, vos tests tournent sur l’ordinateur que vous avez déjà, et la licence coûte {0} ou {1} par mois.</value>
   </data>
   <data name="PricingQuestionFreeLicense" xml:space="preserve">
     <value>Ai-je besoin d’une licence si je ne paie rien ?</value>

@@ -120,16 +120,16 @@
     </resheader>
     <!-- Exceptions -->
     <data name="BadRequestException" xml:space="preserve">
-    <value>درخواست نامعتبر</value>
+    <value>چیزی در این درخواست درست نیست. آن را بررسی کنید و دوباره امتحان کنید.</value>
   </data>
     <data name="ConflictException" xml:space="preserve">
-    <value>درخواست به دلیل مغایرت داشتن پردازش نشد</value>
+    <value>این با چیزی که از قبل هست تداخل دارد. صفحه را دوباره بارگذاری کنید و باز امتحان کنید.</value>
   </data>
     <data name="NotAuthorizedPageTitle" xml:space="preserve">
     <value>عدم دسترسی</value>
   </data>
     <data name="ForbiddenException" xml:space="preserve">
-    <value>دسترسی به منابع درخواست شده ممنوع است</value>
+    <value>شما به این دسترسی ندارید.</value>
   </data>
     <data name="ResourceValidationException" xml:space="preserve">
     <value>داده‌های درخواست معتبر نیستند</value>
@@ -138,7 +138,7 @@
     <value>هنگام برقراری ارتباط با سرور خطایی رخ داد</value>
   </data>
     <data name="UnauthorizedException" xml:space="preserve">
-    <value>درخواست شما فاقد اعتبارنامه معتبر احراز هویت است</value>
+    <value>لطفاً وارد شوید و دوباره امتحان کنید.</value>
   </data>
     <data name="UnknownException" xml:space="preserve">
     <value>خطای ناشناخته رخ داده است</value>
@@ -150,7 +150,7 @@
     <value>این مورد بعد از این‌که بازش کردید جای دیگری تغییر کرده است، برای همین تغییر شما ذخیره نشد.</value>
   </data>
     <data name="ResourceNotFoundException" xml:space="preserve">
-    <value>منبع یافت نشد</value>
+    <value>این پیدا نشد. شاید حذف شده باشد.</value>
   </data>
     <data name="TooManyRequestsException" xml:space="preserve">
     <value>تعداد درخواست‌ها زیاد است. لطفاً یک دقیقه صبر کنید و دوباره امتحان کنید.</value>
@@ -615,7 +615,7 @@
     <value>دسترسی ممتاز</value>
   </data>
     <data name="RenewedOn" xml:space="preserve">
-    <value>بازسازی در</value>
+    <value>آخرین تمدید</value>
   </data>
     <data name="OnlineUsers" xml:space="preserve">
     <value>کاربران آنلاین: {0}</value>
@@ -1059,7 +1059,7 @@
     <value>استفاده از ابزارهای توسعه‌دهنده</value>
   </data>
   <data name="FeatureDevToolsUseDescription" xml:space="preserve">
-    <value>اجازه به یک AI Agent برای خواندن لاگ‌ها، Trace‌ها، دیتابیس و تنظیمات برنامه در حال اجرا از طریق /dev-mcp، بدون تغییر چیزی، از نشستی که با احراز هویت دو عاملی وارد شده است، و باز کردن ابزارهای توسعه‌دهنده‌ی داخل برنامه، BevTools، در Blazor Server.</value>
+    <value>اجازه به یک AI Agent برای خواندن لاگ‌ها، Trace‌ها، دیتابیس و تنظیمات برنامه در حال اجرا از طریق /dev-mcp، بدون تغییر چیزی، از نشستی که با ورود دو مرحله‌ای وارد شده است، و باز کردن ابزارهای توسعه‌دهنده‌ی داخل برنامه، BevTools، در Blazor Server.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
     <value>مدیریت برنامه‌های متصل</value>
@@ -1233,7 +1233,7 @@
     <value>باز کردن {0}</value>
   </data>
   <data name="AuditRowsAreKept" xml:space="preserve">
-    <value>ردیف‌ها قابل تغییر یا حذف نیستند. پس از یک سال پاک می‌شوند.</value>
+    <value>هیچ‌کس نمی‌تواند ردیفی را تغییر دهد یا حذف کند. ردیف‌های قدیمی خودکار پاک می‌شوند.</value>
   </data>
   <data name="AuditSomeoneFailedToSignIn" xml:space="preserve">
     <value>کسی تلاش کرد وارد {0} شود و موفق نشد.</value>
@@ -1272,22 +1272,22 @@
     <value>حذف شد</value>
   </data>
   <data name="AuditActionSignedIn" xml:space="preserve">
-    <value>وارد شد</value>
+    <value>ورود</value>
   </data>
   <data name="AuditActionSignInFailed" xml:space="preserve">
     <value>ورود ناموفق</value>
   </data>
   <data name="AuditActionPasswordChanged" xml:space="preserve">
-    <value>رمز عبور را تغییر داد</value>
+    <value>تغییر رمز عبور</value>
   </data>
   <data name="AuditActionTwoFactorEnabled" xml:space="preserve">
-    <value>ورود دومرحله‌ای را روشن کرد</value>
+    <value>روشن شدن ورود دو مرحله‌ای</value>
   </data>
   <data name="AuditActionTwoFactorDisabled" xml:space="preserve">
-    <value>ورود دومرحله‌ای را خاموش کرد</value>
+    <value>خاموش شدن ورود دو مرحله‌ای</value>
   </data>
   <data name="AuditActionSessionRevoked" xml:space="preserve">
-    <value>یک نشست را پایان داد</value>
+    <value>پایان یک نشست</value>
   </data>
   <data name="AuditActionFeatureGranted" xml:space="preserve">
     <value>یک قابلیت داد</value>
@@ -1296,7 +1296,7 @@
     <value>یک قابلیت را گرفت</value>
   </data>
   <data name="AuditActionQuotaChanged" xml:space="preserve">
-    <value>سهمیه را تغییر داد</value>
+    <value>ظرفیت را تغییر داد</value>
   </data>
   <data name="AuditActionMemberAdded" xml:space="preserve">
     <value>عضو اضافه کرد</value>
@@ -1305,7 +1305,7 @@
     <value>عضو را حذف کرد</value>
   </data>
   <data name="AuditActionPersonalDataExported" xml:space="preserve">
-    <value>از داده‌های شخصی خروجی گرفت</value>
+    <value>خروجی گرفتن از داده‌های شخصی</value>
   </data>
   <data name="AuditVerbFeatureGranted" xml:space="preserve">
     <value>یک قابلیت داد به</value>
@@ -1314,7 +1314,7 @@
     <value>یک قابلیت را گرفت از</value>
   </data>
   <data name="AuditVerbQuotaChanged" xml:space="preserve">
-    <value>سهمیه را تغییر داد برای</value>
+    <value>ظرفیت را تغییر داد برای</value>
   </data>
   <data name="AuditVerbMemberAdded" xml:space="preserve">
     <value>عضو اضافه کرد به</value>
@@ -1347,7 +1347,7 @@
     <value>یک قابلیت را از شما گرفت</value>
   </data>
   <data name="AuditDoneToYouQuotaChanged" xml:space="preserve">
-    <value>سهمیه‌ی شما را تغییر داد</value>
+    <value>ظرفیت شما را تغییر داد</value>
   </data>
   <data name="AuditHistoryCreated" xml:space="preserve">
     <value>{0} آن را اضافه کرد</value>
@@ -1434,7 +1434,7 @@
     <value>اعلان</value>
   </data>
   <data name="AuditMethodExternal" xml:space="preserve">
-    <value>ورود با حساب دیگر</value>
+    <value>ورود با سرویس بیرونی</value>
   </data>
   <data name="AuditMethodWebAuthn" xml:space="preserve">
     <value>Passkey</value>
@@ -1452,7 +1452,7 @@
     <value>کد اشتباه</value>
   </data>
   <data name="AuditReasonWrongTwoFactorCode" xml:space="preserve">
-    <value>کد ورود دومرحله‌ای اشتباه</value>
+    <value>کد ورود دو مرحله‌ای اشتباه</value>
   </data>
   <data name="AuditValueUnlimited" xml:space="preserve">
     <value>نامحدود</value>
@@ -1595,7 +1595,7 @@
     <value>تماس صوتی با AI</value>
   </data>
   <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
-    <value>چه کسانی با AI صوتی صحبت کنند، به اندازه‌ای که سهمیه‌ی گروه کاربری‌شان اجازه می‌دهد. تماس از چت گران‌تر است، پس خاموش کردنش این هزینه را همان لحظه کم می‌کند. هر وقت چت AI خاموش باشد، تماس هم خاموش است.</value>
+    <value>چه کسانی با AI صوتی صحبت کنند، به اندازه‌ای که ظرفیت گروه کاربری‌شان اجازه می‌دهد. تماس از چت گران‌تر است، پس خاموش کردنش این هزینه را همان لحظه کم می‌کند. هر وقت چت AI خاموش باشد، تماس هم خاموش است.</value>
   </data>
     <!--#endif -->
   <data name="AppSettingSignUp" xml:space="preserve">
@@ -1626,7 +1626,7 @@
     <value>نمونه‌ها</value>
   </data>
   <data name="CapabilityExamplesQuotasNote" xml:space="preserve">
-    <value>این‌ها نمونه‌هایی از سهمیه‌هایی هستند که این تب می‌تواند داشته باشد و قابل تغییر نیستند. برنامه‌نویس سهمیه‌های واقعی را در کد، در AppQuotas، اضافه می‌کند.</value>
+    <value>این‌ها نمونه‌هایی از ظرفیت‌هایی هستند که این تب می‌تواند داشته باشد و قابل تغییر نیستند. برنامه‌نویس ظرفیت‌های واقعی را در کد، در AppQuotas، اضافه می‌کند.</value>
   </data>
   <data name="CapabilityExamplesSettingsNote" xml:space="preserve">
     <value>این‌ها نمونه‌هایی از تنظیماتی هستند که این صفحه می‌تواند داشته باشد و قابل تغییر نیستند. برنامه‌نویس تنظیمات واقعی را در کد، به شکل یک property با [EditableSetting]، اضافه می‌کند.</value>
@@ -1789,7 +1789,7 @@
     <value>چه کسی در اپ چه کاری می‌تواند بکند</value>
   </data>
     <data name="NavMenuUsersLine" xml:space="preserve">
-    <value>همه‌ی کسانی که حساب دارند</value>
+    <value>کسانی که می‌توانند اینجا وارد شوند</value>
   </data>
     <data name="NavMenuAppSettingsLine" xml:space="preserve">
     <value>تنظیمات و کلیدهایی که بدون انتشار نسخه‌ی جدید تغییر می‌کنند</value>
@@ -1820,7 +1820,7 @@
     <value>همین حالا در اپ شما</value>
   </data>
     <data name="ComingSoonHasIdentity" xml:space="preserve">
-    <value>یک راهکار کامل احراز هویت، از ورود با حساب‌های اجتماعی و Passkey تا احراز هویت دومرحله‌ای</value>
+    <value>یک راهکار کامل احراز هویت، از ورود با حساب‌های اجتماعی و Passkey تا ورود دو مرحله‌ای</value>
   </data>
     <data name="ComingSoonHasApps" xml:space="preserve">
     <value>اپ‌های وب، Android، iOS، Windows و macOS از یک کد</value>

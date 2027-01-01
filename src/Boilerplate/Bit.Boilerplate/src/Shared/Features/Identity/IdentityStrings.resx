@@ -342,7 +342,7 @@ Any device past {0} signs in with fewer features.</value>
     <value>Your email address ({0}) has been confirmed.</value>
   </data>
   <data name="EmailConfirmationSuccessMessage" xml:space="preserve">
-    <value>You can now sign-in with your account.</value>
+    <value>You can now sign in with your account.</value>
   </data>
   <data name="ConfirmPhoneHeaderText" xml:space="preserve">
     <value>Phone Number</value>
@@ -369,7 +369,7 @@ Any device past {0} signs in with fewer features.</value>
     <value>Your phone number ({0}) has been confirmed.</value>
   </data>
   <data name="PhoneConfirmationSuccessMessage" xml:space="preserve">
-    <value>You can now sign-in with your account.</value>
+    <value>You can now sign in with your account.</value>
   </data>
   <data name="AccountTitle" xml:space="preserve">
     <value>Account</value>
@@ -435,7 +435,7 @@ Any device past {0} signs in with fewer features.</value>
     <value>Your password has been reset.</value>
   </data>
   <data name="ResetPasswordSuccessBody" xml:space="preserve">
-    <value>You can now sign-in with your password.</value>
+    <value>You can now sign in with your password.</value>
   </data>
   <data name="ResetPasswordMessageInForgot" xml:space="preserve">
     <value>Already have a reset password token?</value>
@@ -495,7 +495,7 @@ Any device past {0} signs in with fewer features.</value>
     <value>Get started today</value>
   </data>
   <data name="SignUpPanelSubtitle" xml:space="preserve">
-    <value>Create new account with</value>
+    <value>Create a new account</value>
   </data>
   <data name="Submit" xml:space="preserve">
     <value>Submit</value>
@@ -756,7 +756,7 @@ Any device past {0} signs in with fewer features.</value>
     <value>There is no account upgrade here. this is just a demo for rewarding ads.</value>
   </data>
   <data name="UpgradeSuccessMessage" xml:space="preserve">
-    <value>Upgrade account done successfuly.</value>
+    <value>Your account was upgraded successfully.</value>
   </data>
   <data name="UpgradeFailMessage" xml:space="preserve">
     <value>Upgrade account failed.</value>
@@ -1095,7 +1095,7 @@ Any device past {0} signs in with fewer features.</value>
     <value>Workspace</value>
   </data>
   <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
-    <value>You are not a member of the workspace this application is asking for.</value>
+    <value>You are not a member of the business this application is asking for.</value>
   </data>
   <data name="OAuthScopeChatDescription" xml:space="preserve">
     <value>Use this app's assistant on your behalf - ask it questions and search what it can search. It cannot act on your device.</value>
@@ -1227,7 +1227,7 @@ Any device past {0} signs in with fewer features.</value>
     <value>Your changes, sign-ins and security events</value>
   </data>
   <data name="AuditMineSubtitle" xml:space="preserve">
-    <value>What you did, and what was done to your account. Kept for a year.</value>
+    <value>What you did, and what was done to your account.</value>
   </data>
   <data name="AuditShow" xml:space="preserve">
     <value>Show</value>
@@ -1248,7 +1248,7 @@ Any device past {0} signs in with fewer features.</value>
     <value>Show older</value>
   </data>
   <data name="AuditMineEnd" xml:space="preserve">
-    <value>That's everything from the last year.</value>
+    <value>That's everything.</value>
   </data>
   <data name="SignUpClosed" xml:space="preserve">
     <value>This app isn't taking new accounts right now.</value>

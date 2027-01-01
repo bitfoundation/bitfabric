@@ -130,7 +130,7 @@
         <value>Dina agenters uppgifter visas här så snart en startar. Tills dess kan du prova de här: svara på en fråga, bocka av ett steg eller skriv till agenten.</value>
     </data>
     <data name="ProgressSamplesVisitorText" xml:space="preserve">
-        <value>Uppgifterna för agenterna på den här arbetsbänken visas bara på datorn den körs på. De här exemplen visar vad du skulle se där.</value>
+        <value>Uppgifterna för agenterna på den här Workbench visas bara på datorn den körs på. De här exemplen visar vad du skulle se där.</value>
     </data>
     <data name="ProgressAllTasks" xml:space="preserve">
         <value>Alla uppgifter</value>
@@ -295,7 +295,7 @@
         <value>Sparad. {0} fortsätter utan att någonsin se den.</value>
     </data>
     <data name="ProgressSecretOnlyHere" xml:space="preserve">
-        <value>Bara datorn som den här arbetsbänken körs på kan ta emot en hemlighet.</value>
+        <value>Bara datorn som den här Workbench körs på kan ta emot en hemlighet.</value>
     </data>
     <data name="ProgressSecretAnswered" xml:space="preserve">
         <value>Sparad, visas aldrig</value>
@@ -334,10 +334,10 @@
         <value>Den kallar på dig när den behöver dig</value>
     </data>
     <data name="ProgressGuideSoundText" xml:space="preserve">
-        <value>Ett ljud spelas när en agent frågar dig något, om inte arbetsbänken är ljudlös, och flikens titel räknar det som väntar på dig. Slå på aviseringar i en uppgifts aktivitet eller på en sidas granskningsflik för att få en även i en annan app.</value>
+        <value>Ett ljud spelas när en agent frågar dig något, om inte Workbench är ljudlös, och flikens titel räknar det som väntar på dig. Slå på aviseringar i en uppgifts aktivitet eller på en sidas granskningsflik för att få en även i en annan app.</value>
     </data>
     <data name="ProgressRunningFrom" xml:space="preserve">
-        <value>Den här arbetsbänken visar koden i {0}</value>
+        <value>Den här Workbench visar koden i {0}</value>
     </data>
     <data name="ProgressReport" xml:space="preserve">
         <value>Rapport</value>

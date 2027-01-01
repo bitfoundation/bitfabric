@@ -121,7 +121,7 @@
         <value>Buscar tableros</value>
     </data>
     <data name="OpenInWorkbench" xml:space="preserve">
-        <value>Abrir en el banco de trabajo</value>
+        <value>Abrir en el Workbench</value>
     </data>
     <data name="PreviousScreen" xml:space="preserve">
         <value>Pantalla anterior</value>

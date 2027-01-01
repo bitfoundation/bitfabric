@@ -122,7 +122,7 @@
     <value>Benutzerdefinierte Farbe</value>
   </data>
   <data name="CategoryCouldNotBeFound" xml:space="preserve">
-    <value>Kategorie-Entität konnte nicht gefunden werden</value>
+    <value>Kategorie konnte nicht gefunden werden</value>
   </data>
   <data name="EditCategory" xml:space="preserve">
     <value>Kategorie bearbeiten</value>

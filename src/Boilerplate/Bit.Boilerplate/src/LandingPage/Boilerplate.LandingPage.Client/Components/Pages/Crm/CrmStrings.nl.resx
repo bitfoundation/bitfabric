@@ -604,7 +604,7 @@
         <value>Op je bureau en in je broekzak</value>
     </data>
     <data name="AppsLede" xml:space="preserve">
-        <value>Eén account en dezelfde pipeline in de browser, op Windows en Mac, en op iPhone, iPad en Android.</value>
+        <value>Eén account en dezelfde pipeline in de browser, op Windows, Mac en Linux, en op iPhone, iPad en Android.</value>
     </data>
     <data name="AppsWebDetail" xml:space="preserve">
         <value>Elke actuele browser. Niets te installeren.</value>
@@ -1426,7 +1426,7 @@
         <value>B2B-software</value>
     </data>
     <data name="CardSummary" xml:space="preserve">
-        <value>Een CRM voor kleine salesteams, live op het web, Windows, Mac, iPhone en Android: een pipeline die je kunt verschuiven, abonnementen in drie valuta en een eerlijke vergelijking met spreadsheets.</value>
+        <value>Een CRM voor kleine salesteams, live op het web, Windows, Mac, Linux, iPhone en Android: een pipeline die je kunt verschuiven, abonnementen in drie valuta en een eerlijke vergelijking met spreadsheets.</value>
     </data>
     <data name="CardTag1" xml:space="preserve">
         <value>Pipeline in de hero</value>

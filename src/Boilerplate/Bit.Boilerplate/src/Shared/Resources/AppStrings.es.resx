@@ -120,16 +120,16 @@
   </resheader>
   <!-- Exceptions -->
   <data name="BadRequestException" xml:space="preserve">
-    <value>Solicitud inválida</value>
+    <value>Algo en esta solicitud no está bien. Revísala e inténtalo de nuevo.</value>
   </data>
   <data name="ConflictException" xml:space="preserve">
-    <value>La solicitud no pudo procesarse debido a un conflicto en la solicitud</value>
+    <value>Esto entra en conflicto con algo que ya existe. Vuelve a cargar la página e inténtalo de nuevo.</value>
   </data>
   <data name="NotAuthorizedPageTitle" xml:space="preserve">
     <value>No autorizado</value>
   </data>
   <data name="ForbiddenException" xml:space="preserve">
-    <value>El acceso al recurso solicitado está prohibido</value>
+    <value>No tienes acceso a esto.</value>
   </data>
   <data name="ResourceValidationException" xml:space="preserve">
     <value>Los datos de la solicitud no son válidos</value>
@@ -138,7 +138,7 @@
     <value>Ocurrió un error al comunicarse con el servidor</value>
   </data>
   <data name="UnauthorizedException" xml:space="preserve">
-    <value>Su solicitud carece de credenciales de autenticación válidas</value>
+    <value>Inicia sesión e inténtalo de nuevo.</value>
   </data>
   <data name="UnknownException" xml:space="preserve">
     <value>Ha ocurrido un error desconocido</value>
@@ -150,7 +150,7 @@
     <value>Esto se modificó en otro lugar después de que lo abrió, así que su cambio no se guardó.</value>
   </data>
   <data name="ResourceNotFoundException" xml:space="preserve">
-    <value>Recurso no encontrado</value>
+    <value>No lo hemos encontrado. Puede que se haya eliminado.</value>
   </data>
   <data name="TooManyRequestsException" xml:space="preserve">
     <value>Demasiadas solicitudes. Espera un minuto e inténtalo de nuevo.</value>
@@ -464,7 +464,7 @@
   </data>
   <!--#if (sample == true || offlineDb == true) -->
   <data name="Todo" xml:space="preserve">
-    <value>Tarea</value>
+    <value>Tareas</value>
   </data>
   <!--#endif -->
   <!--#if (module == "Admin" || module == "Sales") -->
@@ -574,7 +574,7 @@
     <value>Usuarios</value>
   </data>
   <data name="Features" xml:space="preserve">
-    <value>Características</value>
+    <value>Funciones</value>
   </data>
   <data name="MaxPrevilegedSessions" xml:space="preserve">
     <value>Máximo de sesiones privilegiadas</value>
@@ -702,7 +702,7 @@
     <value>Su privacidad</value>
   </data>
     <data name="ConsentBannerMessage" xml:space="preserve">
-    <value>Nos gustaría almacenar en su dispositivo cierta información que esta aplicación no necesita para funcionar. Iniciar su sesión, recordar su idioma e informar de errores ocurren de todos modos.</value>
+    <value>Nos gustaría almacenar en tu dispositivo cierta información que esta aplicación no necesita para funcionar. Iniciar tu sesión, recordar tu idioma e informar de errores ocurren de todos modos.</value>
   </data>
     <data name="Accept" xml:space="preserve">
     <value>Aceptar</value>
@@ -749,7 +749,7 @@
     <value>Ese código no funcionó. Compruébalo e inténtalo de nuevo.</value>
   </data>
     <data name="ElevatedAccessUseAuthenticatorApp" xml:space="preserve">
-    <value>Abre tu aplicación de autenticación e introduce el código que muestra para esta cuenta.</value>
+    <value>Abre tu app autenticadora e introduce el código que muestra para esta cuenta.</value>
   </data>
     <data name="ElevatedAccessUsePasskeyOrAskForCode" xml:space="preserve">
     <value>Verifica arriba, o pide un código en su lugar.</value>
@@ -998,7 +998,7 @@
     <value>bit Fabric en números</value>
   </data>
     <data name="HomeNumberFeatures" xml:space="preserve">
-    <value>características, listas desde el primer día</value>
+    <value>funciones, listas desde el primer día</value>
   </data>
     <data name="HomeNumberPlatforms" xml:space="preserve">
     <value>plataformas con un solo código base</value>
@@ -1029,7 +1029,7 @@
     <value>Administrar grupos de usuarios</value>
   </data>
   <data name="FeatureRolesManageDescription" xml:space="preserve">
-    <value>Crear, renombrar y eliminar grupos de usuarios, añadir y quitar a sus miembros, y dar características y cuotas a grupos y usuarios.</value>
+    <value>Crear, renombrar y eliminar grupos de usuarios, añadir y quitar a sus miembros, y dar funciones y cuotas a grupos y usuarios.</value>
   </data>
   <data name="FeatureUsersManage" xml:space="preserve">
     <value>Administrar usuarios</value>
@@ -1059,7 +1059,7 @@
     <value>Usar las herramientas de desarrollo</value>
   </data>
   <data name="FeatureDevToolsUseDescription" xml:space="preserve">
-    <value>Permitir que un agente de IA lea los registros, las trazas, la base de datos y la configuración de la app en ejecución a través de /dev-mcp, sin cambiar nada, desde una sesión iniciada con autenticación de dos factores, y abrir las herramientas de desarrollo integradas en la app, BevTools, en Blazor Server.</value>
+    <value>Permitir que un agente de IA lea los registros, las trazas, la base de datos y la configuración de la app en ejecución a través de /dev-mcp, sin cambiar nada, desde una sesión iniciada con autenticación en dos pasos, y abrir las herramientas de desarrollo integradas en la app, BevTools, en Blazor Server.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
     <value>Administrar aplicaciones conectadas</value>
@@ -1089,7 +1089,7 @@
     <value>Personalizar el tablero</value>
   </data>
   <data name="FeatureDashboardCustomizeDescription" xml:space="preserve">
-    <value>Mover, cambiar de tamaño y ocultar las tarjetas del tablero. Un ejemplo de acceso anticipado: da una nueva característica primero a un grupo como early-adopters y luego a todos.</value>
+    <value>Mover, cambiar de tamaño y ocultar las tarjetas del tablero. Un ejemplo de acceso anticipado: da una nueva función primero a un grupo como early-adopters y luego a todos.</value>
   </data>
   <data name="FeatureProductCatalogView" xml:space="preserve">
     <value>Ver productos y categorías</value>
@@ -1233,7 +1233,7 @@
     <value>Abrir {0}</value>
   </data>
   <data name="AuditRowsAreKept" xml:space="preserve">
-    <value>Las filas no se pueden cambiar ni eliminar. Se borran al cabo de un año.</value>
+    <value>Nadie puede cambiar ni eliminar una fila. Las antiguas se borran automáticamente.</value>
   </data>
   <data name="AuditSomeoneFailedToSignIn" xml:space="preserve">
     <value>Alguien intentó iniciar sesión en {0} y no lo consiguió.</value>
@@ -1272,22 +1272,22 @@
     <value>Eliminado</value>
   </data>
   <data name="AuditActionSignedIn" xml:space="preserve">
-    <value>Inició sesión</value>
+    <value>Inicio de sesión</value>
   </data>
   <data name="AuditActionSignInFailed" xml:space="preserve">
     <value>Inicio de sesión fallido</value>
   </data>
   <data name="AuditActionPasswordChanged" xml:space="preserve">
-    <value>Cambió la contraseña</value>
+    <value>Cambio de contraseña</value>
   </data>
   <data name="AuditActionTwoFactorEnabled" xml:space="preserve">
-    <value>Activó la verificación en dos pasos</value>
+    <value>Activación de la autenticación en dos pasos</value>
   </data>
   <data name="AuditActionTwoFactorDisabled" xml:space="preserve">
-    <value>Desactivó la verificación en dos pasos</value>
+    <value>Desactivación de la autenticación en dos pasos</value>
   </data>
   <data name="AuditActionSessionRevoked" xml:space="preserve">
-    <value>Cerró una sesión</value>
+    <value>Cierre de una sesión</value>
   </data>
   <data name="AuditActionFeatureGranted" xml:space="preserve">
     <value>Concedió una función</value>
@@ -1305,7 +1305,7 @@
     <value>Quitó un miembro</value>
   </data>
   <data name="AuditActionPersonalDataExported" xml:space="preserve">
-    <value>Exportó los datos personales</value>
+    <value>Exportación de los datos personales</value>
   </data>
   <data name="AuditVerbFeatureGranted" xml:space="preserve">
     <value>Concedió una función a</value>
@@ -1452,7 +1452,7 @@
     <value>Código incorrecto</value>
   </data>
   <data name="AuditReasonWrongTwoFactorCode" xml:space="preserve">
-    <value>Código de verificación en dos pasos incorrecto</value>
+    <value>Código de autenticación en dos pasos incorrecto</value>
   </data>
   <data name="AuditValueUnlimited" xml:space="preserve">
     <value>Ilimitado</value>
@@ -1674,7 +1674,7 @@
     <value>Cuánto tiempo usa gratis el plan de pago un cliente nuevo.</value>
   </data>
   <data name="ExampleSwitchNewDashboard" xml:space="preserve">
-    <value>Nuevo panel (beta)</value>
+    <value>Nuevo tablero (beta)</value>
   </data>
   <data name="ExampleSwitchNewDashboardDescription" xml:space="preserve">
     <value>Prueba una página nueva con los usuarios que han iniciado sesión antes de que la tengan todos.</value>
@@ -1789,7 +1789,7 @@
     <value>Quién puede hacer qué en la aplicación</value>
   </data>
     <data name="NavMenuUsersLine" xml:space="preserve">
-    <value>Todos los que tienen una cuenta</value>
+    <value>Las personas que pueden iniciar sesión aquí</value>
   </data>
     <data name="NavMenuAppSettingsLine" xml:space="preserve">
     <value>Ajustes e interruptores que cambian sin una nueva versión</value>

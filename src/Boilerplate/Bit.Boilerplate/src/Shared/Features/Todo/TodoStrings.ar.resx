@@ -137,7 +137,7 @@
     <value>لم يتم العثور على عنصر المهمة</value>
   </data>
   <data name="TodoPageTitle" xml:space="preserve">
-    <value>مهمة</value>
+    <value>المهام</value>
   </data>
   <data name="DeleteTodoItem" xml:space="preserve">
     <value>حذف عنصر المهمة</value>

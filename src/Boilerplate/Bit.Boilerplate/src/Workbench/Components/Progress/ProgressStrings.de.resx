@@ -130,7 +130,7 @@
         <value>Die Aufgaben Ihrer Agenten erscheinen hier, sobald eine beginnt. Bis dahin probieren Sie diese aus: Beantworten Sie eine Frage, haken Sie einen Schritt ab oder schreiben Sie dem Agenten.</value>
     </data>
     <data name="ProgressSamplesVisitorText" xml:space="preserve">
-        <value>Die Aufgaben der Agenten dieser Werkbank erscheinen nur auf dem Computer, auf dem sie läuft. Diese Beispiele zeigen, was Sie dort sehen würden.</value>
+        <value>Die Aufgaben der Agenten dieser Workbench erscheinen nur auf dem Computer, auf dem sie läuft. Diese Beispiele zeigen, was Sie dort sehen würden.</value>
     </data>
     <data name="ProgressAllTasks" xml:space="preserve">
         <value>Alle Aufgaben</value>
@@ -295,7 +295,7 @@
         <value>Gespeichert. {0} macht weiter, ohne es je zu sehen.</value>
     </data>
     <data name="ProgressSecretOnlyHere" xml:space="preserve">
-        <value>Ein Secret nimmt nur der Computer an, auf dem diese Werkbank läuft.</value>
+        <value>Ein Secret nimmt nur der Computer an, auf dem diese Workbench läuft.</value>
     </data>
     <data name="ProgressSecretAnswered" xml:space="preserve">
         <value>Gespeichert, nie angezeigt</value>
@@ -334,10 +334,10 @@
         <value>Er ruft Sie, wenn er Sie braucht</value>
     </data>
     <data name="ProgressGuideSoundText" xml:space="preserve">
-        <value>Ein Ton erklingt, wenn ein Agent Sie etwas fragt, außer die Werkbank ist stummgeschaltet, und der Titel des Tabs zählt, was auf Sie wartet. Schalten Sie bei der Aktivität einer Aufgabe oder im Review-Tab einer Seite Benachrichtigungen ein, um auch in einer anderen App eine zu bekommen.</value>
+        <value>Ein Ton erklingt, wenn ein Agent Sie etwas fragt, außer die Workbench ist stummgeschaltet, und der Titel des Tabs zählt, was auf Sie wartet. Schalten Sie im Verlauf einer Aufgabe oder im Review-Tab einer Seite Benachrichtigungen ein, um auch in einer anderen App eine zu bekommen.</value>
     </data>
     <data name="ProgressRunningFrom" xml:space="preserve">
-        <value>Diese Werkbank zeigt den Code von {0}</value>
+        <value>Diese Workbench zeigt den Code von {0}</value>
     </data>
     <data name="ProgressReport" xml:space="preserve">
         <value>Bericht</value>

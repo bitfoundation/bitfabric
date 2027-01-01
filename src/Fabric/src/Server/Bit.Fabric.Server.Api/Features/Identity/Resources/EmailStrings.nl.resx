@@ -272,7 +272,7 @@
     <value>Lees het in de chat met je code.</value>
   </data>
   <data name="SupportRequestAnsweredBody" xml:space="preserve">
-    <value>Ons team heeft het verzoek beantwoord dat je vanuit de chat stuurde. Open de app en geef de assistent deze code om het antwoord te lezen. Was je ingelogd toen je het stuurde, log dan eerst in.</value>
+    <value>Ons team heeft het verzoek beantwoord dat je vanuit de chat stuurde. Open de app en geef de assistent deze code om het antwoord te lezen. Was je aangemeld toen je het stuurde, meld je dan eerst aan.</value>
   </data>
   <data name="SupportRequestAnsweredButton" xml:space="preserve">
     <value>App openen</value>
@@ -305,7 +305,7 @@
     <value>Openen in bit Fabric</value>
   </data>
   <data name="AlertEmailWhy" xml:space="preserve">
-    <value>Je krijgt dit omdat de waarschuwingen van {0} zijn ingesteld om jou te e-mailen. Open het tabblad Waarschuwingen ervan om dat te wijzigen.</value>
+    <value>Je krijgt dit omdat de waarschuwingen van {0} zijn ingesteld om jou te e-mailen. Open het tabblad Meldingen ervan om dat te wijzigen.</value>
   </data>
   <data name="NewSignInSubject" xml:space="preserve">
     <value>Nieuwe aanmelding bij je account</value>

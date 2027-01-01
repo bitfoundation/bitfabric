@@ -120,16 +120,16 @@
   </resheader>
   <!-- Exceptions -->
   <data name="BadRequestException" xml:space="preserve">
-    <value>无效请求</value>
+    <value>此请求有误。请检查后重试。</value>
   </data>
   <data name="ConflictException" xml:space="preserve">
-    <value>由于请求中的冲突，无法处理请求</value>
+    <value>这与已有的内容冲突。请重新加载页面后重试。</value>
   </data>
   <data name="NotAuthorizedPageTitle" xml:space="preserve">
     <value>未授权</value>
   </data>
   <data name="ForbiddenException" xml:space="preserve">
-    <value>禁止访问请求的资源</value>
+    <value>您无权访问此内容。</value>
   </data>
   <data name="ResourceValidationException" xml:space="preserve">
     <value>请求数据无效</value>
@@ -138,7 +138,7 @@
     <value>与服务器通信时发生错误</value>
   </data>
   <data name="UnauthorizedException" xml:space="preserve">
-    <value>您的请求缺少有效的身份验证凭据</value>
+    <value>请登录后重试。</value>
   </data>
   <data name="UnknownException" xml:space="preserve">
     <value>发生未知错误</value>
@@ -150,7 +150,7 @@
     <value>您打开后，此内容已在别处被更改，因此您的更改未保存。</value>
   </data>
   <data name="ResourceNotFoundException" xml:space="preserve">
-    <value>资源未找到</value>
+    <value>未找到此内容，可能已被删除。</value>
   </data>
   <data name="TooManyRequestsException" xml:space="preserve">
     <value>请求过多。请等待一分钟后再试。</value>
@@ -161,7 +161,7 @@
   <!-- Bit.BlazorUI messages -->
   <!-- Boilerplate strings -->
   <data name="Active" xml:space="preserve">
-    <value>活动</value>
+    <value>启用</value>
   </data>
   <data name="All" xml:space="preserve">
     <value>全部</value>
@@ -334,7 +334,7 @@
     <value>上传文件时发生错误</value>
   </data>
   <data name="HomeMessage" xml:space="preserve">
-    <value>你看到的一切都已经能用了 - 网页、Android、iOS、Windows、macOS 和 Linux。让它成为你的，然后发布。</value>
+    <value>您看到的一切都已经能用了 - 网页、Android、iOS、Windows、macOS 和 Linux。让它成为您的，然后发布。</value>
   </data>
   <data name="HomePageTitle" xml:space="preserve">
     <value>首页</value>
@@ -349,19 +349,19 @@
     <value>了解更多</value>
   </data>
     <data name="BitFabricMessage" xml:space="preserve">
-    <value>这个应用由 bit Fabric 构建。你的 AI 智能体在一个一切都已可用的基础上开发，代码完全属于你。</value>
+    <value>这个应用由 bit Fabric 构建。您的 AI 智能体在一个一切都已可用的基础上开发，代码完全属于您。</value>
   </data>
     <data name="StartYourOwn" xml:space="preserve">
-    <value>创建你自己的项目</value>
+    <value>创建您自己的项目</value>
   </data>
     <data name="StartYourOwnMessage" xml:space="preserve">
-    <value>回答几个关于你产品的问题，bit Fabric 就会为你的 AI 智能体搭建一个像这样的项目。</value>
+    <value>回答几个关于您产品的问题，bit Fabric 就会为您的 AI 智能体搭建一个像这样的项目。</value>
   </data>
     <data name="CreateProject" xml:space="preserve">
     <value>创建项目</value>
   </data>
     <data name="WorksWithYourAIAgent" xml:space="preserve">
-    <value>适用于你的 AI 智能体</value>
+    <value>适用于您的 AI 智能体</value>
   </data>
     <data name="WorksWithYourAIAgentMessage" xml:space="preserve">
     <value>Claude Code、GitHub Copilot、Codex、Cursor 等会读取项目自身的说明和技能。</value>
@@ -427,7 +427,7 @@
     <value>以不同用户登录</value>
   </data>
   <data name="YouAreSignedInAs" xml:space="preserve">
-    <value>您已作为登录</value>
+    <value>当前登录账户：</value>
   </data>
   <data name="Copy" xml:space="preserve">
     <value>复制</value>
@@ -599,7 +599,7 @@
     <value>推送通知已开启</value>
   </data>
   <data name="TestPushNotificationMessage" xml:space="preserve">
-    <value>我们发送了这条通知，方便你确认通知能送达此设备。点按可查看我们的隐私政策。</value>
+    <value>我们发送了这条通知，方便您确认通知能送达此设备。点按可查看我们的隐私政策。</value>
   </data>
   <!--#endif -->
   <data name="IP" xml:space="preserve">
@@ -615,7 +615,7 @@
     <value>特权</value>
   </data>
   <data name="RenewedOn" xml:space="preserve">
-    <value>续订于</value>
+    <value>上次刷新</value>
   </data>
   <data name="OnlineUsers" xml:space="preserve">
     <value>在线用户：{0}</value>
@@ -731,10 +731,10 @@
     <value>验证</value>
   </data>
     <data name="ElevatedAccessTitle" xml:space="preserve">
-    <value>确认是你本人</value>
+    <value>确认是您本人</value>
   </data>
     <data name="ElevatedAccessSubtitle" xml:space="preserve">
-    <value>你即将查看或更改敏感内容。</value>
+    <value>您即将查看或更改敏感内容。</value>
   </data>
     <data name="ElevatedAccessPasskeyTitle" xml:space="preserve">
     <value>使用指纹或 Face ID</value>
@@ -743,13 +743,13 @@
     <value>无需等待验证码。</value>
   </data>
     <data name="ElevatedAccessCodeLabel" xml:space="preserve">
-    <value>请输入你的 6 位验证码</value>
+    <value>请输入您的 6 位验证码</value>
   </data>
     <data name="ElevatedAccessInvalidCode" xml:space="preserve">
     <value>该验证码无效。请检查后重试。</value>
   </data>
     <data name="ElevatedAccessUseAuthenticatorApp" xml:space="preserve">
-    <value>打开你的身份验证器应用，输入它为此账户显示的验证码。</value>
+    <value>打开您的身份验证器应用，输入它为此账户显示的验证码。</value>
   </data>
     <data name="ElevatedAccessUsePasskeyOrAskForCode" xml:space="preserve">
     <value>在上方验证，或改为获取验证码。</value>
@@ -767,13 +767,13 @@
     <value>验证码已在发送途中。请使用该验证码，或在其失效后再次获取。</value>
   </data>
     <data name="ElevatedAccessChannelEmail" xml:space="preserve">
-    <value>你的邮箱</value>
+    <value>您的邮箱</value>
   </data>
     <data name="ElevatedAccessChannelPhone" xml:space="preserve">
-    <value>你的手机</value>
+    <value>您的手机</value>
   </data>
     <data name="ElevatedAccessChannelOtherDevices" xml:space="preserve">
-    <value>你其他已登录的设备</value>
+    <value>您其他已登录的设备</value>
   </data>
     <data name="ElevatedAccessNoChannel" xml:space="preserve">
     <value>此账户没有已确认的邮箱或手机号可用于接收验证码。</value>
@@ -812,7 +812,7 @@
     <value>想为你的项目添加更多图像编辑功能吗？</value>
   </data>
     <data name="ImageEditorCouldNotOpenImage" xml:space="preserve">
-    <value>无法在此处打开此图像进行编辑。你仍然可以按原样上传。</value>
+    <value>无法在此处打开此图像进行编辑。您仍然可以按原样上传。</value>
   </data>
     <data name="UploadImageAsIs" xml:space="preserve">
     <value>按原样上传</value>
@@ -974,7 +974,7 @@
     <value>随时可以上线</value>
   </data>
     <data name="HomeFeatureReadyToShipText" xml:space="preserve">
-    <value>构建和部署流水线、健康检查和日志均已配置好，可直接在你自己的服务器上线。</value>
+    <value>构建和部署流水线、健康检查和日志均已配置好，可直接在您自己的服务器上线。</value>
   </data>
     <data name="HomeFeatureFast" xml:space="preserve">
     <value>快速且易于被找到</value>
@@ -1004,7 +1004,7 @@
     <value>个平台，共用一套代码</value>
   </data>
     <data name="HomeNumberYours" xml:space="preserve">
-    <value>归你所有：代码、数据和服务器</value>
+    <value>归您所有：代码、数据和服务器</value>
   </data>
     <!--#endif -->
   <data name="FeatureGroupManagement" xml:space="preserve">
@@ -1059,7 +1059,7 @@
     <value>使用开发者工具</value>
   </data>
   <data name="FeatureDevToolsUseDescription" xml:space="preserve">
-    <value>允许 AI 智能体在以两因素认证登录的会话中，通过 /dev-mcp 读取运行中应用的日志、追踪、数据库和设置，不做任何更改；并在 Blazor Server 上打开应用内置的开发者工具 BevTools。</value>
+    <value>允许 AI 智能体在以双重验证登录的会话中，通过 /dev-mcp 读取运行中应用的日志、追踪、数据库和设置，不做任何更改；并在 Blazor Server 上打开应用内置的开发者工具 BevTools。</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
     <value>管理已连接的应用</value>
@@ -1233,7 +1233,7 @@
     <value>打开{0}</value>
   </data>
   <data name="AuditRowsAreKept" xml:space="preserve">
-    <value>记录无法更改或删除，一年后会被清除。</value>
+    <value>任何人都无法更改或删除记录。旧记录会自动清除。</value>
   </data>
   <data name="AuditSomeoneFailedToSignIn" xml:space="preserve">
     <value>有人尝试登录 {0} 但失败了。</value>
@@ -1308,19 +1308,19 @@
     <value>导出了个人数据</value>
   </data>
   <data name="AuditVerbFeatureGranted" xml:space="preserve">
-    <value>授予功能：</value>
+    <value>授予功能给：</value>
   </data>
   <data name="AuditVerbFeatureRevoked" xml:space="preserve">
-    <value>撤销功能：</value>
+    <value>撤销功能自：</value>
   </data>
   <data name="AuditVerbQuotaChanged" xml:space="preserve">
-    <value>更改配额：</value>
+    <value>更改其配额：</value>
   </data>
   <data name="AuditVerbMemberAdded" xml:space="preserve">
-    <value>添加成员：</value>
+    <value>添加成员到：</value>
   </data>
   <data name="AuditVerbMemberRemoved" xml:space="preserve">
-    <value>移除成员：</value>
+    <value>移除成员自：</value>
   </data>
   <data name="AuditDoneToYouCreated" xml:space="preserve">
     <value>创建了您的账户</value>
@@ -1503,7 +1503,7 @@
     <value>重置密码验证码有效期</value>
   </data>
   <data name="AppSettingTwoFactorTokenLifetime" xml:space="preserve">
-    <value>两步登录验证码有效期</value>
+    <value>双重验证码有效期</value>
   </data>
   <data name="AppSettingOtpTokenLifetime" xml:space="preserve">
     <value>登录验证码有效期</value>
@@ -1696,7 +1696,7 @@
     <value>用心制作的好物，逐一挑选</value>
   </data>
   <data name="StoreHeroMessage" xml:space="preserve">
-    <value>按类别浏览，或搜索你想要的东西。</value>
+    <value>按类别浏览，或搜索您想要的东西。</value>
   </data>
   <data name="StoreShopNow" xml:space="preserve">
     <value>立即选购</value>
@@ -1789,7 +1789,7 @@
     <value>谁可以在应用中做什么</value>
   </data>
     <data name="NavMenuUsersLine" xml:space="preserve">
-    <value>所有拥有账户的人</value>
+    <value>可以在这里登录的人</value>
   </data>
     <data name="NavMenuAppSettingsLine" xml:space="preserve">
     <value>无需发布新版本即可更改的设置和开关</value>
@@ -1820,7 +1820,7 @@
     <value>您的应用已具备</value>
   </data>
     <data name="ComingSoonHasIdentity" xml:space="preserve">
-    <value>完整的身份解决方案，从社交账户登录、通行密钥到双重身份验证</value>
+    <value>完整的身份解决方案，从社交账户登录、通行密钥到双重验证</value>
   </data>
     <data name="ComingSoonHasApps" xml:space="preserve">
     <value>一套代码构建 Web、Android、iOS、Windows 和 macOS 应用</value>
@@ -1904,24 +1904,24 @@
     <value>还剩 {0} 步</value>
   </data>
   <data name="NotAuthorizedWhatYouCanDo" xml:space="preserve">
-    <value>你可以这样做</value>
+    <value>您可以这样做</value>
   </data>
   <data name="NotAuthorizedSignInMessage" xml:space="preserve">
     <value>登录后，此页面会直接在这里打开。</value>
   </data>
   <data name="NotAuthorizedAccessTitle" xml:space="preserve">
-    <value>你无权访问此页面</value>
+    <value>您无权访问此页面</value>
   </data>
   <data name="NotAuthorizedAccessMessage" xml:space="preserve">
-    <value>管理此应用的人可以为你开通。</value>
+    <value>管理此应用的人可以为您开通。</value>
   </data>
   <data name="NotAuthorizedDevicesTitle" xml:space="preserve">
-    <value>你登录的设备过多</value>
+    <value>您登录的设备过多</value>
   </data>
   <data name="NotAuthorizedDevicesMessage" xml:space="preserve">
     <value>此页面只能在有限数量的设备上打开。为这台设备腾出位置，它就会直接在这里打开。</value>
   </data>
   <data name="NotAuthorizedVerifyMessage" xml:space="preserve">
-    <value>此页面包含敏感信息。确认是你本人后，它会直接在这里打开。</value>
+    <value>此页面包含敏感信息。确认是您本人后，它会直接在这里打开。</value>
   </data>
 </root>

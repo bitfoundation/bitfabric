@@ -236,7 +236,7 @@
     <value>Sie verfasst den Alternativtext für jedes Bild …</value>
   </data>
     <data name="AppHomeListening" xml:space="preserve">
-    <value>Wird angehört …</value>
+    <value>Hört zu …</value>
   </data>
     <data name="AppHomeLookingAtOrder" xml:space="preserve">
     <value>Bestellung {0} wird angezeigt …</value>

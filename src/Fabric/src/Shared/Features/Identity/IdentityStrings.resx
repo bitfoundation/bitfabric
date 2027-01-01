@@ -336,7 +336,7 @@ Any device past {0} signs in with fewer features.</value>
     <value>Your email address ({0}) has been confirmed.</value>
   </data>
   <data name="EmailConfirmationSuccessMessage" xml:space="preserve">
-    <value>You can now sign-in with your account.</value>
+    <value>You can now sign in with your account.</value>
   </data>
   <data name="ConfirmPhoneHeaderText" xml:space="preserve">
     <value>Phone Number</value>
@@ -363,7 +363,7 @@ Any device past {0} signs in with fewer features.</value>
     <value>Your phone number ({0}) has been confirmed.</value>
   </data>
   <data name="PhoneConfirmationSuccessMessage" xml:space="preserve">
-    <value>You can now sign-in with your account.</value>
+    <value>You can now sign in with your account.</value>
   </data>
   <data name="AccountTitle" xml:space="preserve">
     <value>Account</value>
@@ -426,7 +426,7 @@ Any device past {0} signs in with fewer features.</value>
     <value>Your password has been reset.</value>
   </data>
   <data name="ResetPasswordSuccessBody" xml:space="preserve">
-    <value>You can now sign-in with your password.</value>
+    <value>You can now sign in with your password.</value>
   </data>
   <data name="ResetPasswordMessageInForgot" xml:space="preserve">
     <value>Already have a reset password token?</value>
@@ -480,7 +480,7 @@ Any device past {0} signs in with fewer features.</value>
     <value>Get started today</value>
   </data>
   <data name="SignUpPanelSubtitle" xml:space="preserve">
-    <value>Create new account with</value>
+    <value>Create a new account</value>
   </data>
   <data name="Submit" xml:space="preserve">
     <value>Submit</value>
@@ -1032,7 +1032,7 @@ Any device past {0} signs in with fewer features.</value>
     <value>Workspace</value>
   </data>
   <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
-    <value>You are not a member of the workspace this application is asking for.</value>
+    <value>You are not a member of the team this application is asking for.</value>
   </data>
   <data name="OAuthScopeChatDescription" xml:space="preserve">
     <value>Use this app's assistant on your behalf - ask it questions and search what it can search. It cannot act on your device.</value>

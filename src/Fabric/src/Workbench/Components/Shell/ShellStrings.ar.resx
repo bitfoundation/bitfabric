@@ -199,7 +199,7 @@
         <value>لا شيء يطابق بحثك.</value>
     </data>
     <data name="ToggleWorkbenchTheme" xml:space="preserve">
-        <value>تبديل منضدة العمل بين الوضع الفاتح والداكن</value>
+        <value>تبديل Workbench بين الوضع الفاتح والداكن</value>
     </data>
     <data name="Backdrop" xml:space="preserve">
         <value>الخلفية</value>
@@ -310,7 +310,7 @@
         <value>حالة المراجعة</value>
     </data>
     <data name="NoAgentListening" xml:space="preserve">
-        <value>لا يوجد وكيل يستمع. اطلب من وكيلك أن يمرّ على تعليقات المراجعة في منضدة العمل، وسيردّ على كل تعليق هنا.</value>
+        <value>لا يوجد وكيل يستمع. اطلب من وكيلك أن يمرّ على تعليقات المراجعة في Workbench، وسيردّ على كل تعليق هنا.</value>
     </data>
     <data name="CommentWaitsForAgent" xml:space="preserve">
         <value>تم الاستلام. بمجرد اتصال وكيل ذكاء اصطناعي، سينجز هذا نيابةً عنك. لتوصيله، اطلب فقط من الذكاء الاصطناعي الذي تستخدمه تشغيل مشروع Workbench.</value>
@@ -490,7 +490,7 @@
         <value>أبقِ العناصر النائبة بين الأقواس المعقوفة كما هي في النص الأصلي، وإلا فلن تتمكن الصفحة من عرض هذا النص.</value>
     </data>
     <data name="MuteReplySound" xml:space="preserve">
-        <value>كتم أصوات منضدة العمل</value>
+        <value>كتم أصوات Workbench</value>
     </data>
     <data name="ComponentPanelNote" xml:space="preserve">
         <value>للتغييرات السريعة/البسيطة فقط. اكتب أي شيء آخر في تبويب المراجعة وسيتولّاه الوكيل.</value>
@@ -571,7 +571,7 @@
         <value>يمكنك الاستكشاف وتبديل العروض والتقاط لقطات الشاشة وكتابة التعليقات. أما أي تغيير آخر فيتطلب وكيل ذكاء اصطناعي يشغّل Workbench.</value>
     </data>
     <data name="WorkbenchLanguage" xml:space="preserve">
-        <value>لغة منضدة العمل</value>
+        <value>لغة Workbench</value>
     </data>
     <data name="ChecksExportAll" xml:space="preserve">
         <value>تصدير الكل</value>
@@ -658,10 +658,10 @@
         <value>لم يبدأ الإملاء الصوتي. حاول مجددًا أو اكتب بدلًا من ذلك.</value>
     </data>
     <data name="WorkbenchSections" xml:space="preserve">
-        <value>أقسام منضدة العمل</value>
+        <value>أقسام Workbench</value>
     </data>
     <data name="ShareTitle" xml:space="preserve">
-        <value>مشاركة منضدة العمل</value>
+        <value>مشاركة Workbench</value>
     </data>
     <data name="ShareSharedWith" xml:space="preserve">
         <value>تمت مشاركتها مع {0}</value>
@@ -676,7 +676,7 @@
         <value>لا يستطيع فتحه إلا {0}.</value>
     </data>
     <data name="ShareNotTaken" xml:space="preserve">
-        <value>لم يتسلّمه أي وكيل بعد. إن لم يفعل وكيلك، فاطلب منه في المحادثة أن يشارك منضدة العمل باستخدام bit share.</value>
+        <value>لم يتسلّمه أي وكيل بعد. إن لم يفعل وكيلك، فاطلب منه في المحادثة أن يشارك Workbench باستخدام bit share.</value>
     </data>
     <data name="ShareNotMade" xml:space="preserve">
         <value>تسلّم وكيلك الطلب لكنه لم يرسل الرابط بعد. اسأله في المحادثة، أو ألغِ الطلب واطلبه من جديد.</value>
@@ -697,7 +697,7 @@
         <value>فتح</value>
     </data>
     <data name="ShareReadyNote" xml:space="preserve">
-        <value>لا يستطيع فتحه إلا {0}، كلٌّ بعد رمز يرسله إليه Cloudflare بالبريد الإلكتروني. ويعمل ما دام هذا الحاسوب ومنضدة العمل و bit share الخاص بالوكيل قيد التشغيل.</value>
+        <value>لا يستطيع فتحه إلا {0}، كلٌّ بعد رمز يرسله إليه Cloudflare بالبريد الإلكتروني. ويعمل ما دام هذا الحاسوب وWorkbench و bit share الخاص بالوكيل قيد التشغيل.</value>
     </data>
     <data name="ShareCanDo" xml:space="preserve">
         <value>بهذا الرابط يمكنهم</value>
@@ -730,7 +730,7 @@
         <value>لم يتمكن الوكيل من إنشاء الرابط</value>
     </data>
     <data name="ShareLead" xml:space="preserve">
-        <value>ينشئ وكيلك رابطًا عامًا إلى منضدة العمل هذه باستخدام bit share. لا تستطيع فتحه إلا عناوين البريد الإلكتروني أدناه: يرسل Cloudflare إلى كل منها رمزًا أولًا.</value>
+        <value>ينشئ وكيلك رابطًا عامًا إلى Workbench هذه باستخدام bit share. لا تستطيع فتحه إلا عناوين البريد الإلكتروني أدناه: يرسل Cloudflare إلى كل منها رمزًا أولًا.</value>
     </data>
     <data name="ShareWho" xml:space="preserve">
         <value>من يمكنه فتحه</value>
@@ -742,7 +742,7 @@
         <value>اكتب عناوين بريد إلكتروني، مثل you@example.com، أو ⁨*@⁩ ونطاقًا.</value>
     </data>
     <data name="ShareNoAgent" xml:space="preserve">
-        <value>لا يوجد وكيل ذكاء اصطناعي متصل بمنضدة العمل. اطلب من وكيلك تشغيلها.</value>
+        <value>لا يوجد وكيل ذكاء اصطناعي متصل بـ Workbench. اطلب من وكيلك تشغيلها.</value>
     </data>
     <data name="ShareMayHaveStopped" xml:space="preserve">
         <value>لا يوجد وكيل ذكاء اصطناعي متصل، لذا قد يكون هذا الرابط قد توقف. افتحه للتأكد قبل أن ترسله.</value>
@@ -754,7 +754,7 @@
         <value>إنشاء الرابط</value>
     </data>
     <data name="ShareReady" xml:space="preserve">
-        <value>رابط منضدة العمل جاهز</value>
+        <value>رابط Workbench جاهز</value>
     </data>
     <data name="SectionShowAll" xml:space="preserve">
         <value>عرض الكل ({0})</value>

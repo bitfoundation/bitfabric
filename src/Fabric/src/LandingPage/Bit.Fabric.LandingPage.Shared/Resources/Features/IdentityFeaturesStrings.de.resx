@@ -326,10 +326,10 @@
     <value>Code senden</value>
   </data>
     <data name="AppHomeServed" xml:space="preserve">
-    <value>Ausgeliefert</value>
+    <value>Durchgelassen</value>
   </data>
     <data name="AppHomeShipTheSpringMenu" xml:space="preserve">
-    <value>Frühlingsmenü versenden</value>
+    <value>Frühlingsmenü veröffentlichen</value>
   </data>
     <data name="AppHomeSignInWithFaceID" xml:space="preserve">
     <value>Mit Face ID anmelden</value>
@@ -347,7 +347,7 @@
     <value>Vor 2 Stunden angemeldet</value>
   </data>
     <data name="AppHomeSignedInOn" xml:space="preserve">
-    <value>Angemeldet bei</value>
+    <value>Angemeldete Geräte</value>
   </data>
     <data name="AppHomeSignedInWithTwoDifferentProofs" xml:space="preserve">
     <value>Angemeldet, mit zwei unterschiedlichen Nachweisen.</value>

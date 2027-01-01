@@ -408,7 +408,7 @@
     <value>अलग उपयोगकर्ता के रूप में साइन इन करें</value>
   </data>
   <data name="YouAreSignedInAs" xml:space="preserve">
-    <value>आप साइन इन हैं</value>
+    <value>साइन इन खाता:</value>
   </data>
   <data name="Copy" xml:space="preserve">
     <value>कॉपी करें</value>
@@ -498,7 +498,7 @@
     <value>उपयोगकर्ता</value>
   </data>
   <data name="Features" xml:space="preserve">
-    <value>विशेषताएं</value>
+    <value>सुविधाएँ</value>
   </data>
   <data name="MaxPrevilegedSessions" xml:space="preserve">
     <value>अधिकतम विशेषाधिकार सत्र</value>
@@ -831,7 +831,7 @@
     <value>यह प्रोजेक्ट हटाएँ</value>
   </data>
   <data name="MonitoringRemoveThisProjectHelp" xml:space="preserve">
-    <value>जाँचें रोक देता है और प्रोजेक्ट का इतिहास हटा देता है। आपके ऐप को पता नहीं चलता: उसमें bit Fabric का कुछ भी नहीं है। स्वीकृति भी वापस लेने के लिए, अपने ऐप में bit Fabric का सेशन साइन आउट करें।</value>
+    <value>जाँचें रोक देता है और प्रोजेक्ट का इतिहास हटा देता है। आपके ऐप को पता नहीं चलता: उसमें bit Fabric का कुछ भी नहीं है। स्वीकृति भी वापस लेने के लिए, अपने ऐप में bit Fabric का सत्र साइन आउट करें।</value>
   </data>
   <data name="MonitoringLocations" xml:space="preserve">
     <value>स्थान</value>
@@ -1131,7 +1131,7 @@
     <value>उपयोगकर्ता समूह प्रबंधित करें</value>
   </data>
   <data name="FeatureRolesManageDescription" xml:space="preserve">
-    <value>उपयोगकर्ता समूह बनाएं, उनका नाम बदलें और उन्हें हटाएं, उनके सदस्य जोड़ें और हटाएं, और समूहों व उपयोगकर्ताओं को विशेषताएं और कोटा दें।</value>
+    <value>उपयोगकर्ता समूह बनाएं, उनका नाम बदलें और उन्हें हटाएं, उनके सदस्य जोड़ें और हटाएं, और समूहों व उपयोगकर्ताओं को सुविधाएँ और कोटा दें।</value>
   </data>
   <data name="FeatureUsersManage" xml:space="preserve">
     <value>उपयोगकर्ता प्रबंधित करें</value>
@@ -1191,7 +1191,7 @@
     <value>डेवलपर टूल्स का उपयोग करें</value>
   </data>
   <data name="FeatureDevToolsUseDescription" xml:space="preserve">
-    <value>किसी AI एजेंट को /dev-mcp के ज़रिए चल रहे ऐप के लॉग, ट्रेस, डेटाबेस और सेटिंग्स पढ़ने दें, बिना कुछ बदले, दो-कारक प्रमाणीकरण से साइन इन किए गए सेशन से, और Blazor Server पर ऐप के अंदर के डेवलपर टूल्स, BevTools, खोलें।</value>
+    <value>किसी AI एजेंट को /dev-mcp के ज़रिए चल रहे ऐप के लॉग, ट्रेस, डेटाबेस और सेटिंग्स पढ़ने दें, बिना कुछ बदले, दो-कारक प्रमाणीकरण से साइन इन किए गए सत्र से, और Blazor Server पर ऐप के अंदर के डेवलपर टूल्स, BevTools, खोलें।</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
     <value>कनेक्ट किए गए एप्लिकेशन प्रबंधित करें</value>
@@ -1284,7 +1284,7 @@
     <value>पासवर्ड रीसेट कोड की वैधता</value>
   </data>
   <data name="AppSettingTwoFactorTokenLifetime" xml:space="preserve">
-    <value>दो-चरणीय साइन-इन कोड की वैधता</value>
+    <value>दो-कारक साइन-इन कोड की वैधता</value>
   </data>
   <data name="AppSettingOtpTokenLifetime" xml:space="preserve">
     <value>साइन-इन कोड की वैधता</value>
@@ -1407,7 +1407,7 @@
     <value>सभी, विज़िटर भी</value>
   </data>
   <data name="FeatureTurnedOff" xml:space="preserve">
-    <value>यह फ़ीचर बंद है।</value>
+    <value>यह सुविधा बंद है।</value>
   </data>
   <data name="AuditFilterSecurity" xml:space="preserve">
     <value>साइन-इन और सुरक्षा</value>
@@ -1464,7 +1464,7 @@
     <value>किसी ने {0} में साइन इन करने की कोशिश की और विफल रहा।</value>
   </data>
   <data name="AuditBecame" xml:space="preserve">
-    <value>बन गया</value>
+    <value>से</value>
   </data>
   <data name="AuditActionReset" xml:space="preserve">
     <value>रीसेट किया</value>
@@ -1488,10 +1488,10 @@
     <value>पासवर्ड बदला</value>
   </data>
   <data name="AuditActionTwoFactorEnabled" xml:space="preserve">
-    <value>टू-फ़ैक्टर चालू किया</value>
+    <value>दो-कारक प्रमाणीकरण चालू किया</value>
   </data>
   <data name="AuditActionTwoFactorDisabled" xml:space="preserve">
-    <value>टू-फ़ैक्टर बंद किया</value>
+    <value>दो-कारक प्रमाणीकरण बंद किया</value>
   </data>
   <data name="AuditActionSessionRevoked" xml:space="preserve">
     <value>एक सत्र समाप्त किया</value>
@@ -1515,19 +1515,19 @@
     <value>व्यक्तिगत डेटा निर्यात किया</value>
   </data>
   <data name="AuditVerbFeatureGranted" xml:space="preserve">
-    <value>सुविधा दी:</value>
+    <value>इसे सुविधा दी:</value>
   </data>
   <data name="AuditVerbFeatureRevoked" xml:space="preserve">
-    <value>सुविधा हटाई:</value>
+    <value>इससे सुविधा हटाई:</value>
   </data>
   <data name="AuditVerbQuotaChanged" xml:space="preserve">
-    <value>कोटा बदला:</value>
+    <value>इसका कोटा बदला:</value>
   </data>
   <data name="AuditVerbMemberAdded" xml:space="preserve">
-    <value>सदस्य जोड़ा:</value>
+    <value>इसमें सदस्य जोड़ा:</value>
   </data>
   <data name="AuditVerbMemberRemoved" xml:space="preserve">
-    <value>सदस्य हटाया:</value>
+    <value>इससे सदस्य हटाया:</value>
   </data>
   <data name="AuditDoneToYouCreated" xml:space="preserve">
     <value>ने आपका खाता बनाया</value>
@@ -1641,7 +1641,7 @@
     <value>गलत कोड</value>
   </data>
   <data name="AuditReasonWrongTwoFactorCode" xml:space="preserve">
-    <value>गलत टू-फ़ैक्टर कोड</value>
+    <value>गलत दो-कारक कोड</value>
   </data>
   <data name="AuditValueUnlimited" xml:space="preserve">
     <value>असीमित</value>

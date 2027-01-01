@@ -164,7 +164,7 @@
     <value>Escena {0}</value>
   </data>
     <data name="AppHomeALandingPageThatScores100" xml:space="preserve">
-    <value>Una página de inicio con una puntuación de 100</value>
+    <value>Una página de destino con una puntuación de 100</value>
   </data>
     <data name="AppHomeAgenticBrowsing" xml:space="preserve">
     <value>Navegación agéntica</value>
@@ -176,7 +176,7 @@
     <value>Creado sobre bit platform</value>
   </data>
     <data name="AppHomeEveryProjectGetsItsOwnLandingPageIn" xml:space="preserve">
-    <value>Cada proyecto tiene su propia página de inicio, en todos los idiomas que habla, con su propio chat de IA. En un teléfono, obtiene una puntuación de:</value>
+    <value>Cada proyecto tiene su propia página de destino, en todos los idiomas que habla, con su propio chat de IA. En un teléfono, obtiene una puntuación de:</value>
   </data>
     <data name="AppHomeMeasuredWithPageSpeedOnAPhone" xml:space="preserve">
     <value>Medido con PageSpeed en un teléfono.</value>
@@ -197,7 +197,7 @@
     <value>Compruébalo tú mismo</value>
   </data>
     <data name="AppHomeSeeTheLandingPages" xml:space="preserve">
-    <value>Ver las páginas de inicio</value>
+    <value>Ver las páginas de destino</value>
   </data>
     <data name="AppHomeStartWithEverythingOwnAllOfIt" xml:space="preserve">
     <value>Empieza con todo y hazlo completamente tuyo.</value>

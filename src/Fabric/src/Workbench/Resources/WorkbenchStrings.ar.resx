@@ -118,7 +118,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
     <data name="WorkbenchTitle" xml:space="preserve">
-        <value>منضدة العمل</value>
+        <value>Workbench</value>
     </data>
     <data name="DemoUserYas" xml:space="preserve">
         <value>ياس</value>
@@ -358,7 +358,7 @@
         <value>لا توجد تعليقات.</value>
     </data>
     <data name="ReviewSheetMade" xml:space="preserve">
-        <value>أُنشئ في منضدة العمل، {0}</value>
+        <value>أُنشئ في Workbench، {0}</value>
     </data>
     <data name="ThemePageTitle" xml:space="preserve">
         <value>المظهر والمكونات</value>
@@ -655,7 +655,7 @@
         <value>لا توجد مهام بعد. حين يعمل وكيل على شيء طويل، مثل نشر أو ميزة جديدة، تظهر هنا خطواته وأسئلته لك.</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>لا تظهر مهام الوكلاء إلا على الحاسوب الذي تعمل عليه منضدة العمل هذه، وللمراجعين المدعوين إليها.</value>
+        <value>لا تظهر مهام الوكلاء إلا على الحاسوب الذي تعمل عليه Workbench هذه، وللمراجعين المدعوين إليها.</value>
     </data>
     <data name="Boards" xml:space="preserve">
         <value>اللوحات</value>

@@ -125,7 +125,7 @@
     <value>Ändern Sie, wie die App arbeitet, ohne neues Deployment</value>
   </data>
   <data name="AppSettingsQuotasHint" xml:space="preserve">
-    <value>Eine Benutzergruppe oder ein Benutzer kann auf dem eigenen Tab „Quote“ auch eigene Limits bekommen:</value>
+    <value>Eine Benutzergruppe oder ein Benutzer kann auf dem eigenen Tab „Kontingent“ auch eigene Limits bekommen:</value>
   </data>
   <data name="AppSettingsTechnicalHint" xml:space="preserve">
     <value>Technische Einstellungen wie Verbindungszeichenfolgen, Schlüssel und die E-Mail- und SMS-Dienste stehen nicht hier. Ein KI-Agent oder ein Entwickler ändert sie in den Secrets und Variablen des GitHub-Repositorys und stellt die App dann ohne Ausfallzeit neu bereit.</value>

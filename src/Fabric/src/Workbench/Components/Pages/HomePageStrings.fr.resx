@@ -124,7 +124,7 @@
         <value>Commencer ici</value>
     </data>
     <data name="HomeWhyButton" xml:space="preserve">
-        <value>Pourquoi un établi ?</value>
+        <value>Pourquoi un Workbench ?</value>
     </data>
     <data name="HomeFactNoServer" xml:space="preserve">
         <value>Aucune API, base de données ni connexion nécessaire</value>
@@ -169,25 +169,25 @@
         <value>Reconstruisez le design validé dans votre application, de la même manière que le reste de l’application, et reliez-le à de vraies données. Votre agent IA suit les mêmes étapes.</value>
     </data>
     <data name="HomePagesTitle" xml:space="preserve">
-        <value>Pages de cet établi</value>
+        <value>Pages de ce Workbench</value>
     </data>
     <data name="HomePagesSubtitle" xml:space="preserve">
         <value>Partez de celles-ci, puis ajoutez vos propres pages à côté.</value>
     </data>
     <data name="HomeFooter" xml:space="preserve">
-        <value>L’établi fait partie de chaque projet créé à partir du modèle de projet bit. Il ne s’exécute que sur votre machine, sauf si vous choisissez de le publier.</value>
+        <value>Le Workbench fait partie de chaque projet créé à partir du modèle de projet bit. Il ne s’exécute que sur votre machine, sauf si vous choisissez de le publier.</value>
     </data>
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>Votre prochaine page commence ici</value>
     </data>
     <data name="HomeCtaText" xml:space="preserve">
-        <value>Demandez à votre agent IA de la concevoir sur l’établi. Il construit la page sur des données d’exemple, vérifie chaque état dans un vrai navigateur et vous montre des captures avant qu’une seule ligne de code backend ne soit écrite.</value>
+        <value>Demandez à votre agent IA de la concevoir sur le Workbench. Il construit la page sur des données d’exemple, vérifie chaque état dans un vrai navigateur et vous montre des captures avant qu’une seule ligne de code backend ne soit écrite.</value>
     </data>
     <data name="HomeCtaOpen" xml:space="preserve">
-        <value>Ouvrir l’établi</value>
+        <value>Ouvrir le Workbench</value>
     </data>
     <data name="HomeCtaPrompt" xml:space="preserve">
-        <value>Conçois une page d’historique des commandes sur l’établi, avec les états de chargement, vide et d’erreur, et montre-moi des captures sur téléphone et sur ordinateur.</value>
+        <value>Conçois une page d’historique des commandes sur le Workbench, avec les états de chargement, vide et d’erreur, et montre-moi des captures sur téléphone et sur ordinateur.</value>
     </data>
     <data name="HomeCtaCopy" xml:space="preserve">
         <value>Copier</value>
@@ -244,7 +244,7 @@
         <value>Ouvrir l’avancement</value>
     </data>
     <data name="HomeAgentPageTitle" xml:space="preserve">
-        <value>Établi · Là où votre agent IA travaille sur l’application, et où vous le guidez</value>
+        <value>Workbench · Là où votre agent IA travaille sur l’application, et où vous le guidez</value>
     </data>
     <data name="HomeAgentHeadline" xml:space="preserve">
         <value>Là où votre agent IA travaille sur l’application, et où vous le guidez.</value>
@@ -253,7 +253,7 @@
         <value>Votre agent IA construit ici chaque page sur des données d’exemple, dans chaque scénario et chaque état, et la revérifie après chaque modification ultérieure. Il vous explique les choses sous forme de tableaux interactifs, et vous montrez ce qui doit changer, même à la voix, suivez ses longues tâches, décidez et répondez. Le tout dans votre projet, avec les composants et le thème de votre application.</value>
     </data>
     <data name="HomeForWhoTitle" xml:space="preserve">
-        <value>À qui s’adresse l’établi</value>
+        <value>À qui s’adresse le Workbench</value>
     </data>
     <data name="HomeForWhoSubtitle" xml:space="preserve">
         <value>Avant tout à votre agent IA. Vous y passez pour montrer, décider, répondre et voir ce qu’il vous explique.</value>
@@ -334,7 +334,7 @@
         <value>Claude Code, Codex, Copilot, Gemini, Junie ou Cursor. Pas besoin de Claude Design ni de Figma.</value>
     </data>
     <data name="HomeCardCustomizeTitle" xml:space="preserve">
-        <value>Modifiez l’établi lui-même</value>
+        <value>Modifiez le Workbench lui-même</value>
     </data>
     <data name="HomeCardCustomizeText" xml:space="preserve">
         <value>Demandez à votre agent d’ajouter les outils, appareils et états dont votre équipe a besoin.</value>

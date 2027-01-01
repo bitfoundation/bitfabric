@@ -120,16 +120,16 @@
   </resheader>
   <!-- Exceptions -->
   <data name="BadRequestException" xml:space="preserve">
-    <value>Ungültige Anfrage</value>
+    <value>Etwas an dieser Anfrage stimmt nicht. Prüfen Sie sie und versuchen Sie es erneut.</value>
   </data>
   <data name="ConflictException" xml:space="preserve">
-    <value>Anfrage konnte aufgrund eines Konflikts in der Anfrage nicht verarbeitet werden</value>
+    <value>Das steht im Konflikt mit etwas, das bereits vorhanden ist. Laden Sie die Seite neu und versuchen Sie es erneut.</value>
   </data>
   <data name="NotAuthorizedPageTitle" xml:space="preserve">
     <value>Nicht autorisiert</value>
   </data>
   <data name="ForbiddenException" xml:space="preserve">
-    <value>Zugriff auf die angeforderte Ressource ist verboten</value>
+    <value>Sie haben darauf keinen Zugriff.</value>
   </data>
   <data name="ResourceValidationException" xml:space="preserve">
     <value>Anfragedaten sind nicht gültig</value>
@@ -138,7 +138,7 @@
     <value>Ein Fehler ist aufgetreten, während mit dem Server kommuniziert wurde</value>
   </data>
   <data name="UnauthorizedException" xml:space="preserve">
-    <value>Ihre Anfrage enthält keine gültigen Authentifizierungsdaten</value>
+    <value>Bitte melden Sie sich an und versuchen Sie es erneut.</value>
   </data>
   <data name="UnknownException" xml:space="preserve">
     <value>Unbekannter Fehler ist aufgetreten</value>
@@ -150,7 +150,7 @@
     <value>Dies wurde an anderer Stelle geändert, nachdem Sie es geöffnet haben. Ihre Änderung wurde deshalb nicht gespeichert.</value>
   </data>
   <data name="ResourceNotFoundException" xml:space="preserve">
-    <value>Ressource nicht gefunden</value>
+    <value>Das wurde nicht gefunden. Vielleicht wurde es gelöscht.</value>
   </data>
   <data name="TooManyRequestsException" xml:space="preserve">
     <value>Zu viele Anfragen. Bitte warten Sie eine Minute und versuchen Sie es erneut.</value>
@@ -217,7 +217,7 @@
     <value>Nutzungsbedingungen</value>
   </data>
   <data name="Terms" xml:space="preserve">
-    <value>Nutzungsbedingungen</value>
+    <value>Bedingungen</value>
   </data>
   <data name="Email" xml:space="preserve">
     <value>E-Mail</value>
@@ -464,7 +464,7 @@
   </data>
   <!--#if (sample == true || offlineDb == true) -->
   <data name="Todo" xml:space="preserve">
-    <value>Todo</value>
+    <value>Aufgaben</value>
   </data>
   <!--#endif -->
   <!--#if (module == "Admin" || module == "Sales") -->
@@ -1017,7 +1017,7 @@
     <value>Admin-Panel</value>
   </data>
   <data name="FeatureGroupTodo" xml:space="preserve">
-    <value>Todo-Liste</value>
+    <value>Aufgabenliste</value>
   </data>
   <data name="FeatureSystemPromptsWrite" xml:space="preserve">
     <value>Anweisungen des KI-Chatbots bearbeiten</value>
@@ -1029,7 +1029,7 @@
     <value>Benutzergruppen verwalten</value>
   </data>
   <data name="FeatureRolesManageDescription" xml:space="preserve">
-    <value>Benutzergruppen erstellen, umbenennen und löschen, ihre Mitglieder hinzufügen und entfernen und Gruppen und Benutzern Funktionen und Quoten geben.</value>
+    <value>Benutzergruppen erstellen, umbenennen und löschen, ihre Mitglieder hinzufügen und entfernen und Gruppen und Benutzern Funktionen und Kontingente geben.</value>
   </data>
   <data name="FeatureUsersManage" xml:space="preserve">
     <value>Benutzer verwalten</value>
@@ -1098,10 +1098,10 @@
     <value>Die Produkte und Kategorien ansehen, ohne sie zu ändern.</value>
   </data>
   <data name="FeatureTodoManageSelf" xml:space="preserve">
-    <value>Eine Todo-Liste führen</value>
+    <value>Eine Aufgabenliste führen</value>
   </data>
   <data name="FeatureTodoManageSelfDescription" xml:space="preserve">
-    <value>Eigene Todos hinzufügen, bearbeiten und löschen.</value>
+    <value>Eigene Aufgaben hinzufügen, bearbeiten und löschen.</value>
   </data>
   <data name="MaxPrivilegedSessionsDescription" xml:space="preserve">
     <value>Wie viele Geräte eines Benutzers gleichzeitig die Seiten öffnen können, die eine privilegierte Sitzung erfordern, etwa diese Admin-Seiten.</value>
@@ -1233,7 +1233,7 @@
     <value>{0} öffnen</value>
   </data>
   <data name="AuditRowsAreKept" xml:space="preserve">
-    <value>Zeilen können weder geändert noch gelöscht werden. Sie werden nach einem Jahr entfernt.</value>
+    <value>Niemand kann eine Zeile ändern oder löschen. Alte Zeilen werden automatisch entfernt.</value>
   </data>
   <data name="AuditSomeoneFailedToSignIn" xml:space="preserve">
     <value>Jemand hat erfolglos versucht, sich bei {0} anzumelden.</value>
@@ -1524,7 +1524,7 @@
     <value>Geräte mit Admin-Zugang</value>
   </data>
   <data name="AppSettingMaxPrivilegedSessionsCountDescription" xml:space="preserve">
-    <value>Wie viele Geräte eines Benutzers gleichzeitig die Seiten öffnen können, die eine privilegierte Sitzung brauchen, etwa diese Admin-Seiten. Die Quote einer Benutzergruppe oder eines Benutzers hat Vorrang.</value>
+    <value>Wie viele Geräte eines Benutzers gleichzeitig die Seiten öffnen können, die eine privilegierte Sitzung brauchen, etwa diese Admin-Seiten. Das Kontingent einer Benutzergruppe oder eines Benutzers hat Vorrang.</value>
   </data>
   <data name="AppSettingPrerenderEnabled" xml:space="preserve">
     <value>Seiten vorrendern</value>
@@ -1563,7 +1563,7 @@
     <value>Längster Sprachanruf (Minuten)</value>
   </data>
   <data name="AppSettingMaxVoiceCallMinutesDescription" xml:space="preserve">
-    <value>Keine Benutzergruppe und kein Benutzer bekommt längere KI-Sprachanrufe als diese, egal was ihre Quote sagt.</value>
+    <value>Keine Benutzergruppe und kein Benutzer bekommt längere KI-Sprachanrufe als diese, egal was ihr Kontingent sagt.</value>
   </data>
   <data name="AppSettingRealtimeMaxCallDuration" xml:space="preserve">
     <value>Dauer eines Sprachanrufs</value>
@@ -1789,7 +1789,7 @@
     <value>Wer in der App was darf</value>
   </data>
     <data name="NavMenuUsersLine" xml:space="preserve">
-    <value>Alle mit einem Konto</value>
+    <value>Alle, die sich hier anmelden können</value>
   </data>
     <data name="NavMenuAppSettingsLine" xml:space="preserve">
     <value>Einstellungen und Schalter, ohne neues Release geändert</value>

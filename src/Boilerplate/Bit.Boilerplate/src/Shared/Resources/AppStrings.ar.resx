@@ -120,16 +120,16 @@
   </resheader>
   <!-- Exceptions -->
   <data name="BadRequestException" xml:space="preserve">
-    <value>طلب غير صالح</value>
+    <value>هناك خطأ ما في هذا الطلب. تحقق منه وحاول مرة أخرى.</value>
   </data>
   <data name="ConflictException" xml:space="preserve">
-    <value>تعذر معالجة الطلب بسبب تضارب في الطلب</value>
+    <value>يتعارض هذا مع شيء موجود بالفعل. أعد تحميل الصفحة وحاول مرة أخرى.</value>
   </data>
   <data name="NotAuthorizedPageTitle" xml:space="preserve">
     <value>غير مصرح له</value>
   </data>
   <data name="ForbiddenException" xml:space="preserve">
-    <value>الوصول إلى المورد المطلوب محظور</value>
+    <value>ليس لديك حق الوصول إلى هذا.</value>
   </data>
   <data name="ResourceValidationException" xml:space="preserve">
     <value>بيانات الطلب غير صالحة</value>
@@ -138,7 +138,7 @@
     <value>حدث خطأ أثناء الاتصال بالخادم</value>
   </data>
   <data name="UnauthorizedException" xml:space="preserve">
-    <value>يفتقر طلبك إلى بيانات اعتماد مصادقة صالحة</value>
+    <value>يُرجى تسجيل الدخول والمحاولة مرة أخرى.</value>
   </data>
   <data name="UnknownException" xml:space="preserve">
     <value>حدث خطأ غير معروف</value>
@@ -150,7 +150,7 @@
     <value>تغيّر هذا في مكان آخر بعد أن فتحته، لذلك لم يُحفظ تغييرك.</value>
   </data>
   <data name="ResourceNotFoundException" xml:space="preserve">
-    <value>المورد غير موجود</value>
+    <value>لم نعثر على هذا. ربما حُذف.</value>
   </data>
   <data name="TooManyRequestsException" xml:space="preserve">
     <value>طلبات كثيرة جدًا. يرجى الانتظار دقيقة ثم المحاولة مرة أخرى.</value>
@@ -464,7 +464,7 @@
   </data>
   <!--#if (sample == true || offlineDb == true) -->
   <data name="Todo" xml:space="preserve">
-    <value>مهمة</value>
+    <value>المهام</value>
   </data>
   <!--#endif -->
   <!--#if (module == "Admin" || module == "Sales") -->
@@ -910,10 +910,10 @@
     <value>الآن</value>
   </data>
     <data name="StatusNoticeMinutesAgo" xml:space="preserve">
-    <value>منذ {0} دقيقة</value>
+    <value>منذ {0} د</value>
   </data>
     <data name="StatusNoticeHoursAgo" xml:space="preserve">
-    <value>منذ {0} ساعة</value>
+    <value>منذ {0} س</value>
   </data>
     <data name="StatusNoticeMaintenanceUntil" xml:space="preserve">
     <value>جارية حتى {0}</value>
@@ -1059,7 +1059,7 @@
     <value>استخدام أدوات المطوّر</value>
   </data>
   <data name="FeatureDevToolsUseDescription" xml:space="preserve">
-    <value>السماح لوكيل الذكاء الاصطناعي بقراءة سجلات التطبيق قيد التشغيل وتتبّعاته وقاعدة بياناته وإعداداته عبر /dev-mcp، دون تغيير أي شيء، من جلسة تم تسجيل الدخول إليها بمصادقة عاملين، وفتح أدوات المطوّر المدمجة في التطبيق، BevTools، على Blazor Server.</value>
+    <value>السماح لوكيل الذكاء الاصطناعي بقراءة سجلات التطبيق قيد التشغيل وتتبّعاته وقاعدة بياناته وإعداداته عبر /dev-mcp، دون تغيير أي شيء، من جلسة تم تسجيل الدخول إليها بالمصادقة الثنائية، وفتح أدوات المطوّر المدمجة في التطبيق، BevTools، على Blazor Server.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
     <value>إدارة التطبيقات المتصلة</value>
@@ -1233,7 +1233,7 @@
     <value>فتح {0}</value>
   </data>
   <data name="AuditRowsAreKept" xml:space="preserve">
-    <value>لا يمكن تغيير الصفوف أو حذفها. تُزال بعد عام.</value>
+    <value>لا يستطيع أحد تغيير صف أو حذفه. تُزال الصفوف القديمة تلقائيًا.</value>
   </data>
   <data name="AuditSomeoneFailedToSignIn" xml:space="preserve">
     <value>حاول شخص ما تسجيل الدخول إلى {0} وفشل.</value>
@@ -1272,22 +1272,22 @@
     <value>حُذف</value>
   </data>
   <data name="AuditActionSignedIn" xml:space="preserve">
-    <value>سجّل الدخول</value>
+    <value>تسجيل دخول</value>
   </data>
   <data name="AuditActionSignInFailed" xml:space="preserve">
     <value>فشل تسجيل الدخول</value>
   </data>
   <data name="AuditActionPasswordChanged" xml:space="preserve">
-    <value>غيّر كلمة المرور</value>
+    <value>تغيير كلمة المرور</value>
   </data>
   <data name="AuditActionTwoFactorEnabled" xml:space="preserve">
-    <value>فعّل المصادقة الثنائية</value>
+    <value>تفعيل المصادقة الثنائية</value>
   </data>
   <data name="AuditActionTwoFactorDisabled" xml:space="preserve">
-    <value>أوقف المصادقة الثنائية</value>
+    <value>إيقاف المصادقة الثنائية</value>
   </data>
   <data name="AuditActionSessionRevoked" xml:space="preserve">
-    <value>أنهى جلسة</value>
+    <value>إنهاء جلسة</value>
   </data>
   <data name="AuditActionFeatureGranted" xml:space="preserve">
     <value>منح ميزة</value>
@@ -1305,7 +1305,7 @@
     <value>أزال عضوًا</value>
   </data>
   <data name="AuditActionPersonalDataExported" xml:space="preserve">
-    <value>صدّر البيانات الشخصية</value>
+    <value>تصدير البيانات الشخصية</value>
   </data>
   <data name="AuditVerbFeatureGranted" xml:space="preserve">
     <value>منح ميزة إلى</value>
@@ -1503,7 +1503,7 @@
     <value>مدة صلاحية رمز إعادة تعيين كلمة المرور</value>
   </data>
   <data name="AppSettingTwoFactorTokenLifetime" xml:space="preserve">
-    <value>مدة صلاحية رمز تسجيل الدخول بخطوتين</value>
+    <value>مدة صلاحية رمز المصادقة الثنائية</value>
   </data>
   <data name="AppSettingOtpTokenLifetime" xml:space="preserve">
     <value>مدة صلاحية رمز تسجيل الدخول</value>
@@ -1641,7 +1641,7 @@
     <value>عدد المشاريع التي يمكن أن يملكها كل مستخدم في وقت واحد.</value>
   </data>
   <data name="ExampleQuotaStorage" xml:space="preserve">
-    <value>مساحة التحميل بالميغابايت</value>
+    <value>مساحة الملفات المرفوعة بالميغابايت</value>
   </data>
   <data name="ExampleQuotaStorageDescription" xml:space="preserve">
     <value>مساحة للملفات التي يرفعها كل مستخدم.</value>
@@ -1674,7 +1674,7 @@
     <value>المدة التي يستخدم فيها العميل الجديد الخطة المدفوعة مجانًا.</value>
   </data>
   <data name="ExampleSwitchNewDashboard" xml:space="preserve">
-    <value>لوحة المعلومات الجديدة (تجريبية)</value>
+    <value>لوحة التحكم الجديدة (تجريبية)</value>
   </data>
   <data name="ExampleSwitchNewDashboardDescription" xml:space="preserve">
     <value>جرّب صفحة جديدة مع المستخدمين المسجّلين قبل أن يحصل عليها الجميع.</value>
@@ -1789,7 +1789,7 @@
     <value>من يحق له فعل ماذا في التطبيق</value>
   </data>
     <data name="NavMenuUsersLine" xml:space="preserve">
-    <value>كل من لديه حساب</value>
+    <value>الأشخاص الذين يمكنهم تسجيل الدخول هنا</value>
   </data>
     <data name="NavMenuAppSettingsLine" xml:space="preserve">
     <value>إعدادات ومفاتيح تتغير دون إصدار جديد</value>

@@ -208,7 +208,7 @@
         <value>Het werk in 6 taken plannen</value>
     </data>
     <data name="SampleFeatureStepDesign" xml:space="preserve">
-        <value>Het ontwerp goedkeuren in de werkbank</value>
+        <value>Het ontwerp goedkeuren in de Workbench</value>
     </data>
     <data name="SampleFeatureStepLedger" xml:space="preserve">
         <value>Het puntenregister en de API bouwen</value>

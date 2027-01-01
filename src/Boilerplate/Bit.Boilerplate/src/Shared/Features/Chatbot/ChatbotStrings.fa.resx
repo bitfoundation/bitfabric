@@ -380,7 +380,7 @@
     <value>ناموفق</value>
   </data>
   <data name="AiChatSkipped" xml:space="preserve">
-    <value>رد شد</value>
+    <value>انجام نشد</value>
   </data>
   <data name="AiChatNotStarted" xml:space="preserve">
     <value>شروع نشده</value>

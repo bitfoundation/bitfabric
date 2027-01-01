@@ -604,7 +604,7 @@
         <value>På skrivebordet og i lommen</value>
     </data>
     <data name="AppsLede" xml:space="preserve">
-        <value>Én konto og den samme pipeline i browseren, på Windows og Mac og på iPhone, iPad og Android.</value>
+        <value>Én konto og den samme pipeline i browseren, på Windows, Mac og Linux og på iPhone, iPad og Android.</value>
     </data>
     <data name="AppsWebDetail" xml:space="preserve">
         <value>Enhver opdateret browser. Intet at installere.</value>
@@ -1426,7 +1426,7 @@
         <value>B2B-software</value>
     </data>
     <data name="CardSummary" xml:space="preserve">
-        <value>Et CRM til små salgsteams, live på web, Windows, Mac, iPhone og Android: en pipeline, du kan flytte rundt i, abonnementer i tre valutaer og en ærlig sammenligning med regneark.</value>
+        <value>Et CRM til små salgsteams, live på web, Windows, Mac, Linux, iPhone og Android: en pipeline, du kan flytte rundt i, abonnementer i tre valutaer og en ærlig sammenligning med regneark.</value>
     </data>
     <data name="CardTag1" xml:space="preserve">
         <value>Pipeline øverst på siden</value>

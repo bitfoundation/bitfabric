@@ -164,7 +164,7 @@
     <value>Scène {0}</value>
   </data>
     <data name="AppHomeALandingPageThatScores100" xml:space="preserve">
-    <value>Une page d'accueil qui obtient 100</value>
+    <value>Une landing page qui obtient 100</value>
   </data>
     <data name="AppHomeAgenticBrowsing" xml:space="preserve">
     <value>Navigation agentique</value>
@@ -176,7 +176,7 @@
     <value>Construit sur bit platform</value>
   </data>
     <data name="AppHomeEveryProjectGetsItsOwnLandingPageIn" xml:space="preserve">
-    <value>Chaque projet reçoit sa propre page d'accueil, dans toutes les langues qu'il prend en charge, avec son propre chat IA. Sur un téléphone, elle obtient :</value>
+    <value>Chaque projet reçoit sa propre landing page, dans toutes les langues qu'il prend en charge, avec son propre chat IA. Sur un téléphone, elle obtient :</value>
   </data>
     <data name="AppHomeMeasuredWithPageSpeedOnAPhone" xml:space="preserve">
     <value>Mesuré avec PageSpeed sur un téléphone.</value>
@@ -197,7 +197,7 @@
     <value>Voyez par vous-même</value>
   </data>
     <data name="AppHomeSeeTheLandingPages" xml:space="preserve">
-    <value>Voir les pages d'accueil</value>
+    <value>Voir les landing pages</value>
   </data>
     <data name="AppHomeStartWithEverythingOwnAllOfIt" xml:space="preserve">
     <value>Commencez avec tout, possédez tout.</value>
@@ -290,7 +290,7 @@
     <value>Prêt</value>
   </data>
     <data name="AppHomeShipped" xml:space="preserve">
-    <value>Déployé</value>
+    <value>Expédié</value>
   </data>
     <data name="AppHomeShopNow" xml:space="preserve">
     <value>Acheter maintenant</value>

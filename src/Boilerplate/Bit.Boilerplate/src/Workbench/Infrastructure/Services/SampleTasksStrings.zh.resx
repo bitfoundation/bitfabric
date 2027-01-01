@@ -208,7 +208,7 @@
         <value>把工作拆分为 6 个任务</value>
     </data>
     <data name="SampleFeatureStepDesign" xml:space="preserve">
-        <value>在工作台中批准设计</value>
+        <value>在 Workbench 中批准设计</value>
     </data>
     <data name="SampleFeatureStepLedger" xml:space="preserve">
         <value>开发积分账本及其 API</value>

@@ -2964,7 +2964,7 @@
     <value>سیاست‌های Rate limit</value>
   </data>
   <data name="MonitoringSettingTwoFactorRequired" xml:space="preserve">
-    <value>ورود دومرحله‌ای برای همه</value>
+    <value>ورود دو مرحله‌ای برای همه</value>
   </data>
   <data name="MonitoringSettingPasskeys" xml:space="preserve">
     <value>Passkeyها</value>

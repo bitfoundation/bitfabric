@@ -137,7 +137,7 @@
     <value>Uppgiften kunde inte hittas</value>
   </data>
   <data name="TodoPageTitle" xml:space="preserve">
-    <value>Uppgift</value>
+    <value>Uppgifter</value>
   </data>
   <data name="DeleteTodoItem" xml:space="preserve">
     <value>Ta bort uppgift</value>

@@ -145,7 +145,7 @@
         <value>主题与组件</value>
     </data>
     <data name="ThemeSubtitle" xml:space="preserve">
-        <value>这里的一切都来自应用自己的主题。试试工作台的主题选项，看看它如何变化。</value>
+        <value>这里的一切都来自应用自己的主题。试试 Workbench 的主题选项，看看它如何变化。</value>
     </data>
     <data name="ThemePrimary" xml:space="preserve">
         <value>主色</value>

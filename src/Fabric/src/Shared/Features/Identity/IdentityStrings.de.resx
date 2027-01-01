@@ -480,7 +480,7 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
     <value>Heute starten</value>
   </data>
   <data name="SignUpPanelSubtitle" xml:space="preserve">
-    <value>Neues Konto erstellen mit</value>
+    <value>Neues Konto erstellen</value>
   </data>
   <data name="Submit" xml:space="preserve">
     <value>Absenden</value>
@@ -510,7 +510,7 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
     <value>2FA-Code</value>
   </data>
   <data name="TfaPanelSubtitle" xml:space="preserve">
-    <value>Erhalten Sie einen neuen Code aus Ihrer Authentifizierungs-App oder verwenden Sie Ihren Wiederherstellungscode.</value>
+    <value>Erhalten Sie einen neuen Code aus Ihrer Authenticator-App oder verwenden Sie Ihren Wiederherstellungscode.</value>
   </data>
   <data name="TfaPanelAnotherWayTitle" xml:space="preserve">
     <value>Anderen Weg versuchen</value>
@@ -531,19 +531,19 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
     <value>Der von der Anfrage bereitgestellte 2FA-Token war ungültig. Ein gültiger 2FA-Token ist erforderlich, um 2FA zu aktivieren.</value>
   </data>
   <data name="TfaConfigureAutAppTitle" xml:space="preserve">
-    <value>Authentifizierungs-App konfigurieren</value>
+    <value>Authenticator-App konfigurieren</value>
   </data>
   <data name="TfaConfigureAutAppSubtitle" xml:space="preserve">
-    <value>Um eine Authentifizierungs-App zu verwenden, gehen Sie die folgenden Schritte durch:</value>
+    <value>Um eine Authenticator-App zu verwenden, gehen Sie die folgenden Schritte durch:</value>
   </data>
   <data name="TfaConfigureAutAppStep1" xml:space="preserve">
-    <value>Laden Sie eine Zwei-Faktor-Authentifizierungs-App wie Google Authenticator für {0} und {1} herunter.</value>
+    <value>Laden Sie eine Authenticator-App wie Google Authenticator für {0} und {1} herunter.</value>
   </data>
   <data name="TfaConfigureAutAppStep2" xml:space="preserve">
-    <value>Scannen/Klicken Sie den QR-Code oder geben Sie den folgenden Schlüssel in Ihre Zwei-Faktor-Authentifizierungs-App ein (Leerzeichen und Groß-/Kleinschreibung sind egal):</value>
+    <value>Scannen/Klicken Sie den QR-Code oder geben Sie den folgenden Schlüssel in Ihre Authenticator-App ein (Leerzeichen und Groß-/Kleinschreibung sind egal):</value>
   </data>
   <data name="TfaConfigureAutAppStep3" xml:space="preserve">
-    <value>Sobald Sie den QR-Code gescannt oder den obigen Schlüssel eingegeben haben, stellt Ihre Zwei-Faktor-Authentifizierungs-App Ihnen einen eindeutigen Code zur Verfügung. Geben Sie den Code in das Bestätigungsfeld unten ein.</value>
+    <value>Sobald Sie den QR-Code gescannt oder den obigen Schlüssel eingegeben haben, stellt Ihre Authenticator-App Ihnen einen eindeutigen Code zur Verfügung. Geben Sie den Code in das Bestätigungsfeld unten ein.</value>
   </data>
   <data name="SignOutOfAllDevicesWarningMessage" xml:space="preserve">
     <value>Aus Sicherheitsgründen werden Sie innerhalb weniger Minuten auf allen Ihren Geräten, einschließlich diesem, abgemeldet. Bitte melden Sie sich erneut an.</value>
@@ -591,7 +591,7 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
     <value>Sie sollten einen neuen Satz Wiederherstellungscodes generieren.</value>
   </data>
   <data name="TfaRecoveryCodesGenerateWraning" xml:space="preserve">
-    <value>Das Generieren neuer Wiederherstellungscodes ändert nicht die Schlüssel, die in Authentifizierungs-Apps verwendet werden. Wenn Sie den in einer Authentifizierungs-App verwendeten Schlüssel ändern möchten, sollten Sie Ihre Authentifizierungsschlüssel im nächsten Tab zurücksetzen.</value>
+    <value>Das Generieren neuer Wiederherstellungscodes ändert nicht die Schlüssel, die in Authenticator-Apps verwendet werden. Wenn Sie den in einer Authenticator-App verwendeten Schlüssel ändern möchten, sollten Sie Ihre Authentifizierungsschlüssel im nächsten Tab zurücksetzen.</value>
   </data>
   <data name="TfaRecoveryCodesGenerateButtonText" xml:space="preserve">
     <value>Wiederherstellungscodes generieren</value>
@@ -606,13 +606,13 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
     <value>Wiederherstellungscodes:</value>
   </data>
   <data name="TfaAuthAppHeader" xml:space="preserve">
-    <value>Authentifizierer</value>
+    <value>Authenticator-App</value>
   </data>
   <data name="TfaAuthAppWarningTitle" xml:space="preserve">
-    <value>Wenn Sie Ihren Authentifizierungsschlüssel zurücksetzen, funktioniert Ihre Authentifizierungs-App nicht mehr, bis Sie sie neu konfigurieren.</value>
+    <value>Wenn Sie Ihren Authentifizierungsschlüssel zurücksetzen, funktioniert Ihre Authenticator-App nicht mehr, bis Sie sie neu konfigurieren.</value>
   </data>
   <data name="TfaAuthAppWarning" xml:space="preserve">
-    <value>Dieser Prozess deaktiviert 2FA, bis Sie Ihre Authentifizierungs-App verifiziert haben. Wenn Sie die Konfiguration Ihrer Authentifizierungs-App nicht abschließen, können Sie den Zugriff auf Ihr Konto verlieren.</value>
+    <value>Dieser Prozess deaktiviert 2FA, bis Sie Ihre Authenticator-App verifiziert haben. Wenn Sie die Konfiguration Ihrer Authenticator-App nicht abschließen, können Sie den Zugriff auf Ihr Konto verlieren.</value>
   </data>
   <data name="TfaAuthAppResetKeyButtonText" xml:space="preserve">
     <value>Authentifizierungsschlüssel zurücksetzen</value>
@@ -624,7 +624,7 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
     <value>Diese Aktion deaktiviert nur 2FA.</value>
   </data>
   <data name="TfaDisable2faWarning" xml:space="preserve">
-    <value>Das Deaktivieren von 2FA ändert nicht die Schlüssel, die in Authentifizierungs-Apps verwendet werden. Wenn Sie den in einer Authentifizierungs-App verwendeten Schlüssel ändern möchten, sollten Sie Ihre Authentifizierungsschlüssel im vorherigen Tab zurücksetzen.</value>
+    <value>Das Deaktivieren von 2FA ändert nicht die Schlüssel, die in Authenticator-Apps verwendet werden. Wenn Sie den in einer Authenticator-App verwendeten Schlüssel ändern möchten, sollten Sie Ihre Authentifizierungsschlüssel im vorherigen Tab zurücksetzen.</value>
   </data>
   <data name="TfaDisable2faButtonText" xml:space="preserve">
     <value>2FA deaktivieren</value>
@@ -735,7 +735,7 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
     <value>Benutzergruppe bearbeiten</value>
   </data>
   <data name="Quota" xml:space="preserve">
-    <value>Quote</value>
+    <value>Kontingent</value>
   </data>
   <data name="RoleName" xml:space="preserve">
     <value>Benutzergruppenname</value>
@@ -1032,13 +1032,13 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
     <value>Arbeitsbereich</value>
   </data>
   <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
-    <value>Sie sind kein Mitglied des Arbeitsbereichs, nach dem diese Anwendung fragt.</value>
+    <value>Sie sind kein Mitglied des Teams, nach dem diese Anwendung fragt.</value>
   </data>
   <data name="OAuthScopeChatDescription" xml:space="preserve">
     <value>Den Assistenten dieser App in Ihrem Namen nutzen - ihm Fragen stellen und durchsuchen lassen, was er durchsuchen kann. Er kann nicht auf Ihrem Gerät agieren.</value>
   </data>
   <data name="ResetPasswordTwoFactorCodeRequired" xml:space="preserve">
-    <value>Für dieses Konto ist die Zwei-Faktor-Authentifizierung aktiviert. Geben Sie einen Code aus Ihrer Authentifizierungs-App oder einen Ihrer Wiederherstellungscodes ein.</value>
+    <value>Für dieses Konto ist die Zwei-Faktor-Authentifizierung aktiviert. Geben Sie einen Code aus Ihrer Authenticator-App oder einen Ihrer Wiederherstellungscodes ein.</value>
   </data>
   <data name="AccountAlreadyExistsShortText" xml:space="preserve">
     <value>Sie haben bereits ein bit Fabric-Konto mit dieser Telefonnummer. Falls Sie sich gerade registrieren wollten, melden Sie sich stattdessen an.</value>
@@ -1104,10 +1104,10 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
     <value>Benachrichtigen</value>
   </data>
   <data name="PickAUserGroup" xml:space="preserve">
-    <value>Wählen Sie eine Benutzergruppe, um ihre Mitglieder, Funktionen und Quote zu sehen</value>
+    <value>Wählen Sie eine Benutzergruppe, um ihre Mitglieder, Funktionen und Kontingent zu sehen</value>
   </data>
   <data name="PickAUser" xml:space="preserve">
-    <value>Wählen Sie einen Benutzer, um Profil, Sitzungen, Funktionen und Quote zu sehen</value>
+    <value>Wählen Sie einen Benutzer, um Profil, Sitzungen, Funktionen und Kontingent zu sehen</value>
   </data>
   <data name="Rename" xml:space="preserve">
     <value>Umbenennen</value>
@@ -1158,13 +1158,13 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
     <value>Diese Admin-Gruppe hat alle Funktionen, die sie haben kann, und sie lassen sich nicht ändern.</value>
   </data>
   <data name="UserGroupQuotaHint" xml:space="preserve">
-    <value>Wie viel die Mitglieder dieser Gruppe bekommen. Lassen Sie eine Quote leer für den Standard der App. Ein Mitglied bekommt die höchste Zahl unter seinen Gruppen.</value>
+    <value>Wie viel die Mitglieder dieser Gruppe bekommen. Lassen Sie ein Kontingent leer für den Standard der App. Ein Mitglied bekommt die höchste Zahl unter seinen Gruppen.</value>
   </data>
   <data name="UserFeaturesHint" xml:space="preserve">
     <value>Was dieser Benutzer tun darf, zusätzlich zu dem, was ihm seine Benutzergruppen geben. Eine Änderung erreicht ihn innerhalb von 5 Minuten.</value>
   </data>
   <data name="UserQuotaHint" xml:space="preserve">
-    <value>Wie viel dieser Benutzer bekommt. Lassen Sie eine Quote leer, damit seine Benutzergruppen oder der Standard der App gelten. Die höchste Zahl gilt.</value>
+    <value>Wie viel dieser Benutzer bekommt. Lassen Sie ein Kontingent leer, damit seine Benutzergruppen oder der Standard der App gelten. Die höchste Zahl gilt.</value>
   </data>
   <data name="SignUpClosed" xml:space="preserve">
     <value>Diese App nimmt derzeit keine neuen Konten an.</value>

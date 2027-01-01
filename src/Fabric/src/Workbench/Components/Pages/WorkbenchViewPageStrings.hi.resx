@@ -121,10 +121,10 @@
         <value>सभी व्यू के स्क्रीनशॉट (ZIP)</value>
     </data>
     <data name="PageNotFound" xml:space="preserve">
-        <value>यह पेज वर्कबेंच में नहीं है।</value>
+        <value>यह पेज Workbench में नहीं है।</value>
     </data>
     <data name="BackToHome" xml:space="preserve">
-        <value>वर्कबेंच के होम पेज पर वापस जाएँ</value>
+        <value>Workbench के होम पेज पर वापस जाएँ</value>
     </data>
     <data name="Tools" xml:space="preserve">
         <value>टूल</value>
@@ -199,10 +199,10 @@
         <value>यहाँ कुछ भी आपके API या डेटाबेस से बात नहीं करता, इसलिए कोई नया आइडिया आज़माने से आपका ऐप या डेटा कभी नहीं बिगड़ता।</value>
     </data>
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
-        <value>AI से वर्कबेंच को ही अपने हिसाब से बदलें</value>
+        <value>AI से Workbench को ही अपने हिसाब से बदलें</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
-        <value>सिर्फ़ इसके पेज ही नहीं, यह टूल भी आप बदल सकते हैं। अपने AI एजेंट से वर्कबेंच की सुविधाएँ बदलने या वे टूल, डिवाइस और स्थितियाँ जोड़ने को कहें जिनकी आपकी टीम को ज़रूरत है।</value>
+        <value>सिर्फ़ इसके पेज ही नहीं, यह टूल भी आप बदल सकते हैं। अपने AI एजेंट से Workbench की सुविधाएँ बदलने या वे टूल, डिवाइस और स्थितियाँ जोड़ने को कहें जिनकी आपकी टीम को ज़रूरत है।</value>
     </data>
     <data name="CompareVariants" xml:space="preserve">
         <value>डिज़ाइन विकल्प</value>

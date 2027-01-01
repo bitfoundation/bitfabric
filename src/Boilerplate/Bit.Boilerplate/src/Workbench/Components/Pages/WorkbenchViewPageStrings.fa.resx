@@ -121,10 +121,10 @@
         <value>اسکرین‌شات از همه نماها (ZIP)</value>
     </data>
     <data name="PageNotFound" xml:space="preserve">
-        <value>این صفحه در میز کار نیست.</value>
+        <value>این صفحه در Workbench نیست.</value>
     </data>
     <data name="BackToHome" xml:space="preserve">
-        <value>بازگشت به خانه میز کار</value>
+        <value>بازگشت به خانه Workbench</value>
     </data>
     <data name="Tools" xml:space="preserve">
         <value>ابزارها</value>
@@ -202,10 +202,10 @@
         <value>هیچ‌چیز این‌جا با API یا پایگاه داده شما حرف نمی‌زند، پس آزمودن یک ایده تازه هیچ‌وقت برنامه یا داده‌تان را خراب نمی‌کند.</value>
     </data>
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
-        <value>خود میز کار را با هوش مصنوعی شخصی کنید</value>
+        <value>خود Workbench را با هوش مصنوعی شخصی کنید</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
-        <value>می‌توانید خود این ابزار را هم تغییر دهید، نه فقط صفحه‌هایش را. از عامل هوش مصنوعی‌تان بخواهید امکانات میز کار را تغییر دهد یا ابزارها، دستگاه‌ها و حالت‌هایی را که تیمتان لازم دارد اضافه کند.</value>
+        <value>می‌توانید خود این ابزار را هم تغییر دهید، نه فقط صفحه‌هایش را. از عامل هوش مصنوعی‌تان بخواهید امکانات Workbench را تغییر دهد یا ابزارها، دستگاه‌ها و حالت‌هایی را که تیمتان لازم دارد اضافه کند.</value>
     </data>
     <data name="CompareVariants" xml:space="preserve">
         <value>گزینه‌های طراحی</value>
@@ -262,7 +262,7 @@
         <value>طراح چند برنامه</value>
     </data>
     <data name="HomeWhyManyAppsText" xml:space="preserve">
-        <value>برنامه‌های مختلفتان را با تم‌های مختلف این‌جا اضافه کنید، همان‌طور که این میز کار یک صفحه‌ی فرود را با ظاهر خودش کنار صفحه‌های برنامه نگه داشته است.</value>
+        <value>برنامه‌های مختلفتان را با تم‌های مختلف این‌جا اضافه کنید، همان‌طور که این Workbench یک صفحه‌ی فرود را با ظاهر خودش کنار صفحه‌های برنامه نگه داشته است.</value>
     </data>
     <data name="HomeWhyProgressTitle" xml:space="preserve">
         <value>کارهای طولانی را دنبال کنید، با یک کلیک جواب بدهید</value>

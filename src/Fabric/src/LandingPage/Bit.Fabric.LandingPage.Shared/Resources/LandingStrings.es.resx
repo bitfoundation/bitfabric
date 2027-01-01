@@ -440,7 +440,7 @@
     <value>¿No es más barato un creador alojado?</value>
   </data>
   <data name="CompareAnswerCheaper" xml:space="preserve">
-    <value>Para una página de inicio o una aplicación pequeña y sencilla, sí: un plan lo cubre. Para un producto serio, uno cuyo futuro te importa, bit Fabric cuesta mucho menos. Tu plan de IA viene directamente de quien lo hace, y un plan rinde mucho más que el mismo dinero gastado en créditos. Tu servidor viene directamente de un proveedor de alojamiento, unos {0} al mes, sin la comisión de nadie encima. Tus pruebas se ejecutan en el ordenador que ya tienes, así que no cuestan nada extra, y cada factura viene de quien hace el trabajo.</value>
+    <value>Para una página de destino o una aplicación pequeña y sencilla, sí: un plan lo cubre. Para un producto serio, uno cuyo futuro te importa, bit Fabric cuesta mucho menos. Tu plan de IA viene directamente de quien lo hace, y un plan rinde mucho más que el mismo dinero gastado en créditos. Tu servidor viene directamente de un proveedor de alojamiento, unos {0} al mes, sin la comisión de nadie encima. Tus pruebas se ejecutan en el ordenador que ya tienes, así que no cuestan nada extra, y cada factura viene de quien hace el trabajo.</value>
   </data>
   <data name="ForSeeEveryAgent" xml:space="preserve">
     <value>Cómo funciona con tu agente de IA</value>

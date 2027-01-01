@@ -563,7 +563,7 @@
     <value>L'application web et {0} configurés sur cet ordinateur, et les cinq applications dans le code</value>
   </data>
     <data name="NewProjectSummaryLanding" xml:space="preserve">
-    <value>Votre propre page d'accueil et le Workbench pour concevoir des pages</value>
+    <value>Votre propre landing page et le Workbench pour concevoir des pages</value>
   </data>
     <data name="NewProjectSummaryGitHub" xml:space="preserve">
     <value>Un dépôt GitHub privé dans votre propre compte</value>

@@ -124,7 +124,7 @@
         <value>Start her</value>
     </data>
     <data name="HomeWhyButton" xml:space="preserve">
-        <value>Hvorfor en arbejdsbænk?</value>
+        <value>Hvorfor en Workbench?</value>
     </data>
     <data name="HomeFactNoServer" xml:space="preserve">
         <value>Kræver hverken API, database eller log-ind</value>
@@ -169,25 +169,25 @@
         <value>Genopbyg det godkendte design i din app, på samme måde som resten af appen er bygget, og forbind det til rigtige data. Din AI-agent følger de samme trin.</value>
     </data>
     <data name="HomePagesTitle" xml:space="preserve">
-        <value>Sider i denne arbejdsbænk</value>
+        <value>Sider i denne Workbench</value>
     </data>
     <data name="HomePagesSubtitle" xml:space="preserve">
         <value>Start med disse, og tilføj så dine egne sider ved siden af dem.</value>
     </data>
     <data name="HomeFooter" xml:space="preserve">
-        <value>Arbejdsbænken er en del af alle projekter, der er oprettet med bit-projektskabelonen. Den kører kun på din maskine, medmindre du vælger at udgive den.</value>
+        <value>Workbench er en del af alle projekter, der er oprettet med bit-projektskabelonen. Den kører kun på din maskine, medmindre du vælger at udgive den.</value>
     </data>
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>Din næste side starter her</value>
     </data>
     <data name="HomeCtaText" xml:space="preserve">
-        <value>Bed din AI-agent om at designe den i arbejdsbænken. Den bygger siden på eksempeldata, tjekker alle tilstande i en rigtig browser og viser dig skærmbilleder, før der skrives en eneste linje backend-kode.</value>
+        <value>Bed din AI-agent om at designe den i Workbench. Den bygger siden på eksempeldata, tjekker alle tilstande i en rigtig browser og viser dig skærmbilleder, før der skrives en eneste linje backend-kode.</value>
     </data>
     <data name="HomeCtaOpen" xml:space="preserve">
-        <value>Åbn arbejdsbænken</value>
+        <value>Åbn Workbench</value>
     </data>
     <data name="HomeCtaPrompt" xml:space="preserve">
-        <value>Design en side med ordrehistorik i arbejdsbænken med tilstande for indlæsning, tom liste og fejl, og vis mig skærmbilleder fra telefon og computer.</value>
+        <value>Design en side med ordrehistorik i Workbench med tilstande for indlæsning, tom liste og fejl, og vis mig skærmbilleder fra telefon og computer.</value>
     </data>
     <data name="HomeCtaCopy" xml:space="preserve">
         <value>Kopiér</value>
@@ -244,7 +244,7 @@
         <value>Åbn Fremskridt</value>
     </data>
     <data name="HomeAgentPageTitle" xml:space="preserve">
-        <value>Arbejdsbænk · Her arbejder din AI-agent på appen, og du styrer den</value>
+        <value>Workbench · Her arbejder din AI-agent på appen, og du styrer den</value>
     </data>
     <data name="HomeAgentHeadline" xml:space="preserve">
         <value>Her arbejder din AI-agent på appen, og du styrer den.</value>
@@ -253,7 +253,7 @@
         <value>Din AI-agent bygger hver side her på eksempeldata, i alle scenarier og tilstande, og tjekker den igen efter senere ændringer. Den forklarer dig tingene som interaktive tavler, og du peger på, hvad der skal ændres, også med stemmen, følger dens lange opgaver, træffer beslutninger og svarer. Alt sammen inde i dit projekt, med appens egne komponenter og tema.</value>
     </data>
     <data name="HomeForWhoTitle" xml:space="preserve">
-        <value>Hvem arbejdsbænken er til</value>
+        <value>Hvem Workbench er til</value>
     </data>
     <data name="HomeForWhoSubtitle" xml:space="preserve">
         <value>Mest din AI-agent. Du kommer forbi for at pege, beslutte, svare og se, hvad den forklarer.</value>
@@ -334,7 +334,7 @@
         <value>Claude Code, Codex, Copilot, Gemini, Junie eller Cursor. Hverken Claude Design eller Figma er nødvendig.</value>
     </data>
     <data name="HomeCardCustomizeTitle" xml:space="preserve">
-        <value>Ændr selve arbejdsbænken</value>
+        <value>Ændr selve Workbench</value>
     </data>
     <data name="HomeCardCustomizeText" xml:space="preserve">
         <value>Bed din agent om at tilføje de værktøjer, enheder og tilstande, dit team har brug for.</value>

@@ -121,10 +121,10 @@
         <value>Skärmbilder av alla vyer (ZIP)</value>
     </data>
     <data name="PageNotFound" xml:space="preserve">
-        <value>Den här sidan finns inte på arbetsbänken.</value>
+        <value>Den här sidan finns inte på Workbench.</value>
     </data>
     <data name="BackToHome" xml:space="preserve">
-        <value>Tillbaka till arbetsbänkens startsida</value>
+        <value>Tillbaka till Workbenchs startsida</value>
     </data>
     <data name="Tools" xml:space="preserve">
         <value>Verktyg</value>
@@ -193,7 +193,7 @@
         <value>Ett försprång från bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>Arbetsbänken börjar med färdiga sidor, till exempel appens tema och komponenter och dess egen inställningssida. Återanvänd det som passar, lär dig av resten och lägg sedan till dina egna sidor bredvid dem.</value>
+        <value>Workbench börjar med färdiga sidor, till exempel appens tema och komponenter och dess egen inställningssida. Återanvänd det som passar, lär dig av resten och lägg sedan till dina egna sidor bredvid dem.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>Tryggt att experimentera</value>
@@ -202,10 +202,10 @@
         <value>Inget här pratar med ditt API eller din databas, så att testa en ny idé förstör aldrig din app eller dina data.</value>
     </data>
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
-        <value>Anpassa själva arbetsbänken med AI</value>
+        <value>Anpassa själva Workbench med AI</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
-        <value>Du kan ändra själva verktyget, inte bara sidorna i det. Be din AI-agent att ändra arbetsbänkens funktioner eller lägga till de verktyg, enheter och tillstånd som ditt team behöver.</value>
+        <value>Du kan ändra själva verktyget, inte bara sidorna i det. Be din AI-agent att ändra Workbenchs funktioner eller lägga till de verktyg, enheter och tillstånd som ditt team behöver.</value>
     </data>
     <data name="CompareVariants" xml:space="preserve">
         <value>Designalternativ</value>

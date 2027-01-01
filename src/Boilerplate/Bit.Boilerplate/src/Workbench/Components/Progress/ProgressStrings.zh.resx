@@ -130,7 +130,7 @@
         <value>智能体的任务一开始就会显示在这里。在此之前，可以先试试这些：回答一个问题、勾掉一个步骤或给智能体留言。</value>
     </data>
     <data name="ProgressSamplesVisitorText" xml:space="preserve">
-        <value>此工作台上智能体的任务只在运行它的电脑上显示。这些示例展示了您在那里会看到的内容。</value>
+        <value>此 Workbench 上智能体的任务只在运行它的电脑上显示。这些示例展示了您在那里会看到的内容。</value>
     </data>
     <data name="ProgressAllTasks" xml:space="preserve">
         <value>全部任务</value>
@@ -295,7 +295,7 @@
         <value>已保存。{0} 会继续，且始终看不到它。</value>
     </data>
     <data name="ProgressSecretOnlyHere" xml:space="preserve">
-        <value>只有运行此工作台的电脑才能接收密钥。</value>
+        <value>只有运行此 Workbench 的电脑才能接收密钥。</value>
     </data>
     <data name="ProgressSecretAnswered" xml:space="preserve">
         <value>已保存，从不显示</value>
@@ -334,10 +334,10 @@
         <value>需要时它会叫您</value>
     </data>
     <data name="ProgressGuideSoundText" xml:space="preserve">
-        <value>智能体向您提问时会播放提示音（除非工作台已静音），标签页标题会显示等您处理的数量。在任务的活动中或任一页面的评审标签中打开通知，即使在其他应用中也能收到提醒。</value>
+        <value>智能体向您提问时会播放提示音（除非 Workbench 已静音），标签页标题会显示等您处理的数量。在任务的“动态”中或任一页面的评审标签中打开通知，即使在其他应用中也能收到提醒。</value>
     </data>
     <data name="ProgressRunningFrom" xml:space="preserve">
-        <value>此工作台显示的是 {0} 的代码</value>
+        <value>此 Workbench 显示的是 {0} 的代码</value>
     </data>
     <data name="ProgressReport" xml:space="preserve">
         <value>报告</value>

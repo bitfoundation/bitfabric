@@ -218,13 +218,13 @@
     <value>紧急</value>
   </data>
     <data name="AppHomeWorking" xml:space="preserve">
-    <value>工作中</value>
+    <value>正常运行</value>
   </data>
     <data name="AppHomeYourAppSStatus" xml:space="preserve">
     <value>你的应用状态</value>
   </data>
     <data name="AppHomeYourCustomersGetAStatusPageOnYourOwn" xml:space="preserve">
-    <value>你的客户会在自己的域名上获得一个状态页面，该页面根据应用的运行状况生成……</value>
+    <value>你的客户可以在你自己的域名上看到一个状态页面，它根据你应用的运行状况生成……</value>
   </data>
     <data name="AppHomeBitFabricChecksEveryPartOfYourApp" xml:space="preserve">
     <value>bit Fabric 每分钟从三个区域检查应用的每个部分……</value>
@@ -296,10 +296,10 @@
     <value>应用上线后，我们会持续守护它</value>
   </data>
     <data name="AppHomeWhatKeepsYourPagesOutOfGoogleAndBing" xml:space="preserve">
-    <value>让您的页面不被 Google 和 Bing 收录的方法，以及解决办法</value>
+    <value>是什么让你的页面无法出现在 Google 和 Bing 中，以及如何解决。</value>
   </data>
     <data name="AppHomeWhetherEveryoneCanUseYourAppScreen" xml:space="preserve">
-    <value>无论所有人是否都能使用您的应用，包括屏幕阅读器用户和低视力用户</value>
+    <value>是否人人都能使用你的应用，包括屏幕阅读器用户和低视力用户。</value>
   </data>
   <data name="AppHomeBitFabricKeepsAnEyeOnYourLiveAppAnd" xml:space="preserve">
     <value>bit Fabric 会盯着你的线上应用，抢在用户之前告诉你。按照设计，它绝不会触及你的数据或用户。</value>

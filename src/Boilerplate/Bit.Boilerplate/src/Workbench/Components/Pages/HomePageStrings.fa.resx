@@ -169,25 +169,25 @@
         <value>طراحی تأییدشده را به همان روشی که بقیه برنامه ساخته شده، در برنامه‌تان دوباره بسازید و به داده واقعی وصلش کنید. عامل هوش مصنوعی شما هم همین مراحل را دنبال می‌کند.</value>
     </data>
     <data name="HomePagesTitle" xml:space="preserve">
-        <value>صفحه‌های این میز کار</value>
+        <value>صفحه‌های این Workbench</value>
     </data>
     <data name="HomePagesSubtitle" xml:space="preserve">
         <value>از این‌ها شروع کنید و بعد صفحه‌های خودتان را کنارشان بگذارید.</value>
     </data>
     <data name="HomeFooter" xml:space="preserve">
-        <value>میز کار بخشی از هر پروژه‌ای است که از قالب پروژه bit ساخته می‌شود و فقط روی سیستم شما اجرا می‌شود، مگر خودتان بخواهید منتشرش کنید.</value>
+        <value>Workbench بخشی از هر پروژه‌ای است که از قالب پروژه bit ساخته می‌شود و فقط روی سیستم شما اجرا می‌شود، مگر خودتان بخواهید منتشرش کنید.</value>
     </data>
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>صفحه بعدی شما از این‌جا شروع می‌شود</value>
     </data>
     <data name="HomeCtaText" xml:space="preserve">
-        <value>از عامل هوش مصنوعی‌تان بخواهید آن را در میز کار طراحی کند. صفحه را با داده نمونه می‌سازد، همه حالت‌ها را در مرورگر واقعی بررسی می‌کند و پیش از نوشتن هر کد بک‌اندی، اسکرین‌شات‌ها را نشانتان می‌دهد.</value>
+        <value>از عامل هوش مصنوعی‌تان بخواهید آن را در Workbench طراحی کند. صفحه را با داده نمونه می‌سازد، همه حالت‌ها را در مرورگر واقعی بررسی می‌کند و پیش از نوشتن هر کد بک‌اندی، اسکرین‌شات‌ها را نشانتان می‌دهد.</value>
     </data>
     <data name="HomeCtaOpen" xml:space="preserve">
-        <value>باز کردن میز کار</value>
+        <value>باز کردن Workbench</value>
     </data>
     <data name="HomeCtaPrompt" xml:space="preserve">
-        <value>یک صفحه تاریخچه سفارش‌ها در میز کار طراحی کن، با حالت‌های بارگذاری، خالی و خطا، و اسکرین‌شات‌های گوشی و رومیزی را نشانم بده.</value>
+        <value>یک صفحه تاریخچه سفارش‌ها در Workbench طراحی کن، با حالت‌های بارگذاری، خالی و خطا، و اسکرین‌شات‌های گوشی و رومیزی را نشانم بده.</value>
     </data>
     <data name="HomeCtaCopy" xml:space="preserve">
         <value>کپی</value>
@@ -262,7 +262,7 @@
         <value>باز کردن تابلوها</value>
     </data>
     <data name="HomeAgentPageTitle" xml:space="preserve">
-        <value>میز کار · جایی که عامل AI شما روی برنامه کار می‌کند و شما هدایتش می‌کنید</value>
+        <value>Workbench · جایی که عامل AI شما روی برنامه کار می‌کند و شما هدایتش می‌کنید</value>
     </data>
     <data name="HomeAgentHeadline" xml:space="preserve">
         <value>جایی که عامل AI شما روی برنامه کار می‌کند و شما هدایتش می‌کنید.</value>
@@ -271,7 +271,7 @@
         <value>عامل AI شما هر صفحه را این‌جا روی داده نمونه، در هر سناریو و هر حالت می‌سازد و بعد از تغییرهای بعدی دوباره بررسی‌اش می‌کند. چیزها را با تابلوهای تعاملی برایتان توضیح می‌دهد، و شما نشان می‌دهید چه چیزی باید عوض شود، حتی با صدایتان، کارهای طولانی‌اش را دنبال می‌کنید، تصمیم می‌گیرید و جواب می‌دهید. همه داخل پروژه خودتان، با همان کامپوننت‌ها و تم برنامه‌تان.</value>
     </data>
     <data name="HomeForWhoTitle" xml:space="preserve">
-        <value>میز کار برای کیست</value>
+        <value>Workbench برای کیست</value>
     </data>
     <data name="HomeForWhoSubtitle" xml:space="preserve">
         <value>بیشتر برای عامل AI شما. شما می‌آیید تا نشان بدهید، تصمیم بگیرید، جواب بدهید و ببینید چه توضیح می‌دهد.</value>
@@ -352,7 +352,7 @@
         <value>Claude Code، Codex، Copilot، Gemini، Junie یا Cursor. به Claude Design یا Figma نیازی نیست.</value>
     </data>
     <data name="HomeCardCustomizeTitle" xml:space="preserve">
-        <value>تغییر خود میز کار</value>
+        <value>تغییر خود Workbench</value>
     </data>
     <data name="HomeCardCustomizeText" xml:space="preserve">
         <value>از عامل‌تان بخواهید ابزارها، دستگاه‌ها و حالت‌هایی را که تیمتان لازم دارد اضافه کند.</value>

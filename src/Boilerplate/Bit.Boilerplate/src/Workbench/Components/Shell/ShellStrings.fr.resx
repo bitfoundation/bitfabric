@@ -193,10 +193,10 @@
         <value>Rien ne correspond à votre recherche.</value>
     </data>
     <data name="ToggleWorkbenchTheme" xml:space="preserve">
-        <value>Basculer l’établi entre clair et sombre</value>
+        <value>Basculer le Workbench entre clair et sombre</value>
     </data>
     <data name="WorkbenchLanguage" xml:space="preserve">
-        <value>Langue de l’établi</value>
+        <value>Langue du Workbench</value>
     </data>
     <data name="Backdrop" xml:space="preserve">
         <value>Arrière-plan</value>
@@ -319,7 +319,7 @@
         <value>Statut de révision</value>
     </data>
     <data name="NoAgentListening" xml:space="preserve">
-        <value>Aucun agent n’est à l’écoute. Demandez à votre agent de parcourir les commentaires de révision sur l’établi : il répondra ici à chacun d’eux.</value>
+        <value>Aucun agent n’est à l’écoute. Demandez à votre agent de parcourir les commentaires de révision sur le Workbench : il répondra ici à chacun d’eux.</value>
     </data>
     <data name="CommentWaitsForAgent" xml:space="preserve">
         <value>Bien reçu. Dès qu’un agent IA se connecte, il s’en occupe pour vous. Pour en connecter un, demandez simplement à l’IA que vous utilisez d’exécuter le projet Workbench.</value>
@@ -553,7 +553,7 @@
         <value>Conservez les espaces réservés entre accolades tels qu’ils figurent dans le texte d’origine, sinon la page ne pourra pas afficher ce texte.</value>
     </data>
     <data name="MuteReplySound" xml:space="preserve">
-        <value>Couper les sons de l’établi</value>
+        <value>Couper les sons du Workbench</value>
     </data>
     <data name="ComponentPanelNote" xml:space="preserve">
         <value>Pour les changements rapides/simples seulement. Écrivez le reste dans l’onglet Révision, l’agent s’en occupe.</value>
@@ -679,10 +679,10 @@
         <value>La dictée n’a pas démarré. Réessayez ou tapez plutôt.</value>
     </data>
     <data name="WorkbenchSections" xml:space="preserve">
-        <value>Sections de l'établi</value>
+        <value>Sections du Workbench</value>
     </data>
     <data name="ShareTitle" xml:space="preserve">
-        <value>Partager l’établi</value>
+        <value>Partager le Workbench</value>
     </data>
     <data name="ShareSharedWith" xml:space="preserve">
         <value>Partagé avec {0}</value>
@@ -697,7 +697,7 @@
         <value>Seul {0} peut l’ouvrir.</value>
     </data>
     <data name="ShareNotTaken" xml:space="preserve">
-        <value>Aucun agent ne l’a encore prise. Si le vôtre ne le fait pas, demandez-lui dans le chat de partager l’établi avec bit share.</value>
+        <value>Aucun agent ne l’a encore prise. Si le vôtre ne le fait pas, demandez-lui dans le chat de partager le Workbench avec bit share.</value>
     </data>
     <data name="ShareNotMade" xml:space="preserve">
         <value>Votre agent a pris la demande mais n’a pas encore envoyé le lien. Demandez-lui dans le chat, ou annulez et refaites la demande.</value>
@@ -718,7 +718,7 @@
         <value>Ouvrir</value>
     </data>
     <data name="ShareReadyNote" xml:space="preserve">
-        <value>Seul {0} peut l’ouvrir, chacun après un code que Cloudflare lui envoie par e-mail. Il fonctionne tant que cet ordinateur, l’établi et le bit share de l’agent tournent.</value>
+        <value>Seul {0} peut l’ouvrir, chacun après un code que Cloudflare lui envoie par e-mail. Il fonctionne tant que cet ordinateur, le Workbench et le bit share de l’agent tournent.</value>
     </data>
     <data name="ShareCanDo" xml:space="preserve">
         <value>Avec ce lien, ils peuvent</value>
@@ -751,7 +751,7 @@
         <value>L’agent n’a pas pu créer le lien</value>
     </data>
     <data name="ShareLead" xml:space="preserve">
-        <value>Votre agent crée un lien public vers cet établi avec bit share. Seules les adresses e-mail ci-dessous peuvent l’ouvrir : Cloudflare envoie d’abord un code à chacune.</value>
+        <value>Votre agent crée un lien public vers ce Workbench avec bit share. Seules les adresses e-mail ci-dessous peuvent l’ouvrir : Cloudflare envoie d’abord un code à chacune.</value>
     </data>
     <data name="ShareWho" xml:space="preserve">
         <value>Qui peut l’ouvrir</value>
@@ -763,7 +763,7 @@
         <value>Saisissez des adresses e-mail, comme you@example.com, ou *@ suivi d’un domaine.</value>
     </data>
     <data name="ShareNoAgent" xml:space="preserve">
-        <value>Aucun agent IA n’est connecté à l’établi. Demandez au vôtre de le lancer.</value>
+        <value>Aucun agent IA n’est connecté au Workbench. Demandez au vôtre de le lancer.</value>
     </data>
     <data name="ShareMayHaveStopped" xml:space="preserve">
         <value>Aucun agent IA n’est connecté : ce lien ne fonctionne peut-être plus. Ouvrez-le pour vérifier avant de l’envoyer.</value>
@@ -775,7 +775,7 @@
         <value>Créer le lien</value>
     </data>
     <data name="ShareReady" xml:space="preserve">
-        <value>Votre lien vers l’établi est prêt</value>
+        <value>Votre lien vers le Workbench est prêt</value>
     </data>
     <data name="SectionShowAll" xml:space="preserve">
         <value>Tout afficher ({0})</value>

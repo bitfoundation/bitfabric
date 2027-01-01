@@ -199,7 +199,7 @@
         <value>आपकी खोज से कुछ मेल नहीं खाता।</value>
     </data>
     <data name="ToggleWorkbenchTheme" xml:space="preserve">
-        <value>वर्कबेंच को लाइट और डार्क के बीच बदलें</value>
+        <value>Workbench को लाइट और डार्क के बीच बदलें</value>
     </data>
     <data name="Backdrop" xml:space="preserve">
         <value>बैकग्राउंड</value>
@@ -310,7 +310,7 @@
         <value>रिव्यू की स्थिति</value>
     </data>
     <data name="NoAgentListening" xml:space="preserve">
-        <value>कोई एजेंट नहीं सुन रहा। अपने एजेंट से वर्कबेंच की रिव्यू टिप्पणियाँ देखने को कहें, वह हर एक का जवाब यहीं देगा।</value>
+        <value>कोई एजेंट नहीं सुन रहा। अपने एजेंट से Workbench की रिव्यू टिप्पणियाँ देखने को कहें, वह हर एक का जवाब यहीं देगा।</value>
     </data>
     <data name="CommentWaitsForAgent" xml:space="preserve">
         <value>मिल गया। जैसे ही कोई AI एजेंट जुड़ेगा, वह यह काम आपके लिए कर देगा। उसे जोड़ने के लिए बस अपनी AI से Workbench प्रोजेक्ट चलाने को कहें।</value>
@@ -490,7 +490,7 @@
         <value>कर्ली ब्रैकेट में लिखे प्लेसहोल्डर वैसे ही रखें जैसे वे मूल टेक्स्ट में हैं, नहीं तो पेज यह टेक्स्ट नहीं दिखा पाएगा।</value>
     </data>
     <data name="MuteReplySound" xml:space="preserve">
-        <value>वर्कबेंच की आवाज़ें बंद करें</value>
+        <value>Workbench की आवाज़ें बंद करें</value>
     </data>
     <data name="ComponentPanelNote" xml:space="preserve">
         <value>सिर्फ़ तेज़/आसान बदलावों के लिए। बाकी सब रिव्यू टैब में लिखें, एजेंट संभाल लेगा।</value>
@@ -571,7 +571,7 @@
         <value>आप देख सकते हैं, व्यू बदल सकते हैं, स्क्रीनशॉट ले सकते हैं और टिप्पणियाँ लिख सकते हैं। कुछ और बदलने के लिए किसी AI एजेंट का Workbench चलाना ज़रूरी है।</value>
     </data>
     <data name="WorkbenchLanguage" xml:space="preserve">
-        <value>वर्कबेंच की भाषा</value>
+        <value>Workbench की भाषा</value>
     </data>
     <data name="ChecksExportAll" xml:space="preserve">
         <value>सब निर्यात करें</value>
@@ -658,10 +658,10 @@
         <value>बोलकर लिखना शुरू नहीं हुआ। फिर से कोशिश करें या टाइप करें।</value>
     </data>
     <data name="WorkbenchSections" xml:space="preserve">
-        <value>वर्कबेंच के हिस्से</value>
+        <value>Workbench के हिस्से</value>
     </data>
     <data name="ShareTitle" xml:space="preserve">
-        <value>वर्कबेंच शेयर करें</value>
+        <value>Workbench शेयर करें</value>
     </data>
     <data name="ShareSharedWith" xml:space="preserve">
         <value>{0} के साथ शेयर किया गया</value>
@@ -676,7 +676,7 @@
         <value>इसे केवल {0} खोल सकते हैं।</value>
     </data>
     <data name="ShareNotTaken" xml:space="preserve">
-        <value>अभी तक किसी एजेंट ने इसे नहीं लिया है। अगर आपका एजेंट नहीं लेता, तो चैट में उससे bit share से वर्कबेंच शेयर करने को कहें।</value>
+        <value>अभी तक किसी एजेंट ने इसे नहीं लिया है। अगर आपका एजेंट नहीं लेता, तो चैट में उससे bit share से Workbench शेयर करने को कहें।</value>
     </data>
     <data name="ShareNotMade" xml:space="preserve">
         <value>आपके एजेंट ने इसे ले लिया है, पर लिंक अभी नहीं भेजा। चैट में उससे पूछें, या रद्द करके फिर से माँगें।</value>
@@ -697,7 +697,7 @@
         <value>खोलें</value>
     </data>
     <data name="ShareReadyNote" xml:space="preserve">
-        <value>इसे केवल {0} खोल सकते हैं, हर कोई Cloudflare के ईमेल किए कोड के बाद। यह तब तक काम करता है जब तक यह कंप्यूटर, वर्कबेंच और एजेंट का bit share चलते रहें।</value>
+        <value>इसे केवल {0} खोल सकते हैं, हर कोई Cloudflare के ईमेल किए कोड के बाद। यह तब तक काम करता है जब तक यह कंप्यूटर, Workbench और एजेंट का bit share चलते रहें।</value>
     </data>
     <data name="ShareCanDo" xml:space="preserve">
         <value>इस लिंक से वे कर सकते हैं</value>
@@ -730,7 +730,7 @@
         <value>एजेंट लिंक नहीं बना सका</value>
     </data>
     <data name="ShareLead" xml:space="preserve">
-        <value>आपका एजेंट bit share से इस वर्कबेंच का एक सार्वजनिक लिंक बनाता है। इसे केवल नीचे दिए गए ईमेल पते खोल सकते हैं: Cloudflare पहले हर एक को एक कोड ईमेल करता है।</value>
+        <value>आपका एजेंट bit share से इस Workbench का एक सार्वजनिक लिंक बनाता है। इसे केवल नीचे दिए गए ईमेल पते खोल सकते हैं: Cloudflare पहले हर एक को एक कोड ईमेल करता है।</value>
     </data>
     <data name="ShareWho" xml:space="preserve">
         <value>इसे कौन खोल सकता है</value>
@@ -742,7 +742,7 @@
         <value>ईमेल पते लिखें, जैसे you@example.com, या *@ और एक डोमेन।</value>
     </data>
     <data name="ShareNoAgent" xml:space="preserve">
-        <value>वर्कबेंच से कोई AI एजेंट जुड़ा नहीं है। अपने एजेंट से इसे चलाने को कहें।</value>
+        <value>Workbench से कोई AI एजेंट जुड़ा नहीं है। अपने एजेंट से इसे चलाने को कहें।</value>
     </data>
     <data name="ShareMayHaveStopped" xml:space="preserve">
         <value>कोई AI एजेंट जुड़ा नहीं है, इसलिए हो सकता है कि यह लिंक अब काम न करे। भेजने से पहले इसे खोलकर देख लें।</value>
@@ -754,7 +754,7 @@
         <value>लिंक बनाएँ</value>
     </data>
     <data name="ShareReady" xml:space="preserve">
-        <value>वर्कबेंच का आपका लिंक तैयार है</value>
+        <value>Workbench का आपका लिंक तैयार है</value>
     </data>
     <data name="SectionShowAll" xml:space="preserve">
         <value>सभी {0} दिखाएँ</value>

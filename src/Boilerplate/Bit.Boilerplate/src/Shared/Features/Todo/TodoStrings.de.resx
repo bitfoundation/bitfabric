@@ -125,22 +125,22 @@
     <value>Abgeschlossen</value>
   </data>
   <data name="TodoAddPlaceholder" xml:space="preserve">
-    <value>Todo hinzufügen</value>
+    <value>Aufgabe hinzufügen</value>
   </data>
   <data name="NoTodos" xml:space="preserve">
-    <value>Noch keine Todos</value>
+    <value>Noch keine Aufgaben</value>
   </data>
   <data name="TodoSearchPlaceholder" xml:space="preserve">
-    <value>Todo suchen...</value>
+    <value>Aufgabe suchen...</value>
   </data>
   <data name="ToDoItemCouldNotBeFound" xml:space="preserve">
-    <value>Todo-Element konnte nicht gefunden werden</value>
+    <value>Aufgabe konnte nicht gefunden werden</value>
   </data>
   <data name="TodoPageTitle" xml:space="preserve">
-    <value>Todo</value>
+    <value>Aufgaben</value>
   </data>
   <data name="DeleteTodoItem" xml:space="preserve">
-    <value>Todo-Element löschen</value>
+    <value>Aufgabe löschen</value>
   </data>
   <data name="SortBy" xml:space="preserve">
     <value>Sortieren nach</value>

@@ -120,16 +120,16 @@
   </resheader>
   <!-- Exceptions -->
   <data name="BadRequestException" xml:space="preserve">
-    <value>Ongeldig verzoek</value>
+    <value>Er klopt iets niet in dit verzoek. Controleer het en probeer het opnieuw.</value>
   </data>
   <data name="ConflictException" xml:space="preserve">
-    <value>Het verzoek kon niet worden verwerkt vanwege een conflict in het verzoek</value>
+    <value>Dit botst met iets wat er al is. Laad de pagina opnieuw en probeer het nog eens.</value>
   </data>
   <data name="NotAuthorizedPageTitle" xml:space="preserve">
     <value>Niet geautoriseerd</value>
   </data>
   <data name="ForbiddenException" xml:space="preserve">
-    <value>Toegang tot de gevraagde bron is verboden</value>
+    <value>Je hebt hier geen toegang toe.</value>
   </data>
   <data name="ResourceValidationException" xml:space="preserve">
     <value>Gegevens van het verzoek zijn niet geldig</value>
@@ -138,7 +138,7 @@
     <value>Er is een fout opgetreden tijdens de communicatie met de server</value>
   </data>
   <data name="UnauthorizedException" xml:space="preserve">
-    <value>Uw verzoek mist geldige authenticatiegegevens</value>
+    <value>Meld je aan en probeer het opnieuw.</value>
   </data>
   <data name="UnknownException" xml:space="preserve">
     <value>Onbekende fout is opgetreden</value>
@@ -147,10 +147,10 @@
     <value>Onbekende fout is opgetreden bij het aanmelden met een extern account</value>
   </data>
   <data name="UpdateConcurrencyException" xml:space="preserve">
-    <value>Dit is ergens anders gewijzigd nadat u het opende, dus uw wijziging is niet opgeslagen.</value>
+    <value>Dit is ergens anders gewijzigd nadat je het opende, dus je wijziging is niet opgeslagen.</value>
   </data>
   <data name="ResourceNotFoundException" xml:space="preserve">
-    <value>Bron niet gevonden</value>
+    <value>Dit is niet gevonden. Misschien is het verwijderd.</value>
   </data>
   <data name="TooManyRequestsException" xml:space="preserve">
     <value>Te veel verzoeken. Wacht een minuut en probeer het opnieuw.</value>
@@ -256,13 +256,13 @@
     <value>Geef een e-mail of telefoonnummer op.</value>
   </data>
   <data name="YouNeedToSignIn" xml:space="preserve">
-    <value>U moet zijn aangemeld om door te gaan.</value>
+    <value>Je moet zijn aangemeld om door te gaan.</value>
   </data>
   <data name="Title" xml:space="preserve">
     <value>Titel</value>
   </data>
   <data name="AreYouSureWannaDelete" xml:space="preserve">
-    <value>Weet u zeker dat u {0} wilt verwijderen?</value>
+    <value>Weet je zeker dat je {0} wilt verwijderen?</value>
   </data>
   <data name="Home" xml:space="preserve">
     <value>Home</value>
@@ -307,10 +307,10 @@
     <value>Versturen via Telegram ({0})</value>
   </data>
   <data name="PhoneCodeSentToWhatsApp" xml:space="preserve">
-    <value>Verstuurd naar uw WhatsApp.</value>
+    <value>Verstuurd naar je WhatsApp.</value>
   </data>
   <data name="PhoneCodeSentToTelegram" xml:space="preserve">
-    <value>Verstuurd naar uw Telegram.</value>
+    <value>Verstuurd naar je Telegram.</value>
   </data>
   <data name="PhoneCodeAlreadySentToWhatsApp" xml:space="preserve">
     <value>De code is al naar WhatsApp verstuurd.</value>
@@ -334,43 +334,43 @@
     <value>Er is een fout opgetreden tijdens het uploaden van het bestand</value>
   </data>
   <data name="HomeMessage" xml:space="preserve">
-    <value>Alles wat u ziet werkt al, op web, Android, iOS, Windows, macOS en Linux. Maak het van uzelf en publiceer het.</value>
+    <value>Alles wat je ziet werkt al, op web, Android, iOS, Windows, macOS en Linux. Maak het van jezelf en publiceer het.</value>
   </data>
   <data name="HomePageTitle" xml:space="preserve">
     <value>Home</value>
   </data>
   <data name="HomePanelTitle" xml:space="preserve">
-    <value>Uw app begint compleet</value>
+    <value>Je app begint compleet</value>
   </data>
   <data name="HomePanelSubtitle" xml:space="preserve">
-    <value>en is vanaf dag één van u</value>
+    <value>en is vanaf dag één van jou</value>
   </data>
   <data name="LearnMore" xml:space="preserve">
     <value>Meer informatie</value>
   </data>
     <data name="BitFabricMessage" xml:space="preserve">
-    <value>Deze app is gemaakt met bit Fabric. Uw AI-agent bouwt voort op een basis waarin alles al werkt, en de code is van u.</value>
+    <value>Deze app is gemaakt met bit Fabric. Je AI-agent bouwt voort op een basis waarin alles al werkt, en de code is van jou.</value>
   </data>
     <data name="StartYourOwn" xml:space="preserve">
-    <value>Start uw eigen project</value>
+    <value>Start je eigen project</value>
   </data>
     <data name="StartYourOwnMessage" xml:space="preserve">
-    <value>Beantwoord een paar vragen over uw product, en bit Fabric zet een project als dit op voor uw AI-agent.</value>
+    <value>Beantwoord een paar vragen over je product, en bit Fabric zet een project als dit op voor je AI-agent.</value>
   </data>
     <data name="CreateProject" xml:space="preserve">
     <value>Project maken</value>
   </data>
     <data name="WorksWithYourAIAgent" xml:space="preserve">
-    <value>Werkt met uw AI-agent</value>
+    <value>Werkt met je AI-agent</value>
   </data>
     <data name="WorksWithYourAIAgentMessage" xml:space="preserve">
     <value>Claude Code, GitHub Copilot, Codex, Cursor en andere lezen de eigen instructies en skills van het project.</value>
   </data>
     <data name="YoursFromTheStart" xml:space="preserve">
-      <value>Van begin af aan van u</value>
+      <value>Van begin af aan van jou</value>
     </data>
     <data name="YoursFromTheStartMessage" xml:space="preserve">
-      <value>De code, de database en de server zijn van begin af aan van u, dus er valt niets te exporteren.</value>
+      <value>De code, de database en de server zijn van begin af aan van jou, dus er valt niets te exporteren.</value>
     </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
     <value>Boilerplate, op web, Android, iOS, Windows, macOS en Linux, waarin alles al werkt.</value>
@@ -388,7 +388,7 @@
     <value>Afmelden</value>
   </data>
   <data name="SignOutPrompt" xml:space="preserve">
-    <value>Weet u zeker dat u wilt afmelden?</value>
+    <value>Weet je zeker dat je wilt afmelden?</value>
   </data>
   <data name="SignUp" xml:space="preserve">
     <value>Registreren</value>
@@ -427,7 +427,7 @@
     <value>Aanmelden als andere gebruiker</value>
   </data>
   <data name="YouAreSignedInAs" xml:space="preserve">
-    <value>U bent aangemeld als</value>
+    <value>Je bent aangemeld als</value>
   </data>
   <data name="Copy" xml:space="preserve">
     <value>Kopiëren</value>
@@ -464,7 +464,7 @@
   </data>
   <!--#if (sample == true || offlineDb == true) -->
   <data name="Todo" xml:space="preserve">
-    <value>Taak</value>
+    <value>Taken</value>
   </data>
   <!--#endif -->
   <!--#if (module == "Admin" || module == "Sales") -->
@@ -699,10 +699,10 @@
   </data>
   <!--#endif-->
     <data name="ConsentBannerTitle" xml:space="preserve">
-    <value>Uw privacy</value>
+    <value>Je privacy</value>
   </data>
     <data name="ConsentBannerMessage" xml:space="preserve">
-    <value>We willen graag wat informatie op uw apparaat opslaan die deze app niet nodig heeft om te werken. Uw aanmelding, het onthouden van uw taal en het melden van fouten gebeuren hoe dan ook.</value>
+    <value>We willen graag wat informatie op je apparaat opslaan die deze app niet nodig heeft om te werken. Je aanmelding, het onthouden van je taal en het melden van fouten gebeuren hoe dan ook.</value>
   </data>
     <data name="Accept" xml:space="preserve">
     <value>Accepteren</value>
@@ -724,7 +724,7 @@
   </data>
   <!--#if (signalR == true) -->
     <data name="OAuthScopeChatShortDescription" xml:space="preserve">
-    <value>De assistent van deze app namens u gebruiken.</value>
+    <value>De assistent van deze app namens jou gebruiken.</value>
   </data>
   <!--#endif -->
     <data name="Verify" xml:space="preserve">
@@ -806,13 +806,13 @@
     <value>Opnieuw</value>
   </data>
     <data name="ImageEditorCropHint" xml:space="preserve">
-    <value>Sleep over de afbeelding om het deel te markeren dat u wilt behouden.</value>
+    <value>Sleep over de afbeelding om het deel te markeren dat je wilt behouden.</value>
   </data>
     <data name="ImageEditorMoreFeatures" xml:space="preserve">
     <value>Wilt u meer functies voor fotobewerking aan uw project toevoegen?</value>
   </data>
     <data name="ImageEditorCouldNotOpenImage" xml:space="preserve">
-    <value>Deze afbeelding kan hier niet worden geopend om te bewerken. U kunt hem nog steeds ongewijzigd uploaden.</value>
+    <value>Deze afbeelding kan hier niet worden geopend om te bewerken. Je kunt hem nog steeds ongewijzigd uploaden.</value>
   </data>
     <data name="UploadImageAsIs" xml:space="preserve">
     <value>Ongewijzigd uploaden</value>
@@ -962,19 +962,19 @@
     <value>Een complete identiteitsoplossing</value>
   </data>
     <data name="HomeFeatureIdentityText" xml:space="preserve">
-    <value>Wachtwoorden, eenmalige codes, passkeys, tweefactorauthenticatie en aanmelden via sociale media, en uw gebruikers zien elke sessie en kunnen die beëindigen.</value>
+    <value>Wachtwoorden, eenmalige codes, passkeys, tweefactorauthenticatie en aanmelden via sociale media, en je gebruikers zien elke sessie en kunnen die beëindigen.</value>
   </data>
     <data name="HomeFeaturePrivacy" xml:space="preserve">
     <value>Privacy voorop</value>
   </data>
     <data name="HomeFeaturePrivacyText" xml:space="preserve">
-    <value>De gegevens van uw gebruikers blijven in uw eigen database, op uw eigen server, en zij kunnen inzien, downloaden en verwijderen wat u over hen bewaart, zoals de GDPR vraagt.</value>
+    <value>De gegevens van je gebruikers blijven in je eigen database, op je eigen server, en zij kunnen inzien, downloaden en verwijderen wat je over hen bewaart, zoals de GDPR vraagt.</value>
   </data>
     <data name="HomeFeatureReadyToShip" xml:space="preserve">
     <value>Klaar om te publiceren</value>
   </data>
     <data name="HomeFeatureReadyToShipText" xml:space="preserve">
-    <value>Build- en deploymentpipelines, health checks en logs zijn ingericht, zodat de app live gaat op uw eigen server.</value>
+    <value>Build- en deploymentpipelines, health checks en logs zijn ingericht, zodat de app live gaat op je eigen server.</value>
   </data>
     <data name="HomeFeatureFast" xml:space="preserve">
     <value>Snel en goed vindbaar</value>
@@ -1004,7 +1004,7 @@
     <value>platforms uit één codebase</value>
   </data>
     <data name="HomeNumberYours" xml:space="preserve">
-    <value>van u: de code, de data en de server</value>
+    <value>van jou: de code, de data en de server</value>
   </data>
     <!--#endif -->
   <data name="FeatureGroupManagement" xml:space="preserve">
@@ -1059,7 +1059,7 @@
     <value>De ontwikkelaarstools gebruiken</value>
   </data>
   <data name="FeatureDevToolsUseDescription" xml:space="preserve">
-    <value>Een AI-agent de logs, traces, database en instellingen van de draaiende app laten lezen via /dev-mcp, zonder iets te wijzigen, vanuit een sessie die met twee-factor-authenticatie is aangemeld, en de ingebouwde ontwikkelaarstools van de app, BevTools, openen op Blazor Server.</value>
+    <value>Een AI-agent de logs, traces, database en instellingen van de draaiende app laten lezen via /dev-mcp, zonder iets te wijzigen, vanuit een sessie die met tweefactorauthenticatie is aangemeld, en de ingebouwde ontwikkelaarstools van de app, BevTools, openen op Blazor Server.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
     <value>Gekoppelde applicaties beheren</value>
@@ -1176,7 +1176,7 @@
     <value>App-instellingen wijzigen</value>
   </data>
   <data name="FeatureAppSettingsManageDescription" xml:space="preserve">
-    <value>Zakelijke instellingen wijzigen, zoals wachtwoordregels en hoe lang inlogcodes geldig zijn, op de pagina App-instellingen.</value>
+    <value>Zakelijke instellingen wijzigen, zoals wachtwoordregels en hoe lang aanmeldcodes geldig zijn, op de pagina App-instellingen.</value>
   </data>
   <data name="FeatureAuditView" xml:space="preserve">
     <value>Activiteitenlog bekijken</value>
@@ -1233,7 +1233,7 @@
     <value>{0} openen</value>
   </data>
   <data name="AuditRowsAreKept" xml:space="preserve">
-    <value>Rijen kunnen niet worden gewijzigd of verwijderd. Ze worden na een jaar verwijderd.</value>
+    <value>Niemand kan een rij wijzigen of verwijderen. Oude rijen verdwijnen automatisch.</value>
   </data>
   <data name="AuditSomeoneFailedToSignIn" xml:space="preserve">
     <value>Iemand probeerde zich aan te melden bij {0} en dat mislukte.</value>
@@ -1281,10 +1281,10 @@
     <value>Wachtwoord gewijzigd</value>
   </data>
   <data name="AuditActionTwoFactorEnabled" xml:space="preserve">
-    <value>Tweestapsverificatie ingeschakeld</value>
+    <value>Tweefactorauthenticatie ingeschakeld</value>
   </data>
   <data name="AuditActionTwoFactorDisabled" xml:space="preserve">
-    <value>Tweestapsverificatie uitgeschakeld</value>
+    <value>Tweefactorauthenticatie uitgeschakeld</value>
   </data>
   <data name="AuditActionSessionRevoked" xml:space="preserve">
     <value>Sessie beëindigd</value>
@@ -1323,31 +1323,31 @@
     <value>Lid verwijderd uit</value>
   </data>
   <data name="AuditDoneToYouCreated" xml:space="preserve">
-    <value>heeft uw account aangemaakt</value>
+    <value>heeft je account aangemaakt</value>
   </data>
   <data name="AuditDoneToYouUpdated" xml:space="preserve">
-    <value>heeft uw account gewijzigd</value>
+    <value>heeft je account gewijzigd</value>
   </data>
   <data name="AuditDoneToYouSessionRevoked" xml:space="preserve">
-    <value>heeft uw sessie beëindigd</value>
+    <value>heeft je sessie beëindigd</value>
   </data>
   <data name="AuditDoneToYouPersonalDataExported" xml:space="preserve">
-    <value>heeft uw persoonsgegevens geëxporteerd</value>
+    <value>heeft je persoonsgegevens geëxporteerd</value>
   </data>
   <data name="AuditDoneToYouMemberAdded" xml:space="preserve">
-    <value>heeft u toegevoegd aan</value>
+    <value>heeft je toegevoegd aan</value>
   </data>
   <data name="AuditDoneToYouMemberRemoved" xml:space="preserve">
-    <value>heeft u verwijderd uit</value>
+    <value>heeft je verwijderd uit</value>
   </data>
   <data name="AuditDoneToYouFeatureGranted" xml:space="preserve">
-    <value>heeft u een functie toegekend</value>
+    <value>heeft je een functie toegekend</value>
   </data>
   <data name="AuditDoneToYouFeatureRevoked" xml:space="preserve">
-    <value>heeft een functie van u ingetrokken</value>
+    <value>heeft een functie van je ingetrokken</value>
   </data>
   <data name="AuditDoneToYouQuotaChanged" xml:space="preserve">
-    <value>heeft uw quotum gewijzigd</value>
+    <value>heeft je quotum gewijzigd</value>
   </data>
   <data name="AuditHistoryCreated" xml:space="preserve">
     <value>{0} heeft het toegevoegd</value>
@@ -1452,7 +1452,7 @@
     <value>Onjuiste code</value>
   </data>
   <data name="AuditReasonWrongTwoFactorCode" xml:space="preserve">
-    <value>Onjuiste tweestapscode</value>
+    <value>Onjuiste code voor tweefactorauthenticatie</value>
   </data>
   <data name="AuditValueUnlimited" xml:space="preserve">
     <value>Onbeperkt</value>
@@ -1503,16 +1503,16 @@
     <value>Geldigheid van de code om het wachtwoord te herstellen</value>
   </data>
   <data name="AppSettingTwoFactorTokenLifetime" xml:space="preserve">
-    <value>Geldigheid van de code voor inloggen in twee stappen</value>
+    <value>Geldigheid van de code voor tweefactorauthenticatie</value>
   </data>
   <data name="AppSettingOtpTokenLifetime" xml:space="preserve">
-    <value>Geldigheid van de inlogcode</value>
+    <value>Geldigheid van de aanmeldcode</value>
   </data>
   <data name="AppSettingUnconfirmedUsersRetention" xml:space="preserve">
     <value>Onbevestigde accounts bewaren gedurende</value>
   </data>
   <data name="AppSettingUnconfirmedUsersRetentionDescription" xml:space="preserve">
-    <value>Een account dat zijn e-mailadres of telefoonnummer nooit heeft bevestigd en nooit heeft ingelogd, wordt hierna verwijderd.</value>
+    <value>Een account dat zijn e-mailadres of telefoonnummer nooit heeft bevestigd en zich nooit heeft aangemeld, wordt hierna verwijderd.</value>
   </data>
   <data name="AppSettingAuditRetention" xml:space="preserve">
     <value>Activiteitenlog bewaren gedurende</value>
@@ -1583,7 +1583,7 @@
     <value>AI-chat</value>
   </data>
   <data name="AppSettingAiChatDescription" xml:space="preserve">
-    <value>Wie met de AI kan chatten. De AI-aanbieder rekent elk antwoord af, dus de chat beperken tot ingelogde gebruikers, of hem uitzetten, verlaagt die kosten meteen.</value>
+    <value>Wie met de AI kan chatten. De AI-aanbieder rekent elk antwoord af, dus de chat beperken tot aangemelde gebruikers, of hem uitzetten, verlaagt die kosten meteen.</value>
   </data>
   <data name="AppSettingAssistantName" xml:space="preserve">
     <value>Naam van de assistent</value>
@@ -1614,7 +1614,7 @@
     <value>Uit voor iedereen, ook beheerders</value>
   </data>
   <data name="FeatureAccessSignedIn" xml:space="preserve">
-    <value>Ingelogde gebruikers</value>
+    <value>Aangemelde gebruikers</value>
   </data>
   <data name="FeatureAccessEveryone" xml:space="preserve">
     <value>Iedereen, ook bezoekers</value>
@@ -1677,7 +1677,7 @@
     <value>Nieuw dashboard (bèta)</value>
   </data>
   <data name="ExampleSwitchNewDashboardDescription" xml:space="preserve">
-    <value>Probeer een nieuwe pagina uit met ingelogde gebruikers voordat iedereen hem krijgt.</value>
+    <value>Probeer een nieuwe pagina uit met aangemelde gebruikers voordat iedereen hem krijgt.</value>
   </data>
   <data name="ExampleSwitchGuestCheckout" xml:space="preserve">
     <value>Afrekenen als gast</value>
@@ -1696,7 +1696,7 @@
     <value>Goed gemaakte spullen, één voor één gekozen</value>
   </data>
   <data name="StoreHeroMessage" xml:space="preserve">
-    <value>Blader per categorie, of zoek wat u in gedachten hebt.</value>
+    <value>Blader per categorie, of zoek wat je in gedachten hebt.</value>
   </data>
   <data name="StoreShopNow" xml:space="preserve">
     <value>Nu shoppen</value>
@@ -1708,7 +1708,7 @@
     <value>Gratis bezorging</value>
   </data>
   <data name="StorePromiseDeliveryText" xml:space="preserve">
-    <value>Bij u thuis in 3 tot 5 werkdagen.</value>
+    <value>Bij je thuis in 3 tot 5 werkdagen.</value>
   </data>
   <data name="StorePromiseReturns" xml:space="preserve">
     <value>Eenvoudig retourneren</value>
@@ -1750,7 +1750,7 @@
     <value>Klanten</value>
   </data>
     <data name="NavMenuCustomersLine" xml:space="preserve">
-    <value>Wie bij u koopt, en wat</value>
+    <value>Wie bij je koopt, en wat</value>
   </data>
     <data name="NavMenuPayments" xml:space="preserve">
     <value>Betalingen</value>
@@ -1789,7 +1789,7 @@
     <value>Wie wat mag in de app</value>
   </data>
     <data name="NavMenuUsersLine" xml:space="preserve">
-    <value>Iedereen met een account</value>
+    <value>De mensen die zich hier kunnen aanmelden</value>
   </data>
     <data name="NavMenuAppSettingsLine" xml:space="preserve">
     <value>Instellingen en schakelaars, gewijzigd zonder nieuwe release</value>
@@ -1798,7 +1798,7 @@
     <value>Wie wat heeft gewijzigd, en wanneer</value>
   </data>
     <data name="NavMenuOAuthClientsLine" xml:space="preserve">
-    <value>Apps die inloggen met de accounts van uw gebruikers</value>
+    <value>Apps waarin mensen zich aanmelden met de accounts van je gebruikers</value>
   </data>
     <data name="NavMenuBackgroundJobsLine" xml:space="preserve">
       <value>Wat er op de achtergrond draait, en wanneer</value>
@@ -1817,16 +1817,16 @@
     <value>De pagina {0} komt eraan.</value>
   </data>
     <data name="ComingSoonAlreadyInYourApp" xml:space="preserve">
-    <value>Al in uw app</value>
+    <value>Al in je app</value>
   </data>
     <data name="ComingSoonHasIdentity" xml:space="preserve">
-    <value>Een complete identiteitsoplossing, van inloggen met sociale accounts en passkeys tot tweestapsverificatie</value>
+    <value>Een complete identiteitsoplossing, van aanmelden met sociale accounts en passkeys tot tweefactorauthenticatie</value>
   </data>
     <data name="ComingSoonHasApps" xml:space="preserve">
     <value>Apps voor web, Android, iOS, Windows en macOS vanuit één codebase</value>
   </data>
     <data name="ComingSoonHasUserGroups" xml:space="preserve">
-    <value>Gebruikersgroepen die bepalen wie in uw team wat mag</value>
+    <value>Gebruikersgroepen die bepalen wie in je team wat mag</value>
   </data>
     <!--#if (multitenant == true) -->
     <data name="ComingSoonHasTenants" xml:space="preserve">
@@ -1834,11 +1834,11 @@
   </data>
     <!--#endif -->
     <data name="ComingSoonHasAppSettings" xml:space="preserve">
-    <value>Instellingen en schakelaars die u wijzigt zonder nieuwe release</value>
+    <value>Instellingen en schakelaars die je wijzigt zonder nieuwe release</value>
   </data>
     <!--#if (signalR == true) -->
     <data name="ComingSoonHasAiChat" xml:space="preserve">
-    <value>Een AI-chatbot die uw klanten antwoordt en in de app voor hen handelt</value>
+    <value>Een AI-chatbot die je klanten antwoordt en in de app voor hen handelt</value>
   </data>
     <!--#endif -->
     <!--#if (notification == true) -->
@@ -1895,10 +1895,10 @@
     <value>Ingeschakeld</value>
   </data>
   <data name="AuditDoneToYouDisabled" xml:space="preserve">
-    <value>heeft uw toegang uitgeschakeld</value>
+    <value>heeft je toegang uitgeschakeld</value>
   </data>
   <data name="AuditDoneToYouEnabled" xml:space="preserve">
-    <value>heeft uw toegang ingeschakeld</value>
+    <value>heeft je toegang ingeschakeld</value>
   </data>
   <data name="NotAuthorizedStepsLeft" xml:space="preserve">
     <value>Nog {0} stappen</value>

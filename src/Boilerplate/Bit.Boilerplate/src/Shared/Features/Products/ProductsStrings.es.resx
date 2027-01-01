@@ -119,7 +119,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ProductCouldNotBeFound" xml:space="preserve">
-    <value>Entidad de producto no encontrada</value>
+    <value>No se encontró el producto</value>
   </data>
   <data name="AltText" xml:space="preserve">
     <value>Texto alternativo</value>
@@ -338,7 +338,7 @@
     <value>Mostrar más opiniones</value>
   </data>
   <data name="ProductReviewShopper" xml:space="preserve">
-    <value>Alguien que compró</value>
+    <value>Un cliente</value>
   </data>
   <data name="ProductReview" xml:space="preserve">
     <value>Opinión</value>

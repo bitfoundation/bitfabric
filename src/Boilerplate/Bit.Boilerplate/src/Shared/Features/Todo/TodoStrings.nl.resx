@@ -137,7 +137,7 @@
     <value>Taakitem niet gevonden</value>
   </data>
   <data name="TodoPageTitle" xml:space="preserve">
-    <value>Taak</value>
+    <value>Taken</value>
   </data>
   <data name="DeleteTodoItem" xml:space="preserve">
     <value>Taakitem verwijderen</value>
@@ -153,7 +153,7 @@
   </data>
   <!--#if (offlineDb == true)-->
   <data name="OfflineTodoSynced" xml:space="preserve">
-    <value>Gesynchroniseerd met uw andere apparaten.</value>
+    <value>Gesynchroniseerd met je andere apparaten.</value>
   </data>
   <data name="OfflineTodoSyncing" xml:space="preserve">
     <value>Synchroniseren…</value>
@@ -162,10 +162,10 @@
     <value>U bent offline. Uw wijzigingen blijven op dit apparaat en worden verzonden zodra u online bent.</value>
   </data>
   <data name="OfflineTodoSyncFailed" xml:space="preserve">
-    <value>Synchroniseren is niet gelukt. Uw wijzigingen blijven op dit apparaat.</value>
+    <value>Synchroniseren is niet gelukt. Je wijzigingen blijven op dit apparaat.</value>
   </data>
   <data name="OfflineTodoNeedsDecision" xml:space="preserve">
-    <value>Sommige wijzigingen wachten op uw keuze.</value>
+    <value>Sommige wijzigingen wachten op je keuze.</value>
   </data>
   <data name="OfflineTodoRenamedTwice" xml:space="preserve">
     <value>Op twee apparaten hernoemd</value>
@@ -174,7 +174,7 @@
     <value>Titel kiezen</value>
   </data>
   <data name="OfflineTodoWhichTitle" xml:space="preserve">
-    <value>Welke titel wilt u behouden?</value>
+    <value>Welke titel wil je behouden?</value>
   </data>
   <data name="OfflineTodoOnThisDevice" xml:space="preserve">
     <value>Op dit apparaat, {0}</value>
@@ -183,7 +183,7 @@
     <value>Op een ander apparaat, {0}</value>
   </data>
   <data name="OfflineTodoConflictHint" xml:space="preserve">
-    <value>Wilt u deze vraag niet in uw eigen app? Vraag uw AI-agent om een andere regel, zoals altijd de nieuwste titel behouden.</value>
+    <value>Wil je deze vraag niet in je eigen app? Vraag je AI-agent om een andere regel, zoals altijd de nieuwste titel behouden.</value>
   </data>
   <data name="OfflineTodoRejected" xml:space="preserve">
     <value>De server heeft deze wijziging niet geaccepteerd.</value>
@@ -192,7 +192,7 @@
     <value>Foto's toevoegen</value>
   </data>
   <data name="OfflineTodoPhotoNotDownloaded" xml:space="preserve">
-    <value>Deze foto wordt gedownload zodra u online bent.</value>
+    <value>Deze foto wordt gedownload zodra je online bent.</value>
   </data>
   <data name="OfflineTodoMaxPhotos" xml:space="preserve">
     <value>Een taak kan maximaal {0} foto's hebben.</value>
