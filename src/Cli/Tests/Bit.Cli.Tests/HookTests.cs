@@ -486,7 +486,8 @@ public class HookTests
         var worktree = Path.Combine(host.Root, "Contoso.Worktrees", "cart");
         await GitAsync(repository, "worktree", "add", "-q", "-b", "cart", worktree);
         Assert.IsFalse(File.Exists(Path.Combine(worktree, "ran.txt")));
-        Assert.AreEqual(Path.GetFullPath(hooks), Path.GetFullPath((await GitAsync(worktree, "rev-parse", "--git-path", "hooks")).Trim(), worktree));
+        string[] whereHooksAre = ["rev-parse", "--path-format=absolute", "--git-path", "hooks"];
+        Assert.AreEqual(await GitAsync(repository, whereHooksAre), await GitAsync(worktree, whereHooksAre));
 
         File.WriteAllText(Path.Combine(hooks, "pre-commit"), commit.Replace("exit 1", "exit 0", StringComparison.Ordinal));
         await SetUpAsync(host, worktree);
