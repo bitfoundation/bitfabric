@@ -24,7 +24,7 @@
         <PackAsToolShimRuntimeIdentifiers>win-x64;win-arm64</PackAsToolShimRuntimeIdentifiers>
         <Title>bit CLI</Title>
         <PackageDescription>Creates bit Fabric projects that are ready to run on Windows, macOS and Linux, translates .resx files with an LLM, decodes stack traces minified by Bit.Minifier and writes AOT profiles for Blazor WebAssembly apps.</PackageDescription>
-        <PackageTags>$(PackageTags);bit;cli;Blazor;MAUI;Aspire;template;resx;translation;WebAssembly;AOT</PackageTags>
+        <PackageTags>$(PackageTags);bit;cli;Blazor;MAUI;Aspire;template;resx;translation;localization;tunnel;WebAssembly;AOT;AI;agents</PackageTags>
         <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     </PropertyGroup>
 
@@ -34,7 +34,6 @@
         <PackageReference Include="Microsoft.Extensions.AI" Version="11.1.0" />
         <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="11.1.0" />
         <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="11.0.1" />
-        <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="11.0.1" />
         <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.1" />
         <PackageReference Include="Microsoft.Extensions.FileSystemGlobbing" Version="11.0.1" />
         <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
