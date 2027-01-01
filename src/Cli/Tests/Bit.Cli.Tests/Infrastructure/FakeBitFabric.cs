@@ -90,10 +90,15 @@ public sealed class FakeBitFabric : HttpMessageHandler
 
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
+        var path = request.RequestUri!.AbsolutePath;
+
+        if (path is "/api/v1/ReleaseNotes/GetVersions")
+        {
+            Interlocked.Increment(ref versionRequests);
+        }
+
         if (Online is false)
             throw new HttpRequestException("No such host is known. (api.bitfabric.co:443)");
-
-        var path = request.RequestUri!.AbsolutePath;
 
         if (request.Method == HttpMethod.Post && path is "/api/v1/License/Trial")
         {
@@ -113,8 +118,6 @@ public sealed class FakeBitFabric : HttpMessageHandler
 
         if (request.Method == HttpMethod.Get && path is "/api/v1/ReleaseNotes/GetVersions")
         {
-            Interlocked.Increment(ref versionRequests);
-
             return new HttpResponseMessage(HttpStatusCode.OK)
             {
                 Content = new StringContent(JsonSerializer.Serialize(Versions.Select(version => new { version, releasedOn = "2026-12-01", isPrerelease = version.Contains('-', StringComparison.Ordinal) })), Encoding.UTF8, "application/json")

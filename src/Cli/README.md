@@ -630,12 +630,12 @@ bit finds a project's parts where bit Boilerplate puts them. A project that rena
 
 ## Staying up to date
 
-`bit new` creates every project from the newest bit Boilerplate, a prerelease as well as a release. As it starts, it looks up the newest bit: the newest version bit Fabric's release notes list (`api.bitfabric.co/api/v1/ReleaseNotes/GetVersions`, the list the `GetBitFabricReleases` tool reads too) that this machine's NuGet sources have. A version on NuGet that the list leaves out, such as a prerelease with a problem, is never one bit moves to, and without an answer from bit Fabric, within 5 seconds, bit stays as it is this time. When a newer one is out, it installs it next to itself in `~/.bitplatform/cli`, and the same command carries on with it in the same terminal, so nothing is asked twice. When the run ends, the installed global tool updates to that version in the background, with its log in `~/.bitplatform/logs`.
+`bit new` creates every project from the newest bit Boilerplate, a prerelease as well as a release. As it starts, it looks up the newest bit: the newest version bit Fabric's release notes list (`api.bitfabric.co/api/v1/ReleaseNotes/GetVersions`, the list the `GetBitFabricReleases` tool reads too) that your NuGet sources have, whatever a `NuGet.config` in the folder you run it in says. A version on NuGet that the list leaves out, such as a prerelease with a problem, is never one bit moves to, and without an answer from bit Fabric, within 5 seconds, bit stays as it is this time. When a newer one is out, it installs it next to itself in `~/.bitplatform/cli`, and the same command carries on with it in the same terminal, so nothing is asked twice. When the run ends, the installed global tool updates to that version in the background, with its log in `~/.bitplatform/logs`.
 
 - `--template-version <version>` hands the run to the bit of that version, which knows that template best, and leaves the installed bit as it is.
 - It never happens in CI, with `--template-package`, under `dnx`, which runs the version you ask it for, or in a build from source, so CI and local builds always run the code they were built from.
 - `--no-update`, or `BIT_CLI_NO_UPDATE=1`, keeps the bit you have, and `BIT_CLI_VERSION=<version>` creates it with that bit, as `--template-version` does.
-- `bit update` updates the installed bit on request. `bit update --check` only prints the newest version, changing nothing: bit Boilerplate and the `Bit.*` packages ship under the same version, so it is the newest release a project can move to, the one its skills read.
+- `bit update` updates the installed bit on request. When bit Fabric's list no longer has the version you're on, it gives the command that moves you to the newest one it has. `bit update --check` only prints the newest version, changing nothing: bit Boilerplate and the `Bit.*` packages ship under the same version, so it is the newest release a project can move to, the one its skills read.
 - In a project's folder every command keeps bit up to date as well, as the next section describes.
 
 ### The bit a project works with
@@ -653,7 +653,7 @@ In a project's folder, or any folder under it, bit runs the project's commands w
 }
 ```
 
-When another bit is the one to run the command, bit takes it from `~/.bitplatform/cli` when it is already there, otherwise from this machine's NuGet sources, one version bit Fabric's release notes list (as above; a version older than the list's first, which it doesn't speak for, comes from NuGet alone). Without an answer from bit Fabric, only a bit already in `~/.bitplatform/cli` runs it, and the same command carries on with it in the same terminal, with the same exit code. When that one is newer than yours, the installed global tool also updates to it once the run ends, so the next command runs directly. When it is older, yours stays installed, and only that project's commands run with the older one.
+When another bit is the one to run the command, bit takes it from `~/.bitplatform/cli` when it is already there, otherwise from this machine's NuGet sources, one version bit Fabric's release notes list (as above; a version older than the list's first, which it doesn't speak for, comes from NuGet alone). Without an answer from bit Fabric, only a bit already in `~/.bitplatform/cli` that the list had when it last answered runs it. The same command carries on with it in the same terminal, with the same exit code. When that one is newer than yours, the installed global tool also updates to it once the run ends, so the next command runs directly. When it is older, yours stays installed, and only that project's commands run with the older one.
 
 When the project is on an older bit Boilerplate than the newest bit, bit says so with every command, and `bit diff` shows what changed.
 
@@ -668,10 +668,10 @@ bit update --unlock
 BIT_CLI_VERSION=11.3.0 bit run
 ```
 
-- `bit update --lock <version>` writes it into the nearest `bit.json`, as `"cli": { "version": "11.3.0" }`; without a version, it locks the bit that runs it. Commit `bit.json`, so the whole team and CI run it too. `bit update --unlock` takes it out.
+- `bit update --lock <version>` writes it into the nearest `bit.json`, as `"cli": { "version": "11.3.0" }`; without a version, it locks the bit that runs it. A version bit Fabric's list doesn't have is locked with a warning. Commit `bit.json`, so the whole team and CI run it too. `bit update --unlock` takes it out.
 - In that project every command runs with that bit, from `~/.bitplatform/cli` or NuGet as above, in CI and under `BIT_CLI_NO_UPDATE` too. No newer bit is looked for, and the installed one isn't updated by it. When it can't be downloaded, the command stops rather than run with another bit.
 - `BIT_CLI_VERSION=<version>` runs one command with that bit, in any folder, before a project's lock: `$env:BIT_CLI_VERSION = '11.3.0'` in PowerShell.
-- A version the project's bit Boilerplate doesn't work with, one older than it or past its `maxVersion`, is refused, both when it is locked and when a command would run with it, with what the project needs.
+- A version the project's bit Boilerplate doesn't work with, one older than it or past its `maxVersion`, is refused, both when it is locked and when a command would run with it, with what the project needs. So is a lock in `bit.json` that isn't a version.
 - `bit diff` runs with the locked bit too: unlock, or lock a newer one, to move the project to a newer bit Boilerplate.
 
 - `bit diff` always runs with the newest bit of all, and looks for it every time. It upgrades the project to the version of the bit that runs it, so an older one would stop at its own version.
@@ -680,10 +680,10 @@ BIT_CLI_VERSION=11.3.0 bit run
 - `bit setup`, `bit clean`, `bit rename` and a command with `--project` go by the folder they're given, not the one they run in. `bit setup` with a repository's address checks right after cloning it.
 - bit looks the other bit up, and downloads it, from its own folder, so the project's `global.json` and `NuGet.config` have no say in it: it works before the project's .NET SDK is installed.
 - A stable bit moves to a prerelease as well: bit Fabric's release notes list only the prereleases a project may move to, so the newest one they list that NuGet has is the newest bit, whatever bit you have.
-- When a bit the project needs can't be found or downloaded, such as without a connection, bit says so and goes on with the one you have. It doesn't try again for 15 minutes, so the commands in between don't wait for it. The same goes for a newer bit that was found and couldn't be downloaded, while a look that finds nothing newer isn't repeated until the next day. An update of the installed bit that didn't get through is tried again an hour later.
+- When a bit the project needs can't be found or downloaded, such as without a connection, bit says so and goes on with the one you have. It doesn't try again for 15 minutes, so the commands in between don't wait for it. The same goes for a newer bit that was found and couldn't be downloaded, while a look that finds nothing newer isn't repeated until the next day. An update of the installed bit that didn't get through is tried again an hour later, and `bit update` names its log. On Windows it waits until no other bit runs, such as the one behind VS Code's extension.
 - Ctrl+C is the other bit's to handle, as if you had run it yourself, and a SIGTERM sent to bit is passed on to it.
 - In CI, under `dnx`, in a `--tool-path` install and with `BIT_CLI_NO_UPDATE=1`, bit runs the version you gave it: it never looks for a newer one, and only says so when the project needs another one. A build from source doesn't check.
-- A copy a project used stays in `~/.bitplatform/cli` for 30 days after its last use. `bit new` deletes the others once the installed bit is at least as new. A copy that turns out to be broken is removed, and the next command gets it again.
+- A copy a project used stays in `~/.bitplatform/cli` for 30 days after its last use. When bit gets another copy, it deletes the others the installed bit has caught up with. A copy that turns out to be broken is removed, and the next command gets it again.
 
 ## What it changes on your machine
 

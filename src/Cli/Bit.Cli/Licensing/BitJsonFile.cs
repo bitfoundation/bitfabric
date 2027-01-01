@@ -124,6 +124,31 @@ public sealed class BitJsonFile
         Save();
     }
 
+    /// <summary>Locks the project to one bit, its <c>cli</c>'s <c>version</c>, or to none.</summary>
+    public void SetLockedBit(string? version)
+    {
+        if (root["cli"] is not JsonObject cli)
+        {
+            root["cli"] = cli = [];
+        }
+
+        if (version is null)
+        {
+            cli.Remove("version");
+        }
+        else
+        {
+            cli["version"] = version;
+        }
+
+        if (cli.Count is 0)
+        {
+            root.Remove("cli");
+        }
+
+        Save();
+    }
+
     private string? Text(string property) => root[property] is JsonValue value && value.TryGetValue<string>(out var text) ? text.Trim() : null;
 
     private void Set(string property, string value, string after)

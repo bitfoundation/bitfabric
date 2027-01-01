@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.Net;
 using Bit.Cli.Infrastructure;
 using Bit.Cli.Projects;
@@ -426,6 +426,7 @@ public class OutdatedTests
         Assert.IsLessThan(0, VersionOrder.Compare("11.0.0-pre-25", "11.0.0"));
         Assert.IsLessThan(0, VersionOrder.Compare("1.9.0", "1.10.0"));
         Assert.AreEqual(0, VersionOrder.Compare("v5.0.0", "5.0.0"));
+        Assert.AreEqual(0, VersionOrder.Compare("1.6", "1.6.0"));
         Assert.IsTrue(VersionOrder.Covers("v5", "v5.2.1"));
         Assert.IsFalse(VersionOrder.Covers("v5", "v6.0.0"));
         Assert.IsFalse(VersionOrder.Covers("5.0.0", "5.0.1"));
