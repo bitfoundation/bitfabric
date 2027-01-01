@@ -1,4 +1,5 @@
 using System.Reflection;
+using Bit.Fabric.Server.Api.Features.Attachments;
 using Bit.Fabric.Server.Api.Features.Identity;
 using Bit.Fabric.Shared.Features.AppSettings;
 using Bit.Fabric.Shared.Features.Audit;
@@ -40,7 +41,12 @@ public class ManagementAsksForAVerifiedSessionTests
             .Where(page => page.Policies.Intersect(pagePolicies).Any()).ToArray();
 
         // What gives a management page its data asks for the page's own feature.
-        var pagesFeatures = managementPages.SelectMany(page => page.Policies).Append(AppFeatures.Management.AppSettings_Manage).Intersect(managementFeatures).ToArray();
+        var pagesFeatures = managementPages.SelectMany(page => page.Policies).Append(AppFeatures.Management.AppSettings_Manage)
+            .Append(AppFeatures.Management.Tenant_Manage)
+            .Intersect(managementFeatures).ToArray();
+
+        // A team's logo changes without a confirmation, as a profile picture does.
+        string[] withoutConfirmation = [$"{nameof(AttachmentController)}.{nameof(AttachmentController.UploadTeamLogo)}", $"{nameof(AttachmentController)}.{nameof(AttachmentController.DeleteTeamLogo)}"];
 
         var managementEndpoints = typeof(UserManagementController).Assembly.GetTypes()
             .Where(type => type.IsAssignableTo(typeof(ControllerBase)) && type.IsAbstract is false)
@@ -52,7 +58,9 @@ public class ManagementAsksForAVerifiedSessionTests
         Assert.IsNotEmpty(managementPages);
         Assert.IsNotEmpty(managementEndpoints);
         Assert.AreEqual("", string.Join(", ", managementPages.Concat(managementEndpoints)
-            .Where(item => item.Policies.Contains(AuthPolicies.ELEVATED_ACCESS) is false).Select(item => item.Name)), "These open, or answer, a session that confirmed nothing.");
+            .Where(item => item.Policies.Contains(AuthPolicies.ELEVATED_ACCESS) is false && withoutConfirmation.Contains(item.Name) is false).Select(item => item.Name)), "These open, or answer, a session that confirmed nothing.");
+        Assert.AreEqual("", string.Join(", ", managementPages.Concat(managementEndpoints)
+            .Where(item => item.Policies.Contains(AppFeatures.Management.Tenant_Manage) && item.Policies.Contains(AuthPolicies.PRIVILEGED_ACCESS) is false).Select(item => item.Name)), "These open, or answer, a session past the limit of privileged ones.");
     }
 
     [TestMethod]

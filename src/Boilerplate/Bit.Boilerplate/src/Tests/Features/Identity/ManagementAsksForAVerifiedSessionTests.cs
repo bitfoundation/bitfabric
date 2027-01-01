@@ -45,7 +45,11 @@ public class ManagementAsksForAVerifiedSessionTests
             .Where(page => page.Policies.Intersect(pagePolicies).Any()).ToArray();
 
         // What gives a management page its data asks for the page's own feature.
-        var pagesFeatures = managementPages.SelectMany(page => page.Policies).Append(AppFeatures.Management.AppSettings_Manage).Intersect(managementFeatures).ToArray();
+        var pagesFeatures = managementPages.SelectMany(page => page.Policies).Append(AppFeatures.Management.AppSettings_Manage)
+            //#if (multitenant == true)
+            .Append(AppFeatures.Management.Tenant_Manage)
+            //#endif
+            .Intersect(managementFeatures).ToArray();
 
         var managementEndpoints = typeof(UserManagementController).Assembly.GetTypes()
             .Where(type => type.IsAssignableTo(typeof(ControllerBase)) && type.IsAbstract is false)
@@ -58,6 +62,8 @@ public class ManagementAsksForAVerifiedSessionTests
         Assert.IsNotEmpty(managementEndpoints);
         Assert.AreEqual("", string.Join(", ", managementPages.Concat(managementEndpoints)
             .Where(item => item.Policies.Contains(AuthPolicies.ELEVATED_ACCESS) is false).Select(item => item.Name)), "These open, or answer, a session that confirmed nothing.");
+        Assert.AreEqual("", string.Join(", ", managementPages.Concat(managementEndpoints)
+            .Where(item => item.Policies.Contains(AuthPolicies.PRIVILEGED_ACCESS) is false).Select(item => item.Name)), "These open, or answer, a session past the limit of privileged ones.");
     }
 
     [TestMethod]

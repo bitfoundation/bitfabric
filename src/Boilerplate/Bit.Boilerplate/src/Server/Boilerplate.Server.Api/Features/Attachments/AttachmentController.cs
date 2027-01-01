@@ -82,6 +82,7 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
     [HttpPost]
     [RequestSizeLimit(MaxUploadSizeBytes)]
     [Authorize(Policy = AuthPolicies.TENANT_SELECTED), Authorize(Policy = AppFeatures.Management.Tenant_Manage)]
+    [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task<IActionResult> UploadTenantLogo(IFormFile? file, CancellationToken cancellationToken)
     {
         var tenant = await GetCurrentTenant(cancellationToken);
@@ -152,6 +153,7 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
     //#if (multitenant == true)
     [HttpDelete]
     [Authorize(Policy = AuthPolicies.TENANT_SELECTED), Authorize(Policy = AppFeatures.Management.Tenant_Manage)]
+    [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task DeleteTenantLogo(CancellationToken cancellationToken)
     {
         await SetTenantLogo(await GetCurrentTenant(cancellationToken), logoId: null, cancellationToken);
