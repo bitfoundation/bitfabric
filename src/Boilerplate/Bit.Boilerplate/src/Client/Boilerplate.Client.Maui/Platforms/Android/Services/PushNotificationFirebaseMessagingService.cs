@@ -35,9 +35,6 @@ public partial class PushNotificationFirebaseMessagingService : FirebaseMessagin
             var services = IPlatformApplication.Current!.Services;
             var localizer = services.GetRequiredService<IStringLocalizer<AppStrings>>();
 
-            // Use the following code to get the action value from the push notification.
-            // message.Data.TryGetValue("action", out var messageAction);
-
             var notification = message.GetNotification();
             var title = notification!.Title;
             var body = notification.Body;

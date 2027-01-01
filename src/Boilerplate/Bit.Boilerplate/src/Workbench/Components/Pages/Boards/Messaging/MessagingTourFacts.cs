@@ -292,7 +292,7 @@ public static class MessagingTourFacts
             new GuideVisual(MessagingVisuals.PushFlow),
             new GuideText("Notifications are off on a device until the user turns them on with the switch in the app menu. The choice is kept on the device and covers push and the server's in-app messages alike; turning it on asks for the platform's permission, subscribes, and the server answers with a welcome notification that proves the setup works."),
             new GuideCode(MessagingFacts.NotificationSwitch),
-            new GuideText("`IPushNotificationService` has an implementation per platform: `WebPushNotificationService`, `AndroidPushNotificationService`, `iOSPushNotificationService`, `MacCatalystPushNotificationService`, `WindowsPushNotificationService` and `LinuxPushNotificationService`. Their base subscribes on every change of user, and only while the device has opted in:"),
+            new GuideText("`IPushNotificationService` has an implementation per platform: `WebPushNotificationService`, `AndroidPushNotificationService`, `ApplePushNotificationService` for iOS and macOS, `WindowsPushNotificationService` and `LinuxPushNotificationService`. Their base subscribes on every change of user, and only while the device has opted in:"),
             new GuideCode(MessagingFacts.ClientSubscribe),
             new GuideList(
                 "The push endpoints take anonymous calls, and are rate limited.",

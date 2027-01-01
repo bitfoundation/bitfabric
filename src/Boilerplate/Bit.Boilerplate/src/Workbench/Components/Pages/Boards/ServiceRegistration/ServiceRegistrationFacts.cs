@@ -352,8 +352,8 @@ public static class ServiceRegistrationFacts
     [
         ["Web (the browser, and the server while it prerenders)", "`WebPushNotificationService`", "`AddClientWebProjectServices`, Client.Web's `Program.Services.cs`"],
         ["Android", "`AndroidPushNotificationService`", "`IAndroidServiceCollectionExtensions.cs`"],
-        ["iOS", "`iOSPushNotificationService`", "`IIosServiceCollectionExtensions.cs`"],
-        ["macOS", "`MacCatalystPushNotificationService`", "`IMacServiceCollectionExtensions.cs`"],
+        ["iOS", "`ApplePushNotificationService`", "`IIosServiceCollectionExtensions.cs`"],
+        ["macOS", "`ApplePushNotificationService`", "`IMacServiceCollectionExtensions.cs`"],
         ["Windows (MAUI)", "`WindowsPushNotificationService`, in Client.Maui", "`IWindowsServiceCollectionExtensions.cs`"],
         ["Windows Forms", "`WindowsPushNotificationService`, in Client.Windows", "Client.Windows' `Program.Services.cs`"],
         ["Linux", "`LinuxPushNotificationService`, in Client.Linux", "Client.Linux's `ILinuxServiceCollectionExtensions.cs`"]

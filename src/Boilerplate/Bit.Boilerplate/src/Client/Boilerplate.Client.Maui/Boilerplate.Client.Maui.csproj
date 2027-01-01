@@ -4,8 +4,6 @@
         <TargetFrameworks>net11.0-android;net11.0-ios;net11.0-maccatalyst</TargetFrameworks>
         <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net11.0-windows10.0.19041.0</TargetFrameworks>
         <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('linux'))">net11.0-android</TargetFrameworks>
-        <!-- Uncomment to also build the tizen app. You will need to install tizen by following this: https://github.com/Samsung/Tizen.NET -->
-        <!-- <TargetFrameworks>$(TargetFrameworks);net11.0-tizen</TargetFrameworks> -->
         <OutputType>Exe</OutputType>
         <UseMaui>true</UseMaui>
         <SingleProject>true</SingleProject>
@@ -68,7 +66,6 @@
     
     <PropertyGroup Condition="$(TargetFramework.Contains('-android')) and '$(Environment)' != 'Development'">
         <AndroidLinkTool>r8</AndroidLinkTool>
-        <AndroidUseAapt2>True</AndroidUseAapt2>
 <!--/+:msbuild-conditional:noEmit -->
         <UseMonoRuntime Condition=" '$(framework)' == 'net10.0' ">false</UseMonoRuntime>
 <!--/-:msbuild-conditional:noEmit -->
@@ -171,6 +168,11 @@
 <!--/-:msbuild-conditional:noEmit -->
     </ItemGroup>
 
+    <ItemGroup>
+        <!-- What iOS and macOS share -->
+        <MauiPlatformSpecificFolder Include="Platforms\Apple" TargetPlatformIdentifiers="ios;maccatalyst" />
+    </ItemGroup>
+
     <ItemGroup Condition="$(TargetFramework.Contains('-ios'))">
         <BundleResource Include="Platforms\iOS\PrivacyInfo.xcprivacy" LogicalName="PrivacyInfo.xcprivacy" />
     </ItemGroup>
@@ -199,7 +201,7 @@
         <MauiIcon Include="Resources\AppIcon\appicon.svg" Color="#0065EF" />
 
         <!-- Customize App icon for Android -->
-        <MauiIcon Condition="$(TargetFramework.Contains('-android'))" Update="Resources\AppIcon\appicon.svg" Color="#0065EF" ForegroundScale="0.68" />
+        <MauiIcon Condition="$(TargetFramework.Contains('-android'))" Update="Resources\AppIcon\appicon.svg" ForegroundScale="0.68" />
 
         <!-- Splash Screen -->
         <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#0D2960" BaseSize="128,128" />

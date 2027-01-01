@@ -1,6 +1,5 @@
 // [mirror] IPushNotificationService - subscription and permission flow - keep in sync with:
-// - src/Client/Bit.Fabric.Client.Maui/Platforms/iOS/Services/iOSPushNotificationService.cs
-// - src/Client/Bit.Fabric.Client.Maui/Platforms/MacCatalyst/Services/MacCatalystPushNotificationService.cs
+// - src/Client/Bit.Fabric.Client.Maui/Platforms/Apple/Services/ApplePushNotificationService.cs
 
 using Bit.Fabric.Shared.Features.PushNotification;
 using Firebase.Messaging;
@@ -42,9 +41,7 @@ public partial class AndroidPushNotificationService : PushNotificationServiceBas
 
             while (string.IsNullOrWhiteSpace(Token))
             {
-                // After the NotificationsSupported Task completes with a result of true,
-                // we use FirebaseMessaging.Instance.GetToken.
-                // This method is asynchronous and we need to wait for it to complete.
+                // Configure asks Firebase for the token, which MainActivity's OnSuccess receives.
                 await Task.Delay(TimeSpan.FromSeconds(1), linkedCts.Token);
             }
         }

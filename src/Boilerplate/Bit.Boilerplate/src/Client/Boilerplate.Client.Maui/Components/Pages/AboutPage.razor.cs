@@ -7,7 +7,7 @@ public partial class AboutPage
 
     private string oem = default!;
     private string appName = default!;
-    private string webView = default!;
+    private string? webView;
     private string platform = default!;
     private string processId = default!;
     private string appVersion = default!;
@@ -20,18 +20,15 @@ public partial class AboutPage
         // call third-party Java, Kotlin, Swift, and Objective-C libraries.
         // https://stackoverflow.com/a/2941199/2720104
         appName = AppInfo.Name;
-        webView = telemetryContext.WebView!;
+        webView = telemetryContext.WebView;
         platform = telemetryContext.Platform!;
         oem = DeviceInfo.Current.Manufacturer;
         appVersion = telemetryContext.AppVersion!;
-        if (AppPlatform.IsAndroid)
-        {
-            //-:cnd:noEmit
+        //-:cnd:noEmit
 #if Android
-            appVersion += " / " + Platform.CurrentActivity!.PackageManager!.GetPackageInfo(AppInfo.PackageName, default(Android.Content.PM.PackageInfoFlags))!.VersionCode;
+        appVersion += " / " + Platform.CurrentActivity!.PackageManager!.GetPackageInfo(AppInfo.PackageName, default(Android.Content.PM.PackageInfoFlags))!.VersionCode;
 #endif
-            //+:cnd:noEmit
-        }
+        //+:cnd:noEmit
         processId = Environment.ProcessId.ToString();
     }
 }
