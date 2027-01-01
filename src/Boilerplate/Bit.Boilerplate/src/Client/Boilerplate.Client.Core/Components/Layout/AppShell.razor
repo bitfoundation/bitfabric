@@ -38,7 +38,10 @@
 
         @if (IsIdentityPage is false or null)
         {
-            <NavBar />
+            @* CSS hides it on wide screens (See NavBar.razor.scss), where it isn't built either. *@
+            <BitMediaQuery ScreenQuery="BitScreenQuery.LtMd" DefaultMatched NoWrapper>
+                <NavBar />
+            </BitMediaQuery>
         }
     </main>
 </BitAppShell>

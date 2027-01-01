@@ -71,9 +71,7 @@ public partial class MainLayout : IAsyncDisposable
     private MarkupString? tenantAccentStyle;
     /// <summary>The status page the address names, known before the router finds it; null on every other page.</summary>
     private string? statusPageSlug;
-    private AppThemeType? currentTheme;
     private AppMenuSection[] menuSections = [];
-    private RouteData? currentRouteData;
     private List<Action> unsubscribers = [];
     private CancellationTokenSource getCurrentUserCts = new();
     /// <summary>What <see cref="SetCurrentUser"/> loads last, which coming back online waits for rather than restarts.</summary>
@@ -103,7 +101,7 @@ public partial class MainLayout : IAsyncDisposable
     /// </summary>
     protected override bool ShouldRender()
     {
-        object state = (Body, currentTenant, TenantProfile, currentDir, currentUser, currentUserVersion, isCurrentUserLoadFailed, currentTheme, currentRouteData, IsOnline, isIdentityPage, isStatusPage, menuSections, partsDeferred);
+        object state = (Body, currentTenant, TenantProfile, currentDir, currentUser, currentUserVersion, isCurrentUserLoadFailed, IsOnline, isIdentityPage, isStatusPage, menuSections, partsDeferred);
 
         if (Equals(state, renderedState))
             return false;
@@ -145,17 +143,11 @@ public partial class MainLayout : IAsyncDisposable
             authManager.AuthenticationStateChanged += AuthManager_AuthenticationStateChanged;
             bitThemeNotifications.ThemeChanged += BitThemeNotifications_ThemeChanged;
 
-            unsubscribers.Add(pubSubService.Subscribe(ClientAppMessages.THEME_CHANGED, async payload =>
-            {
-                if (payload is null) return;
-                currentTheme = (AppThemeType)payload;
-                StateHasChanged();
-            }));
-
             unsubscribers.Add(pubSubService.Subscribe(ClientAppMessages.ROUTE_DATA_UPDATED, async payload =>
             {
-                currentRouteData = (RouteData?)payload;
-                SetRouteData();
+                var page = (payload as RouteData)?.PageType;
+                isIdentityPage = IsIdentityPageType(page);
+                isStatusPage = page == typeof(StatusPublicPage);
                 StateHasChanged();
 
                 var slug = StatusPublicPage.SlugOf(navigationManager.GetUriPath());
@@ -211,7 +203,7 @@ public partial class MainLayout : IAsyncDisposable
                 StateHasChanged();
             })));
 
-            await Task.WhenAll(LoadStatusPageTeam(), SetCurrentUser(AuthenticationStateTask), SetCurrentThemeAndRootCssClasses());
+            await Task.WhenAll(LoadStatusPageTeam(), SetCurrentUser(AuthenticationStateTask), bitExtraServices.AddRootCssClasses());
         }
         catch (Exception exp)
         {
@@ -268,13 +260,6 @@ public partial class MainLayout : IAsyncDisposable
         {
             exceptionHandler.Handle(ex);
         }
-    }
-
-    private async Task SetCurrentThemeAndRootCssClasses()
-    {
-        currentTheme = await themeService.GetCurrentTheme();
-
-        await bitExtraServices.AddRootCssClasses();
     }
 
     /// <summary>
@@ -498,31 +483,10 @@ public partial class MainLayout : IAsyncDisposable
         await document.SetDir(culture.TextInfo.IsRightToLeft ? DocumentDir.Rtl : DocumentDir.Ltr);
     }
 
-    private void SetRouteData()
+    private static bool IsIdentityPageType(Type? page)
     {
-        isStatusPage = currentRouteData?.PageType == typeof(StatusPublicPage);
-
-        if (currentRouteData is null)
-        {
-            isIdentityPage = false;
-            return;
-        }
-
-        var type = currentRouteData.PageType;
-
-        if (type.GetCustomAttributes<AuthorizeAttribute>(inherit: true).Any())
-        {
-            isIdentityPage = false;
-            return;
-        }
-
-        if (type.Namespace?.Contains("Client.Core.Components.Pages.Identity") is true)
-        {
-            isIdentityPage = true;
-            return;
-        }
-
-        isIdentityPage = false;
+        return page?.Namespace?.Contains("Client.Core.Components.Pages.Identity") is true
+            && page.GetCustomAttributes<AuthorizeAttribute>(inherit: true).Any() is false;
     }
 
 

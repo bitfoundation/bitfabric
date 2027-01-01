@@ -19,7 +19,6 @@ public partial class PreviewSurface
 
     [AutoInject] private AuthManager authManager = default!;
     [AutoInject] private WorkbenchTenants tenants = default!;
-    [AutoInject] private ThemeService themeService = default!;
     [AutoInject] private PubSubService pubSubService = default!;
     [AutoInject] private SettingsSampleAccount account = default!;
     [AutoInject] private TimeZoneService timeZoneService = default!;
@@ -31,7 +30,6 @@ public partial class PreviewSurface
     private int restarts;
     private bool isStateRestored;
     private UserDto? currentUser;
-    private AppThemeType? currentTheme;
     private AppMenuSection[] menuSections = [];
     private (WorkbenchAuthState, int)? followedUser;
     private readonly List<Action> unsubscribers = [];
@@ -52,9 +50,8 @@ public partial class PreviewSurface
         })));
         unsubscribers.Add(pubSubService.Subscribe(ClientAppMessages.THEME_CHANGED, theme => InvokeAsync(async () =>
         {
-            currentTheme = (AppThemeType?)theme;
             StateHasChanged();
-            await ReportScenario(Scenario with { Theme = currentTheme is AppThemeType.Dark ? WorkbenchThemeMode.Dark : WorkbenchThemeMode.Light });
+            await ReportScenario(Scenario with { Theme = theme is AppThemeType.Dark ? WorkbenchThemeMode.Dark : WorkbenchThemeMode.Light });
         })));
         unsubscribers.Add(pubSubService.Subscribe(ClientAppMessages.PROFILE_UPDATED, _ => InvokeAsync(() =>
         {
@@ -73,8 +70,6 @@ public partial class PreviewSurface
         await authManager.GetAuthenticationStateAsync();
         isStateRestored = true;
         StateHasChanged();
-
-        currentTheme = await themeService.GetCurrentTheme();
     }
 
     private void OnAuthenticationStateChanged(Task<AuthenticationState> task) => _ = InvokeAsync(async () =>

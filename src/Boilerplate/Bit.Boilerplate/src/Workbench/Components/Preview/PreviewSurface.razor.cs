@@ -17,7 +17,6 @@ public partial class PreviewSurface
     private int restarts;
     private readonly List<Action> unsubscribers = [];
 
-    [AutoInject] private ThemeService themeService = default!;
     [AutoInject] private PubSubService pubSubService = default!;
     [AutoInject] private TimeZoneService timeZoneService = default!;
 
@@ -30,7 +29,6 @@ public partial class PreviewSurface
 
     private bool isStateRestored;
     private UserDto? currentUser;
-    private AppThemeType? currentTheme;
     private (WorkbenchAuthState, int)? followedUser;
     //#if (multitenant == true)
 
@@ -58,9 +56,8 @@ public partial class PreviewSurface
         })));
         unsubscribers.Add(pubSubService.Subscribe(ClientAppMessages.THEME_CHANGED, theme => InvokeAsync(async () =>
         {
-            currentTheme = (AppThemeType?)theme;
             StateHasChanged();
-            await ReportScenario(Scenario with { Theme = currentTheme is AppThemeType.Dark ? WorkbenchThemeMode.Dark : WorkbenchThemeMode.Light });
+            await ReportScenario(Scenario with { Theme = theme is AppThemeType.Dark ? WorkbenchThemeMode.Dark : WorkbenchThemeMode.Light });
         })));
         unsubscribers.Add(pubSubService.Subscribe(ClientAppMessages.PROFILE_UPDATED, _ => InvokeAsync(() =>
         {
@@ -89,8 +86,6 @@ public partial class PreviewSurface
         //#endif
         isStateRestored = true;
         StateHasChanged();
-
-        currentTheme = await themeService.GetCurrentTheme();
     }
 
     /// <summary>The view's own user, whom the app's layout hands down too; read again once somebody else is signed in, or nobody.</summary>

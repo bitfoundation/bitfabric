@@ -23,7 +23,7 @@ public static class AppShellPage
     /// <summary>A section that is one page, Pricing.</summary>
     public static ILocator SectionLink(IPage page, string text) => MainMenu(page).GetByRole(AriaRole.Link, new() { Name = text, Exact = true });
 
-    /// <summary>The menu of the section open now; the others wait in the page, hidden.</summary>
+    /// <summary>The menu of the section open now: each is built as it first opens.</summary>
     public static ILocator SectionMenu(IPage page) => page.Locator(".section-callout:visible");
 
     /// <summary>

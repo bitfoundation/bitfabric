@@ -18,11 +18,11 @@ public class APublicPageStaysWhileItsCircuitStartsTests : AppPageTest
             configuration["WebAppRender:PrerenderEnabled"] = "true";
         }).Start(TestContext.CancellationToken);
 
-        // From the moment the prerendered page is parsed: the least text the page holds, and the fewest of the top bar's links and buttons.
+        // From the moment the prerendered page is parsed: the least text the page holds, and the fewest of the links and buttons the top bar shows: the running app builds a menu's as it opens.
         await Page.AddInitScriptAsync("""
             addEventListener('DOMContentLoaded', () => {
                 const text = () => document.querySelector('.about-this-app')?.innerText.length ?? 0;
-                const items = () => document.querySelectorAll('header.top-bar a, header.top-bar button').length;
+                const items = () => document.querySelectorAll('header.top-bar :is(a, button):not(.section-callout *)').length;
                 window.prerendered = { text: text(), items: items() };
                 window.least = { ...window.prerendered };
                 new MutationObserver(() => window.least = { text: Math.min(window.least.text, text()), items: Math.min(window.least.items, items()) })

@@ -62,13 +62,6 @@ public partial class AppNavPanel
             isNavPanelToggled = false;
             StateHasChanged();
         }));
-
-        unsubscribers.Add(PubSubService.Subscribe(ClientAppMessages.CLOSE_NAV_PANEL, async _ =>
-        {
-            isNavPanelOpen = false;
-            isNavPanelToggled = false;
-            StateHasChanged();
-        }));
     }
 
 

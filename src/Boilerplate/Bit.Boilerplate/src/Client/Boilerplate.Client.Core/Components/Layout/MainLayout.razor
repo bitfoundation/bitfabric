@@ -10,49 +10,45 @@
     @*#endif*@
     <CascadingValue Value="currentDir">
         <CascadingValue Value="currentUser">
-            <CascadingValue Value="currentTheme">
-                <CascadingValue Value="currentRouteData">
-                    <CascadingValue Name="@Parameters.RetryCurrentUser" Value="RetryCurrentUser"><CascadingValue Name="@Parameters.IsOnline" Value="IsOnline">
+            <CascadingValue Name="@Parameters.RetryCurrentUser" Value="RetryCurrentUser"><CascadingValue Name="@Parameters.IsOnline" Value="IsOnline">
 
-                        @if (partsDeferred is false)
-                        {
-                            <AppHeadCoordinator />
-                        }
+                @if (partsDeferred is false)
+                {
+                    <AppHeadCoordinator />
+                }
 
-                        @* Only @Body and the menu go inside: AppShell skips the renders whose parameters didn't change (See AppShell.GetParametersRenderKey). *@
-                        <AppShell IsIdentityPage="isIdentityPage">
-                            <NavMenu>
-                                <AppMainMenu />
-                            </NavMenu>
-                            <ChildContent>
-                                @Body
-                            </ChildContent>
-                        </AppShell>
+                @* Only @Body and the menu go inside: AppShell skips the renders whose parameters didn't change (See AppShell.GetParametersRenderKey). *@
+                <AppShell IsIdentityPage="isIdentityPage">
+                    <NavMenu>
+                        <AppMainMenu />
+                    </NavMenu>
+                    <ChildContent>
+                        @Body
+                    </ChildContent>
+                </AppShell>
 
-                        <ForceUpdateSnackBar />
-                        <StatusPageNotice />
-                        @if (partsDeferred is false)
-                        {
-                            <AppSnackBar />
-                        }
-                        <AppDevTools />
-                        <JobProgress />
-                        <BitModalContainer ModalParameters="ModalParameters" />
-                        @if (partsDeferred is false)
-                        {
-                            <AppFileSaveAnchor />
-                        }
-                        <AppConsentBanner />
+                <ForceUpdateSnackBar />
+                <StatusPageNotice />
+                @if (partsDeferred is false)
+                {
+                    <AppSnackBar />
+                }
+                <AppDevTools />
+                <JobProgress />
+                <BitModalContainer ModalParameters="ModalParameters" />
+                @if (partsDeferred is false)
+                {
+                    <AppFileSaveAnchor />
+                }
+                <AppConsentBanner />
 
-                        @*#if (signalR == true)*@
-                        <FeatureView Access="switches => switches.AiChat">
-                            <AppAiChatPanel />
-                        </FeatureView>
-                        @*#endif*@
+                @*#if (signalR == true)*@
+                <FeatureView Access="switches => switches.AiChat">
+                    <AppAiChatPanel />
+                </FeatureView>
+                @*#endif*@
 
-                    </CascadingValue></CascadingValue>
-                </CascadingValue>
-            </CascadingValue>
+            </CascadingValue></CascadingValue>
         </CascadingValue>
     </CascadingValue>
     @*#if (multitenant == true)*@
