@@ -426,6 +426,15 @@
     <data name="ThemeOverlayUpdate" xml:space="preserve">
         <value>需要更新</value>
     </data>
+    <data name="ThemeOverlayReconnecting" xml:space="preserve">
+        <value>连接已断开</value>
+    </data>
+    <data name="ThemeOverlayUnreachable" xml:space="preserve">
+        <value>无法连接到服务器</value>
+    </data>
+    <data name="ThemeOverlayCircuitError" xml:space="preserve">
+        <value>哎呀，出错了...</value>
+    </data>
     <data name="ThemeOverlayOutage" xml:space="preserve">
         <value>故障通知</value>
     </data>

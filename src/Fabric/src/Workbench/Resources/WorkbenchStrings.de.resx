@@ -426,6 +426,15 @@
     <data name="ThemeOverlayUpdate" xml:space="preserve">
         <value>Update nötig</value>
     </data>
+    <data name="ThemeOverlayReconnecting" xml:space="preserve">
+        <value>Verbindung unterbrochen</value>
+    </data>
+    <data name="ThemeOverlayUnreachable" xml:space="preserve">
+        <value>Server nicht erreichbar</value>
+    </data>
+    <data name="ThemeOverlayCircuitError" xml:space="preserve">
+        <value>Ups, etwas ist schiefgelaufen...</value>
+    </data>
     <data name="ThemeOverlayOutage" xml:space="preserve">
         <value>Störungshinweis</value>
     </data>

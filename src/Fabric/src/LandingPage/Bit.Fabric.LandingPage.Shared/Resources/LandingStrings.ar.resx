@@ -517,15 +517,6 @@
     <data name="ReconnectFailed" xml:space="preserve">
         <value>تعذّر الوصول إلى الخادم</value>
     </data>
-    <data name="ReconnectRejected" xml:space="preserve">
-        <value>أنهى الخادم جلسة هذه الصفحة</value>
-    </data>
-    <data name="ReconnectPaused" xml:space="preserve">
-        <value>الاتصال متوقف مؤقتًا</value>
-    </data>
-    <data name="ReconnectResumeFailed" xml:space="preserve">
-        <value>تعذّر استئناف الاتصال</value>
-    </data>
     <data name="ReconnectTryAgain" xml:space="preserve">
         <value>حاول مرة أخرى</value>
     </data>
@@ -535,9 +526,6 @@
   <data name="MainPages" xml:space="preserve">
     <value>الصفحات الرئيسية</value>
   </data>
-    <data name="ReconnectResume" xml:space="preserve">
-        <value>استئناف</value>
-    </data>
     <data name="AppSharePreviewImageAlt" xml:space="preserve">
     <value>bit Fabric: أنشئ باستخدام الذكاء الاصطناعي. وامتلك كل شيء. الخصوصية أولًا، كامل الميزات، ملكك بالكامل، محسَّن التكلفة ومتعدد المنصات: Android وiOS وWindows وmacOS والويب.</value>
   </data>

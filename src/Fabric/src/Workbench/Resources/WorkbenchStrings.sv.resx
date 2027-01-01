@@ -426,6 +426,15 @@
     <data name="ThemeOverlayUpdate" xml:space="preserve">
         <value>Uppdatering krävs</value>
     </data>
+    <data name="ThemeOverlayReconnecting" xml:space="preserve">
+        <value>Anslutningen bröts</value>
+    </data>
+    <data name="ThemeOverlayUnreachable" xml:space="preserve">
+        <value>Servern går inte att nå</value>
+    </data>
+    <data name="ThemeOverlayCircuitError" xml:space="preserve">
+        <value>Oj, något gick fel...</value>
+    </data>
     <data name="ThemeOverlayOutage" xml:space="preserve">
         <value>Avbrottsmeddelande</value>
     </data>

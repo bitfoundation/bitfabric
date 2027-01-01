@@ -618,6 +618,15 @@
     <data name="ThemeOverlayUpdate" xml:space="preserve">
         <value>التحديث مطلوب</value>
     </data>
+    <data name="ThemeOverlayReconnecting" xml:space="preserve">
+        <value>انقطع الاتصال</value>
+    </data>
+    <data name="ThemeOverlayUnreachable" xml:space="preserve">
+        <value>تعذّر الوصول إلى الخادم</value>
+    </data>
+    <data name="ThemeOverlayCircuitError" xml:space="preserve">
+        <value>عفوًا، حدث خطأ ما...</value>
+    </data>
     <data name="ThemeOverlayOutage" xml:space="preserve">
         <value>إشعار انقطاع الخدمة</value>
     </data>

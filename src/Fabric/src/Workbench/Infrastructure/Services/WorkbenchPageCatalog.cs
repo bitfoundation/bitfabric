@@ -164,6 +164,9 @@ public static class WorkbenchPageCatalog
                     new("message-box", nameof(WorkbenchStrings.ThemeOverlayMessageBox)),
                     new(ThemePage.SnackBarOverlay, nameof(WorkbenchStrings.ThemeOverlaySnackBar)),
                     new(ThemePage.UpdateOverlay, nameof(WorkbenchStrings.ThemeOverlayUpdate)),
+                    new(ThemePage.ReconnectingOverlay, nameof(WorkbenchStrings.ThemeOverlayReconnecting)),
+                    new(ThemePage.UnreachableOverlay, nameof(WorkbenchStrings.ThemeOverlayUnreachable)),
+                    new(ThemePage.CircuitErrorOverlay, nameof(WorkbenchStrings.ThemeOverlayCircuitError)),
                     new(WorkbenchStatusPageService.Outage, nameof(WorkbenchStrings.ThemeOverlayOutage)),
                     new(WorkbenchStatusPageService.Maintenance, nameof(WorkbenchStrings.ThemeOverlayMaintenance))
                 ])

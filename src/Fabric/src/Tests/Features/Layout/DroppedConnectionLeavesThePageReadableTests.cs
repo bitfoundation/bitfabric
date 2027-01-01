@@ -102,6 +102,45 @@ public class DroppedConnectionLeavesThePageReadableTests : AppPageTest
     }
 
     /// <summary>
+    /// Blazor stops after some six minutes of tries. A server away for longer finds the page connected again soon after it
+    /// is back, in the same document, without a press or a reload.
+    /// </summary>
+    [TestMethod]
+    public async Task APageInSight_Should_ConnectAgainByItselfAfterBlazorsLastTry()
+    {
+        await using var server = new AppTestServer(Context);
+        await server.Build(configureTestConfiguration: configuration =>
+        {
+            configuration["WebAppRender:BlazorMode"] = nameof(BlazorWebAppMode.BlazorServer);
+        }).Start(TestContext.CancellationToken);
+
+        var connection = await CircuitConnection.Route(Page);
+
+        await Page.Clock.InstallAsync();
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.About).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+        await Page.EvaluateAsync("() => window.sameDocument = true");
+
+        var indicator = Page.Locator("#components-reconnect-modal");
+        var outOfReach = indicator.GetByText(AppStrings.ReconnectFailed, new() { Exact = true });
+
+        await connection.Drop();
+        await Expect(indicator).ToBeVisibleAsync();
+
+        for (var halfMinutes = 0; halfMinutes < 30 && await outOfReach.IsVisibleAsync() is false; halfMinutes++)
+        {
+            await Page.Clock.RunForAsync(30_000);
+        }
+        await Expect(outOfReach).ToBeVisibleAsync();
+
+        connection.Restore();
+        await Page.Clock.RunForAsync(30_000);
+
+        await Expect(indicator).ToBeHiddenAsync();
+        Assert.IsTrue(await Page.EvaluateAsync<bool>("() => window.sameDocument === true"), "The page connected again in the same document.");
+    }
+
+    /// <summary>
     /// How far everything that scrolls the element in the middle of the page has scrolled: the element itself, when the
     /// middle falls on a scrolling container's own space, the app shell's main part and the document.
     /// </summary>

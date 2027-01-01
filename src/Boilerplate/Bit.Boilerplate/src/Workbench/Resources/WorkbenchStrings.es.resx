@@ -618,6 +618,15 @@
     <data name="ThemeOverlayUpdate" xml:space="preserve">
         <value>Actualización necesaria</value>
     </data>
+    <data name="ThemeOverlayReconnecting" xml:space="preserve">
+        <value>Conexión perdida</value>
+    </data>
+    <data name="ThemeOverlayUnreachable" xml:space="preserve">
+        <value>No se puede acceder al servidor</value>
+    </data>
+    <data name="ThemeOverlayCircuitError" xml:space="preserve">
+        <value>¡Ups, algo salió mal...</value>
+    </data>
     <data name="ThemeOverlayOutage" xml:space="preserve">
         <value>Aviso de interrupción</value>
     </data>

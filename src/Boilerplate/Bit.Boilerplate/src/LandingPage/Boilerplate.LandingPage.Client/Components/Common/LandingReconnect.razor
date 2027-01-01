@@ -18,14 +18,9 @@
         <strong class="when-reconnecting">@Localizer[nameof(LandingStrings.ReconnectConnectionLost)]</strong>
         <span class="when-reconnecting lp-reconnect-detail" aria-hidden="true" data-reconnect-attempt="@Localizer[nameof(LandingStrings.ReconnectReconnectingAttempt)]">@Localizer[nameof(LandingStrings.ReconnectReconnecting)]</span>
         <strong class="when-failed">@Localizer[nameof(LandingStrings.ReconnectFailed)]</strong>
-        <strong class="when-rejected">@Localizer[nameof(LandingStrings.ReconnectRejected)]</strong>
-        <strong class="when-paused">@Localizer[nameof(LandingStrings.ReconnectPaused)]</strong>
-        <strong class="when-resume-failed">@Localizer[nameof(LandingStrings.ReconnectResumeFailed)]</strong>
     </span>
 
     <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" Class="when-failed" data-reconnect-action="retry">@Localizer[nameof(LandingStrings.ReconnectTryAgain)]</BitButton>
-    <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" Class="when-rejected" data-reconnect-action="reload">@Localizer[nameof(LandingStrings.ReconnectReload)]</BitButton>
-    <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" Class="when-paused-or-resume-failed" data-reconnect-action="resume">@Localizer[nameof(LandingStrings.ReconnectResume)]</BitButton>
 </div>
 
 @* What Blazor shows instead when the circuit can't start, or ends on an error the page doesn't catch, so the page doesn't

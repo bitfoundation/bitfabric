@@ -34,10 +34,7 @@
     display: none;
 
     &.components-reconnect-show,
-    &.components-reconnect-failed,
-    &.components-reconnect-rejected,
-    &.components-reconnect-paused,
-    &.components-reconnect-resume-failed {
+    &.components-reconnect-failed {
         display: flex;
     }
 
@@ -49,11 +46,7 @@
     }
 
     &.components-reconnect-show .down,
-    &:not(.components-reconnect-failed) ::deep .when-failed,
-    &:not(.components-reconnect-rejected) ::deep .when-rejected,
-    &:not(.components-reconnect-paused) ::deep .when-paused,
-    &:not(.components-reconnect-resume-failed) ::deep .when-resume-failed,
-    &:not(.components-reconnect-paused):not(.components-reconnect-resume-failed) ::deep .when-paused-or-resume-failed {
+    &:not(.components-reconnect-failed) ::deep .when-failed {
         display: none;
     }
 }

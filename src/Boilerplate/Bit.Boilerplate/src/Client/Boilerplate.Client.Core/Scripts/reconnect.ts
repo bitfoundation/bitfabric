@@ -3,12 +3,14 @@
 /// <reference path="typings.d.ts" />
 // What CSS can't do for AppReconnectIndicator.razor, the reconnect state of a Blazor Server circuit: Blazor sets the
 // state's class on it, and this answers the components-reconnect-state-changed events Blazor raises there with the
-// attempt number in the page's own digits, the buttons, and another try once the tab is in sight again.
+// attempt number in the page's own digits, the buttons, and further tries after Blazor's last one.
 // Server.Web loads it with app.js and the Workbench with workbench.js. It listens on the document rather than on the
 // indicator, which a static page doesn't have and an enhanced navigation from it to an interactive page brings in.
 // https://learn.microsoft.com/aspnet/core/blazor/fundamentals/signalr#reflect-the-server-side-connection-state-in-the-ui
 
-type ReconnectState = 'show' | 'hide' | 'retrying' | 'failed' | 'rejected' | 'paused' | 'resume-failed';
+const states = ['show', 'hide', 'retrying', 'failed', 'rejected', 'paused', 'resume-failed'] as const;
+
+type ReconnectState = typeof states[number];
 
 interface ReconnectStateChange {
     state: ReconnectState;
@@ -17,12 +19,12 @@ interface ReconnectStateChange {
     remote?: boolean;
 }
 
-const stateClasses = ['show', 'hide', 'retrying', 'failed', 'rejected', 'paused', 'resume-failed'].map(state => `components-reconnect-${state}`);
+const stateClasses = states.map(state => `components-reconnect-${state}`);
 
 /** The text each attempt line had when the page was rendered, to go back to once the attempts start over. */
 const reconnectingTexts = new WeakMap<HTMLElement, string>();
 
-/** The indicator that failed, tried again once the tab is in sight. */
+/** The indicator that says the server can't be reached, which still tries while the tab is in sight (See tryQuietly). */
 let failedIndicator: HTMLElement | null = null;
 
 const blazor = () => (window as any).Blazor;
@@ -54,59 +56,65 @@ function setState(indicator: HTMLElement, state: ReconnectState) {
     indicator.classList.add(`components-reconnect-${state}`);
 }
 
-function retryOnceVisible(indicator: HTMLElement | null) {
-    document.removeEventListener('visibilitychange', retryWhenVisible);
+function giveUp(indicator: HTMLElement) {
+    setState(indicator, 'failed');
     failedIndicator = indicator;
-
-    if (indicator !== null) {
-        document.addEventListener('visibilitychange', retryWhenVisible);
-    }
 }
 
-function retryWhenVisible() {
-    if (document.visibilityState === 'visible' && failedIndicator?.isConnected) {
-        retry(failedIndicator);
+/** Connects again, and throws while no server answers. */
+async function connect(indicator: HTMLElement) {
+    // A server that no longer has this circuit resumes it from what the page kept, or the page starts over.
+    if (await blazor().reconnect() || await blazor().resumeCircuit()) {
+        setState(indicator, 'hide');
+    } else {
+        location.reload();
     }
 }
 
 async function retry(indicator: HTMLElement) {
-    retryOnceVisible(null);
+    failedIndicator = null;
     showAttempt(indicator);
     setState(indicator, 'show');
 
     try {
-        // Connected again, Blazor hides the indicator itself.
-        if (await blazor().reconnect()) return;
-
-        // The server answered but no longer has this circuit: it is resumed from what the page kept, or the page starts over.
-        if (await blazor().resumeCircuit()) {
-            setState(indicator, 'hide');
-        } else {
-            location.reload();
-        }
+        await connect(indicator);
     } catch {
-        // The server is still out of reach.
-        setState(indicator, 'failed');
-        retryOnceVisible(indicator);
+        giveUp(indicator);
     }
 }
 
-/**
- * The waits, in seconds, between the tries to resume a pause the server asked for while it restarts: about 3 minutes.
- * Each one varies by up to half either way, so the pages one restart paused don't all reach the next server at once.
- */
-const resumeDelays = [1, 2, 3, 5, 5, 10, 10, 10, 15, 15, 30, 30, 30, 30];
+/** The server can be away for longer than the tries the card counts, so these go on behind "Can't reach the server". */
+async function tryQuietly() {
+    const indicator = failedIndicator;
+    if (document.visibilityState === 'hidden' || indicator?.isConnected !== true) return;
+
+    failedIndicator = null;
+    try {
+        await connect(indicator);
+    } catch {
+        failedIndicator ??= indicator;
+    }
+}
+
+setInterval(tryQuietly, 30 * 1000);
+window.addEventListener('online', tryQuietly);
+document.addEventListener('visibilitychange', tryQuietly);
+
+/** How long a server that stops waits for its pages to pause (See CircuitPauseOnShutdown). */
+const longestPause = 5 * 1000;
 
 /**
- * Blazor waits for the Resume button after a pause the server asked for. The server asks only when it stops, so this
- * resumes the circuit by itself, as a reconnect, once a server answers.
+ * Blazor waits for a button after a pause the server asked for. The server asks only when it stops, so this resumes the
+ * circuit by itself, as a reconnect, once a server answers. It tries for about 3 minutes, and each wait varies by up to
+ * half either way, so the pages one restart paused don't all reach the next server at once.
  */
 async function resumeAfterServerPause(indicator: HTMLElement) {
+    const pausedAt = Date.now();
     showAttempt(indicator);
     setState(indicator, 'show');
 
-    for (let attempt = 1; attempt <= resumeDelays.length; attempt++) {
-        await new Promise(resolve => setTimeout(resolve, resumeDelays[attempt - 1] * (0.5 + Math.random()) * 1000));
+    for (let attempt = 1; attempt <= 22; attempt++) {
+        await new Promise(resolve => setTimeout(resolve, Math.min(attempt, 10) * (0.5 + Math.random()) * 1000));
         if (indicator.isConnected === false) return;
 
         showAttempt(indicator, attempt);
@@ -114,26 +122,19 @@ async function resumeAfterServerPause(indicator: HTMLElement) {
         try {
             if (await blazor().resumeCircuit()) {
                 setState(indicator, 'hide');
-            } else {
-                location.reload();
+                return;
             }
-            return;
+            // Blazor says no too while the circuit is still pausing.
+            if (Date.now() - pausedAt > longestPause) {
+                location.reload();
+                return;
+            }
         } catch {
             // The server is still out of reach.
         }
     }
 
-    setState(indicator, 'resume-failed');
-}
-
-async function resume(indicator: HTMLElement) {
-    try {
-        if (await blazor().resumeCircuit() === false) {
-            location.reload();
-        }
-    } catch {
-        setState(indicator, 'resume-failed');
-    }
+    giveUp(indicator);
 }
 
 // Blazor raises the event on the indicator without bubbling, so the document hears it while it is captured.
@@ -150,9 +151,9 @@ document.addEventListener('components-reconnect-state-changed', event => {
     }
 
     if (state === 'failed') {
-        retryOnceVisible(indicator);
+        failedIndicator = indicator;
     } else if (state === 'hide') {
-        retryOnceVisible(null);
+        failedIndicator = null;
     } else if (state === 'paused' && remote) {
         resumeAfterServerPause(indicator);
     } else if (state === 'rejected') {
@@ -210,11 +211,7 @@ document.addEventListener('click', event => {
     const indicator = indicatorOf(action);
     if (action === null || indicator === null) return;
 
-    switch (action.dataset.reconnectAction) {
-        case 'retry': retry(indicator); break;
-        case 'resume': resume(indicator); break;
-        case 'reload': location.reload(); break;
-    }
+    retry(indicator);
 });
 
 export { };
