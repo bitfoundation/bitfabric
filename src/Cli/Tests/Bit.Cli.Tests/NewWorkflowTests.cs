@@ -407,7 +407,7 @@ public class NewWorkflowTests
         AssertInOrder(host, [
             "build Contoso.Web.slnf",
             "format style Contoso.slnx",
-            "--disable-workspace-trust",
+            Path.Combine(host.WorkingDirectory, "Contoso") + " ",
             "start --apphost",
             "stop --apphost",
             "workload install maui-android",
@@ -431,7 +431,7 @@ public class NewWorkflowTests
             "workload install wasm-tools",
             "restore Contoso.Web.slnf",
             "build Contoso.Web.slnf",
-            "--disable-workspace-trust",
+            directory + " ",
             "start --apphost",
             "stop --apphost",
             "workload install maui-android",
@@ -476,7 +476,7 @@ public class NewWorkflowTests
         var clone = host.Runner.Calls.Single(c => c.FileName is "git" && c.Arguments.FirstOrDefault() is "clone");
         CollectionAssert.AreEqual(new[] { "clone", "https://github.com/contoso/Contoso.git", directory }, clone.Arguments.ToArray());
         Assert.AreEqual("0", clone.Environment!["GIT_TERMINAL_PROMPT"], "Nobody could answer git's prompt for a password here, so it fails rather than waits.");
-        AssertInOrder(host, ["clone", "restore Contoso.Web.slnf", "build Contoso.Web.slnf", "--disable-workspace-trust"]);
+        AssertInOrder(host, ["clone", "restore Contoso.Web.slnf", "build Contoso.Web.slnf", directory + " "]);
 
         var projects = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(claudeConfig))!["projects"]!;
 
@@ -487,17 +487,19 @@ public class NewWorkflowTests
     }
 
     [TestMethod]
-    public async Task SetupWithoutTrust_Should_LeaveVsCodesWorkspaceTrustOn()
+    [DataRow]
+    [DataRow("--no-trust")]
+    public async Task Setup_Should_LeaveVsCodesWorkspaceTrustOn(params string[] options)
     {
         using var host = new TestHost(HostOs.Linux);
         host.AllToolsInstalled();
         host.Runner.Executables["git"] = "git";
         ClonesProject(host, "Contoso");
 
-        Assert.AreEqual(0, await host.RunAsync("setup", "https://github.com/contoso/Contoso", "--yes", "--no-run", "--no-browsers", "--no-trust"), host.Output);
+        Assert.AreEqual(0, await host.RunAsync(["setup", "https://github.com/contoso/Contoso", "--yes", "--no-run", "--no-browsers", .. options]), host.Output);
 
         var open = host.Runner.Calls.Single(c => c.Arguments.Contains(Path.Combine(host.WorkingDirectory, "Contoso", "README.md")));
-        CollectionAssert.DoesNotContain(open.Arguments.ToArray(), "--disable-workspace-trust", "A folder bit didn't trust keeps VS Code's own checks.");
+        CollectionAssert.DoesNotContain(open.Arguments.ToArray(), "--disable-workspace-trust", "Only the project's folder is trusted.");
     }
 
     [TestMethod]
@@ -510,7 +512,7 @@ public class NewWorkflowTests
 
         Assert.AreEqual(0, await host.RunAsync("setup", "https://github.com/contoso/Contoso", "--yes", "--no-run", "--no-browsers"), host.Output);
 
-        Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.Contains("--disable-workspace-trust")), Calls(host));
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() == Path.Combine(host.WorkingDirectory, "Contoso")), Calls(host));
     }
 
     [TestMethod]

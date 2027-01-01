@@ -261,7 +261,7 @@ Checks the tools a project needs, inside a project for that project's own needs,
 bit trust
 ```
 
-Marks the git repository around the current folder as trusted for VS Code, Claude Code, Copilot CLI, Codex and Gemini CLI, e.g. after cloning a project.
+Marks the git repository around the current folder as trusted for VS Code, Claude Code, Copilot CLI, Codex and Gemini CLI, e.g. after cloning a project. `bit trust <folder>` marks that folder, and outside a git repository it needs one. An answer you gave Codex or Gemini CLI for the folder stays as it is.
 
 ## bit extension
 
@@ -699,7 +699,7 @@ BIT_CLI_VERSION=11.3.0 bit run
 - **Container images** the project's AppHost uses, which Docker or Podman pulls during the first Aspire start and keeps.
 - **Administrator rights**: on Windows, the steps that need them (long paths, WSL, installers that need admin) run in one elevated PowerShell, so Windows asks once. It runs only the script bit wrote, checked by its hash, gives each command a time limit, and Ctrl+C stops it. `bit remove` asks for them only when a folder can't be deleted without them, and uses them for that folder alone. On macOS and Linux, `sudo` asks for your password once.
 - **A private GitHub repository**, only with `--github-repo`, on the account you sign in with. The GitHub CLI keeps that sign-in, and git uses it to push.
-- **Trust entries**, only for the folder `bit new` created or the one you pass to `bit trust`: `projects` in `~/.claude.json`, `trustedFolders` in `~/.copilot/config.json`, `[projects]` in `~/.codex/config.toml`, `~/.gemini/trustedFolders.json`, and VS Code's trust store in `~/.vscode-shared/sharedStorage/state.vscdb` (only while VS Code isn't running). Each file keeps everything else in it. To undo, delete the entry, or use each tool's own trust settings.
+- **Trust entries**, only for the project's folder, with `bit new`, `bit setup`, `bit trust` and bit's VS Code extension: `projects` in `~/.claude.json`, `trustedFolders` in `~/.copilot/config.json`, `[projects]` in `~/.codex/config.toml`, `~/.gemini/trustedFolders.json`, and VS Code's trust store in `~/.vscode-shared/sharedStorage/state.vscdb` (only while VS Code isn't running). VS Code also gets `https://bitfabric.co` and `https://app.bitfabric.co` among its trusted websites, in its `globalStorage/state.vscdb`. Each file keeps everything else in it, except comments in the JSON files. To undo, delete the entry, or use each tool's own trust settings.
 - **bit itself**, when a newer version is out or a project needs another one: a copy for the run in `~/.bitplatform/cli`, then, when that copy is newer, `dotnet tool update --global Bit.Cli` once the run ends.
 - **Secrets, environments and pull request and Actions settings** of your GitHub repository, only with `bit pipeline`, after you confirm or with `--yes`.
 - **oasdiff**, for `bit api`, and **cloudflared**, for `bit share`, in `~/.bitplatform/tools`. `bit new` and `bit setup` install cloudflared with the other tools, unless `--tools` leaves it out or `--no-tools` is given, and CI never gets it. cloudflared reports its own crashes to Cloudflare through Sentry, which it has no setting to turn off.

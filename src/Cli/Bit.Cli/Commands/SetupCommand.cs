@@ -238,7 +238,7 @@ public static class SetupCommand
                 // Before the first start, as bit new does, so the AI agent in the IDE is there to help when it takes long or gets stuck
                 if (ide is not IdeLocator.None)
                 {
-                    await NewWorkflow.RunProjectStepAsync(steps, context, "open", "Opening the IDE", (progress, ct) => projectSteps.OpenIdeAsync(ide, progress, ct, isTrusted: parseResult.GetValue(noTrust) is false), cancellationToken);
+                    await NewWorkflow.RunProjectStepAsync(steps, context, "open", "Opening the IDE", (progress, ct) => projectSteps.OpenIdeAsync(ide, progress, ct), cancellationToken);
                 }
 
                 if (ready && runMode is not ProjectRunMode.None)

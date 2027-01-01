@@ -1285,7 +1285,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             using var document = JsonDocument.Parse(File.ReadAllText(path), new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
 
             return document.RootElement.ValueKind is JsonValueKind.Object && document.RootElement.TryGetProperty("recommendations", out var recommendations) && recommendations.ValueKind is JsonValueKind.Array
-                ? [.. recommendations.EnumerateArray().Where(e => e.ValueKind is JsonValueKind.String).Select(e => e.GetString()!.Trim()).Where(id => id.Contains('.')).Distinct(StringComparer.OrdinalIgnoreCase)]
+                ? [.. recommendations.EnumerateArray().Where(e => e.ValueKind is JsonValueKind.String).Select(e => e.GetString()!.Trim()).Where(id => StoreExtensionRegex().IsMatch(id)).Distinct(StringComparer.OrdinalIgnoreCase)]
                 : [];
         }
         catch (JsonException)
@@ -1308,11 +1308,10 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
     }
 
     /// <summary>
-    /// Opens the project in an IDE. VS Code skips its Workspace Trust prompt for the folder bit trusted itself; a folder left
-    /// untrusted, such as with bit setup --no-trust, keeps VS Code's own checks. VS Code opens the folder alone when bit's own
-    /// extension is in it, whose bit tab opens itself in place of README.md.
+    /// Opens the project in an IDE. VS Code opens the folder alone when bit's own extension is in it, whose bit tab opens itself
+    /// in place of README.md.
     /// </summary>
-    public async Task<StepResult> OpenIdeAsync(string ide, Action<string> progress, CancellationToken cancellationToken, bool isTrusted = true)
+    public async Task<StepResult> OpenIdeAsync(string ide, Action<string> progress, CancellationToken cancellationToken)
     {
         var found = IdeLocator.Find(ide, cli.Environment, Runner);
 
@@ -1324,7 +1323,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             IdeLocator.VsCode => new ProcessSpec
             {
                 FileName = found.Executable,
-                Arguments = [.. (isTrusted ? new[] { "--disable-workspace-trust" } : []), project.Directory, .. (hasBitExtension ? Array.Empty<string>() : [Path.Combine(project.Directory, "README.md")])]
+                Arguments = [project.Directory, .. (hasBitExtension ? Array.Empty<string>() : [Path.Combine(project.Directory, "README.md")])]
             },
             IdeLocator.VisualStudio => new ProcessSpec { FileName = found.Executable, Arguments = [File.Exists(project.Solution) ? project.Solution : project.WebSolutionFilter] },
             _ => new ProcessSpec { FileName = found.Executable, Arguments = [File.Exists(project.Solution) ? project.Solution : project.Directory] }
@@ -1705,6 +1704,10 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
     }
 
     private static string MajorMinor(string version) => string.Join('.', version.Split('.').Take(2));
+
+    // VS Code takes what ends in .vsix as a file
+    [GeneratedRegex(@"^[A-Za-z0-9][A-Za-z0-9-]*\.(?!(?i:vsix)\z)[A-Za-z0-9][A-Za-z0-9-]*\z")]
+    private static partial Regex StoreExtensionRegex();
 
     [GeneratedRegex(@"Extension '(?<id>[^']+)' is a built-in extension")]
     private static partial Regex BuiltInExtensionRegex();

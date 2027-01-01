@@ -26,6 +26,28 @@ public class TrustTests
     }
 
     [TestMethod]
+    public async Task TrustWithoutAFolder_Should_TakeTheRepositoryAndNeverAFolderOutsideOne()
+    {
+        using var host = new TestHost();
+        var config = Path.Combine(host.Home, ".claude.json");
+        File.WriteAllText(config, "{}");
+        host.Runner.On("git", "rev-parse --show-toplevel", 128);
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("trust"), host.Output);
+        Assert.AreEqual("{}", File.ReadAllText(config));
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("trust", "."), host.Output);
+        StringAssert.Contains(File.ReadAllText(config), "hasTrustDialogAccepted");
+        Assert.IsFalse(host.FlatOutput.Contains("close VS Code", StringComparison.OrdinalIgnoreCase), "VS Code wasn't skipped.");
+
+        File.WriteAllText(config, "{}");
+        host.Runner.On("git", "rev-parse --show-toplevel", 0, host.WorkingDirectory);
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("trust"), host.Output);
+        StringAssert.Contains(File.ReadAllText(config), "hasTrustDialogAccepted");
+    }
+
+    [TestMethod]
     public void AnAiJustInstalled_Should_BeTrustedBeforeItsFirstRun()
     {
         using var host = new TestHost();
@@ -87,6 +109,30 @@ public class TrustTests
         Assert.AreEqual("mine", File.ReadAllText(outside));
         Assert.IsNull(new FileInfo(link).LinkTarget);
         Assert.AreEqual("translated", File.ReadAllText(link));
+    }
+
+    /// <summary>Claude Code looks a folder up by the root of its repository, and in a worktree by the main checkout's.</summary>
+    [TestMethod]
+    public void ClaudeCode_Should_KeyAWorktreeAndASubfolderByTheMainCheckout()
+    {
+        using var host = new TestHost();
+        var context = new TrustContext(host.Environment, host.Runner);
+        var main = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Contoso")).FullName;
+        var worktree = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Contoso.Worktrees", "cart")).FullName;
+        var gitDirectory = Directory.CreateDirectory(Path.Combine(main, ".git", "worktrees", "cart")).FullName;
+        File.WriteAllText(Path.Combine(gitDirectory, "commondir"), "../..\n");
+        File.WriteAllText(Path.Combine(worktree, ".git"), $"gitdir: {gitDirectory.Replace('\\', '/')}\n");
+
+        foreach (var folder in new[] { worktree, Directory.CreateDirectory(Path.Combine(main, "src")).FullName })
+        {
+            var config = Path.Combine(host.Home, ".claude.json");
+            File.WriteAllText(config, "{}");
+
+            Assert.AreEqual(TrustResultKind.Trusted, new ClaudeCodeTrust().Trust(context, folder).Kind);
+
+            CollectionAssert.AreEquivalent(ClaudeCodeTrust.ProjectKeys(TrustWriter.NormalizeFolder(main, host.Environment), host.Environment).ToArray(),
+                JsonNode.Parse(File.ReadAllText(config))!["projects"]!.AsObject().Select(p => p.Key).ToArray(), folder);
+        }
     }
 
     [TestMethod]
@@ -285,6 +331,21 @@ public class TrustTests
 
         var root = JsonNode.Parse(File.ReadAllText(Path.Combine(host.Home, ".gemini", "trustedFolders.json")))!;
         Assert.AreEqual("TRUST_FOLDER", root[TrustWriter.NormalizeFolder(folder, host.Environment)]!.GetValue<string>());
+    }
+
+    [TestMethod]
+    [DataRow("DO_NOT_TRUST", TrustResultKind.Skipped)]
+    [DataRow("TRUST_PARENT", TrustResultKind.AlreadyTrusted)]
+    public void Gemini_Should_KeepTheUsersOwnDecision(string answer, TrustResultKind expected)
+    {
+        using var host = new TestHost();
+        var folder = ProjectFolder(host);
+        var config = Path.Combine(Directory.CreateDirectory(Path.Combine(host.Home, ".gemini")).FullName, "trustedFolders.json");
+        File.WriteAllText(config, new JsonObject { [TrustWriter.NormalizeFolder(folder, host.Environment)] = answer }.ToJsonString());
+
+        Assert.AreEqual(expected, new GeminiTrust().Trust(new TrustContext(host.Environment, host.Runner), folder).Kind);
+
+        StringAssert.Contains(File.ReadAllText(config), answer);
     }
 
     [TestMethod]
