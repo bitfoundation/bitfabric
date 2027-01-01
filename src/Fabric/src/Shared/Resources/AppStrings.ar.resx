@@ -438,7 +438,7 @@
     <value>حان وقت التحديث</value>
   </data>
   <data name="ForceUpdateBody" xml:space="preserve">
-    <value>هذا التحديث مطلوب للحفاظ على تشغيل التطبيق بسلاسة</value>
+    <value>لم يعد هذا الإصدار يعمل مع الخادم. لن يُحمَّل أو يُحفَظ أي شيء حتى تقوم بالتحديث.</value>
   </data>
   <data name="About" xml:space="preserve">
     <value>حول</value>

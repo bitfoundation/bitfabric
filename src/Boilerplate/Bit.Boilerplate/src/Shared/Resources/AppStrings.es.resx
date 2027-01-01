@@ -454,7 +454,7 @@
     <value>Hora de una actualización</value>
   </data>
   <data name="ForceUpdateBody" xml:space="preserve">
-    <value>Esta actualización es requerida para mantener tu app funcionando sin problemas</value>
+    <value>Esta versión ya no funciona con el servidor. No se carga ni se guarda nada hasta que actualices.</value>
   </data>
   <data name="About" xml:space="preserve">
     <value>Acerca de</value>

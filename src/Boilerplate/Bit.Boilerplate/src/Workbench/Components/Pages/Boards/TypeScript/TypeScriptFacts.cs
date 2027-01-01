@@ -130,6 +130,7 @@ public static class TypeScriptFacts
                 const bswup = window.BitBswup; // https://bitplatform.dev/bswup
                 if (!bswup) return;
 
+                // ...
                 if (autoReload) {
                     if (await bswup.skipWaiting()) return; // Use new service worker if available and reload the page.
                 }

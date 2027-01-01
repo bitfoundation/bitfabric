@@ -454,7 +454,7 @@
     <value>Tid til en opdatering</value>
   </data>
   <data name="ForceUpdateBody" xml:space="preserve">
-    <value>Denne opdatering er nødvendig, for at din app fortsat kan køre problemfrit</value>
+    <value>Denne version fungerer ikke længere med serveren. Intet indlæses eller gemmes, før du opdaterer.</value>
   </data>
   <data name="About" xml:space="preserve">
     <value>Om</value>

@@ -454,7 +454,7 @@
     <value>Tijd voor een update</value>
   </data>
   <data name="ForceUpdateBody" xml:space="preserve">
-    <value>Deze update is vereist om je app soepel te laten draaien</value>
+    <value>Deze versie werkt niet meer met de server. Er wordt niets geladen of opgeslagen tot je bijwerkt.</value>
   </data>
   <data name="About" xml:space="preserve">
     <value>Over</value>
