@@ -14,7 +14,7 @@ $runs = gh run list --repo $Repository --workflow cd.prerelease.nuget.packages.y
     ConvertFrom-Json
 
 $artifact = (gh api "repos/$Repository/actions/artifacts?name=nupkg-files&per_page=100" | ConvertFrom-Json).artifacts |
-    Where-Object { -not $_.expired -and $_.workflow_run.id -in $runs.databaseId } |
+    Where-Object { -not $_.expired -and $_.workflow_run.id -in $runs.databaseId -and $_.workflow_run.head_repository_id -eq $_.workflow_run.repository_id } |
     Sort-Object { [datetimeoffset]$_.created_at } -Descending |
     Select-Object -First 1
 

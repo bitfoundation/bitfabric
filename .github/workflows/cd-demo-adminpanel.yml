@@ -6,8 +6,6 @@ name: cd-demo-adminpanel
 # The Demos environment, which holds the builds' keys, lets any branch of this repository use it; a pull request from a
 # fork gets none of its secrets.
 
-# Project templates come equipped with GitHub Actions CI/CD, providing you with a hassle-free way to get started with your new project. It is important to note that you should not depend on the contents of this file. More info at https://bitplatform.dev/templates/dev-ops
-
 env:
   # Lets the About page show the run, the commit and the attestations of the build, only in a public repository whose links anyone can open.
   ShowBuildProvenance: ${{ github.event.repository.visibility == 'public' }}
@@ -279,7 +277,7 @@ jobs:
 
     - name: Upload to asw
       run: |
-          npm install -g @azure/static-web-apps-cli
+          npm install -g --ignore-scripts @azure/static-web-apps-cli@2.1.0
           swa deploy --deployment-token ${{ secrets.ADMINPANEL_ASW_TOKEN }} --env production --app-location client/wwwroot
 
   build_blazor_hybrid_windows:
@@ -360,7 +358,7 @@ jobs:
     # '\.dll$' signs only the executables: this CD runs often for end-to-end tests, and a demo's dlls gain nothing from a signature.
     - name: Sign the executables with Artifact Signing
       if: vars.CODE_SIGNING_ACCOUNT != ''
-      uses: bitfoundation/bitfabric/.github/actions/bit-bp/artifact-signing@v-12.0.0-pre-04
+      uses: ./.github/actions/bit-bp/artifact-signing
       with:
         endpoint: ${{ vars.CODE_SIGNING_ENDPOINT }}
         account: ${{ vars.CODE_SIGNING_ACCOUNT }}
@@ -412,7 +410,9 @@ jobs:
           }
           "::notice title=Installer::https://windows-adminpanel.bitfabric.co/$key"
 
+    # What a branch or bitplatform's prerelease packages build is for testing.
     - name: Send this version to WinGet
+      if: github.ref == 'refs/heads/main' && !inputs.prerelease_packages
       uses: ./.github/actions/send-to-winget
       with:
         package: BitPlatform.AdminPanel
@@ -561,7 +561,7 @@ jobs:
           fileName: 'AdminPanel.keystore'
           encodedString: ${{ secrets.ANDROID_RELEASE_KEYSTORE_FILE_BASE64 }}
 
-    - name: Extract Android signing key from env
+    - name: Extract google-services.json from env
       uses: timheuer/base64-to-file@dfa5a5dd38803cb4f5c3a081eeb28e8362d43e9c # v2.0.0
       with:
           fileDir: './AdminPanel/src/Client/AdminPanel.Client.Maui/Platforms/Android'
