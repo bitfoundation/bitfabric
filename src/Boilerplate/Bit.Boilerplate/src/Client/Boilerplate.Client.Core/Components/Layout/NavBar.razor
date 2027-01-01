@@ -42,6 +42,7 @@
            that rises from the bottom of a phone's screen, as the design system has it. *@
         <FooterTemplate>
             <BitDropMenu NoChevron Transparent AutoClose
+                         @bind-IsOpen="isMoreOpen"
                          Responsive="CurrentDesignSystem.MoreAsMenu is false"
                          PanelPlacement="BitPlacement.Bottom"
                          IconName="@BitIconName.More"

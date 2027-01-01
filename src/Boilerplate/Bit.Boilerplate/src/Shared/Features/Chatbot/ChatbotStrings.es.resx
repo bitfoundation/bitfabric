@@ -127,6 +127,15 @@
   <data name="PromptKindAnalyzeProductImage" xml:space="preserve">
     <value>Analizar la imagen del producto</value>
   </data>
+  <data name="Leave" xml:space="preserve">
+    <value>Salir</value>
+  </data>
+  <data name="LeaveWithoutSaving" xml:space="preserve">
+    <value>¿Salir sin guardar?</value>
+  </data>
+  <data name="SystemPromptsNotSaved" xml:space="preserve">
+    <value>Tus cambios en las instrucciones del sistema no se han guardado.</value>
+  </data>
   <data name="Canceled" xml:space="preserve">
     <value>Cancelado</value>
   </data>

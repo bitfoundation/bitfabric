@@ -9,6 +9,7 @@ public partial class Header : AppComponentBase
     [AutoInject] private History history = default!;
 
 
+    private string? firstUri;
     private string? pageTitle;
     private string? pageSubtitle;
     private bool showGoBackButton;
@@ -18,6 +19,8 @@ public partial class Header : AppComponentBase
     protected override async Task OnInitAsync()
     {
         await base.OnInitAsync();
+
+        firstUri = NavigationManager.Uri;
 
         unsubscribePageTitleChanged = PubSubService.Subscribe(ClientAppMessages.PAGE_DATA_CHANGED, async payload =>
         {
@@ -37,6 +40,13 @@ public partial class Header : AppComponentBase
 
     private async Task GoBack()
     {
+        // The page the app was opened on, such as a product from a shared link, has no page of the app before it.
+        if (NavigationManager.Uri == firstUri)
+        {
+            NavigationManager.NavigateTo(CultureInfoManager.GetCurrentCultureUrl(PageUrls.Home));
+            return;
+        }
+
         await history.GoBack();
     }
 

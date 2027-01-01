@@ -5,6 +5,9 @@
     </Routes>
     <Found Context="routeData">
         <AppRouteDataPublisher RouteData="@routeData" />
+        @* A page that opens puts the focus on its heading: a screen reader reads it, and the keyboard goes on from there rather
+           than from the menu. Another address of the same page leaves the focus where it is. *@
+        <FocusOnNavigate RouteData="@routeData" Selector="h1" />
         @if (NeedsAuthorization(routeData.PageType))
         {
             <AppAuthorizeRouteView RouteData="@routeData" />

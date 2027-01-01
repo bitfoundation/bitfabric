@@ -89,6 +89,11 @@ public partial class AppMenu
 
     private void NavigationManager_LocationChanged(object? sender, LocationChangedEventArgs e)
     {
+        if (isOpen)
+        {
+            CloseMenu(); // The device's back button changes the page, and the menu would stay over the next one.
+        }
+
         // The sign-in and sign-up buttons href are bound to NavigationManager.GetRelativePath().
         // To ensure the bound values update with each route change, it's necessary to call StateHasChanged on location changes.
         StateHasChanged();

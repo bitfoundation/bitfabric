@@ -16,6 +16,13 @@ public partial class SystemPromptsPage
     //#endif
     private List<SystemPromptDto>? systemPrompts;
 
+    private BitDialog leaveDialog = default!;
+
+    /// <summary>Each prompt's text as the server has it.</summary>
+    private readonly Dictionary<PromptKind, string?> savedTexts = [];
+
+    private bool HasUnsavedPrompt => systemPrompts?.Any(prompt => prompt.Markdown != savedTexts[prompt.PromptKind]) is true;
+
     private bool isLoading = true;
 
     private bool loadFailed;
@@ -66,6 +73,7 @@ public partial class SystemPromptsPage
             systemPrompts = await chatbotController
                 .WithQuery($"$orderby={nameof(SystemPromptDto.PromptKind)}")
                 .GetSystemPrompts(CurrentCancellationToken);
+            systemPrompts.ForEach(prompt => savedTexts[prompt.PromptKind] = prompt.Markdown);
             loadFailed = false;
         }
         catch (Exception exp) when (exp is not OperationCanceledException)
@@ -85,6 +93,15 @@ public partial class SystemPromptsPage
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken))
         {
             (await chatbotController.UpdateSystemPrompt(systemPrompt!, CurrentCancellationToken)).Patch(systemPrompt);
+            savedTexts[systemPrompt.PromptKind] = systemPrompt.Markdown;
+        }
+    }
+
+    private async Task ConfirmLeaving(LocationChangingContext context)
+    {
+        if (HasUnsavedPrompt && await leaveDialog.Show() is not BitDialogResult.Ok)
+        {
+            context.PreventNavigation();
         }
     }
 }

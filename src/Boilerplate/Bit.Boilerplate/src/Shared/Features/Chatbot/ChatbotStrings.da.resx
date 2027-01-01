@@ -127,6 +127,15 @@
   <data name="PromptKindAnalyzeProductImage" xml:space="preserve">
     <value>Analysér produktbillede</value>
   </data>
+  <data name="Leave" xml:space="preserve">
+    <value>Forlad</value>
+  </data>
+  <data name="LeaveWithoutSaving" xml:space="preserve">
+    <value>Forlad uden at gemme?</value>
+  </data>
+  <data name="SystemPromptsNotSaved" xml:space="preserve">
+    <value>Dine ændringer i systemprompts er ikke gemt.</value>
+  </data>
   <data name="Canceled" xml:space="preserve">
     <value>Annulleret</value>
   </data>
