@@ -4,6 +4,7 @@ using Bit.Fabric.Server.Api.Infrastructure.RequestPipeline;
 using Bit.Fabric.Shared.Features.Tenants;
 using Bit.Fabric.Shared.Features.Tenants.Dtos;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.AspNetCore.WebUtilities;
 
 namespace Bit.Fabric.Server.Api.Features.Tenants;
 
@@ -187,7 +188,7 @@ public partial class TenantController : AppControllerBase, ITenantController
 
         if (user.PhoneNumber is not null && request.PhoneNumber == user.PhoneNumber)
         {
-            var smsMessage = Localizer[nameof(AppStrings.TenantInvitationShortText), inviterDisplayName, tenantTitle, invitationLink.ToString()].ToString();
+            var smsMessage = Localizer[nameof(AppStrings.TenantInvitationShortText), inviterDisplayName, tenantTitle, QueryHelpers.AddQueryString(invitationLink.ToString(), "culture", CultureInfo.CurrentUICulture.Name)].ToString();
             sendMessagesTasks.Add(phoneService.SendSms(smsMessage, user.PhoneNumber));
         }
 

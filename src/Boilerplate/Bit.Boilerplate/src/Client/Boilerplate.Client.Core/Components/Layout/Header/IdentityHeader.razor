@@ -46,7 +46,7 @@
                 <ItemTemplate Context="item">
                     <BitStack Horizontal VerticalAlign="BitAlignment.Center">
                         <BitFlag Iso2="@CultureInfoManager.FindRegionIso2(item.Value)" />
-                        <span>@item.Text</span>
+                        <span lang="@item.Value">@item.Text</span>
                     </BitStack>
                 </ItemTemplate>
             </BitDropdown>

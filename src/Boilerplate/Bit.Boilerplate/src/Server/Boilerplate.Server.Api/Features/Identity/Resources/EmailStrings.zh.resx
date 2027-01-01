@@ -341,4 +341,7 @@
   <data name="NewSignInShortText" xml:space="preserve">
     <value>您的账户有来自 {0}（{1}）的新登录。不是您？查看您的会话：{2}</value>
   </data>
+    <data name="UnknownDevice" xml:space="preserve">
+        <value>未知设备</value>
+    </data>
 </root>

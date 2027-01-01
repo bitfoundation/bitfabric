@@ -341,4 +341,7 @@
   <data name="NewSignInShortText" xml:space="preserve">
     <value>Nuevo inicio de sesión en tu cuenta desde {0} ({1}). ¿No fuiste tú? Revisa tus sesiones: {2}</value>
   </data>
+    <data name="UnknownDevice" xml:space="preserve">
+        <value>Dispositivo desconocido</value>
+    </data>
 </root>

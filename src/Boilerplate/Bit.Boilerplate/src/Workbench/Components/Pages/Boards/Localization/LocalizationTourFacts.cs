@@ -228,9 +228,9 @@ public static class LocalizationTourFacts
         ]));
 
     public static readonly GuideStop Switch = new("switch", "Switching", BitIconName.LocaleLanguage, "Changing the language, and adding one",
-        "CultureService.ChangeCulture saves the choice and switches in place where it can; a new language goes in four lists.",
+        "CultureService.ChangeCulture saves the choice and switches in place where it can; a new language goes in five lists.",
         [
-            new GuideText("The language picker, in the app's menu and in the header of the sign-in pages, calls `CultureService.ChangeCulture`; so does a link the app follows to a URL in another culture. It saves the choice, in the `.AspNetCore.Culture` cookie on the web and in `IStorageService` in the MAUI, Windows and Linux apps, then switches:"),
+            new GuideText("The language picker, in the app's menu and in the header of the sign-in pages, calls `CultureService.ChangeCulture`. It saves the choice, in the `.AspNetCore.Culture` cookie on the web and in `IStorageService` in the MAUI, Windows and Linux apps, then switches. A link the app follows to a URL in another culture switches too, and leaves the saved choice as it is:"),
             new GuideCode(LocalizationFacts.ChangeCulture),
             new GuideTable(["Where", "How it switches"],
             [
@@ -239,14 +239,15 @@ public static class LocalizationTourFacts
                 ["Blazor Server", "a full reload of the page."]
             ]),
             new GuideText("The URL stays truthful: a URL that carries a culture gets the new one (`UriExtensions.GetUrlWithCulture`), and a culture-less URL is left alone, for the next full load to localize, through the redirect on Server.Web, or the stored choice and the system's language elsewhere."),
-            new GuideText("Blazor WebAssembly standalone, MAUI, Windows and Linux have no server to redirect them, so they pick their culture as they start: from the URL first, then the stored choice, then the browser's or the system's language (`AppClientCoordinator.ConfigureUISetup` for the in-app part)."),
+            new GuideText("Blazor WebAssembly standalone, MAUI, Windows and Linux have no server to redirect them, so they pick their culture as they start: from the URL first, then the stored choice, then the browser's or the system's language."),
             new GuideCode(LocalizationFacts.StartupCulture),
-            new GuideText("A new language goes in four places, which can't share code:"),
+            new GuideText("A new language goes in five places, which can't share code:"),
             new GuideCode(LocalizationFacts.SupportedCultures),
             new GuideList(
                 "`CultureInfoManager.SupportedCultures`, what the app offers. `CreateCultureInfo` is where a culture can be adjusted: `fa-IR` gets the Persian calendar and its own day and month names.",
                 "`DataPathPrefixes` in Android's `MainActivity`, in its exact and lowercase forms (`/fa-IR` and `/fa-ir`), so `https://your-app/fa-IR/...` links open in the installed app instead of the browser.",
                 "The `cultures` list in Client.Web's `index.html`, which picks the ICU data the browser downloads at start; `SupportedCulturesInMainActivityTests` checks it.",
+                "`LandingCultures` in the landing page, which offers the same languages; the same test checks it.",
                 "`SupportedLanguages` in `Bit.ResxTranslator.json`, so `bit translate` fills in its files, here and in the CD.")
         ],
         new("android", "You add pt-BR to SupportedCultures and pt to Bit.ResxTranslator.json. Android users' /pt-BR/ links open in the browser. Why?",
@@ -269,6 +270,6 @@ public static class LocalizationTourFacts
         new(BitIconName.Edit, "Forms use AppDataAnnotationsValidator, and DisplayErrors puts the server's errors on their fields."),
         new(BitIconName.Translate, "bit translate fills in missing keys with an LLM and keeps the rest; the CD runs it with OPENAI_APIKEY."),
         new(BitIconName.Link, "Pages live at /{culture}/...: query, route, cookie, then browser decide, and a bare URL is redirected."),
-        new(BitIconName.LocaleLanguage, "A new language goes in SupportedCultures, MainActivity's DataPathPrefixes, index.html's cultures and SupportedLanguages.")
+        new(BitIconName.LocaleLanguage, "A new language goes in SupportedCultures, MainActivity's DataPathPrefixes, index.html's cultures, LandingCultures and SupportedLanguages.")
     ];
 }

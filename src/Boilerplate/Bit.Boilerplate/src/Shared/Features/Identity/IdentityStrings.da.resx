@@ -650,9 +650,6 @@ Enheder ud over det logger ind med færre funktioner.</value>
   <data name="TfaTokenSentMessage" xml:space="preserve">
     <value>2FA-koden er blevet genereret og sendt til dig.</value>
   </data>
-  <data name="ElevatedAccessTokenShortText" xml:space="preserve">
-    <value>{0} er din kode i Boilerplate.</value>
-  </data>
   <data name="WaitForEmailTokenRequestResendDelay" xml:space="preserve">
     <value>Du har allerede anmodet om bekræftelsesmailen. Prøv igen om {0}</value>
   </data>
@@ -707,19 +704,7 @@ Enheder ud over det logger ind med færre funktioner.</value>
   <data name="WaitForTwoFactorTokenRequestResendDelay" xml:space="preserve">
     <value>Du har allerede anmodet om e-mailen med 2FA-koden. Prøv igen om {0}.</value>
   </data>
-  <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
-    <value>{0} er din kode i Boilerplate.</value>
-  </data>
-  <data name="ConfirmPhoneTokenShortText" xml:space="preserve">
-    <value>{0} er din kode i Boilerplate.</value>
-  </data>
-  <data name="TwoFactorTokenShortText" xml:space="preserve">
-    <value>{0} er din kode i Boilerplate.</value>
-  </data>
   <data name="OtpShortText" xml:space="preserve">
-    <value>{0} er din kode i Boilerplate.</value>
-  </data>
-  <data name="ResetPasswordTokenShortText" xml:space="preserve">
     <value>{0} er din kode i Boilerplate.</value>
   </data>
   <data name="InvalidGoogleRecaptchaResponse" xml:space="preserve">

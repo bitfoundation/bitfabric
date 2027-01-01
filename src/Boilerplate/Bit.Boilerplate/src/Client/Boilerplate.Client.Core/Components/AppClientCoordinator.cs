@@ -64,11 +64,6 @@ public partial class AppClientCoordinator : AppComponentBase
     {
         await base.OnInitAsync();
 
-        if (AppPlatform.IsBlazorHybrid)
-        {
-            await ConfigureUISetup();
-        }
-
         if (InPrerenderSession is false)
         {
             unsubscribes.Add(PubSubService.Subscribe(ClientAppMessages.NAVIGATE_TO, async (uri) =>
@@ -589,16 +584,6 @@ public partial class AppClientCoordinator : AppComponentBase
         }
     }
     //#endif
-
-    private async Task ConfigureUISetup()
-    {
-        if (CultureInfoManager.InvariantGlobalization is false)
-        {
-            CultureInfoManager.SetCurrentCulture(new Uri(NavigationManager.Uri).GetCulture() ??  // 1- Culture query string OR Route data request culture
-                                                 await StorageService.GetItem("Culture") ?? // 2- User settings
-                                                 CultureInfo.CurrentUICulture.Name); // 3- OS settings
-        }
-    }
 
     private List<IDisposable> signalROnDisposables = [];
     protected override async ValueTask DisposeAsync(bool disposing)

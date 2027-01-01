@@ -38,7 +38,7 @@ public class ANewSignInAlertsItsOwnerTests
 
     [TestMethod]
     [DataRow("Android", "Call +31 900 1234 or open https://evil.example", "Android app", DisplayName = "an app that describes its device")]
-    [DataRow("Web", "Your bank: open https://evil.example", "?", DisplayName = "an unknown browser")]
+    [DataRow("Web", "Your bank: open https://evil.example", "Onbekend apparaat", DisplayName = "an unknown browser")]
     public async Task TheAlert_Should_NameOnlyADeviceTheAppRecognises(string platform, string userAgent, string device)
     {
         await using var owner = await Owner.Create(TestContext.CancellationToken);

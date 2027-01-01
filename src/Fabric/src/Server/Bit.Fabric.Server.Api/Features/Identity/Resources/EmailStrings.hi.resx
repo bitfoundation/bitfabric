@@ -328,4 +328,7 @@
   <data name="NewSignInShortText" xml:space="preserve">
     <value>आपके खाते में {0} ({1}) से नया साइन-इन। आप नहीं थे? अपने सत्र देखें: {2}</value>
   </data>
+    <data name="UnknownDevice" xml:space="preserve">
+        <value>अज्ञात डिवाइस</value>
+    </data>
 </root>

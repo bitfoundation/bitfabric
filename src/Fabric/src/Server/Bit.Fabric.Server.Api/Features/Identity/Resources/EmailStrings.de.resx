@@ -328,4 +328,7 @@
   <data name="NewSignInShortText" xml:space="preserve">
     <value>Neue Anmeldung bei Ihrem Konto von {0} ({1}). Nicht Sie? Sitzungen ansehen: {2}</value>
   </data>
+    <data name="UnknownDevice" xml:space="preserve">
+        <value>Unbekanntes Gerät</value>
+    </data>
 </root>

@@ -50,7 +50,7 @@ public partial class IdentityController
             sendMessagesTasks.Add(emailService.SendResetPasswordToken(user, token, link, cancellationToken));
         }
 
-        var message = Localizer[nameof(AppStrings.ResetPasswordTokenShortText), token].ToString();
+        var message = Localizer[nameof(AppStrings.OtpShortText), token].ToString();
 
         if (await userManager.IsPhoneNumberConfirmedAsync(user))
         {

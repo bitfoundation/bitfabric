@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
+using Microsoft.AspNetCore.WebUtilities;
 
 namespace Bit.Fabric.Server.Api.Features.Identity.Services;
 
@@ -230,6 +231,7 @@ public partial class IdentityEmailService
     private async Task SendTenantInvitationCore(User user, string inviterDisplayName, string tenantTitle, Uri link)
     {
         var subject = emailLocalizer[nameof(ApiStrings.TeamInvitationSubject), inviterDisplayName, tenantTitle];
+        link = new Uri(QueryHelpers.AddQueryString(link.ToString(), "culture", CultureInfo.CurrentUICulture.Name));
 
         if (hostEnvironment.IsDevelopment())
         {

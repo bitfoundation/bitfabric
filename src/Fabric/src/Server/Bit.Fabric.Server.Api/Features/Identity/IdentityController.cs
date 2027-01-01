@@ -715,7 +715,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             sendMessagesTasks.Add(emailService.SendTwoFactorToken(user, token, cancellationToken));
         }
 
-        var message = Localizer[nameof(AppStrings.TwoFactorTokenShortText), token].ToString();
+        var message = Localizer[nameof(AppStrings.OtpShortText), token].ToString();
 
         if (firstStepAuthenticationMethod != "Sms" && await userManager.IsPhoneNumberConfirmedAsync(user))
         {

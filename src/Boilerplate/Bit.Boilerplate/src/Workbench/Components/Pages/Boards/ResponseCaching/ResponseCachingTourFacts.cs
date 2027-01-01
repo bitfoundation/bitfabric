@@ -88,9 +88,9 @@ public static class ResponseCachingTourFacts
         ]));
 
     public static readonly GuideStop Pages = new("pages", "Cached pages", BitIconName.Page, "Cached pages: antiforgery and streaming",
-        "A pre-rendered page can only be shared when nothing in it is the caller's own: no antiforgery cookie, no culture cookie, no stream.",
+        "A pre-rendered page can only be shared when nothing in it is the caller's own: no antiforgery cookie, no stream.",
         [
-            new GuideText("ASP.NET Core asks for an antiforgery token on every page render, which writes `Cache-Control: no-cache, no-store` and a cookie. While a shared layer is on for the page, `SharedResponseCacheCompatibleAntiforgery` hands out the token without either, and App.razor leaves out the culture cookie, so the page can be cached. With no shared layer on, the page leaves with `no-cache, no-store`: on a page, `MaxAge` counts only while the edge or the output cache is on for it."),
+            new GuideText("ASP.NET Core asks for an antiforgery token on every page render, which writes `Cache-Control: no-cache, no-store` and a cookie. While a shared layer is on for the page, `SharedResponseCacheCompatibleAntiforgery` hands out the token without either, so the page can be cached. With no shared layer on, the page leaves with `no-cache, no-store`: on a page, `MaxAge` counts only while the edge or the output cache is on for it."),
             new GuideCode(ResponseCachingFacts.AntiforgeryTrade),
             new GuideCallout(true, "No server-posted form on a cached page", "The token a cached page hands out is tied to a cookie that was never sent, so a first-time visitor's form post fails with a 400. Nothing in the template posts a server-rendered form; a page that adds one (`@formname`, `AntiforgeryToken`) must not carry `[AppResponseCache]`."),
             new GuideText("While a shared layer is on for a page, App.razor turns streaming pre-rendering off (`IsStreamPrerenderingSuppressed`), since a streamed page can't be cached.")
@@ -332,7 +332,7 @@ public static class ResponseCachingTourFacts
                 "A client lifetime and no edge: `private` with `max-age`. An edge lifetime: `public` with `s-maxage`, and a `Cache-Tag` (stop 7).",
                 "The output cache entry gets the same tag, and its lifetime as its expiry.",
                 "A page with no shared layer on leaves with antiforgery's `no-cache, no-store` instead (stop 4)."),
-            new GuideText("A response is kept nowhere unless it is a `200 OK` that hands out no cookie, the culture cookie aside, since the caches vary by culture anyway. Otherwise a 404 for a product created a minute later would live on the edge for days, and one caller's cookies would be replayed to everybody else. An `OnStarting` callback downgrades `Cache-Control` to `no-store, private` and drops `Cache-Tag` for browsers and CDNs, and `ServeResponseAsync` clears `AllowCacheStorage` for the output cache. On a response a shared cache keeps, the same callback writes the policy's `Cache-Control` back: Blazor writes `no-store` over it on every page with a Server or Auto component, for a circuit ticket that expires 5 minutes after the page is rendered, and the app's tickets never expire (`NonExpiringCircuitTickets` in Server.Web)."),
+            new GuideText("A response is kept nowhere unless it is a `200 OK` that hands out no cookie. Otherwise a 404 for a product created a minute later would live on the edge for days, and one caller's cookies would be replayed to everybody else. An `OnStarting` callback downgrades `Cache-Control` to `no-store, private` and drops `Cache-Tag` for browsers and CDNs, and `ServeResponseAsync` clears `AllowCacheStorage` for the output cache. On a response a shared cache keeps, the same callback writes the policy's `Cache-Control` back: Blazor writes `no-store` over it on every page with a Server or Auto component, for a circuit ticket that expires 5 minutes after the page is rendered, and the app's tickets never expire (`NonExpiringCircuitTickets` in Server.Web)."),
             new GuideCode(ResponseCachingFacts.NotCacheable),
             new GuideText("On the client, each api call's log records `MemoryCacheStatus`: `HIT` when the in-memory cache answered, `MISS` when it kept a fresh answer, `DYNAMIC` otherwise."),
             new GuideText("Ask your own question at [bitplatform.dev/ask](https://bitplatform.dev/ask).")
@@ -370,7 +370,7 @@ public static class ResponseCachingTourFacts
         new(BitIconName.SpeedHigh, "Four layers: the app's memory, the browser, the CDN edge and the output cache. Only the last two can be purged."),
         new(BitIconName.Code, "[AppResponseCache] on a page, an action or a minimal api with CacheOutput(\"AppResponseCachePolicy\"): MaxAge for the device, kept short, SharedMaxAge for the shared layers."),
         new(BitIconName.Settings, "The policy switches layers off per request: the two flags, Development, a signed-in caller, a missing culture, crawlers."),
-        new(BitIconName.Page, "A cached page hands out no antiforgery or culture cookie and doesn't stream; with no shared layer on, its MaxAge is lost to no-cache, no-store."),
+        new(BitIconName.Page, "A cached page hands out no antiforgery cookie and doesn't stream; with no shared layer on, its MaxAge is lost to no-cache, no-store."),
         new(BitIconName.People, "UserAgnostic only when every user gets the same answer; a signed-in answer otherwise stays out of every cache."),
         new(BitIconName.Globe, "Origin, X-Origin and the culture in the url tell copies apart; set Cloudflare's Vary rule before turning the edge on."),
         new(BitIconName.Tag, "Purge the request's bare path after a save: one tag clears every culture and query string, in the output cache and on the edge."),

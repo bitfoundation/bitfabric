@@ -650,9 +650,6 @@
   <data name="TfaTokenSentMessage" xml:space="preserve">
     <value>2FA टोकन उत्पन्न हो गया है और आपको भेज दिया गया है।</value>
   </data>
-  <data name="ElevatedAccessTokenShortText" xml:space="preserve">
-    <value>{0} आपका Boilerplate में कोड है।</value>
-  </data>
   <data name="WaitForEmailTokenRequestResendDelay" xml:space="preserve">
     <value>आपने पहले ही पुष्टि ईमेल अनुरोध किया है। {0} में पुनः प्रयास करें</value>
   </data>
@@ -707,20 +704,8 @@
   <data name="WaitForTwoFactorTokenRequestResendDelay" xml:space="preserve">
     <value>आपने पहले ही 2FA टोकन ईमेल का अनुरोध किया है। {0} में पुनः प्रयास करें।</value>
   </data>
-  <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
-    <value>बॉयलरप्लेट में आपका कोड {0} है।</value>
-  </data>
-  <data name="ConfirmPhoneTokenShortText" xml:space="preserve">
-    <value>बॉयलरप्लेट में आपका कोड {0} है।</value>
-  </data>
-  <data name="TwoFactorTokenShortText" xml:space="preserve">
-    <value>बॉयलरप्लेट में आपका कोड {0} है।</value>
-  </data>
   <data name="OtpShortText" xml:space="preserve">
-    <value>बॉयलरप्लेट में आपका कोड {0} है।</value>
-  </data>
-  <data name="ResetPasswordTokenShortText" xml:space="preserve">
-    <value>बॉयलरप्लेट में आपका कोड {0} है।</value>
+    <value>Boilerplate में आपका कोड {0} है।</value>
   </data>
   <data name="InvalidGoogleRecaptchaResponse" xml:space="preserve">
     <value>अमान्य Google reCAPTCHA प्रतिक्रिया।</value>

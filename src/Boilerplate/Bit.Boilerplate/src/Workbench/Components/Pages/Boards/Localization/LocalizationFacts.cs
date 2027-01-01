@@ -315,13 +315,13 @@ public static class LocalizationFacts
         """, [2, 4, 10, 11]);
 
     public static readonly GuideExcerpt ChangeCulture = new(CultureServiceFile, """
-        public virtual async Task ChangeCulture(string? cultureName)
+        public virtual async Task ChangeCulture(string? cultureName, bool isPicked = true)
         {
             cultureName ??= CultureInfoManager.DefaultCulture.Name;
 
-            if (AppPlatform.IsBlazorHybrid)
+            if (isPicked && AppPlatform.IsBlazorHybrid)
                 await storageService.SetItem("Culture", cultureName, persistent: true);
-            else
+            else if (isPicked)
                 await SetCultureCookie(cultureName);
 
             var currentUri = new Uri(navigationManager.Uri);
@@ -357,7 +357,7 @@ public static class LocalizationFacts
             ("Nederlands", CreateCultureInfo("nl-NL")),
             ("فارسی", CreateCultureInfo("fa-IR")),
             // ... sv-SE, hi-IN, zh-CN, es-ES, fr-FR, ar-SA, de-DE, da-DK
-            // Adding new cultures requires changing MainActivity's DataPathPrefixes and Client.Web's index.html.
+            // "Adding a language" in specs/languages.md lists what else a new one needs
         ];
         """, [1, 8]);
 

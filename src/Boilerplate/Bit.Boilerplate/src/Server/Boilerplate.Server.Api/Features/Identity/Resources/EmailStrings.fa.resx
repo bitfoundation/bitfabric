@@ -341,4 +341,7 @@
   <data name="NewSignInShortText" xml:space="preserve">
     <value>ورود تازه به حساب شما از {0} ({1}). شما نبودید؟ نشست‌هایتان را ببینید: {2}</value>
   </data>
+    <data name="UnknownDevice" xml:space="preserve">
+        <value>دستگاه ناشناس</value>
+    </data>
 </root>

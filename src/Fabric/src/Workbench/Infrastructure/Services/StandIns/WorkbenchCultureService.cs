@@ -17,11 +17,11 @@ public class WorkbenchCultureService(WorkbenchScenarioState scenarioState,
     // Not the parameter itself, which the base takes too.
     private readonly NavigationManager navigation = navigationManager;
 
-    public override async Task ChangeCulture(string? cultureName)
+    public override async Task ChangeCulture(string? cultureName, bool isPicked = true)
     {
         if (new Uri(navigation.Uri).AbsolutePath.StartsWith("/preview/", StringComparison.OrdinalIgnoreCase) is false)
         {
-            await base.ChangeCulture(cultureName);
+            await base.ChangeCulture(cultureName, isPicked);
             return;
         }
 

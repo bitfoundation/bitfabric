@@ -92,8 +92,9 @@ public class PublicPagesReachTheEdgeCacheTests
             using var visitor = new HttpClient { BaseAddress = server.WebAppAddress };
             using var page = await GetAsBrowser(visitor, PageUrls.Home);
 
-            Assert.IsTrue(page.Headers.TryGetValues("Set-Cookie", out var cookies), "A page no shared cache keeps no longer remembers the visitor's language.");
-            Assert.Contains(cookie => cookie.StartsWith(CultureService.CultureCookieName, StringComparison.Ordinal), cookies, "A page no shared cache keeps no longer remembers the visitor's language.");
+            Assert.DoesNotContain(cookie => cookie.StartsWith(CultureService.CultureCookieName, StringComparison.Ordinal),
+                page.Headers.TryGetValues("Set-Cookie", out var cookies) ? cookies : [],
+                "The language of an address replaces the one the visitor picked.");
         }
     }
 
