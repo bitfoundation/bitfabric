@@ -154,6 +154,7 @@
 
         <ProjectTroubleshoot MonitoringId="project.Id" @bind-IsOpen="isTroubleshootOpen" />
 
+        @* A tab that reads its environment as it opens is keyed by it, so another environment opens it anew. *@
         <BitPivot SelectedKey="@SelectedTab" SelectedKeyChanged="@((string? key) => OpenTab(key))" OverflowBehavior="BitPivotOverflowBehavior.Scroll" Styles="ProjectStyles.Tabs">
             <BitPivotItem Key="@OverviewTab" HeaderText="@Localizer[nameof(AppStrings.MonitoringOverview)]" IconName="@BitIconName.Health">
                 <ProjectOverview Details="details" />
@@ -161,37 +162,37 @@
             <BitPivotItem Key="@MapTab" HeaderText="@Localizer[nameof(AppStrings.MonitoringAppMap)]" IconName="@BitIconName.Relationship">
                 @if (SelectedTab == MapTab)
                 {
-                    <ProjectMap Project="project" OnOpenTab="WrapHandled<ProjectTabLink>(Open)" />
+                    <ProjectMap @key="project.Id" Project="project" OnOpenTab="WrapHandled<ProjectTabLink>(Open)" />
                 }
             </BitPivotItem>
             <BitPivotItem Key="@HistoryTab" HeaderText="@Localizer[nameof(AppStrings.MonitoringHistory)]" IconName="@BitIconName.History">
                 @if (SelectedTab == HistoryTab)
                 {
-                    <ProjectHistory @key="Check" Project="project" Check="@Check" OnShowEveryPart="WrapHandled(() => OpenTab(HistoryTab))" />
+                    <ProjectHistory @key="(project.Id, Check)" Project="project" Check="@Check" OnShowEveryPart="WrapHandled(() => OpenTab(HistoryTab))" />
                 }
             </BitPivotItem>
             <BitPivotItem Key="@IncidentsTab" HeaderText="@Localizer[nameof(AppStrings.MonitoringIncidents)]" IconName="@BitIconName.WarningSolid">
                 @if (SelectedTab == IncidentsTab)
                 {
-                    <ProjectIncidents MonitoringId="project.Id" />
+                    <ProjectIncidents @key="project.Id" MonitoringId="project.Id" />
                 }
             </BitPivotItem>
             <BitPivotItem Key="@PerformanceTab" HeaderText="@Localizer[nameof(AppStrings.AppHomePerformance)]" IconName="@BitIconName.SpeedHigh">
                 @if (SelectedTab == PerformanceTab)
                 {
-                    <ProjectPerformance @key="Check" Project="project" Checks="details.Checks" Regions="details.Regions" Check="@Check" OnShowEveryPart="WrapHandled(() => OpenTab(PerformanceTab))" />
+                    <ProjectPerformance @key="(project.Id, Check)" Project="project" Checks="details.Checks" Regions="details.Regions" Check="@Check" OnShowEveryPart="WrapHandled(() => OpenTab(PerformanceTab))" />
                 }
             </BitPivotItem>
             <BitPivotItem Key="@ScansTab" HeaderText="@Localizer[nameof(AppStrings.MonitoringScans)]" IconName="@BitIconName.SiteScan">
                 @if (SelectedTab == ScansTab)
                 {
-                    <ProjectScans MonitoringId="project.Id" />
+                    <ProjectScans @key="project.Id" MonitoringId="project.Id" />
                 }
             </BitPivotItem>
             <BitPivotItem Key="@SlaTab" HeaderText="@Localizer[nameof(AppStrings.MonitoringSla)]" IconName="@BitIconName.ReportDocument">
                 @if (SelectedTab == SlaTab)
                 {
-                    <ProjectSla MonitoringId="project.Id" />
+                    <ProjectSla @key="project.Id" MonitoringId="project.Id" />
                 }
             </BitPivotItem>
             <BitPivotItem Key="@LocationsTab" HeaderText="@Localizer[nameof(AppStrings.MonitoringLocations)]" IconName="@BitIconName.Globe">
@@ -200,25 +201,25 @@
             <BitPivotItem Key="@StatusTab" HeaderText="@Localizer[nameof(AppStrings.MonitoringStatusPage)]" IconName="@BitIconName.Megaphone">
                 @if (SelectedTab == StatusTab)
                 {
-                    <ProjectStatusPage MonitoringId="project.Id" />
+                    <ProjectStatusPage @key="project.Id" MonitoringId="project.Id" />
                 }
             </BitPivotItem>
             <BitPivotItem Key="@AlertsTab" HeaderText="@Localizer[nameof(AppStrings.MonitoringAlerts)]" IconName="@BitIconName.Ringer">
                 @if (SelectedTab == AlertsTab)
                 {
-                    <ProjectAlerts MonitoringId="project.Id" />
+                    <ProjectAlerts @key="project.Id" MonitoringId="project.Id" />
                 }
             </BitPivotItem>
             <BitPivotItem Key="@DeploymentsTab" HeaderText="@Localizer[nameof(AppStrings.MonitoringDeployments)]" IconName="@BitIconName.Deploy">
                 @if (SelectedTab == DeploymentsTab)
                 {
-                    <ProjectDeployments Project="project" RunningVersion="@details.ApplicationVersion" OnOpenTab="WrapHandled<string>(OpenTab)" />
+                    <ProjectDeployments @key="project.Id" Project="project" RunningVersion="@details.ApplicationVersion" OnOpenTab="WrapHandled<string>(OpenTab)" />
                 }
             </BitPivotItem>
             <BitPivotItem Key="@SettingsTab" HeaderText="@Localizer[nameof(AppStrings.Settings)]" IconName="@BitIconName.Settings">
                 @if (SelectedTab == SettingsTab)
                 {
-                    <ProjectSettings Details="details" OnRenamed="WrapHandled<string>(Renamed)" OnDisconnected="WrapHandled<MonitoringDto>(saved => details.Monitoring = saved)" OnOpenTab="WrapHandled<string>(OpenTab)" />
+                    <ProjectSettings @key="project.Id" Details="details" OnRenamed="WrapHandled<string>(Renamed)" OnDisconnected="WrapHandled<MonitoringDto>(saved => details.Monitoring = saved)" OnOpenTab="WrapHandled<string>(OpenTab)" />
                 }
             </BitPivotItem>
         </BitPivot>
