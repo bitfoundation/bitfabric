@@ -136,6 +136,33 @@
   <data name="LeaveTenant" xml:space="preserve">
     <value>Forlad team</value>
   </data>
+  <data name="CloseTenant" xml:space="preserve">
+    <value>Luk teamet</value>
+  </data>
+  <data name="CloseTenantMessage" xml:space="preserve">
+    <value>Alle i {0} logges ud nu, og ingen kan åbne det mere. Dets projekter overvåges ikke længere, og deres statussider går offline. Om {1} dage slettes det med alt, hvad der er i det. Indtil da kan dets administratorer åbne det igen. Alle beholder deres egen konto, og licenserne til dets projekter forbliver gyldige.</value>
+  </data>
+  <data name="CloseTenantHint" xml:space="preserve">
+    <value>Når det er lukket, kan ingen åbne det, og {0} dage senere slettes det med alt, hvad der er i det. Indtil da kan en administrator åbne det igen.</value>
+  </data>
+  <data name="TypeTenantNameToClose" xml:space="preserve">
+    <value>Skriv {0} for at lukke det.</value>
+  </data>
+  <data name="TenantIsClosed" xml:space="preserve">
+    <value>Lukket</value>
+  </data>
+  <data name="YourTenantIsClosed" xml:space="preserve">
+    <value>Dit team er lukket</value>
+  </data>
+  <data name="TenantIsClosedMessage" xml:space="preserve">
+    <value>{0} er lukket. Det slettes med alt, hvad der er i det, den {1}.</value>
+  </data>
+  <data name="OpenTenantAgain" xml:space="preserve">
+    <value>Åbn igen</value>
+  </data>
+  <data name="TenantIsOpenAgain" xml:space="preserve">
+    <value>{0} er åbent igen. Alle i det skal logge ind igen.</value>
+  </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
     <value>Er du sikker på, at du vil forlade teamet {0}? Din adgang og dine grupper der ophører nu. Invitationen forbliver åben, så du kan vende tilbage som medlem.</value>
   </data>

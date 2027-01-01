@@ -143,6 +143,7 @@ public partial class NotAuthorizedPage
         Need.Tenant => HasOnlyInvitations ? Localizer[nameof(AppStrings.NotAuthorizedInvitedTitle)]
             : HasTenantToEnter || loadFailed ? Localizer[nameof(AppStrings.SelectATenant)]
             : IsDisabledInTheirTenants ? Localizer[nameof(AppStrings.TenantAccessDisabled)]
+            : IsTheirTenantClosed ? Localizer[nameof(AppStrings.YourTenantIsClosed)]
             : Localizer[nameof(AppStrings.NotAuthorizedNoTenantTitle)],
         Need.OtherTenant when loadFailed is false => Localizer[nameof(AppStrings.NotAuthorizedOtherTenantTitle), CurrentTenantName ?? ""],
         Need.PrivilegedSession => Localizer[nameof(AppStrings.NotAuthorizedDevicesTitle)],
@@ -154,7 +155,7 @@ public partial class NotAuthorizedPage
     {
         Need.Tenant => HasOnlyInvitations ? Localizer[nameof(AppStrings.NotAuthorizedInvitedMessage)]
             : HasTenantToEnter || loadFailed ? Localizer[nameof(AppStrings.NotAuthorizedSelectTenantMessage)]
-            : IsDisabledInTheirTenants ? null // The list below says where, and whom to ask.
+            : IsDisabledInTheirTenants || IsTheirTenantClosed ? null // The list below says where, and whom to ask or until when it stays.
             : Localizer[nameof(AppStrings.NotAuthorizedNoTenantMessage)],
         Need.OtherTenant when loadFailed is false => Localizer[nameof(AppStrings.NotAuthorizedOtherTenantMessage)],
         Need.PrivilegedSession => Localizer[nameof(AppStrings.NotAuthorizedDevicesMessage)],
@@ -163,13 +164,15 @@ public partial class NotAuthorizedPage
     };
 
     private IEnumerable<TenantDto> TenantsToEnter => tenants
-        .Where(tenant => tenant.Id != currentTenantId && (isGlobalAdmin || tenant.CurrentUserMembershipStatus is not TenantMembershipStatus.Disabled));
+        .Where(tenant => tenant.Id != currentTenantId && tenant.DeletionOn is null && (isGlobalAdmin || tenant.CurrentUserMembershipStatus is not TenantMembershipStatus.Disabled));
 
     private bool HasTenantToEnter => TenantsToEnter.Any();
 
     private bool HasOnlyInvitations => isGlobalAdmin is false && HasTenantToEnter && TenantsToEnter.All(tenant => tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Invited);
 
     private bool IsDisabledInTheirTenants => HasTenantToEnter is false && tenants.Any(tenant => tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Disabled);
+
+    private bool IsTheirTenantClosed => HasTenantToEnter is false && tenants.Any(tenant => tenant.DeletionOn is not null);
 
     private string? CurrentTenantName => tenants.FirstOrDefault(tenant => tenant.Id == currentTenantId)?.DisplayName;
 

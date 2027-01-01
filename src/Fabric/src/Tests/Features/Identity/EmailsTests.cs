@@ -52,6 +52,7 @@ public class EmailsTests
                 ("account-exists", await Render<AccountAlreadyExistsTemplate>(renderer, new AccountAlreadyExistsTemplateModel { DisplayName = "Sara", SignInLink = link, ForgotPasswordLink = link }, httpContext), false, link),
                 ("support-request-answered", await Render<SupportRequestAnsweredTemplate>(renderer, new SupportRequestAnsweredTemplateModel { Code = Code, WebAppUrl = webAppUrl }), true, webAppUrl),
                 ("team-invitation", await Render<TenantInvitationTemplate>(renderer, new TenantInvitationTemplateModel { DisplayName = "Sara", InviterDisplayName = "Daan", TenantTitle = "Bluebird", Link = link }, httpContext), false, link),
+                ("tenant-closed", await Render<TenantClosedTemplate>(renderer, new TenantClosedTemplateModel { DisplayName = "Sara", Subject = "Bluebird is closed", TenantTitle = "Bluebird", DeletionOn = new DateTime(2027, 1, 3).ToString("D", CultureInfo.CurrentUICulture), WebAppUrl = server.WebAppAddress, Link = link }, httpContext: null), false, link),
                 ("alert", await Render<ProjectAlertEmailTemplate>(renderer, new ProjectAlertEmailModel { Title = "Bluebird: the app doesn't answer", Body = "Its health checks have failed for 3 minutes.", ProjectName = "Bluebird", Link = link, WebAppUrl = webAppUrl }), false, link),
                 ("weekly-scans", await Render<ProjectScansEmailTemplate>(renderer, new ProjectScansEmailModel
                 {

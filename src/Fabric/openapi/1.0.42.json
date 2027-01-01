@@ -130,6 +130,77 @@
         ]
       }
     },
+    "/api/v1/Tenant/Close": {
+      "post": {
+        "tags": [
+          "Tenant"
+        ],
+        "summary": "",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CloseTenantRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TenantDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/api/v1/Tenant/OpenAgain/{id}": {
+      "post": {
+        "tags": [
+          "Tenant"
+        ],
+        "summary": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TenantDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/api/v1/Tenant/InviteUser": {
       "post": {
         "tags": [
@@ -8119,6 +8190,25 @@
           }
         }
       },
+      "CloseTenantRequestDto": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The tenant's string? TenantDto.DisplayName, typed by whoever closes it."
+          }
+        }
+      },
       "CompleteConnectRequestDto": {
         "required": [
           "state"
@@ -14238,6 +14328,14 @@
           "isActive": {
             "type": "boolean"
           },
+          "deletionOn": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "When a closed tenant is deleted with everything in it; null for one that isn't closed. Read only: set through `Close`.",
+            "format": "date-time"
+          },
           "currentUserMembershipStatus": {
             "description": "The current user's membership state for this tenant: TenantMembershipStatus.Member when she has\r\naccepted it, TenantMembershipStatus.Invited when she has been invited but hasn't accepted yet (See\r\n`TenantMembership.AcceptedOn`), TenantMembershipStatus.Disabled when the tenant disabled her (See\r\n`TenantMembership.DisabledOn`), and TenantMembershipStatus.None when she has no membership row\r\nat all - which only happens for a global admin, who is listed every active tenant whether or not she belongs to it.\r\nOnly populated by `UserController.GetTenants`.",
             "$ref": "#/components/schemas/TenantMembershipStatus"
@@ -14245,6 +14343,16 @@
           "canCurrentUserEdit": {
             "type": "boolean",
             "description": "Whether the current user may change this tenant once they are in it: its string Management.Tenant_Manage\r\nor string Management.AppSettings_Manage. Only populated by `UserController.GetTenants`."
+          },
+          "closingDays": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "For whoever may close this tenant and open it again, one of its admins or a global admin, how many days it waits for that\r\nbefore it is deleted; null for everyone else. Only populated by `UserController.GetTenants` and\r\n`TenantController.GetCurrentTenant`.",
+            "format": "int32"
           },
           "version": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",

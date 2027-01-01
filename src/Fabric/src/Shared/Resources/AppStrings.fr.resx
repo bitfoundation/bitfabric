@@ -1718,6 +1718,15 @@
   <data name="AuditFieldPlan" xml:space="preserve">
     <value>Forfait</value>
   </data>
+  <data name="AppSettingTenantClosingPeriod" xml:space="preserve">
+    <value>Conserver une équipe fermée pendant</value>
+  </data>
+  <data name="AppSettingTenantClosingPeriodDescription" xml:space="preserve">
+    <value>D’ici là, ses administrateurs peuvent la rouvrir. Ensuite, elle est supprimée avec tout ce qu’elle contient.</value>
+  </data>
+  <data name="AuditFieldDeletionOn" xml:space="preserve">
+    <value>Suppression le</value>
+  </data>
   <data name="BackgroundJobsTitle" xml:space="preserve">
     <value>Tâches en arrière-plan</value>
   </data>

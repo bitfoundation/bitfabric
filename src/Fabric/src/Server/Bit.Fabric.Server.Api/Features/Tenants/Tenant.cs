@@ -37,6 +37,13 @@ public partial class Tenant
     /// </summary>
     public bool IsActive { get; set; } = true;
 
+    /// <summary>When a closed tenant is deleted with everything in it; null for one that isn't closed (See <see cref="TenantClosing"/>).</summary>
+    public DateTimeOffset? DeletionOn { get; set; }
+
+    /// <summary>When its admins were told again that the deletion is near.</summary>
+    [NotAudited]
+    public DateTimeOffset? DeletionReminderSentOn { get; set; }
+
     public long Version { get; set; }
 
     public List<TenantMembership> Memberships { get; set; } = [];

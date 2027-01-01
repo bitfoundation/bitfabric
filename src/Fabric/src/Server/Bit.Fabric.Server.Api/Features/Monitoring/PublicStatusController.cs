@@ -48,7 +48,7 @@ public partial class PublicStatusController : AppControllerBase, IPublicStatusCo
     public async Task<TenantProfileDto> GetProfile(string slug, CancellationToken cancellationToken)
     {
         return await DbContext.StatusPages.IgnoreQueryFilters()
-            .Where(page => page.Slug == slug && page.IsPublished)
+            .Where(page => page.Slug == slug && page.IsPublished && page.Tenant!.IsActive)
             .Select(page => new TenantProfileDto { Id = page.TenantId, LogoId = page.Tenant!.LogoId, AccentColor = page.Tenant.AccentColor, WebsiteUrl = page.Tenant.WebsiteUrl })
             .FirstOrDefaultAsync(cancellationToken)
             ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.ResourceNotFoundException)]);
@@ -61,7 +61,7 @@ public partial class PublicStatusController : AppControllerBase, IPublicStatusCo
         hostname = hostname.Trim().ToLowerInvariant();
 
         return await DbContext.StatusPages.IgnoreQueryFilters().AsNoTracking()
-            .Where(page => page.CustomHostname == hostname && page.CustomHostnameVerifiedOn != null && page.CustomHostnameState == "active" && page.IsPublished)
+            .Where(page => page.CustomHostname == hostname && page.CustomHostnameVerifiedOn != null && page.CustomHostnameState == "active" && page.IsPublished && page.Tenant!.IsActive)
             .Select(page => page.Slug)
             .FirstOrDefaultAsync(cancellationToken);
     }
@@ -336,7 +336,7 @@ public partial class PublicStatusController : AppControllerBase, IPublicStatusCo
     {
         var page = await DbContext.StatusPages.IgnoreQueryFilters().AsNoTracking()
             .Include(page => page.Components)
-            .FirstOrDefaultAsync(page => page.Slug == slug && page.IsPublished, cancellationToken)
+            .FirstOrDefaultAsync(page => page.Slug == slug && page.IsPublished && page.Tenant!.IsActive, cancellationToken)
             ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.ResourceNotFoundException)]);
 
         var project = await DbContext.Monitorings.IgnoreQueryFilters().AsNoTracking().FirstAsync(project => project.Id == page.MonitoringId, cancellationToken);

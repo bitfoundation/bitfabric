@@ -17,6 +17,7 @@ public partial class NotAuthorizedHost
     public const string ManyTenantsCase = "many-tenants";
     public const string NoTenantsCase = "no-tenants";
     public const string DisabledCase = "disabled";
+    public const string ClosedCase = "closed";
     public const string OtherTenantCase = "other-tenant";
     public const string PrivilegeCase = "privilege";
     public const string PrivilegeTwoCase = "privilege-two";
@@ -135,6 +136,7 @@ public partial class NotAuthorizedHost
         ManyTenantsCase => new() { TenantId = null, IsGlobalAdmin = true, Tenants = [.. ManyTenants()] },
         NoTenantsCase => new() { TenantId = null },
         DisabledCase => new() { TenantId = null, Tenants = [Tenant(3, "Leiden shop", TenantMembershipStatus.Disabled)] },
+        ClosedCase => new() { TenantId = null, Tenants = [TenantSamples.All(_ => "").Find(tenant => tenant.DeletionOn is not null)!] },
         OtherTenantCase => new() { LacksFeature = true, Tenants = [Store(TenantMembershipStatus.Member), HeadOffice(TenantMembershipStatus.Member), Tenant(3, "Leiden shop", TenantMembershipStatus.Disabled)] },
         EverythingCase => new() { TenantId = null, LacksElevation = true, Devices = Devices(3), Tenants = [Store(TenantMembershipStatus.Member), HeadOffice(TenantMembershipStatus.Member)] },
         /*

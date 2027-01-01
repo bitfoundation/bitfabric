@@ -263,6 +263,7 @@ public partial class AppDbContext
 
         row.TenantId = entry.Entity switch
         {
+            Tenant when entry.State is EntityState.Deleted => null, // Nobody is left in it to read its log.
             Tenant tenant => tenant.Id,
             _ when entry.Metadata.FindProperty(nameof(ITenantAware.TenantId)) is not null => entry.Property(nameof(ITenantAware.TenantId)).CurrentValue as Guid?,
             _ => row.TenantId

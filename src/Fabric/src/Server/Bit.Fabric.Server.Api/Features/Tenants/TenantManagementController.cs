@@ -14,7 +14,7 @@ namespace Bit.Fabric.Server.Api.Features.Tenants;
     Authorize(Policy = AppFeatures.Management.Tenant_Manage_Global)]
 public partial class TenantManagementController : AppControllerBase, ITenantManagementController
 {
-    [AutoInject] private IHubContext<AppHub> appHubContext = default!;
+    [AutoInject] private TenantClosing tenantClosing = default!;
     [AutoInject] private StatusPageService statusPages = default!;
 
     [HttpGet, EnableQuery]
@@ -39,6 +39,12 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
 
         dto.Patch(entityToUpdate);
 
+        // Turning a closed tenant on opens it again.
+        if (entityToUpdate.IsActive)
+        {
+            entityToUpdate.DeletionOn = entityToUpdate.DeletionReminderSentOn = null;
+        }
+
         await Validate(entityToUpdate, cancellationToken);
 
         await DbContext.SaveChangesAsync(cancellationToken);
@@ -48,26 +54,10 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
 
         if (entityToUpdate.IsActive is false)
         {
-            await KickOutTenantUsers(entityToUpdate.Id, CancellationToken.None); // The tenant is already saved as inactive.
+            await tenantClosing.SignEveryoneOut(entityToUpdate.Id, CancellationToken.None); // The tenant is already saved as inactive.
         }
 
         return entityToUpdate.Map();
-    }
-
-    /// <summary>
-    /// Deactivating a tenant revokes all sessions that are currently signed into it immediately,
-    /// while the users' sessions that are signed into other tenants (or none) are left intact.
-    /// </summary>
-    private async Task KickOutTenantUsers(Guid tenantId, CancellationToken cancellationToken)
-    {
-        var userSessionIds = await DbContext.UserSessions.Where(us => us.TenantId == tenantId)
-                                                         .Select(us => us.Id)
-                                                         .ToListAsync(cancellationToken);
-
-        await DbContext.UserSessions.Where(us => us.TenantId == tenantId).ExecuteDeleteAsync(cancellationToken);
-
-        // Check out AppHub's comments for more info.
-        await appHubContext.Clients.PublishSessionRevoked(userSessionIds, cancellationToken);
     }
 
     private async Task Validate(Tenant tenant, CancellationToken cancellationToken)

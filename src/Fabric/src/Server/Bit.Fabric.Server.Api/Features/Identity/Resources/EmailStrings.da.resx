@@ -295,6 +295,27 @@
   <data name="TeamInvitationButton" xml:space="preserve">
     <value>Åbn invitationen</value>
   </data>
+  <data name="TenantClosedSubject" xml:space="preserve">
+    <value>{0} er lukket</value>
+  </data>
+  <data name="TenantDeletionReminderSubject" xml:space="preserve">
+    <value>{0} slettes {1}</value>
+  </data>
+  <data name="TenantClosedPreheader" xml:space="preserve">
+    <value>Dets administratorer kan åbne det igen indtil {0}.</value>
+  </data>
+  <data name="TenantClosedBody" xml:space="preserve">
+    <value>En administrator har lukket {0}, og ingen kan åbne det mere. Dets projekter overvåges ikke længere, og deres statussider er offline. Det slettes med alt, hvad der er i det, {1}. Alle beholder deres egen konto, og licenserne til dets projekter forbliver gyldige.</value>
+  </data>
+  <data name="TenantClosedHow" xml:space="preserve">
+    <value>Vil du beholde den, så log ind og vælg Åbn igen på {0} inden da.</value>
+  </data>
+  <data name="TenantClosedButton" xml:space="preserve">
+    <value>Se dine teams</value>
+  </data>
+  <data name="TenantClosedWhy" xml:space="preserve">
+    <value>Du får denne e-mail, fordi du er administrator af {0}.</value>
+  </data>
   <data name="TeamInvitationWhy" xml:space="preserve">
     <value>Du har fået denne e-mail, fordi {0} indtastede din e-mailadresse. Hvis du ikke kender personen, kan du ignorere denne e-mail.</value>
   </data>

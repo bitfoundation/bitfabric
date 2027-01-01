@@ -609,6 +609,9 @@
     <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
         <value>غیرفعال در تنها تیمش</value>
     </data>
+    <data name="NotAuthorizedCaseClosed" xml:space="preserve">
+        <value>تنها تیم بسته شده است</value>
+    </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>یک دستگاه اضافه</value>
     </data>

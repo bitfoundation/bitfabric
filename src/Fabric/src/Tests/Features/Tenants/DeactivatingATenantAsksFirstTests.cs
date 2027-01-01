@@ -54,7 +54,7 @@ public class DeactivatingATenantAsksFirstTests
     }
 
     /// <summary>The client reads a token's claims without checking its signature, so an unsigned one is enough.</summary>
-    private static string VerifiedSession()
+    internal static string VerifiedSession()
     {
         var expiresOn = DateTimeOffset.UtcNow.AddMinutes(5).ToUnixTimeSeconds();
         var claims = JsonSerializer.SerializeToUtf8Bytes(new Dictionary<string, object>

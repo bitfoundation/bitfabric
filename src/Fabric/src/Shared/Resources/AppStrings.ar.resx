@@ -1718,6 +1718,15 @@
   <data name="AuditFieldPlan" xml:space="preserve">
     <value>الخطة</value>
   </data>
+  <data name="AppSettingTenantClosingPeriod" xml:space="preserve">
+    <value>الاحتفاظ بالفريق المغلق لمدة</value>
+  </data>
+  <data name="AppSettingTenantClosingPeriodDescription" xml:space="preserve">
+    <value>يمكن لمسؤوليه إعادة فتحه حتى ذلك الحين. وبعد ذلك يُحذف مع كل ما فيه.</value>
+  </data>
+  <data name="AuditFieldDeletionOn" xml:space="preserve">
+    <value>تاريخ الحذف</value>
+  </data>
   <data name="BackgroundJobsTitle" xml:space="preserve">
     <value>المهام الخلفية</value>
   </data>

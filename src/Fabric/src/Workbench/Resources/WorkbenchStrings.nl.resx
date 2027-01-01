@@ -609,6 +609,9 @@
     <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
         <value>Uitgeschakeld in het enige team</value>
     </data>
+    <data name="NotAuthorizedCaseClosed" xml:space="preserve">
+        <value>Het enige team is gesloten</value>
+    </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>Eén apparaat te veel</value>
     </data>

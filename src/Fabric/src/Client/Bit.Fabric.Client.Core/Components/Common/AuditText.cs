@@ -310,6 +310,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         "Plan" => localizer[nameof(AppStrings.AuditFieldPlan)],
         "FirstCommit" => localizer[nameof(AppStrings.LicenseFirstCommit)],
         "ExpiresOn" => localizer[nameof(AppStrings.LicensesUntil)],
+        "DeletionOn" => localizer[nameof(AppStrings.AuditFieldDeletionOn)],
         _ => localizer[field]
     };
 

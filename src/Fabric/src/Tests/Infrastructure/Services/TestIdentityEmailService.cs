@@ -90,4 +90,10 @@ public partial class TestIdentityEmailService : IdentityEmailService
         captureStore.Add(new() { Kind = CapturedEmailKind.TenantInvitation, ToEmailAddress = user.Email!, Link = link });
         return Task.CompletedTask;
     }
+
+    public override Task SendTenantClosed(User user, string tenantTitle, DateTimeOffset deletionOn, bool isReminder, Uri webAppUrl, CancellationToken cancellationToken)
+    {
+        captureStore.Add(new() { Kind = isReminder ? CapturedEmailKind.TenantDeletionReminder : CapturedEmailKind.TenantClosed, ToEmailAddress = user.Email! });
+        return Task.CompletedTask;
+    }
 }

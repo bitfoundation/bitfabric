@@ -136,6 +136,33 @@
   <data name="LeaveTenant" xml:space="preserve">
     <value>مغادرة الفريق</value>
   </data>
+  <data name="CloseTenant" xml:space="preserve">
+    <value>إغلاق الفريق</value>
+  </data>
+  <data name="CloseTenantMessage" xml:space="preserve">
+    <value>سيتم تسجيل خروج جميع من في {0} الآن، ولن يتمكن أحد من فتحه بعد ذلك. ستتوقف مراقبة مشاريعه، ولن تعود صفحات حالتها متاحة. بعد {1} يومًا سيُحذف مع كل ما فيه. وحتى ذلك الحين يمكن لمسؤوليه إعادة فتحه. ويحتفظ كل شخص بحسابه الخاص، وتبقى تراخيص مشاريعه سارية.</value>
+  </data>
+  <data name="CloseTenantHint" xml:space="preserve">
+    <value>بعد إغلاقه لن يتمكن أحد من فتحه، وبعد {0} يومًا يُحذف مع كل ما فيه. وحتى ذلك الحين يمكن لأحد المسؤولين إعادة فتحه.</value>
+  </data>
+  <data name="TypeTenantNameToClose" xml:space="preserve">
+    <value>اكتب {0} لإغلاقه.</value>
+  </data>
+  <data name="TenantIsClosed" xml:space="preserve">
+    <value>مغلق</value>
+  </data>
+  <data name="YourTenantIsClosed" xml:space="preserve">
+    <value>فريقك مغلق</value>
+  </data>
+  <data name="TenantIsClosedMessage" xml:space="preserve">
+    <value>{0} مغلق. سيُحذف مع كل ما فيه في {1}.</value>
+  </data>
+  <data name="OpenTenantAgain" xml:space="preserve">
+    <value>إعادة الفتح</value>
+  </data>
+  <data name="TenantIsOpenAgain" xml:space="preserve">
+    <value>{0} مفتوح من جديد. على كل من فيه تسجيل الدخول مرة أخرى.</value>
+  </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
     <value>هل أنت متأكد أنك تريد مغادرة الفريق {0}؟ ينتهي وصولك ومجموعاتك فيه الآن. تبقى الدعوة مفتوحة، فيمكنك العودة كعضو.</value>
   </data>

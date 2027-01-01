@@ -295,6 +295,27 @@
   <data name="TeamInvitationButton" xml:space="preserve">
     <value>Open the invitation</value>
   </data>
+  <data name="TenantClosedSubject" xml:space="preserve">
+    <value>{0} is closed</value>
+  </data>
+  <data name="TenantDeletionReminderSubject" xml:space="preserve">
+    <value>{0} is deleted on {1}</value>
+  </data>
+  <data name="TenantClosedPreheader" xml:space="preserve">
+    <value>Its admins can open it again until {0}.</value>
+  </data>
+  <data name="TenantClosedBody" xml:space="preserve">
+    <value>An admin closed {0}, and nobody can open it any more. Its projects are no longer watched, and their status pages are offline. It is deleted with everything in it on {1}. Everyone keeps their own account, and the licenses of its projects stay valid.</value>
+  </data>
+  <data name="TenantClosedHow" xml:space="preserve">
+    <value>To keep it, sign in and choose Open again on {0} before then.</value>
+  </data>
+  <data name="TenantClosedButton" xml:space="preserve">
+    <value>See your teams</value>
+  </data>
+  <data name="TenantClosedWhy" xml:space="preserve">
+    <value>You got this because you are an admin of {0}.</value>
+  </data>
   <data name="TeamInvitationWhy" xml:space="preserve">
     <value>You got this because {0} entered your email address. If you don't know them, you can ignore this email.</value>
   </data>

@@ -9,6 +9,7 @@ public partial class TenantSwitchList
 
     private string? searchText;
     private Guid? switchingTenantId;
+    private TenantDto[] closed = [];
     private TenantDto[] disabledIn = [];
     private TenantDto[] invitations = [];
     private TenantDto[] switchTargets = [];
@@ -31,9 +32,10 @@ public partial class TenantSwitchList
     {
         await base.OnParamsSetAsync();
 
+        closed = [.. Tenants.Where(IsClosed)];
         disabledIn = [.. Tenants.Where(IsDisabledIn)];
         invitations = [.. Tenants.Where(IsPendingInvitation)];
-        switchTargets = [.. Tenants.Where(tenant => tenant.Id != CurrentTenantId && IsPendingInvitation(tenant) is false && IsDisabledIn(tenant) is false)];
+        switchTargets = [.. Tenants.Where(tenant => tenant.Id != CurrentTenantId && IsClosed(tenant) is false && IsPendingInvitation(tenant) is false && IsDisabledIn(tenant) is false)];
     }
 
     private IEnumerable<TenantDto> FoundTargets => string.IsNullOrWhiteSpace(searchText)
@@ -41,6 +43,8 @@ public partial class TenantSwitchList
         : switchTargets.Where(tenant => Has(tenant.Title) || Has(tenant.Name));
 
     private bool Has(string? text) => text?.Contains(searchText!.Trim(), StringComparison.CurrentCultureIgnoreCase) is true;
+
+    private static bool IsClosed(TenantDto tenant) => tenant.DeletionOn is not null;
 
     private bool IsDisabledIn(TenantDto tenant) => IsGlobalAdmin is false && tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Disabled;
 

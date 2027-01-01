@@ -122,8 +122,8 @@ public partial class MonitoringNetworkController : AppControllerBase
     /// </summary>
     private async Task<List<ProjectMonitoring>> TargetsOf(NetworkLocation location, CancellationToken cancellationToken)
     {
-        var projects = (await DbContext.Monitorings.IgnoreQueryFilters().AsNoTracking()
-            .Where(project => project.Locations.Contains(location.Code) && project.ConnectionStatus != ProjectConnectionStatus.Disconnected)
+        var projects = (await DbContext.Monitorings.IgnoreQueryFilters().AsNoTracking().Watched()
+            .Where(project => project.Locations.Contains(location.Code))
             .OrderBy(project => project.CreatedOn).ThenBy(project => project.Id)
             .ToListAsync(cancellationToken))
             .Where(project => ProjectProber.FrontDoorOf(project).StartsWith("https://", StringComparison.OrdinalIgnoreCase))

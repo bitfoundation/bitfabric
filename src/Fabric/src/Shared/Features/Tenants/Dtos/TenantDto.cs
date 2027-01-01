@@ -40,6 +40,9 @@ public partial class TenantDto
     [Display(Name = nameof(AppStrings.Active))]
     public bool IsActive { get; set; } = true;
 
+    /// <summary>When a closed tenant is deleted with everything in it; null for one that isn't closed. Read only: set through <c>Close</c>.</summary>
+    public DateTimeOffset? DeletionOn { get; set; }
+
     /// <summary>
     /// The current user's membership state for this tenant: <see cref="TenantMembershipStatus.Member"/> when she has
     /// accepted it, <see cref="TenantMembershipStatus.Invited"/> when she has been invited but hasn't accepted yet (See
@@ -55,6 +58,13 @@ public partial class TenantDto
     /// or <see cref="AppFeatures.Management.AppSettings_Manage"/>. Only populated by <c>UserController.GetTenants</c>.
     /// </summary>
     public bool CanCurrentUserEdit { get; set; }
+
+    /// <summary>
+    /// For whoever may close this tenant and open it again, one of its admins or a global admin, how many days it waits for that
+    /// before it is deleted; null for everyone else. Only populated by <c>UserController.GetTenants</c> and
+    /// <c>TenantController.GetCurrentTenant</c>.
+    /// </summary>
+    public int? ClosingDays { get; set; }
 
     public long Version { get; set; }
 

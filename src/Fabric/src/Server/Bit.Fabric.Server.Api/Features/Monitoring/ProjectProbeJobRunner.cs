@@ -25,7 +25,7 @@ public partial class ProjectProbeJobRunner
     public async Task ProbeAll(CancellationToken cancellationToken)
     {
         var monitoringIds = await dbContext.Monitorings.IgnoreQueryFilters()
-                                                 .Where(project => project.ConnectionStatus != ProjectConnectionStatus.Disconnected)
+                                                 .Watched()
                                                  .Select(project => project.Id)
                                                  .ToListAsync(cancellationToken);
 

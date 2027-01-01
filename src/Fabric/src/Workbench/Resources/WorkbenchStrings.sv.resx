@@ -609,6 +609,9 @@
     <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
         <value>Inaktiverad i det enda teamet</value>
     </data>
+    <data name="NotAuthorizedCaseClosed" xml:space="preserve">
+        <value>Det enda teamet är stängt</value>
+    </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>En enhet för mycket</value>
     </data>

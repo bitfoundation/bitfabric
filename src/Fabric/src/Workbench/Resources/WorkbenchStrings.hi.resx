@@ -609,6 +609,9 @@
     <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
         <value>एकमात्र टीम में अक्षम</value>
     </data>
+    <data name="NotAuthorizedCaseClosed" xml:space="preserve">
+        <value>एकमात्र टीम बंद है</value>
+    </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>एक डिवाइस ज़्यादा</value>
     </data>

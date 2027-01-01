@@ -136,6 +136,33 @@
   <data name="LeaveTenant" xml:space="preserve">
     <value>Team verlassen</value>
   </data>
+  <data name="CloseTenant" xml:space="preserve">
+    <value>Team schließen</value>
+  </data>
+  <data name="CloseTenantMessage" xml:space="preserve">
+    <value>Alle in {0} werden jetzt abgemeldet, und niemand kann {0} mehr öffnen. Die Projekte werden nicht mehr überwacht, und ihre Statusseiten gehen offline. In {1} Tagen wird es mit allem darin gelöscht. Bis dahin können die Admins es wieder öffnen. Alle behalten ihr eigenes Konto, und die Lizenzen der Projekte bleiben gültig.</value>
+  </data>
+  <data name="CloseTenantHint" xml:space="preserve">
+    <value>Ist es geschlossen, kann es niemand mehr öffnen, und {0} Tage später wird es mit allem darin gelöscht. Bis dahin kann ein Admin es wieder öffnen.</value>
+  </data>
+  <data name="TypeTenantNameToClose" xml:space="preserve">
+    <value>Geben Sie {0} ein, um es zu schließen.</value>
+  </data>
+  <data name="TenantIsClosed" xml:space="preserve">
+    <value>Geschlossen</value>
+  </data>
+  <data name="YourTenantIsClosed" xml:space="preserve">
+    <value>Ihr Team ist geschlossen</value>
+  </data>
+  <data name="TenantIsClosedMessage" xml:space="preserve">
+    <value>{0} ist geschlossen. Am {1} wird es mit allem darin gelöscht.</value>
+  </data>
+  <data name="OpenTenantAgain" xml:space="preserve">
+    <value>Wieder öffnen</value>
+  </data>
+  <data name="TenantIsOpenAgain" xml:space="preserve">
+    <value>{0} ist wieder geöffnet. Alle darin melden sich neu an.</value>
+  </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
     <value>Sind Sie sicher, dass Sie das Team {0} verlassen möchten? Ihr Zugriff und Ihre Gruppen dort enden jetzt. Die Einladung bleibt offen, Sie können also als Mitglied zurückkommen.</value>
   </data>

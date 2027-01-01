@@ -1,0 +1,10 @@
+<EmailLayout Title="@Model.Subject"
+             Preheader="@EmailLocalizer[nameof(ApiStrings.TenantClosedPreheader), Model.DeletionOn]"
+             Heading="@Model.Subject"
+             WebAppUrl="@Model.WebAppUrl"
+             Why="@EmailLocalizer[nameof(ApiStrings.TenantClosedWhy), Model.TenantTitle]">
+    <EmailGreeting Name="@Model.DisplayName" />
+    <EmailParagraph>@EmailLocalizer[nameof(ApiStrings.TenantClosedBody), Model.TenantTitle, Model.DeletionOn]</EmailParagraph>
+    <EmailParagraph>@EmailLocalizer[nameof(ApiStrings.TenantClosedHow), Model.TenantTitle]</EmailParagraph>
+    <EmailButton Href="@Model.Link" Text="@EmailLocalizer[nameof(ApiStrings.TenantClosedButton)]" />
+</EmailLayout>

@@ -295,6 +295,27 @@
   <data name="TeamInvitationButton" xml:space="preserve">
     <value>आमंत्रण खोलें</value>
   </data>
+  <data name="TenantClosedSubject" xml:space="preserve">
+    <value>{0} बंद कर दी गई है</value>
+  </data>
+  <data name="TenantDeletionReminderSubject" xml:space="preserve">
+    <value>{0} को {1} को हटा दिया जाएगा</value>
+  </data>
+  <data name="TenantClosedPreheader" xml:space="preserve">
+    <value>इसके एडमिन इसे {0} तक फिर से खोल सकते हैं।</value>
+  </data>
+  <data name="TenantClosedBody" xml:space="preserve">
+    <value>एक एडमिन ने {0} को बंद कर दिया है, और अब इसे कोई नहीं खोल सकता। इसके प्रोजेक्ट की निगरानी बंद है और उनके स्टेटस पेज ऑफ़लाइन हैं। {1} को इसे इसकी हर चीज़ के साथ हटा दिया जाएगा। हर किसी का अपना खाता बना रहता है, और इसके प्रोजेक्ट के लाइसेंस मान्य रहते हैं।</value>
+  </data>
+  <data name="TenantClosedHow" xml:space="preserve">
+    <value>इसे रखने के लिए, उससे पहले साइन इन करके {0} पर "फिर से खोलें" चुनें।</value>
+  </data>
+  <data name="TenantClosedButton" xml:space="preserve">
+    <value>अपनी टीमें देखें</value>
+  </data>
+  <data name="TenantClosedWhy" xml:space="preserve">
+    <value>आपको यह ईमेल इसलिए मिला क्योंकि आप {0} के एडमिन हैं।</value>
+  </data>
   <data name="TeamInvitationWhy" xml:space="preserve">
     <value>आपको यह इसलिए मिला क्योंकि {0} ने आपका ईमेल पता डाला। अगर आप उन्हें नहीं जानते, तो आप इस ईमेल को अनदेखा कर सकते हैं।</value>
   </data>
