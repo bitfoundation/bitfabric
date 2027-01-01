@@ -120,16 +120,16 @@
   </resheader>
   <!-- Exceptions -->
   <data name="BadRequestException" xml:space="preserve">
-    <value>طلب غير صالح</value>
+    <value>هناك خطأ ما في هذا الطلب. تحقق منه وحاول مرة أخرى.</value>
   </data>
   <data name="ConflictException" xml:space="preserve">
-    <value>تعذر معالجة الطلب بسبب تضارب في الطلب</value>
+    <value>يتعارض هذا مع شيء موجود بالفعل. أعد تحميل الصفحة وحاول مرة أخرى.</value>
   </data>
   <data name="NotAuthorizedPageTitle" xml:space="preserve">
     <value>غير مصرح له</value>
   </data>
   <data name="ForbiddenException" xml:space="preserve">
-    <value>الوصول إلى المورد المطلوب محظور</value>
+    <value>ليس لديك حق الوصول إلى هذا.</value>
   </data>
   <data name="ResourceValidationException" xml:space="preserve">
     <value>بيانات الطلب غير صالحة</value>
@@ -138,7 +138,7 @@
     <value>حدث خطأ أثناء الاتصال بالخادم</value>
   </data>
   <data name="UnauthorizedException" xml:space="preserve">
-    <value>يفتقر طلبك إلى بيانات اعتماد مصادقة صالحة</value>
+    <value>يُرجى تسجيل الدخول والمحاولة مرة أخرى.</value>
   </data>
   <data name="UnknownException" xml:space="preserve">
     <value>حدث خطأ غير معروف</value>
@@ -150,7 +150,7 @@
     <value>تغيّر هذا في مكان آخر بعد أن فتحته، لذلك لم يُحفظ تغييرك.</value>
   </data>
   <data name="ResourceNotFoundException" xml:space="preserve">
-    <value>المورد غير موجود</value>
+    <value>لم نعثر على هذا. ربما حُذف.</value>
   </data>
   <data name="TooManyRequestsException" xml:space="preserve">
     <value>طلبات كثيرة جدًا. يرجى الانتظار دقيقة ثم المحاولة مرة أخرى.</value>
@@ -1458,7 +1458,7 @@
     <value>فتح {0}</value>
   </data>
   <data name="AuditRowsAreKept" xml:space="preserve">
-    <value>لا يمكن تغيير الصفوف أو حذفها. تُزال بعد عام.</value>
+    <value>لا يستطيع أحد تغيير صف أو حذفه. تُزال الصفوف القديمة تلقائيًا.</value>
   </data>
   <data name="AuditSomeoneFailedToSignIn" xml:space="preserve">
     <value>حاول شخص ما تسجيل الدخول إلى {0} وفشل.</value>

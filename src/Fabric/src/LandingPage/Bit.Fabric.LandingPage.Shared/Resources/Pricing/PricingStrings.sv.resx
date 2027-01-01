@@ -299,7 +299,7 @@
     <value>Ett projekt, för dig eller ditt företag</value>
   </data>
   <data name="PricingPlanCoreTrial" xml:space="preserve">
-    <value>En månad av övervakning och skanningar att prova, från den dag du väljer</value>
+    <value>En månad av övervakning och skanningar att prova, från den dag du väljer: bara den kräver ett kort, som debiteras {0}</value>
   </data>
   <data name="PricingPlanProName" xml:space="preserve">
     <value>Pro</value>
@@ -341,7 +341,7 @@
     <value>Allt i Pro</value>
   </data>
   <data name="PricingPlansMore" xml:space="preserve">
-    <value>Behöver du mer? Telemetri utöver din plan kostar {0} per GB i månaden, och {2} extra sms-larm kostar {1}. Priset per GB är inte hela sanningen: telemetrin här är smart och sparar bara det som spelar roll så länge du väljer, medan många verktyg sparar allt, skräp inräknat, eller en slumpmässig andel av det.</value>
+    <value>Telemetri är det som din app registrerar medan den körs: dess fel, dess förfrågningar och hur lång tid de tar. Behöver du mer? Telemetri utöver din plan kostar {0} per GB i månaden, och {2} extra sms-larm kostar {1}. Priset per GB är inte hela sanningen: telemetrin här är smart och sparar bara det som spelar roll så länge du väljer, medan många verktyg sparar allt, skräp inräknat, eller en slumpmässig andel av det. Du kan också behålla telemetrin på servern som din app körs på, utan extra kostnad, där bara de senaste posterna sparas.</value>
   </data>
   <data name="PricingTelemetrySmartQuestion" xml:space="preserve">
     <value>Varför är vår telemetri smart?</value>
@@ -485,7 +485,7 @@
     <value>Vad händer om jag behöver fler sms eller mer telemetri?</value>
   </data>
   <data name="PricingAnswerMore" xml:space="preserve">
-    <value>Telemetri utöver din plan kostar {0} per GB i månaden, och {2} extra sms-larm kostar {1}, och används tills de tar slut. Telemetrin sparar bara det som spelar roll, så få projekt behöver mer.</value>
+    <value>Telemetri utöver din plan kostar {0} per GB i månaden, och {2} extra sms-larm kostar {1}, och används tills de tar slut. Telemetrin sparar bara det som spelar roll, så få projekt behöver mer. Du kan också behålla den på servern som din app körs på, utan extra kostnad.</value>
   </data>
   <data name="PricingQuestionOpenSource" xml:space="preserve">
     <value>Är det gratis för öppen källkod-projekt och välgörenhetsorganisationer?</value>

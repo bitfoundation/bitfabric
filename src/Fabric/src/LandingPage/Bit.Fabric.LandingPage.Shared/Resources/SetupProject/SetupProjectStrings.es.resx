@@ -158,7 +158,7 @@
     <value>Déjalo listo en este ordenador</value>
   </data>
     <data name="SetupProjectLookAroundText" xml:space="preserve">
-    <value>En unos minutos, tu aplicación se abrirá en el navegador y VS Code se abrirá con tu proyecto.</value>
+    <value>En unos minutos, tu proyecto estará listo y se abrirá en VS Code.</value>
   </data>
     <data name="SetupProjectWaitingForAddress" xml:space="preserve">
     <value>Pega arriba la dirección de tu repositorio y aquí aparecerá la línea para este ordenador.</value>

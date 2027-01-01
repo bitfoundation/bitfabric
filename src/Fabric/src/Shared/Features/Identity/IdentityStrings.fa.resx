@@ -1179,7 +1179,7 @@
     <value>تغییرات، ورودها و رویدادهای امنیتی شما</value>
   </data>
   <data name="AuditMineSubtitle" xml:space="preserve">
-    <value>کارهایی که انجام داده‌اید و کارهایی که روی حساب شما انجام شده است. تا یک سال نگه داشته می‌شود.</value>
+    <value>کارهایی که انجام داده‌اید و کارهایی که روی حساب شما انجام شده است.</value>
   </data>
   <data name="AuditShow" xml:space="preserve">
     <value>نمایش</value>
@@ -1200,7 +1200,7 @@
     <value>نمایش قدیمی‌ترها</value>
   </data>
   <data name="AuditMineEnd" xml:space="preserve">
-    <value>این همه‌ی موارد یک سال گذشته است.</value>
+    <value>همه‌اش همین است.</value>
   </data>
   <data name="AccountDisabled" xml:space="preserve">
     <value>حساب غیرفعال است</value>

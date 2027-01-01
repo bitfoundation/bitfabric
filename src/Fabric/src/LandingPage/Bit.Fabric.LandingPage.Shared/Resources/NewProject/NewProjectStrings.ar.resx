@@ -356,7 +356,7 @@
     <value>ألقِ نظرة حولك أثناء عمله</value>
   </data>
     <data name="NewProjectLookAroundText" xml:space="preserve">
-    <value>خلال نحو {0} دقيقة، سيفتح تطبيقك في المتصفح. ثم سيفتح VS Code مع الذكاء الاصطناعي وأول مطالبة جاهزة: اقرأها واضغط على Enter.</value>
+    <value>خلال نحو {0} دقيقة، يصبح مشروعك جاهزًا. ويُفتح VS Code مع الذكاء الاصطناعي وأول مطالبة جاهزة: اقرأها واضغط على Enter.</value>
   </data>
     <data name="NewProjectNeedsTitle" xml:space="preserve">
     <value>ما ستحتاج إليه</value>

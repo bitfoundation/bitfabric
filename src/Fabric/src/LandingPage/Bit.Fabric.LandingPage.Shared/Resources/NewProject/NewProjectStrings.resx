@@ -356,7 +356,7 @@
     <value>Look around while it works</value>
   </data>
     <data name="NewProjectLookAroundText" xml:space="preserve">
-    <value>In about {0} minutes your app opens in your browser. Then VS Code opens with your AI and a first prompt ready: read it and press Enter.</value>
+    <value>In about {0} minutes your project is ready. VS Code opens with your AI and a first prompt ready: read it and press Enter.</value>
   </data>
     <data name="NewProjectNeedsTitle" xml:space="preserve">
     <value>What you'll need</value>

@@ -120,16 +120,16 @@
   </resheader>
   <!-- Exceptions -->
   <data name="BadRequestException" xml:space="preserve">
-    <value>अमान्य अनुरोध</value>
+    <value>इस अनुरोध में कुछ सही नहीं है। इसे जाँचें और फिर से कोशिश करें।</value>
   </data>
   <data name="ConflictException" xml:space="preserve">
-    <value>अनुरोध में संघर्ष के कारण अनुरोध संसाधित नहीं किया जा सका</value>
+    <value>यह पहले से मौजूद किसी चीज़ से टकरा रहा है। पेज फिर से लोड करें और दोबारा कोशिश करें।</value>
   </data>
   <data name="NotAuthorizedPageTitle" xml:space="preserve">
     <value>अधिकृत नहीं</value>
   </data>
   <data name="ForbiddenException" xml:space="preserve">
-    <value>अनुरोधित संसाधन तक पहुँच निषिद्ध है</value>
+    <value>आपको इसकी अनुमति नहीं है।</value>
   </data>
   <data name="ResourceValidationException" xml:space="preserve">
     <value>अनुरोध डेटा वैध नहीं है</value>
@@ -138,7 +138,7 @@
     <value>सर्वर से संवाद करते समय एक त्रुटि हुई</value>
   </data>
   <data name="UnauthorizedException" xml:space="preserve">
-    <value>आपके अनुरोध में वैध प्रमाणीकरण क्रेडेंशियल्स की कमी है</value>
+    <value>कृपया साइन इन करें और फिर से कोशिश करें।</value>
   </data>
   <data name="UnknownException" xml:space="preserve">
     <value>अज्ञात त्रुटि हुई है</value>
@@ -150,7 +150,7 @@
     <value>आपके इसे खोलने के बाद इसे कहीं और बदला गया, इसलिए आपका बदलाव सहेजा नहीं गया।</value>
   </data>
   <data name="ResourceNotFoundException" xml:space="preserve">
-    <value>संसाधन नहीं मिला</value>
+    <value>यह नहीं मिला। हो सकता है इसे हटा दिया गया हो।</value>
   </data>
   <data name="TooManyRequestsException" xml:space="preserve">
     <value>बहुत अधिक अनुरोध। कृपया एक मिनट रुककर फिर से कोशिश करें।</value>
@@ -1458,7 +1458,7 @@
     <value>{0} खोलें</value>
   </data>
   <data name="AuditRowsAreKept" xml:space="preserve">
-    <value>पंक्तियाँ बदली या हटाई नहीं जा सकतीं। एक साल बाद वे हटा दी जाती हैं।</value>
+    <value>कोई भी किसी पंक्ति को बदल या हटा नहीं सकता। पुरानी पंक्तियाँ अपने आप हट जाती हैं।</value>
   </data>
   <data name="AuditSomeoneFailedToSignIn" xml:space="preserve">
     <value>किसी ने {0} में साइन इन करने की कोशिश की और विफल रहा।</value>

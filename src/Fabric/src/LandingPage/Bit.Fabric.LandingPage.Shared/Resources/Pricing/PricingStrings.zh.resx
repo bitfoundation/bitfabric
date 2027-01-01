@@ -299,7 +299,7 @@
     <value>一个项目，供你或你的公司使用</value>
   </data>
   <data name="PricingPlanCoreTrial" xml:space="preserve">
-    <value>一个月的监控和扫描试用，从你选择的那天开始</value>
+    <value>一个月的监控和扫描试用，从你选择的那天开始：只有这项需要银行卡，扣款 {0}</value>
   </data>
   <data name="PricingPlanProName" xml:space="preserve">
     <value>Pro</value>
@@ -341,7 +341,7 @@
     <value>包含 Pro 的全部内容</value>
   </data>
   <data name="PricingPlansMore" xml:space="preserve">
-    <value>需要更多？超出套餐的遥测数据每 GB 每月 {0}，再加 {2} 条短信提醒为 {1}。每 GB 的价格并不能说明一切：这里的遥测是智能的，只按你选择的时长保留重要内容，而许多工具会保留一切（包括无用数据），或随机保留其中一部分。</value>
+    <value>遥测数据是你的应用运行时记录的内容：错误、请求以及请求耗时。需要更多？超出套餐的遥测数据每 GB 每月 {0}，再加 {2} 条短信提醒为 {1}。每 GB 的价格并不能说明一切：这里的遥测是智能的，只按你选择的时长保留重要内容，而许多工具会保留一切（包括无用数据），或随机保留其中一部分。你也可以把遥测数据保留在运行你应用的服务器上，无需额外费用，那里只保留最新的记录。</value>
   </data>
   <data name="PricingTelemetrySmartQuestion" xml:space="preserve">
     <value>为什么说我们的遥测是智能的？</value>
@@ -485,7 +485,7 @@
     <value>如果我需要更多短信或遥测怎么办？</value>
   </data>
   <data name="PricingAnswerMore" xml:space="preserve">
-    <value>超出套餐的遥测数据每 GB 每月 {0}，再加 {2} 条短信提醒为 {1}，用完为止。遥测只保留重要内容，因此很少有项目需要更多。</value>
+    <value>超出套餐的遥测数据每 GB 每月 {0}，再加 {2} 条短信提醒为 {1}，用完为止。遥测只保留重要内容，因此很少有项目需要更多。你也可以把它保留在运行你应用的服务器上，无需额外费用。</value>
   </data>
   <data name="PricingQuestionOpenSource" xml:space="preserve">
     <value>开源项目和慈善机构免费吗？</value>

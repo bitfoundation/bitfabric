@@ -140,7 +140,7 @@
     <value>De schering: klaar op dag één</value>
   </data>
   <data name="AboutWarpText" xml:space="preserve">
-    <value>Wat elke app nodig heeft, gebouwd en getest vóór je eerste prompt: een complete identiteitsoplossing, meerdere bedrijven in één app, een beheerpaneel, een AI-assistent, elke taal en apps voor elk apparaat.</value>
+    <value>Wat elke app nodig heeft, gebouwd en getest vóór je eerste prompt: een complete identiteitsoplossing, meerdere bedrijven in één app, een AI-assistent, elke taal en apps voor elk apparaat.</value>
   </data>
   <data name="AboutWeftTitle" xml:space="preserve">
     <value>De inslag: jouw idee</value>
@@ -176,7 +176,7 @@
     <value>Eén regel, daarna rust</value>
   </data>
   <data name="AboutPrincipleQuietText" xml:space="preserve">
-    <value>De regel die je plakt vraagt je niets en toont elke stap terwijl die loopt. Als een stap mislukt, zegt hij wat er misging en de precieze regel die het oplost.</value>
+    <value>De regel die je plakt toont elke stap terwijl die loopt. Je hoeft alleen één keer in je browser in te loggen bij GitHub, en Windows kan één keer vragen of een wijziging mag. Als een stap mislukt, zegt hij wat er misging en de precieze regel die het oplost.</value>
   </data>
   <data name="AboutPrincipleExplainTitle" xml:space="preserve">
     <value>Uitgelegd voordat het gebeurt</value>

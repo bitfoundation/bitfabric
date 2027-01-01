@@ -1179,7 +1179,7 @@ Enheter utöver det loggar in med färre funktioner.</value>
     <value>Dina ändringar, inloggningar och säkerhetshändelser</value>
   </data>
   <data name="AuditMineSubtitle" xml:space="preserve">
-    <value>Vad du har gjort och vad som har gjorts med ditt konto. Sparas i ett år.</value>
+    <value>Vad du har gjort och vad som har gjorts med ditt konto.</value>
   </data>
   <data name="AuditShow" xml:space="preserve">
     <value>Visa</value>
@@ -1200,7 +1200,7 @@ Enheter utöver det loggar in med färre funktioner.</value>
     <value>Visa äldre</value>
   </data>
   <data name="AuditMineEnd" xml:space="preserve">
-    <value>Det är allt från det senaste året.</value>
+    <value>Det är allt.</value>
   </data>
   <data name="AccountDisabled" xml:space="preserve">
     <value>Kontot inaktiverat</value>

@@ -78,7 +78,7 @@ public static class AppPricing
     public static AppPricingPlan[] Plans(IStringLocalizer<LandingStrings> l) =>
     [
         new(l[nameof(LandingStrings.PricingPlanCoreName)], l[nameof(LandingStrings.PricingPlanCoreAudience)], Euros(0), null, null,
-            [l[nameof(LandingStrings.PricingPlanCoreOne)], l[nameof(LandingStrings.PricingPlanCoreUpgrades)], l[nameof(LandingStrings.PricingPlanCoreSkills)], l[nameof(LandingStrings.PricingPlanCoreTrial)]]),
+            [l[nameof(LandingStrings.PricingPlanCoreOne)], l[nameof(LandingStrings.PricingPlanCoreUpgrades)], l[nameof(LandingStrings.PricingPlanCoreSkills)], l[nameof(LandingStrings.PricingPlanCoreTrial), Euros(0)]]),
         new(l[nameof(LandingStrings.PricingPlanProName)], l[nameof(LandingStrings.PricingPlanProAudience), ProProjects], Euros(ProMonthly), l[nameof(LandingStrings.PricingPerMonth)], l[nameof(LandingStrings.PricingOrAYear), Euros(ProYearly)],
             [l[nameof(LandingStrings.PricingPlanProEverything)], l[nameof(LandingStrings.PricingPlanProWatched)], l[nameof(LandingStrings.PricingPlanProMetrics)], l[nameof(LandingStrings.PricingPlanProScans)],
              l[nameof(LandingStrings.PricingPlanAllowance), ProSms, ProTelemetryGb]], IsHighlighted: true),

@@ -1158,7 +1158,7 @@ Enheder ud over det logger ind med færre funktioner.</value>
     <value>Dine ændringer, log-ind og sikkerhedshændelser</value>
   </data>
   <data name="AuditMineSubtitle" xml:space="preserve">
-    <value>Hvad du har gjort, og hvad der er gjort ved din konto. Gemmes i et år.</value>
+    <value>Hvad du har gjort, og hvad der er gjort ved din konto.</value>
   </data>
   <data name="AuditShow" xml:space="preserve">
     <value>Vis</value>
@@ -1179,7 +1179,7 @@ Enheder ud over det logger ind med færre funktioner.</value>
     <value>Vis ældre</value>
   </data>
   <data name="AuditMineEnd" xml:space="preserve">
-    <value>Det er alt fra det seneste år.</value>
+    <value>Det er det hele.</value>
   </data>
   <data name="AccountDisabled" xml:space="preserve">
     <value>Konto deaktiveret</value>

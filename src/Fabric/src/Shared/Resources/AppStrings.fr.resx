@@ -120,16 +120,16 @@
   </resheader>
   <!-- Exceptions -->
   <data name="BadRequestException" xml:space="preserve">
-    <value>Requête non valide</value>
+    <value>Quelque chose ne va pas dans cette demande. Vérifiez-la et réessayez.</value>
   </data>
   <data name="ConflictException" xml:space="preserve">
-    <value>La requête n’a pas pu être traitée en raison d’un conflit dans la requête</value>
+    <value>Cela entre en conflit avec quelque chose qui existe déjà. Rechargez la page et réessayez.</value>
   </data>
   <data name="NotAuthorizedPageTitle" xml:space="preserve">
     <value>Non autorisé</value>
   </data>
   <data name="ForbiddenException" xml:space="preserve">
-    <value>L’accès à la ressource demandée est interdit</value>
+    <value>Vous n'avez pas accès à ceci.</value>
   </data>
   <data name="ResourceValidationException" xml:space="preserve">
     <value>Les données de la requête ne sont pas valides</value>
@@ -138,7 +138,7 @@
     <value>Une erreur s’est produite lors de la communication avec le serveur</value>
   </data>
   <data name="UnauthorizedException" xml:space="preserve">
-    <value>Votre requête manque d’identifiants d’authentification valides</value>
+    <value>Connectez-vous et réessayez.</value>
   </data>
   <data name="UnknownException" xml:space="preserve">
     <value>Une erreur inconnue s’est produite</value>
@@ -150,7 +150,7 @@
     <value>Cela a été modifié ailleurs après que vous l’avez ouvert, votre modification n’a donc pas été enregistrée.</value>
   </data>
   <data name="ResourceNotFoundException" xml:space="preserve">
-    <value>Ressource non trouvée</value>
+    <value>Introuvable. Cela a peut-être été supprimé.</value>
   </data>
   <data name="TooManyRequestsException" xml:space="preserve">
     <value>Trop de requêtes. Veuillez patienter une minute et réessayer.</value>
@@ -1458,7 +1458,7 @@
     <value>Ouvrir {0}</value>
   </data>
   <data name="AuditRowsAreKept" xml:space="preserve">
-    <value>Les lignes ne peuvent être ni modifiées ni supprimées. Elles sont effacées au bout d'un an.</value>
+    <value>Personne ne peut modifier ni supprimer une ligne. Les anciennes sont effacées automatiquement.</value>
   </data>
   <data name="AuditSomeoneFailedToSignIn" xml:space="preserve">
     <value>Quelqu'un a tenté de se connecter à {0} sans succès.</value>

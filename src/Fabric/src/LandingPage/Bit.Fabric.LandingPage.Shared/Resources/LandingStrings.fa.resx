@@ -169,6 +169,9 @@
     <data name="ReleasesEveryVersion" xml:space="preserve">
       <value>همهٔ نسخه‌ها</value>
     </data>
+    <data name="ReleasesNotesInEnglish" xml:space="preserve">
+      <value>این یادداشت‌ها فقط به انگلیسی هستند.</value>
+    </data>
     <data name="NewProjectNext" xml:space="preserve">
     <value>بعدی</value>
   </data>
@@ -293,7 +296,7 @@
     <value>پروژهٔ شما احتمالاً چقدر هزینه دارد</value>
     </data>
     <data name="AppHomeCostIntro" xml:space="preserve">
-    <value>این‌ها صورت‌حساب‌های ماهانهٔ همین سایت است، نقطهٔ شروع خوبی برای حساب شما. هرچه را لازم ندارید بردارید و هرچه را لازم دارید اضافه کنید.</value>
+    <value>این‌ها صورت‌حساب‌های ماهانهٔ همین سایت است، نقطهٔ شروع خوبی برای حساب شما، بدون پلن AI خودتان و پلن bit Fabric. هرچه را لازم ندارید بردارید و هرچه را لازم دارید اضافه کنید.</value>
     </data>
     <data name="AppHomeCostOptimized" xml:space="preserve">
     <value>هزینهٔ بهینه</value>

@@ -119,7 +119,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
   <data name="ForCheckedOnDate" xml:space="preserve">
-    <value>21 نوامبر 2026</value>
+    <value>30 آبان 1405</value>
   </data>
   <data name="ForHubName" xml:space="preserve">
     <value>AI agentها</value>
@@ -134,7 +134,7 @@
     <value>{0}، روی اپی که از پیش ساخته شده</value>
   </data>
   <data name="ForLeadStart" xml:space="preserve">
-    <value>{0} پروژه‌ای را باز می‌کند که از پیش یک Identity solution کامل، یک پنل ادمین و اپ برای وب، Android، iOS، Windows و macOS دارد؛ ساخته‌شده و تست‌شده.</value>
+    <value>{0} پروژه‌ای را باز می‌کند که از پیش یک Identity solution کامل و اپ برای وب، Android، iOS، Windows و macOS دارد؛ ساخته‌شده و تست‌شده، و پنل مدیریت یا فروشگاه آنلاین، اگر یکی را انتخاب کنید.</value>
   </data>
   <data name="ForReadsTitle" xml:space="preserve">
     <value>آنچه {0} در پروژهٔ شما پیدا می‌کند</value>
@@ -224,7 +224,7 @@
     <value>هزینه‌اش</value>
   </data>
   <data name="ForCostFabricText" xml:space="preserve">
-    <value>پروژه اولتان رایگان است، ماهی ⁦€10⁩ تا سه پروژه را پوشش می‌دهد و ماهی ⁦€80⁩ همه پروژه‌ها را، و bit Fabric هیچ Credit برای AI نمی‌فروشد.</value>
+    <value>پروژه اولتان رایگان است، ماهی ⁦€10⁩ تا سه پروژه را پوشش می‌دهد، تا وقتی جمع درآمد سالانه و سرمایه‌ای که جذب کرده‌اید زیر یک میلیون یورو باشد، و ماهی ⁦€80⁩ همه پروژه‌ها را، و bit Fabric هیچ Credit برای AI نمی‌فروشد.</value>
   </data>
   <data name="ForCostServerTitle" xml:space="preserve">
     <value>سرور شما</value>
@@ -263,19 +263,19 @@
     <value>bit Fabric با AI agent شما: Copilot، Claude Code، Codex، Cursor و بقیه</value>
   </data>
   <data name="ForHubDescription" xml:space="preserve">
-    <value>هر پروژهٔ bit Fabric دستورالعمل‌ها، skillها و ابزارهایی را دارد که GitHub Copilot، Claude Code، Codex، Cursor، Antigravity، Gemini CLI، Junie و Devin Desktop خودشان می‌خوانند. یا DeepSeek، Qwen، Kimi یا مدلی روی کامپیوتر خودتان را بیاورید.</value>
+    <value>هر پروژهٔ bit Fabric دستورالعمل‌ها و skillهایی را دارد که GitHub Copilot، Claude Code، Codex، Cursor، Antigravity، Gemini CLI، Junie و Devin Desktop خودشان می‌خوانند. یا DeepSeek، Qwen، Kimi یا مدلی روی کامپیوتر خودتان را بیاورید.</value>
   </data>
   <data name="ForHubTitle" xml:space="preserve">
     <value>هشت AI agent پیش از اولین پرامپت شما، پروژه‌تان را می‌شناسند</value>
   </data>
   <data name="ForHubLead" xml:space="preserve">
-    <value>هر کدام دستورالعمل‌هایش، skillهایی که آن را مثل یک تیم به کار می‌اندازند و ابزارهایش را در فایل‌هایی پیدا می‌کند که پروژهٔ شما از قبل دارد. پروژه را امروز در agentی باز کنید که برایش پول می‌دهید و فردا در یکی دیگر.</value>
+    <value>هر کدام دستورالعمل‌هایش و skillهایی را که آن را مثل یک تیم به کار می‌اندازند در فایل‌هایی پیدا می‌کند که پروژهٔ شما از قبل دارد، و شش‌تا از هشت‌تا ابزارهایشان را هم همان‌جا پیدا می‌کنند. پروژه را امروز در agentی باز کنید که برایش پول می‌دهید و فردا در یکی دیگر.</value>
   </data>
   <data name="ForMatrixTitle" xml:space="preserve">
     <value>آنچه هر کدام خودش می‌خواند</value>
   </data>
   <data name="ForMatrixIntro" xml:space="preserve">
-    <value>چیزی برای نصب یا چسباندن نیست: این فایل‌ها با هر پروژه می‌آیند.</value>
+    <value>این فایل‌ها با هر پروژه می‌آیند. در Antigravity و Devin Desktop ابزارها را خودتان اضافه می‌کنید.</value>
   </data>
   <data name="ForColumnAgent" xml:space="preserve">
     <value>Agent</value>
@@ -593,10 +593,10 @@
     <value>Devin Desktop، جایی که windsurf.com حالا به آن می‌رسد، روی یک پروژهٔ bit Fabric: AGENTS.md و skillهای پروژه را خودش می‌خواند و با اسلش صدا زده می‌شوند؛ بعد اینکه چطور شروع کنید و پلن‌هایش.</value>
   </data>
   <data name="ForDevinLead" xml:space="preserve">
-    <value>windsurf.com حالا به این‌جا می‌رسد. Agent آن AGENTS.md و skillهای پروژه را خودش می‌خواند.</value>
+    <value>نام جدید Windsurf، یک ویرایشگر کد که agentهای AI را اجرا می‌کند. Agent آن AGENTS.md و skillهای پروژه را خودش می‌خواند.</value>
   </data>
   <data name="ForDevinCard" xml:space="preserve">
-    <value>جایی که windsurf.com حالا به آن می‌رسد.</value>
+    <value>نام جدید Windsurf، یک ویرایشگر کد که agentهای AI را اجرا می‌کند.</value>
   </data>
   <data name="ForDevinDoesWell" xml:space="preserve">
     <value>Devin Desktop همان agent را با Devin CLI دارد، پس آنچه پروژه به یکی می‌دهد در دیگری هم کار می‌کند.</value>
@@ -635,7 +635,7 @@
     <value>مدلی را روی کامپیوتر خودتان با Ollama یا LM Studio اجرا کنید، در GitHub Copilot، Claude Code یا Codex، روی یک پروژهٔ bit Fabric که از پیش ساخته شده.</value>
   </data>
   <data name="ForLocalLead" xml:space="preserve">
-    <value>پرامپت‌های شما به مدلی روی کامپیوتر خودتان می‌رود و Copilot، Claude Code و Codex با آن روی پروژه‌ای می‌سازند که از پیش یک Identity solution کامل، یک پنل ادمین و اپ برای پنج پلتفرم دارد.</value>
+    <value>پرامپت‌های شما به مدلی روی کامپیوتر خودتان می‌رود و Copilot، Claude Code و Codex با آن روی پروژه‌ای می‌سازند که از پیش یک Identity solution کامل، یک دستیار AI و اپ برای پنج پلتفرم دارد.</value>
   </data>
   <data name="ForLocalCard" xml:space="preserve">
     <value>با Ollama یا LM Studio، در Copilot، Claude Code یا Codex.</value>
@@ -701,7 +701,7 @@
     <value>DeepSeek، Qwen، Kimi، GLM یا MiniMax را با کلید خودتان در GitHub Copilot یا Claude Code روی یک پروژهٔ bit Fabric به کار ببرید: کلید کجا می‌رود، هر کدام چطور فروخته می‌شود و چه کسی کد شما را می‌بیند.</value>
   </data>
   <data name="ForChineseLead" xml:space="preserve">
-    <value>کلید خودتان، تخفیف‌های سازنده و شرایط خودش: کلید را در GitHub Copilot یا Claude Code بگذارید و روی پروژه‌ای بسازید که از پیش یک Identity solution کامل، یک پنل ادمین و اپ برای پنج پلتفرم دارد.</value>
+    <value>کلید خودتان، تخفیف‌های سازنده و شرایط خودش: کلید را در GitHub Copilot یا Claude Code بگذارید و روی پروژه‌ای بسازید که از پیش یک Identity solution کامل، یک دستیار AI و اپ برای پنج پلتفرم دارد.</value>
   </data>
   <data name="ForChineseCard" xml:space="preserve">
     <value>با کلید خودتان، در Copilot یا Claude Code.</value>
@@ -749,7 +749,7 @@
     <value>این پنج، و اینکه هر کدام چطور فروخته می‌شود</value>
   </data>
   <data name="ForChineseModelsIntro" xml:space="preserve">
-    <value>آن‌طور که هر سازنده در 21 نوامبر 2026 اعلام کرده بود. قیمت‌ها، تخفیف‌ها و شرایط از آنِ خود سازنده است.</value>
+    <value>آن‌طور که هر سازنده در 30 آبان 1405 اعلام کرده بود. قیمت‌ها، تخفیف‌ها و شرایط از آنِ خود سازنده است.</value>
   </data>
   <data name="ForChineseDeepSeekValue" xml:space="preserve">
     <value>⁦$0.30⁩ و ⁦$1.20⁩</value>

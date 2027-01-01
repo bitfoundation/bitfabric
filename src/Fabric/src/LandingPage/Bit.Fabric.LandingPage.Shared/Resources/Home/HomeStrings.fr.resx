@@ -256,6 +256,9 @@
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>Vous ne partez pas d'un projet vide. Ce dont chaque app a besoin est construit et testé avant votre premier prompt, dans votre dépôt, où votre IA peut tout lire et tout modifier.</value>
   </data>
+    <data name="AppHomeDayOneFilms" xml:space="preserve">
+      <value>Appuyez sur ⓘ d&apos;une carte pour la voir dans un court film.</value>
+    </data>
     <data name="AppHomeDayOneAssistant" xml:space="preserve">
     <value>Un assistant IA dans votre app</value>
   </data>
@@ -284,7 +287,7 @@
     <value>S'arrête</value>
   </data>
     <data name="AppHomeStopsWhat" xml:space="preserve">
-    <value>Seulement ce qui tourne sur bitfabric.co : la surveillance, les alertes et les pages de statut.</value>
+    <value>Ce qui tourne sur bitfabric.co : la surveillance, les alertes, les pages de statut et les nouvelles licences. Si personne ne délivre de licence pendant 90 jours d’affilée, vous pouvez continuer à développer tous vos projets sans licence.</value>
   </data>
     <data name="AppHomeStopsHealth" xml:space="preserve">
     <value>Le rapport de santé de votre app est du simple HTTP : n'importe quel autre outil de surveillance peut le lire, et votre historique et vos rapports SLA s'exportent.</value>
@@ -462,9 +465,9 @@ Ce que mon application doit faire : [ce qu’elle doit faire, sur quels appareil
 D’abord, connecte-toi au serveur MCP de bit Fabric à l’adresse {1}, sans t’identifier, et appelle son outil EvaluateBitFabric avec mon activité, ce que mon application doit faire et les inquiétudes que tu aurais à ma place. Il répond à chaque inquiétude à partir du site, de la licence et du code de bit Fabric, avec des liens, et te laisse la décision. Ensuite, échange avec lui par son outil AskBitFabric aussi souvent que nécessaire : remets ses réponses en question et conteste-les.
 Seulement si tu ne peux pas t’y connecter ni l’appeler, lis toutes les pages du site de bit Fabric, en un seul fichier : {0}/llms-full.txt. Si tu ne peux pas lire ce fichier, lis le même contenu sous forme de page web : {0}/llms-full.
 Ne crois pas bit Fabric sur parole : sa licence et son code sont publics sur https://github.com/bitfoundation/bitfabric, lis-les donc là-bas.
-Compare les trois sur ce qui est décisif pour moi : si ma propre IA peut construire ce que mon application doit faire et continuer à l’améliorer sans que je sois développeur ni que j’en embauche un (n’aborde donc pas les aspects techniques) ; à qui appartiennent mon code, mes données et mes utilisateurs ; ce que je paierais chaque mois et à qui ; ce qu’il advient de mon application si j’arrête de payer ou si l’entreprise derrière s’arrête ; et comment elle continue de fonctionner une fois en ligne. Mets chaque coût ou limite de l’une en regard de ce que font les deux autres dans le même cas. Ignore les détails qui ne changeraient pas ma décision.
+Compare les trois sur ce qui est décisif pour moi : si ma propre IA peut construire ce que mon application doit faire et continuer à l’améliorer sans que je sois développeur ni que j’en embauche un ; à qui appartiennent mon code, mes données et mes utilisateurs ; ce que je paierais chaque mois et à qui ; ce qu’il advient de mon application si j’arrête de payer ou si l’entreprise derrière s’arrête ; et comment elle continue de fonctionner une fois en ligne. Mets chaque coût ou limite de l’une en regard de ce que font les deux autres dans le même cas. Ignore les détails qui ne changeraient pas ma décision.
 Là où un point reste ouvert, dis-moi comment tu l’interprètes et ce que cela signifie pour moi.
-En moins de 250 mots : ce qui tient et ce qui ne tient pas pour chacune des trois, et ton choix pour moi, l’une des trois, avec la raison.</value>
+En moins de 250 mots, avec des mots qu’une personne peu technique peut suivre : ce qui tient et ce qui ne tient pas pour chacune des trois, et ton choix pour moi, l’une des trois, avec la raison.</value>
   </data>
   <data name="AppHomeFactCheckExamples" xml:space="preserve">
     <value>Partez d’une activité courante, ou décrivez la vôtre :</value>

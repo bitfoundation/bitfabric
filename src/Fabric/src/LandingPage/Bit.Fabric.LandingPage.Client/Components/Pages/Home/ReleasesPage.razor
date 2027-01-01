@@ -42,6 +42,11 @@
 
     @if (Notes is not null)
     {
+        @if (Notes.Language is "en" && CultureInfo.CurrentUICulture.TwoLetterISOLanguageName is not "en")
+        {
+            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(LandingStrings.ReleasesNotesInEnglish)]</BitText>
+        }
+
         @for (var i = 0; i < Notes.Groups.Count; i++)
         {
             var group = Notes.Groups[i];

@@ -28,7 +28,7 @@ public static class JunieAgent
             LinesIntro = ReadsIntro(l, name),
             Lines =
             [
-                AgentsMd(l, "JN-PLUGIN"),
+                AgentsMd(l, "JN-MEMORY"),
                 new(AgentLineKind.Skills, ".agents/skills/", l[nameof(LandingStrings.ForLineSkillsTrusted)], ["JN-SKILLS"]),
                 ToolsLine(l, ".junie/mcp/mcp.json", "JN-MCP")
             ],

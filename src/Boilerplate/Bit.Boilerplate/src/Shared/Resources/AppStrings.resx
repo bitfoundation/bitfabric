@@ -1227,7 +1227,7 @@
     <value>Open {0}</value>
   </data>
   <data name="AuditRowsAreKept" xml:space="preserve">
-    <value>Nobody can change or delete a row. Old rows are removed automatically.</value>
+    <value>No person can change or delete a row. The app removes old ones by itself.</value>
   </data>
   <data name="AuditSomeoneFailedToSignIn" xml:space="preserve">
     <value>Someone tried to sign into {0} and failed.</value>

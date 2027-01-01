@@ -140,7 +140,7 @@
     <value>La urdimbre: lista desde el primer día</value>
   </data>
   <data name="AboutWarpText" xml:space="preserve">
-    <value>Lo que toda aplicación necesita, construido y probado antes de tu primer prompt: una solución de identidad completa, muchas empresas en una sola aplicación, un panel de administración, un asistente de IA, cualquier idioma y aplicaciones para todos los dispositivos.</value>
+    <value>Lo que toda aplicación necesita, construido y probado antes de tu primer prompt: una solución de identidad completa, muchas empresas en una sola aplicación, un asistente de IA, cualquier idioma y aplicaciones para todos los dispositivos.</value>
   </data>
   <data name="AboutWeftTitle" xml:space="preserve">
     <value>La trama: tu idea</value>
@@ -176,7 +176,7 @@
     <value>Una línea, y luego silencio</value>
   </data>
   <data name="AboutPrincipleQuietText" xml:space="preserve">
-    <value>La línea que pegas no te pregunta nada y muestra cada paso a medida que avanza. Si un paso falla, dice qué falló y la línea exacta que lo arregla.</value>
+    <value>La línea que pegas muestra cada paso a medida que avanza. Solo necesita que inicies sesión en GitHub una vez, en tu navegador, y puede que Windows te pida una vez permiso para un cambio. Si un paso falla, dice qué falló y la línea exacta que lo arregla.</value>
   </data>
   <data name="AboutPrincipleExplainTitle" xml:space="preserve">
     <value>Explicado antes de que ocurra</value>

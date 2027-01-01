@@ -1179,7 +1179,7 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
     <value>Ihre Änderungen, Anmeldungen und Sicherheitsereignisse</value>
   </data>
   <data name="AuditMineSubtitle" xml:space="preserve">
-    <value>Was Sie getan haben und was mit Ihrem Konto getan wurde. Ein Jahr lang aufbewahrt.</value>
+    <value>Was Sie getan haben und was mit Ihrem Konto getan wurde.</value>
   </data>
   <data name="AuditShow" xml:space="preserve">
     <value>Anzeigen</value>
@@ -1200,7 +1200,7 @@ Jedes weitere Gerät meldet sich mit weniger Funktionen an.</value>
     <value>Ältere anzeigen</value>
   </data>
   <data name="AuditMineEnd" xml:space="preserve">
-    <value>Das ist alles aus dem letzten Jahr.</value>
+    <value>Das ist alles.</value>
   </data>
   <data name="AccountDisabled" xml:space="preserve">
     <value>Konto deaktiviert</value>

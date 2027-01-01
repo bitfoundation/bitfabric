@@ -169,6 +169,9 @@
   <data name="ReleasesEveryVersion" xml:space="preserve">
     <value>सभी वर्शन</value>
   </data>
+  <data name="ReleasesNotesInEnglish" xml:space="preserve">
+    <value>ये नोट सिर्फ़ अंग्रेज़ी में हैं।</value>
+  </data>
     <data name="NewProjectNext" xml:space="preserve">
     <value>आगे</value>
   </data>
@@ -293,7 +296,7 @@
     <value>bitfabric.co चलाने की लागत</value>
     </data>
     <data name="AppHomeCostIntro" xml:space="preserve">
-    <value>ये इसी साइट के मासिक बिल हैं। जो आप इस्तेमाल नहीं करेंगे उसे हटाएँ, और जो करेंगे उसे जोड़ें।</value>
+    <value>ये इसी साइट के मासिक बिल हैं, आपके बिल के लिए एक अच्छी शुरुआत, आपके AI प्लान और bit Fabric के प्लान के बिना। जो आप इस्तेमाल नहीं करेंगे उसे हटाएँ, और जो करेंगे उसे जोड़ें।</value>
     </data>
     <data name="AppHomeCostOptimized" xml:space="preserve">
     <value>लागत में किफ़ायती</value>

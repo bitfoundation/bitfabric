@@ -140,7 +140,7 @@
     <value>The warp: ready on day one</value>
   </data>
   <data name="AboutWarpText" xml:space="preserve">
-    <value>What every app needs, built and tested before your first prompt: a complete identity solution, many companies in one app, an admin panel, an AI assistant, any language, and apps for every device.</value>
+    <value>What every app needs, built and tested before your first prompt: a complete identity solution, many companies in one app, an AI assistant, any language, and apps for every device.</value>
   </data>
   <data name="AboutWeftTitle" xml:space="preserve">
     <value>The weft: your idea</value>
@@ -176,7 +176,7 @@
     <value>One line, then quiet</value>
   </data>
   <data name="AboutPrincipleQuietText" xml:space="preserve">
-    <value>The line you paste asks you nothing and shows each step as it goes. If a step fails, it says what failed and the exact line that fixes it.</value>
+    <value>The line you paste shows each step as it goes. It only needs you to sign in to GitHub once, in your browser, and Windows may ask once to allow a change. If a step fails, it says what failed and the exact line that fixes it.</value>
   </data>
   <data name="AboutPrincipleExplainTitle" xml:space="preserve">
     <value>Explained before it happens</value>

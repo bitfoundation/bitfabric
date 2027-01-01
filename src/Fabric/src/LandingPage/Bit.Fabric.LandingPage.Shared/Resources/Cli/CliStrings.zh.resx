@@ -140,7 +140,7 @@
     <value>在这台电脑上设置我们的项目。</value>
   </data>
   <data name="CliChatSetupReply" xml:space="preserve">
-    <value>完成了。你的应用正在运行，并已在浏览器中打开。</value>
+    <value>完成了。你的项目已准备好。想启动时告诉我一声。</value>
   </data>
   <data name="CliChatRatingAsk" xml:space="preserve">
     <value>产品需要一个 1 到 5 的评分。</value>
@@ -176,7 +176,7 @@
     <value>创建你的项目</value>
   </data>
   <data name="CliNewText" xml:space="preserve">
-    <value>在你的电脑上创建项目，并备齐所需的一切：开发工具、首次构建、git，以及在浏览器中打开并运行的应用。</value>
+    <value>在你的电脑上创建项目，并备齐所需的一切：开发工具、首次构建、git 和数据库。然后用 bit run 启动你的应用。</value>
   </data>
   <data name="CliSetupTitle" xml:space="preserve">
     <value>在任何电脑上准备就绪</value>
@@ -344,7 +344,7 @@
     <value>将 bit CLI 更新到最新版本。bit new 和项目的命令会自动完成这一步。</value>
   </data>
   <data name="CliRefLicense" xml:space="preserve">
-    <value>显示项目的许可证，以及免费获取许可证的链接。</value>
+    <value>显示项目的许可证，以及获取许可证的链接，你的第一个项目免费。</value>
   </data>
   <data name="CliRefAbout" xml:space="preserve">
     <value>显示此 bit CLI 构建的来源，以及如何验证它。</value>
@@ -362,7 +362,7 @@
     <value>已安装 Microsoft 开发工具时</value>
   </data>
   <data name="CliInstallSdkText" xml:space="preserve">
-    <value>C# .NET SDK 10 或更高版本。bit CLI 会从 nuget.org 作为你用户账户的工具安装。你应用的 UI 在浏览器中运行，在应用中则运行在 WebView 中，因此 HTML、CSS 和 JavaScript 都能在其中使用，C# .NET 也是如此：在浏览器中通过 WebAssembly，在应用中则以原生方式运行。在浏览器之外，其代码以原生方式运行，因此 Android 上可以使用 Java 和 Kotlin 库，iPhone、iPad 和 Mac 上可以使用 Swift 和 Objective-C 库。</value>
+    <value>C# .NET SDK 10 或更高版本。bit CLI 会从 nuget.org 作为你用户账户的工具安装。</value>
   </data>
   <data name="CliInstallThen" xml:space="preserve">
     <value>然后打开一个新终端：{0} 会列出所有命令。</value>
@@ -413,7 +413,7 @@
     <value>它会在我的电脑上更改什么？</value>
   </data>
   <data name="CliAnswerChanges" xml:space="preserve">
-    <value>只更改项目需要且你同意的内容：它会列出要安装的工具，并只安装你勾选的那些。它把自己的文件保存在你用户文件夹中的 .bitplatform 文件夹里。如果某一步需要管理员权限，你的电脑会询问你一次。</value>
+    <value>你的项目需要的工具。“开始使用”里的那行命令会直接安装缺少的工具，不再询问；旁边的“这行命令做什么？”会事先列出全部内容。你自己运行 bit new 或 bit setup 时，它会先询问，并只安装你勾选的工具。它把自己的文件保存在你用户文件夹中的 .bitplatform 文件夹里。如果某一步需要管理员权限，你的电脑会询问你一次。</value>
   </data>
   <data name="CliQuestionBitPlatform" xml:space="preserve">
     <value>这就是 bit platform 的 bit CLI 吗？</value>

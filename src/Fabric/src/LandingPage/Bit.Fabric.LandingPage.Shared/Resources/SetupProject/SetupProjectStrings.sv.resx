@@ -158,7 +158,7 @@
     <value>Gör det klart på den här datorn</value>
   </data>
     <data name="SetupProjectLookAroundText" xml:space="preserve">
-    <value>Om några minuter öppnas appen i webbläsaren, och ditt projekt öppnas i VS Code.</value>
+    <value>Om några minuter är ditt projekt redo, och det öppnas i VS Code.</value>
   </data>
     <data name="SetupProjectWaitingForAddress" xml:space="preserve">
     <value>Klistra in adressen till ditt arkiv ovan, så visas raden för den här datorn här.</value>

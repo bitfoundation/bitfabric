@@ -169,6 +169,9 @@
   <data name="ReleasesEveryVersion" xml:space="preserve">
     <value>كل الإصدارات</value>
   </data>
+  <data name="ReleasesNotesInEnglish" xml:space="preserve">
+    <value>هذه الملاحظات باللغة الإنجليزية فقط.</value>
+  </data>
     <data name="NewProjectNext" xml:space="preserve">
     <value>التالي</value>
   </data>
@@ -293,7 +296,7 @@
     <value>تكلفة تشغيل bitfabric.co</value>
     </data>
     <data name="AppHomeCostIntro" xml:space="preserve">
-    <value>هذه فواتير هذا الموقع الشهرية. أوقف ما لن تستخدمه، وشغّل ما ستستخدمه.</value>
+    <value>هذه فواتير هذا الموقع الشهرية، وهي بداية جيدة لفواتيرك، قبل خطة الذكاء الاصطناعي لديك وخطة bit Fabric. أوقف ما لن تستخدمه، وشغّل ما ستستخدمه.</value>
     </data>
     <data name="AppHomeCostOptimized" xml:space="preserve">
     <value>محسَّن التكلفة</value>

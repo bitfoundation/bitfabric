@@ -125,7 +125,7 @@
     <value>Bedöm kostnaden för ditt projekt, inte vad en enskild token kostar: hur många tokens en uppgift tar, enligt Anthropics egna siffror, och hur många ett helt projekt tar, där bit Fabric redan har byggt mycket av det och minskar antalet omarbetningsrundor.</value>
   </data>
   <data name="CostLead" xml:space="preserve">
-    <value>En tokens pris är den första siffran du ser. Vad du faktiskt betalar beror på hur många tokens varje uppgift tar, och hur många uppgifter hela ditt projekt kräver. Det är där bit Fabric gör skillnaden.</value>
+    <value>En token är en liten bit text, den enhet som AI debiteras i. En tokens pris är den första siffran du ser. Vad du faktiskt betalar beror på hur många tokens varje uppgift tar, och hur många uppgifter hela ditt projekt kräver. Det är där bit Fabric gör skillnaden.</value>
   </data>
   <data name="CostBuiltTitle" xml:space="preserve">
     <value>Redan byggt, så din AI lägger ingenting på det</value>

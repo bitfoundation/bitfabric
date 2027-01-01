@@ -356,7 +356,7 @@
     <value>Sieh dich um, während es läuft</value>
   </data>
     <data name="NewProjectLookAroundText" xml:space="preserve">
-    <value>In etwa {0} Minuten wird deine App im Browser geöffnet. Danach öffnet sich VS Code mit deiner KI und einer ersten Eingabeaufforderung: Lies sie und drücke die Eingabetaste.</value>
+    <value>In etwa {0} Minuten ist dein Projekt bereit. VS Code öffnet sich mit deiner KI und einer ersten Eingabeaufforderung: Lies sie und drücke die Eingabetaste.</value>
   </data>
     <data name="NewProjectNeedsTitle" xml:space="preserve">
     <value>Was du benötigst</value>

@@ -44,6 +44,11 @@ public partial class HomePageSeoTests
             Assert.IsTrue(Contains(markdown, plan.Name) && Contains(markdown, plan.Price), $"/pricing.txt gives the {plan.Name} plan's price, {plan.Price}.");
         }
 
+        // What a month of the trial costs is an amount of AppPricing in the sentence
+        var trial = localizer[nameof(LandingStrings.PricingPlanCoreTrial), AppPricing.Euros(0)].Value;
+        Assert.Contains("€0", trial);
+        Assert.IsTrue(Contains(html, trial), "/pricing says what trying the monitoring costs.");
+
         using var document = JsonDocument.Parse(JsonLdOf(html));
         AssertJsonLdOfAPage(document, origin, LandingRoutes.Pricing, "WebPage", "BreadcrumbList");
     }

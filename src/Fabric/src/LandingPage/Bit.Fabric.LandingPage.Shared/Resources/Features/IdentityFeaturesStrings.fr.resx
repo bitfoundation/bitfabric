@@ -521,7 +521,7 @@
     <value>Empreinte digitale</value>
   </data>
     <data name="AppHomeFingerprintText" xml:space="preserve">
-    <value>Connectez-vous d’un simple toucher, sans mot de passe.</value>
+    <value>Connectez-vous d’un simple toucher au lieu d’un mot de passe, avec une clé d’accès (passkey).</value>
   </data>
     <data name="AppHomeThePhoneLooksAtYourFace" xml:space="preserve">
     <value>Le téléphone regarde votre visage...</value>
@@ -584,7 +584,7 @@
     <value>Authentification unique pour les entreprises</value>
   </data>
     <data name="AppHomeEnterpriseSingleSignOnText" xml:space="preserve">
-    <value>Les équipes se connectent avec leur compte d’entreprise, via Keycloak.</value>
+    <value>Les équipes se connectent avec leur compte d’entreprise, via Microsoft Entra ID ou Keycloak.</value>
   </data>
     <data name="AppHomeOnTheirCompanySOwnSignInPage" xml:space="preserve">
     <value>...sur la page de connexion de leur propre entreprise, avec un seul compte pour toutes les applications du travail...</value>

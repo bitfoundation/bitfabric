@@ -149,7 +149,7 @@
     <value>Hvad bit Fabric koster</value>
   </data>
   <data name="CompareCostText" xml:space="preserve">
-    <value>Licensen til dit første projekt er gratis; 10 € om måneden dækker op til 3 projekter med overvågning og scanninger, og 80 € om måneden alle projekter. At køre din app koster en Linux-server, cirka {0} om måneden, og et domæne, oven i den AI-plan, du allerede har, fra 10 $ om måneden. Der er ingen credits fra os.</value>
+    <value>Licensen til dit første projekt er gratis; 10 € om måneden dækker op til 3 projekter med overvågning og scanninger, så længe din årlige omsætning plus finansiering er under 1 million €, og 80 € om måneden alle projekter. At køre din app koster en Linux-server, cirka {0} om måneden, og et domæne, oven i den AI-plan, du allerede har, fra 10 $ om måneden. Der er ingen credits fra os.</value>
   </data>
   <data name="CompareSourcesIntro" xml:space="preserve">
     <value>Hver side blev læst den {0}. Tallene i tabellen fører hertil.</value>
@@ -197,7 +197,7 @@
     <value>Starter fuldt udstyret på fem platforme, med hver eneste del på dine egne konti</value>
   </data>
   <data name="CompareOursDayOne" xml:space="preserve">
-    <value>En komplet identitetsløsning, mange firmaer i én app, et adminpanel, en AI-assistent, mange sprog og offline-synkronisering, bygget og testet</value>
+    <value>En komplet identitetsløsning, mange firmaer i én app, en AI-assistent og mange sprog, bygget og testet. Et adminpanel eller en netbutik, hvis du vælger en af dem, og offline-synkronisering, hvis du slår den til</value>
   </data>
   <data name="CompareOursWhere" xml:space="preserve">
     <value>Din app kører på din egen server. Din apps database, dine brugeres konti og dine nøgler er dine, og hver eneste linje ligger i dit eget repository</value>
@@ -215,7 +215,7 @@
     <value>Dit valg: Copilot, Codex, Claude, Gemini, Antigravity eller Cursor, eller en model på din egen computer. bit Fabric ser aldrig dine prompts</value>
   </data>
   <data name="CompareOursGoingLive" xml:space="preserve">
-    <value>Din AI sætter den pipeline op, der udruller din app til en Linux-server, du lejer, via GitHub. Din live-app er skrivebeskyttet for din AI</value>
+    <value>Din AI sætter den pipeline op, der udruller din app via GitHub til Azure, AWS eller den host, du vælger. Din live-app er skrivebeskyttet for din AI</value>
   </data>
   <data name="CompareOursSecurity" xml:space="preserve">
     <value>Bygget og testet før din første prompt: ingen databasenøgle når frem til browseren, og din live-app er skrivebeskyttet for din AI</value>
@@ -239,13 +239,13 @@
     <value>Én linje installerer det hele</value>
   </data>
   <data name="CompareGapInstallText" xml:space="preserve">
-    <value>Alt, hvad dit projekt har brug for, havner i din brugermappe, uden administratorrettigheder.</value>
+    <value>De værktøjer, dit projekt har brug for, installeres til din bruger, for det meste uden administratorrettigheder. Windows kan spørge én gang, om en ændring er tilladt.</value>
   </data>
   <data name="CompareGapServerTitle" xml:space="preserve">
     <value>Din egen server, cirka {0} om måneden</value>
   </data>
   <data name="CompareGapServerText" xml:space="preserve">
-    <value>Enhver Linux-server hos en host, du vælger, så din app og dine brugeres data bliver hos dig. Din AI sætter udrulningen op sammen med dig.</value>
+    <value>Det er prisen på din egen Linux-server. Du kan også vælge Azure, AWS eller en anden cloud, der kører din app for dig. Din app og dine brugeres data bliver hos dig, og din AI sætter udrulningen op sammen med dig.</value>
   </data>
   <data name="CompareGapStackTitle" xml:space="preserve">
     <value>Én stak, valgt og testet for dig</value>
@@ -257,7 +257,7 @@
     <value>Klar til at bygge efter én linje</value>
   </data>
   <data name="CompareGapMoreInstallText" xml:space="preserve">
-    <value>Ud over din agent installerer linjen de værktøjer, dit projekt har brug for, i din brugermappe, uden administratorrettigheder.</value>
+    <value>Ud over din agent installerer linjen de værktøjer, dit projekt har brug for, til din bruger, for det meste uden administratorrettigheder. Windows kan spørge én gang, om en ændring er tilladt.</value>
   </data>
   <data name="CompareQuestionWhichAi" xml:space="preserve">
     <value>Hvilken AI kan jeg bruge?</value>
@@ -269,13 +269,13 @@
     <value>Er bit Fabric gratis?</value>
   </data>
   <data name="CompareAnswerFree" xml:space="preserve">
-    <value>Licensen til dit første projekt er gratis, og hvert nyt projekt starter med en prøveperiode på {0} dage, uden konto og uden kort. {1} om måneden dækker op til {2} projekter med overvågning og scanninger, og {3} om måneden alle projekter. Din AI-plan, din server og dit domæne betaler du til de firmaer, du vælger. Uanset hvad du betaler, forbliver den app, du har bygget, din og bliver ved med at virke.</value>
+    <value>Licensen til dit første projekt er gratis, og hvert nyt projekt starter med en prøveperiode på {0} dage, uden konto og uden kort. {1} om måneden dækker op til {2} projekter med overvågning og scanninger, så længe din årlige omsætning plus finansiering er under 1 million €, og {3} om måneden alle projekter. Din AI-plan, din server og dit domæne betaler du til de firmaer, du vælger. Uanset hvad du betaler, forbliver den app, du har bygget, din og bliver ved med at virke.</value>
   </data>
   <data name="CompareQuestionHosting" xml:space="preserve">
     <value>Hoster bit Fabric min app?</value>
   </data>
   <data name="CompareAnswerHosting" xml:space="preserve">
-    <value>Nej, med vilje. Din app kører på en Linux-server, du vælger, lejet eller din egen, så intet af den ligger hos os. Din AI sætter udrulningen af den op via GitHub.</value>
+    <value>Nej, med vilje. Din app kører på Azure, AWS eller den host, du vælger: en cloud, der kører den for dig, eller din egen Linux-server. Intet af den ligger hos os. Din AI sætter udrulningen af den op via GitHub.</value>
   </data>
   <data name="CompareQuestionReplaceAgent" xml:space="preserve">
     <value>Erstatter bit Fabric min AI-agent?</value>
@@ -434,7 +434,7 @@
     <value>Base44 kører din app, dens data og dine brugeres konti som en tjeneste i beta, betalt med integrationscredits. En måde at køre dem på din egen server blev ikke fundet i dokumentationen</value>
   </data>
   <data name="CompareBase44StopPaying" xml:space="preserve">
-    <value>Når du når din månedlige creditgrænse, er vejen videre en højere plan; ingen optankning er beskrevet</value>
+    <value>Din app forbliver live, men dens eget domæne holder op med at virke, du kan ikke redigere dens kode, og en ny apps database rummer højst 200 MB. Når du når din månedlige creditgrænse, er vejen videre en højere plan; ingen optankning er beskrevet</value>
   </data>
   <data name="CompareBase44Platforms" xml:space="preserve">
     <value>Web og en mobilapp, der viser din publicerede app, med filer til butikkerne på Builder. Desktop-apps til dine brugere blev ikke fundet i dokumentationen</value>

@@ -256,6 +256,9 @@
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>You don't start from an empty project. What every app needs is built and tested before your first prompt, in your repository, where your AI can read and change all of it.</value>
   </data>
+    <data name="AppHomeDayOneFilms" xml:space="preserve">
+      <value>Press ⓘ on a card to see it in a short film.</value>
+    </data>
     <data name="AppHomeDayOneAssistant" xml:space="preserve">
     <value>An AI assistant inside your app</value>
   </data>
@@ -284,7 +287,7 @@
     <value>Stops</value>
   </data>
     <data name="AppHomeStopsWhat" xml:space="preserve">
-    <value>Only what runs on bitfabric.co: monitoring, alerts and status pages.</value>
+    <value>What runs on bitfabric.co: monitoring, alerts, status pages and new licenses. If nobody issues licenses for 90 days in a row, you can keep developing every project without one.</value>
   </data>
     <data name="AppHomeStopsHealth" xml:space="preserve">
     <value>Your app's health report is plain HTTP, so any other monitor can read it, and your health history and SLA reports can be exported.</value>

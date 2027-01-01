@@ -33,6 +33,7 @@ public static class CompareSources
         new("B44-4", "Base44 documentation: what its built-in services cost", ["https://docs.base44.com/developers/backend/overview/pricing"]),
         new("B44-5", "Base44 documentation: Uploading to app stores", ["https://docs.base44.com/documentation/building-your-app/uploading-to-app-stores"]),
         new("B44-6", "Base44 documentation: Local development", ["https://docs.base44.com/developers/backend/overview/local-dev/local-development-overview"]),
+        new("B44-8", "Base44 documentation: Billing, plans, and subscriptions, read on 1 January 2027", ["https://docs.base44.com/Account-and-billing/Billing-and-plans"]),
         new("B44-7", "Base44 privacy policy", ["https://base44.com/privacy-policy"]),
 
         // Replit

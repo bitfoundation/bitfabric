@@ -299,7 +299,7 @@
     <value>Un projet, pour vous ou votre entreprise</value>
   </data>
   <data name="PricingPlanCoreTrial" xml:space="preserve">
-    <value>Un mois de surveillance et de scans à essayer, à partir du jour de votre choix</value>
+    <value>Un mois de surveillance et de scans à essayer, à partir du jour de votre choix : seul ce mois demande une carte, débitée de {0}</value>
   </data>
   <data name="PricingPlanProName" xml:space="preserve">
     <value>Pro</value>
@@ -341,7 +341,7 @@
     <value>Tout ce qu’inclut Pro</value>
   </data>
   <data name="PricingPlansMore" xml:space="preserve">
-    <value>Besoin de plus ? La télémétrie au-delà de votre forfait coûte {0} par Go et par mois, et {2} alertes SMS supplémentaires coûtent {1}. Le prix d’un Go ne dit pas tout : ici, la télémétrie est intelligente et ne conserve que ce qui compte, aussi longtemps que vous le décidez, alors que beaucoup d’outils conservent tout, y compris l’inutile, ou une part aléatoire.</value>
+    <value>La télémétrie, c’est ce que votre application enregistre en fonctionnant : ses erreurs, ses requêtes et le temps qu’elles prennent. Besoin de plus ? La télémétrie au-delà de votre forfait coûte {0} par Go et par mois, et {2} alertes SMS supplémentaires coûtent {1}. Le prix d’un Go ne dit pas tout : ici, la télémétrie est intelligente et ne conserve que ce qui compte, aussi longtemps que vous le décidez, alors que beaucoup d’outils conservent tout, y compris l’inutile, ou une part aléatoire. Vous pouvez aussi garder la télémétrie sur le serveur où tourne votre application, sans coût supplémentaire ; seules les entrées les plus récentes y sont conservées.</value>
   </data>
   <data name="PricingTelemetrySmartQuestion" xml:space="preserve">
     <value>Pourquoi notre télémétrie est-elle intelligente ?</value>
@@ -485,7 +485,7 @@
     <value>Et si j’ai besoin de plus de SMS ou de télémétrie ?</value>
   </data>
   <data name="PricingAnswerMore" xml:space="preserve">
-    <value>La télémétrie au-delà de votre forfait coûte {0} par Go et par mois, et {2} alertes SMS supplémentaires coûtent {1}, utilisables jusqu’à épuisement. La télémétrie ne conserve que ce qui compte, si bien que peu de projets ont besoin de plus.</value>
+    <value>La télémétrie au-delà de votre forfait coûte {0} par Go et par mois, et {2} alertes SMS supplémentaires coûtent {1}, utilisables jusqu’à épuisement. La télémétrie ne conserve que ce qui compte, si bien que peu de projets ont besoin de plus. Vous pouvez aussi la garder sur le serveur où tourne votre application, sans coût supplémentaire.</value>
   </data>
   <data name="PricingQuestionOpenSource" xml:space="preserve">
     <value>Est-ce gratuit pour les projets open source et les associations caritatives ?</value>

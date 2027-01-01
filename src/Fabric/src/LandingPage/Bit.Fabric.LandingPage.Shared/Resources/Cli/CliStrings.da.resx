@@ -140,7 +140,7 @@
     <value>Sæt vores projekt op på denne computer.</value>
   </data>
   <data name="CliChatSetupReply" xml:space="preserve">
-    <value>Færdig. Din app kører og er åben i din browser.</value>
+    <value>Færdig. Dit projekt er klar. Sig til, når jeg skal starte det.</value>
   </data>
   <data name="CliChatRatingAsk" xml:space="preserve">
     <value>Produkter skal have en bedømmelse fra 1 til 5.</value>
@@ -176,7 +176,7 @@
     <value>Opretter dit projekt</value>
   </data>
   <data name="CliNewText" xml:space="preserve">
-    <value>Laver dit projekt på din computer med alt, hvad det har brug for: udviklerværktøjerne, det første build, git og din app kørende, åben i din browser.</value>
+    <value>Laver dit projekt på din computer med alt, hvad det har brug for: udviklerværktøjerne, det første build, git og dets database. Derefter starter bit run din app.</value>
   </data>
   <data name="CliSetupTitle" xml:space="preserve">
     <value>Gør det klar på enhver computer</value>
@@ -344,7 +344,7 @@
     <value>Opdaterer bit CLI til den nyeste version. bit new og et projekts kommandoer gør det af sig selv.</value>
   </data>
   <data name="CliRefLicense" xml:space="preserve">
-    <value>Viser projektets licens og linket, der giver det en, gratis.</value>
+    <value>Viser projektets licens og linket, der giver det en, gratis for dit første projekt.</value>
   </data>
   <data name="CliRefAbout" xml:space="preserve">
     <value>Viser, hvor dette build af bit CLI kommer fra, og hvordan du verificerer det.</value>
@@ -362,7 +362,7 @@
     <value>Når Microsofts udviklerværktøjer allerede er installeret</value>
   </data>
   <data name="CliInstallSdkText" xml:space="preserve">
-    <value>Version 10 eller nyere af SDK'et til C# .NET. bit CLI installeres fra nuget.org som et værktøj for din bruger. Din apps brugerflade kører i browseren og, i dens apps, i et WebView, så HTML, CSS og JavaScript fungerer der, og det gør C# .NET også: via WebAssembly i browseren og native i apps. Uden for browseren kører dens kode native, så Java- og Kotlin-biblioteker fungerer på Android, og Swift- og Objective-C-biblioteker på iPhone, iPad og Mac.</value>
+    <value>Version 10 eller nyere af SDK'et til C# .NET. bit CLI installeres fra nuget.org som et værktøj for din bruger.</value>
   </data>
   <data name="CliInstallThen" xml:space="preserve">
     <value>Åbn derefter en ny terminal: {0} viser alle kommandoer.</value>
@@ -413,7 +413,7 @@
     <value>Hvad ændrer det på min computer?</value>
   </data>
   <data name="CliAnswerChanges" xml:space="preserve">
-    <value>Det, dit projekt har brug for, og som du accepterer: det viser de værktøjer, det ville installere, og installerer dem, du sætter flueben ved. Det opbevarer sine egne filer i en .bitplatform-mappe i din brugers mappe. Hvor et trin kræver administratorrettigheder, spørger din computer dig én gang.</value>
+    <value>De værktøjer, dit projekt har brug for. Linjen fra Kom i gang installerer det, der mangler, uden at spørge, og "Hvad gør denne linje?" ved siden af viser det hele først. Når du selv kører bit new eller bit setup, spørger det først og installerer kun de værktøjer, du sætter flueben ved. Det opbevarer sine egne filer i en .bitplatform-mappe i din brugers mappe. Hvor et trin kræver administratorrettigheder, spørger din computer dig én gang.</value>
   </data>
   <data name="CliQuestionBitPlatform" xml:space="preserve">
     <value>Er det her den bit CLI fra bit platform?</value>

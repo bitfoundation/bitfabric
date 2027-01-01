@@ -140,7 +140,7 @@
     <value>Die Kette: bereit ab dem ersten Tag</value>
   </data>
   <data name="AboutWarpText" xml:space="preserve">
-    <value>Was jede App braucht, gebaut und getestet vor Ihrem ersten Prompt: eine vollständige Identitätslösung, viele Unternehmen in einer App, ein Adminbereich, ein KI-Assistent, jede Sprache und Apps für jedes Gerät.</value>
+    <value>Was jede App braucht, gebaut und getestet vor Ihrem ersten Prompt: eine vollständige Identitätslösung, viele Unternehmen in einer App, ein KI-Assistent, jede Sprache und Apps für jedes Gerät.</value>
   </data>
   <data name="AboutWeftTitle" xml:space="preserve">
     <value>Der Schuss: Ihre Idee</value>
@@ -176,7 +176,7 @@
     <value>Eine Zeile, dann Ruhe</value>
   </data>
   <data name="AboutPrincipleQuietText" xml:space="preserve">
-    <value>Die Zeile, die Sie einfügen, fragt Sie nichts und zeigt jeden Schritt, während er läuft. Schlägt ein Schritt fehl, sagt sie, was fehlgeschlagen ist, und nennt genau die Zeile, die es behebt.</value>
+    <value>Die Zeile, die Sie einfügen, zeigt jeden Schritt, während er läuft. Sie müssen sich nur einmal im Browser bei GitHub anmelden, und Windows fragt vielleicht einmal, ob eine Änderung erlaubt ist. Schlägt ein Schritt fehl, sagt sie, was fehlgeschlagen ist, und nennt genau die Zeile, die es behebt.</value>
   </data>
   <data name="AboutPrincipleExplainTitle" xml:space="preserve">
     <value>Erklärt, bevor es passiert</value>

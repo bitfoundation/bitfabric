@@ -169,6 +169,9 @@
   <data name="ReleasesEveryVersion" xml:space="preserve">
     <value>Alle versies</value>
   </data>
+  <data name="ReleasesNotesInEnglish" xml:space="preserve">
+    <value>Deze notities zijn alleen in het Engels.</value>
+  </data>
     <data name="NewProjectNext" xml:space="preserve">
     <value>Volgende</value>
   </data>
@@ -293,7 +296,7 @@
     <value>Wat bitfabric.co kost om te draaien</value>
     </data>
     <data name="AppHomeCostIntro" xml:space="preserve">
-    <value>Dit zijn de eigen maandelijkse kosten van deze site. Zet uit wat je niet zou gebruiken, of aan wat je wel zou gebruiken.</value>
+    <value>Dit zijn de eigen maandelijkse kosten van deze site, een goed begin voor die van jou, zonder je AI-abonnement en het abonnement van bit Fabric. Zet uit wat je niet zou gebruiken, of aan wat je wel zou gebruiken.</value>
     </data>
     <data name="AppHomeCostOptimized" xml:space="preserve">
     <value>Kostengeoptimaliseerd</value>
@@ -395,7 +398,7 @@
     <value>Wat het kost, uitgeschreven</value>
   </data>
   <data name="TrustPageTitle" xml:space="preserve">
-    <value>Wie bit Fabric maakt, en wat het nooit bereikt</value>
+    <value>Wie bit Fabric maakt, en wat er nooit terechtkomt</value>
   </data>
   <data name="TrustLegalLink" xml:space="preserve">
     <value>Lees de privacyverklaring en de voorwaarden</value>

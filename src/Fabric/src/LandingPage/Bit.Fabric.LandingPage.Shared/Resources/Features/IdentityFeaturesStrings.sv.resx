@@ -521,7 +521,7 @@
     <value>Fingeravtryck</value>
   </data>
     <data name="AppHomeFingerprintText" xml:space="preserve">
-    <value>Logga in med en beröring, utan lösenord.</value>
+    <value>Logga in med en beröring i stället för ett lösenord, med en nyckel (passkey).</value>
   </data>
     <data name="AppHomeThePhoneLooksAtYourFace" xml:space="preserve">
     <value>Telefonen tittar på ditt ansikte...</value>
@@ -584,7 +584,7 @@
     <value>Enkel inloggning för företag</value>
   </data>
     <data name="AppHomeEnterpriseSingleSignOnText" xml:space="preserve">
-    <value>Personalen loggar in med sitt företagskonto, via Keycloak.</value>
+    <value>Personalen loggar in med sitt företagskonto, via Microsoft Entra ID eller Keycloak.</value>
   </data>
     <data name="AppHomeOnTheirCompanySOwnSignInPage" xml:space="preserve">
     <value>...på företagets egen inloggningssida, med ett konto för alla appar på jobbet...</value>

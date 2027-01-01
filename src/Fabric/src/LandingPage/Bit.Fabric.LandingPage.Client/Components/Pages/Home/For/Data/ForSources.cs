@@ -58,7 +58,7 @@ public static class ForSources
         new("GEM-MOVE", "Google Developers Blog: Transitioning Gemini CLI to Antigravity CLI", ["https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/"]),
 
         // Junie
-        new("JN-PLUGIN", "Junie documentation: Junie IDE plugin", ["https://junie.jetbrains.com/docs/junie-ide-plugin.html"]),
+        new("JN-MEMORY", "Junie documentation: Guidelines and memory", ["https://junie.jetbrains.com/docs/guidelines-and-memory.html"]),
         new("JN-SKILLS", "Junie documentation: Agent skills", ["https://junie.jetbrains.com/docs/agent-skills.html"]),
         new("JN-MCP", "Junie documentation: Add and configure MCP servers", ["https://junie.jetbrains.com/docs/junie-cli-mcp-configuration.html"]),
         new("JN-LLM", "Junie documentation: Custom LLMs", ["https://junie.jetbrains.com/docs/custom-llm-models.html"]),

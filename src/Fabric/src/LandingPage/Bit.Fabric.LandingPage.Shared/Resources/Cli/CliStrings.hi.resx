@@ -140,7 +140,7 @@
     <value>हमारा प्रोजेक्ट इस कंप्यूटर पर सेट अप करो।</value>
   </data>
   <data name="CliChatSetupReply" xml:space="preserve">
-    <value>हो गया। आपका ऐप चल रहा है, और आपके ब्राउज़र में खुला है।</value>
+    <value>हो गया। आपका प्रोजेक्ट तैयार है। जब इसे शुरू करवाना हो, तो बताइए।</value>
   </data>
   <data name="CliChatRatingAsk" xml:space="preserve">
     <value>उत्पादों को 1 से 5 तक की रेटिंग चाहिए।</value>
@@ -176,7 +176,7 @@
     <value>आपका प्रोजेक्ट बनाता है</value>
   </data>
   <data name="CliNewText" xml:space="preserve">
-    <value>आपके कंप्यूटर पर आपका प्रोजेक्ट वह सब कुछ के साथ बनाता है जो इसे चाहिए: डेवलपर टूल, पहला build, git, और आपका ऐप चलता हुआ, आपके ब्राउज़र में खुला।</value>
+    <value>आपके कंप्यूटर पर आपका प्रोजेक्ट उन सब चीज़ों के साथ बनाता है जो इसे चाहिए: डेवलपर टूल, पहला build, git और इसका डेटाबेस। फिर bit run आपका ऐप शुरू करता है।</value>
   </data>
   <data name="CliSetupTitle" xml:space="preserve">
     <value>इसे किसी भी कंप्यूटर पर तैयार करता है</value>
@@ -344,7 +344,7 @@
     <value>bit CLI को सबसे नए वर्शन पर अपडेट करता है। bit new और प्रोजेक्ट की कमांड यह खुद करती हैं।</value>
   </data>
   <data name="CliRefLicense" xml:space="preserve">
-    <value>प्रोजेक्ट का लाइसेंस दिखाता है, और वह लिंक जिससे उसे एक मुफ़्त लाइसेंस मिलता है।</value>
+    <value>प्रोजेक्ट का लाइसेंस दिखाता है, और वह लिंक जिससे उसे लाइसेंस मिलता है, आपके पहले प्रोजेक्ट के लिए मुफ़्त।</value>
   </data>
   <data name="CliRefAbout" xml:space="preserve">
     <value>दिखाता है कि bit CLI का यह build कहाँ से आता है, और इसे कैसे सत्यापित करें।</value>
@@ -362,7 +362,7 @@
     <value>जब Microsoft के डेवलपर टूल पहले से हों</value>
   </data>
   <data name="CliInstallSdkText" xml:space="preserve">
-    <value>C# .NET के SDK का वर्शन 10 या बाद का। bit CLI आपके उपयोगकर्ता के लिए एक टूल के रूप में nuget.org से इंस्टॉल होता है। आपके ऐप का UI ब्राउज़र में और, उसके ऐप्स में, एक WebView में चलता है, इसलिए वहाँ HTML, CSS और JavaScript काम करते हैं, और C# .NET भी: ब्राउज़र में WebAssembly के ज़रिए और ऐप्स में native रूप से। ब्राउज़र के बाहर इसका कोड native रूप से चलता है, इसलिए Android पर Java और Kotlin लाइब्रेरी काम करती हैं, और iPhone, iPad और Mac पर Swift और Objective-C लाइब्रेरी।</value>
+    <value>C# .NET के SDK का वर्शन 10 या बाद का। bit CLI आपके उपयोगकर्ता के लिए एक टूल के रूप में nuget.org से इंस्टॉल होता है।</value>
   </data>
   <data name="CliInstallThen" xml:space="preserve">
     <value>फिर एक नया terminal खोलें: {0} हर कमांड की सूची देता है।</value>
@@ -413,7 +413,7 @@
     <value>यह मेरे कंप्यूटर पर क्या बदलता है?</value>
   </data>
   <data name="CliAnswerChanges" xml:space="preserve">
-    <value>जो आपके प्रोजेक्ट को चाहिए और जिस पर आप सहमत हों: यह उन टूल की सूची देता है जिन्हें यह इंस्टॉल करेगा, और जिन पर आप टिक करें उन्हें इंस्टॉल करता है। यह अपनी फ़ाइलें आपके उपयोगकर्ता फ़ोल्डर में एक .bitplatform फ़ोल्डर में रखता है। जहाँ किसी चरण को administrator अधिकार चाहिए, आपका कंप्यूटर आपसे एक बार पूछता है।</value>
+    <value>वे टूल जो आपके प्रोजेक्ट को चाहिए। "शुरू करें" से मिली पंक्ति जो कुछ कम है उसे बिना पूछे इंस्टॉल करती है, और उसके पास "यह पंक्ति क्या करती है?" पहले ही सब कुछ गिनाता है। जब आप खुद bit new या bit setup चलाते हैं, तो यह पहले पूछता है और सिर्फ़ वही टूल इंस्टॉल करता है जिन पर आप टिक करें। यह अपनी फ़ाइलें आपके उपयोगकर्ता फ़ोल्डर में एक .bitplatform फ़ोल्डर में रखता है। जहाँ किसी चरण को administrator अधिकार चाहिए, आपका कंप्यूटर आपसे एक बार पूछता है।</value>
   </data>
   <data name="CliQuestionBitPlatform" xml:space="preserve">
     <value>क्या यह bit platform वाला bit CLI है?</value>

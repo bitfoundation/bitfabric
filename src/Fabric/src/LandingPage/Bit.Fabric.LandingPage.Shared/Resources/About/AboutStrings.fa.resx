@@ -140,7 +140,7 @@
     <value>تار: آماده از روز اول</value>
   </data>
   <data name="AboutWarpText" xml:space="preserve">
-    <value>آنچه هر اپی لازم دارد، ساخته و آزموده پیش از اولین prompt شما: یک Identity solution کامل، چند شرکت در یک اپ، یک پنل مدیریت، یک دستیار AI، هر زبانی، و اپ برای همهٔ دستگاه‌ها.</value>
+    <value>آنچه هر اپی لازم دارد، ساخته و آزموده پیش از اولین prompt شما: یک Identity solution کامل، چند شرکت در یک اپ، یک دستیار AI، هر زبانی، و اپ برای همهٔ دستگاه‌ها.</value>
   </data>
   <data name="AboutWeftTitle" xml:space="preserve">
     <value>پود: ایدهٔ شما</value>
@@ -176,7 +176,7 @@
     <value>یک خط، بعد آرامش</value>
   </data>
   <data name="AboutPrincipleQuietText" xml:space="preserve">
-    <value>خطی که paste می‌کنید چیزی از شما نمی‌پرسد و هر مرحله را همان‌طور که پیش می‌رود نشان می‌دهد. اگر مرحله‌ای شکست بخورد، می‌گوید چه چیزی شکست خورد و دقیقاً کدام خط درستش می‌کند.</value>
+    <value>خطی که paste می‌کنید هر مرحله را همان‌طور که پیش می‌رود نشان می‌دهد. فقط لازم است یک بار در مرورگرتان وارد GitHub شوید، و شاید Windows یک بار برای تغییری اجازه بخواهد. اگر مرحله‌ای شکست بخورد، می‌گوید چه چیزی شکست خورد و دقیقاً کدام خط درستش می‌کند.</value>
   </data>
   <data name="AboutPrincipleExplainTitle" xml:space="preserve">
     <value>پیش از انجام، توضیح داده می‌شود</value>

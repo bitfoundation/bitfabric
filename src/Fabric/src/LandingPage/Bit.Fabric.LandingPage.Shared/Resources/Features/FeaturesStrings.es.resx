@@ -548,6 +548,6 @@
     <value>Identidad, multiinquilino, un panel de administración, un asistente de IA y apps para web, Android, iOS, Windows y macOS, construidos y probados antes de tu primera indicación. Cada uno con un vídeo corto.</value>
   </data>
     <data name="FeaturesLead" xml:space="preserve">
-    <value>Todo está construido y probado antes de tu primera indicación, en tu propio repositorio, donde tu IA puede leer y cambiar cada línea. Pulsa ⓘ en una tarjeta para verla en un vídeo corto.</value>
+    <value>Todo está construido y probado antes de tu primera indicación, en tu propio repositorio, donde tu IA puede leer y cambiar cada línea. Algunas partes, como el uso sin conexión o el panel de administración, vienen solo si las eliges al crear tu proyecto. Pulsa ⓘ en una tarjeta para verla en un vídeo corto.</value>
   </data>
 </root>

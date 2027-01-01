@@ -140,7 +140,7 @@
     <value>Configura nuestro proyecto en este ordenador.</value>
   </data>
   <data name="CliChatSetupReply" xml:space="preserve">
-    <value>Hecho. Tu aplicación está en marcha y abierta en tu navegador.</value>
+    <value>Hecho. Tu proyecto está listo. Dime cuándo quieres que lo inicie.</value>
   </data>
   <data name="CliChatRatingAsk" xml:space="preserve">
     <value>Los productos necesitan una valoración, de 1 a 5.</value>
@@ -176,7 +176,7 @@
     <value>Crea tu proyecto</value>
   </data>
   <data name="CliNewText" xml:space="preserve">
-    <value>Crea tu proyecto en tu ordenador con todo lo que necesita: las herramientas de desarrollo, la primera compilación, git y tu aplicación en marcha, abierta en tu navegador.</value>
+    <value>Crea tu proyecto en tu ordenador con todo lo que necesita: las herramientas de desarrollo, la primera compilación, git y su base de datos. Después, bit run inicia tu aplicación.</value>
   </data>
   <data name="CliSetupTitle" xml:space="preserve">
     <value>Lo prepara en cualquier ordenador</value>
@@ -344,7 +344,7 @@
     <value>Actualiza bit CLI a la versión más reciente. bit new y los comandos de un proyecto lo hacen por sí solos.</value>
   </data>
   <data name="CliRefLicense" xml:space="preserve">
-    <value>Muestra la licencia del proyecto, y el enlace para obtener una, gratis.</value>
+    <value>Muestra la licencia del proyecto, y el enlace para obtener una, gratis para tu primer proyecto.</value>
   </data>
   <data name="CliRefAbout" xml:space="preserve">
     <value>Muestra de dónde viene esta compilación de bit CLI, y cómo verificarla.</value>
@@ -362,7 +362,7 @@
     <value>Con las herramientas de desarrollo de Microsoft ya instaladas</value>
   </data>
   <data name="CliInstallSdkText" xml:space="preserve">
-    <value>La versión 10 o posterior del SDK de C# .NET. bit CLI se instala desde nuget.org como herramienta para tu usuario. La interfaz de tu aplicación se ejecuta en el navegador y, en sus aplicaciones, en un WebView, así que HTML, CSS y JavaScript funcionan allí, y también C# .NET: mediante WebAssembly en el navegador y de forma nativa en las aplicaciones. Fuera del navegador, su código se ejecuta de forma nativa, así que las bibliotecas de Java y Kotlin funcionan en Android, y las de Swift y Objective-C en iPhone, iPad y Mac.</value>
+    <value>La versión 10 o posterior del SDK de C# .NET. bit CLI se instala desde nuget.org como herramienta para tu usuario.</value>
   </data>
   <data name="CliInstallThen" xml:space="preserve">
     <value>Después abre un terminal nuevo: {0} muestra todos los comandos.</value>
@@ -413,7 +413,7 @@
     <value>¿Qué cambia en mi ordenador?</value>
   </data>
   <data name="CliAnswerChanges" xml:space="preserve">
-    <value>Lo que tu proyecto necesita y tú aceptas: enumera las herramientas que instalaría e instala las que marques. Guarda sus propios archivos en una carpeta .bitplatform dentro de la carpeta de tu usuario. Cuando un paso necesita derechos de administrador, tu ordenador te lo pide una vez.</value>
+    <value>Las herramientas que necesita tu proyecto. La línea de Empezar instala lo que falta sin preguntar, y «¿Qué hace esta línea?», a su lado, lo enumera todo antes. Cuando ejecutas tú mismo bit new o bit setup, primero pregunta y solo instala las herramientas que marques. Guarda sus propios archivos en una carpeta .bitplatform dentro de la carpeta de tu usuario. Cuando un paso necesita derechos de administrador, tu ordenador te lo pide una vez.</value>
   </data>
   <data name="CliQuestionBitPlatform" xml:space="preserve">
     <value>¿Es este el bit CLI de bit platform?</value>

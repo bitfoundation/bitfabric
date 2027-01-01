@@ -548,6 +548,6 @@
     <value>Identity, Mandantenfähigkeit, ein Admin-Panel, ein KI-Assistent und Apps für Web, Android, iOS, Windows und macOS, gebaut und getestet vor Ihrem ersten Prompt. Jeweils mit einem kurzen Film.</value>
   </data>
     <data name="FeaturesLead" xml:space="preserve">
-    <value>All das ist vor Ihrem ersten Prompt gebaut und getestet, in Ihrem eigenen Repository, wo Ihre KI jede Zeile lesen und ändern kann. Tippen Sie auf ⓘ einer Karte, um sie in einem kurzen Film zu sehen.</value>
+    <value>All das ist vor Ihrem ersten Prompt gebaut und getestet, in Ihrem eigenen Repository, wo Ihre KI jede Zeile lesen und ändern kann. Einige Teile, etwa das Arbeiten ohne Internet und der Adminbereich, sind nur dabei, wenn Sie sie beim Erstellen Ihres Projekts auswählen. Tippen Sie auf ⓘ einer Karte, um sie in einem kurzen Film zu sehen.</value>
   </data>
 </root>

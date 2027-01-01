@@ -1179,7 +1179,7 @@
     <value>आपके बदलाव, साइन-इन और सुरक्षा घटनाएँ</value>
   </data>
   <data name="AuditMineSubtitle" xml:space="preserve">
-    <value>आपने क्या किया, और आपके खाते के साथ क्या किया गया। एक साल तक रखा जाता है।</value>
+    <value>आपने क्या किया, और आपके खाते के साथ क्या किया गया।</value>
   </data>
   <data name="AuditShow" xml:space="preserve">
     <value>दिखाएँ</value>
@@ -1200,7 +1200,7 @@
     <value>पुराने दिखाएँ</value>
   </data>
   <data name="AuditMineEnd" xml:space="preserve">
-    <value>पिछले एक साल का बस इतना ही है।</value>
+    <value>बस इतना ही है।</value>
   </data>
   <data name="AccountDisabled" xml:space="preserve">
     <value>खाता अक्षम</value>

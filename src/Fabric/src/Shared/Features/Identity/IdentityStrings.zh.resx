@@ -1179,7 +1179,7 @@
     <value>您的更改、登录和安全事件</value>
   </data>
   <data name="AuditMineSubtitle" xml:space="preserve">
-    <value>您做过的事，以及对您账户做过的事。保留一年。</value>
+    <value>您做过的事，以及对您账户做过的事。</value>
   </data>
   <data name="AuditShow" xml:space="preserve">
     <value>显示</value>
@@ -1200,7 +1200,7 @@
     <value>显示更早的</value>
   </data>
   <data name="AuditMineEnd" xml:space="preserve">
-    <value>以上是过去一年的全部内容。</value>
+    <value>以上是全部内容。</value>
   </data>
   <data name="AccountDisabled" xml:space="preserve">
     <value>账户已禁用</value>

@@ -134,7 +134,7 @@
     <value>{0}، على تطبيق مبني بالفعل</value>
   </data>
   <data name="ForLeadStart" xml:space="preserve">
-    <value>يفتح {0} مشروعًا يحتوي بالفعل على حل هوية متكامل ولوحة إدارة وتطبيقات للويب وAndroid وiOS وWindows وmacOS، مبنية ومختبرة.</value>
+    <value>يفتح {0} مشروعًا يحتوي بالفعل على حل هوية متكامل وتطبيقات للويب وAndroid وiOS وWindows وmacOS، مبنية ومختبرة، ومعها لوحة إدارة أو متجر إلكتروني إذا اخترت أحدهما.</value>
   </data>
   <data name="ForReadsTitle" xml:space="preserve">
     <value>ما يجده {0} في مشروعك</value>
@@ -224,7 +224,7 @@
     <value>ما يكلفه</value>
   </data>
   <data name="ForCostFabricText" xml:space="preserve">
-    <value>مشروعك الأول مجاني، و⁦€10⁩ شهريًا تغطي ما يصل إلى 3 مشاريع و⁦€80⁩ تغطي كل المشاريع، ولا يبيع bit Fabric أي رصيد للذكاء الاصطناعي.</value>
+    <value>مشروعك الأول مجاني، و⁦€10⁩ شهريًا تغطي ما يصل إلى 3 مشاريع، ما دام مجموع إيراداتك السنوية والتمويل أقل من مليون يورو، و⁦€80⁩ تغطي كل المشاريع، ولا يبيع bit Fabric أي رصيد للذكاء الاصطناعي.</value>
   </data>
   <data name="ForCostServerTitle" xml:space="preserve">
     <value>خادمك</value>
@@ -263,19 +263,19 @@
     <value>bit Fabric مع وكيل الذكاء الاصطناعي لديك: Copilot وClaude Code وCodex وCursor وغيرها</value>
   </data>
   <data name="ForHubDescription" xml:space="preserve">
-    <value>يأتي كل مشروع bit Fabric مع التعليمات والمهارات والأدوات التي يقرؤها GitHub Copilot وClaude Code وCodex وCursor وAntigravity وGemini CLI وJunie وDevin Desktop من تلقاء أنفسها. أو أحضر DeepSeek أو Qwen أو Kimi أو نموذجًا على حاسوبك.</value>
+    <value>يأتي كل مشروع bit Fabric مع التعليمات والمهارات التي يقرؤها GitHub Copilot وClaude Code وCodex وCursor وAntigravity وGemini CLI وJunie وDevin Desktop من تلقاء أنفسها. أو أحضر DeepSeek أو Qwen أو Kimi أو نموذجًا على حاسوبك.</value>
   </data>
   <data name="ForHubTitle" xml:space="preserve">
     <value>ثمانية وكلاء ذكاء اصطناعي يعرفون مشروعك قبل مطالبتك الأولى</value>
   </data>
   <data name="ForHubLead" xml:space="preserve">
-    <value>يجد كل منهم تعليماته، والمهارات التي تجعله يعمل كفريق، وأدواته، في ملفات يحتويها مشروعك بالفعل. افتح المشروع في الوكيل الذي تدفع له اليوم، وفي وكيل آخر غدًا.</value>
+    <value>يجد كل منهم تعليماته والمهارات التي تجعله يعمل كفريق في ملفات يحتويها مشروعك بالفعل، وستة من الثمانية يجدون أدواتهم هناك أيضًا. افتح المشروع في الوكيل الذي تدفع له اليوم، وفي وكيل آخر غدًا.</value>
   </data>
   <data name="ForMatrixTitle" xml:space="preserve">
     <value>ما يقرؤه كل منهم من تلقاء نفسه</value>
   </data>
   <data name="ForMatrixIntro" xml:space="preserve">
-    <value>لا شيء لتثبيته أو لصقه: تأتي هذه الملفات مع كل مشروع.</value>
+    <value>تأتي هذه الملفات مع كل مشروع. وفي Antigravity وDevin Desktop تضيف الأدوات بنفسك.</value>
   </data>
   <data name="ForColumnAgent" xml:space="preserve">
     <value>الوكيل</value>
@@ -593,10 +593,10 @@
     <value>Devin Desktop، الذي يقود إليه windsurf.com الآن، على مشروع bit Fabric: AGENTS.md ومهارات المشروع، يقرؤها من تلقاء نفسه وتُستدعى بشرطة مائلة، ثم كيف تبدأ وخططه.</value>
   </data>
   <data name="ForDevinLead" xml:space="preserve">
-    <value>يقود windsurf.com الآن إلى هنا. ويقرأ وكيله AGENTS.md ومهارات المشروع من تلقاء نفسه.</value>
+    <value>الاسم الجديد لـ Windsurf، وهو محرر أكواد يشغّل وكلاء الذكاء الاصطناعي. ويقرأ وكيله AGENTS.md ومهارات المشروع من تلقاء نفسه.</value>
   </data>
   <data name="ForDevinCard" xml:space="preserve">
-    <value>حيث يقود windsurf.com الآن.</value>
+    <value>الاسم الجديد لـ Windsurf، وهو محرر أكواد يشغّل وكلاء الذكاء الاصطناعي.</value>
   </data>
   <data name="ForDevinDoesWell" xml:space="preserve">
     <value>يتشارك Devin Desktop وكيله مع Devin CLI، فما يمنحه المشروع لأحدهما يعمل في الآخر.</value>
@@ -635,7 +635,7 @@
     <value>شغّل نموذجًا على حاسوبك عبر Ollama أو LM Studio، في GitHub Copilot أو Claude Code أو Codex، على مشروع bit Fabric مبني بالفعل.</value>
   </data>
   <data name="ForLocalLead" xml:space="preserve">
-    <value>تذهب مطالباتك إلى نموذج على حاسوبك، ويبني به Copilot وClaude Code وCodex على مشروع يحتوي بالفعل على حل هوية متكامل ولوحة إدارة وتطبيقات لخمس منصات.</value>
+    <value>تذهب مطالباتك إلى نموذج على حاسوبك، ويبني به Copilot وClaude Code وCodex على مشروع يحتوي بالفعل على حل هوية متكامل ومساعد ذكاء اصطناعي وتطبيقات لخمس منصات.</value>
   </data>
   <data name="ForLocalCard" xml:space="preserve">
     <value>عبر Ollama أو LM Studio، في Copilot أو Claude Code أو Codex.</value>
@@ -701,7 +701,7 @@
     <value>استخدم DeepSeek أو Qwen أو Kimi أو GLM أو MiniMax بمفتاحك الخاص في GitHub Copilot أو Claude Code، على مشروع bit Fabric: أين يذهب المفتاح، وكيف يُباع كل منها، ومن يرى كودك.</value>
   </data>
   <data name="ForChineseLead" xml:space="preserve">
-    <value>مفتاحك، وعروض صانع النموذج وشروطه: ضع المفتاح في GitHub Copilot أو Claude Code، وابنِ على مشروع يحتوي بالفعل على حل هوية متكامل ولوحة إدارة وتطبيقات لخمس منصات.</value>
+    <value>مفتاحك، وعروض صانع النموذج وشروطه: ضع المفتاح في GitHub Copilot أو Claude Code، وابنِ على مشروع يحتوي بالفعل على حل هوية متكامل ومساعد ذكاء اصطناعي وتطبيقات لخمس منصات.</value>
   </data>
   <data name="ForChineseCard" xml:space="preserve">
     <value>بمفتاحك الخاص، في Copilot أو Claude Code.</value>

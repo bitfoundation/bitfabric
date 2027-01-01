@@ -140,7 +140,7 @@
     <value>پروژه‌مان را روی این کامپیوتر راه بینداز.</value>
   </data>
   <data name="CliChatSetupReply" xml:space="preserve">
-    <value>انجام شد. اپ شما اجرا شده و در مرورگرتان باز است.</value>
+    <value>انجام شد. پروژه‌تان آماده است. هر وقت خواستید اجرایش کنم، بگویید.</value>
   </data>
   <data name="CliChatRatingAsk" xml:space="preserve">
     <value>محصولات یک امتیاز از ۱ تا ۵ لازم دارند.</value>
@@ -176,7 +176,7 @@
     <value>پروژهٔ شما را می‌سازد</value>
   </data>
   <data name="CliNewText" xml:space="preserve">
-    <value>پروژهٔ شما را با هرچه لازم دارد روی کامپیوترتان می‌سازد: ابزارهای توسعه، اولین build، git، و اپی که اجرا شده و در مرورگرتان باز است.</value>
+    <value>پروژهٔ شما را با هرچه لازم دارد روی کامپیوترتان می‌سازد: ابزارهای توسعه، اولین build، git و دیتابیسش. بعد ⁦bit run⁩ اپ شما را اجرا می‌کند.</value>
   </data>
   <data name="CliSetupTitle" xml:space="preserve">
     <value>روی هر کامپیوتری آماده‌اش می‌کند</value>
@@ -344,7 +344,7 @@
     <value>bit CLI را به تازه‌ترین نسخه به‌روز می‌کند. ⁦bit new⁩ و فرمان‌های هر پروژه خودشان این کار را می‌کنند.</value>
   </data>
   <data name="CliRefLicense" xml:space="preserve">
-    <value>license پروژه را نشان می‌دهد، و لینکی را که برایش یک license رایگان می‌گیرد.</value>
+    <value>license پروژه را نشان می‌دهد، و لینکی را که برایش license می‌گیرد؛ برای اولین پروژه‌تان رایگان است.</value>
   </data>
   <data name="CliRefAbout" xml:space="preserve">
     <value>نشان می‌دهد این build از bit CLI از کجا آمده و چطور درستی‌اش را بسنجید.</value>
@@ -362,7 +362,7 @@
     <value>وقتی ابزارهای برنامه‌نویسی Microsoft از قبل نصب است</value>
   </data>
   <data name="CliInstallSdkText" xml:space="preserve">
-    <value>نسخهٔ ۱۰ یا بالاتر از SDK مربوط به ⁦C# .NET⁩. bit CLI از nuget.org به‌عنوان ابزاری برای کاربر شما نصب می‌شود. UI اپ شما در مرورگر اجرا می‌شود و در اپ‌ها داخل یک WebView، پس HTML، CSS و JavaScript آنجا کار می‌کنند و ⁦C# .NET⁩ هم: در مرورگر از راه WebAssembly و در اپ‌ها به‌صورت بومی. بیرون از مرورگر، کد اپ بومی اجرا می‌شود، پس کتابخانه‌های Java و Kotlin روی Android کار می‌کنند و کتابخانه‌های Swift و Objective-C روی iPhone، iPad و Mac.</value>
+    <value>نسخهٔ ۱۰ یا بالاتر از SDK مربوط به ⁦C# .NET⁩. bit CLI از nuget.org به‌عنوان ابزاری برای کاربر شما نصب می‌شود.</value>
   </data>
   <data name="CliInstallThen" xml:space="preserve">
     <value>بعد یک terminal تازه باز کنید: {0} همهٔ فرمان‌ها را فهرست می‌کند.</value>
@@ -413,7 +413,7 @@
     <value>روی کامپیوتر من چه چیزی را تغییر می‌دهد؟</value>
   </data>
   <data name="CliAnswerChanges" xml:space="preserve">
-    <value>آنچه پروژه‌تان لازم دارد و شما موافقت می‌کنید: ابزارهایی را که نصب خواهد کرد فهرست می‌کند و آن‌هایی را که تیک می‌زنید نصب می‌کند. فایل‌های خودش را در پوشهٔ ⁦.bitplatform⁩ در پوشهٔ کاربر شما نگه می‌دارد. جایی که مرحله‌ای دسترسی مدیر سیستم لازم داشته باشد، کامپیوترتان یک بار از شما می‌پرسد.</value>
+    <value>ابزارهایی که پروژه‌تان لازم دارد. خطی که از «شروع کنید» برمی‌دارید هرچه را کم باشد بدون پرسیدن نصب می‌کند، و «این خط چه کار می‌کند؟» کنارش از قبل همه را فهرست می‌کند. وقتی خودتان ⁦bit new⁩ یا ⁦bit setup⁩ را اجرا می‌کنید، اول می‌پرسد و فقط ابزارهایی را نصب می‌کند که تیک بزنید. فایل‌های خودش را در پوشهٔ ⁦.bitplatform⁩ در پوشهٔ کاربر شما نگه می‌دارد. جایی که مرحله‌ای دسترسی مدیر سیستم لازم داشته باشد، کامپیوترتان یک بار از شما می‌پرسد.</value>
   </data>
   <data name="CliQuestionBitPlatform" xml:space="preserve">
     <value>این همان bit CLI از bit platform است؟</value>

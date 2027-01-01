@@ -149,7 +149,7 @@
     <value>Ce que coûte bit Fabric</value>
   </data>
   <data name="CompareCostText" xml:space="preserve">
-    <value>La licence de votre premier projet est gratuite ; 10 € par mois couvrent jusqu’à 3 projets avec surveillance et scans, et 80 € par mois tous vos projets. Faire tourner votre application coûte un serveur Linux, environ {0} par mois, et un domaine, plus l’abonnement IA que vous avez déjà, à partir de 10 $ par mois. Nous ne vendons aucun crédit.</value>
+    <value>La licence de votre premier projet est gratuite ; 10 € par mois couvrent jusqu’à 3 projets avec surveillance et scans, tant que votre chiffre d’affaires annuel plus vos levées de fonds restent sous 1 million d’euros, et 80 € par mois tous vos projets. Faire tourner votre application coûte un serveur Linux, environ {0} par mois, et un domaine, plus l’abonnement IA que vous avez déjà, à partir de 10 $ par mois. Nous ne vendons aucun crédit.</value>
   </data>
   <data name="CompareSourcesIntro" xml:space="preserve">
     <value>Chaque page a été consultée le {0}. Les numéros du tableau renvoient ici.</value>
@@ -197,7 +197,7 @@
     <value>Démarre complet sur cinq plateformes, avec chaque élément dans vos propres comptes</value>
   </data>
   <data name="CompareOursDayOne" xml:space="preserve">
-    <value>Une solution d’identité complète, plusieurs entreprises dans une seule application, un panneau d’administration, un assistant IA, de nombreuses langues et la synchronisation hors ligne, construits et testés</value>
+    <value>Une solution d’identité complète, plusieurs entreprises dans une seule application, un assistant IA et de nombreuses langues, construits et testés. Un panneau d’administration ou une boutique en ligne si vous en choisissez un, et la synchronisation hors ligne si vous l’activez</value>
   </data>
   <data name="CompareOursWhere" xml:space="preserve">
     <value>Votre application tourne sur votre propre serveur. La base de données de votre application, les comptes de vos utilisateurs et vos clés vous appartiennent, et chaque ligne se trouve dans votre propre dépôt</value>
@@ -215,7 +215,7 @@
     <value>Votre choix : Copilot, Codex, Claude, Gemini, Antigravity ou Cursor, ou un modèle sur votre propre ordinateur. bit Fabric ne voit jamais vos prompts</value>
   </data>
   <data name="CompareOursGoingLive" xml:space="preserve">
-    <value>Votre IA met en place le pipeline qui déploie votre application sur un serveur Linux que vous louez, via GitHub. Votre application en production est en lecture seule pour votre IA</value>
+    <value>Votre IA met en place le pipeline qui déploie votre application via GitHub, sur Azure, AWS ou l’hébergeur de votre choix. Votre application en production est en lecture seule pour votre IA</value>
   </data>
   <data name="CompareOursSecurity" xml:space="preserve">
     <value>Construite et testée avant votre premier prompt : aucune clé de base de données n’atteint le navigateur, et votre application en production est en lecture seule pour votre IA</value>
@@ -239,13 +239,13 @@
     <value>Une ligne installe tout</value>
   </data>
   <data name="CompareGapInstallText" xml:space="preserve">
-    <value>Tout ce dont votre projet a besoin va dans votre dossier utilisateur, sans droits d’administrateur.</value>
+    <value>Les outils dont votre projet a besoin s’installent pour votre utilisateur, presque toujours sans droits d’administrateur. Windows peut vous demander une fois d’autoriser une modification.</value>
   </data>
   <data name="CompareGapServerTitle" xml:space="preserve">
     <value>Votre propre serveur, environ {0} par mois</value>
   </data>
   <data name="CompareGapServerText" xml:space="preserve">
-    <value>N’importe quel serveur Linux chez l’hébergeur de votre choix, pour que votre application et les données de vos utilisateurs restent chez vous. Votre IA met en place le déploiement avec vous.</value>
+    <value>C’est le prix d’un serveur Linux à vous. Vous pouvez aussi choisir Azure, AWS ou un autre cloud qui fait tourner votre application pour vous. Votre application et les données de vos utilisateurs restent chez vous, et votre IA met en place le déploiement avec vous.</value>
   </data>
   <data name="CompareGapStackTitle" xml:space="preserve">
     <value>Une seule stack, choisie et testée pour vous</value>
@@ -257,7 +257,7 @@
     <value>Prêt à construire après une seule ligne</value>
   </data>
   <data name="CompareGapMoreInstallText" xml:space="preserve">
-    <value>En plus de votre agent, la ligne installe les outils dont votre projet a besoin, dans votre dossier utilisateur, sans droits d’administrateur.</value>
+    <value>En plus de votre agent, la ligne installe pour votre utilisateur les outils dont votre projet a besoin, presque toujours sans droits d’administrateur. Windows peut vous demander une fois d’autoriser une modification.</value>
   </data>
   <data name="CompareQuestionWhichAi" xml:space="preserve">
     <value>Quelle IA puis-je utiliser ?</value>
@@ -269,13 +269,13 @@
     <value>bit Fabric est-il gratuit ?</value>
   </data>
   <data name="CompareAnswerFree" xml:space="preserve">
-    <value>La licence de votre premier projet est gratuite, et chaque nouveau projet commence par un essai de {0} jours, sans compte ni carte. {1} par mois couvrent jusqu’à {2} projets avec surveillance et scans, et {3} par mois tous vos projets. Votre abonnement IA, votre serveur et votre domaine, vous les payez aux entreprises de votre choix. Quoi que vous payiez, l’application que vous avez construite reste la vôtre et continue de fonctionner.</value>
+    <value>La licence de votre premier projet est gratuite, et chaque nouveau projet commence par un essai de {0} jours, sans compte ni carte. {1} par mois couvrent jusqu’à {2} projets avec surveillance et scans, tant que votre chiffre d’affaires annuel plus vos levées de fonds restent sous 1 million d’euros, et {3} par mois tous vos projets. Votre abonnement IA, votre serveur et votre domaine, vous les payez aux entreprises de votre choix. Quoi que vous payiez, l’application que vous avez construite reste la vôtre et continue de fonctionner.</value>
   </data>
   <data name="CompareQuestionHosting" xml:space="preserve">
     <value>bit Fabric héberge-t-il mon application ?</value>
   </data>
   <data name="CompareAnswerHosting" xml:space="preserve">
-    <value>Non, par conception. Votre application tourne sur un serveur Linux de votre choix, loué ou à vous : rien n’est chez nous. Votre IA met en place son déploiement via GitHub.</value>
+    <value>Non, par conception. Votre application tourne sur Azure, AWS ou l’hébergeur de votre choix : un cloud qui la fait tourner pour vous, ou un serveur Linux à vous. Rien n’est chez nous. Votre IA met en place son déploiement via GitHub.</value>
   </data>
   <data name="CompareQuestionReplaceAgent" xml:space="preserve">
     <value>bit Fabric remplace-t-il mon agent IA ?</value>
@@ -434,7 +434,7 @@
     <value>Base44 fait tourner votre application, ses données et les comptes de vos utilisateurs, sous forme de service en bêta payé avec des crédits d’intégration. Aucun moyen de les faire tourner sur votre propre serveur n’a été trouvé dans sa documentation</value>
   </data>
   <data name="CompareBase44StopPaying" xml:space="preserve">
-    <value>À votre limite mensuelle de crédits, la seule issue est un forfait supérieur ; aucune recharge n’est décrite</value>
+    <value>Votre application reste en ligne, mais son domaine personnalisé cesse de fonctionner, vous ne pouvez plus modifier son code, et la base de données d’une nouvelle application contient au plus 200 Mo. À votre limite mensuelle de crédits, la seule issue est un forfait supérieur ; aucune recharge n’est décrite</value>
   </data>
   <data name="CompareBase44Platforms" xml:space="preserve">
     <value>Web, et une application mobile qui affiche votre application publiée, avec des fichiers pour les stores avec Builder. Les applications de bureau pour vos utilisateurs n’ont pas été trouvées dans sa documentation</value>

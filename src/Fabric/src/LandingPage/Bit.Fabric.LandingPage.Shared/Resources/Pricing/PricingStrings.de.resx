@@ -299,7 +299,7 @@
     <value>Ein Projekt, für Sie oder Ihr Unternehmen</value>
   </data>
   <data name="PricingPlanCoreTrial" xml:space="preserve">
-    <value>Ein Monat Überwachung und Scans zum Ausprobieren, ab dem Tag Ihrer Wahl</value>
+    <value>Ein Monat Überwachung und Scans zum Ausprobieren, ab dem Tag Ihrer Wahl: Nur dafür brauchen Sie eine Karte, belastet mit {0}</value>
   </data>
   <data name="PricingPlanProName" xml:space="preserve">
     <value>Pro</value>
@@ -341,7 +341,7 @@
     <value>Alles aus Pro</value>
   </data>
   <data name="PricingPlansMore" xml:space="preserve">
-    <value>Brauchen Sie mehr? Telemetrie über Ihren Tarif hinaus kostet {0} pro GB und Monat, und {2} weitere SMS-Alarme kosten {1}. Der GB-Preis ist nicht alles: Die Telemetrie hier ist intelligent und behält nur, was zählt, so lange Sie möchten, während viele Tools alles behalten, Ballast eingeschlossen, oder einen zufälligen Anteil davon.</value>
+    <value>Telemetrie ist, was Ihre App im Betrieb aufzeichnet: ihre Fehler, ihre Anfragen und wie lange diese dauern. Brauchen Sie mehr? Telemetrie über Ihren Tarif hinaus kostet {0} pro GB und Monat, und {2} weitere SMS-Alarme kosten {1}. Der GB-Preis ist nicht alles: Die Telemetrie hier ist intelligent und behält nur, was zählt, so lange Sie möchten, während viele Tools alles behalten, Ballast eingeschlossen, oder einen zufälligen Anteil davon. Sie können die Telemetrie auch ohne Aufpreis auf dem Server behalten, auf dem Ihre App läuft; dort bleiben nur die neuesten Einträge erhalten.</value>
   </data>
   <data name="PricingTelemetrySmartQuestion" xml:space="preserve">
     <value>Warum ist unsere Telemetrie intelligent?</value>
@@ -485,7 +485,7 @@
     <value>Was, wenn ich mehr SMS oder Telemetrie brauche?</value>
   </data>
   <data name="PricingAnswerMore" xml:space="preserve">
-    <value>Telemetrie über Ihren Tarif hinaus kostet {0} pro GB und Monat, und {2} weitere SMS-Alarme kosten {1}, nutzbar, bis sie aufgebraucht sind. Die Telemetrie behält nur, was zählt, daher brauchen nur wenige Projekte mehr.</value>
+    <value>Telemetrie über Ihren Tarif hinaus kostet {0} pro GB und Monat, und {2} weitere SMS-Alarme kosten {1}, nutzbar, bis sie aufgebraucht sind. Die Telemetrie behält nur, was zählt, daher brauchen nur wenige Projekte mehr. Sie können sie auch ohne Aufpreis auf dem Server behalten, auf dem Ihre App läuft.</value>
   </data>
   <data name="PricingQuestionOpenSource" xml:space="preserve">
     <value>Ist es für Open-Source-Projekte und gemeinnützige Organisationen kostenlos?</value>

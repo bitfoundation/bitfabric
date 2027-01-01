@@ -356,7 +356,7 @@
     <value>تا کارش تمام شود، گشتی بزنید</value>
   </data>
     <data name="NewProjectLookAroundText" xml:space="preserve">
-    <value>حدود {0} دقیقه بعد، اپ‌تان در مرورگرتان باز می‌شود. بعد VS Code با هوش مصنوعی‌تان و یک پرامپت اول آماده باز می‌شود: آن را بخوانید و Enter را بزنید.</value>
+    <value>حدود {0} دقیقه بعد، پروژه‌تان آماده است. VS Code با هوش مصنوعی‌تان و یک پرامپت اول آماده باز می‌شود: آن را بخوانید و Enter را بزنید.</value>
   </data>
     <data name="NewProjectNeedsTitle" xml:space="preserve">
     <value>آنچه لازم دارید</value>

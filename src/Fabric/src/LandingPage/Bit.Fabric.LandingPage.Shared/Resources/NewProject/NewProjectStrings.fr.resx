@@ -356,7 +356,7 @@
     <value>Découvrez l’interface pendant l’installation</value>
   </data>
     <data name="NewProjectLookAroundText" xml:space="preserve">
-    <value>Environ {0} minutes plus tard, votre application s’ouvre dans votre navigateur. VS Code s’ouvre ensuite avec votre IA et une première invite prête à l’emploi : lisez-la, puis appuyez sur Entrée.</value>
+    <value>Environ {0} minutes plus tard, votre projet est prêt. VS Code s’ouvre avec votre IA et une première invite prête à l’emploi : lisez-la, puis appuyez sur Entrée.</value>
   </data>
     <data name="NewProjectNeedsTitle" xml:space="preserve">
     <value>Ce dont vous aurez besoin</value>

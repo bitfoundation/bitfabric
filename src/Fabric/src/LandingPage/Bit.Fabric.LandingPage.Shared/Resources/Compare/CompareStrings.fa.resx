@@ -122,7 +122,7 @@
     <value>مقایسه</value>
   </data>
   <data name="CompareCheckedOnDate" xml:space="preserve">
-    <value>19 نوامبر 2026</value>
+    <value>28 آبان 1405</value>
   </data>
   <data name="CompareAllComparisons" xml:space="preserve">
     <value>همهٔ مقایسه‌ها</value>
@@ -149,7 +149,7 @@
     <value>هزینهٔ bit Fabric</value>
   </data>
   <data name="CompareCostText" xml:space="preserve">
-    <value>لایسنس پروژه اولتان رایگان است؛ ماهی ⁦€10⁩ تا سه پروژه را با monitoring و اسکن‌ها پوشش می‌دهد، و ماهی ⁦€80⁩ همه پروژه‌ها را. اجرای اپ شما یک سرور Linux، حدود ماهی {0}، و یک دامنه هزینه دارد، و پلن AI که همین حالا دارید هم رویش می‌آید، از ماهی ⁦$10⁩. از ما هیچ Credit در کار نیست.</value>
+    <value>لایسنس پروژه اولتان رایگان است؛ ماهی ⁦€10⁩ تا سه پروژه را با monitoring و اسکن‌ها پوشش می‌دهد، تا وقتی جمع درآمد سالانه و سرمایه‌ای که جذب کرده‌اید زیر یک میلیون یورو باشد، و ماهی ⁦€80⁩ همه پروژه‌ها را. اجرای اپ شما یک سرور Linux، حدود ماهی {0}، و یک دامنه هزینه دارد، و پلن AI که همین حالا دارید هم رویش می‌آید، از ماهی ⁦$10⁩. از ما هیچ Credit در کار نیست.</value>
   </data>
   <data name="CompareSourcesIntro" xml:space="preserve">
     <value>هر صفحه در {0} خوانده شده است. شماره‌های جدول به این‌جا می‌رسند.</value>
@@ -197,7 +197,7 @@
     <value>از همان اول روی پنج پلتفرم کامل است، و همهٔ بخش‌هایش در حساب‌های خودتان است</value>
   </data>
   <data name="CompareOursDayOne" xml:space="preserve">
-    <value>یک Identity solution کامل، چند شرکت در یک اپ، یک پنل مدیریت، یک دستیار AI، زبان‌های متعدد و همگام‌سازی آفلاین، همه ساخته و تست‌شده</value>
+    <value>یک Identity solution کامل، چند شرکت در یک اپ، یک دستیار AI و زبان‌های متعدد، همه ساخته و تست‌شده. پنل مدیریت یا فروشگاه آنلاین، اگر یکی را انتخاب کنید، و همگام‌سازی آفلاین، اگر روشنش کنید</value>
   </data>
   <data name="CompareOursWhere" xml:space="preserve">
     <value>اپ شما روی سرور خودتان اجرا می‌شود. پایگاه دادهٔ اپ، حساب‌های کاربرانتان و کلیدهایتان مال خودتان است، و تک‌تک خطوط کد در repository خودتان است</value>
@@ -215,7 +215,7 @@
     <value>به انتخاب خودتان: Copilot، Codex، Claude، Gemini، Antigravity یا Cursor، یا مدلی روی کامپیوتر خودتان. خود bit Fabric هرگز promptهای شما را نمی‌بیند</value>
   </data>
   <data name="CompareOursGoingLive" xml:space="preserve">
-    <value>خود AI شما pipelineی را راه می‌اندازد که اپتان را از راه GitHub روی یک سرور Linux اجاره‌ای منتشر می‌کند. اپ منتشرشده‌تان برای AI فقط‌خواندنی است</value>
+    <value>خود AI شما pipelineی را راه می‌اندازد که اپتان را از راه GitHub روی Azure، AWS یا هر میزبانی که انتخاب کنید منتشر می‌کند. اپ منتشرشده‌تان برای AI فقط‌خواندنی است</value>
   </data>
   <data name="CompareOursSecurity" xml:space="preserve">
     <value>ساخته و تست‌شده پیش از اولین prompt شما: هیچ کلید پایگاه داده‌ای به مرورگر نمی‌رسد، و اپ منتشرشده‌تان برای AI فقط‌خواندنی است</value>
@@ -239,13 +239,13 @@
     <value>یک خط، همه چیز را نصب می‌کند</value>
   </data>
   <data name="CompareGapInstallText" xml:space="preserve">
-    <value>هرچه پروژه‌تان لازم دارد در پوشهٔ کاربری‌تان نصب می‌شود، بدون نیاز به دسترسی administrator.</value>
+    <value>ابزارهایی که پروژه‌تان لازم دارد برای کاربر خودتان نصب می‌شوند، بیشترشان بدون نیاز به دسترسی administrator. شاید Windows یک بار برای تغییری اجازه بخواهد.</value>
   </data>
   <data name="CompareGapServerTitle" xml:space="preserve">
     <value>سرور خودتان، حدود ماهی {0}</value>
   </data>
   <data name="CompareGapServerText" xml:space="preserve">
-    <value>هر سرور Linux نزد میزبانی که خودتان انتخاب می‌کنید، تا اپ و داده‌های کاربرانتان پیش خودتان بماند. استقرار را AI شما همراه خودتان راه می‌اندازد.</value>
+    <value>این قیمت یک سرور Linux مال خودتان است. می‌توانید Azure، AWS یا cloud دیگری را هم انتخاب کنید که اپ را برایتان اجرا می‌کند. اپ و داده‌های کاربرانتان پیش خودتان می‌ماند، و استقرار را AI شما همراه خودتان راه می‌اندازد.</value>
   </data>
   <data name="CompareGapStackTitle" xml:space="preserve">
     <value>یک stack، انتخاب و تست‌شده برای شما</value>
@@ -257,7 +257,7 @@
     <value>بعد از یک خط، آمادهٔ ساختن</value>
   </data>
   <data name="CompareGapMoreInstallText" xml:space="preserve">
-    <value>آن خط علاوه بر agent شما، ابزارهایی را که پروژه‌تان لازم دارد در پوشهٔ کاربری‌تان نصب می‌کند، بدون نیاز به دسترسی administrator.</value>
+    <value>آن خط علاوه بر agent شما، ابزارهایی را که پروژه‌تان لازم دارد برای کاربر خودتان نصب می‌کند، بیشترشان بدون نیاز به دسترسی administrator. شاید Windows یک بار برای تغییری اجازه بخواهد.</value>
   </data>
   <data name="CompareQuestionWhichAi" xml:space="preserve">
     <value>از کدام AI می‌توانم استفاده کنم؟</value>
@@ -269,13 +269,13 @@
     <value>آیا bit Fabric رایگان است؟</value>
   </data>
   <data name="CompareAnswerFree" xml:space="preserve">
-    <value>لایسنس پروژه اولتان رایگان است، و هر پروژه جدید با {0} روز آزمایشی شروع می‌شود، بدون حساب کاربری و بدون کارت. ماهی {1} تا {2} پروژه را با monitoring و اسکن‌ها پوشش می‌دهد، و ماهی {3} همه پروژه‌ها را. پلن AI، سرور و دامنه را هم به شرکت‌هایی که خودتان انتخاب می‌کنید می‌پردازید. هر چقدر هم بپردازید، اپی که ساخته‌اید مال خودتان می‌ماند و به کار ادامه می‌دهد.</value>
+    <value>لایسنس پروژه اولتان رایگان است، و هر پروژه جدید با {0} روز آزمایشی شروع می‌شود، بدون حساب کاربری و بدون کارت. ماهی {1} تا {2} پروژه را با monitoring و اسکن‌ها پوشش می‌دهد، تا وقتی جمع درآمد سالانه و سرمایه‌ای که جذب کرده‌اید زیر یک میلیون یورو باشد، و ماهی {3} همه پروژه‌ها را. پلن AI، سرور و دامنه را هم به شرکت‌هایی که خودتان انتخاب می‌کنید می‌پردازید. هر چقدر هم بپردازید، اپی که ساخته‌اید مال خودتان می‌ماند و به کار ادامه می‌دهد.</value>
   </data>
   <data name="CompareQuestionHosting" xml:space="preserve">
     <value>آیا bit Fabric اپ من را میزبانی می‌کند؟</value>
   </data>
   <data name="CompareAnswerHosting" xml:space="preserve">
-    <value>نه، این‌طور طراحی شده است. اپ شما روی سرور Linuxی اجرا می‌شود که خودتان انتخاب می‌کنید، اجاره‌ای یا مال خودتان، پس چیزی از آن پیش ما نیست. استقرارش را AI شما از راه GitHub راه می‌اندازد.</value>
+    <value>نه، این‌طور طراحی شده است. اپ شما روی Azure، AWS یا هر میزبانی که انتخاب کنید اجرا می‌شود: یک cloud که آن را برایتان اجرا می‌کند، یا یک سرور Linux مال خودتان. چیزی از آن پیش ما نیست. استقرارش را AI شما از راه GitHub راه می‌اندازد.</value>
   </data>
   <data name="CompareQuestionReplaceAgent" xml:space="preserve">
     <value>آیا bit Fabric جای AI agent من را می‌گیرد؟</value>
@@ -434,7 +434,7 @@
     <value>خود Base44 اپ شما، داده‌هایش و حساب‌های کاربرانتان را اجرا می‌کند، به‌صورت سرویسی در beta که از Creditهای integration پرداخت می‌شود. راهی برای اجرای آن‌ها روی سرور خودتان در مستنداتش پیدا نشد</value>
   </data>
   <data name="CompareBase44StopPaying" xml:space="preserve">
-    <value>با رسیدن به سقف Credit ماهانه، راه ادامه یک پلن بالاتر است؛ خرید Credit اضافه توضیح داده نشده است</value>
+    <value>اپتان بالا می‌ماند، ولی دامنهٔ اختصاصی‌اش از کار می‌افتد، نمی‌توانید کدش را ویرایش کنید و دیتابیس یک اپ جدید حداکثر ⁦200 MB⁩ جا دارد. با رسیدن به سقف Credit ماهانه، راه ادامه یک پلن بالاتر است؛ خرید Credit اضافه توضیح داده نشده است</value>
   </data>
   <data name="CompareBase44Platforms" xml:space="preserve">
     <value>وب، و یک اپ موبایل که اپ منتشرشدهٔ شما را نشان می‌دهد، با فایل‌های storeها در پلن Builder. اپ دسکتاپ برای کاربرانتان در مستنداتش پیدا نشد</value>

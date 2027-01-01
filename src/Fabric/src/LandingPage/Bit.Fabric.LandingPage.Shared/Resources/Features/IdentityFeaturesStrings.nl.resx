@@ -521,7 +521,7 @@
     <value>Vingerafdruk</value>
   </data>
     <data name="AppHomeFingerprintText" xml:space="preserve">
-    <value>Log in met één aanraking, zonder wachtwoord.</value>
+    <value>Log in met één aanraking in plaats van een wachtwoord, met een passkey.</value>
   </data>
     <data name="AppHomeThePhoneLooksAtYourFace" xml:space="preserve">
     <value>De telefoon kijkt naar je gezicht...</value>
@@ -584,7 +584,7 @@
     <value>Single sign-on voor bedrijven</value>
   </data>
     <data name="AppHomeEnterpriseSingleSignOnText" xml:space="preserve">
-    <value>Medewerkers loggen in met hun bedrijfsaccount, via Keycloak.</value>
+    <value>Medewerkers loggen in met hun bedrijfsaccount, via Microsoft Entra ID of Keycloak.</value>
   </data>
     <data name="AppHomeOnTheirCompanySOwnSignInPage" xml:space="preserve">
     <value>...op de inlogpagina van hun eigen bedrijf, met één account voor elke app op het werk...</value>

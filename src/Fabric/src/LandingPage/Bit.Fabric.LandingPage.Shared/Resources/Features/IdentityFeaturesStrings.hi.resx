@@ -521,7 +521,7 @@
     <value>फ़िंगरप्रिंट</value>
   </data>
     <data name="AppHomeFingerprintText" xml:space="preserve">
-    <value>एक स्पर्श से साइन इन करें, बिना पासवर्ड के।</value>
+    <value>पासवर्ड की जगह एक स्पर्श से साइन इन करें, पासकी (passkey) के साथ।</value>
   </data>
     <data name="AppHomeThePhoneLooksAtYourFace" xml:space="preserve">
     <value>फ़ोन आपके चेहरे को देखता है...</value>
@@ -584,7 +584,7 @@
     <value>एंटरप्राइज़ सिंगल साइन-ऑन</value>
   </data>
     <data name="AppHomeEnterpriseSingleSignOnText" xml:space="preserve">
-    <value>कर्मचारी Keycloak के ज़रिए अपने कंपनी अकाउंट से साइन इन करते हैं।</value>
+    <value>कर्मचारी Microsoft Entra ID या Keycloak के ज़रिए अपने कंपनी अकाउंट से साइन इन करते हैं।</value>
   </data>
     <data name="AppHomeOnTheirCompanySOwnSignInPage" xml:space="preserve">
     <value>...अपनी कंपनी के अपने साइन-इन पेज पर, काम की हर ऐप के लिए एक ही अकाउंट से...</value>

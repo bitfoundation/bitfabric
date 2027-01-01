@@ -140,7 +140,7 @@
     <value>جهّز مشروعنا على هذا الكمبيوتر.</value>
   </data>
   <data name="CliChatSetupReply" xml:space="preserve">
-    <value>تم. تطبيقك يعمل، ومفتوح في متصفحك.</value>
+    <value>تم. مشروعك جاهز. أخبرني متى تريد أن أشغّله.</value>
   </data>
   <data name="CliChatRatingAsk" xml:space="preserve">
     <value>تحتاج المنتجات إلى تقييم، من 1 إلى 5.</value>
@@ -176,7 +176,7 @@
     <value>ينشئ مشروعك</value>
   </data>
   <data name="CliNewText" xml:space="preserve">
-    <value>يصنع مشروعك على حاسوبك مع كل ما يحتاجه: أدوات المطورين، وأول عملية بناء، وgit، وتطبيقك يعمل، مفتوحًا في متصفحك.</value>
+    <value>يصنع مشروعك على حاسوبك مع كل ما يحتاجه: أدوات المطورين، وأول عملية بناء، وgit، وقاعدة بياناته. ثم يشغّل ⁦bit run⁩ تطبيقك.</value>
   </data>
   <data name="CliSetupTitle" xml:space="preserve">
     <value>يجهزه على أي كمبيوتر</value>
@@ -344,7 +344,7 @@
     <value>يحدّث bit CLI إلى أحدث إصدار. ويفعل bit new وأوامر المشروع ذلك تلقائيًا.</value>
   </data>
   <data name="CliRefLicense" xml:space="preserve">
-    <value>يعرض ترخيص المشروع، والرابط الذي يحصل له على ترخيص، مجانًا.</value>
+    <value>يعرض ترخيص المشروع، والرابط الذي يحصل له على ترخيص، وهو مجاني لمشروعك الأول.</value>
   </data>
   <data name="CliRefAbout" xml:space="preserve">
     <value>يعرض مصدر هذا البناء من bit CLI، وكيفية التحقق منه.</value>
@@ -362,7 +362,7 @@
     <value>مع وجود أدوات المطورين من Microsoft بالفعل</value>
   </data>
   <data name="CliInstallSdkText" xml:space="preserve">
-    <value>الإصدار 10 أو أحدث من SDK الخاص بـ ⁦C# .NET⁩. يُثبَّت bit CLI من nuget.org كأداة لمستخدمك. تعمل واجهة تطبيقك في المتصفح، وفي تطبيقاته داخل WebView، لذا يعمل هناك HTML وCSS وJavaScript، وكذلك ⁦C# .NET⁩: عبر WebAssembly في المتصفح وبشكل أصلي في التطبيقات. وخارج المتصفح يعمل كوده بشكل أصلي، لذا تعمل مكتبات Java وKotlin على Android، ومكتبات Swift وObjective-C على iPhone وiPad وMac.</value>
+    <value>الإصدار 10 أو أحدث من SDK الخاص بـ ⁦C# .NET⁩. يُثبَّت bit CLI من nuget.org كأداة لمستخدمك.</value>
   </data>
   <data name="CliInstallThen" xml:space="preserve">
     <value>ثم افتح طرفية جديدة: يسرد {0} كل الأوامر.</value>
@@ -413,7 +413,7 @@
     <value>ما الذي يغيّره على حاسوبي؟</value>
   </data>
   <data name="CliAnswerChanges" xml:space="preserve">
-    <value>ما يحتاجه مشروعك وتوافق عليه: يسرد الأدوات التي سيثبّتها، ويثبّت ما تحدده. ويحتفظ بملفاته الخاصة في مجلد ⁦.bitplatform⁩ داخل مجلد المستخدم الخاص بك. وحيث تحتاج خطوة إلى صلاحيات المسؤول، يسألك حاسوبك مرة واحدة.</value>
+    <value>الأدوات التي يحتاجها مشروعك. السطر الذي تأخذه من «ابدأ الآن» يثبّت ما ينقص دون أن يسأل، و«ماذا يفعل هذا السطر؟» بجانبه يسرد كل شيء أولًا. وعندما تشغّل ⁦bit new⁩ أو ⁦bit setup⁩ بنفسك، يسألك أولًا ولا يثبّت إلا الأدوات التي تحددها. ويحتفظ بملفاته الخاصة في مجلد ⁦.bitplatform⁩ داخل مجلد المستخدم الخاص بك. وحيث تحتاج خطوة إلى صلاحيات المسؤول، يسألك حاسوبك مرة واحدة.</value>
   </data>
   <data name="CliQuestionBitPlatform" xml:space="preserve">
     <value>هل هذا هو bit CLI من bit platform؟</value>
