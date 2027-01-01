@@ -108,6 +108,17 @@ internal static class VerifiedDownload
         }
 
         File.Move(download, executable, overwrite: true);
+
+        foreach (var version in Directory.GetParent(executable)!.Parent!.EnumerateDirectories().Where(version => version.Name != Path.GetFileName(Path.GetDirectoryName(executable))))
+        {
+            try
+            {
+                version.Delete(recursive: true);
+            }
+            catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
+            {
+            }
+        }
     }
 }
 

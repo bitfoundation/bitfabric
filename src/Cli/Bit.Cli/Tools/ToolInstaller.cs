@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.Diagnostics;
+using System.Globalization;
 using System.Text;
 using System.Text.Json;
 using Bit.Cli.Infrastructure;
@@ -76,7 +77,7 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
         {
             var ordered = withActions.OrderByDescending(c => c.Tool.Id is "homebrew").ToList();
             var needingSudo = ordered.Select(c => c.Action).OfType<ToolAction>().Where(AdministratorNeeds.NeedsIt).ToList();
-            var sudoReady = needingSudo.Count == 0 || await AdministratorNeeds.AskForSudoAsync(cli, [.. needingSudo.SelectMany(action => AdministratorNeeds.CommandsOf(cli, action))], cancellationToken);
+            var sudoReady = needingSudo.Count == 0 || await AdministratorNeeds.AskForSudoAsync(cli, [.. needingSudo.Select(action => new AdministratorNeed(action.Title, AdministratorNeeds.CommandsOf(cli, action)))], cancellationToken);
 
             foreach (var check in ordered)
             {
@@ -97,7 +98,7 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
 
                 if (action.Elevation is Elevation.Sudo && sudoReady is false)
                 {
-                    var commands = string.Join('\n', action.Commands.Select(c => "sudo " + c.ShellCommandLine(cli.Environment.Os)));
+                    var commands = string.Join('\n', AdministratorNeeds.CommandsOf(cli, action).Select(command => $"sudo {command}"));
                     steps.Add(action.ToolId, StepResult.Warning($"{action.Title} needs sudo", "run it yourself", commands));
                     continue;
                 }
@@ -148,7 +149,7 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
 
                     if (useSudo)
                     {
-                        spec = spec.WithSudo(cli.Runner);
+                        spec = spec.WithSudo(cli);
                     }
 
                     result = administrator is null ? await cli.Runner.RunAsync(spec, ct) : await administrator.RunAsync(spec, ct);
@@ -426,18 +427,21 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
 
         if (progress is null)
         {
-            await cli.Console.RunWithStatusAsync(cli.Environment.IsElevated
-                ? $"Running {actions.Count} administrator step(s)"
-                : "Waiting for administrator permission (Windows will ask once)", RunAsync);
+            await cli.Console.RunWithStatusAsync("Installing as administrator", RunAfterPermissionAsync);
         }
         else
         {
+            await RunAfterPermissionAsync(progress);
+        }
+
+        Task<int> RunAfterPermissionAsync(Action<string> report)
+        {
             if (cli.Environment.IsElevated is false)
             {
-                progress("waiting for administrator permission (Windows will ask once)");
+                report("waiting for administrator permission (Windows will ask once)");
             }
 
-            await RunAsync(progress);
+            return RunAsync(report);
         }
 
         var log = File.Exists(logPath) ? File.ReadAllText(logPath) : "";
@@ -486,9 +490,9 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
 
         foreach (var action in actions)
         {
-            var successCodes = string.Join(", ", action.SuccessExitCodes);
+            var successCodes = string.Join(", ", action.SuccessExitCodes.Select(code => code.ToString(CultureInfo.InvariantCulture)));
             script.AppendLine($"Write-BitLog {Quote("== " + action.Title)}");
-            script.AppendLine($"$code = if (Test-Path -LiteralPath $cancelPath) {{ {CancelledCode} }} else {{ 0 }}");
+            script.AppendLine(CultureInfo.InvariantCulture, $"$code = if (Test-Path -LiteralPath $cancelPath) {{ {CancelledCode} }} else {{ 0 }}");
             script.AppendLine("try {");
 
             foreach (var command in action.Commands)
@@ -514,7 +518,7 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
                 script.AppendLine("        Stop-Job $watchdog; Remove-Job $watchdog -Force");
                 script.AppendLine("        if (Test-Path -LiteralPath $stoppedPath) {");
                 script.AppendLine("            $why = (Get-Content -LiteralPath $stoppedPath -Raw).Trim(); Remove-Item -LiteralPath $stoppedPath");
-                script.AppendLine($"            Write-BitLog \"stopped: $why\"; $code = if ($why -eq 'cancelled') {{ {CancelledCode} }} else {{ {TimedOutCode} }}");
+                script.AppendLine(CultureInfo.InvariantCulture, $"            Write-BitLog \"stopped: $why\"; $code = if ($why -eq 'cancelled') {{ {CancelledCode} }} else {{ {TimedOutCode} }}");
                 script.AppendLine("        }");
                 script.AppendLine("    }");
             }

@@ -113,6 +113,12 @@ public sealed class AdministratorSession : IAsyncDisposable
             var output = new System.Text.StringBuilder();
 
             var environment = new Dictionary<string, string?>(spec.Environment ?? new Dictionary<string, string?>()) { ["PATH"] = cli.Environment.GetVariable("PATH") };
+
+            foreach (var proxy in cli.Environment.ProxyVariables)
+            {
+                environment[proxy] = cli.Environment.GetVariable(proxy);
+            }
+
             var fileName = cli.Runner.FindExecutable(spec.FileName) ?? spec.FileName;
 
             await SendAsync(new AdministratorRequest { Run = new AdministratorCommand(fileName, [.. spec.Arguments], spec.WorkingDirectory, environment, (int?)spec.Timeout?.TotalSeconds, spec.StandardInput) });

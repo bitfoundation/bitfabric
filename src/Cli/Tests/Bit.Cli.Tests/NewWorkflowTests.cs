@@ -215,7 +215,7 @@ public class NewWorkflowTests
         var calls = host.Runner.Calls.Select(c => c.CommandLine).ToList();
         Assert.HasCount(1, calls.Where(call => call is "sudo -v"), Calls(host));
         Assert.IsLessThan(calls.FindIndex(call => call.Contains("new bit-bp", StringComparison.Ordinal)), calls.IndexOf("sudo -v"), Calls(host));
-        Assert.AreEqual(given, calls.Any(call => call.Contains("apt-get install -y git", StringComparison.Ordinal)), Calls(host));
+        Assert.AreEqual(given, calls.Any(call => call.Contains("install -y git", StringComparison.Ordinal)), Calls(host));
         StringAssert.Contains(host.FlatOutput, "for: Git, Chromium's system libraries.");
         StringAssert.Contains(host.FlatOutput, "sudo playwright install-deps chromium");
         Assert.IsNull(host.Services.Sudo, "Nothing renews sudo once the steps that need it are over.");
@@ -903,7 +903,7 @@ public class NewWorkflowTests
         Assert.AreEqual(1, host.Runner.Calls.Count(c => c.Arguments.Take(2).SequenceEqual(["new", "install"])), Calls(host));
     }
 
-    private static IDisposable DenyWrites(string directory) => OperatingSystem.IsWindows() ? DenyWindowsWrites(directory) : DenyUnixWrites(directory);
+    internal static IDisposable DenyWrites(string directory) => OperatingSystem.IsWindows() ? DenyWindowsWrites(directory) : DenyUnixWrites(directory);
 
     [System.Runtime.Versioning.SupportedOSPlatform("windows")]
     private static IDisposable DenyWindowsWrites(string directory)

@@ -17,7 +17,7 @@ public sealed record HardwareWarning(string Id, string Text, string? Link = null
 
 public static partial class Hardware
 {
-    public const string VirtualizationVideo = "https://www.youtube.com/watch?v=ZDeje9wgDp4";
+    public const string VirtualizationGuide = "https://support.microsoft.com/en-us/windows/experience/enable-virtualization-on-windows";
 
     private const long Gibibyte = 1024L * 1024 * 1024;
 
@@ -61,13 +61,13 @@ public static partial class Hardware
             };
 
             warnings.Add(os is HostOs.Linux
-                ? new("virtualization", "KVM isn't available, so the Android emulator would run without hardware acceleration. Turn on virtualization in the BIOS or UEFI settings.", VirtualizationVideo)
-                : new("virtualization", $"Virtualization is turned off in this machine's BIOS or UEFI settings, and {users}.", VirtualizationVideo));
+                ? new("virtualization", "KVM isn't available, so the Android emulator would run without hardware acceleration. Turn on virtualization in the BIOS or UEFI settings.", VirtualizationGuide)
+                : new("virtualization", $"Virtualization is turned off in this machine's BIOS or UEFI settings, and {users}.", VirtualizationGuide));
         }
 
         if (facts.MemoryBytes is { } memory && memory < RecommendedMemoryBytes - ReportedMemoryShortfall)
         {
-            warnings.Add(new("memory", $"This machine has {Math.Round((double)memory / Gibibyte)} GB of memory. With Aspire's containers, the IDE, a browser and an emulator running, 16 GB or more keeps things smooth."));
+            warnings.Add(new("memory", $"This machine has {Math.Round((double)memory / Gibibyte)} GB of memory. The project works, only slower; 16 GB or more keeps it smooth with an editor and a browser open."));
         }
 
         if (facts.OnHardDisk is true)

@@ -29,7 +29,8 @@ public static class AdministratorNeeds
             found.Add(new(Platforms.BuildSupport(needs.Platforms), "dotnet workload install"));
         }
 
-        if (workloads && cli.Environment.IsWindows && Platforms.BuildsSolution(needs.Platforms) && AndroidSdkNeedsIt(cli.Environment))
+        // Its step finds out whether anything is missing, and asks then
+        if (found.Count > 0 && workloads && cli.Environment.IsWindows && Platforms.BuildsSolution(needs.Platforms) && AndroidSdkNeedsIt(cli.Environment))
         {
             found.Add(new("the Android SDK"));
         }
@@ -53,12 +54,12 @@ public static class AdministratorNeeds
         }
         else
         {
-            await AskForSudoAsync(cli, [.. needs.SelectMany(need => need.Commands)], cancellationToken);
+            await AskForSudoAsync(cli, needs, cancellationToken);
         }
 
         if (cli.AdministratorDeclined)
         {
-            var outcome = cli.Environment.IsWindows ? "Administrator permission was declined, so these steps run without it" : "sudo didn't accept the password, so these steps run without it";
+            var outcome = cli.Environment.IsWindows ? "Administrator permission was declined, so these are left to you" : "sudo didn't accept the password, so these are left to you";
             cli.Console.Out.MarkupLine($"  [yellow]{cli.Console.WarnSymbol}[/] {outcome}: {Names(needs)}.");
         }
     }
@@ -68,13 +69,13 @@ public static class AdministratorNeeds
         if (needs.Count == 0)
             return;
 
-        var asks = cli.Environment.IsWindows ? "Windows will ask once for administrator permission (UAC)" : "sudo may ask once for your password";
+        var asks = cli.Environment.IsWindows ? "Windows will ask once for administrator permission (UAC; No leaves them to you)" : "sudo may ask once for your password";
         cli.Console.Out.MarkupLine($"[yellow]{cli.Console.WarnSymbol}[/] {asks}, for: {Names(needs)}.");
     }
 
     public static bool NeedsIt(ToolAction? action) => action?.Elevation is Elevation.Admin or Elevation.Sudo;
 
-    public static IReadOnlyList<string> CommandsOf(CliServices cli, ToolAction action) => [.. action.Commands.Select(command => command.ShellCommandLine(cli.Environment.Os))];
+    public static IReadOnlyList<string> CommandsOf(CliServices cli, ToolAction action) => [.. action.ByHand.Select(command => command.ShellCommandLine(cli.Environment.Os))];
 
     /// <summary>Asks for the rights some tools need before they are installed.</summary>
     public static async Task AskForToolsAsync(CliServices cli, IReadOnlyList<ToolCheck> tools, ToolNeeds needs, CancellationToken cancellationToken)
@@ -94,7 +95,7 @@ public static class AdministratorNeeds
     /// <summary>
     /// Whether commands can run with sudo: bit asks for its password once, at a terminal, after listing the commands, and renews it until <see cref="EndAsync"/>.
     /// </summary>
-    public static async Task<bool> AskForSudoAsync(CliServices cli, IReadOnlyList<string> commands, CancellationToken cancellationToken)
+    public static async Task<bool> AskForSudoAsync(CliServices cli, IReadOnlyList<AdministratorNeed> needs, CancellationToken cancellationToken)
     {
         if (cli.Environment.IsElevated || cli.Sudo is not null)
             return true;
@@ -108,11 +109,16 @@ public static class AdministratorNeeds
                 return false;
 
             cli.Console.Out.WriteLine();
-            cli.Console.Out.MarkupLine("[bold]These run with sudo; your password is asked once:[/]");
+            cli.Console.Out.MarkupLine("[bold]These run with sudo, which asks once for your password on this computer; it may show nothing while you type it:[/]");
 
-            foreach (var command in commands)
+            foreach (var need in needs)
             {
-                cli.Console.Out.MarkupLine($"  [grey]sudo {Markup.Escape(command)}[/]");
+                cli.Console.Out.MarkupLine($"  {Markup.Escape(need.Name)}");
+
+                foreach (var command in need.Commands)
+                {
+                    cli.Console.Out.MarkupLine($"    [grey]sudo {Markup.Escape(command)}[/]");
+                }
             }
 
             var allowed = await cli.Runner.RunAsync(new ProcessSpec { FileName = "sudo", Arguments = ["-v"], Interactive = true }, cancellationToken);

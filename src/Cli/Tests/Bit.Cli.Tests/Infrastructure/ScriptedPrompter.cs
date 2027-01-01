@@ -38,7 +38,7 @@ public sealed class ScriptedPrompter : IPrompter
         return AnswerFor(question) is string wanted ? choices[Match(labels, wanted)] : defaultChoice;
     }
 
-    public IReadOnlyList<T> MultiSelect<T>(string question, IReadOnlyList<T> choices, IEnumerable<T> selected, Func<T, string> display) where T : notnull
+    public IReadOnlyList<T> MultiSelect<T>(string question, IReadOnlyList<T> choices, IEnumerable<T> selected, Func<T, string> display, Func<T, string>? name = null) where T : notnull
     {
         var preselected = selected.ToList();
         var labels = choices.Select(display).ToList();

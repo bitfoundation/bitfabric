@@ -30,7 +30,7 @@ public static partial class DiagnosticCodes
     [GeneratedRegex(@"\berror\s+(?<code>[A-Z]{2,8}\d{3,6})\b", RegexOptions.CultureInvariant)]
     private static partial Regex CodeRegex();
 
-    [GeneratedRegex(@"(\berror\b|\bERR!|^error:|^fatal:|\bfailed\b)", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"(\berror\b|\bERR!|^error:|^fatal:|^curl: \(\d+\)|^E: |\bfailed\b)", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)]
     private static partial Regex ErrorLineRegex();
 
     [GeneratedRegex(@"^.*?(\(\d+(,\d+)?\))?\s?:\s(?=(error|warning)\b)", RegexOptions.CultureInvariant)]

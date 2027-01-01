@@ -32,7 +32,7 @@ public sealed class CliLog : IDisposable
             try
             {
                 writer ??= Open();
-                writer.WriteLine($"{DateTime.Now:HH:mm:ss.fff} {line}");
+                writer.WriteLine(string.Create(CultureInfo.InvariantCulture, $"{DateTime.Now:HH:mm:ss.fff} {line}"));
             }
             catch (IOException)
             {

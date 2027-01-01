@@ -120,7 +120,7 @@ public sealed partial class NewWorkflow(CliServices cli)
 
         var ide = request.NoOpen ? IdeLocator.None : request.Ide;
         var requirements = (package is null ? TemplateRequirements.Embedded : TemplateRequirements.FromPackage(package)).For(selection);
-        var needs = new ToolNeeds { Aspire = selection.Aspire, Containers = selection.AspireContainers(), ContainersRequired = selection.NeedsContainers, GitHubRepo = request.GitHubRepo, Platforms = platforms, Ide = ide, Sdk = requirements.Sdk, NodeMajor = requirements.NodeMajor, AspireVersion = requirements.Aspire };
+        var needs = new ToolNeeds { Aspire = selection.Aspire, Containers = selection.AspireContainers(), ContainersRequired = selection.NeedsContainers, NativeWebAssembly = true, GitHubRepo = request.GitHubRepo, Platforms = platforms, Ide = ide, Sdk = requirements.Sdk, NodeMajor = requirements.NodeMajor, AspireVersion = requirements.Aspire };
         var hardware = request.NoSetup ? null : ProbeHardwareAsync(cli, directory, cancellationToken);
         var selectedTools = request.NoTools ? [] : await ChooseToolsAsync(cli, needs, request.Tools, request.ToolsGiven, interactive, hardware, cancellationToken);
 
@@ -512,9 +512,14 @@ public sealed partial class NewWorkflow(CliServices cli)
             return [.. missing.Where(c => c.Needed)];
 
         cli.Console.Out.WriteLine();
-        cli.Console.Out.MarkupLine("[bold]Missing on this machine[/] [grey](the checked ones are recommended for this project)[/]");
+        return ChooseMissing(cli, missing);
+    }
 
-        return cli.Prompter.MultiSelect("Install these?", missing, missing.Where(c => c.Needed), c => DescribeTool(c));
+    public static IReadOnlyList<ToolCheck> ChooseMissing(CliServices cli, IReadOnlyList<ToolCheck> missing)
+    {
+        cli.Console.Out.MarkupLine("[bold]Missing on this machine[/] [grey](the checked ones are recommended for this project; installing a tool accepts its license terms)[/]");
+
+        return cli.Prompter.MultiSelect("Install these?", missing, missing.Where(c => c.Needed), DescribeTool, c => c.Tool.Name);
     }
 
     public static string DescribeTool(ToolCheck check)
@@ -529,6 +534,7 @@ public sealed partial class NewWorkflow(CliServices cli)
 
         var how = check.Action switch
         {
+            null when check.AfterHomebrew => ", after Homebrew",
             null => ", you install it",
             { Elevation: Elevation.Admin } => ", needs admin",
             { Elevation: Elevation.Sudo } => ", needs sudo",

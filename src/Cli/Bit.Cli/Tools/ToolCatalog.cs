@@ -1,5 +1,6 @@
 ﻿using System.Text.RegularExpressions;
 using Bit.Cli.Infrastructure;
+using Bit.Cli.Projects;
 using Bit.Cli.Templates;
 using Microsoft.Win32;
 
@@ -9,6 +10,7 @@ public static partial class ToolCatalog
 {
     public static IReadOnlyList<Tool> All { get; } =
     [
+        new CurlTool(),
         new DotnetSdkTool(),
         new NuGetOrgTool(),
         new GitTool(),
@@ -55,19 +57,25 @@ public static partial class ToolCatalog
 
         var checks = applicable.Select((tool, i) => new ToolCheck(tool, statuses[i], tool.IsNeeded(context), tool.Why(context), statuses[i].IsSatisfied ? null : tool.PlanInstall(context, statuses[i]), tool.ManualInstructions(context, statuses[i])) { Required = tool.IsRequired(context) }).ToList();
 
-        var dockerMissing = checks.Any(c => c.Tool is DockerTool && c.Status.State is ToolState.Missing);
-        checks.RemoveAll(c => c.Tool is WslTool && dockerMissing is false);
+        var podmanNeedsWsl = checks.Any(c => c.Tool is DockerTool && (c.Status.State is ToolState.Missing || c.Status.Detail is DockerTool.PodmanWithoutMachine));
+        checks.RemoveAll(c => c.Tool is WslTool && podmanNeedsWsl is false);
+
+        var curlNeeded = checks.Any(c => c.Tool is not CurlTool && c.Action is { } action && action.Commands.Any(UsesCurl));
+        checks.RemoveAll(c => c.Tool is CurlTool && (c.Status.IsSatisfied || curlNeeded is false));
 
         if (checks.Any(c => c.Tool is WslTool && c.Status.IsSatisfied is false) && checks.FindIndex(c => c.Tool is DockerTool && c.Action is not null) is var docker and >= 0)
         {
             checks[docker] = checks[docker] with { Action = DockerTool.AfterWslRestart(checks[docker].Action!) };
         }
 
-        var brewNeeded = checks.Any(c => c.Status.IsSatisfied is false && c.Tool is not HomebrewTool && c.Action is null && context.Environment.IsMacOS && context.PackageManagers.Brew is null && c.Tool is NodeTool or GitTool or DockerTool or VsCodeTool);
-        checks.RemoveAll(c => c.Tool is HomebrewTool && (c.Status.IsSatisfied || brewNeeded is false));
+        var waitForHomebrew = checks.Where(c => context.Environment.IsMacOS && context.PackageManagers.Brew is null && c.Action is null
+            && (c.Status.State is ToolState.Missing or ToolState.Outdated) && c.Tool is NodeTool or GitTool or GitHubCliTool or DockerTool or VsCodeTool).ToList();
+        checks.RemoveAll(c => c.Tool is HomebrewTool && waitForHomebrew.Count == 0);
 
-        return checks;
+        return [.. checks.Select(c => c.Tool is HomebrewTool ? c with { Needed = waitForHomebrew.Any(w => w.Needed), Required = waitForHomebrew.Any(w => w.Required) } : c with { AfterHomebrew = waitForHomebrew.Contains(c) })];
     }
+
+    private static bool UsesCurl(ProcessSpec command) => command.Arguments.Any(argument => argument.Contains("curl -fsSL", StringComparison.Ordinal));
 
     internal static Version? ParseVersion(string text)
     {
@@ -236,22 +244,15 @@ public static partial class ToolCatalog
 
             return context.Environment.Os switch
             {
-                HostOs.Windows => new ToolAction
-                {
-                    ToolId = Id,
-                    Title = title,
-                    Elevation = Elevation.Admin,
-                    SuccessExitCodes = [0, 3010],
-                    Commands = [new ProcessSpec { FileName = "powershell.exe", Arguments = ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", WindowsScript(context, sdk, root)], Timeout = TimeSpan.FromMinutes(30) }]
-                },
-                HostOs.MacOS when root is null or MacOSRoot => new ToolAction
+                HostOs.Windows => WindowsAction(context, sdk, root, title),
+                HostOs.MacOS when root is MacOSRoot || (root is null && context.Runner.FindExecutable("dotnet") is null) => new ToolAction
                 {
                     ToolId = Id,
                     Title = title,
                     Elevation = Elevation.Sudo,
                     Commands = [PackageManagers.Sudo("/bin/sh", "-c", MacPackageScript(context, sdk))]
                 },
-                _ when root is not null => InstallScriptAction(context, sdk, root, title),
+                _ when root is not null => InstallScriptAction(sdk, root, title),
                 _ => null
             };
         }
@@ -268,24 +269,45 @@ public static partial class ToolCatalog
         /// </summary>
         public override async Task<string?> TurnOffTelemetryAsync(ToolContext context, CancellationToken cancellationToken)
         {
-            if (context.Environment.IsVariableTrue(TelemetryOptOut))
-                return null;
-
             await TurnOffWithVariableAsync(context, TelemetryOptOut, "1", Telemetry!, cancellationToken);
 
             return null;
         }
 
-        private static string WindowsScript(ToolContext context, SdkRequirement sdk, string? root)
+        /// <summary>winget puts an SDK in Program Files, where a dotnet in another folder doesn't look.</summary>
+        private ToolAction WindowsAction(ToolContext context, SdkRequirement sdk, string? root, string title)
+        {
+            var elsewhere = root is not null && ProjectProcesses.IsUnder(root, context.Environment.GetVariable("ProgramFiles") ?? @"C:\Program Files") is false;
+
+            return new ToolAction
+            {
+                ToolId = Id,
+                Title = title,
+                Elevation = elsewhere && AdministratorNeeds.CanWrite(root!) ? Elevation.None : Elevation.Admin,
+                SuccessExitCodes = [0, 3010],
+                Commands =
+                [
+                    new ProcessSpec
+                    {
+                        FileName = "powershell.exe",
+                        Arguments = ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", WindowsScript(context, sdk, root, winget: elsewhere is false)],
+                        Environment = new Dictionary<string, string?> { ["PSModulePath"] = null },
+                        Timeout = TimeSpan.FromMinutes(30)
+                    }
+                ]
+            };
+        }
+
+        private static string WindowsScript(ToolContext context, SdkRequirement sdk, string? root, bool winget)
         {
             static string Quote(string value) => $"'{value.Replace("'", "''", StringComparison.Ordinal)}'";
 
             var installDir = root ?? @"C:\Program Files\dotnet";
-            var winget = context.PackageManagers.Winget is null
+            var package = winget is false || context.PackageManagers.Winget is null
                 ? ""
                 : $"winget install --id {(sdk.Preview ? "Microsoft.DotNet.SDK.Preview" : $"Microsoft.DotNet.SDK.{sdk.Version.Split('.')[0]}")} --exact --version {Quote(sdk.Version)} --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity; if (@(0, 3010, -1978335189) -contains $LASTEXITCODE) {{ exit 0 }}; ";
 
-            return $"$ErrorActionPreference = 'Stop'; {winget}$installer = Join-Path ([IO.Path]::GetTempPath()) ('dotnet-install-' + [guid]::NewGuid().ToString('N') + '.ps1'); Invoke-WebRequest -UseBasicParsing -Uri 'https://dot.net/v1/dotnet-install.ps1' -OutFile $installer; & $installer -Version {Quote(sdk.Version)} -InstallDir {Quote(installDir)} -NoPath; exit 0";
+            return $"$ErrorActionPreference = 'Stop'; {package}$installer = Join-Path ([IO.Path]::GetTempPath()) ('dotnet-install-' + [guid]::NewGuid().ToString('N') + '.ps1'); Invoke-WebRequest -UseBasicParsing -Uri 'https://dot.net/v1/dotnet-install.ps1' -OutFile $installer; & $installer -Version {Quote(sdk.Version)} -InstallDir {Quote(installDir)} -NoPath; exit 0";
         }
 
         private static string MacPackageScript(ToolContext context, SdkRequirement sdk)
@@ -293,13 +315,13 @@ public static partial class ToolCatalog
             var arch = context.Environment.Architecture is System.Runtime.InteropServices.Architecture.Arm64 ? "arm64" : "x64";
             var url = $"https://builds.dotnet.microsoft.com/dotnet/Sdk/{sdk.Version}/dotnet-sdk-{sdk.Version}-osx-{arch}.pkg";
 
-            return $"set -e; pkg=\"$(mktemp -d)/dotnet-sdk.pkg\"; curl -fsSL -o \"$pkg\" '{url}'; pkgutil --check-signature \"$pkg\" | grep -q 'Developer ID Installer: Microsoft Corporation'; installer -pkg \"$pkg\" -target /";
+            return $"set -e; folder=\"$(mktemp -d)\"; trap 'rm -rf \"$folder\"' EXIT; pkg=\"$folder/dotnet-sdk.pkg\"; curl -fsSL -o \"$pkg\" '{url}'; pkgutil --check-signature \"$pkg\" | grep -q 'Developer ID Installer: Microsoft Corporation'; installer -pkg \"$pkg\" -target /";
         }
 
-        private ToolAction InstallScriptAction(ToolContext context, SdkRequirement sdk, string root, string title)
+        private ToolAction InstallScriptAction(SdkRequirement sdk, string root, string title)
         {
             var script = $"set -e; installer=\"$(mktemp -d)/dotnet-install.sh\"; curl -fsSL -o \"$installer\" https://dot.net/v1/dotnet-install.sh; bash \"$installer\" --version '{sdk.Version}' --install-dir '{root.Replace("'", "'\\''", StringComparison.Ordinal)}' --no-path";
-            var userOwned = root.StartsWith(context.Environment.HomeDirectory + Path.DirectorySeparatorChar, StringComparison.Ordinal);
+            var userOwned = AdministratorNeeds.CanWrite(root);
 
             return new ToolAction
             {
@@ -334,35 +356,62 @@ public static partial class ToolCatalog
 
             return FindNuGetOrg(sources.Output) switch
             {
-                null => ToolStatus.Missing(),
-                { Enabled: false } source => new ToolStatus(ToolState.Missing, null, $"disabled as {source.Name}"),
-                _ => ToolStatus.Installed()
+                { Enabled: true } => ToolStatus.Installed(),
+                _ when HasAnotherFeed(sources.Output) => ToolStatus.Installed(),
+                { } source => new ToolStatus(ToolState.Missing, null, "turned off") { Target = source.Name },
+                null => ToolStatus.Missing()
             };
         }
 
         public override ToolAction? PlanInstall(ToolContext context, ToolStatus status) => new()
         {
             ToolId = Id,
-            Title = status.Detail is null ? "Add nuget.org as a package source" : "Enable the nuget.org package source",
-            Commands = [new ProcessSpec { FileName = "dotnet", Arguments = status.Detail is { } disabled ? ["nuget", "enable", "source", disabled["disabled as ".Length..]] : ["nuget", "add", "source", Url, "--name", "nuget.org"], WorkingDirectory = context.Environment.HomeDirectory }]
+            Title = status.Target is null ? "Add nuget.org as a package source for all your projects" : "Turn on the nuget.org package source for all your projects",
+            Commands = [new ProcessSpec { FileName = "dotnet", Arguments = status.Target is { } turnedOff ? ["nuget", "enable", "source", turnedOff] : ["nuget", "add", "source", Url, "--name", "nuget.org"], WorkingDirectory = context.Environment.HomeDirectory }]
         };
     }
 
-    public static (string Name, bool Enabled)? FindNuGetOrg(string sources)
+    /// <summary>nuget.org among the package sources, the one that is turned on when there are two.</summary>
+    public static (string Name, bool Enabled)? FindNuGetOrg(string sources) =>
+        NuGetSources(sources).Where(source => IsNuGetOrg(source.Url)).OrderByDescending(source => source.Enabled).Select(source => ((string, bool)?)(source.Name, source.Enabled)).FirstOrDefault();
+
+    /// <summary>Whether packages come from another feed than nuget.org, such as a company's own copy of it.</summary>
+    private static bool HasAnotherFeed(string sources) =>
+        NuGetSources(sources).Any(source => source.Enabled && IsNuGetOrg(source.Url) is false && source.Url.StartsWith("http", StringComparison.OrdinalIgnoreCase));
+
+    private static bool IsNuGetOrg(string url) => url.Contains("api.nuget.org/v3/index.json", StringComparison.OrdinalIgnoreCase);
+
+    private static IEnumerable<(string Name, string Url, bool Enabled)> NuGetSources(string sources)
     {
         var lines = sources.Split('\n').Select(l => l.Trim()).ToList();
 
         for (var i = 0; i < lines.Count - 1; i++)
         {
-            if (NuGetSourceRegex().Match(lines[i]) is { Success: true } source && lines[i + 1].Contains("api.nuget.org/v3/index.json", StringComparison.OrdinalIgnoreCase))
-                return (source.Groups["name"].Value, source.Groups["state"].Value is "Enabled");
+            if (NuGetSourceRegex().Match(lines[i]) is { Success: true } source)
+                yield return (source.Groups["name"].Value, lines[i + 1], source.Groups["state"].Value is "Enabled");
         }
-
-        return null;
     }
 
     [GeneratedRegex(@"^\d+\.\s+(?<name>.+?)\s+\[(?<state>Enabled|Disabled)\]$")]
     private static partial Regex NuGetSourceRegex();
+
+    private sealed class CurlTool : Tool
+    {
+        public override string Id => "curl";
+
+        public override string Name => "curl";
+
+        public override bool AppliesTo(ToolContext context) => context.Environment.IsLinux;
+
+        public override string Why(ToolContext context) => "downloads the other tools' installers";
+
+        public override bool IsNeeded(ToolContext context) => true;
+
+        public override Task<ToolStatus> DetectAsync(ToolContext context, CancellationToken cancellationToken) =>
+            Task.FromResult(context.Runner.FindExecutable("curl") is null ? ToolStatus.Missing() : ToolStatus.Installed());
+
+        public override ToolAction? PlanInstall(ToolContext context, ToolStatus status) => context.PackageManagers.LinuxInstall(Id, "Install curl", "curl", "curl", "curl");
+    }
 
     private sealed class GitTool : Tool
     {
@@ -471,7 +520,7 @@ public static partial class ToolCatalog
             var manager = FindNodeVersionManager(context.Environment, context.Runner);
 
             if (manager is not NodeVersionManager.None)
-                return VersionManagerInstall(context, manager, $"{title} with {VersionManagerName(manager)}");
+                return VersionManagerInstall(context, manager, $"{title} with {VersionManagerName(manager)}, as the default for all your projects");
 
             if (context.Environment.IsWindows)
                 return context.PackageManagers.WingetInstall(Id, title, "OpenJS.NodeJS.LTS");
@@ -489,7 +538,7 @@ public static partial class ToolCatalog
                     Commands =
                     [
                         PackageManagers.Sudo("bash", "-c", "set -o pipefail; curl -fsSL https://deb.nodesource.com/setup_lts.x | bash -"),
-                        PackageManagers.Sudo("apt-get", "install", "-y", "nodejs")
+                        PackageManagers.Sudo("apt-get", [.. PackageManagers.AptInstall, "nodejs"])
                     ],
                     InstalledExecutables = PackageExecutables
                 };
@@ -605,6 +654,7 @@ public static partial class ToolCatalog
             ToolId = Id,
             Title = "Install Homebrew",
             Interactive = true,
+            PromptNotice = "Homebrew's installer will ask for your Mac's password and for Return",
             Commands = [new ProcessSpec { FileName = "/bin/bash", Arguments = ["-c", "script=\"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\" && /bin/bash -c \"$script\""], Interactive = true }]
         };
 
@@ -679,7 +729,7 @@ public static partial class ToolCatalog
 
     private sealed class DockerTool : Tool
     {
-        private const string PodmanWithoutMachine = "Podman has no machine yet";
+        internal const string PodmanWithoutMachine = "Podman has no machine yet";
 
         private const string PodmanMachineStopped = "Podman's machine isn't running";
 
@@ -734,7 +784,7 @@ public static partial class ToolCatalog
                         : ToolStatus.Installed(podmanVersion);
                 }
 
-                if (context.Environment.IsWindows)
+                if (context.Environment.IsWindows || (context.Environment.IsMacOS && context.Runner.FindExecutable("docker") is null))
                     return new ToolStatus(ToolState.NotRunning, null, (await context.RunAsync(podman, ["machine", "inspect"], cancellationToken)).Succeeded ? PodmanMachineStopped : PodmanWithoutMachine);
             }
 
@@ -787,15 +837,14 @@ public static partial class ToolCatalog
             {
                 return context.Environment.Os switch
                 {
-                    HostOs.Windows when status.Detail is PodmanWithoutMachine or PodmanMachineStopped && FindPodman(context) is { } podman
-                        => new ToolAction { ToolId = Id, Title = "Start Podman", Commands = PodmanMachine(podman, init: status.Detail is PodmanWithoutMachine) },
+                    _ when status.Detail is PodmanWithoutMachine or PodmanMachineStopped && FindPodman(context) is { } podman
+                        => new ToolAction { ToolId = Id, Title = status.Detail is PodmanWithoutMachine ? PodmanTitle(context, "Start Podman") : "Start Podman", Commands = PodmanMachine(context, podman, init: status.Detail is PodmanWithoutMachine) },
                     HostOs.Windows when FindDockerDesktop(context) is { } desktop
                         => StartDockerDesktop(context, new ProcessSpec { FileName = "powershell.exe", Arguments = ["-NoProfile", "-NonInteractive", "-Command", $"Start-Process -FilePath '{desktop.Replace("'", "''", StringComparison.Ordinal)}'"] }),
                     HostOs.MacOS when context.Runner.FindExecutable("colima") is { } colima
                         => new ToolAction { ToolId = Id, Title = "Start Colima", Commands = [new ProcessSpec { FileName = colima, Arguments = ["start"], Timeout = TimeSpan.FromMinutes(15) }] },
                     HostOs.MacOS when Directory.Exists("/Applications/Docker.app")
                         => StartDockerDesktop(context, new ProcessSpec { FileName = "open", Arguments = ["-a", "Docker"] }),
-                    HostOs.MacOS => Colima(context),
                     HostOs.Linux when status.Detail is DockerWithoutAccess
                         => new ToolAction { ToolId = Id, Title = "Enable Docker for your user", Elevation = Elevation.Sudo, AfterInstall = SignOutAndIn, Commands = [JoinDockerGroup(context)] },
                     HostOs.Linux => new ToolAction { ToolId = Id, Title = "Start Docker", Elevation = Elevation.Sudo, Commands = [PackageManagers.Sudo("systemctl", "start", "docker")] },
@@ -805,8 +854,8 @@ public static partial class ToolCatalog
 
             return context.Environment.Os switch
             {
-                HostOs.Windows => context.PackageManagers.WingetInstall(Id, "Install Podman", "Podman.CLI", admin: false) is { } winget
-                    ? winget with { Commands = [.. winget.Commands, .. PodmanMachine(PodmanInstallPath(context), init: true)] }
+                HostOs.Windows => context.PackageManagers.WingetInstall(Id, PodmanTitle(context, "Install Podman"), "Podman.CLI", admin: false) is { } winget
+                    ? winget with { Commands = [.. winget.Commands, .. PodmanMachine(context, PodmanInstallPath(context), init: true)] }
                     : null,
                 HostOs.MacOS => Colima(context),
                 _ when context.PackageManagers is { Apt: null, Dnf: not null, Distribution: { } distribution } && DockerScriptDistributions.Contains(distribution) is false => null,
@@ -818,7 +867,7 @@ public static partial class ToolCatalog
                     AfterInstall = SignOutAndIn,
                     Commands =
                     [
-                        PackageManagers.Sudo("sh", "-c", "curl -fsSL https://get.docker.com | sh"),
+                        PackageManagers.Sudo("bash", "-c", "set -o pipefail; curl -fsSL https://get.docker.com | sh"),
                         JoinDockerGroup(context),
                         PackageManagers.Sudo("systemctl", "enable", "--now", "docker")
                     ]
@@ -871,9 +920,9 @@ public static partial class ToolCatalog
             var note = $"its old setup files are in {LegacySystemdFolder}";
 
             if (ParseVersion(status.Version ?? "") is not { } version || version >= PodmanWithWslSystemd)
-                return new ToolAction { ToolId = Id, Title = "Move Podman's machine to WSL's systemd, keeping its volumes", Note = note, Commands = commands };
+                return new ToolAction { ToolId = Id, Title = "Move Podman's machine to WSL's systemd, which restarts it and keeps its volumes", Note = note, Commands = commands };
 
-            return context.PackageManagers.WingetInstall(Id, "Update Podman to move its machine to WSL's systemd, keeping its volumes", "Podman.CLI", admin: false) is { } update
+            return context.PackageManagers.WingetInstall(Id, "Update Podman to move its machine to WSL's systemd, which restarts it and keeps its volumes", "Podman.CLI", admin: false) is { } update
                 ? update with { Note = note, Commands = [.. update.Commands, PodmanAtLeast(podman, PodmanWithWslSystemd), .. commands] }
                 : null;
         }
@@ -912,16 +961,19 @@ public static partial class ToolCatalog
 
         private static ProcessSpec JoinDockerGroup(ToolContext context) => PackageManagers.Sudo("usermod", "-aG", "docker", context.Environment.GetVariable("USER") ?? Environment.UserName);
 
-        private static IReadOnlyList<ProcessSpec> PodmanMachine(string podman, bool init)
-        {
-            var quoted = podman.Replace("'", "''", StringComparison.Ordinal);
-            var atSignIn = $"powershell.exe -NoProfile -WindowStyle Hidden -Command \"& '{quoted}' machine inspect *> $null; if ($LASTEXITCODE -ne 0) {{ & '{quoted}' machine init --now }} else {{ & '{quoted}' machine start }}\"";
+        private static string PodmanTitle(ToolContext context, string title) => context.Environment.IsWindows ? $"{title}, which also starts when you sign in" : title;
 
-            return
-            [
-                new ProcessSpec { FileName = "reg.exe", Arguments = ["add", @"HKCU\Software\Microsoft\Windows\CurrentVersion\Run", "/v", "Podman", "/t", "REG_SZ", "/d", atSignIn, "/f"] },
-                new ProcessSpec { FileName = podman, Arguments = init ? ["machine", "init", "--now"] : ["machine", "start"], Timeout = TimeSpan.FromMinutes(30) }
-            ];
+        private static IReadOnlyList<ProcessSpec> PodmanMachine(ToolContext context, string podman, bool init)
+        {
+            var start = new ProcessSpec { FileName = podman, Arguments = init ? ["machine", "init", "--now"] : ["machine", "start"], Timeout = TimeSpan.FromMinutes(30) };
+
+            if (init is false || context.Environment.IsWindows is false)
+                return [start];
+
+            // Windows runs an entry of at most 260 characters
+            var atSignIn = $"powershell.exe -NoProfile -WindowStyle Hidden -Command \"$p='{podman.Replace("'", "''", StringComparison.Ordinal)}'; & $p machine inspect *>$null; if ($LASTEXITCODE) {{& $p machine init --now}} else {{& $p machine start}}\"";
+
+            return [new ProcessSpec { FileName = "reg.exe", Arguments = ["add", @"HKCU\Software\Microsoft\Windows\CurrentVersion\Run", "/v", "Podman", "/t", "REG_SZ", "/d", atSignIn, "/f"] }, start];
         }
 
         public static ToolAction AfterWslRestart(ToolAction action) => action with
@@ -943,7 +995,7 @@ public static partial class ToolCatalog
                 Commands =
                 [
                     new ProcessSpec { FileName = brew, Arguments = ["install", "colima", "docker", "docker-buildx"], Timeout = TimeSpan.FromMinutes(30) },
-                    new ProcessSpec { FileName = "/bin/sh", Arguments = ["-c", "mkdir -p \"$HOME/.docker/cli-plugins\" && ln -sfn \"$(\"$0\" --prefix)/opt/docker-buildx/bin/docker-buildx\" \"$HOME/.docker/cli-plugins/docker-buildx\"", brew] },
+                    new ProcessSpec { FileName = "/bin/sh", Arguments = ["-c", "mkdir -p \"$HOME/.docker/cli-plugins\" && { [ -e \"$HOME/.docker/cli-plugins/docker-buildx\" ] || ln -sfn \"$(\"$0\" --prefix)/opt/docker-buildx/bin/docker-buildx\" \"$HOME/.docker/cli-plugins/docker-buildx\"; }", brew] },
                     new ProcessSpec { FileName = "/bin/sh", Arguments = ["-c", "colima=\"$(dirname \"$0\")/colima\" && \"$colima\" start --cpu 4 --memory 6 --mount \"$HOME:w\" --mount /var/folders:w && \"$colima\" stop && \"$0\" services start colima", brew], Timeout = TimeSpan.FromMinutes(30) },
                     WaitForDockerEngine(context.Environment)
                 ]
@@ -1083,7 +1135,7 @@ public static partial class ToolCatalog
     /// </summary>
     private static async Task<string?> TurnOffWithVariableAsync(ToolContext context, string variable, string value, string telemetry, CancellationToken cancellationToken)
     {
-        if (context.Environment.IsVariableTrue(variable))
+        if (context.Environment.GetVariable(variable) is not null)
             return null;
 
         if (context.Environment.IsWindows)
@@ -1121,6 +1173,7 @@ public static partial class ToolCatalog
 
         return Path.GetFileName(environment.GetVariable("SHELL") ?? "bash") switch
         {
+            "zsh" when environment.GetVariable("ZDOTDIR") is { Length: > 0 } zsh => [Path.Combine(zsh, ".zshrc"), Path.Combine(zsh, ".zshenv")],
             "zsh" => [Path.Combine(home, ".zshrc"), Path.Combine(home, ".zshenv"), Path.Combine(config, "zsh", ".zshrc"), Path.Combine(config, "zsh", ".zshenv")],
             "fish" => [Path.Combine(config, "fish", "config.fish")],
             "sh" or "dash" or "ash" => [Path.Combine(home, ".profile")],
@@ -1142,7 +1195,11 @@ public static partial class ToolCatalog
 
         public override async Task<ToolStatus> DetectAsync(ToolContext context, CancellationToken cancellationToken)
         {
-            var result = await context.RunAsync("dotnet", ["dev-certs", "https", "--check", "--trust"], cancellationToken);
+            // On Linux its answer is no until this folder is in the variable, also right after it was trusted
+            var trust = context.Environment.IsLinux
+                ? new Dictionary<string, string?> { ["SSL_CERT_DIR"] = $"{context.Environment.HomeDirectory}/.aspnet/dev-certs/trust:{context.Environment.GetVariable("SSL_CERT_DIR") ?? "/usr/lib/ssl/certs"}" }
+                : null;
+            var result = await context.RunAsync("dotnet", ["dev-certs", "https", "--check", "--trust"], cancellationToken, environment: trust);
             return result.Succeeded ? ToolStatus.Installed() : ToolStatus.Missing("not trusted");
         }
 
@@ -1150,11 +1207,11 @@ public static partial class ToolCatalog
         {
             ToolId = Id,
             Title = "Trust the HTTPS development certificate",
-            Interactive = true,
+            Interactive = context.Environment.IsLinux is false,
             PromptNotice = context.Environment.Os switch
             {
-                HostOs.Windows => "Windows will ask you to confirm the certificate",
-                HostOs.MacOS => "macOS will ask for your password to trust the certificate",
+                HostOs.Windows => "Windows will ask you to trust a certificate, so your browser opens https://localhost without a warning",
+                HostOs.MacOS => "macOS will ask for your password to trust a certificate, so your browser opens https://localhost without a warning",
                 _ => null
             },
             Optional = true,
@@ -1162,7 +1219,7 @@ public static partial class ToolCatalog
                 ? new PartialSuccess(4, "for some clients", "For .NET clients, add ~/.aspnet/dev-certs/trust to SSL_CERT_DIR")
                 : null,
             AfterInstall = null,
-            Commands = [new ProcessSpec { FileName = "dotnet", Arguments = ["dev-certs", "https", "--trust"], Interactive = true, Timeout = TimeSpan.FromMinutes(5) }]
+            Commands = [new ProcessSpec { FileName = "dotnet", Arguments = ["dev-certs", "https", "--trust"], Interactive = context.Environment.IsLinux is false, Timeout = TimeSpan.FromMinutes(5) }]
         };
     }
 
@@ -1375,7 +1432,7 @@ public static partial class ToolCatalog
 
         public override string Name => "cloudflared";
 
-        public override bool AppliesTo(ToolContext context) => Cloudflared.ReleaseFile(context.Environment) is not null;
+        public override bool AppliesTo(ToolContext context) => context.Environment.IsDevContainer is false && Cloudflared.ReleaseFile(context.Environment) is not null;
 
         public override bool AppliesInCi(ToolContext context) => false;
 

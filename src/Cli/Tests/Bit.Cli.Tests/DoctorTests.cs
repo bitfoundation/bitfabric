@@ -18,7 +18,7 @@ public class DoctorTests
 
         Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("doctor", "--fix"), "Nobody gave bit the rights to install Node.js.");
 
-        StringAssert.Contains(host.Output, "sudo apt-get install -y nodejs");
+        StringAssert.Contains(host.Output, "sudo apt-get -o DPkg::Lock::Timeout=300 install -y nodejs");
         StringAssert.Contains(host.FlatOutput, "Still missing Node.js");
     }
 
@@ -30,7 +30,7 @@ public class DoctorTests
         host.Runner.NotFound("node");
         host.Runner.Executables["apt-get"] = "/usr/bin/apt-get";
         host.Runner.Executables["sudo"] = "/usr/bin/sudo";
-        host.Runner.On("sudo", "-n /usr/bin/apt-get install -y nodejs", _ =>
+        host.Runner.On("sudo", "-n /usr/bin/apt-get -o DPkg::Lock::Timeout=300 install -y nodejs", _ =>
         {
             host.Runner.On("node", "--version", 0, "v99.0.0");
             return new ProcessResult { ExitCode = 0 };

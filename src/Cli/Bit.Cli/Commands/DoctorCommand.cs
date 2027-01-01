@@ -64,7 +64,7 @@ public static class DoctorCommand
                 Aspire = aspire,
                 Containers = project is null ? newProject.AspireContainers() : [],
                 ContainersRequired = project is null ? newProject.NeedsContainers : aspire && ProjectContext.AppHostNeedsContainers(project.AppHostDirectory),
-                NativeWebAssembly = project is not null && project.UsesNativeWebAssembly,
+                NativeWebAssembly = project is null || project.UsesNativeWebAssembly,
                 Platforms = platforms,
                 Ide = IdeLocator.FindVsCode(cli.Environment, cli.Runner)?.Id ?? IdeLocator.None,
                 Sdk = requirements.Sdk,
@@ -78,7 +78,7 @@ public static class DoctorCommand
 
             cli.Console.Out.MarkupLine(projectName is null
                 ? "[grey]Checked for a new project with Aspire and the web app. Run it in a project folder to check that project's own needs.[/]"
-                : $"[grey]Checked for {Markup.Escape(projectName)}.[/]");
+                : $"[grey]Checked for {Markup.Escape(projectName)}'s {string.Join(", ", platforms.Select(Platforms.Title))}{(platforms.Count == 1 ? "; --platforms checks its native apps' needs too" : "")}.[/]");
 
             foreach (var note in project?.PartsNotFound(settingUp: false) ?? [])
             {
@@ -127,7 +127,7 @@ public static class DoctorCommand
             {
                 var interactive = cli.IsInteractive && cli.Prompter.CanPrompt;
                 var selected = interactive
-                    ? cli.Prompter.MultiSelect("Install these?", missing, missing.Where(c => c.Needed), c => NewWorkflow.DescribeTool(c))
+                    ? NewWorkflow.ChooseMissing(cli, missing)
                     : [.. missing.Where(c => c.Needed)];
 
                 if (selected.Count > 0)
