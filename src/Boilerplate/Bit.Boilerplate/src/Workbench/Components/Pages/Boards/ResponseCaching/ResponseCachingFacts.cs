@@ -135,7 +135,7 @@ public static class ResponseCachingFacts
             new("GET /en-US/terms", "Googlebot, or Lighthouse's audit", ["", null, null, null], "It gets the page without its scripts, which no one else may; with no shared layer, antiforgery's no-store takes the browser's too."),
             new(StatsRequest, "a crawler", ["", "1 day", "1 day", "1 day"], "An api gives every caller the same bytes, so a crawler is served from the caches like anyone.")),
         new("An error, or a cookie",
-            new("HTTP 404", "or any answer that sets a cookie", ["", null, null, null], "Only a 200 OK that hands out no cookie is kept, the culture cookie aside."),
+            new("HTTP 404", "or any answer that sets a cookie", ["", null, null, null], "Only a 200 OK that hands out no cookie is kept."),
             new("HTTP 404", "or any answer that sets a cookie", [null, null, null, null], "A 404 kept on the edge would outlive the product created a minute later.")),
         new("Both shared flags off",
             new("GET /en-US/terms", "as a new project ships", ["", null, null, null], "No shared layer on, so antiforgery's no-cache, no-store takes the 5 minutes too."),
@@ -271,7 +271,7 @@ public static class ResponseCachingFacts
         private static bool IsResponseCacheable(HttpResponse response)
         {
             return response.StatusCode is StatusCodes.Status200OK
-                && response.GetTypedHeaders().SetCookie.Any(sc => sc.Name != CookieRequestCultureProvider.DefaultCookieName) is false;
+                && response.Headers.SetCookie.Count is 0;
         }
         """, [3, 4]);
 

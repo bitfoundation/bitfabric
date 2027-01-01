@@ -17,15 +17,16 @@ public partial class CultureService
     [AutoInject] private IStringLocalizer<AppStrings> localizer = default!;
     [AutoInject] private ClientExceptionHandlerBase clientExceptionHandlerBase = default!;
 
-    public virtual async Task ChangeCulture(string? cultureName)
+    /// <param name="isPicked">False for a link in another language, which opens in its own and leaves the user's pick.</param>
+    public virtual async Task ChangeCulture(string? cultureName, bool isPicked = true)
     {
         cultureName ??= CultureInfoManager.DefaultCulture.Name;
 
-        if (AppPlatform.IsBlazorHybrid)
+        if (isPicked && AppPlatform.IsBlazorHybrid)
         {
             await storageService.SetItem("Culture", cultureName, persistent: true);
         }
-        else
+        else if (isPicked)
         {
             await SetCultureCookie(cultureName);
         }
@@ -55,22 +56,16 @@ public partial class CultureService
     }
 
     /// <summary>
-    /// Server.Web may not write the culture cookie on a pre-rendered page - a Set-Cookie makes the whole response
-    /// ineligible for the CDN edge cache (See <c>App.razor.cs</c>) - so a visitor who lands directly on a
-    /// <c>/{culture}/</c> url, from a search result or a shared link, has that culture persisted here instead, once
-    /// the client is running. Without it their next culture-less visit would fall back to <c>Accept-Language</c>.
+    /// Keeps the language a first-time visitor landed in, and renews the one a visitor has for another 30 days: a link in
+    /// another language opens in its own and leaves theirs. The server doesn't write this cookie, as a Set-Cookie keeps a
+    /// pre-rendered page out of the CDN's cache.
     /// </summary>
     public async Task PersistCurrentCulture()
     {
         if (CultureInfoManager.InvariantGlobalization || AppPlatform.IsBlazorHybrid)
-            return; // Hybrid persists the culture in storage instead, and has no culture-prefixed urls to land on.
+            return; // Hybrid keeps the culture the user picked in storage instead.
 
-        var currentCulture = CultureInfo.CurrentUICulture.Name;
-
-        if (string.Equals(ExtractUiCulture(await cookie.GetValue(CultureCookieName)), currentCulture, StringComparison.OrdinalIgnoreCase))
-            return;
-
-        await SetCultureCookie(currentCulture);
+        await SetCultureCookie(ExtractUiCulture(await cookie.GetValue(CultureCookieName)) ?? CultureInfo.CurrentUICulture.Name);
     }
 
     private async Task SetCultureCookie(string cultureName)
@@ -134,7 +129,7 @@ public partial class CultureService
         }
     }
 
-    private static readonly HashSet<string> loadedSatelliteLanguages = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly HashSet<string> loadedSatelliteLanguages = new(StringComparer.OrdinalIgnoreCase) { CultureInfo.CurrentUICulture.TwoLetterISOLanguageName };
 
     /// <summary>
     /// Blazor WebAssembly downloads satellite resource assemblies only for the culture the app booted in;
@@ -150,15 +145,12 @@ public partial class CultureService
             return true;
 
         // The resx files are per language (AppStrings.fa.resx), so the satellite folder is the two-letter language
-        // name: fa-IR's strings live in _framework/fa/. The default culture's family has no satellite at all - its
-        // strings are the neutral resources inside the main assembly.
+        // name: fa-IR's strings live in _framework/fa/. English has no satellite at all, whatever the default culture is:
+        // its strings are the neutral resources inside the main assembly.
         var languageName = CultureInfoManager.CreateCultureInfo(cultureName).TwoLetterISOLanguageName;
 
-        if (string.Equals(languageName, CultureInfoManager.DefaultCulture.TwoLetterISOLanguageName, StringComparison.OrdinalIgnoreCase) ||
-            loadedSatelliteLanguages.Contains(languageName))
-        {
+        if (languageName is "en" || loadedSatelliteLanguages.Contains(languageName))
             return true;
-        }
 
         try
         {
@@ -177,7 +169,7 @@ public partial class CultureService
         catch (Exception exp)
         {
             // The caller falls back to a full reload, which localizes correctly by booting into the new culture.
-            clientExceptionHandlerBase.Handle(exp.WithData("CurrentCulture", cultureName).WithData("Language", languageName));
+            clientExceptionHandlerBase.Handle(exp.WithData("CurrentCulture", cultureName).WithData("Language", languageName), ExceptionDisplayKind.None);
             return false;
         }
     }

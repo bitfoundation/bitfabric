@@ -650,9 +650,6 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
   <data name="TfaTokenSentMessage" xml:space="preserve">
     <value>El token 2FA ha sido generado y enviado.</value>
   </data>
-  <data name="ElevatedAccessTokenShortText" xml:space="preserve">
-    <value>{0} es tu código en Boilerplate.</value>
-  </data>
   <data name="WaitForEmailTokenRequestResendDelay" xml:space="preserve">
     <value>Ya has solicitado el correo de confirmación. Intenta de nuevo en {0}</value>
   </data>
@@ -707,19 +704,7 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
   <data name="WaitForTwoFactorTokenRequestResendDelay" xml:space="preserve">
     <value>Ya has solicitado el correo del token 2FA. Intenta de nuevo en {0}.</value>
   </data>
-  <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
-    <value>{0} es tu código en Boilerplate.</value>
-  </data>
-  <data name="ConfirmPhoneTokenShortText" xml:space="preserve">
-    <value>{0} es tu código en Boilerplate.</value>
-  </data>
-  <data name="TwoFactorTokenShortText" xml:space="preserve">
-    <value>{0} es tu código en Boilerplate.</value>
-  </data>
   <data name="OtpShortText" xml:space="preserve">
-    <value>{0} es tu código en Boilerplate.</value>
-  </data>
-  <data name="ResetPasswordTokenShortText" xml:space="preserve">
     <value>{0} es tu código en Boilerplate.</value>
   </data>
   <data name="InvalidGoogleRecaptchaResponse" xml:space="preserve">

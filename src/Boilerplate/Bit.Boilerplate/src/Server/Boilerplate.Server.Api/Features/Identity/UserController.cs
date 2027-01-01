@@ -359,7 +359,7 @@ public partial class UserController : AppControllerBase, IUserController
 
         var token = await userManager.GenerateChangePhoneNumberTokenAsync(user!, request.PhoneNumber!);
 
-        var message = Localizer[nameof(AppStrings.ChangePhoneNumberTokenShortText), token];
+        var message = Localizer[nameof(AppStrings.OtpShortText), token];
         var smsMessage = $"{message}{Environment.NewLine}@{HttpContext.Request.GetWebAppUrl().Host} #{token}" /* Web OTP */;
 
         await phoneService.SendCode(token, smsMessage, request.PhoneNumber!, PhoneCodePurpose.ChangePhoneNumber, user.Id);
@@ -545,7 +545,7 @@ public partial class UserController : AppControllerBase, IUserController
 
         List<Task> sendMessagesTasks = [];
 
-        var message = Localizer[nameof(AppStrings.ElevatedAccessTokenShortText), token].ToString();
+        var message = Localizer[nameof(AppStrings.OtpShortText), token].ToString();
 
         // So the prompt names the channels this reached and no others.
         var sentTo = new ElevatedAccessTokenSentDto();

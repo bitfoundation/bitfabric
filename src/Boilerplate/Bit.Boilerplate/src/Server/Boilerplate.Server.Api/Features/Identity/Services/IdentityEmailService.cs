@@ -1,6 +1,7 @@
 //+:cnd:noEmit
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
+using Microsoft.AspNetCore.WebUtilities;
 
 namespace Boilerplate.Server.Api.Features.Identity.Services;
 
@@ -240,6 +241,7 @@ public partial class IdentityEmailService
     private async Task SendTenantInvitationCore(User user, string inviterDisplayName, string tenantTitle, Uri link)
     {
         var subject = emailLocalizer[nameof(ApiStrings.TenantInvitationSubject), inviterDisplayName, tenantTitle];
+        link = new Uri(QueryHelpers.AddQueryString(link.ToString(), "culture", CultureInfo.CurrentUICulture.Name));
 
         if (hostEnvironment.IsDevelopment())
         {
@@ -264,7 +266,7 @@ public partial class IdentityEmailService
     private async Task SendTenantDomainRecordMissingCore(User user, string tenantTitle, string domain, DateTimeOffset servesUntil, Uri webAppUrl)
     {
         var subject = emailLocalizer[nameof(ApiStrings.TenantDomainRecordMissingSubject), domain, tenantTitle];
-        var link = new Uri(webAppUrl, PageUrls.ManageMyTenants);
+        var link = new Uri(webAppUrl, $"{PageUrls.ManageMyTenants}?culture={CultureInfo.CurrentUICulture.Name}");
 
         if (hostEnvironment.IsDevelopment())
         {

@@ -650,9 +650,6 @@
   <data name="TfaTokenSentMessage" xml:space="preserve">
     <value>تم إنشاء رمز 2FA وإرساله إليك</value>
   </data>
-  <data name="ElevatedAccessTokenShortText" xml:space="preserve">
-    <value>{0} هو كودك في Boilerplate</value>
-  </data>
   <data name="WaitForEmailTokenRequestResendDelay" xml:space="preserve">
     <value>لقد طلبت بريد التأكيد بالفعل. جرب مرة أخرى بعد {0}</value>
   </data>
@@ -707,19 +704,7 @@
   <data name="WaitForTwoFactorTokenRequestResendDelay" xml:space="preserve">
     <value>لقد طلبتَ بريد رمز التحقق بخطوتين بالفعل. حاولَ مرةً أخرى بعد {0}.</value>
   </data>
-  <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
-    <value>{0} هو رمزك في Boilerplate.</value>
-  </data>
-  <data name="ConfirmPhoneTokenShortText" xml:space="preserve">
-    <value>{0} هو رمزك في Boilerplate.</value>
-  </data>
-  <data name="TwoFactorTokenShortText" xml:space="preserve">
-    <value>{0} هو رمزك في Boilerplate.</value>
-  </data>
   <data name="OtpShortText" xml:space="preserve">
-    <value>{0} هو رمزك في Boilerplate.</value>
-  </data>
-  <data name="ResetPasswordTokenShortText" xml:space="preserve">
     <value>{0} هو رمزك في Boilerplate.</value>
   </data>
   <data name="InvalidGoogleRecaptchaResponse" xml:space="preserve">

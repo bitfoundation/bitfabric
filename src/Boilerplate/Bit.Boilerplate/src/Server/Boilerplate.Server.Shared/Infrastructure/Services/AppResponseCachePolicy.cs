@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Net.Http.Headers;
 using System.Text.RegularExpressions;
 using Microsoft.Extensions.Hosting;
-using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.OutputCaching;
 
@@ -133,8 +132,7 @@ public partial class AppResponseCachePolicy(IHostEnvironment env, ServerSharedSe
 
         // Only a page's body is culture dependent - its text is translated and its direction flips. An api response
         // carries data, and anything culture shaped in it is formatted by whoever renders it (See
-        // ProductDto.FormattedPrice), so varying the api by culture would split every entry eleven ways to store
-        // eleven identical bodies.
+        // ProductDto.FormattedPrice), so varying the api by culture would store the same body once per culture.
         if (CultureInfoManager.InvariantGlobalization is false && context.HttpContext.IsBlazorPageContext())
         {
             context.CacheVaryByRules.VaryByValues.Add("Culture", FormattableString.Invariant($"{CultureInfo.CurrentCulture.Name}|{CultureInfo.CurrentUICulture.Name}"));
@@ -375,13 +373,10 @@ public partial class AppResponseCachePolicy(IHostEnvironment env, ServerSharedSe
     /// A response that reports a failure or hands out cookies belongs to the caller that triggered it and may not be
     /// stored in any cache. Otherwise a 404 of a product that gets created a minute later stays alive on the edge for
     /// days, and one caller's cookies get replayed to everyone else.
-    /// The culture cookie is exempt: the output cache varies by culture, and an edge entry only ever lives under a
-    /// culture-prefixed url (See Server.Web's <c>UseCultureUrlRedirection</c>) - a replayed culture Set-Cookie names
-    /// that url's own culture, the value the origin would have written for any caller.
     /// </summary>
     private static bool IsResponseCacheable(HttpResponse response)
     {
         return response.StatusCode is StatusCodes.Status200OK
-            && response.GetTypedHeaders().SetCookie.Any(sc => sc.Name != CookieRequestCultureProvider.DefaultCookieName) is false;
+            && response.Headers.SetCookie.Count is 0;
     }
 }

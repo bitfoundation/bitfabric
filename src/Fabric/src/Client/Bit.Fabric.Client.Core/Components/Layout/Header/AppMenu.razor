@@ -101,6 +101,9 @@
                                 <BitStack Horizontal Gap="0" Grows VerticalAlign="BitAlignment.Center">
                                     @Localizer[nameof(AppStrings.Language)]
                                     <BitSpacer />
+                                    <BitText aria-hidden="true" Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">
+                                        @cultures.FirstOrDefault(culture => culture.Value == CultureInfo.CurrentUICulture.Name)?.Text
+                                    </BitText>
                                     <BitIcon Size="BitSize.Small"
                                              Color="BitColor.SecondaryForeground"
                                              IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.ChevronLeft : BitIconName.ChevronRight)" />
@@ -216,7 +219,7 @@
                             <ItemTemplate Context="item">
                                 <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.625rem">
                                     <BitFlag Iso2="@CultureInfoManager.FindRegionIso2(item.Value)" />
-                                    <BitText Typography="BitTypography.Body1" Weight="@(item.IsSelected ? BitFontWeight.Bold : null)">
+                                    <BitText lang="@item.Value" Typography="BitTypography.Body1" Weight="@(item.IsSelected ? BitFontWeight.Bold : null)">
                                         @item.Text
                                     </BitText>
                                 </BitStack>

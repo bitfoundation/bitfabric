@@ -48,7 +48,7 @@ public partial class LandingPageHost
 
         // Every view shares the tab's storage, so each one starts without the conversation or the closed suggestion of the last
         await sessionStorage.RemoveItem(LandingChatContext.StorageKey(Site));
-        await localStorage.RemoveItem(LanguageSuggestion.DismissedKey);
+        await localStorage.RemoveItem(LanguageSuggestion.LanguageKey);
     }
 
     /// <summary>What a link of the page means here; one to a page of the site that isn't here says so.</summary>

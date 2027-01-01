@@ -70,7 +70,9 @@
                          Title="@Localizer[nameof(AppStrings.SelectLanguage)]"
                          AriaLabel="@Localizer[nameof(AppStrings.SelectLanguage)]"
                          DefaultValue="@CultureInfo.CurrentUICulture.Name"
-                         OnChange="WrapHandled((string culture) => cultureService.ChangeCulture(culture))" />
+                         OnChange="WrapHandled((string culture) => cultureService.ChangeCulture(culture))">
+                <ItemTemplate Context="item"><span lang="@item!.Value">@item.Text</span></ItemTemplate>
+            </BitDropdown>
             <div class="bar-actions">
                 @* The api takes a browser's push subscription, which a native app doesn't have. *@
                 @if (status.PushPublicKey is not null && AppPlatform.IsBlazorHybrid is false)

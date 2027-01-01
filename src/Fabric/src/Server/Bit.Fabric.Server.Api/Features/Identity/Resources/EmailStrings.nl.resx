@@ -328,4 +328,7 @@
   <data name="NewSignInShortText" xml:space="preserve">
     <value>Nieuwe aanmelding bij je account vanaf {0} ({1}). Niet jij? Bekijk je sessies: {2}</value>
   </data>
+    <data name="UnknownDevice" xml:space="preserve">
+        <value>Onbekend apparaat</value>
+    </data>
 </root>

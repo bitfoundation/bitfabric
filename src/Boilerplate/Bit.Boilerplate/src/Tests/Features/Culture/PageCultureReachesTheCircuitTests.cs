@@ -4,7 +4,7 @@ namespace Boilerplate.Tests.Features.Culture;
 
 /// <summary>
 /// A Blazor Server circuit talks over a WebSocket request whose address names no culture and which carries no Referer,
-/// and a page served for a shared cache sets no culture cookie. Told nothing, the circuit ran in the browser's language
+/// and no page sets the culture cookie. Told nothing, the circuit ran in the browser's language
 /// rather than the page's, so the page changed language as it turned interactive, and the client then wrote that
 /// language to the culture cookie. The host page now tells it the page's culture (See App.razor).
 /// </summary>
@@ -31,7 +31,7 @@ public partial class PageCultureReachesTheCircuitTests : AppPageTest
             {
                 configuration["WebAppRender:BlazorMode"] = nameof(BlazorWebAppMode.BlazorServer);
                 configuration["WebAppRender:PrerenderEnabled"] = "true";
-                // The page is headed for a shared cache, so it sets no culture cookie the circuit could fall back on.
+                // No page sets a culture cookie the circuit could fall back on.
                 configuration["ResponseCaching:EnableOutputCaching"] = "true";
             }).Start(TestContext.CancellationToken);
 

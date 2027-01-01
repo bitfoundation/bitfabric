@@ -4,8 +4,8 @@ namespace Boilerplate.LandingPage.Client.Components.Common;
 
 public partial class LanguageSuggestion : IDisposable
 {
-    /// <summary>Set once the visitor closed the suggestion, or picked a language themselves (See Routes).</summary>
-    public const string DismissedKey = "lp-language-suggestion-dismissed";
+    /// <summary>The language the visitor picked (See Routes), or read in as they closed the suggestion: offered instead of the browser's.</summary>
+    public const string LanguageKey = "lp-language";
 
     [AutoInject] private Navigator navigator = default!;
     [AutoInject] private LocalStorage localStorage = default!;
@@ -21,9 +21,11 @@ public partial class LanguageSuggestion : IDisposable
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (firstRender && LandingCultures.InvariantGlobalization is false && await localStorage.GetItem(DismissedKey) is null)
+        if (firstRender && LandingCultures.InvariantGlobalization is false)
         {
-            var preferred = (await navigator.GetLanguages())
+            string[] languages = await localStorage.GetItem(LanguageKey) is { } picked ? [picked] : await navigator.GetLanguages();
+
+            var preferred = languages
                 .Select(language => LandingCultures.Supported.Select(s => s.Culture).FirstOrDefault(c => language.StartsWith(c.TwoLetterISOLanguageName, StringComparison.OrdinalIgnoreCase)))
                 .FirstOrDefault(culture => culture is not null);
 
@@ -50,7 +52,7 @@ public partial class LanguageSuggestion : IDisposable
     private async Task Dismiss()
     {
         suggested = null;
-        await localStorage.SetItem(DismissedKey, "true");
+        await localStorage.SetItem(LanguageKey, CurrentCulture.Name);
     }
 
     public void Dispose()

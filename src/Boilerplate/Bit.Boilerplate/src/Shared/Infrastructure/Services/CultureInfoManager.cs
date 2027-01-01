@@ -31,7 +31,7 @@ public partial class CultureInfoManager
         ("العربية", CreateCultureInfo("ar-SA")),
         ("Deutsch", CreateCultureInfo("de-DE")),
         ("dansk", CreateCultureInfo("da-DK"))
-        // Adding new cultures requires changing MainActivity's DataPathPrefixes and Client.Web's index.html.
+        // "Adding a language" in specs/languages.md lists what else a new one needs
     ];
 
     public static CultureInfo CreateCultureInfo(string name)
@@ -50,6 +50,19 @@ public partial class CultureInfoManager
     {
         return SupportedCultures.Select(sc => sc.Culture)
                                 .FirstOrDefault(c => string.Equals(c.Name, cultureName, StringComparison.InvariantCultureIgnoreCase));
+    }
+
+    /// <summary>
+    /// The supported culture for the language a device or a browser is set to: that one, else the first in the same
+    /// language, so <c>de-AT</c>, <c>zh-Hans</c> and a bare <c>de</c> get German and Chinese rather than the default.
+    /// </summary>
+    public static CultureInfo? GetClosestCulture(string? cultureName)
+    {
+        var language = cultureName?.Split('-')[0];
+
+        return GetCultureInfo(cultureName)
+            ?? SupportedCultures.Select(sc => sc.Culture)
+                                .FirstOrDefault(c => string.Equals(c.TwoLetterISOLanguageName, language, StringComparison.OrdinalIgnoreCase));
     }
 
     /// <summary>
@@ -84,7 +97,7 @@ public partial class CultureInfoManager
 
     public static void SetCurrentCulture(string? cultureName)
     {
-        var cultureInfo = GetCultureInfo(cultureName) ?? DefaultCulture;
+        var cultureInfo = GetClosestCulture(cultureName) ?? DefaultCulture;
 
         if (AppPlatform.IsBlazorHybridOrBrowser)
         {
@@ -106,7 +119,7 @@ public partial class CultureInfoManager
 
         if (cultureInfo is null) return null;
 
-        return new RegionInfo(cultureInfo.LCID).TwoLetterISORegionName;
+        return new RegionInfo(cultureInfo.Name).TwoLetterISORegionName;
     }
 
     // [mirror] the fa-IR culture customization - keep in sync with:

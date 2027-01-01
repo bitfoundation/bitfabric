@@ -632,9 +632,6 @@ Any device past {0} signs in with fewer features.</value>
   <data name="TfaTokenSentMessage" xml:space="preserve">
     <value>The 2FA token has been generated and sent to you.</value>
   </data>
-  <data name="ElevatedAccessTokenShortText" xml:space="preserve">
-    <value>{0} is your code in bit Fabric.</value>
-  </data>
   <data name="WaitForEmailTokenRequestResendDelay" xml:space="preserve">
     <value>You have already requested the confirmation email. Try again in {0}</value>
   </data>
@@ -689,19 +686,7 @@ Any device past {0} signs in with fewer features.</value>
   <data name="WaitForTwoFactorTokenRequestResendDelay" xml:space="preserve">
     <value>You have already requested the 2FA token email. Try again in {0}.</value>
   </data>
-  <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
-    <value>{0} is your code in bit Fabric.</value>
-  </data>
-  <data name="ConfirmPhoneTokenShortText" xml:space="preserve">
-    <value>{0} is your code in bit Fabric.</value>
-  </data>
-  <data name="TwoFactorTokenShortText" xml:space="preserve">
-    <value>{0} is your code in bit Fabric.</value>
-  </data>
   <data name="OtpShortText" xml:space="preserve">
-    <value>{0} is your code in bit Fabric.</value>
-  </data>
-  <data name="ResetPasswordTokenShortText" xml:space="preserve">
     <value>{0} is your code in bit Fabric.</value>
   </data>
   <data name="Passwordless" xml:space="preserve">

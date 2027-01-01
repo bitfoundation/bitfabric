@@ -650,9 +650,6 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
   <data name="TfaTokenSentMessage" xml:space="preserve">
     <value>De 2FA-token is gegenereerd en naar u verzonden.</value>
   </data>
-  <data name="ElevatedAccessTokenShortText" xml:space="preserve">
-    <value>{0} is uw code in Boilerplate.</value>
-  </data>
   <data name="WaitForEmailTokenRequestResendDelay" xml:space="preserve">
     <value>U hebt al een bevestigings-e-mail aangevraagd. Probeer het opnieuw over {0}</value>
   </data>
@@ -707,19 +704,7 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
   <data name="WaitForTwoFactorTokenRequestResendDelay" xml:space="preserve">
     <value>Je hebt al een e-mail voor het 2FA-token aangevraagd. Probeer het opnieuw over {0}.</value>
   </data>
-  <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
-    <value>{0} is je code in Boilerplate.</value>
-  </data>
-  <data name="ConfirmPhoneTokenShortText" xml:space="preserve">
-    <value>{0} is je code in Boilerplate.</value>
-  </data>
-  <data name="TwoFactorTokenShortText" xml:space="preserve">
-    <value>{0} is je code in Boilerplate.</value>
-  </data>
   <data name="OtpShortText" xml:space="preserve">
-    <value>{0} is je code in Boilerplate.</value>
-  </data>
-  <data name="ResetPasswordTokenShortText" xml:space="preserve">
     <value>{0} is je code in Boilerplate.</value>
   </data>
   <data name="InvalidGoogleRecaptchaResponse" xml:space="preserve">

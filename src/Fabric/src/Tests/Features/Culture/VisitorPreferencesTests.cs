@@ -54,8 +54,9 @@ public class VisitorPreferencesTests : AppPageTest
             {
                 await AssertRedirectsTo(httpClient, PageUrls.About, $"/{pickedCulture.Name}{PageUrls.About}", cookieCulture: pickedCulture.Name, acceptLanguage: "sv-SE");
 
-                // A browser that names only the language, not its region, still gets its language.
+                // A browser that names only the language, or another region of it, still gets its language.
                 await AssertRedirectsTo(httpClient, PageUrls.About, $"/{pickedCulture.Name}{PageUrls.About}", acceptLanguage: pickedCulture.TwoLetterISOLanguageName);
+                await AssertRedirectsTo(httpClient, PageUrls.About, $"/{pickedCulture.Name}{PageUrls.About}", acceptLanguage: $"{pickedCulture.TwoLetterISOLanguageName}-ZZ");
 
                 // A shared link that names its language opens in it for everyone, whatever they prefer.
                 using var inPlace = await Send(httpClient, $"/{pickedCulture.Name}{PageUrls.About}", cookieCulture: defaultCulture, acceptLanguage: "de-DE");
@@ -125,6 +126,15 @@ public class VisitorPreferencesTests : AppPageTest
         await Page.ReloadAsync();
         await Page.WaitForBlazorInteractive();
         await ExpectCulture(pickedCulture);
+
+        // A link in another language opens in its own, and leaves the picked one and its 30 days.
+        await Page.GotoAsync(new Uri(server.WebAppAddress, $"/{CultureInfoManager.DefaultCulture.Name}{PageUrls.About}").ToString());
+        await Page.WaitForBlazorInteractive();
+        await ExpectCulture(CultureInfoManager.DefaultCulture);
+        await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        var cookie = (await Context.CookiesAsync()).Single(cookie => cookie.Name == CookieRequestCultureProvider.DefaultCookieName);
+        Assert.Contains(pickedCulture.Name, cookie.Value, "A link in another language replaces the picked one.");
+        Assert.IsGreaterThan(DateTimeOffset.UtcNow.AddDays(29).ToUnixTimeSeconds(), (long)cookie.Expires, "The picked language is forgotten before its 30 days.");
 
         // A link that names no language: the picked one outranks the browser's.
         await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.About).ToString());

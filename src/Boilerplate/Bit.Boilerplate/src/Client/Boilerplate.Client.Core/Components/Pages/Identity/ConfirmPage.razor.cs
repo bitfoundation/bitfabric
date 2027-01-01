@@ -34,6 +34,8 @@ public partial class ConfirmPage
 
     private string GetSafeReturnUrl() => Uri.IsAppRelativeUrl(ReturnUrlQueryString, requireLeadingSlash: false) ? ReturnUrlQueryString : PageUrls.Home;
 
+    // In the language picked on the way here, not the one the return url was made in.
+    private void NavigateToReturnUrl() => NavigationManager.NavigateTo(NavigationManager.ToAbsoluteUri(GetSafeReturnUrl()).GetUrlWithCulture(CultureInfo.CurrentUICulture.Name), replace: true);
 
     protected override async Task OnInitAsync()
     {
@@ -95,7 +97,7 @@ public partial class ConfirmPage
 
             await AuthManager.CompleteSignIn(signInResponse, await AuthManager.GetRememberMe());
 
-            NavigationManager.NavigateTo(GetSafeReturnUrl(), replace: true);
+            NavigateToReturnUrl();
 
             isEmailConfirmed = true;
         });
@@ -125,7 +127,7 @@ public partial class ConfirmPage
 
             await AuthManager.CompleteSignIn(signInResponse, await AuthManager.GetRememberMe());
 
-            NavigationManager.NavigateTo(GetSafeReturnUrl(), replace: true);
+            NavigateToReturnUrl();
 
             isPhoneConfirmed = true;
         });

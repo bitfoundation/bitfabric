@@ -80,6 +80,16 @@ public partial class SupportedCulturesInMainActivityTests
         Assert.IsEmpty(missingLanguages,
             $"Bit.ResxTranslator.json's SupportedLanguages is missing: {string.Join(", ", missingLanguages)}. " +
             "Without them, the CD pipelines deploy those cultures with untranslated resources.");
+
+        // ---- The website's own list, which leaves British English out on purpose ----
+
+        if (Directory.EnumerateFiles(Path.Combine(repositoryRoot, "src"), "LandingCultures.cs", SearchOption.AllDirectories).SingleOrDefault() is { } landingCulturesFile)
+        {
+            var landingCultures = File.ReadAllText(landingCulturesFile);
+            var missingFromSite = cultureNames.Where(name => name is not "en-GB" && landingCultures.Contains($"(\"{name}\")", StringComparison.Ordinal) is false).ToArray();
+
+            Assert.IsEmpty(missingFromSite, $"LandingCultures.Supported is missing: {string.Join(", ", missingFromSite)}. Without them, the website isn't offered in those languages.");
+        }
     }
 
     [TestMethod, TestCategory("FastTest"), TestCategory("Localization")]

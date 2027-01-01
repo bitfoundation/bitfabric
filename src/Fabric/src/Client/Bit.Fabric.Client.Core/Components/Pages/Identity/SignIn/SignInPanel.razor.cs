@@ -124,8 +124,9 @@ public partial class SignInPanel
     {
         // We're treating OtpPanel and TfaPanel as modal dialogs. This means that no matter where the user tries to navigate,
         // we will block the navigation and close either the TfaPanel or OtpPanel if it's visible.
-        // The only exception to this is when the sign-in process is successful.
-        if (successfulSignIn)
+        // The exceptions are a successful sign-in and a change of language.
+        if (successfulSignIn
+            || NavigationManager.ToAbsoluteUri(args.TargetLocation).GetCulture() != new Uri(NavigationManager.Uri).GetCulture())
             return;
 
         args.PreventNavigation();
@@ -256,7 +257,8 @@ public partial class SignInPanel
                 }
                 else
                 {
-                    NavigationManager.NavigateTo(GetSafeReturnUrl(), replace: true);
+                    // In the language picked on this page, not the one the return url was made in.
+                    NavigationManager.NavigateTo(NavigationManager.ToAbsoluteUri(GetSafeReturnUrl()).GetUrlWithCulture(CultureInfo.CurrentUICulture.Name), replace: true);
                 }
             }
         }

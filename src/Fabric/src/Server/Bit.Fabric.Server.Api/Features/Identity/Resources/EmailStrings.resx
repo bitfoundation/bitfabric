@@ -328,4 +328,7 @@
   <data name="NewSignInShortText" xml:space="preserve">
     <value>New sign-in to your account from {0} ({1}). Not you? Review your sessions: {2}</value>
   </data>
+    <data name="UnknownDevice" xml:space="preserve">
+        <value>Unknown device</value>
+    </data>
 </root>

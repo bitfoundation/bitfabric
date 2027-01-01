@@ -80,13 +80,13 @@ public partial class Routes : ComponentBase, IDisposable
 
         var culture = CultureInfoManager.InvariantGlobalization ? null : navigationManager.ToAbsoluteUri(url).GetCulture();
 
-        navigationManager.NavigateTo(url, forceLoad, replace);
-
         if (string.IsNullOrWhiteSpace(culture) is false
             && string.Equals(culture, CultureInfo.CurrentUICulture.Name, StringComparison.InvariantCultureIgnoreCase) is false)
         {
-            await currentServiceProvider!.GetRequiredService<CultureService>().ChangeCulture(culture);
+            await currentServiceProvider!.GetRequiredService<CultureService>().ChangeCulture(culture, isPicked: false);
         }
+
+        navigationManager.NavigateTo(url, forceLoad, replace);
     }
 }
 

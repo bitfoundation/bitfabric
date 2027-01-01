@@ -328,4 +328,7 @@
   <data name="NewSignInShortText" xml:space="preserve">
     <value>تسجيل دخول جديد إلى حسابك من {0} ({1}). لست أنت؟ راجع جلساتك: {2}</value>
   </data>
+    <data name="UnknownDevice" xml:space="preserve">
+        <value>جهاز غير معروف</value>
+    </data>
 </root>

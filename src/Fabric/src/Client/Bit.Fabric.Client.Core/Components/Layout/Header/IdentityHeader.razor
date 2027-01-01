@@ -47,7 +47,7 @@
                 <ItemTemplate Context="item">
                     <BitStack Horizontal VerticalAlign="BitAlignment.Center">
                         <BitFlag Iso2="@CultureInfoManager.FindRegionIso2(item.Value)" />
-                        <BitText Typography="BitTypography.Body1" Weight="@(item.IsSelected ? BitFontWeight.Bold : null)">
+                        <BitText lang="@item.Value" Typography="BitTypography.Body1" Weight="@(item.IsSelected ? BitFontWeight.Bold : null)">
                             @item.Text
                         </BitText>
                     </BitStack>

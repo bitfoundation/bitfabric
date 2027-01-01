@@ -17,8 +17,7 @@ public partial class Routes
         // WebAssembly started in one culture with only its resources, so a link into the other language reloads the page
         if (culture.Name != CultureInfo.CurrentUICulture.Name)
         {
-            // Whoever picks a language isn't offered another one
-            await localStorage.SetItem(LanguageSuggestion.DismissedKey, "true");
+            await localStorage.SetItem(LanguageSuggestion.LanguageKey, culture.Name);
             navigationManager.NavigateTo(context.Path, forceLoad: true);
         }
     }

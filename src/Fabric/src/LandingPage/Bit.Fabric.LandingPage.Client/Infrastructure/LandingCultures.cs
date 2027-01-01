@@ -40,6 +40,14 @@ public static class LandingCultures
         return Supported.Select(s => s.Culture).FirstOrDefault(c => string.Equals(c.Name, name, StringComparison.OrdinalIgnoreCase));
     }
 
+    /// <summary>The language for what a browser asks for: that one, else the first in the same language, so <c>de-AT</c> and a bare <c>de</c> get German.</summary>
+    public static CultureInfo? FindClosest(string? name)
+    {
+        var language = name?.Split('-')[0];
+
+        return Find(name) ?? Supported.Select(s => s.Culture).FirstOrDefault(c => string.Equals(c.TwoLetterISOLanguageName, language, StringComparison.OrdinalIgnoreCase));
+    }
+
     /// <summary>Whether a path's first segment names one of the site's languages, as every page's address starts with one.</summary>
     public static bool IsPrefix(string? segment) => Find(segment) is not null;
 

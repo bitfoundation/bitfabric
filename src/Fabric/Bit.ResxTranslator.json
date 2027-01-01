@@ -5,7 +5,7 @@
 
     "SupportedLanguages": [ "nl", "fa", "sv", "hi", "zh", "es", "fr", "ar", "de", "da" ],
     "SupportedLanguages__Comment__1": "Add or remove languages as needed. Use ISO language codes (e.g., 'es' for Spanish, 'fr' for French).",
-    "SupportedLanguages__Comment__2": "Update MainActivity's DataPathPrefixes and CultureInfoManager's SupportedCultures as required.",
+    "SupportedLanguages__Comment__2": "\"Adding a language\" in specs/languages.md lists what else a new one needs.",
 
     "ResxPaths": [ "/src/Shared/**/*.resx", "/src/LandingPage/**/*.resx", "/src/Server/**/*.resx", "/src/Client/**/*.resx", "/src/Workbench/**/*.resx" ],
 

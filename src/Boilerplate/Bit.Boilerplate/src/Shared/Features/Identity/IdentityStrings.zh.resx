@@ -650,9 +650,6 @@
   <data name="TfaTokenSentMessage" xml:space="preserve">
     <value>2FA 令牌已生成并发送给您。</value>
   </data>
-  <data name="ElevatedAccessTokenShortText" xml:space="preserve">
-    <value>{0} 是您在 Boilerplate 中的代码。</value>
-  </data>
   <data name="WaitForEmailTokenRequestResendDelay" xml:space="preserve">
     <value>您已请求确认电子邮件。请在 {0} 后重试</value>
   </data>
@@ -707,19 +704,7 @@
   <data name="WaitForTwoFactorTokenRequestResendDelay" xml:space="preserve">
     <value>您已请求 2FA 令牌邮件。请在 {0} 后重试。</value>
   </data>
-  <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
-    <value>Boilerplate 中的您的验证码是 {0}。</value>
-  </data>
-  <data name="ConfirmPhoneTokenShortText" xml:space="preserve">
-    <value>Boilerplate 中的您的验证码是 {0}。</value>
-  </data>
-  <data name="TwoFactorTokenShortText" xml:space="preserve">
-    <value>Boilerplate 中的您的验证码是 {0}。</value>
-  </data>
   <data name="OtpShortText" xml:space="preserve">
-    <value>Boilerplate 中的您的验证码是 {0}。</value>
-  </data>
-  <data name="ResetPasswordTokenShortText" xml:space="preserve">
     <value>Boilerplate 中的您的验证码是 {0}。</value>
   </data>
   <data name="InvalidGoogleRecaptchaResponse" xml:space="preserve">

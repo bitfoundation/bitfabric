@@ -28,7 +28,7 @@ public static partial class Program
                 SupportedUICultures = cultures,
                 DefaultRequestCulture = new RequestCulture(LandingCultures.Default),
                 // The address first; without a culture in it, the query, the cookie and the browser's languages, which UseLandingCultureUrls sends it to
-                RequestCultureProviders = [new LandingUrlCultureProvider(), new QueryStringRequestCultureProvider(), new CookieRequestCultureProvider(), new AcceptLanguageHeaderRequestCultureProvider()],
+                RequestCultureProviders = [new LandingUrlCultureProvider(), new QueryStringRequestCultureProvider(), new CookieRequestCultureProvider(), new LandingAcceptLanguageCultureProvider()],
                 FallBackToParentUICultures = true,
                 ApplyCurrentCultureToResponseHeaders = true
             });

@@ -328,4 +328,7 @@
   <data name="NewSignInShortText" xml:space="preserve">
     <value>Nyt login på din konto fra {0} ({1}). Ikke dig? Se dine sessioner: {2}</value>
   </data>
+    <data name="UnknownDevice" xml:space="preserve">
+        <value>Ukendt enhed</value>
+    </data>
 </root>
