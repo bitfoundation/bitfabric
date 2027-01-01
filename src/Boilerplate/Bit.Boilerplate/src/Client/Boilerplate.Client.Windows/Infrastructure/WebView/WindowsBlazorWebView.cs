@@ -44,6 +44,10 @@ public sealed class WindowsBlazorWebView : Control
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public Color DefaultBackgroundColor { get; init; } = Color.White;
 
+    /// <summary>Whether a link to outside the app opens the program the user has for it, such as the browser or the mail app.</summary>
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public bool OpensOutsideLinks { get; init; } = true;
+
     /// <summary>The web view, once <see cref="WebViewInitialized"/> has been raised.</summary>
     public IComObject<ICoreWebView2>? CoreWebView2 => webView;
 
@@ -51,9 +55,6 @@ public sealed class WindowsBlazorWebView : Control
     public IComObject<ICoreWebView2Controller>? Controller => controller;
 
     public event EventHandler<ICoreWebView2PermissionRequestedEventArgs>? PermissionRequested;
-
-    /// <summary>Raised before a link that opens a new window goes to the browser, which a handler that sets Handled prevents.</summary>
-    public event EventHandler<ICoreWebView2NewWindowRequestedEventArgs>? NewWindowRequested;
 
     /// <summary>Raised once the web view exists, before it loads the app.</summary>
     public event EventHandler? WebViewInitialized;
@@ -136,7 +137,6 @@ public sealed class WindowsBlazorWebView : Control
                 if (settings is not null)
                 {
                     settings.AreDevToolsEnabled = true;
-                    settings.AreDefaultContextMenusEnabled = false;
                     settings.IsStatusBarEnabled = false;
                 }
             }
@@ -147,6 +147,8 @@ public sealed class WindowsBlazorWebView : Control
             webViewEvents.WebResourceRequested += OnWebResourceRequested;
             webViewEvents.NavigationStarting += OnNavigationStarting;
             webViewEvents.NewWindowRequested += OnNewWindowRequested;
+            webViewEvents.ContextMenuRequested += OnContextMenuRequested;
+            webViewEvents.ProcessFailed += OnProcessFailed;
             // On every load of the page, so the app is back after F5 too.
             webViewEvents.DOMContentLoaded += (_, _) => _ = coreWebView.ExecuteScriptAsync("Blazor.start()");
             webViewEvents.PermissionRequested += (sender, args) => PermissionRequested?.Invoke(this, args);
@@ -218,15 +220,36 @@ public sealed class WindowsBlazorWebView : Control
 
     private void OnNewWindowRequested(object? sender, ICoreWebView2NewWindowRequestedEventArgs args)
     {
-        NewWindowRequested?.Invoke(this, args);
-        if (args.Handled || Uri.TryCreate(args.Uri, UriKind.Absolute, out var uri) is false) return;
-
         args.Handled = true;
-        OpenInBrowser(uri);
+
+        if (Uri.TryCreate(args.Uri, UriKind.Absolute, out var uri))
+        {
+            OpenInBrowser(uri);
+        }
     }
 
-    private static void OpenInBrowser(Uri uri)
+    // Only where there is text to copy or a field to paste into, as in other desktop apps.
+    private void OnContextMenuRequested(object? sender, ICoreWebView2ContextMenuRequestedEventArgs args)
     {
+        using var target = args.ContextMenuTarget;
+        args.Handled = target is not ({ IsEditable: true } or { HasSelection: true });
+    }
+
+    private void OnProcessFailed(object? sender, ICoreWebView2ProcessFailedEventArgs args)
+    {
+        Services.GetRequiredService<ILogger<WindowsBlazorWebView>>().LogError("A process of WebView2 ended: {Kind}.", args.ProcessFailedKind);
+
+        // The page's own process, without which the window shows nothing.
+        if (args.ProcessFailedKind is COREWEBVIEW2_PROCESS_FAILED_KIND.COREWEBVIEW2_PROCESS_FAILED_KIND_RENDER_PROCESS_EXITED)
+        {
+            webView?.Reload();
+        }
+    }
+
+    private void OpenInBrowser(Uri uri)
+    {
+        if (OpensOutsideLinks is false) return;
+
         try
         {
             using var _ = Process.Start(new ProcessStartInfo { FileName = uri.AbsoluteUri, UseShellExecute = true });

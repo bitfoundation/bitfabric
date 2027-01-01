@@ -108,13 +108,12 @@ public partial class Program
         // theme's own background, so the app does not open on one color and turn another once the page arrives.
         var backgroundColor = WindowsDeviceCoordinator.GetBackgroundColor(isDarkTheme);
 
+        // The Test and Production apps run side by side.
+        var appTitle = AppEnvironment.IsProduction() ? "Boilerplate" : $"Boilerplate ({AppEnvironment.Current})";
+
         var form = new Form()
         {
-            Text = "Boilerplate",
-            Height = 768,
-            Width = 1024,
-            MinimumSize = new Size(375, 667),
-            WindowState = FormWindowState.Maximized,
+            Text = appTitle,
             BackColor = backgroundColor,
             FormCaptionBackColor = backgroundColor,
             Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath),
@@ -122,18 +121,24 @@ public partial class Program
             FormRevealMode = FormRevealMode.Deferred
             //#endif
         };
+        // For a screen at 100 %, and as much larger as this one's scaling asks.
+        form.MinimumSize = form.LogicalToDeviceUnits(new Size(375, 480));
+        form.Size = form.LogicalToDeviceUnits(new Size(1024, 640));
+        form.WindowState = FormWindowState.Maximized;
 
         //#if (framework == 'net11.0')
         var kioskOptions = Services.GetRequiredService<ClientWindowsSettings>().Kiosk;
         var isKiosk = kioskOptions?.Enabled is true;
-        // A kiosk is full screen and topmost from here on, before its window exists.
+        // A kiosk is full screen and topmost from here on, before its window exists. In full screen by F11, a link still
+        // opens the browser in front.
         kioskModeManagerReferenceToKeepAlive = new KioskModeManager
         {
             ContainerControl = form,
-            TopMostInFullScreen = true,
-            AlwaysOn = kioskOptions?.PreventSleep is true,
-            ToggleFullScreenKeys = isKiosk ? Keys.None : Keys.F11,
-            EscapeExitsFullScreen = isKiosk is false,
+            TopMostInFullScreen = isKiosk,
+            AlwaysOn = isKiosk && kioskOptions!.PreventSleep,
+            // It sees only the keys of the form's own thread, and the page's come through the web view: see KeyUp below.
+            ToggleFullScreenKeys = Keys.None,
+            EscapeExitsFullScreen = false,
             FullScreen = isKiosk
         };
 
@@ -150,7 +155,7 @@ public partial class Program
             var (title, _, __) = ((string? title, string?, bool))args!;
             await form.InvokeAsync(() =>
             {
-                form.Text = title ?? "Boilerplate";
+                form.Text = title is null ? appTitle : $"{title} - {appTitle}";
             });
         });
         //#if (framework == 'net11.0')
@@ -190,7 +195,11 @@ public partial class Program
             Services = Services,
             HostPage = @"wwwroot\index.html",
             BackColor = backgroundColor,
-            DefaultBackgroundColor = backgroundColor
+            DefaultBackgroundColor = backgroundColor,
+            //#if (framework == 'net11.0')
+            // Another program would open over the kiosk, a way out the lockdown doesn't own.
+            OpensOutsideLinks = isKiosk is false
+            //#endif
         };
 
         blazorWebView.AddRootComponent("head::after", typeof(HeadOutlet));
@@ -209,9 +218,6 @@ public partial class Program
 
         if (isKiosk)
         {
-            // A second window would be one the lockdown does not own, and its chrome is the way back to the desktop.
-            blazorWebView.NewWindowRequested += (_, args) => args.Handled = true;
-
             blazorWebView.WebViewInitialized += delegate
             {
                 using var webViewSettings = blazorWebView.CoreWebView2!.Settings!;
@@ -221,6 +227,14 @@ public partial class Program
                 webViewSettings.IsSwipeNavigationEnabled = false;
                 webViewSettings.IsStatusBarEnabled = false;
                 blazorWebView.Controller!.AllowExternalDrop = false;
+            };
+        }
+        else
+        {
+            blazorWebView.KeyUp += (_, args) =>
+            {
+                if (args.KeyData is Keys.F11) kioskModeManagerReferenceToKeepAlive.ToggleFullScreen();
+                else if (args.KeyData is Keys.Escape) kioskModeManagerReferenceToKeepAlive.FullScreen = false;
             };
         }
         //#endif
