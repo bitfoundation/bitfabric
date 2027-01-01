@@ -521,7 +521,7 @@
     <value>اثر انگشت</value>
   </data>
     <data name="AppHomeFingerprintText" xml:space="preserve">
-    <value>با یک لمس وارد شوید، بدون رمز.</value>
+    <value>به‌جای رمز، با یک لمس وارد شوید؛ با passkey.</value>
   </data>
     <data name="AppHomeThePhoneLooksAtYourFace" xml:space="preserve">
     <value>گوشی به صورت شما نگاه می‌کند...</value>
@@ -584,7 +584,7 @@
     <value>Single sign-on سازمانی</value>
   </data>
     <data name="AppHomeEnterpriseSingleSignOnText" xml:space="preserve">
-    <value>کارکنان با حساب شرکتشان، از طریق Keycloak وارد می‌شوند.</value>
+    <value>کارکنان با حساب شرکتشان، از طریق Microsoft Entra ID یا Keycloak وارد می‌شوند.</value>
   </data>
     <data name="AppHomeOnTheirCompanySOwnSignInPage" xml:space="preserve">
     <value>...در صفحه‌ی ورود خود شرکتشان، با یک حساب برای همه‌ی اپ‌های محل کار...</value>

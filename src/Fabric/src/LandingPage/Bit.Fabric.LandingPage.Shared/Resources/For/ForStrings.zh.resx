@@ -134,7 +134,7 @@
     <value>{0}，基于一个已经构建好的应用</value>
   </data>
   <data name="ForLeadStart" xml:space="preserve">
-    <value>{0} 打开的项目已经具备完整的身份认证解决方案、管理面板，以及 Web、Android、iOS、Windows 和 macOS 应用，均已构建并测试。</value>
+    <value>{0} 打开的项目已经具备完整的身份认证解决方案，以及 Web、Android、iOS、Windows 和 macOS 应用，均已构建并测试；管理面板或网店可任选其一。</value>
   </data>
   <data name="ForReadsTitle" xml:space="preserve">
     <value>{0} 在你的项目中会发现什么</value>
@@ -224,7 +224,7 @@
     <value>费用</value>
   </data>
   <data name="ForCostFabricText" xml:space="preserve">
-    <value>你的第一个项目免费，每月 €10 最多可用于 3 个项目，每月 €80 适用于所有项目，bit Fabric 不出售 AI 点数。</value>
+    <value>你的第一个项目免费，每月 €10 最多可用于 3 个项目，前提是你的年收入加融资低于 100 万欧元；每月 €80 适用于所有项目，bit Fabric 不出售 AI 点数。</value>
   </data>
   <data name="ForCostServerTitle" xml:space="preserve">
     <value>你的服务器</value>
@@ -263,19 +263,19 @@
     <value>bit Fabric 与你的 AI 代理：Copilot、Claude Code、Codex、Cursor 等</value>
   </data>
   <data name="ForHubDescription" xml:space="preserve">
-    <value>每个 bit Fabric 项目都附带 GitHub Copilot、Claude Code、Codex、Cursor、Antigravity、Gemini CLI、Junie 和 Devin Desktop 会自动读取的说明、skills 和工具。你也可以使用 DeepSeek、Qwen、Kimi 或你电脑上的模型。</value>
+    <value>每个 bit Fabric 项目都附带 GitHub Copilot、Claude Code、Codex、Cursor、Antigravity、Gemini CLI、Junie 和 Devin Desktop 会自动读取的说明和 skills。你也可以使用 DeepSeek、Qwen、Kimi 或你电脑上的模型。</value>
   </data>
   <data name="ForHubTitle" xml:space="preserve">
     <value>在你的第一条提示词之前，八个 AI 代理就已了解你的项目</value>
   </data>
   <data name="ForHubLead" xml:space="preserve">
-    <value>每个代理都能在你项目已有的文件中找到它的说明、让它像团队一样工作的 skills，以及它的工具。今天用你付费的代理打开项目，明天换另一个也可以。</value>
+    <value>每个代理都能在你项目已有的文件中找到它的说明和让它像团队一样工作的 skills，八个中有六个还能在那里找到自己的工具。今天用你付费的代理打开项目，明天换另一个也可以。</value>
   </data>
   <data name="ForMatrixTitle" xml:space="preserve">
     <value>每个代理会自动读取什么</value>
   </data>
   <data name="ForMatrixIntro" xml:space="preserve">
-    <value>无需安装或粘贴任何东西：每个项目都附带这些文件。</value>
+    <value>每个项目都附带这些文件。在 Antigravity 和 Devin Desktop 中，你需要自己添加工具。</value>
   </data>
   <data name="ForColumnAgent" xml:space="preserve">
     <value>代理</value>
@@ -593,10 +593,10 @@
     <value>在 bit Fabric 项目上使用 Devin Desktop（windsurf.com 现在跳转到这里）：它会自动读取 AGENTS.md 和项目的 skills，可用斜杠调用，以及如何开始和它的套餐。</value>
   </data>
   <data name="ForDevinLead" xml:space="preserve">
-    <value>windsurf.com 现在跳转到这里。它的代理会自动读取 AGENTS.md 和项目的 skills。</value>
+    <value>Windsurf 的新名称，一款可运行 AI 代理的代码编辑器。它的代理会自动读取 AGENTS.md 和项目的 skills。</value>
   </data>
   <data name="ForDevinCard" xml:space="preserve">
-    <value>windsurf.com 现在跳转到这里。</value>
+    <value>Windsurf 的新名称，一款可运行 AI 代理的代码编辑器。</value>
   </data>
   <data name="ForDevinDoesWell" xml:space="preserve">
     <value>Devin Desktop 与 Devin CLI 共用同一个代理，因此项目提供给其中一个的内容在另一个中同样有效。</value>
@@ -635,7 +635,7 @@
     <value>通过 Ollama 或 LM Studio 在你自己的电脑上运行模型，在 GitHub Copilot、Claude Code 或 Codex 中使用，基于一个已经构建好的 bit Fabric 项目。</value>
   </data>
   <data name="ForLocalLead" xml:space="preserve">
-    <value>你的提示词发送给你自己电脑上的模型，Copilot、Claude Code 和 Codex 用它在一个已经具备完整身份认证解决方案、管理面板和五个平台应用的项目上进行构建。</value>
+    <value>你的提示词发送给你自己电脑上的模型，Copilot、Claude Code 和 Codex 用它在一个已经具备完整身份认证解决方案、AI 助手和五个平台应用的项目上进行构建。</value>
   </data>
   <data name="ForLocalCard" xml:space="preserve">
     <value>通过 Ollama 或 LM Studio，在 Copilot、Claude Code 或 Codex 中使用。</value>
@@ -701,7 +701,7 @@
     <value>在 bit Fabric 项目上，用你自己的密钥在 GitHub Copilot 或 Claude Code 中使用 DeepSeek、Qwen、Kimi、GLM 或 MiniMax：密钥填在哪里、各自如何销售，以及谁能看到你的代码。</value>
   </data>
   <data name="ForChineseLead" xml:space="preserve">
-    <value>你的密钥、开发商的优惠和它的条款：把密钥填入 GitHub Copilot 或 Claude Code，在一个已经具备完整身份认证解决方案、管理面板和五个平台应用的项目上进行构建。</value>
+    <value>你的密钥、开发商的优惠和它的条款：把密钥填入 GitHub Copilot 或 Claude Code，在一个已经具备完整身份认证解决方案、AI 助手和五个平台应用的项目上进行构建。</value>
   </data>
   <data name="ForChineseCard" xml:space="preserve">
     <value>使用你自己的密钥，在 Copilot 或 Claude Code 中。</value>

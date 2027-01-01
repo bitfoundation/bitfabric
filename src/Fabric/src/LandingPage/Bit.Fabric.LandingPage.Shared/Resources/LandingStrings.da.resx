@@ -169,6 +169,9 @@
   <data name="ReleasesEveryVersion" xml:space="preserve">
     <value>Alle versioner</value>
   </data>
+  <data name="ReleasesNotesInEnglish" xml:space="preserve">
+    <value>Disse noter findes kun på engelsk.</value>
+  </data>
     <data name="NewProjectNext" xml:space="preserve">
     <value>Næste</value>
   </data>
@@ -293,7 +296,7 @@
     <value>Hvad dit projekt sandsynligvis vil koste</value>
     </data>
     <data name="AppHomeCostIntro" xml:space="preserve">
-    <value>Det her er dette websites egne månedlige regninger, en god start for dine. Slå det fra, du ikke vil bruge, eller det til, du vil.</value>
+    <value>Det her er dette websites egne månedlige regninger, en god start for dine, før din AI-plan og bit Fabrics egen plan. Slå det fra, du ikke vil bruge, eller det til, du vil.</value>
     </data>
     <data name="AppHomeCostOptimized" xml:space="preserve">
     <value>Omkostningsoptimeret</value>

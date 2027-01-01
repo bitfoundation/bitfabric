@@ -27,7 +27,7 @@ public static class Base44Comparison
             Row(l, CompareTopic.DoesWell, F(l[nameof(LandingStrings.CompareBase44DoesWell)], "B44-1", "B44-4", "B44-5")),
             Row(l, CompareTopic.DayOne, F(l[nameof(LandingStrings.CompareBase44DayOne)], "B44-4")),
             Row(l, CompareTopic.Where, F(l[nameof(LandingStrings.CompareBase44Where)], "B44-4", "B44-6")),
-            Row(l, CompareTopic.StopPaying, F(l[nameof(LandingStrings.CompareBase44StopPaying)], "B44-1")),
+            Row(l, CompareTopic.StopPaying, F(l[nameof(LandingStrings.CompareBase44StopPaying)], "B44-1", "B44-8")),
             Row(l, CompareTopic.Platforms, F(l[nameof(LandingStrings.CompareBase44Platforms)], "B44-5")),
             Row(l, CompareTopic.Cost, F(l[nameof(LandingStrings.CompareBase44Cost)], "B44-1", "B44-2")),
             Row(l, CompareTopic.Ai, F(l[nameof(LandingStrings.CompareBase44Ai)], "B44-7")),

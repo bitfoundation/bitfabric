@@ -149,7 +149,7 @@
     <value>bit Fabric 的费用</value>
   </data>
   <data name="CompareCostText" xml:space="preserve">
-    <value>你第一个项目的许可证免费；每月 €10 最多可用于 3 个项目，含监控和扫描；每月 €80 适用于所有项目。运行应用需要一台 Linux 服务器（每月约 {0}）和一个域名，再加上你已有的 AI 套餐（每月 $10 起）。我们不收取任何点数。</value>
+    <value>你第一个项目的许可证免费；每月 €10 最多可用于 3 个项目，含监控和扫描，前提是你的年收入加融资低于 100 万欧元；每月 €80 适用于所有项目。运行应用需要一台 Linux 服务器（每月约 {0}）和一个域名，再加上你已有的 AI 套餐（每月 $10 起）。我们不收取任何点数。</value>
   </data>
   <data name="CompareSourcesIntro" xml:space="preserve">
     <value>每个页面均阅读于 {0}。表格中的编号指向这里。</value>
@@ -197,7 +197,7 @@
     <value>一开始就在五个平台上功能齐全，每一部分都在你自己的账户中</value>
   </data>
   <data name="CompareOursDayOne" xml:space="preserve">
-    <value>完整的身份认证解决方案、一个应用服务多家公司、管理面板、AI 助手、多种语言和离线同步，均已构建并测试</value>
+    <value>完整的身份认证解决方案、一个应用服务多家公司、AI 助手和多种语言，均已构建并测试。管理面板或网店可任选其一，离线同步可按需开启</value>
   </data>
   <data name="CompareOursWhere" xml:space="preserve">
     <value>你的应用运行在你自己的服务器上。应用的数据库、用户的账户和你的密钥都归你所有，每一行代码都在你自己的代码仓库中</value>
@@ -215,7 +215,7 @@
     <value>由你选择：Copilot、Codex、Claude、Gemini、Antigravity 或 Cursor，或在你自己电脑上运行的模型。bit Fabric 绝不会看到你的提示词</value>
   </data>
   <data name="CompareOursGoingLive" xml:space="preserve">
-    <value>你的 AI 通过 GitHub 设置流水线，将应用部署到你租用的 Linux 服务器上。你的线上应用对你的 AI 是只读的</value>
+    <value>你的 AI 通过 GitHub 设置流水线，将应用部署到 Azure、AWS 或你选择的任何主机。你的线上应用对你的 AI 是只读的</value>
   </data>
   <data name="CompareOursSecurity" xml:space="preserve">
     <value>在你的第一条提示词之前就已构建并测试好：任何数据库密钥都不会到达浏览器，你的线上应用对你的 AI 是只读的</value>
@@ -239,13 +239,13 @@
     <value>一行命令安装全部</value>
   </data>
   <data name="CompareGapInstallText" xml:space="preserve">
-    <value>项目所需的一切都安装到你的用户文件夹中，无需管理员权限。</value>
+    <value>项目所需的工具会安装到你的用户账户下，大多无需管理员权限。Windows 可能会询问一次是否允许更改。</value>
   </data>
   <data name="CompareGapServerTitle" xml:space="preserve">
     <value>你自己的服务器，每月约 {0}</value>
   </data>
   <data name="CompareGapServerText" xml:space="preserve">
-    <value>你所选主机上的任意 Linux 服务器，让你的应用和用户数据留在你手里。你的 AI 会和你一起设置部署。</value>
+    <value>这是你自己的 Linux 服务器的价格。你也可以选择 Azure、AWS 或其他替你运行应用的云。你的应用和用户数据留在你手里，你的 AI 会和你一起设置部署。</value>
   </data>
   <data name="CompareGapStackTitle" xml:space="preserve">
     <value>一套为你选好并测试过的技术栈</value>
@@ -257,7 +257,7 @@
     <value>一行命令后即可开始构建</value>
   </data>
   <data name="CompareGapMoreInstallText" xml:space="preserve">
-    <value>除了你的代理之外，这行命令还会把项目所需的工具安装到你的用户文件夹中，无需管理员权限。</value>
+    <value>除了你的代理之外，这行命令还会为你的用户账户安装项目所需的工具，大多无需管理员权限。Windows 可能会询问一次是否允许更改。</value>
   </data>
   <data name="CompareQuestionWhichAi" xml:space="preserve">
     <value>我可以使用哪个 AI？</value>
@@ -269,13 +269,13 @@
     <value>bit Fabric 免费吗？</value>
   </data>
   <data name="CompareAnswerFree" xml:space="preserve">
-    <value>你第一个项目的许可证免费，每个新项目都从 {0} 天试用开始，无需账户，也无需银行卡。每月 {1} 最多可用于 {2} 个项目，含监控和扫描；每月 {3} 适用于所有项目。你的 AI 套餐、服务器和域名费用，付给你选择的公司。无论你付多少，你构建的应用都归你所有，并会继续运行。</value>
+    <value>你第一个项目的许可证免费，每个新项目都从 {0} 天试用开始，无需账户，也无需银行卡。每月 {1} 最多可用于 {2} 个项目，含监控和扫描，前提是你的年收入加融资低于 100 万欧元；每月 {3} 适用于所有项目。你的 AI 套餐、服务器和域名费用，付给你选择的公司。无论你付多少，你构建的应用都归你所有，并会继续运行。</value>
   </data>
   <data name="CompareQuestionHosting" xml:space="preserve">
     <value>bit Fabric 会托管我的应用吗？</value>
   </data>
   <data name="CompareAnswerHosting" xml:space="preserve">
-    <value>不会，这是刻意的设计。你的应用运行在你选择的 Linux 服务器上（租用的或你自己的），因此我们这里没有任何部分。你的 AI 会通过 GitHub 设置它的部署。</value>
+    <value>不会，这是刻意的设计。你的应用运行在 Azure、AWS 或你选择的任何主机上：替你运行它的云，或你自己的 Linux 服务器。我们这里没有任何部分。你的 AI 会通过 GitHub 设置它的部署。</value>
   </data>
   <data name="CompareQuestionReplaceAgent" xml:space="preserve">
     <value>bit Fabric 会取代我的 AI 代理吗？</value>
@@ -434,7 +434,7 @@
     <value>Base44 运行你的应用、数据和用户账户，这是一项处于测试阶段、用集成点数支付的服务。在其文档中没有找到在你自己的服务器上运行它们的方法</value>
   </data>
   <data name="CompareBase44StopPaying" xml:space="preserve">
-    <value>达到每月点数上限后，只能升级到更高的套餐；文档中没有提到充值</value>
+    <value>你的应用仍然在线，但自定义域名会停用，你无法编辑它的代码，新应用的数据库最多只能存 200 MB。达到每月点数上限后，只能升级到更高的套餐；文档中没有提到充值</value>
   </data>
   <data name="CompareBase44Platforms" xml:space="preserve">
     <value>Web，以及一个显示你已发布应用的移动应用，Builder 提供面向应用商店的文件。在其文档中没有找到面向用户的桌面应用</value>

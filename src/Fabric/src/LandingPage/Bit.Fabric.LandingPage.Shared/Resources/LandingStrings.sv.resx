@@ -169,6 +169,9 @@
   <data name="ReleasesEveryVersion" xml:space="preserve">
     <value>Alla versioner</value>
   </data>
+  <data name="ReleasesNotesInEnglish" xml:space="preserve">
+    <value>De här anteckningarna finns bara på engelska.</value>
+  </data>
     <data name="NewProjectNext" xml:space="preserve">
     <value>Nästa</value>
   </data>
@@ -293,7 +296,7 @@
     <value>Vad det kostar att driva bitfabric.co</value>
     </data>
     <data name="AppHomeCostIntro" xml:space="preserve">
-    <value>Det här är webbplatsens egna månadskostnader. Stäng av det du inte skulle använda, eller slå på det du skulle använda.</value>
+    <value>Det här är webbplatsens egna månadskostnader, en bra början för dina, utan ditt AI-abonnemang och bit Fabrics egen plan. Stäng av det du inte skulle använda, eller slå på det du skulle använda.</value>
     </data>
     <data name="AppHomeCostOptimized" xml:space="preserve">
     <value>Kostnadsoptimerad</value>

@@ -169,6 +169,9 @@
   <data name="ReleasesEveryVersion" xml:space="preserve">
     <value>Toutes les versions</value>
   </data>
+  <data name="ReleasesNotesInEnglish" xml:space="preserve">
+    <value>Ces notes sont uniquement en anglais.</value>
+  </data>
     <data name="NewProjectNext" xml:space="preserve">
     <value>Suivant</value>
   </data>
@@ -293,7 +296,7 @@
     <value>Ce que coûte le fonctionnement de bitfabric.co</value>
     </data>
     <data name="AppHomeCostIntro" xml:space="preserve">
-    <value>Voici les factures mensuelles de ce site. Désactivez ce que vous n'utiliseriez pas, activez ce que vous utiliseriez.</value>
+    <value>Voici les factures mensuelles de ce site, un bon point de départ pour les vôtres, hors votre abonnement IA et le forfait de bit Fabric. Désactivez ce que vous n'utiliseriez pas, activez ce que vous utiliseriez.</value>
     </data>
     <data name="AppHomeCostOptimized" xml:space="preserve">
     <value>Coûts optimisés</value>
@@ -305,7 +308,7 @@
     <value>Partez d’un projet vide, et votre IA dépense des jetons pour ce dont toute application a besoin, en laissant des failles de sécurité au passage. Partez d’un générateur hébergé, et tout est là, mais vos prompts, vos utilisateurs et leurs données restent chez eux, et votre application tourne sur leurs serveurs. Avec bit Fabric, vous partez d’une application complète, et votre IA construit sur votre propre ordinateur.</value>
   </data>
   <data name="AppHomeCompareHostedBuilder" xml:space="preserve">
-    <value>Un builder d'IA hébergé</value>
+    <value>Un générateur IA hébergé</value>
   </data>
   <data name="AppHomeCompareEmptyProject" xml:space="preserve">
     <value>Votre IA sur un projet vide</value>

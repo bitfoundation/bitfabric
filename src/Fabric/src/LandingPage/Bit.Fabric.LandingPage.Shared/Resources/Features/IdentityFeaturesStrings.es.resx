@@ -521,7 +521,7 @@
     <value>Huella digital</value>
   </data>
     <data name="AppHomeFingerprintText" xml:space="preserve">
-    <value>Inicia sesión con un toque, sin contraseña.</value>
+    <value>Inicia sesión con un toque en lugar de una contraseña, con una llave de acceso (passkey).</value>
   </data>
     <data name="AppHomeThePhoneLooksAtYourFace" xml:space="preserve">
     <value>El teléfono mira tu cara...</value>
@@ -584,7 +584,7 @@
     <value>Inicio de sesión único para empresas</value>
   </data>
     <data name="AppHomeEnterpriseSingleSignOnText" xml:space="preserve">
-    <value>El personal inicia sesión con su cuenta de empresa, a través de Keycloak.</value>
+    <value>El personal inicia sesión con su cuenta de empresa, a través de Microsoft Entra ID o Keycloak.</value>
   </data>
     <data name="AppHomeOnTheirCompanySOwnSignInPage" xml:space="preserve">
     <value>...en la página de inicio de sesión de su propia empresa, con una sola cuenta para todas las apps del trabajo...</value>

@@ -125,7 +125,7 @@
     <value>هزینهٔ کل پروژه‌تان را بسنجید، نه هزینهٔ یک token را: هر task چند token می‌برد، با عددهای خودِ Anthropic، و کل پروژه چند token، جایی که bit Fabric بخش بزرگی از آن را از قبل ساخته و دورهای دوباره‌کاری را کم می‌کند.</value>
   </data>
   <data name="CostLead" xml:space="preserve">
-    <value>قیمت یک token اولین عددی است که می‌بینید. آنچه واقعاً می‌پردازید به این بستگی دارد که هر task چند token می‌برد و کل پروژهٔ شما چند task دارد. bit Fabric همین‌جا فرق را می‌سازد.</value>
+    <value>token یک تکهٔ کوچک از متن است، واحدی که هزینهٔ AI با آن حساب می‌شود. قیمت یک token اولین عددی است که می‌بینید. آنچه واقعاً می‌پردازید به این بستگی دارد که هر task چند token می‌برد و کل پروژهٔ شما چند task دارد. bit Fabric همین‌جا فرق را می‌سازد.</value>
   </data>
   <data name="CostBuiltTitle" xml:space="preserve">
     <value>از قبل ساخته شده، پس AI شما tokenی صرفشان نمی‌کند</value>
@@ -275,13 +275,13 @@
     <value>همین‌ها AI شما را روی plan، قواعد پروژه و تست‌هایش نگه می‌دارند تا هر بخش همان بار اول درست ساخته شود. این خیلی بیشتر از هزینه‌شان صرفه‌جویی می‌کند.</value>
   </data>
   <data name="CostReadDate" xml:space="preserve">
-    <value>27 نوامبر 2026</value>
+    <value>6 آذر 1405</value>
   </data>
   <data name="CostPublishedOn" xml:space="preserve">
     <value>منتشرشده در {0}.</value>
   </data>
   <data name="CostOpus45Date" xml:space="preserve">
-    <value>24 نوامبر 2025</value>
+    <value>3 آذر 1404</value>
   </data>
   <data name="CostProjectTitle" xml:space="preserve">
     <value>token به ازای کل پروژه، از آن هم مهم‌تر</value>

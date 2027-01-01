@@ -356,7 +356,7 @@
     <value>इसके काम करते समय थोड़ा देखें</value>
   </data>
     <data name="NewProjectLookAroundText" xml:space="preserve">
-    <value>लगभग {0} मिनट में आपका ऐप आपके ब्राउज़र में खुलेगा। फिर VS Code आपके AI और पहला प्रॉम्प्ट तैयार करके खुलेगा: उसे पढ़ें और Enter दबाएँ।</value>
+    <value>लगभग {0} मिनट में आपका प्रोजेक्ट तैयार होगा। VS Code आपके AI और तैयार पहले प्रॉम्प्ट के साथ खुलेगा: उसे पढ़ें और Enter दबाएँ।</value>
   </data>
     <data name="NewProjectNeedsTitle" xml:space="preserve">
     <value>आपको क्या चाहिए</value>

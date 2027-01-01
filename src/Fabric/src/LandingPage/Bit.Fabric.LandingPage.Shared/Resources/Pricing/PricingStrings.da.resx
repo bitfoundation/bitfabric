@@ -194,7 +194,7 @@
     <value>Dit første projekt gratis, 10 € om måneden for op til 3 projekter med overvågning og scanninger, 80 € om måneden for alle projekter. Hvert nyt projekt starter med en prøveperiode, og bit Fabric sælger ingen AI-credits. Hvad du betaler andre, skrevet ud.</value>
   </data>
   <data name="PricingTitle" xml:space="preserve">
-    <value>Dit første projekt er gratis. Hold øje med det fra 10 € om måneden.</value>
+    <value>Dit første projekt er gratis. Få det overvåget fra 10 € om måneden.</value>
   </data>
   <data name="PricingLead" xml:space="preserve">
     <value>Licensen til dit første projekt er gratis, med en måneds overvågning, som du kan prøve, når du er klar. 10 € om måneden dækker op til 3 projekter med overvågning og scanninger, og 80 € om måneden alle projekter. Din AI, din server og dit domæne betaler du til de firmaer, du vælger.</value>
@@ -299,7 +299,7 @@
     <value>Ét projekt, til dig eller dit firma</value>
   </data>
   <data name="PricingPlanCoreTrial" xml:space="preserve">
-    <value>En måneds overvågning og scanninger at prøve, fra den dag, du vælger</value>
+    <value>En måneds overvågning og scanninger at prøve, fra den dag, du vælger: kun den kræver et kort, som trækkes {0}</value>
   </data>
   <data name="PricingPlanProName" xml:space="preserve">
     <value>Pro</value>
@@ -341,7 +341,7 @@
     <value>Alt i Pro</value>
   </data>
   <data name="PricingPlansMore" xml:space="preserve">
-    <value>Har du brug for mere? Telemetri ud over din plan koster {0} pr. GB om måneden, og {2} ekstra SMS-alarmer koster {1}. Prisen pr. GB er ikke hele historien: telemetrien her er smart og gemmer kun det, der betyder noget, så længe du vælger, mens mange værktøjer gemmer alt, skrald inklusive, eller en tilfældig andel af det.</value>
+    <value>Telemetri er det, din app registrerer, mens den kører: dens fejl, dens forespørgsler og hvor lang tid de tager. Har du brug for mere? Telemetri ud over din plan koster {0} pr. GB om måneden, og {2} ekstra SMS-alarmer koster {1}. Prisen pr. GB er ikke hele historien: telemetrien her er smart og gemmer kun det, der betyder noget, så længe du vælger, mens mange værktøjer gemmer alt, skrald inklusive, eller en tilfældig andel af det. Du kan også beholde telemetrien på den server, din app kører på, uden ekstra omkostninger, hvor kun de nyeste poster gemmes.</value>
   </data>
   <data name="PricingTelemetrySmartQuestion" xml:space="preserve">
     <value>Hvorfor er vores telemetri smart?</value>
@@ -485,7 +485,7 @@
     <value>Hvad hvis jeg har brug for flere SMS'er eller mere telemetri?</value>
   </data>
   <data name="PricingAnswerMore" xml:space="preserve">
-    <value>Telemetri ud over din plan koster {0} pr. GB om måneden, og {2} ekstra SMS-alarmer koster {1}, som bruges, indtil de slipper op. Telemetrien gemmer kun det, der betyder noget, så få projekter har brug for mere.</value>
+    <value>Telemetri ud over din plan koster {0} pr. GB om måneden, og {2} ekstra SMS-alarmer koster {1}, som bruges, indtil de slipper op. Telemetrien gemmer kun det, der betyder noget, så få projekter har brug for mere. Du kan også beholde den på den server, din app kører på, uden ekstra omkostninger.</value>
   </data>
   <data name="PricingQuestionOpenSource" xml:space="preserve">
     <value>Er det gratis for open source-projekter og velgørende organisationer?</value>

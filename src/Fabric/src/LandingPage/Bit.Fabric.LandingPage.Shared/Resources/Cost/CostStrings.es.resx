@@ -125,7 +125,7 @@
     <value>Juzga el coste de tu proyecto, no lo que cuesta un solo token: cuántos tokens lleva una tarea, según las propias cifras de Anthropic, y cuántos lleva un proyecto entero, donde bit Fabric ya ha construido gran parte y reduce las rondas de trabajo rehecho.</value>
   </data>
   <data name="CostLead" xml:space="preserve">
-    <value>El precio de un token es la primera cifra que ves. Lo que pagas de verdad depende de cuántos tokens lleva cada tarea, y de cuántas tareas lleva todo tu proyecto. Ahí es donde bit Fabric marca la diferencia.</value>
+    <value>Un token es un pequeño fragmento de texto, la unidad con la que se cobra la IA. El precio de un token es la primera cifra que ves. Lo que pagas de verdad depende de cuántos tokens lleva cada tarea, y de cuántas tareas lleva todo tu proyecto. Ahí es donde bit Fabric marca la diferencia.</value>
   </data>
   <data name="CostBuiltTitle" xml:space="preserve">
     <value>Ya construido, así que tu IA no gasta nada en ello</value>

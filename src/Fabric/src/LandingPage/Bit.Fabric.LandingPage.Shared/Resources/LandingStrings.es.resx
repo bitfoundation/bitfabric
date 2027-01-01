@@ -169,6 +169,9 @@
   <data name="ReleasesEveryVersion" xml:space="preserve">
     <value>Todas las versiones</value>
   </data>
+  <data name="ReleasesNotesInEnglish" xml:space="preserve">
+    <value>Estas notas están solo en inglés.</value>
+  </data>
     <data name="NewProjectNext" xml:space="preserve">
     <value>Siguiente</value>
   </data>
@@ -293,7 +296,7 @@
     <value>Lo que cuesta mantener bitfabric.co</value>
     </data>
     <data name="AppHomeCostIntro" xml:space="preserve">
-    <value>Estas son las facturas mensuales de este mismo sitio. Desactiva lo que no usarías o activa lo que sí.</value>
+    <value>Estas son las facturas mensuales de este mismo sitio, un buen punto de partida para las tuyas, sin contar tu plan de IA ni el plan de bit Fabric. Desactiva lo que no usarías o activa lo que sí.</value>
     </data>
     <data name="AppHomeCostOptimized" xml:space="preserve">
     <value>Costes optimizados</value>
@@ -305,7 +308,7 @@
     <value>Empieza desde un proyecto vacío y tu IA gasta tokens en lo que toda aplicación necesita, con agujeros de seguridad por el camino. Empieza en un creador de aplicaciones alojado y todo está ahí, pero tus prompts, tus usuarios y sus datos se quedan con ellos, y tu aplicación se ejecuta en sus servidores. Con bit Fabric empiezas con todas las funciones, y tu IA construye en tu propio ordenador.</value>
   </data>
   <data name="AppHomeCompareHostedBuilder" xml:space="preserve">
-    <value>Un builder de IA alojado</value>
+    <value>Un creador de IA alojado</value>
   </data>
   <data name="AppHomeCompareEmptyProject" xml:space="preserve">
     <value>Tu IA con un proyecto vacío</value>

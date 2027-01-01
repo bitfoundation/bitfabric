@@ -125,7 +125,7 @@
     <value>Judge the cost of your project, not what a single token costs: how many tokens a task takes, in Anthropic's own figures, and how many a whole project takes, where bit Fabric has already built much of it and cuts the rounds of rework.</value>
   </data>
   <data name="CostLead" xml:space="preserve">
-    <value>A token's price is the first number you see. What you really pay depends on how many tokens each task takes, and how many tasks your whole project takes. That is where bit Fabric makes the difference.</value>
+    <value>A token is a small piece of text, the unit AI is billed by. A token's price is the first number you see. What you really pay depends on how many tokens each task takes, and how many tasks your whole project takes. That is where bit Fabric makes the difference.</value>
   </data>
   <data name="CostBuiltTitle" xml:space="preserve">
     <value>Already built, so your AI spends nothing on them</value>

@@ -125,7 +125,7 @@
     <value>Beurteilen Sie die Kosten Ihres Projekts, nicht den Preis eines einzelnen Tokens: wie viele Tokens eine Aufgabe braucht, in Anthropics eigenen Zahlen, und wie viele ein ganzes Projekt braucht, bei dem bit Fabric vieles bereits gebaut hat und die Runden der Nacharbeit reduziert.</value>
   </data>
   <data name="CostLead" xml:space="preserve">
-    <value>Der Preis eines Tokens ist die erste Zahl, die Sie sehen. Was Sie wirklich zahlen, hängt davon ab, wie viele Tokens jede Aufgabe braucht und wie viele Aufgaben Ihr ganzes Projekt braucht. Genau dort macht bit Fabric den Unterschied.</value>
+    <value>Ein Token ist ein kleines Stück Text, die Einheit, nach der KI abgerechnet wird. Der Preis eines Tokens ist die erste Zahl, die Sie sehen. Was Sie wirklich zahlen, hängt davon ab, wie viele Tokens jede Aufgabe braucht und wie viele Aufgaben Ihr ganzes Projekt braucht. Genau dort macht bit Fabric den Unterschied.</value>
   </data>
   <data name="CostBuiltTitle" xml:space="preserve">
     <value>Bereits gebaut, also gibt Ihre KI nichts dafür aus</value>

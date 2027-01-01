@@ -521,7 +521,7 @@
     <value>指纹</value>
   </data>
     <data name="AppHomeFingerprintText" xml:space="preserve">
-    <value>轻轻一触即可登录，无需密码。</value>
+    <value>使用通行密钥（passkey），轻轻一触即可登录，无需密码。</value>
   </data>
     <data name="AppHomeThePhoneLooksAtYourFace" xml:space="preserve">
     <value>手机识别你的面容...</value>
@@ -584,7 +584,7 @@
     <value>企业单点登录</value>
   </data>
     <data name="AppHomeEnterpriseSingleSignOnText" xml:space="preserve">
-    <value>员工通过 Keycloak 使用公司账号登录。</value>
+    <value>员工通过 Microsoft Entra ID 或 Keycloak 使用公司账号登录。</value>
   </data>
     <data name="AppHomeOnTheirCompanySOwnSignInPage" xml:space="preserve">
     <value>……在自己公司的登录页面上，用一个账号登录所有工作应用……</value>

@@ -169,6 +169,9 @@
   <data name="ReleasesEveryVersion" xml:space="preserve">
     <value>Alle Versionen</value>
   </data>
+  <data name="ReleasesNotesInEnglish" xml:space="preserve">
+    <value>Diese Hinweise gibt es nur auf Englisch.</value>
+  </data>
     <data name="NewProjectNext" xml:space="preserve">
     <value>Weiter</value>
   </data>
@@ -293,7 +296,7 @@
     <value>Was der Betrieb von bitfabric.co kostet</value>
     </data>
     <data name="AppHomeCostIntro" xml:space="preserve">
-    <value>Das sind die monatlichen Rechnungen dieser Website. Schalten Sie aus, was Sie nicht nutzen würden, oder ein, was Sie nutzen würden.</value>
+    <value>Das sind die monatlichen Rechnungen dieser Website, ein guter Anfang für Ihre, noch ohne Ihr KI-Abo und den Tarif von bit Fabric. Schalten Sie aus, was Sie nicht nutzen würden, oder ein, was Sie nutzen würden.</value>
     </data>
     <data name="AppHomeCostOptimized" xml:space="preserve">
     <value>Kostenoptimiert</value>
@@ -395,7 +398,7 @@
     <value>Was es kostet, ausführlich aufgeschlüsselt</value>
   </data>
   <data name="TrustPageTitle" xml:space="preserve">
-    <value>Wer bit Fabric macht und was es nie erreicht</value>
+    <value>Wer bit Fabric macht und was nie dort ankommt</value>
   </data>
   <data name="TrustLegalLink" xml:space="preserve">
     <value>Datenschutzerklärung und Nutzungsbedingungen lesen</value>

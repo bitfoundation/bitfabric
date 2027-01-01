@@ -224,6 +224,9 @@
             <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(LandingStrings.CliCheckIntro)]</BitText>
         </header>
         <AppHomeTiles Tiles="AppCliGuide.Check(Localizer, source, verify, telemetry)" HeadingElement="@cardHeading" MinWidth="14rem" />
+        <div class="ah-band-links">
+            <BitButton Variant="BitVariant.Outline" Href="@LandingCultures.GetCurrentCultureUrl(LandingRoutes.Terms)" IconName="@BitIconName.EntityExtraction">@Localizer[nameof(LandingStrings.TrustLegalLink)]</BitButton>
+        </div>
     </section>
 
     @* Questions, closed: the answers stay in the page for search engines and find-in-page *@

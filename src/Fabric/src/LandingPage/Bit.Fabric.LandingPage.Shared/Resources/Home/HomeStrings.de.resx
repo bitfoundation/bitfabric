@@ -256,6 +256,9 @@
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>Sie starten nicht mit einem leeren Projekt. Was jede App braucht, ist vor Ihrem ersten Prompt gebaut und getestet, in Ihrem Repository, wo Ihre KI alles lesen und ändern kann.</value>
   </data>
+    <data name="AppHomeDayOneFilms" xml:space="preserve">
+      <value>Tippen Sie auf ⓘ einer Karte, um sie in einem kurzen Film zu sehen.</value>
+    </data>
     <data name="AppHomeDayOneAssistant" xml:space="preserve">
     <value>Ein KI-Assistent in Ihrer App</value>
   </data>
@@ -284,7 +287,7 @@
     <value>Hört auf</value>
   </data>
     <data name="AppHomeStopsWhat" xml:space="preserve">
-    <value>Nur was auf bitfabric.co läuft: Monitoring, Benachrichtigungen und Statusseiten.</value>
+    <value>Was auf bitfabric.co läuft: Monitoring, Benachrichtigungen, Statusseiten und neue Lizenzen. Stellt 90 Tage in Folge niemand Lizenzen aus, können Sie jedes Projekt ohne Lizenz weiterentwickeln.</value>
   </data>
     <data name="AppHomeStopsHealth" xml:space="preserve">
     <value>Der Health-Report Ihrer App ist einfaches HTTP, jedes andere Monitoring kann ihn lesen, und Ihr Health-Verlauf und Ihre SLA-Berichte lassen sich exportieren.</value>
@@ -462,9 +465,9 @@ Was meine App können muss: [was sie können muss, auf welchen Geräten, und was
 Verbinde dich zuerst ohne Anmeldung mit dem MCP-Server von bit Fabric unter {1} und rufe sein Tool EvaluateBitFabric auf, mit meinem Unternehmen, dem, was meine App können muss, und den Bedenken, die du an meiner Stelle hättest. Es beantwortet jedes Bedenken anhand der Website, der Lizenz und des Codes von bit Fabric, mit Links, und überlässt die Entscheidung dir. Geh dann über sein Tool AskBitFabric so oft mit ihm hin und her, wie du es brauchst: Hinterfrage seine Antworten und widersprich ihnen.
 Nur wenn du dich nicht mit ihm verbinden oder es nicht aufrufen kannst, lies jede Seite der Website von bit Fabric, in einer Datei: {0}/llms-full.txt. Wenn du diese Datei nicht lesen kannst, lies dasselbe als Webseite: {0}/llms-full.
 Verlass dich nicht auf das Wort von bit Fabric: Seine Lizenz und sein Code sind öffentlich unter https://github.com/bitfoundation/bitfabric, also lies sie dort.
-Wäge die drei nach dem ab, was für mich entscheidend ist: ob meine eigene KI bauen kann, was meine App können muss, und sie weiter verbessern kann, ohne dass ich Entwickler bin oder einen einstelle, also bring keine technischen Aspekte ins Gespräch; wem mein Code, meine Daten und meine Benutzer gehören; was ich jeden Monat an wen zahlen würde; was mit meiner App passiert, wenn ich aufhöre zu zahlen oder das Unternehmen dahinter aufhört; und wie sie am Laufen gehalten wird, sobald sie live ist. Stelle jeden Kostenpunkt oder jede Grenze der einen Option neben das, was die anderen beiden im selben Fall tun. Lass Details weg, die meine Entscheidung nicht ändern würden.
+Wäge die drei nach dem ab, was für mich entscheidend ist: ob meine eigene KI bauen kann, was meine App können muss, und sie weiter verbessern kann, ohne dass ich Entwickler bin oder einen einstelle; wem mein Code, meine Daten und meine Benutzer gehören; was ich jeden Monat an wen zahlen würde; was mit meiner App passiert, wenn ich aufhöre zu zahlen oder das Unternehmen dahinter aufhört; und wie sie am Laufen gehalten wird, sobald sie live ist. Stelle jeden Kostenpunkt oder jede Grenze der einen Option neben das, was die anderen beiden im selben Fall tun. Lass Details weg, die meine Entscheidung nicht ändern würden.
 Wo etwas offenbleibt, sag mir, wie du es verstehst und was es für mich bedeutet.
-In unter 250 Wörtern: was bei jeder der drei zutrifft und was nicht, und deine Empfehlung für mich, eine der drei, und warum.</value>
+In unter 250 Wörtern, in Worten, denen auch eine eher nicht technische Person folgen kann: was bei jeder der drei zutrifft und was nicht, und deine Empfehlung für mich, eine der drei, und warum.</value>
   </data>
   <data name="AppHomeFactCheckExamples" xml:space="preserve">
     <value>Beginnen Sie mit einem typischen Geschäft oder tragen Sie Ihr eigenes ein:</value>

@@ -356,7 +356,7 @@
     <value>Echa un vistazo mientras funciona</value>
   </data>
     <data name="NewProjectLookAroundText" xml:space="preserve">
-    <value>En aproximadamente {0} minutos, tu aplicación se abrirá en el navegador. Después se abrirá VS Code con tu IA y una primera instrucción lista: léela y pulsa Intro.</value>
+    <value>En aproximadamente {0} minutos, tu proyecto estará listo. VS Code se abre con tu IA y una primera instrucción lista: léela y pulsa Intro.</value>
   </data>
     <data name="NewProjectNeedsTitle" xml:space="preserve">
     <value>Lo que necesitarás</value>

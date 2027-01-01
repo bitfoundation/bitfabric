@@ -134,7 +134,7 @@
     <value>{0}, mit einer App, die bereits gebaut ist</value>
   </data>
   <data name="ForLeadStart" xml:space="preserve">
-    <value>{0} öffnet ein Projekt, das bereits eine vollständige Identitätslösung, einen Adminbereich und Apps für Web, Android, iOS, Windows und macOS hat, gebaut und getestet.</value>
+    <value>{0} öffnet ein Projekt, das bereits eine vollständige Identitätslösung und Apps für Web, Android, iOS, Windows und macOS hat, gebaut und getestet, dazu einen Adminbereich oder einen Onlineshop, wenn Sie einen davon wählen.</value>
   </data>
   <data name="ForReadsTitle" xml:space="preserve">
     <value>Was {0} in Ihrem Projekt vorfindet</value>
@@ -224,7 +224,7 @@
     <value>Was es kostet</value>
   </data>
   <data name="ForCostFabricText" xml:space="preserve">
-    <value>Ihr erstes Projekt ist kostenlos, 10 € pro Monat decken bis zu 3 Projekte ab und 80 € alle Projekte, und bit Fabric verkauft keine KI-Credits.</value>
+    <value>Ihr erstes Projekt ist kostenlos, 10 € pro Monat decken bis zu 3 Projekte ab, solange Ihr Jahresumsatz plus Finanzierung unter 1 Million € liegt, und 80 € alle Projekte, und bit Fabric verkauft keine KI-Credits.</value>
   </data>
   <data name="ForCostServerTitle" xml:space="preserve">
     <value>Ihr Server</value>
@@ -263,19 +263,19 @@
     <value>bit Fabric mit Ihrem KI-Agenten: Copilot, Claude Code, Codex, Cursor und mehr</value>
   </data>
   <data name="ForHubDescription" xml:space="preserve">
-    <value>Jedes bit Fabric-Projekt bringt die Anweisungen, Skills und Tools mit, die GitHub Copilot, Claude Code, Codex, Cursor, Antigravity, Gemini CLI, Junie und Devin Desktop von selbst lesen. Oder bringen Sie DeepSeek, Qwen, Kimi oder ein Modell auf Ihrem Computer mit.</value>
+    <value>Jedes bit Fabric-Projekt bringt die Anweisungen und Skills mit, die GitHub Copilot, Claude Code, Codex, Cursor, Antigravity, Gemini CLI, Junie und Devin Desktop von selbst lesen. Oder bringen Sie DeepSeek, Qwen, Kimi oder ein Modell auf Ihrem Computer mit.</value>
   </data>
   <data name="ForHubTitle" xml:space="preserve">
     <value>Acht KI-Agenten kennen Ihr Projekt vor Ihrem ersten Prompt</value>
   </data>
   <data name="ForHubLead" xml:space="preserve">
-    <value>Jeder findet seine Anweisungen, die Skills, mit denen er wie ein Team arbeitet, und seine Tools in Dateien, die Ihr Projekt bereits hat. Öffnen Sie das Projekt heute in dem Agenten, für den Sie zahlen, und morgen in einem anderen.</value>
+    <value>Jeder findet seine Anweisungen und die Skills, mit denen er wie ein Team arbeitet, in Dateien, die Ihr Projekt bereits hat, und sechs der acht finden dort auch ihre Tools. Öffnen Sie das Projekt heute in dem Agenten, für den Sie zahlen, und morgen in einem anderen.</value>
   </data>
   <data name="ForMatrixTitle" xml:space="preserve">
     <value>Was jeder von selbst liest</value>
   </data>
   <data name="ForMatrixIntro" xml:space="preserve">
-    <value>Nichts zu installieren oder einzufügen: Diese Dateien kommen mit jedem Projekt.</value>
+    <value>Diese Dateien kommen mit jedem Projekt. In Antigravity und Devin Desktop fügen Sie die Tools selbst hinzu.</value>
   </data>
   <data name="ForColumnAgent" xml:space="preserve">
     <value>Agent</value>
@@ -593,10 +593,10 @@
     <value>Devin Desktop, wohin windsurf.com jetzt führt, mit einem bit Fabric-Projekt: AGENTS.md und die Skills des Projekts, von selbst gelesen und mit einem Schrägstrich aufgerufen, dann wie Sie starten und seine Tarife.</value>
   </data>
   <data name="ForDevinLead" xml:space="preserve">
-    <value>windsurf.com führt jetzt hierher. Sein Agent liest AGENTS.md und die Skills des Projekts von selbst.</value>
+    <value>Der neue Name von Windsurf, einem Code-Editor, der KI-Agenten ausführt. Sein Agent liest AGENTS.md und die Skills des Projekts von selbst.</value>
   </data>
   <data name="ForDevinCard" xml:space="preserve">
-    <value>Wohin windsurf.com jetzt führt.</value>
+    <value>Der neue Name von Windsurf, einem Code-Editor, der KI-Agenten ausführt.</value>
   </data>
   <data name="ForDevinDoesWell" xml:space="preserve">
     <value>Devin Desktop teilt seinen Agenten mit Devin CLI, sodass, was ein Projekt dem einen gibt, auch im anderen funktioniert.</value>
@@ -635,7 +635,7 @@
     <value>Betreiben Sie ein Modell auf Ihrem eigenen Computer über Ollama oder LM Studio, in GitHub Copilot, Claude Code oder Codex, mit einem bit Fabric-Projekt, das bereits gebaut ist.</value>
   </data>
   <data name="ForLocalLead" xml:space="preserve">
-    <value>Ihre Prompts gehen an ein Modell auf Ihrem eigenen Computer, und Copilot, Claude Code und Codex bauen damit an einem Projekt, das bereits eine vollständige Identitätslösung, einen Adminbereich und Apps für fünf Plattformen hat.</value>
+    <value>Ihre Prompts gehen an ein Modell auf Ihrem eigenen Computer, und Copilot, Claude Code und Codex bauen damit an einem Projekt, das bereits eine vollständige Identitätslösung, einen KI-Assistenten und Apps für fünf Plattformen hat.</value>
   </data>
   <data name="ForLocalCard" xml:space="preserve">
     <value>Über Ollama oder LM Studio, in Copilot, Claude Code oder Codex.</value>
@@ -701,7 +701,7 @@
     <value>Nutzen Sie DeepSeek, Qwen, Kimi, GLM oder MiniMax mit Ihrem eigenen Schlüssel in GitHub Copilot oder Claude Code, mit einem bit Fabric-Projekt: wohin der Schlüssel kommt, wie jedes verkauft wird und wer Ihren Code sieht.</value>
   </data>
   <data name="ForChineseLead" xml:space="preserve">
-    <value>Ihr Schlüssel, die Aktionen und Bedingungen Ihres Herstellers: Tragen Sie den Schlüssel in GitHub Copilot oder Claude Code ein und bauen Sie an einem Projekt, das bereits eine vollständige Identitätslösung, einen Adminbereich und Apps für fünf Plattformen hat.</value>
+    <value>Ihr Schlüssel, die Aktionen und Bedingungen Ihres Herstellers: Tragen Sie den Schlüssel in GitHub Copilot oder Claude Code ein und bauen Sie an einem Projekt, das bereits eine vollständige Identitätslösung, einen KI-Assistenten und Apps für fünf Plattformen hat.</value>
   </data>
   <data name="ForChineseCard" xml:space="preserve">
     <value>Mit Ihrem eigenen Schlüssel, in Copilot oder Claude Code.</value>

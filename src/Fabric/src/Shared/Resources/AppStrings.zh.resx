@@ -120,16 +120,16 @@
   </resheader>
   <!-- Exceptions -->
   <data name="BadRequestException" xml:space="preserve">
-    <value>无效请求</value>
+    <value>此请求有误。请检查后重试。</value>
   </data>
   <data name="ConflictException" xml:space="preserve">
-    <value>由于请求中的冲突，无法处理请求</value>
+    <value>这与已有的内容冲突。请重新加载页面后重试。</value>
   </data>
   <data name="NotAuthorizedPageTitle" xml:space="preserve">
     <value>未授权</value>
   </data>
   <data name="ForbiddenException" xml:space="preserve">
-    <value>禁止访问请求的资源</value>
+    <value>您无权访问此内容。</value>
   </data>
   <data name="ResourceValidationException" xml:space="preserve">
     <value>请求数据无效</value>
@@ -138,7 +138,7 @@
     <value>与服务器通信时发生错误</value>
   </data>
   <data name="UnauthorizedException" xml:space="preserve">
-    <value>您的请求缺少有效的身份验证凭据</value>
+    <value>请登录后重试。</value>
   </data>
   <data name="UnknownException" xml:space="preserve">
     <value>发生未知错误</value>
@@ -150,7 +150,7 @@
     <value>您打开后，此内容已在别处被更改，因此您的更改未保存。</value>
   </data>
   <data name="ResourceNotFoundException" xml:space="preserve">
-    <value>资源未找到</value>
+    <value>未找到此内容，可能已被删除。</value>
   </data>
   <data name="TooManyRequestsException" xml:space="preserve">
     <value>请求过多。请等待一分钟后再试。</value>
@@ -1458,7 +1458,7 @@
     <value>打开{0}</value>
   </data>
   <data name="AuditRowsAreKept" xml:space="preserve">
-    <value>记录无法更改或删除，一年后会被清除。</value>
+    <value>任何人都无法更改或删除记录。旧记录会自动清除。</value>
   </data>
   <data name="AuditSomeoneFailedToSignIn" xml:space="preserve">
     <value>有人尝试登录 {0} 但失败了。</value>

@@ -39,6 +39,22 @@ public partial class HomePageSeoTests
         }
     }
 
+    /// <summary>A version's notes that come in English only say so to a reader of another language, and nothing to an English one.</summary>
+    [TestMethod]
+    public async Task AVersionsPage_Should_SayItsNotesAreInEnglish_InAnotherLanguage()
+    {
+        await using var server = await StartPrerenderingServer();
+        var path = LandingRoutes.Release(ReleaseNotesCatalog.Latest.Version);
+
+        foreach (var culture in new[] { "de-DE", "en-US" })
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.CurrentCulture = new(culture);
+            var text = PlainText(await GetPage(server, Googlebot, $"/{culture}{path}"));
+
+            Assert.AreEqual(culture is "de-DE", Contains(text, LandingStrings.ReleasesNotesInEnglish), $"/{culture}{path} says its notes are in English only where the page isn't.");
+        }
+    }
+
     /// <summary>
     /// The one-line installers install the newest bit CLI the release notes list, not the newest on nuget.org, which can be
     /// a prerelease left out of the list because it has a problem (bitfabric-internal/specs/home-page.md, "The release

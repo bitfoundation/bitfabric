@@ -1179,7 +1179,7 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
     <value>Tus cambios, inicios de sesión y eventos de seguridad</value>
   </data>
   <data name="AuditMineSubtitle" xml:space="preserve">
-    <value>Lo que hiciste y lo que se hizo en tu cuenta. Se guarda durante un año.</value>
+    <value>Lo que hiciste y lo que se hizo en tu cuenta.</value>
   </data>
   <data name="AuditShow" xml:space="preserve">
     <value>Mostrar</value>
@@ -1200,7 +1200,7 @@ Cualquier otro dispositivo inicia sesión con menos funciones.</value>
     <value>Mostrar anteriores</value>
   </data>
   <data name="AuditMineEnd" xml:space="preserve">
-    <value>Eso es todo lo del último año.</value>
+    <value>Eso es todo.</value>
   </data>
   <data name="AccountDisabled" xml:space="preserve">
     <value>Cuenta deshabilitada</value>

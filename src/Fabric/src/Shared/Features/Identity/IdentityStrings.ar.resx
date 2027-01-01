@@ -1179,7 +1179,7 @@
     <value>تغييراتك وعمليات تسجيل دخولك وأحداث الأمان</value>
   </data>
   <data name="AuditMineSubtitle" xml:space="preserve">
-    <value>ما فعلته، وما حدث لحسابك. يُحتفظ به لمدة عام.</value>
+    <value>ما فعلته، وما حدث لحسابك.</value>
   </data>
   <data name="AuditShow" xml:space="preserve">
     <value>عرض</value>
@@ -1200,7 +1200,7 @@
     <value>عرض الأقدم</value>
   </data>
   <data name="AuditMineEnd" xml:space="preserve">
-    <value>هذا كل شيء من العام الماضي.</value>
+    <value>هذا كل شيء.</value>
   </data>
   <data name="AccountDisabled" xml:space="preserve">
     <value>الحساب معطّل</value>

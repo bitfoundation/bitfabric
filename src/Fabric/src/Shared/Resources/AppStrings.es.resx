@@ -120,16 +120,16 @@
   </resheader>
   <!-- Exceptions -->
   <data name="BadRequestException" xml:space="preserve">
-    <value>Solicitud inválida</value>
+    <value>Algo en esta solicitud no está bien. Revísala e inténtalo de nuevo.</value>
   </data>
   <data name="ConflictException" xml:space="preserve">
-    <value>La solicitud no pudo procesarse debido a un conflicto en la solicitud</value>
+    <value>Esto entra en conflicto con algo que ya existe. Vuelve a cargar la página e inténtalo de nuevo.</value>
   </data>
   <data name="NotAuthorizedPageTitle" xml:space="preserve">
     <value>No autorizado</value>
   </data>
   <data name="ForbiddenException" xml:space="preserve">
-    <value>El acceso al recurso solicitado está prohibido</value>
+    <value>No tienes acceso a esto.</value>
   </data>
   <data name="ResourceValidationException" xml:space="preserve">
     <value>Los datos de la solicitud no son válidos</value>
@@ -138,7 +138,7 @@
     <value>Ocurrió un error al comunicarse con el servidor</value>
   </data>
   <data name="UnauthorizedException" xml:space="preserve">
-    <value>Su solicitud carece de credenciales de autenticación válidas</value>
+    <value>Inicia sesión e inténtalo de nuevo.</value>
   </data>
   <data name="UnknownException" xml:space="preserve">
     <value>Ha ocurrido un error desconocido</value>
@@ -150,7 +150,7 @@
     <value>Esto se modificó en otro lugar después de que lo abrió, así que su cambio no se guardó.</value>
   </data>
   <data name="ResourceNotFoundException" xml:space="preserve">
-    <value>Recurso no encontrado</value>
+    <value>No lo hemos encontrado. Puede que se haya eliminado.</value>
   </data>
   <data name="TooManyRequestsException" xml:space="preserve">
     <value>Demasiadas solicitudes. Espera un minuto e inténtalo de nuevo.</value>
@@ -1458,7 +1458,7 @@
     <value>Abrir {0}</value>
   </data>
   <data name="AuditRowsAreKept" xml:space="preserve">
-    <value>Las filas no se pueden cambiar ni eliminar. Se borran al cabo de un año.</value>
+    <value>Nadie puede cambiar ni eliminar una fila. Las antiguas se borran automáticamente.</value>
   </data>
   <data name="AuditSomeoneFailedToSignIn" xml:space="preserve">
     <value>Alguien intentó iniciar sesión en {0} y no lo consiguió.</value>

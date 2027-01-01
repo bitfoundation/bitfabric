@@ -125,7 +125,7 @@
     <value>Beoordeel de kosten van je project, niet wat één token kost: hoeveel tokens een taak kost, in de eigen cijfers van Anthropic, en hoeveel een heel project kost, waarvan bit Fabric al veel heeft gebouwd en waarbij het de rondes herstelwerk beperkt.</value>
   </data>
   <data name="CostLead" xml:space="preserve">
-    <value>De prijs van een token is het eerste getal dat je ziet. Wat je echt betaalt, hangt af van hoeveel tokens elke taak kost, en hoeveel taken je hele project kost. Daar maakt bit Fabric het verschil.</value>
+    <value>Een token is een klein stukje tekst, de eenheid waarin AI wordt afgerekend. De prijs van een token is het eerste getal dat je ziet. Wat je echt betaalt, hangt af van hoeveel tokens elke taak kost, en hoeveel taken je hele project kost. Daar maakt bit Fabric het verschil.</value>
   </data>
   <data name="CostBuiltTitle" xml:space="preserve">
     <value>Al gebouwd, dus je AI besteedt er niets aan</value>

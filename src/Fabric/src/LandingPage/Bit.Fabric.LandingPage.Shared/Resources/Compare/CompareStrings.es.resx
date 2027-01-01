@@ -149,7 +149,7 @@
     <value>Lo que cuesta bit Fabric</value>
   </data>
   <data name="CompareCostText" xml:space="preserve">
-    <value>La licencia de tu primer proyecto es gratuita; 10 € al mes cubren hasta 3 proyectos con monitorización y escaneos, y 80 € al mes todos los proyectos. Ejecutar tu aplicación cuesta un servidor Linux, unos {0} al mes, y un dominio, más el plan de IA que ya tienes, desde 10 $ al mes. No hay créditos nuestros.</value>
+    <value>La licencia de tu primer proyecto es gratuita; 10 € al mes cubren hasta 3 proyectos con monitorización y escaneos, mientras tus ingresos anuales más la financiación no lleguen a 1 millón de euros, y 80 € al mes todos los proyectos. Ejecutar tu aplicación cuesta un servidor Linux, unos {0} al mes, y un dominio, más el plan de IA que ya tienes, desde 10 $ al mes. No hay créditos nuestros.</value>
   </data>
   <data name="CompareSourcesIntro" xml:space="preserve">
     <value>Cada página se leyó el {0}. Los números de la tabla llevan aquí.</value>
@@ -197,7 +197,7 @@
     <value>Empieza con todas las funciones en cinco plataformas, con cada pieza en tus propias cuentas</value>
   </data>
   <data name="CompareOursDayOne" xml:space="preserve">
-    <value>Una solución de identidad completa, muchas empresas en una sola aplicación, un panel de administración, un asistente de IA, muchos idiomas y sincronización sin conexión, construidos y probados</value>
+    <value>Una solución de identidad completa, muchas empresas en una sola aplicación, un asistente de IA y muchos idiomas, construidos y probados. Un panel de administración o una tienda online si eliges uno de ellos, y sincronización sin conexión si la activas</value>
   </data>
   <data name="CompareOursWhere" xml:space="preserve">
     <value>Tu aplicación se ejecuta en tu propio servidor. La base de datos de tu aplicación, las cuentas de tus usuarios y tus claves son tuyas, y cada línea está en tu propio repositorio</value>
@@ -215,7 +215,7 @@
     <value>Tú eliges: Copilot, Codex, Claude, Gemini, Antigravity o Cursor, o un modelo en tu propio ordenador. bit Fabric nunca ve tus prompts</value>
   </data>
   <data name="CompareOursGoingLive" xml:space="preserve">
-    <value>Tu IA configura el pipeline que despliega tu aplicación en un servidor Linux que alquilas, a través de GitHub. Tu aplicación en producción es de solo lectura para tu IA</value>
+    <value>Tu IA configura el pipeline que despliega tu aplicación a través de GitHub, en Azure, AWS o el alojamiento que elijas. Tu aplicación en producción es de solo lectura para tu IA</value>
   </data>
   <data name="CompareOursSecurity" xml:space="preserve">
     <value>Construida y probada antes de tu primer prompt: ninguna clave de base de datos llega al navegador, y tu aplicación en producción es de solo lectura para tu IA</value>
@@ -239,13 +239,13 @@
     <value>Una línea lo instala todo</value>
   </data>
   <data name="CompareGapInstallText" xml:space="preserve">
-    <value>Todo lo que necesita tu proyecto va a tu carpeta de usuario, sin derechos de administrador.</value>
+    <value>Las herramientas que necesita tu proyecto se instalan para tu usuario, casi siempre sin derechos de administrador. Puede que Windows te pida una vez permiso para un cambio.</value>
   </data>
   <data name="CompareGapServerTitle" xml:space="preserve">
     <value>Tu propio servidor, unos {0} al mes</value>
   </data>
   <data name="CompareGapServerText" xml:space="preserve">
-    <value>Cualquier servidor Linux en el alojamiento que elijas, para que tu aplicación y los datos de tus usuarios se queden contigo. Tu IA configura el despliegue contigo.</value>
+    <value>Es el precio de un servidor Linux propio. También puedes elegir Azure, AWS u otra nube que ejecute tu aplicación por ti. Tu aplicación y los datos de tus usuarios se quedan contigo, y tu IA configura el despliegue contigo.</value>
   </data>
   <data name="CompareGapStackTitle" xml:space="preserve">
     <value>Un stack, elegido y probado para ti</value>
@@ -257,7 +257,7 @@
     <value>Listo para construir tras una línea</value>
   </data>
   <data name="CompareGapMoreInstallText" xml:space="preserve">
-    <value>Además de tu agente, la línea instala las herramientas que necesita tu proyecto, en tu carpeta de usuario, sin derechos de administrador.</value>
+    <value>Además de tu agente, la línea instala para tu usuario las herramientas que necesita tu proyecto, casi siempre sin derechos de administrador. Puede que Windows te pida una vez permiso para un cambio.</value>
   </data>
   <data name="CompareQuestionWhichAi" xml:space="preserve">
     <value>¿Qué IA puedo usar?</value>
@@ -269,13 +269,13 @@
     <value>¿bit Fabric es gratis?</value>
   </data>
   <data name="CompareAnswerFree" xml:space="preserve">
-    <value>La licencia de tu primer proyecto es gratuita, y cada proyecto nuevo empieza con una prueba de {0} días, sin cuenta y sin tarjeta. {1} al mes cubren hasta {2} proyectos con monitorización y escaneos, y {3} al mes todos los proyectos. Tu plan de IA, tu servidor y tu dominio los pagas a las empresas que elijas. Pagues lo que pagues, la aplicación que construiste sigue siendo tuya y sigue funcionando.</value>
+    <value>La licencia de tu primer proyecto es gratuita, y cada proyecto nuevo empieza con una prueba de {0} días, sin cuenta y sin tarjeta. {1} al mes cubren hasta {2} proyectos con monitorización y escaneos, mientras tus ingresos anuales más la financiación no lleguen a 1 millón de euros, y {3} al mes todos los proyectos. Tu plan de IA, tu servidor y tu dominio los pagas a las empresas que elijas. Pagues lo que pagues, la aplicación que construiste sigue siendo tuya y sigue funcionando.</value>
   </data>
   <data name="CompareQuestionHosting" xml:space="preserve">
     <value>¿bit Fabric aloja mi aplicación?</value>
   </data>
   <data name="CompareAnswerHosting" xml:space="preserve">
-    <value>No, por diseño. Tu aplicación se ejecuta en un servidor Linux que tú eliges, alquilado o propio, así que nada de ella está con nosotros. Tu IA configura su despliegue a través de GitHub.</value>
+    <value>No, por diseño. Tu aplicación se ejecuta en Azure, AWS o el alojamiento que elijas: una nube que la ejecuta por ti o un servidor Linux propio. Nada de ella está con nosotros. Tu IA configura su despliegue a través de GitHub.</value>
   </data>
   <data name="CompareQuestionReplaceAgent" xml:space="preserve">
     <value>¿bit Fabric sustituye a mi agente de IA?</value>
@@ -434,7 +434,7 @@
     <value>Base44 ejecuta tu aplicación, sus datos y las cuentas de tus usuarios, como un servicio en beta pagado con créditos de integración. No se encontró en su documentación una forma de ejecutarlos en tu propio servidor</value>
   </data>
   <data name="CompareBase44StopPaying" xml:space="preserve">
-    <value>Al alcanzar tu límite mensual de créditos, la salida es un plan superior; no se describen recargas</value>
+    <value>Tu aplicación sigue en línea, pero su dominio propio deja de funcionar, no puedes editar su código y la base de datos de una aplicación nueva admite como máximo 200 MB. Al alcanzar tu límite mensual de créditos, la salida es un plan superior; no se describen recargas</value>
   </data>
   <data name="CompareBase44Platforms" xml:space="preserve">
     <value>Web, y una aplicación móvil que muestra tu aplicación publicada, con archivos para las tiendas en Builder. No se encontraron en su documentación aplicaciones de escritorio para tus usuarios</value>
@@ -449,7 +449,7 @@
     <value>La publicación está integrada, con un dominio personalizado desde Starter, con el primer año gratis</value>
   </data>
   <data name="CompareBase44Leaving" xml:space="preserve">
-    <value>La sincronización bidireccional con GitHub requiere Builder o superior. Al expulsar se crea una aplicación nueva con la estructura de tus datos copiada y una base de datos vacía</value>
+    <value>La sincronización bidireccional con GitHub requiere Builder o superior. Su función Eject crea una aplicación nueva con la estructura de tus datos copiada y una base de datos vacía</value>
   </data>
   <data name="CompareBase44SourceLine" xml:space="preserve">
     <value>Cada dato sobre Base44 procede de sus propios precios, su documentación y su política de privacidad, leídos el {0}. Cada número lleva a su fuente.</value>
@@ -767,7 +767,7 @@
     <value>Desde 199 $ hasta 1.499 €, una sola vez</value>
   </data>
   <data name="CompareHubHostedLeaving" xml:space="preserve">
-    <value>Los datos de tu aplicación salen a mano: solo a Supabase en Lovable, a tu propio Supabase en el plan Pro de Bolt, y la expulsión de Base44 no copia ningún dato</value>
+    <value>Los datos de tu aplicación salen a mano: solo a Supabase en Lovable, a tu propio Supabase en el plan Pro de Bolt, y la función Eject de Base44 no copia ningún dato</value>
   </data>
   <data name="CompareHubEmptyLeaving" xml:space="preserve">
     <value>Nada que dejar: ninguna empresa se interpone entre tú y tu proyecto</value>

@@ -140,7 +140,7 @@
     <value>Set up our project on this computer.</value>
   </data>
   <data name="CliChatSetupReply" xml:space="preserve">
-    <value>Done. Your app is running, and open in your browser.</value>
+    <value>Done. Your project is ready. Tell me when you'd like me to start it.</value>
   </data>
   <data name="CliChatRatingAsk" xml:space="preserve">
     <value>Products need a rating, from 1 to 5.</value>
@@ -176,7 +176,7 @@
     <value>Creates your project</value>
   </data>
   <data name="CliNewText" xml:space="preserve">
-    <value>Makes your project on your computer with all it needs: the developer tools, the first build, git, and your app running, open in your browser.</value>
+    <value>Makes your project on your computer with all it needs: the developer tools, the first build, git and its database. Then bit run starts your app.</value>
   </data>
   <data name="CliSetupTitle" xml:space="preserve">
     <value>Gets it ready on any computer</value>
@@ -344,7 +344,7 @@
     <value>Updates bit CLI to the newest version. bit new and a project's commands do it by themselves.</value>
   </data>
   <data name="CliRefLicense" xml:space="preserve">
-    <value>Shows the project's license, and the link that gets it one, free.</value>
+    <value>Shows the project's license, and the link that gets it one, free for your first project.</value>
   </data>
   <data name="CliRefAbout" xml:space="preserve">
     <value>Shows where this build of bit CLI comes from, and how to verify it.</value>
@@ -362,7 +362,7 @@
     <value>With Microsoft's developer tools already there</value>
   </data>
   <data name="CliInstallSdkText" xml:space="preserve">
-    <value>Version 10 or later of the SDK for C# .NET. bit CLI installs from nuget.org as a tool for your user. Your app's UI runs in the browser and, in its apps, in a WebView, so HTML, CSS and JavaScript work there, and so does C# .NET: through WebAssembly in the browser and natively in the apps. Outside the browser its code runs natively, so Java and Kotlin libraries work on Android, and Swift and Objective-C libraries on iPhone, iPad and Mac.</value>
+    <value>Version 10 or later of the SDK for C# .NET. bit CLI installs from nuget.org as a tool for your user.</value>
   </data>
   <data name="CliInstallThen" xml:space="preserve">
     <value>Then open a new terminal: {0} lists every command.</value>
@@ -413,7 +413,7 @@
     <value>What does it change on my computer?</value>
   </data>
   <data name="CliAnswerChanges" xml:space="preserve">
-    <value>What your project needs and you agree to: it lists the tools it would install, and installs the ones you tick. It keeps its own files in a .bitplatform folder in your user's folder. Where a step needs administrator rights, your computer asks you once.</value>
+    <value>The tools your project needs. The line from Get started installs what's missing without asking, and "What does this line do?" beside it lists everything first. When you run bit new or bit setup yourself, it asks first and installs only the tools you tick. It keeps its own files in a .bitplatform folder in your user's folder. Where a step needs administrator rights, your computer asks you once.</value>
   </data>
   <data name="CliQuestionBitPlatform" xml:space="preserve">
     <value>Is this the bit CLI from bit platform?</value>

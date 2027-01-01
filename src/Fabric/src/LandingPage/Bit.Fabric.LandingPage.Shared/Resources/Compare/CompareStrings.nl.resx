@@ -149,7 +149,7 @@
     <value>Wat bit Fabric kost</value>
   </data>
   <data name="CompareCostText" xml:space="preserve">
-    <value>De licentie van je eerste project is gratis; €10 per maand dekt maximaal 3 projecten met monitoring en scans, en €80 per maand elk project. Je app draaien kost een Linux-server, ongeveer {0} per maand, en een domein, met daarbovenop het AI-abonnement dat je al hebt, vanaf $10 per maand. Er zijn geen credits van ons.</value>
+    <value>De licentie van je eerste project is gratis; €10 per maand dekt maximaal 3 projecten met monitoring en scans, zolang je jaaromzet plus financiering onder €1 miljoen blijft, en €80 per maand elk project. Je app draaien kost een Linux-server, ongeveer {0} per maand, en een domein, met daarbovenop het AI-abonnement dat je al hebt, vanaf $10 per maand. Er zijn geen credits van ons.</value>
   </data>
   <data name="CompareSourcesIntro" xml:space="preserve">
     <value>Elke pagina is gelezen op {0}. De nummers in de tabel leiden hierheen.</value>
@@ -197,7 +197,7 @@
     <value>Begint met alle functies op vijf platformen, met elk onderdeel in je eigen accounts</value>
   </data>
   <data name="CompareOursDayOne" xml:space="preserve">
-    <value>Een complete identiteitsoplossing, meerdere bedrijven in één app, een beheerpaneel, een AI-assistent, veel talen en offline synchronisatie, gebouwd en getest</value>
+    <value>Een complete identiteitsoplossing, meerdere bedrijven in één app, een AI-assistent en veel talen, gebouwd en getest. Een beheerpaneel of een webwinkel als je er een kiest, en offline synchronisatie als je die aanzet</value>
   </data>
   <data name="CompareOursWhere" xml:space="preserve">
     <value>Je app draait op je eigen server. De database van je app, de accounts van je gebruikers en je sleutels zijn van jou, en elke regel staat in je eigen repository</value>
@@ -215,7 +215,7 @@
     <value>Jouw keuze: Copilot, Codex, Claude, Gemini, Antigravity of Cursor, of een model op je eigen computer. bit Fabric ziet je prompts nooit</value>
   </data>
   <data name="CompareOursGoingLive" xml:space="preserve">
-    <value>Je AI zet de pipeline op die je app via GitHub naar een Linux-server die je huurt implementeert. Je live-app is alleen-lezen voor je AI</value>
+    <value>Je AI zet de pipeline op die je app via GitHub naar Azure, AWS of de host van jouw keuze brengt. Je live-app is alleen-lezen voor je AI</value>
   </data>
   <data name="CompareOursSecurity" xml:space="preserve">
     <value>Gebouwd en getest vóór je eerste prompt: geen databasesleutel bereikt de browser, en je live-app is alleen-lezen voor je AI</value>
@@ -239,13 +239,13 @@
     <value>Eén regel installeert alles</value>
   </data>
   <data name="CompareGapInstallText" xml:space="preserve">
-    <value>Alles wat je project nodig heeft, komt in je gebruikersmap, zonder beheerdersrechten.</value>
+    <value>De hulpmiddelen die je project nodig heeft, worden voor je gebruiker geïnstalleerd, meestal zonder beheerdersrechten. Windows kan één keer vragen of een wijziging mag.</value>
   </data>
   <data name="CompareGapServerTitle" xml:space="preserve">
     <value>Je eigen server, ongeveer {0} per maand</value>
   </data>
   <data name="CompareGapServerText" xml:space="preserve">
-    <value>Elke Linux-server bij een host die je kiest, zodat je app en de gegevens van je gebruikers bij jou blijven. Je AI zet de implementatie samen met jou op.</value>
+    <value>Dat is de prijs van een eigen Linux-server. Je kunt ook Azure, AWS of een andere cloud kiezen die je app voor je draait. Je app en de gegevens van je gebruikers blijven bij jou, en je AI zet de implementatie samen met jou op.</value>
   </data>
   <data name="CompareGapStackTitle" xml:space="preserve">
     <value>Eén stack, voor je gekozen en getest</value>
@@ -257,7 +257,7 @@
     <value>Klaar om te bouwen na één regel</value>
   </data>
   <data name="CompareGapMoreInstallText" xml:space="preserve">
-    <value>Naast je agent installeert de regel de hulpmiddelen die je project nodig heeft, in je gebruikersmap, zonder beheerdersrechten.</value>
+    <value>Naast je agent installeert de regel voor je gebruiker de hulpmiddelen die je project nodig heeft, meestal zonder beheerdersrechten. Windows kan één keer vragen of een wijziging mag.</value>
   </data>
   <data name="CompareQuestionWhichAi" xml:space="preserve">
     <value>Welke AI kan ik gebruiken?</value>
@@ -269,13 +269,13 @@
     <value>Is bit Fabric gratis?</value>
   </data>
   <data name="CompareAnswerFree" xml:space="preserve">
-    <value>De licentie van je eerste project is gratis, en elk nieuw project begint met een proefperiode van {0} dagen, zonder account en zonder kaart. {1} per maand dekt maximaal {2} projecten met monitoring en scans, en {3} per maand elk project. Je AI-abonnement, je server en je domein betaal je aan de bedrijven die je kiest. Wat je ook betaalt, de app die je hebt gebouwd blijft van jou en blijft werken.</value>
+    <value>De licentie van je eerste project is gratis, en elk nieuw project begint met een proefperiode van {0} dagen, zonder account en zonder kaart. {1} per maand dekt maximaal {2} projecten met monitoring en scans, zolang je jaaromzet plus financiering onder €1 miljoen blijft, en {3} per maand elk project. Je AI-abonnement, je server en je domein betaal je aan de bedrijven die je kiest. Wat je ook betaalt, de app die je hebt gebouwd blijft van jou en blijft werken.</value>
   </data>
   <data name="CompareQuestionHosting" xml:space="preserve">
     <value>Host bit Fabric mijn app?</value>
   </data>
   <data name="CompareAnswerHosting" xml:space="preserve">
-    <value>Nee, bewust niet. Je app draait op een Linux-server die je kiest, gehuurd of van jezelf, dus niets ervan is bij ons. Je AI zet de implementatie via GitHub op.</value>
+    <value>Nee, bewust niet. Je app draait op Azure, AWS of de host van jouw keuze: een cloud die hem voor je draait, of een eigen Linux-server. Niets ervan is bij ons. Je AI zet de implementatie via GitHub op.</value>
   </data>
   <data name="CompareQuestionReplaceAgent" xml:space="preserve">
     <value>Vervangt bit Fabric mijn AI-agent?</value>
@@ -434,7 +434,7 @@
     <value>Base44 draait je app, de gegevens en de accounts van je gebruikers, als dienst in bèta betaald uit integratiecredits. Een manier om ze op je eigen server te draaien is niet in de documentatie gevonden</value>
   </data>
   <data name="CompareBase44StopPaying" xml:space="preserve">
-    <value>Bij je maandelijkse creditlimiet is een hoger abonnement de weg vooruit; bijkopen wordt niet beschreven</value>
+    <value>Je app blijft live, maar het eigen domein werkt niet meer, je kunt de code niet bewerken, en de database van een nieuwe app bevat hooguit 200 MB. Bij je maandelijkse creditlimiet is een hoger abonnement de weg vooruit; bijkopen wordt niet beschreven</value>
   </data>
   <data name="CompareBase44Platforms" xml:space="preserve">
     <value>Web, en een mobiele app die je gepubliceerde app toont, met bestanden voor de stores op Builder. Desktop-apps voor je gebruikers zijn niet in de documentatie gevonden</value>

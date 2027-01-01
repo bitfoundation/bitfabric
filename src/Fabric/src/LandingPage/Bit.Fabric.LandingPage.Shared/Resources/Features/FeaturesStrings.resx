@@ -548,6 +548,6 @@
     <value>Identity, multi-tenancy, an admin panel, an AI assistant and apps for web, Android, iOS, Windows and macOS, built and tested before your first prompt. Each with a short film.</value>
   </data>
     <data name="FeaturesLead" xml:space="preserve">
-    <value>All of it is built and tested before your first prompt, in your own repository, where your AI can read and change every line. Press ⓘ on a card to see it in a short film.</value>
+    <value>It is all built and tested before your first prompt, in your own repository, where your AI can read and change every line. A few parts, such as working offline or the admin panel, come only if you pick them when you create your project. Press ⓘ on a card to see it in a short film.</value>
   </data>
 </root>

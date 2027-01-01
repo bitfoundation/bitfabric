@@ -299,7 +299,7 @@ public partial class FeaturesPage
             new("full-calendar", BitIconName.Calendar, Localizer[nameof(LandingStrings.AppHomeFullCalendar)], Localizer[nameof(LandingStrings.AppHomeFullCalendarText)], Url: "https://blazorui.bitplatform.dev/components/fullcalendar#example1"),
             new("map", BitIconName.MapPin, Localizer[nameof(LandingStrings.AppHomeMap)], Localizer[nameof(LandingStrings.AppHomeMapText)], Url: "https://blazorui.bitplatform.dev/components/map#example2"),
             new("pdf-viewer", BitIconName.PDF, Localizer[nameof(LandingStrings.AppHomePdfViewer)], Localizer[nameof(LandingStrings.AppHomePdfViewerText)], Url: "https://blazorui.bitplatform.dev/components/pdfviewer#example1"),
-            new("charts", BitIconName.PieDouble, Localizer[nameof(LandingStrings.AppHomeCharts)], Localizer[nameof(LandingStrings.AppHomeChartsText)], Url: "https://blazorui.bitplatform.dev/components/chart#pie-pie"),
+            new("charts", BitIconName.PieDouble, Localizer[nameof(LandingStrings.AppHomeCharts)], Localizer[nameof(LandingStrings.AppHomeChartsText)], Url: "https://blazorui.bitplatform.dev/components/chart"),
             new("file-upload", BitIconName.CloudUpload, Localizer[nameof(LandingStrings.AppHomeFileUpload)], Localizer[nameof(LandingStrings.AppHomeFileUploadText)], Url: "https://blazorui.bitplatform.dev/components/fileupload#example16"),
             new("resource-timeline", BitIconName.TimelineMatrixView, Localizer[nameof(LandingStrings.AppHomeResourceTimeline)], Localizer[nameof(LandingStrings.AppHomeAndManyOtherComponents)], Url: "https://blazorui.bitplatform.dev/components/resourcetimeline#example10")
         ],

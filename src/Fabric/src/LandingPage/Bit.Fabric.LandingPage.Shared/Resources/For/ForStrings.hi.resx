@@ -134,7 +134,7 @@
     <value>{0}, पहले से बने ऐप पर</value>
   </data>
   <data name="ForLeadStart" xml:space="preserve">
-    <value>{0} ऐसा प्रोजेक्ट खोलता है जिसमें पहले से एक पूरा identity समाधान, एक एडमिन पैनल और वेब, Android, iOS, Windows और macOS के लिए ऐप हैं, बने और टेस्ट किए हुए।</value>
+    <value>{0} ऐसा प्रोजेक्ट खोलता है जिसमें पहले से एक पूरा identity समाधान और वेब, Android, iOS, Windows और macOS के लिए ऐप हैं, बने और टेस्ट किए हुए, और एडमिन पैनल या ऑनलाइन स्टोर भी, अगर आप उनमें से एक चुनें।</value>
   </data>
   <data name="ForReadsTitle" xml:space="preserve">
     <value>{0} को आपके प्रोजेक्ट में क्या मिलता है</value>
@@ -224,7 +224,7 @@
     <value>इसकी लागत</value>
   </data>
   <data name="ForCostFabricText" xml:space="preserve">
-    <value>आपका पहला प्रोजेक्ट मुफ़्त है, €10 प्रति माह में 3 प्रोजेक्ट तक और €80 में हर प्रोजेक्ट, और bit Fabric कोई AI credits नहीं बेचता।</value>
+    <value>आपका पहला प्रोजेक्ट मुफ़्त है, €10 प्रति माह में 3 प्रोजेक्ट तक, जब तक आपकी सालाना कमाई और फ़ंडिंग मिलाकर €10 लाख से कम हो, और €80 में हर प्रोजेक्ट, और bit Fabric कोई AI credits नहीं बेचता।</value>
   </data>
   <data name="ForCostServerTitle" xml:space="preserve">
     <value>आपका सर्वर</value>
@@ -263,19 +263,19 @@
     <value>आपके AI एजेंट के साथ bit Fabric: Copilot, Claude Code, Codex, Cursor और भी</value>
   </data>
   <data name="ForHubDescription" xml:space="preserve">
-    <value>हर bit Fabric प्रोजेक्ट के साथ वे निर्देश, skills और टूल आते हैं जिन्हें GitHub Copilot, Claude Code, Codex, Cursor, Antigravity, Gemini CLI, Junie और Devin Desktop खुद पढ़ते हैं। या DeepSeek, Qwen, Kimi या अपने कंप्यूटर पर कोई मॉडल लाएँ।</value>
+    <value>हर bit Fabric प्रोजेक्ट के साथ वे निर्देश और skills आते हैं जिन्हें GitHub Copilot, Claude Code, Codex, Cursor, Antigravity, Gemini CLI, Junie और Devin Desktop खुद पढ़ते हैं। या DeepSeek, Qwen, Kimi या अपने कंप्यूटर पर कोई मॉडल लाएँ।</value>
   </data>
   <data name="ForHubTitle" xml:space="preserve">
     <value>आठ AI एजेंट आपके पहले प्रॉम्प्ट से पहले आपके प्रोजेक्ट को जानते हैं</value>
   </data>
   <data name="ForHubLead" xml:space="preserve">
-    <value>हर एक को अपने निर्देश, वे skills जो उसे टीम की तरह काम करवाती हैं, और अपने टूल उन फ़ाइलों में मिलते हैं जो आपके प्रोजेक्ट में पहले से हैं। प्रोजेक्ट आज उस एजेंट में खोलें जिसके लिए आप भुगतान करते हैं, और कल किसी दूसरे में।</value>
+    <value>हर एक को अपने निर्देश और वे skills जो उसे टीम की तरह काम करवाती हैं, उन फ़ाइलों में मिलते हैं जो आपके प्रोजेक्ट में पहले से हैं, और आठ में से छह को अपने टूल भी वहीं मिलते हैं। प्रोजेक्ट आज उस एजेंट में खोलें जिसके लिए आप भुगतान करते हैं, और कल किसी दूसरे में।</value>
   </data>
   <data name="ForMatrixTitle" xml:space="preserve">
     <value>हर एक खुद क्या पढ़ता है</value>
   </data>
   <data name="ForMatrixIntro" xml:space="preserve">
-    <value>इंस्टॉल या पेस्ट करने को कुछ नहीं: ये फ़ाइलें हर प्रोजेक्ट के साथ आती हैं।</value>
+    <value>ये फ़ाइलें हर प्रोजेक्ट के साथ आती हैं। Antigravity और Devin Desktop में टूल आप खुद जोड़ते हैं।</value>
   </data>
   <data name="ForColumnAgent" xml:space="preserve">
     <value>एजेंट</value>
@@ -593,10 +593,10 @@
     <value>bit Fabric प्रोजेक्ट पर Devin Desktop, जहाँ अब windsurf.com ले जाता है: AGENTS.md और प्रोजेक्ट की skills, खुद पढ़ी जाती हैं और slash से कॉल की जाती हैं, फिर शुरू कैसे करें और इसके प्लान।</value>
   </data>
   <data name="ForDevinLead" xml:space="preserve">
-    <value>windsurf.com अब यहाँ ले जाता है। इसका एजेंट AGENTS.md और प्रोजेक्ट की skills खुद पढ़ता है।</value>
+    <value>Windsurf का नया नाम, एक कोड एडिटर जो AI एजेंट चलाता है। इसका एजेंट AGENTS.md और प्रोजेक्ट की skills खुद पढ़ता है।</value>
   </data>
   <data name="ForDevinCard" xml:space="preserve">
-    <value>जहाँ अब windsurf.com ले जाता है।</value>
+    <value>Windsurf का नया नाम, एक कोड एडिटर जो AI एजेंट चलाता है।</value>
   </data>
   <data name="ForDevinDoesWell" xml:space="preserve">
     <value>Devin Desktop अपना एजेंट Devin CLI के साथ साझा करता है, इसलिए प्रोजेक्ट एक को जो देता है वह दूसरे में भी काम करता है।</value>
@@ -635,7 +635,7 @@
     <value>Ollama या LM Studio के ज़रिए अपने कंप्यूटर पर एक मॉडल चलाएँ, GitHub Copilot, Claude Code या Codex में, एक पहले से बने bit Fabric प्रोजेक्ट पर।</value>
   </data>
   <data name="ForLocalLead" xml:space="preserve">
-    <value>आपके प्रॉम्प्ट आपके अपने कंप्यूटर पर एक मॉडल को जाते हैं, और Copilot, Claude Code और Codex उसके साथ ऐसे प्रोजेक्ट पर बनाते हैं जिसमें पहले से एक पूरा identity समाधान, एक एडमिन पैनल और पाँच प्लेटफ़ॉर्म के लिए ऐप हैं।</value>
+    <value>आपके प्रॉम्प्ट आपके अपने कंप्यूटर पर एक मॉडल को जाते हैं, और Copilot, Claude Code और Codex उसके साथ ऐसे प्रोजेक्ट पर बनाते हैं जिसमें पहले से एक पूरा identity समाधान, एक AI सहायक और पाँच प्लेटफ़ॉर्म के लिए ऐप हैं।</value>
   </data>
   <data name="ForLocalCard" xml:space="preserve">
     <value>Ollama या LM Studio के ज़रिए, Copilot, Claude Code या Codex में।</value>
@@ -701,7 +701,7 @@
     <value>bit Fabric प्रोजेक्ट पर GitHub Copilot या Claude Code में अपनी key के साथ DeepSeek, Qwen, Kimi, GLM या MiniMax इस्तेमाल करें: key कहाँ जाती है, हर एक कैसे बेचा जाता है, और आपका कोड कौन देखता है।</value>
   </data>
   <data name="ForChineseLead" xml:space="preserve">
-    <value>आपकी key, आपके निर्माता के ऑफ़र और उसकी शर्तें: key को GitHub Copilot या Claude Code में डालें, और ऐसे प्रोजेक्ट पर बनाएँ जिसमें पहले से एक पूरा identity समाधान, एक एडमिन पैनल और पाँच प्लेटफ़ॉर्म के लिए ऐप हैं।</value>
+    <value>आपकी key, आपके निर्माता के ऑफ़र और उसकी शर्तें: key को GitHub Copilot या Claude Code में डालें, और ऐसे प्रोजेक्ट पर बनाएँ जिसमें पहले से एक पूरा identity समाधान, एक AI सहायक और पाँच प्लेटफ़ॉर्म के लिए ऐप हैं।</value>
   </data>
   <data name="ForChineseCard" xml:space="preserve">
     <value>आपकी अपनी key के साथ, Copilot या Claude Code में।</value>

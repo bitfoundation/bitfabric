@@ -521,7 +521,7 @@
     <value>بصمة الإصبع</value>
   </data>
     <data name="AppHomeFingerprintText" xml:space="preserve">
-    <value>سجّل الدخول بلمسة، دون كلمة مرور.</value>
+    <value>سجّل الدخول بلمسة بدلًا من كلمة المرور، باستخدام مفتاح مرور (passkey).</value>
   </data>
     <data name="AppHomeThePhoneLooksAtYourFace" xml:space="preserve">
     <value>ينظر الهاتف إلى وجهك...</value>
@@ -584,7 +584,7 @@
     <value>تسجيل دخول موحّد للمؤسسات</value>
   </data>
     <data name="AppHomeEnterpriseSingleSignOnText" xml:space="preserve">
-    <value>يسجّل الموظفون الدخول بحساب شركتهم، عبر Keycloak.</value>
+    <value>يسجّل الموظفون الدخول بحساب شركتهم، عبر Microsoft Entra ID أو Keycloak.</value>
   </data>
     <data name="AppHomeOnTheirCompanySOwnSignInPage" xml:space="preserve">
     <value>...في صفحة تسجيل الدخول الخاصة بشركتهم، بحساب واحد لكل تطبيقات العمل...</value>

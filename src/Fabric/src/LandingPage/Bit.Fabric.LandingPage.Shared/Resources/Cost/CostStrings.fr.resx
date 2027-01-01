@@ -125,7 +125,7 @@
     <value>Jugez le coût de votre projet, pas celui d’un seul jeton : combien de jetons prend une tâche, d’après les chiffres d’Anthropic, et combien en prend un projet entier, dont bit Fabric a déjà construit une grande partie, en réduisant les allers-retours.</value>
   </data>
   <data name="CostLead" xml:space="preserve">
-    <value>Le prix d’un jeton est le premier chiffre que vous voyez. Ce que vous payez vraiment dépend du nombre de jetons que prend chaque tâche, et du nombre de tâches que demande votre projet entier. C’est là que bit Fabric fait la différence.</value>
+    <value>Un jeton (token) est un petit morceau de texte, l’unité à laquelle l’IA est facturée. Le prix d’un jeton est le premier chiffre que vous voyez. Ce que vous payez vraiment dépend du nombre de jetons que prend chaque tâche, et du nombre de tâches que demande votre projet entier. C’est là que bit Fabric fait la différence.</value>
   </data>
   <data name="CostBuiltTitle" xml:space="preserve">
     <value>Déjà construit, votre IA n’y dépense donc rien</value>

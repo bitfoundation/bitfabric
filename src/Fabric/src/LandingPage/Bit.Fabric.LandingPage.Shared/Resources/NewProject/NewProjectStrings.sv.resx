@@ -356,7 +356,7 @@
     <value>Titta runt medan det körs</value>
   </data>
     <data name="NewProjectLookAroundText" xml:space="preserve">
-    <value>Om cirka {0} minuter öppnas appen i webbläsaren. Sedan öppnas VS Code med din AI och en första prompt redo: läs den och tryck på Enter.</value>
+    <value>Om cirka {0} minuter är ditt projekt redo. VS Code öppnas med din AI och en första prompt redo: läs den och tryck på Enter.</value>
   </data>
     <data name="NewProjectNeedsTitle" xml:space="preserve">
     <value>Det här behöver du</value>

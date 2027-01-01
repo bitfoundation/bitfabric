@@ -1179,7 +1179,7 @@ Any device past {0} signs in with fewer features.</value>
     <value>Your changes, sign-ins and security events</value>
   </data>
   <data name="AuditMineSubtitle" xml:space="preserve">
-    <value>What you did, and what was done to your account. Kept for a year.</value>
+    <value>What you did, and what was done to your account.</value>
   </data>
   <data name="AuditShow" xml:space="preserve">
     <value>Show</value>
@@ -1200,7 +1200,7 @@ Any device past {0} signs in with fewer features.</value>
     <value>Show older</value>
   </data>
   <data name="AuditMineEnd" xml:space="preserve">
-    <value>That's everything from the last year.</value>
+    <value>That's everything.</value>
   </data>
   <data name="AccountDisabled" xml:space="preserve">
     <value>Account disabled</value>

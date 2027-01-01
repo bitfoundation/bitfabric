@@ -521,7 +521,7 @@
     <value>Fingerprint</value>
   </data>
     <data name="AppHomeFingerprintText" xml:space="preserve">
-    <value>Sign in with a touch, without a password.</value>
+    <value>Sign in with a touch instead of a password, using a passkey.</value>
   </data>
     <data name="AppHomeThePhoneLooksAtYourFace" xml:space="preserve">
     <value>The phone looks at your face...</value>
@@ -584,7 +584,7 @@
     <value>Enterprise single sign-on</value>
   </data>
     <data name="AppHomeEnterpriseSingleSignOnText" xml:space="preserve">
-    <value>Staff sign in with their company account, through Keycloak.</value>
+    <value>Staff sign in with their company account, through Microsoft Entra ID or Keycloak.</value>
   </data>
     <data name="AppHomeOnTheirCompanySOwnSignInPage" xml:space="preserve">
     <value>...on their company's own sign-in page, with one account for every app at work...</value>

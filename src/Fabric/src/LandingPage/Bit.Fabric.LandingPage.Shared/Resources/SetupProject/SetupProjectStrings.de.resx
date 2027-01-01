@@ -158,7 +158,7 @@
     <value>Auf diesem Computer startklar machen</value>
   </data>
     <data name="SetupProjectLookAroundText" xml:space="preserve">
-    <value>In wenigen Minuten öffnet sich deine App im Browser, und VS Code öffnet dein Projekt.</value>
+    <value>In wenigen Minuten ist dein Projekt bereit, und VS Code öffnet es.</value>
   </data>
     <data name="SetupProjectWaitingForAddress" xml:space="preserve">
     <value>Füge oben die Adresse deines Repositorys ein, dann erscheint hier die Zeile für diesen Computer.</value>

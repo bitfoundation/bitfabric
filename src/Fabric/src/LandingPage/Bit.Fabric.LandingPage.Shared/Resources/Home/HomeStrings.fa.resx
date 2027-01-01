@@ -256,6 +256,9 @@
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>از یک پروژهٔ خالی شروع نمی‌کنید. آنچه هر اپی لازم دارد پیش از اولین prompt شما ساخته و تست شده، در repository خودتان، جایی که AI شما می‌تواند همه‌اش را بخواند و تغییر دهد.</value>
   </data>
+    <data name="AppHomeDayOneFilms" xml:space="preserve">
+      <value>روی ⓘ هر کارت بزنید تا آن را در یک فیلم کوتاه ببینید.</value>
+    </data>
     <data name="AppHomeDayOneAssistant" xml:space="preserve">
     <value>یک دستیار AI داخل اپ شما</value>
   </data>
@@ -284,7 +287,7 @@
     <value>متوقف می‌شود</value>
   </data>
     <data name="AppHomeStopsWhat" xml:space="preserve">
-    <value>فقط آنچه روی bitfabric.co اجرا می‌شود: پایش، هشدارها و صفحه‌های وضعیت.</value>
+    <value>آنچه روی bitfabric.co اجرا می‌شود: پایش، هشدارها، صفحه‌های وضعیت و لایسنس‌های جدید. اگر ۹۰ روز پشت سر هم کسی لایسنس صادر نکند، می‌توانید توسعهٔ همهٔ پروژه‌ها را بدون لایسنس ادامه دهید.</value>
   </data>
     <data name="AppHomeStopsHealth" xml:space="preserve">
     <value>گزارش سلامت اپ شما HTTP ساده است، پس هر ابزار پایش دیگری می‌تواند آن را بخواند، و تاریخچهٔ سلامت و گزارش‌های SLA شما قابل خروجی گرفتن است.</value>

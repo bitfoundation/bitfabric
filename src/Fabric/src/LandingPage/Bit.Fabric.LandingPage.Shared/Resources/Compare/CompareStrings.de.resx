@@ -149,7 +149,7 @@
     <value>Was bit Fabric kostet</value>
   </data>
   <data name="CompareCostText" xml:space="preserve">
-    <value>Die Lizenz Ihres ersten Projekts ist kostenlos; 10 € pro Monat decken bis zu 3 Projekte mit Überwachung und Scans ab, 80 € pro Monat alle Projekte. Der Betrieb Ihrer App kostet einen Linux-Server, etwa {0} pro Monat, und eine Domain, dazu das KI-Abo, das Sie bereits haben, ab 10 $ pro Monat. Credits von uns gibt es nicht.</value>
+    <value>Die Lizenz Ihres ersten Projekts ist kostenlos; 10 € pro Monat decken bis zu 3 Projekte mit Überwachung und Scans ab, solange Ihr Jahresumsatz plus Finanzierung unter 1 Million € liegt, und 80 € pro Monat alle Projekte. Der Betrieb Ihrer App kostet einen Linux-Server, etwa {0} pro Monat, und eine Domain, dazu das KI-Abo, das Sie bereits haben, ab 10 $ pro Monat. Credits von uns gibt es nicht.</value>
   </data>
   <data name="CompareSourcesIntro" xml:space="preserve">
     <value>Jede Seite wurde am {0} gelesen. Die Zahlen in der Tabelle führen hierher.</value>
@@ -197,7 +197,7 @@
     <value>Startet mit vollem Funktionsumfang auf fünf Plattformen, und jedes Teil davon liegt in Ihren eigenen Konten</value>
   </data>
   <data name="CompareOursDayOne" xml:space="preserve">
-    <value>Eine vollständige Identitätslösung, viele Unternehmen in einer App, ein Adminbereich, ein KI-Assistent, viele Sprachen und Offline-Synchronisierung, gebaut und getestet</value>
+    <value>Eine vollständige Identitätslösung, viele Unternehmen in einer App, ein KI-Assistent und viele Sprachen, gebaut und getestet. Ein Adminbereich oder ein Onlineshop, wenn Sie einen davon wählen, und Offline-Synchronisierung, wenn Sie sie einschalten</value>
   </data>
   <data name="CompareOursWhere" xml:space="preserve">
     <value>Ihre App läuft auf Ihrem eigenen Server. Die Datenbank Ihrer App, die Konten Ihrer Benutzer und Ihre Schlüssel gehören Ihnen, und jede Zeile liegt in Ihrem eigenen Repository</value>
@@ -215,7 +215,7 @@
     <value>Ihre Wahl: Copilot, Codex, Claude, Gemini, Antigravity oder Cursor, oder ein Modell auf Ihrem eigenen Computer. bit Fabric sieht niemals Ihre Prompts</value>
   </data>
   <data name="CompareOursGoingLive" xml:space="preserve">
-    <value>Ihre KI richtet die Pipeline ein, die Ihre App über GitHub auf einen von Ihnen gemieteten Linux-Server bereitstellt. Ihre Live-App ist für Ihre KI schreibgeschützt</value>
+    <value>Ihre KI richtet die Pipeline ein, die Ihre App über GitHub auf Azure, AWS oder dem Hoster Ihrer Wahl bereitstellt. Ihre Live-App ist für Ihre KI schreibgeschützt</value>
   </data>
   <data name="CompareOursSecurity" xml:space="preserve">
     <value>Gebaut und getestet vor Ihrem ersten Prompt: Kein Datenbankschlüssel erreicht den Browser, und Ihre Live-App ist für Ihre KI schreibgeschützt</value>
@@ -239,13 +239,13 @@
     <value>Eine Zeile installiert alles</value>
   </data>
   <data name="CompareGapInstallText" xml:space="preserve">
-    <value>Alles, was Ihr Projekt braucht, kommt in Ihren Benutzerordner, ohne Administratorrechte.</value>
+    <value>Die Tools, die Ihr Projekt braucht, werden für Ihren Benutzer installiert, meist ohne Administratorrechte. Windows fragt vielleicht einmal, ob eine Änderung erlaubt ist.</value>
   </data>
   <data name="CompareGapServerTitle" xml:space="preserve">
     <value>Ihr eigener Server, etwa {0} pro Monat</value>
   </data>
   <data name="CompareGapServerText" xml:space="preserve">
-    <value>Ein beliebiger Linux-Server bei einem Hoster Ihrer Wahl, sodass Ihre App und die Daten Ihrer Benutzer bei Ihnen bleiben. Ihre KI richtet das Deployment mit Ihnen ein.</value>
+    <value>Das gilt für einen eigenen Linux-Server. Sie können auch Azure, AWS oder eine andere Cloud wählen, die Ihre App für Sie betreibt. Ihre App und die Daten Ihrer Benutzer bleiben bei Ihnen, und Ihre KI richtet das Deployment mit Ihnen ein.</value>
   </data>
   <data name="CompareGapStackTitle" xml:space="preserve">
     <value>Ein Stack, für Sie ausgewählt und getestet</value>
@@ -257,7 +257,7 @@
     <value>Nach einer Zeile bereit zum Bauen</value>
   </data>
   <data name="CompareGapMoreInstallText" xml:space="preserve">
-    <value>Neben Ihrem Agenten installiert die Zeile die Tools, die Ihr Projekt braucht, in Ihren Benutzerordner, ohne Administratorrechte.</value>
+    <value>Neben Ihrem Agenten installiert die Zeile die Tools, die Ihr Projekt braucht, für Ihren Benutzer, meist ohne Administratorrechte. Windows fragt vielleicht einmal, ob eine Änderung erlaubt ist.</value>
   </data>
   <data name="CompareQuestionWhichAi" xml:space="preserve">
     <value>Welche KI kann ich verwenden?</value>
@@ -269,13 +269,13 @@
     <value>Ist bit Fabric kostenlos?</value>
   </data>
   <data name="CompareAnswerFree" xml:space="preserve">
-    <value>Die Lizenz Ihres ersten Projekts ist kostenlos, und jedes neue Projekt startet mit einer {0}-tägigen Testphase, ohne Konto und ohne Karte. {1} pro Monat decken bis zu {2} Projekte mit Überwachung und Scans ab, {3} pro Monat alle Projekte. Ihr KI-Abo, Ihren Server und Ihre Domain bezahlen Sie bei den Unternehmen, die Sie wählen. Egal was Sie zahlen, die App, die Sie gebaut haben, gehört Ihnen und funktioniert weiter.</value>
+    <value>Die Lizenz Ihres ersten Projekts ist kostenlos, und jedes neue Projekt startet mit einer {0}-tägigen Testphase, ohne Konto und ohne Karte. {1} pro Monat decken bis zu {2} Projekte mit Überwachung und Scans ab, solange Ihr Jahresumsatz plus Finanzierung unter 1 Million € liegt, und {3} pro Monat alle Projekte. Ihr KI-Abo, Ihren Server und Ihre Domain bezahlen Sie bei den Unternehmen, die Sie wählen. Egal was Sie zahlen, die App, die Sie gebaut haben, gehört Ihnen und funktioniert weiter.</value>
   </data>
   <data name="CompareQuestionHosting" xml:space="preserve">
     <value>Hostet bit Fabric meine App?</value>
   </data>
   <data name="CompareAnswerHosting" xml:space="preserve">
-    <value>Nein, bewusst nicht. Ihre App läuft auf einem Linux-Server Ihrer Wahl, gemietet oder eigen, daher liegt nichts davon bei uns. Ihre KI richtet das Deployment über GitHub ein.</value>
+    <value>Nein, bewusst nicht. Ihre App läuft auf Azure, AWS oder beim Hoster Ihrer Wahl: in einer Cloud, die sie für Sie betreibt, oder auf einem eigenen Linux-Server. Nichts davon liegt bei uns. Ihre KI richtet das Deployment über GitHub ein.</value>
   </data>
   <data name="CompareQuestionReplaceAgent" xml:space="preserve">
     <value>Ersetzt bit Fabric meinen KI-Agenten?</value>
@@ -434,7 +434,7 @@
     <value>Base44 betreibt Ihre App, ihre Daten und die Konten Ihrer Benutzer als Dienst in der Beta, bezahlt aus Integrations-Credits. Eine Möglichkeit, sie auf Ihrem eigenen Server zu betreiben, war in seiner Dokumentation nicht zu finden</value>
   </data>
   <data name="CompareBase44StopPaying" xml:space="preserve">
-    <value>Beim monatlichen Credit-Limit geht es nur mit einem höheren Tarif weiter; Aufstockungen werden nicht beschrieben</value>
+    <value>Ihre App bleibt live, aber ihre eigene Domain funktioniert nicht mehr, Sie können ihren Code nicht bearbeiten, und die Datenbank einer neuen App fasst höchstens 200 MB. Beim monatlichen Credit-Limit geht es nur mit einem höheren Tarif weiter; Aufstockungen werden nicht beschrieben</value>
   </data>
   <data name="CompareBase44Platforms" xml:space="preserve">
     <value>Web und eine mobile App, die Ihre veröffentlichte App anzeigt, mit Dateien für die Stores ab Builder. Desktop-Apps für Ihre Benutzer waren in seiner Dokumentation nicht zu finden</value>

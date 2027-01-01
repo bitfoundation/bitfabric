@@ -521,7 +521,7 @@
     <value>Fingerabdruck</value>
   </data>
     <data name="AppHomeFingerprintText" xml:space="preserve">
-    <value>Anmelden mit einer Berührung, ohne Passwort.</value>
+    <value>Anmelden mit einer Berührung statt mit einem Passwort, per Passkey.</value>
   </data>
     <data name="AppHomeThePhoneLooksAtYourFace" xml:space="preserve">
     <value>Das Smartphone erkennt Ihr Gesicht...</value>
@@ -584,7 +584,7 @@
     <value>Single Sign-on für Unternehmen</value>
   </data>
     <data name="AppHomeEnterpriseSingleSignOnText" xml:space="preserve">
-    <value>Mitarbeitende melden sich mit ihrem Firmenkonto an, über Keycloak.</value>
+    <value>Mitarbeitende melden sich mit ihrem Firmenkonto an, über Microsoft Entra ID oder Keycloak.</value>
   </data>
     <data name="AppHomeOnTheirCompanySOwnSignInPage" xml:space="preserve">
     <value>... auf der Anmeldeseite ihrer eigenen Firma, mit einem Konto für jede App bei der Arbeit ...</value>

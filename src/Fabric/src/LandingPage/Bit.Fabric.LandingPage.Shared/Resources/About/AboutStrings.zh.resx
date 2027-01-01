@@ -140,7 +140,7 @@
     <value>经线：第一天就已就绪</value>
   </data>
   <data name="AboutWarpText" xml:space="preserve">
-    <value>每个应用都需要的东西，在你的第一条提示词之前就已构建并测试好：完整的身份认证解决方案、一个应用服务多家公司、管理面板、AI 助手、任意语言，以及适用于每种设备的应用。</value>
+    <value>每个应用都需要的东西，在你的第一条提示词之前就已构建并测试好：完整的身份认证解决方案、一个应用服务多家公司、AI 助手、任意语言，以及适用于每种设备的应用。</value>
   </data>
   <data name="AboutWeftTitle" xml:space="preserve">
     <value>纬线：你的想法</value>
@@ -176,7 +176,7 @@
     <value>一行命令，然后安静运行</value>
   </data>
   <data name="AboutPrincipleQuietText" xml:space="preserve">
-    <value>你粘贴的那一行命令不会问你任何问题，并会逐步显示进展。如果某一步失败，它会说明失败的原因，以及能修复它的确切命令。</value>
+    <value>你粘贴的那一行命令会逐步显示进展。你只需在浏览器中登录一次 GitHub，Windows 可能会询问一次是否允许更改。如果某一步失败，它会说明失败的原因，以及能修复它的确切命令。</value>
   </data>
   <data name="AboutPrincipleExplainTitle" xml:space="preserve">
     <value>事前说明</value>

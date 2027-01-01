@@ -1179,7 +1179,7 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Je wijzigingen, aanmeldingen en beveiligingsgebeurtenissen</value>
   </data>
   <data name="AuditMineSubtitle" xml:space="preserve">
-    <value>Wat u hebt gedaan en wat er met uw account is gedaan. Een jaar bewaard.</value>
+    <value>Wat je hebt gedaan en wat er met je account is gedaan.</value>
   </data>
   <data name="AuditShow" xml:space="preserve">
     <value>Tonen</value>
@@ -1200,7 +1200,7 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Oudere tonen</value>
   </data>
   <data name="AuditMineEnd" xml:space="preserve">
-    <value>Dat is alles van het afgelopen jaar.</value>
+    <value>Dat is alles.</value>
   </data>
   <data name="AccountDisabled" xml:space="preserve">
     <value>Account uitgeschakeld</value>

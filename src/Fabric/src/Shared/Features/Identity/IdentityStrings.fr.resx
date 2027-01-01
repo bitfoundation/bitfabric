@@ -1179,7 +1179,7 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
     <value>Vos modifications, connexions et événements de sécurité</value>
   </data>
   <data name="AuditMineSubtitle" xml:space="preserve">
-    <value>Ce que vous avez fait, et ce qui a été fait sur votre compte. Conservé un an.</value>
+    <value>Ce que vous avez fait, et ce qui a été fait sur votre compte.</value>
   </data>
   <data name="AuditShow" xml:space="preserve">
     <value>Afficher</value>
@@ -1200,7 +1200,7 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
     <value>Afficher plus ancien</value>
   </data>
   <data name="AuditMineEnd" xml:space="preserve">
-    <value>C'est tout pour l'année écoulée.</value>
+    <value>C'est tout.</value>
   </data>
   <data name="AccountDisabled" xml:space="preserve">
     <value>Compte désactivé</value>

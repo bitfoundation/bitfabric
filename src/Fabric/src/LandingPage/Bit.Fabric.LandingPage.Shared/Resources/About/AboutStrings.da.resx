@@ -140,7 +140,7 @@
     <value>Kæden: klar fra første dag</value>
   </data>
   <data name="AboutWarpText" xml:space="preserve">
-    <value>Det, enhver app har brug for, bygget og testet før din første prompt: en komplet identitetsløsning, mange firmaer i én app, et adminpanel, en AI-assistent, alle sprog og apps til alle enheder.</value>
+    <value>Det, enhver app har brug for, bygget og testet før din første prompt: en komplet identitetsløsning, mange firmaer i én app, en AI-assistent, alle sprog og apps til alle enheder.</value>
   </data>
   <data name="AboutWeftTitle" xml:space="preserve">
     <value>Skuddet: din idé</value>
@@ -176,7 +176,7 @@
     <value>Én linje, og så ro</value>
   </data>
   <data name="AboutPrincipleQuietText" xml:space="preserve">
-    <value>Linjen, du indsætter, spørger dig ikke om noget og viser hvert trin, mens det sker. Hvis et trin fejler, siger den, hvad der fejlede, og præcis hvilken linje der løser det.</value>
+    <value>Linjen, du indsætter, viser hvert trin, mens det sker. Den har kun brug for, at du logger ind på GitHub én gang i din browser, og Windows kan spørge én gang, om en ændring er tilladt. Hvis et trin fejler, siger den, hvad der fejlede, og præcis hvilken linje der løser det.</value>
   </data>
   <data name="AboutPrincipleExplainTitle" xml:space="preserve">
     <value>Forklaret, før det sker</value>

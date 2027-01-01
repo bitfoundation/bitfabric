@@ -149,7 +149,7 @@
     <value>What bit Fabric costs</value>
   </data>
   <data name="CompareCostText" xml:space="preserve">
-    <value>Your first project's license is free; €10 a month covers up to 3 projects with monitoring and scans, and €80 a month every project. Running your app costs a Linux server, about {0} a month, and a domain, with the AI plan you already have on top, from $10 a month. There are no credits from us.</value>
+    <value>Your first project's license is free; €10 a month covers up to 3 projects with monitoring and scans, while your yearly revenue plus funding is under €1 million, and €80 a month all your projects. Running your app costs a Linux server, about {0} a month, and a domain, with the AI plan you already have on top, from $10 a month. There are no credits from us.</value>
   </data>
   <data name="CompareSourcesIntro" xml:space="preserve">
     <value>Each page was read on {0}. The numbers in the table lead here.</value>
@@ -197,7 +197,7 @@
     <value>Starts full featured on five platforms, with every piece of it in your own accounts</value>
   </data>
   <data name="CompareOursDayOne" xml:space="preserve">
-    <value>A complete identity solution, many companies in one app, an admin panel, an AI assistant, many languages and offline sync, built and tested</value>
+    <value>A complete identity solution, many companies in one app, an AI assistant and many languages, built and tested. An admin panel or an online store if you pick one, and offline sync if you turn it on</value>
   </data>
   <data name="CompareOursWhere" xml:space="preserve">
     <value>Your app runs on your own server. Your app's database, your users' accounts and your keys are yours, and every line is in your own repository</value>
@@ -215,7 +215,7 @@
     <value>Your choice: Copilot, Codex, Claude, Gemini, Antigravity or Cursor, or a model on your own computer. bit Fabric never sees your prompts</value>
   </data>
   <data name="CompareOursGoingLive" xml:space="preserve">
-    <value>Your AI sets up the pipeline that deploys your app to a Linux server you rent, through GitHub. Your live app is read-only to your AI</value>
+    <value>Your AI sets up the pipeline that deploys your app, through GitHub, to Azure, AWS or whichever host you choose. Your live app is read-only to your AI</value>
   </data>
   <data name="CompareOursSecurity" xml:space="preserve">
     <value>Built and tested before your first prompt: no database key reaches the browser, and your live app is read-only to your AI</value>
@@ -239,13 +239,13 @@
     <value>One line installs it all</value>
   </data>
   <data name="CompareGapInstallText" xml:space="preserve">
-    <value>Everything your project needs goes into your user folder, with no administrator rights.</value>
+    <value>The tools your project needs install for your user, mostly without administrator rights. Windows may ask once to allow a change.</value>
   </data>
   <data name="CompareGapServerTitle" xml:space="preserve">
     <value>Your own server, about {0} a month</value>
   </data>
   <data name="CompareGapServerText" xml:space="preserve">
-    <value>Any Linux server at a host you choose, so your app and your users' data stay with you. Your AI sets up the deployment with you.</value>
+    <value>That's the price of a Linux server of your own. You can also pick Azure, AWS or another cloud that runs your app for you. Your app and your users' data stay with you, and your AI sets up the deployment with you.</value>
   </data>
   <data name="CompareGapStackTitle" xml:space="preserve">
     <value>One stack, chosen and tested for you</value>
@@ -257,7 +257,7 @@
     <value>Ready to build after one line</value>
   </data>
   <data name="CompareGapMoreInstallText" xml:space="preserve">
-    <value>Besides your agent, the line installs the tools your project needs, into your user folder, with no administrator rights.</value>
+    <value>Besides your agent, the line installs the tools your project needs for your user, mostly without administrator rights. Windows may ask once to allow a change.</value>
   </data>
   <data name="CompareQuestionWhichAi" xml:space="preserve">
     <value>Which AI can I use?</value>
@@ -269,13 +269,13 @@
     <value>Is bit Fabric free?</value>
   </data>
   <data name="CompareAnswerFree" xml:space="preserve">
-    <value>Your first project's license is free, and every new project starts with a {0}-day trial, with no account and no card. {1} a month covers up to {2} projects with monitoring and scans, and {3} a month every project. Your AI plan, your server and your domain you pay to the companies you choose. Whatever you pay, the app you built stays yours and keeps working.</value>
+    <value>Your first project's license is free, and every new project starts with a {0}-day trial, with no account and no card. {1} a month covers up to {2} projects with monitoring and scans, while your yearly revenue plus funding is under €1 million, and {3} a month all your projects. Your AI plan, your server and your domain you pay to the companies you choose. Whatever you pay, the app you built stays yours and keeps working.</value>
   </data>
   <data name="CompareQuestionHosting" xml:space="preserve">
     <value>Does bit Fabric host my app?</value>
   </data>
   <data name="CompareAnswerHosting" xml:space="preserve">
-    <value>No, by design. Your app runs on a Linux server you choose, rented or your own, so nothing of it is with us. Your AI sets up its deployment through GitHub.</value>
+    <value>No, by design. Your app runs on Azure, AWS or whichever host you choose: a cloud that runs it for you, or a Linux server of your own. Nothing of it is with us. Your AI sets up its deployment through GitHub.</value>
   </data>
   <data name="CompareQuestionReplaceAgent" xml:space="preserve">
     <value>Does bit Fabric replace my AI agent?</value>
@@ -434,7 +434,7 @@
     <value>Base44 runs your app, its data and your users' accounts, as a service in beta paid from integration credits. A way to run them on your own server wasn't found in its documentation</value>
   </data>
   <data name="CompareBase44StopPaying" xml:space="preserve">
-    <value>At your monthly credit limit, the way on is a higher plan; no top-ups are described</value>
+    <value>Your app stays live, but its custom domain stops working, you can't edit its code, and a new app's database holds at most 200 MB. At your monthly credit limit, the way on is a higher plan; no top-ups are described</value>
   </data>
   <data name="CompareBase44Platforms" xml:space="preserve">
     <value>Web, and a mobile app that shows your published app, with files for the stores on Builder. Desktop apps for your users weren't found in its documentation</value>

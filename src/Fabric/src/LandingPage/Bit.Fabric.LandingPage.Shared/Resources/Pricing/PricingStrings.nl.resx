@@ -299,7 +299,7 @@
     <value>Eén project, voor jou of je bedrijf</value>
   </data>
   <data name="PricingPlanCoreTrial" xml:space="preserve">
-    <value>Een maand monitoring en scans om te proberen, vanaf de dag die jij kiest</value>
+    <value>Een maand monitoring en scans om te proberen, vanaf de dag die jij kiest: alleen hiervoor is een kaart nodig, waar {0} van af gaat</value>
   </data>
   <data name="PricingPlanProName" xml:space="preserve">
     <value>Pro</value>
@@ -341,7 +341,7 @@
     <value>Alles uit Pro</value>
   </data>
   <data name="PricingPlansMore" xml:space="preserve">
-    <value>Meer nodig? Telemetrie boven je abonnement kost {0} per GB per maand, en {2} extra sms-waarschuwingen kosten {1}. De prijs van een GB is niet het hele verhaal: de telemetrie hier is slim en bewaart alleen wat ertoe doet, zo lang als jij kiest, terwijl veel tools alles bewaren, rommel inbegrepen, of een willekeurig deel ervan.</value>
+    <value>Telemetrie is wat je app vastlegt terwijl hij draait: de fouten, de verzoeken en hoelang die duren. Meer nodig? Telemetrie boven je abonnement kost {0} per GB per maand, en {2} extra sms-waarschuwingen kosten {1}. De prijs van een GB is niet het hele verhaal: de telemetrie hier is slim en bewaart alleen wat ertoe doet, zo lang als jij kiest, terwijl veel tools alles bewaren, rommel inbegrepen, of een willekeurig deel ervan. Je kunt de telemetrie ook zonder extra kosten bewaren op de server waarop je app draait; daar blijven alleen de nieuwste gegevens staan.</value>
   </data>
   <data name="PricingTelemetrySmartQuestion" xml:space="preserve">
     <value>Waarom is onze telemetrie slim?</value>
@@ -485,7 +485,7 @@
     <value>Wat als ik meer sms of telemetrie nodig heb?</value>
   </data>
   <data name="PricingAnswerMore" xml:space="preserve">
-    <value>Telemetrie boven je abonnement kost {0} per GB per maand, en {2} extra sms-waarschuwingen kosten {1}, te gebruiken tot ze op zijn. Telemetrie bewaart alleen wat ertoe doet, dus weinig projecten hebben meer nodig.</value>
+    <value>Telemetrie boven je abonnement kost {0} per GB per maand, en {2} extra sms-waarschuwingen kosten {1}, te gebruiken tot ze op zijn. Telemetrie bewaart alleen wat ertoe doet, dus weinig projecten hebben meer nodig. Je kunt ze ook zonder extra kosten bewaren op de server waarop je app draait.</value>
   </data>
   <data name="PricingQuestionOpenSource" xml:space="preserve">
     <value>Is het gratis voor open-sourceprojecten en goede doelen?</value>

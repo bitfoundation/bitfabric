@@ -356,7 +356,7 @@
     <value>运行时可以四处看看</value>
   </data>
     <data name="NewProjectLookAroundText" xml:space="preserve">
-    <value>大约 {0} 分钟后，您的应用会在浏览器中打开。随后 VS Code 会打开，您的 AI 和第一条提示已准备就绪：阅读提示并按 Enter。</value>
+    <value>大约 {0} 分钟后，您的项目就准备好了。VS Code 会打开，您的 AI 和第一条提示已准备就绪：阅读提示并按 Enter。</value>
   </data>
     <data name="NewProjectNeedsTitle" xml:space="preserve">
     <value>您需要准备什么</value>

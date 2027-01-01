@@ -125,7 +125,7 @@
     <value>评估项目的成本，而不是单个 token 的价格：根据 Anthropic 自己的数据，一个任务需要多少 token；以及整个项目需要多少 token，而 bit Fabric 已经构建好了其中很大一部分，并减少了返工的轮次。</value>
   </data>
   <data name="CostLead" xml:space="preserve">
-    <value>token 的价格是你看到的第一个数字。你实际支付的费用取决于每个任务需要多少 token，以及整个项目需要多少个任务。这正是 bit Fabric 发挥作用的地方。</value>
+    <value>token 是一小段文本，也是 AI 的计费单位。token 的价格是你看到的第一个数字。你实际支付的费用取决于每个任务需要多少 token，以及整个项目需要多少个任务。这正是 bit Fabric 发挥作用的地方。</value>
   </data>
   <data name="CostBuiltTitle" xml:space="preserve">
     <value>已经构建好，你的 AI 无需在上面花费任何东西</value>

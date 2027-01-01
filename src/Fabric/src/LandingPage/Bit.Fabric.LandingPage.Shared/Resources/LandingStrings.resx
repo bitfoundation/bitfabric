@@ -169,6 +169,9 @@
     <data name="ReleasesEveryVersion" xml:space="preserve">
       <value>Every version</value>
     </data>
+    <data name="ReleasesNotesInEnglish" xml:space="preserve">
+      <value>These notes are in English only.</value>
+    </data>
     <data name="NewProjectNext" xml:space="preserve">
     <value>Next</value>
   </data>
@@ -293,7 +296,7 @@
     <value>What your project will probably cost</value>
     </data>
     <data name="AppHomeCostIntro" xml:space="preserve">
-    <value>These are this site's own monthly bills, a good start for yours. Switch off what you wouldn't use, or on what you would.</value>
+    <value>These are this site's own monthly bills, a good start for yours, before your AI plan and bit Fabric's own plan. Switch off what you wouldn't use, or on what you would.</value>
     </data>
     <data name="AppHomeCostOptimized" xml:space="preserve">
     <value>Cost optimized</value>

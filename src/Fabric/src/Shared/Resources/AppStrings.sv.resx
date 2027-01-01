@@ -120,16 +120,16 @@
   </resheader>
   <!-- Exceptions -->
   <data name="BadRequestException" xml:space="preserve">
-    <value>Ogiltig förfrågan</value>
+    <value>Något i den här begäran stämmer inte. Kontrollera den och försök igen.</value>
   </data>
   <data name="ConflictException" xml:space="preserve">
-    <value>Begäran kunde inte behandlas på grund av en konflikt</value>
+    <value>Det här krockar med något som redan finns. Ladda om sidan och försök igen.</value>
   </data>
   <data name="NotAuthorizedPageTitle" xml:space="preserve">
     <value>Inte auktoriserad</value>
   </data>
   <data name="ForbiddenException" xml:space="preserve">
-    <value>Åtkomst till den begärda resursen är förbjuden</value>
+    <value>Du har inte åtkomst till det här.</value>
   </data>
   <data name="ResourceValidationException" xml:space="preserve">
     <value>Ogiltig data i begäran</value>
@@ -138,7 +138,7 @@
     <value>Ett fel uppstod vid kommunikation med servern</value>
   </data>
   <data name="UnauthorizedException" xml:space="preserve">
-    <value>Din förfrågan saknar giltiga autentiseringsuppgifter</value>
+    <value>Logga in och försök igen.</value>
   </data>
   <data name="UnknownException" xml:space="preserve">
     <value>Ett okänt fel har uppstått</value>
@@ -150,7 +150,7 @@
     <value>Detta ändrades någon annanstans efter att du öppnade det, så din ändring sparades inte.</value>
   </data>
   <data name="ResourceNotFoundException" xml:space="preserve">
-    <value>Resursen hittades inte</value>
+    <value>Det gick inte att hitta. Det kan ha tagits bort.</value>
   </data>
   <data name="TooManyRequestsException" xml:space="preserve">
     <value>För många förfrågningar. Vänta en minut och försök igen.</value>
@@ -1458,7 +1458,7 @@
     <value>Öppna {0}</value>
   </data>
   <data name="AuditRowsAreKept" xml:space="preserve">
-    <value>Rader kan inte ändras eller tas bort. De rensas efter ett år.</value>
+    <value>Ingen kan ändra eller ta bort en rad. Gamla rader rensas automatiskt.</value>
   </data>
   <data name="AuditSomeoneFailedToSignIn" xml:space="preserve">
     <value>Någon försökte logga in på {0} men misslyckades.</value>

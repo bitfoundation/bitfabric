@@ -120,16 +120,16 @@
   </resheader>
   <!-- Exceptions -->
   <data name="BadRequestException" xml:space="preserve">
-    <value>Ongeldig verzoek</value>
+    <value>Er klopt iets niet in dit verzoek. Controleer het en probeer het opnieuw.</value>
   </data>
   <data name="ConflictException" xml:space="preserve">
-    <value>Het verzoek kon niet worden verwerkt vanwege een conflict in het verzoek</value>
+    <value>Dit botst met iets wat er al is. Laad de pagina opnieuw en probeer het nog eens.</value>
   </data>
   <data name="NotAuthorizedPageTitle" xml:space="preserve">
     <value>Niet geautoriseerd</value>
   </data>
   <data name="ForbiddenException" xml:space="preserve">
-    <value>Toegang tot de gevraagde bron is verboden</value>
+    <value>Je hebt hier geen toegang toe.</value>
   </data>
   <data name="ResourceValidationException" xml:space="preserve">
     <value>Gegevens van het verzoek zijn niet geldig</value>
@@ -138,7 +138,7 @@
     <value>Er is een fout opgetreden tijdens de communicatie met de server</value>
   </data>
   <data name="UnauthorizedException" xml:space="preserve">
-    <value>Uw verzoek mist geldige authenticatiegegevens</value>
+    <value>Meld je aan en probeer het opnieuw.</value>
   </data>
   <data name="UnknownException" xml:space="preserve">
     <value>Onbekende fout is opgetreden</value>
@@ -150,7 +150,7 @@
     <value>Dit is ergens anders gewijzigd nadat je het opende, dus je wijziging is niet opgeslagen.</value>
   </data>
   <data name="ResourceNotFoundException" xml:space="preserve">
-    <value>Bron niet gevonden</value>
+    <value>Dit is niet gevonden. Misschien is het verwijderd.</value>
   </data>
   <data name="TooManyRequestsException" xml:space="preserve">
     <value>Te veel verzoeken. Wacht een minuut en probeer het opnieuw.</value>
@@ -1458,7 +1458,7 @@
     <value>{0} openen</value>
   </data>
   <data name="AuditRowsAreKept" xml:space="preserve">
-    <value>Rijen kunnen niet worden gewijzigd of verwijderd. Ze worden na een jaar verwijderd.</value>
+    <value>Niemand kan een rij wijzigen of verwijderen. Oude rijen verdwijnen automatisch.</value>
   </data>
   <data name="AuditSomeoneFailedToSignIn" xml:space="preserve">
     <value>Iemand probeerde zich aan te melden bij {0} en dat mislukte.</value>

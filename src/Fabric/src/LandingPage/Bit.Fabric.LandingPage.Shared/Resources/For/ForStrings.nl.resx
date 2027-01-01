@@ -134,7 +134,7 @@
     <value>{0}, op een app die al gebouwd is</value>
   </data>
   <data name="ForLeadStart" xml:space="preserve">
-    <value>{0} opent een project dat al een complete identiteitsoplossing, een beheerpaneel en apps voor web, Android, iOS, Windows en macOS heeft, gebouwd en getest.</value>
+    <value>{0} opent een project dat al een complete identiteitsoplossing en apps voor web, Android, iOS, Windows en macOS heeft, gebouwd en getest, en een beheerpaneel of een webwinkel als je er een kiest.</value>
   </data>
   <data name="ForReadsTitle" xml:space="preserve">
     <value>Wat {0} in je project vindt</value>
@@ -224,7 +224,7 @@
     <value>Wat het kost</value>
   </data>
   <data name="ForCostFabricText" xml:space="preserve">
-    <value>Je eerste project is gratis, €10 per maand dekt maximaal 3 projecten en €80 elk project, en bit Fabric verkoopt geen AI-credits.</value>
+    <value>Je eerste project is gratis, €10 per maand dekt maximaal 3 projecten, zolang je jaaromzet plus financiering onder €1 miljoen blijft, en €80 elk project, en bit Fabric verkoopt geen AI-credits.</value>
   </data>
   <data name="ForCostServerTitle" xml:space="preserve">
     <value>Je server</value>
@@ -263,19 +263,19 @@
     <value>bit Fabric met je AI-agent: Copilot, Claude Code, Codex, Cursor en meer</value>
   </data>
   <data name="ForHubDescription" xml:space="preserve">
-    <value>Elk bit Fabric-project komt met de instructies, skills en hulpmiddelen die GitHub Copilot, Claude Code, Codex, Cursor, Antigravity, Gemini CLI, Junie en Devin Desktop vanzelf lezen. Of gebruik DeepSeek, Qwen, Kimi of een model op je computer.</value>
+    <value>Elk bit Fabric-project komt met de instructies en skills die GitHub Copilot, Claude Code, Codex, Cursor, Antigravity, Gemini CLI, Junie en Devin Desktop vanzelf lezen. Of gebruik DeepSeek, Qwen, Kimi of een model op je computer.</value>
   </data>
   <data name="ForHubTitle" xml:space="preserve">
     <value>Acht AI-agents kennen je project vóór je eerste prompt</value>
   </data>
   <data name="ForHubLead" xml:space="preserve">
-    <value>Elk vindt zijn instructies, de skills waardoor hij werkt als een team, en zijn hulpmiddelen in bestanden die je project al heeft. Open het project vandaag in de agent waarvoor je betaalt, en morgen in een andere.</value>
+    <value>Elk vindt zijn instructies en de skills waardoor hij werkt als een team in bestanden die je project al heeft, en zes van de acht vinden daar ook hun hulpmiddelen. Open het project vandaag in de agent waarvoor je betaalt, en morgen in een andere.</value>
   </data>
   <data name="ForMatrixTitle" xml:space="preserve">
     <value>Wat elk vanzelf leest</value>
   </data>
   <data name="ForMatrixIntro" xml:space="preserve">
-    <value>Niets te installeren of te plakken: deze bestanden komen met elk project.</value>
+    <value>Deze bestanden komen met elk project. In Antigravity en Devin Desktop voeg je de hulpmiddelen zelf toe.</value>
   </data>
   <data name="ForColumnAgent" xml:space="preserve">
     <value>Agent</value>
@@ -593,10 +593,10 @@
     <value>Devin Desktop, waar windsurf.com nu naartoe leidt, op een bit Fabric-project: AGENTS.md en de skills van het project, vanzelf gelezen en aangeroepen met een slash, en daarna hoe je begint en de abonnementen.</value>
   </data>
   <data name="ForDevinLead" xml:space="preserve">
-    <value>windsurf.com leidt nu hierheen. De agent leest AGENTS.md en de skills van het project vanzelf.</value>
+    <value>De nieuwe naam van Windsurf, een code-editor die AI-agents draait. De agent leest AGENTS.md en de skills van het project vanzelf.</value>
   </data>
   <data name="ForDevinCard" xml:space="preserve">
-    <value>Waar windsurf.com nu naartoe leidt.</value>
+    <value>De nieuwe naam van Windsurf, een code-editor die AI-agents draait.</value>
   </data>
   <data name="ForDevinDoesWell" xml:space="preserve">
     <value>Devin Desktop deelt zijn agent met Devin CLI, dus wat een project de een geeft, werkt in de ander.</value>
@@ -635,7 +635,7 @@
     <value>Draai een model op je eigen computer via Ollama of LM Studio, in GitHub Copilot, Claude Code of Codex, op een bit Fabric-project dat al gebouwd is.</value>
   </data>
   <data name="ForLocalLead" xml:space="preserve">
-    <value>Je prompts gaan naar een model op je eigen computer, en Copilot, Claude Code en Codex bouwen ermee op een project dat al een complete identiteitsoplossing, een beheerpaneel en apps voor vijf platformen heeft.</value>
+    <value>Je prompts gaan naar een model op je eigen computer, en Copilot, Claude Code en Codex bouwen ermee op een project dat al een complete identiteitsoplossing, een AI-assistent en apps voor vijf platformen heeft.</value>
   </data>
   <data name="ForLocalCard" xml:space="preserve">
     <value>Via Ollama of LM Studio, in Copilot, Claude Code of Codex.</value>
@@ -701,7 +701,7 @@
     <value>Gebruik DeepSeek, Qwen, Kimi, GLM of MiniMax met je eigen sleutel in GitHub Copilot of Claude Code, op een bit Fabric-project: waar de sleutel komt, hoe elk wordt verkocht, en wie je code ziet.</value>
   </data>
   <data name="ForChineseLead" xml:space="preserve">
-    <value>Jouw sleutel, de acties en voorwaarden van je maker: zet de sleutel in GitHub Copilot of Claude Code, en bouw op een project dat al een complete identiteitsoplossing, een beheerpaneel en apps voor vijf platformen heeft.</value>
+    <value>Jouw sleutel, de acties en voorwaarden van je maker: zet de sleutel in GitHub Copilot of Claude Code, en bouw op een project dat al een complete identiteitsoplossing, een AI-assistent en apps voor vijf platformen heeft.</value>
   </data>
   <data name="ForChineseCard" xml:space="preserve">
     <value>Met je eigen sleutel, in Copilot of Claude Code.</value>

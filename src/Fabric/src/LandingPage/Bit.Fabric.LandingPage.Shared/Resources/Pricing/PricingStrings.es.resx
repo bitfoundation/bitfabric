@@ -299,7 +299,7 @@
     <value>Un proyecto, para ti o tu empresa</value>
   </data>
   <data name="PricingPlanCoreTrial" xml:space="preserve">
-    <value>Un mes de monitorización y escaneos para probar, desde el día que elijas</value>
+    <value>Un mes de monitorización y escaneos para probar, desde el día que elijas: solo esto necesita una tarjeta, con un cargo de {0}</value>
   </data>
   <data name="PricingPlanProName" xml:space="preserve">
     <value>Pro</value>
@@ -341,7 +341,7 @@
     <value>Todo lo de Pro</value>
   </data>
   <data name="PricingPlansMore" xml:space="preserve">
-    <value>¿Necesitas más? La telemetría que supere tu plan cuesta {0} por GB al mes, y {2} alertas por SMS más cuestan {1}. El precio de un GB no lo es todo: aquí la telemetría es inteligente y guarda solo lo que importa durante el tiempo que elijas, mientras que muchas herramientas lo guardan todo, basura incluida, o una parte aleatoria.</value>
+    <value>La telemetría es lo que tu aplicación registra mientras funciona: sus errores, sus peticiones y cuánto tardan. ¿Necesitas más? La telemetría que supere tu plan cuesta {0} por GB al mes, y {2} alertas por SMS más cuestan {1}. El precio de un GB no lo es todo: aquí la telemetría es inteligente y guarda solo lo que importa durante el tiempo que elijas, mientras que muchas herramientas lo guardan todo, basura incluida, o una parte aleatoria. También puedes dejar la telemetría en el servidor en el que se ejecuta tu aplicación, sin coste adicional, donde solo se guardan las entradas más recientes.</value>
   </data>
   <data name="PricingTelemetrySmartQuestion" xml:space="preserve">
     <value>¿Por qué es inteligente nuestra telemetría?</value>
@@ -485,7 +485,7 @@
     <value>¿Y si necesito más SMS o telemetría?</value>
   </data>
   <data name="PricingAnswerMore" xml:space="preserve">
-    <value>La telemetría que supere tu plan cuesta {0} por GB al mes, y {2} alertas por SMS más cuestan {1}, que se usan hasta agotarse. La telemetría guarda solo lo que importa, así que pocos proyectos necesitan más.</value>
+    <value>La telemetría que supere tu plan cuesta {0} por GB al mes, y {2} alertas por SMS más cuestan {1}, que se usan hasta agotarse. La telemetría guarda solo lo que importa, así que pocos proyectos necesitan más. También puedes dejarla en el servidor en el que se ejecuta tu aplicación, sin coste adicional.</value>
   </data>
   <data name="PricingQuestionOpenSource" xml:space="preserve">
     <value>¿Es gratis para proyectos de código abierto y organizaciones benéficas?</value>

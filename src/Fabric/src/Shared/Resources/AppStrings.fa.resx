@@ -120,16 +120,16 @@
     </resheader>
     <!-- Exceptions -->
     <data name="BadRequestException" xml:space="preserve">
-    <value>درخواست نامعتبر</value>
+    <value>چیزی در این درخواست درست نیست. آن را بررسی کنید و دوباره امتحان کنید.</value>
   </data>
     <data name="ConflictException" xml:space="preserve">
-    <value>درخواست به دلیل مغایرت داشتن پردازش نشد</value>
+    <value>این با چیزی که از قبل هست تداخل دارد. صفحه را دوباره بارگذاری کنید و باز امتحان کنید.</value>
   </data>
     <data name="NotAuthorizedPageTitle" xml:space="preserve">
     <value>عدم دسترسی</value>
   </data>
     <data name="ForbiddenException" xml:space="preserve">
-    <value>دسترسی به منابع درخواست شده ممنوع است</value>
+    <value>شما به این دسترسی ندارید.</value>
   </data>
     <data name="ResourceValidationException" xml:space="preserve">
     <value>داده‌های درخواست معتبر نیستند</value>
@@ -138,7 +138,7 @@
     <value>هنگام برقراری ارتباط با سرور خطایی رخ داد</value>
   </data>
     <data name="UnauthorizedException" xml:space="preserve">
-    <value>درخواست شما فاقد اعتبارنامه معتبر احراز هویت است</value>
+    <value>لطفاً وارد شوید و دوباره امتحان کنید.</value>
   </data>
     <data name="UnknownException" xml:space="preserve">
     <value>خطای ناشناخته رخ داده است</value>
@@ -150,7 +150,7 @@
     <value>این مورد بعد از این‌که بازش کردید جای دیگری تغییر کرده است، برای همین تغییر شما ذخیره نشد.</value>
   </data>
     <data name="ResourceNotFoundException" xml:space="preserve">
-    <value>منبع یافت نشد</value>
+    <value>این پیدا نشد. شاید حذف شده باشد.</value>
   </data>
     <data name="TooManyRequestsException" xml:space="preserve">
     <value>تعداد درخواست‌ها زیاد است. لطفاً یک دقیقه صبر کنید و دوباره امتحان کنید.</value>
@@ -1459,7 +1459,7 @@
     <value>باز کردن {0}</value>
   </data>
   <data name="AuditRowsAreKept" xml:space="preserve">
-    <value>ردیف‌ها قابل تغییر یا حذف نیستند. پس از یک سال پاک می‌شوند.</value>
+    <value>هیچ‌کس نمی‌تواند ردیفی را تغییر دهد یا حذف کند. ردیف‌های قدیمی خودکار پاک می‌شوند.</value>
   </data>
   <data name="AuditSomeoneFailedToSignIn" xml:space="preserve">
     <value>کسی تلاش کرد وارد {0} شود و موفق نشد.</value>

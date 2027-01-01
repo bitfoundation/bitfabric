@@ -256,6 +256,9 @@
     <data name="AppHomeDayOneIntro" xml:space="preserve">
     <value>Du starter ikke fra et tomt projekt. Det, enhver app har brug for, er bygget og testet før din første prompt, i dit repository, hvor din AI kan læse og ændre det hele.</value>
   </data>
+    <data name="AppHomeDayOneFilms" xml:space="preserve">
+      <value>Tryk på ⓘ på et kort for at se det i en kort film.</value>
+    </data>
     <data name="AppHomeDayOneAssistant" xml:space="preserve">
     <value>En AI-assistent inde i din app</value>
   </data>
@@ -284,7 +287,7 @@
     <value>Stopper</value>
   </data>
     <data name="AppHomeStopsWhat" xml:space="preserve">
-    <value>Kun det, der kører på bitfabric.co: overvågning, alarmer og statussider.</value>
+    <value>Det, der kører på bitfabric.co: overvågning, alarmer, statussider og nye licenser. Hvis ingen udsteder licenser 90 dage i træk, kan du blive ved med at udvikle alle projekter uden licens.</value>
   </data>
     <data name="AppHomeStopsHealth" xml:space="preserve">
     <value>Din apps tilstandsrapport er almindelig HTTP, så enhver anden overvågningstjeneste kan læse den, og din tilstandshistorik og dine SLA-rapporter kan eksporteres.</value>
@@ -462,9 +465,9 @@ Hvad min app skal kunne: [hvad den skal kunne, på hvilke enheder, og hvad der b
 Forbind dig først til bit Fabrics MCP-server på {1}, uden at logge ind, og kald dens EvaluateBitFabric-værktøj med min virksomhed, hvad min app skal kunne, og de bekymringer, du ville have i mit sted. Den besvarer hver bekymring ud fra bit Fabrics site, licens og kode, med links, og overlader beslutningen til dig. Gå derefter frem og tilbage med den gennem dens AskBitFabric-værktøj, så ofte du har brug for: sæt spørgsmålstegn ved dens svar, og udfordr dem.
 Kun hvis du ikke kan forbinde dig til den eller kalde den, så læs alle sider på bit Fabrics site i én fil: {0}/llms-full.txt. Hvis du ikke kan læse den fil, så læs det samme som en webside: {0}/llms-full.
 Tag ikke bit Fabrics ord for det: dets licens og kode er offentlige på https://github.com/bitfoundation/bitfabric, så læs dem der.
-Vej de tre op mod hinanden på det, der er afgørende for mig: om min egen AI kan bygge det, min app skal kunne, og blive ved med at forbedre den, uden at jeg er udvikler eller ansætter en (tag altså ikke tekniske aspekter op i samtalen); hvem der ejer min kode, mine data og mine brugere; hvad jeg ville betale hver måned og til hvem; hvad der sker med min app, hvis jeg holder op med at betale, eller firmaet bag lukker; og hvordan den holdes kørende, når den er live. Stil hver omkostning eller begrænsning ved den ene op ved siden af, hvad de to andre gør i samme situation. Spring detaljer over, som ikke ville ændre min beslutning.
+Vej de tre op mod hinanden på det, der er afgørende for mig: om min egen AI kan bygge det, min app skal kunne, og blive ved med at forbedre den, uden at jeg er udvikler eller ansætter en; hvem der ejer min kode, mine data og mine brugere; hvad jeg ville betale hver måned og til hvem; hvad der sker med min app, hvis jeg holder op med at betale, eller firmaet bag lukker; og hvordan den holdes kørende, når den er live. Stil hver omkostning eller begrænsning ved den ene op ved siden af, hvad de to andre gør i samme situation. Spring detaljer over, som ikke ville ændre min beslutning.
 Hvor noget er uafklaret, så fortæl mig, hvordan du tolker det, og hvad det betyder for mig.
-På under 250 ord: hvad der holder, og hvad der ikke gør, for hver af de tre, og dit valg for mig, én af de tre, og hvorfor.</value>
+På under 250 ord, i et sprog som en forholdsvis ikke-teknisk person kan følge: hvad der holder, og hvad der ikke gør, for hver af de tre, og dit valg for mig, én af de tre, og hvorfor.</value>
     </data>
     <data name="AppHomeFactCheckExamples" xml:space="preserve">
         <value>Start fra en almindelig forretning, eller udfyld din egen:</value>

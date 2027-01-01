@@ -140,7 +140,7 @@
     <value>La chaîne : prête dès le premier jour</value>
   </data>
   <data name="AboutWarpText" xml:space="preserve">
-    <value>Ce dont toute application a besoin, construit et testé avant votre premier prompt : une solution d’identité complète, plusieurs entreprises dans une seule application, un panneau d’administration, un assistant IA, toutes les langues, et des applications pour chaque appareil.</value>
+    <value>Ce dont toute application a besoin, construit et testé avant votre premier prompt : une solution d’identité complète, plusieurs entreprises dans une seule application, un assistant IA, toutes les langues, et des applications pour chaque appareil.</value>
   </data>
   <data name="AboutWeftTitle" xml:space="preserve">
     <value>La trame : votre idée</value>
@@ -176,7 +176,7 @@
     <value>Une ligne, puis le calme</value>
   </data>
   <data name="AboutPrincipleQuietText" xml:space="preserve">
-    <value>La ligne que vous collez ne vous demande rien et affiche chaque étape au fur et à mesure. Si une étape échoue, elle indique ce qui a échoué et la ligne exacte qui le corrige.</value>
+    <value>La ligne que vous collez affiche chaque étape au fur et à mesure. Vous devez seulement vous connecter une fois à GitHub, dans votre navigateur, et Windows peut vous demander une fois d’autoriser une modification. Si une étape échoue, elle indique ce qui a échoué et la ligne exacte qui le corrige.</value>
   </data>
   <data name="AboutPrincipleExplainTitle" xml:space="preserve">
     <value>Expliqué avant que cela se produise</value>

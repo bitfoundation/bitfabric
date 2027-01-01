@@ -134,7 +134,7 @@
     <value>{0}, sobre una aplicación ya construida</value>
   </data>
   <data name="ForLeadStart" xml:space="preserve">
-    <value>{0} abre un proyecto que ya tiene una solución de identidad completa, un panel de administración y aplicaciones para web, Android, iOS, Windows y macOS, construidas y probadas.</value>
+    <value>{0} abre un proyecto que ya tiene una solución de identidad completa y aplicaciones para web, Android, iOS, Windows y macOS, construidas y probadas, y un panel de administración o una tienda online si eliges uno de ellos.</value>
   </data>
   <data name="ForReadsTitle" xml:space="preserve">
     <value>Lo que {0} encuentra en tu proyecto</value>
@@ -224,7 +224,7 @@
     <value>Lo que cuesta</value>
   </data>
   <data name="ForCostFabricText" xml:space="preserve">
-    <value>Tu primer proyecto es gratis, 10 € al mes cubren hasta 3 proyectos y 80 € todos los proyectos, y bit Fabric no vende créditos de IA.</value>
+    <value>Tu primer proyecto es gratis, 10 € al mes cubren hasta 3 proyectos, mientras tus ingresos anuales más la financiación no lleguen a 1 millón de euros, y 80 € todos los proyectos, y bit Fabric no vende créditos de IA.</value>
   </data>
   <data name="ForCostServerTitle" xml:space="preserve">
     <value>Tu servidor</value>
@@ -263,19 +263,19 @@
     <value>bit Fabric con tu agente de IA: Copilot, Claude Code, Codex, Cursor y más</value>
   </data>
   <data name="ForHubDescription" xml:space="preserve">
-    <value>Cada proyecto de bit Fabric incluye las instrucciones, skills y herramientas que GitHub Copilot, Claude Code, Codex, Cursor, Antigravity, Gemini CLI, Junie y Devin Desktop leen por su cuenta. O trae DeepSeek, Qwen, Kimi o un modelo en tu ordenador.</value>
+    <value>Cada proyecto de bit Fabric incluye las instrucciones y skills que GitHub Copilot, Claude Code, Codex, Cursor, Antigravity, Gemini CLI, Junie y Devin Desktop leen por su cuenta. O trae DeepSeek, Qwen, Kimi o un modelo en tu ordenador.</value>
   </data>
   <data name="ForHubTitle" xml:space="preserve">
     <value>Ocho agentes de IA conocen tu proyecto antes de tu primer prompt</value>
   </data>
   <data name="ForHubLead" xml:space="preserve">
-    <value>Cada uno encuentra sus instrucciones, las skills que lo hacen trabajar como un equipo y sus herramientas en archivos que tu proyecto ya tiene. Abre el proyecto hoy en el agente que pagas, y mañana en otro.</value>
+    <value>Cada uno encuentra sus instrucciones y las skills que lo hacen trabajar como un equipo en archivos que tu proyecto ya tiene, y seis de los ocho encuentran allí también sus herramientas. Abre el proyecto hoy en el agente que pagas, y mañana en otro.</value>
   </data>
   <data name="ForMatrixTitle" xml:space="preserve">
     <value>Lo que cada uno lee por su cuenta</value>
   </data>
   <data name="ForMatrixIntro" xml:space="preserve">
-    <value>Nada que instalar ni pegar: estos archivos vienen con cada proyecto.</value>
+    <value>Estos archivos vienen con cada proyecto. En Antigravity y Devin Desktop añades tú las herramientas.</value>
   </data>
   <data name="ForColumnAgent" xml:space="preserve">
     <value>Agente</value>
@@ -593,10 +593,10 @@
     <value>Devin Desktop, adonde ahora lleva windsurf.com, en un proyecto de bit Fabric: AGENTS.md y las skills del proyecto, leídos por su cuenta y llamados con una barra, y luego cómo empezar y sus planes.</value>
   </data>
   <data name="ForDevinLead" xml:space="preserve">
-    <value>windsurf.com ahora lleva aquí. Su agente lee por su cuenta AGENTS.md y las skills del proyecto.</value>
+    <value>El nuevo nombre de Windsurf, un editor de código que ejecuta agentes de IA. Su agente lee por su cuenta AGENTS.md y las skills del proyecto.</value>
   </data>
   <data name="ForDevinCard" xml:space="preserve">
-    <value>Adonde ahora lleva windsurf.com.</value>
+    <value>El nuevo nombre de Windsurf, un editor de código que ejecuta agentes de IA.</value>
   </data>
   <data name="ForDevinDoesWell" xml:space="preserve">
     <value>Devin Desktop comparte su agente con Devin CLI, así que lo que un proyecto le da a uno funciona en el otro.</value>
@@ -635,7 +635,7 @@
     <value>Ejecuta un modelo en tu propio ordenador con Ollama o LM Studio, en GitHub Copilot, Claude Code o Codex, sobre un proyecto de bit Fabric ya construido.</value>
   </data>
   <data name="ForLocalLead" xml:space="preserve">
-    <value>Tus prompts van a un modelo en tu propio ordenador, y Copilot, Claude Code y Codex construyen con él sobre un proyecto que ya tiene una solución de identidad completa, un panel de administración y aplicaciones para cinco plataformas.</value>
+    <value>Tus prompts van a un modelo en tu propio ordenador, y Copilot, Claude Code y Codex construyen con él sobre un proyecto que ya tiene una solución de identidad completa, un asistente de IA y aplicaciones para cinco plataformas.</value>
   </data>
   <data name="ForLocalCard" xml:space="preserve">
     <value>Con Ollama o LM Studio, en Copilot, Claude Code o Codex.</value>
@@ -701,7 +701,7 @@
     <value>Usa DeepSeek, Qwen, Kimi, GLM o MiniMax con tu propia clave en GitHub Copilot o Claude Code, sobre un proyecto de bit Fabric: dónde va la clave, cómo se vende cada uno y quién ve tu código.</value>
   </data>
   <data name="ForChineseLead" xml:space="preserve">
-    <value>Tu clave, las promociones de su fabricante y sus condiciones: pon la clave en GitHub Copilot o Claude Code, y construye sobre un proyecto que ya tiene una solución de identidad completa, un panel de administración y aplicaciones para cinco plataformas.</value>
+    <value>Tu clave, las promociones de su fabricante y sus condiciones: pon la clave en GitHub Copilot o Claude Code, y construye sobre un proyecto que ya tiene una solución de identidad completa, un asistente de IA y aplicaciones para cinco plataformas.</value>
   </data>
   <data name="ForChineseCard" xml:space="preserve">
     <value>Con tu propia clave, en Copilot o Claude Code.</value>
