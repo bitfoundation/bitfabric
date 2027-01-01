@@ -2173,8 +2173,8 @@
   <data name="MonitoringDisconnectHelp" xml:space="preserve">
     <value>bit Fabric glömmer sitt godkännande och slutar kontrollera, larma och skanna, men behåller historiken.</value>
   </data>
-  <data name="MonitoringSignInStays" xml:space="preserve">
-    <value>bit Fabrics inloggning i din app upphör när den går ut; den som godkände den kan avsluta den direkt i appens Inställningar, under Sessioner.</value>
+  <data name="MonitoringSignInEnds" xml:space="preserve">
+    <value>bit Fabric avslutar också sin inloggning i din app. Om den fortfarande finns i appens Inställningar, under Sessioner, kan den som godkände den avsluta den där.</value>
   </data>
   <data name="MonitoringCheckingTitle" xml:space="preserve">
     <value>Kontroller</value>

@@ -2174,8 +2174,8 @@
   <data name="MonitoringDisconnectHelp" xml:space="preserve">
     <value>bit Fabric forgets its approval and stops checking, alerting and scanning, and keeps the history.</value>
   </data>
-  <data name="MonitoringSignInStays" xml:space="preserve">
-    <value>bit Fabric's sign-in in your app ends when it expires; whoever approved it can end it at once in your app's Settings, under Sessions.</value>
+  <data name="MonitoringSignInEnds" xml:space="preserve">
+    <value>bit Fabric also ends its sign-in in your app. If your app's Settings still list it under Sessions, whoever approved it can end it there.</value>
   </data>
   <data name="MonitoringCheckingTitle" xml:space="preserve">
     <value>Checking</value>

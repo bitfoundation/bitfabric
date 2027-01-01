@@ -2173,8 +2173,8 @@
   <data name="MonitoringDisconnectHelp" xml:space="preserve">
     <value>bit Fabric vergisst seine Freigabe und hört auf zu prüfen, zu alarmieren und zu scannen, behält aber den Verlauf.</value>
   </data>
-  <data name="MonitoringSignInStays" xml:space="preserve">
-    <value>Die Anmeldung von bit Fabric in deiner App endet, wenn sie abläuft; wer sie freigegeben hat, kann sie in den Einstellungen deiner App unter „Sitzungen“ sofort beenden.</value>
+  <data name="MonitoringSignInEnds" xml:space="preserve">
+    <value>bit Fabric beendet auch seine Anmeldung in deiner App. Steht sie in den Einstellungen deiner App noch unter „Sitzungen“, kann sie dort beenden, wer sie freigegeben hat.</value>
   </data>
   <data name="MonitoringCheckingTitle" xml:space="preserve">
     <value>Prüfung</value>

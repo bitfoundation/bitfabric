@@ -418,6 +418,9 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
             connection = project.Connection = new() { MonitoringId = project.Id, TenantId = project.TenantId };
             await DbContext.ProjectConnections.AddAsync(connection, cancellationToken);
         }
+        // The approval this one replaces.
+        ProjectConnection replaced = new() { Issuer = connection.Issuer, ClientId = connection.ClientId, ProtectedRefreshToken = connection.ProtectedRefreshToken };
+
         connection.Issuer = pending.Issuer;
         connection.TokenEndpoint = pending.TokenEndpoint;
         connection.Resource = pending.Resource;
@@ -434,6 +437,8 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
         }
 
         await DbContext.SaveChangesAsync(cancellationToken);
+
+        oauthClient.HandBack(replaced);
 
         GrowthMetrics.Connect(approved: true, isReconnect, joinsProject: pending.ProjectId is not null, project.Environment);
 
@@ -511,10 +516,10 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
             await DbContext.SaveChangesAsync(cancellationToken);
         }
 
-        // The approval's tokens go: bit Fabric keeps no key to an app it no longer watches. The app has no way to be told
-        // (the template has no RFC 7009 revocation endpoint), so its session of bit Fabric ends when it expires, or at once
-        // from the app's own Settings, Sessions.
+        // The approval's tokens go: bit Fabric keeps no key to an app it no longer watches, and tells the app so.
+        var connection = await DbContext.ProjectConnections.AsNoTracking().FirstOrDefaultAsync(connection => connection.MonitoringId == id, cancellationToken);
         await DbContext.ProjectConnections.Where(connection => connection.MonitoringId == id).ExecuteDeleteAsync(cancellationToken);
+        oauthClient.HandBack(connection);
 
         // An incident still open stays open, since no round will tell when it ended, but stops escalating: nobody is to be
         // woken for an app nobody watches.
@@ -550,14 +555,16 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
     [HttpDelete("{id}")]
     public async Task Delete(Guid id, CancellationToken cancellationToken)
     {
-        var project = await DbContext.Monitorings.FirstOrDefaultAsync(project => project.Id == id, cancellationToken)
+        var project = await DbContext.Monitorings.Include(project => project.Connection).FirstOrDefaultAsync(project => project.Id == id, cancellationToken)
             ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.ResourceNotFoundException)]);
 
+        var connection = project.Connection;
         var slug = (await statusPages.Find(project.Id, cancellationToken))?.Slug;
 
         // Its connection, rounds, periods, starts and status page go with it (cascade).
         DbContext.Monitorings.Remove(project);
         await DbContext.SaveChangesAsync(cancellationToken);
+        oauthClient.HandBack(connection);
         await projectLinker.RemoveIfEmpty(project.TenantId, project.ProjectId, cancellationToken);
         await statusPages.PurgePublic(slug);
 

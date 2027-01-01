@@ -2173,8 +2173,8 @@
   <data name="MonitoringDisconnectHelp" xml:space="preserve">
     <value>bit Fabric vergeet zijn goedkeuring, stopt met controleren, waarschuwen en scannen, en bewaart de geschiedenis.</value>
   </data>
-  <data name="MonitoringSignInStays" xml:space="preserve">
-    <value>De aanmelding van bit Fabric in je app eindigt wanneer die verloopt; wie hem heeft goedgekeurd, kan hem meteen beëindigen in de Instellingen van je app, onder Sessies.</value>
+  <data name="MonitoringSignInEnds" xml:space="preserve">
+    <value>bit Fabric beëindigt ook zijn aanmelding in je app. Staat die nog in de Instellingen van je app, onder Sessies, dan kan wie hem heeft goedgekeurd hem daar beëindigen.</value>
   </data>
   <data name="MonitoringCheckingTitle" xml:space="preserve">
     <value>Controleren</value>

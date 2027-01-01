@@ -2173,8 +2173,8 @@
   <data name="MonitoringDisconnectHelp" xml:space="preserve">
     <value>ينسى bit Fabric موافقته ويتوقف عن الفحص والتنبيه والمسح، ويحتفظ بالسجل.</value>
   </data>
-  <data name="MonitoringSignInStays" xml:space="preserve">
-    <value>تنتهي جلسة تسجيل دخول bit Fabric في تطبيقك عند انتهاء صلاحيتها؛ ويمكن لمن وافق عليها إنهاؤها فورًا من إعدادات تطبيقك، ضمن الجلسات.</value>
+  <data name="MonitoringSignInEnds" xml:space="preserve">
+    <value>ينهي bit Fabric أيضًا جلسة تسجيل دخوله في تطبيقك. إن ظلت تظهر في إعدادات تطبيقك ضمن الجلسات، فيمكن لمن وافق عليها إنهاؤها من هناك.</value>
   </data>
   <data name="MonitoringCheckingTitle" xml:space="preserve">
     <value>الفحص</value>
