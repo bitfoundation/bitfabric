@@ -47,7 +47,8 @@
             var group = Notes.Groups[i];
             var anchor = $"highlights-{i + 1}";
 
-            <section @key="anchor" class="ah-band" id="ah-@anchor" aria-labelledby="ah-@anchor-title">
+            <section @key="anchor" class="ah-band" id="ah-@anchor" aria-labelledby="ah-@anchor-title"
+                     lang="@Notes.Language" dir="@(Notes.Language is "fa" ? "rtl" : "ltr")">
                 <header class="ah-band-head">
                     <AppHomeBandTitle Anchor="@anchor" Element="@sectionHeading" Text="@group.Title" />
                 </header>

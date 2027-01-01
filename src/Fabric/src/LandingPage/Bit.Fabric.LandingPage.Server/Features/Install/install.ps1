@@ -109,5 +109,8 @@
         Write-Host "bit Fabric: the setup stopped. $($_.Exception.Message)" -ForegroundColor Red
         Write-Host 'Nothing else on this computer was changed. Check your internet connection and paste the line again, or write to info@bitplatform.dev and we will help.'
         Write-Host ''
+
+        # Without bit on the computer, the bit command after this script could only add an error of its own
+        if (-not (Get-Command bit -ErrorAction SilentlyContinue)) { exit 1 }
     }
 }

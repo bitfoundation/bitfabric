@@ -39,6 +39,25 @@ public partial class HomePageSeoTests
         }
     }
 
+    /// <summary>The notes exist in English and Persian only, so the part that shows them names its own language and direction.</summary>
+    [TestMethod]
+    [DataRow("de-DE", "en", "ltr")]
+    [DataRow("ar-SA", "en", "ltr")]
+    [DataRow("fa-IR", "fa", "rtl")]
+    public async Task AVersionsNotes_Should_CarryTheLanguageTheyAreWrittenIn(string culture, string language, string direction)
+    {
+        await using var server = await StartPrerenderingServer();
+
+        var html = await GetPage(server, Googlebot, $"/{culture}{LandingRoutes.Release(ReleaseNotesCatalog.All[0].Version)}");
+
+        var notes = Regex.Matches(html, "<section[^>]* id=\"ah-highlights-\\d+\"[^>]*>");
+        Assert.IsNotEmpty(notes);
+        foreach (Match section in notes)
+        {
+            Assert.Contains($"lang=\"{language}\" dir=\"{direction}\"", section.Value);
+        }
+    }
+
     /// <summary>
     /// The one-line installers install the newest bit CLI the release notes list, not the newest on nuget.org, which can be
     /// a prerelease left out of the list because it has a problem (bitfabric-internal/specs/home-page.md, "The release
