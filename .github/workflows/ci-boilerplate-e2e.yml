@@ -24,8 +24,8 @@ on:
         description: Boilerplate Workbench, landing page and template tree tests
         type: boolean
         default: true
-      boilerplate_mac:
-        description: Boilerplate Mac app
+      boilerplate_apple:
+        description: Boilerplate iOS and Mac apps
         type: boolean
         default: true
       boilerplate_configurations:
@@ -534,11 +534,11 @@ jobs:
         test "$(dotnet msbuild TestProject2/src/Client/TestProject2.Client.Maui/TestProject2.Client.Maui.csproj -getProperty:AndroidEnableAssemblyCompression -p:TargetFramework=net11.0-android -p:Configuration=Release -p:Environment=Production)" = false
         rm -r "TestProject2"
 
-  # Apple's SDK checks the Mac app's entitlements as it builds, and builds the app only on a Mac. Last, as a Mac runner can take an hour to get.
-  build_boilerplate_mac:
-    name: create project with bit new with the defaults and build its mac app
+  # Builds them as a developer's Mac does, with no certificate or provisioning profile. Last, as a Mac runner can take an hour to get.
+  build_boilerplate_apple:
+    name: create project with bit new with the defaults and build its ios and mac apps
     needs: build_boilerplate_configurations
-    if: ${{ !cancelled() && inputs.boilerplate_mac }}
+    if: ${{ !cancelled() && inputs.boilerplate_apple }}
     runs-on: xcode-27
     timeout-minutes: 90
 
@@ -566,8 +566,9 @@ jobs:
     - name: Setup bit CLI
       uses: ./.github/actions/setup-bit-cli
 
-    - name: Create project with bit new and build its Mac app
+    - name: Create project with bit new and build its iOS and Mac apps
       working-directory: ${{ runner.temp }}
       run: |
-        bit new TestMac --platforms macos --template-package "$BIT_TEMPLATE_PACKAGE" --yes --no-trust --no-format --no-browsers
-        ls -d TestMac/src/Client/TestMac.Client.Maui/bin/*/net11.0-maccatalyst/*/*.app
+        bit new TestApple --platforms ios,macos --template-package "$BIT_TEMPLATE_PACKAGE" --yes --no-trust --no-format --no-browsers
+        ls -d TestApple/src/Client/TestApple.Client.Maui/bin/*/net11.0-ios/iossimulator-*/*.app
+        ls -d TestApple/src/Client/TestApple.Client.Maui/bin/*/net11.0-maccatalyst/*/*.app
