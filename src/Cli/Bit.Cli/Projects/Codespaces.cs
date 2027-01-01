@@ -34,7 +34,7 @@ public sealed partial class Codespaces(CliServices cli, string root, string repo
     public async Task<(IReadOnlyList<Codespace>? Codespaces, string? Error)> ListAsync(CancellationToken cancellationToken)
     {
         string[] list = ["codespace", "list", "--repo", repository, "--json", "name,displayName,gitStatus,state,lastUsedAt", "--limit", "100"];
-        var result = await Gh(list, cancellationToken);
+        var result = await ListAsync();
 
         if (result.Succeeded is false && NeedsCodespaceScopeRegex().IsMatch(result.Output))
         {
@@ -43,7 +43,7 @@ public sealed partial class Codespaces(CliServices cli, string root, string repo
 
             cli.Console.Out.MarkupLine("  [grey]The GitHub CLI's sign-in can't manage codespaces yet, so GitHub asks you to allow it in your browser.[/]");
             await cli.Runner.RunAsync(new ProcessSpec { FileName = "gh", Arguments = ["auth", "refresh", "--hostname", "github.com", "--scopes", "codespace"], WorkingDirectory = root, Interactive = true, Timeout = TimeSpan.FromMinutes(15) }, cancellationToken);
-            result = await Gh(list, cancellationToken);
+            result = await ListAsync();
         }
 
         if (result.Succeeded is false)
@@ -57,6 +57,8 @@ public sealed partial class Codespaces(CliServices cli, string root, string repo
         {
             return (null, $"Couldn't read the codespaces of {repository}: {exp.Message}");
         }
+
+        Task<ProcessResult> ListAsync() => cli.Console.RunWithStatusAsync($"Looking for the codespaces of {repository}", _ => Gh(list, cancellationToken));
     }
 
     public static IReadOnlyList<Codespace> ParseList(string json)
@@ -147,6 +149,9 @@ public sealed partial class Codespaces(CliServices cli, string root, string repo
         return (name, result);
     }
 
+    /// <summary>What gh codespace create says of who pays for the codespace, which may be an organization.</summary>
+    public static string? PaidBy(ProcessResult created) => created.OutputLines.FirstOrDefault(line => line.Contains("paid for by", StringComparison.Ordinal))?.TrimStart(' ', '✓');
+
     /// <summary>
     /// Runs the project in the codespace through gh codespace ssh, which starts a stopped codespace first, on a terminal of its
     /// own (-tt), so Ctrl+C reaches bit run there and closing this terminal stops it.
@@ -159,7 +164,7 @@ public sealed partial class Codespaces(CliServices cli, string root, string repo
     /// <summary>Forwards the ports to the same ones on this machine, until it's canceled.</summary>
     public Task<ProcessResult> ForwardAsync(string codespace, IReadOnlyList<int> ports, CancellationToken cancellationToken)
     {
-        return cli.Runner.RunAsync(new ProcessSpec { FileName = "gh", Arguments = ["codespace", "ports", "forward", .. ports.Select(port => $"{port}:{port}"), "--codespace", codespace], WorkingDirectory = root }, cancellationToken);
+        return cli.Runner.RunAsync(new ProcessSpec { FileName = "gh", Arguments = ["codespace", "ports", "forward", .. ports.Select(port => $"{port}:{port}"), "--codespace", codespace], WorkingDirectory = root, EndsWithBit = true }, cancellationToken);
     }
 
     public Task<ProcessResult> OpenAsync(string codespace, bool web, CancellationToken cancellationToken)

@@ -1,4 +1,5 @@
 ﻿using System.CommandLine;
+using System.Net.NetworkInformation;
 using Bit.Cli.Infrastructure;
 using Bit.Cli.Projects;
 using Bit.Cli.Templates;
@@ -13,6 +14,8 @@ namespace Bit.Cli.Commands;
 /// </summary>
 public static class CodespaceCommand
 {
+    private const string StoppedOne = "A stopped codespace costs only its storage, and GitHub deletes it after 30 days at most, with whatever in it isn't pushed.";
+
     private static readonly TimeSpan ProbeInterval = TimeSpan.FromSeconds(3);
 
     public static Command Create(Func<CliServices> services)
@@ -41,15 +44,10 @@ public static class CodespaceCommand
         command.SetAction(async (parseResult, cancellationToken) =>
         {
             var cli = services();
-            var found = await FindAsync(cli, parseResult, projectOptions, branchOption, codespaceOption, parseResult.GetValue(yesOption), pushes: true, cancellationToken);
+            var (exitCode, session, name) = await FindOrCreateAsync(cli, parseResult, cancellationToken);
 
-            if (found.Session is not { } session)
-                return found.ExitCode;
-
-            var name = found.Codespace?.Name ?? await CreateAsync(cli, session, parseResult.GetValue(machineOption), cancellationToken);
-
-            if (name is null)
-                return CliApp.ExitFailed;
+            if (session is null || name is null)
+                return exitCode;
 
             return await RunAsync(cli, session, name, parseResult.GetValue(noOpenOption) is false && cli.HasTerminal, cancellationToken);
         });
@@ -67,20 +65,18 @@ public static class CodespaceCommand
         code.SetAction(async (parseResult, cancellationToken) =>
         {
             var cli = services();
-            var found = await FindAsync(cli, parseResult, projectOptions, branchOption, codespaceOption, parseResult.GetValue(yesOption), pushes: true, cancellationToken);
+            var (exitCode, session, name) = await FindOrCreateAsync(cli, parseResult, cancellationToken);
 
-            if (found.Session is not { } session)
-                return found.ExitCode;
-
-            var name = found.Codespace?.Name ?? await CreateAsync(cli, session, parseResult.GetValue(machineOption), cancellationToken);
-
-            if (name is null)
-                return CliApp.ExitFailed;
+            if (session is null || name is null)
+                return exitCode;
 
             var opened = await session.Codespaces.OpenAsync(name, parseResult.GetValue(webOption), cancellationToken);
 
             if (opened.Succeeded)
+            {
+                SayItKeepsRunning(cli, name);
                 return CliApp.ExitOk;
+            }
 
             cli.Console.Fail($"Couldn't open the codespace {name}: {Codespaces.LastLine(opened)}");
             return CliApp.ExitFailed;
@@ -116,6 +112,7 @@ public static class CodespaceCommand
             }
 
             cli.Console.Step(StepStatus.Succeeded, "Stopped the codespace", codespace.Name);
+            cli.Console.Dim($"{StoppedOne} bit codespace delete deletes it now.");
             return CliApp.ExitOk;
         });
 
@@ -186,6 +183,18 @@ public static class CodespaceCommand
         command.Subcommands.Add(delete);
 
         return command;
+
+        async Task<(int ExitCode, Session? Session, string? Name)> FindOrCreateAsync(CliServices cli, ParseResult parseResult, CancellationToken cancellationToken)
+        {
+            var found = await FindAsync(cli, parseResult, projectOptions, branchOption, codespaceOption, parseResult.GetValue(yesOption), pushes: true, cancellationToken);
+
+            if (found.Session is not { } session)
+                return (found.ExitCode, null, null);
+
+            var name = found.Codespace?.Name ?? await CreateAsync(cli, session, parseResult.GetValue(machineOption), cancellationToken);
+
+            return (name is null ? CliApp.ExitFailed : CliApp.ExitOk, session, name);
+        }
     }
 
     private sealed record Session(Codespaces Codespaces, ProjectContext Project, string RelativeFolder, string Branch);
@@ -205,7 +214,7 @@ public static class CodespaceCommand
         if (prepared.Session is not { } session)
             return prepared;
 
-        var (list, error) = await cli.Console.RunWithStatusAsync($"Looking for the codespace of {session.Branch}", _ => session.Codespaces.ListAsync(cancellationToken));
+        var (list, error) = await session.Codespaces.ListAsync(cancellationToken);
 
         if (list is null)
         {
@@ -256,9 +265,9 @@ public static class CodespaceCommand
         var root = Path.GetFullPath(topLevel.Trim());
         var origin = await Git(cli, root, ["remote", "get-url", "origin"], cancellationToken);
 
-        if (RepositoryAddress.Parse(origin.Output.Trim()) is not { } address || address.Host.Equals("github.com", StringComparison.OrdinalIgnoreCase) is false)
+        if (RepositoryAddress.HostAndPath(origin.Output) is not var (host, path) || host.Equals("github.com", StringComparison.OrdinalIgnoreCase) is false)
             return new(cli.UsageError("not-on-github", origin.Succeeded
-                ? $"The repository's origin, {origin.Output.Trim()}, isn't on github.com, and GitHub Codespaces runs repositories on GitHub."
+                ? "The repository's origin isn't on github.com, and GitHub Codespaces runs repositories on GitHub."
                 : "The repository has no origin. Push it to GitHub first, e.g. with gh repo create."));
 
         var current = await Git(cli, root, ["symbolic-ref", "--quiet", "--short", "HEAD"], cancellationToken);
@@ -276,7 +285,7 @@ public static class CodespaceCommand
 
         var project = new ProjectContext { Name = name, Directory = directory, Platforms = new HashSet<Platform> { Platform.Web }, Parts = parts };
 
-        return new(CliApp.ExitOk, new Session(new Codespaces(cli, root, address.Path), project, Path.GetRelativePath(root, directory).Replace('\\', '/'), branch));
+        return new(CliApp.ExitOk, new Session(new Codespaces(cli, root, path), project, Path.GetRelativePath(root, directory).Replace('\\', '/'), branch));
     }
 
     /// <summary>The GitHub CLI, installed when it's missing, as bit setup installs it, and signed in to github.com, in the browser when there's a terminal.</summary>
@@ -346,7 +355,7 @@ public static class CodespaceCommand
         {
             if (upstream.Succeeded)
             {
-                cli.Console.Warn($"The codespace runs {branch} as GitHub has it, without the {(count == 1 ? "commit" : $"{count} commits")} that aren't pushed.");
+                cli.Console.Warn($"The codespace runs {branch} as GitHub has it, without what isn't pushed yet.");
                 return true;
             }
 
@@ -354,13 +363,15 @@ public static class CodespaceCommand
             return false;
         }
 
-        var pushed = await cli.Console.RunWithStatusAsync($"Pushing {branch}", _ => cli.Runner.RunAsync(new ProcessSpec
+        // In this terminal, for a question of git's and for what the repository's hooks say
+        var pushed = await cli.Runner.RunAsync(new ProcessSpec
         {
             FileName = "git",
             Arguments = upstream.Succeeded ? ["push"] : ["push", "--set-upstream", "origin", branch],
             WorkingDirectory = root,
+            Interactive = true,
             Timeout = TimeSpan.FromMinutes(5)
-        }, cancellationToken));
+        }, cancellationToken);
 
         if (pushed.Succeeded)
         {
@@ -368,13 +379,15 @@ public static class CodespaceCommand
             return true;
         }
 
-        cli.Console.Fail($"Couldn't push {branch}: {Codespaces.LastLine(pushed)}", pushed.Spec?.Attempt);
+        cli.Console.Fail($"Couldn't push {branch}.", pushed.Spec?.Attempt);
         return false;
     }
 
     private static async Task<string?> CreateAsync(CliServices cli, Session session, string? machine, CancellationToken cancellationToken)
     {
         string? name = null;
+
+        cli.Console.Dim("GitHub charges for a codespace's hours and its storage, beyond what your plan includes.");
 
         await new StepRunner(cli).RunAsync("codespace-create", $"Creating a codespace of {session.Branch}", async (progress, token) =>
         {
@@ -385,7 +398,7 @@ public static class CodespaceCommand
             if (created is null)
                 return StepResult.FromProcess(result, "", "Couldn't create a codespace", null) with { Hint = Codespaces.LastLine(result) };
 
-            return StepResult.Succeeded("Created a codespace", string.Join(", ", new[] { created, picked?.DisplayName ?? machine, picked?.PrebuildReady is true ? "from a prebuild" : null }.OfType<string>()));
+            return StepResult.Succeeded("Created a codespace", string.Join(", ", new[] { created, picked?.DisplayName ?? machine, picked?.PrebuildReady is true ? "from a prebuild" : null }.OfType<string>())) with { Hint = Codespaces.PaidBy(result) };
         }, cancellationToken);
 
         return name;
@@ -399,14 +412,21 @@ public static class CodespaceCommand
     private static async Task<int> RunAsync(CliServices cli, Session session, string codespace, bool open, CancellationToken cancellationToken)
     {
         var ports = Codespaces.Ports(session.Project);
-        var appUrl = ProjectSteps.ReadLaunchUrl(session.Project.ServerWebDirectory);
+        var taken = ports.Intersect(IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners().Select(listener => listener.Port)).ToList();
+        ports = [.. ports.Except(taken)];
+        var appUrl = ProjectSteps.ReadLaunchUrl(session.Project.ServerWebDirectory) is { } url && taken.Contains(new Uri(url).Port) is false ? url : null;
 
         cli.Console.Out.WriteLine();
         cli.Console.Out.MarkupLine($"  Running [bold]{Markup.Escape(session.Project.Name)}[/] in the codespace {Markup.Escape(codespace)}. [grey]Ctrl+C stops it.[/]");
 
         if (ports.Count > 0)
         {
-            cli.Console.Out.MarkupLine($"  [grey]Its ports {string.Join(", ", ports)} are forwarded to this machine, so the addresses it shows work here{(appUrl is null ? "" : $": the app is at {Markup.Escape(appUrl)}")}.[/]");
+            cli.Console.Out.MarkupLine($"  [grey]Forwarded to this machine, so the addresses it shows work here: {string.Join(", ", ports)}.{(appUrl is null ? "" : $" The app is at {Markup.Escape(appUrl)}.")}[/]");
+        }
+
+        if (taken.Count > 0)
+        {
+            cli.Console.Warn($"Taken on this machine: {string.Join(", ", taken)}. What answers there runs here, not in the codespace. Stop it, such as this project's own bit run, and run bit codespace again.");
         }
 
         cli.Console.Out.WriteLine();
@@ -434,7 +454,7 @@ public static class CodespaceCommand
             return CliApp.ExitFailed;
         }
 
-        cli.Console.Dim($"The codespace {codespace} keeps running until it's idle for its timeout, 30 minutes unless you changed it. bit codespace stop stops it now, and bit codespace delete deletes it.");
+        SayItKeepsRunning(cli, codespace);
 
         // 130 is Ctrl+C, which is how bit run is stopped
         return run.ExitCode is 0 or 130 ? CliApp.ExitOk : CliApp.ExitFailed;
@@ -465,6 +485,8 @@ public static class CodespaceCommand
             }
         }
     }
+
+    private static void SayItKeepsRunning(CliServices cli, string codespace) => cli.Console.Dim($"The codespace {codespace} keeps running until it's idle for its timeout, 30 minutes unless you changed it. bit codespace stop stops it now, and bit codespace delete deletes it. {StoppedOne}");
 
     private static async Task OpenWhenItAnswersAsync(CliServices cli, Uri url, CancellationToken cancellationToken)
     {
