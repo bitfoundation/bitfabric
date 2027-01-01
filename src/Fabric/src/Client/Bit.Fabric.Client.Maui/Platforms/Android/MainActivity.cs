@@ -39,9 +39,6 @@ public partial class MainActivity : MauiAppCompatActivity
     {
         Routes.WaitForNewWindow();
 
-        // https://github.com/dotnet/maui/issues/24742
-        Theme?.ApplyStyle(Resource.Style.OptOutEdgeToEdgeEnforcement, force: false);
-
         base.OnCreate(savedInstanceState);
 
         // What started the closed app. Android hands over the same intent again when it recreates the activity and when

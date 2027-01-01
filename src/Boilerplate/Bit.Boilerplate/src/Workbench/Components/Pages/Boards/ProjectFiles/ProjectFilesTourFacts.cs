@@ -228,7 +228,7 @@ public static class ProjectFilesTourFacts
             new GuideText("Run it anywhere in the project; `dnx` fetches the bit CLI, nothing is installed:"),
             new GuideCode(new(ProjectFilesFacts.TranslatorFile, ProjectFilesFacts.TranslateCommand, [])),
             new GuideText("Or `bit translate` with the bit CLI installed. `--check` calls no model and fails when a translation is missing, for CI; `-l fa` translates one language only."),
-            new GuideCallout(false, "A new language, in order", $"Add its code to `SupportedLanguages` (`\"it\"` for Italian); add its culture to `CultureInfoManager.SupportedCultures` (`{ProjectFilesFacts.CultureInfoManagerFile}`); add its prefixes to `DataPathPrefixes` in the Android app's `MainActivity.cs`, so its links open in the app; then run `bit translate`.")
+            new GuideCallout(false, "A new language, in order", $"Add its code to `SupportedLanguages` (`\"it\"` for Italian); add its culture to `CultureInfoManager.SupportedCultures` (`{ProjectFilesFacts.CultureInfoManagerFile}`); add its prefixes to `DataPathPrefixes` in the Android app's `MainActivity.cs`, so its links open in the app; add its file to `Platforms/Apple/InfoPlist`, with the iPhone's and the Mac's questions; then run `bit translate`.")
         ],
         new("italian", "You add \"it\" to SupportedLanguages and run bit translate. The .it.resx files are there, but the app offers no Italian. Why?",
         [

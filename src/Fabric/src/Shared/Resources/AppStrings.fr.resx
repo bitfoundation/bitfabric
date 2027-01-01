@@ -200,7 +200,7 @@
     <value>Vérifiez l’adresse ou revenez à la page d’accueil.</value>
   </data>
   <data name="UpdateWebViewThroughGooglePlay" xml:space="preserve">
-    <value>Veuillez mettre à jour le WebView via Google Play.</value>
+    <value>Certaines parties de l'application peuvent mal s'afficher ou ne pas fonctionner tant que vous n'avez pas mis à jour Android System WebView sur Google Play.</value>
   </data>
   <data name="Ok" xml:space="preserve">
     <value>OK</value>

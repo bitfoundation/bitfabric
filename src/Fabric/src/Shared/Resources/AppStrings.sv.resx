@@ -200,7 +200,7 @@
     <value>Kontrollera adressen eller gå tillbaka till startsidan.</value>
   </data>
   <data name="UpdateWebViewThroughGooglePlay" xml:space="preserve">
-    <value>Uppdatera webview via Google Play.</value>
+    <value>Delar av appen kan se fel ut eller inte fungera förrän du uppdaterar Android System WebView på Google Play.</value>
   </data>
   <data name="Ok" xml:space="preserve">
     <value>OK</value>

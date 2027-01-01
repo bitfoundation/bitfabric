@@ -196,23 +196,25 @@ public static class BlazorHybridFacts
     public static readonly string[][] WebViewSettings =
     [
         ["Windows", "WebView2", "Paints the theme's background before the page does (`DefaultBackgroundColor`), and once `CoreWebView2` is ready, answers its `PermissionRequested`: the microphone, reading the clipboard and notifications are allowed, every other kind is left to WebView2's own prompt"],
-        ["iOS, macOS", "WKWebView", "Goes back and forward with a swipe from the edge, opens links and other sites outside the app (`CustomWKNavigationDelegate`) and keeps what a frame loads, such as reCAPTCHA, inside, and makes it transparent"],
-        ["Android", "Android.Webkit.WebView", "No overscroll or haptic feedback; DOM storage and databases on; mixed content allowed only in Development; and `AppWebChromeClient`, which grants the page the microphone and nothing else"],
+        ["iOS, macOS", "WKWebView", "Goes back and forward with a swipe from the edge, opens links and other sites outside the app (`CustomWKNavigationDelegate`) and keeps what a frame loads, such as reCAPTCHA, inside, makes it transparent, and lets the page reach the edges of the screen and use the microphone"],
+        ["Android", "Android.Webkit.WebView", "No overscroll or haptic feedback; DOM storage, databases and zooming with two fingers on; mixed content allowed only in Development; and `AppWebChromeClient`, which grants the page the microphone and nothing else"],
         ["Linux", "WebKitGTK's `WebKit.WebView`", "Its developer tools on, the page's console written to the terminal in Development, new windows from JavaScript and media without a tap allowed, the theme's background painted before the page is; and its `OnPermissionRequest`: the microphone (sound only), the clipboard and notifications are allowed, every other kind is refused"]
     ];
 
     public static readonly GuideExcerpt WebViewCheck = new(AppFile, """
-        const int minimumSupportedWebViewVersion = 85;
+        const int minimumSupportedWebViewVersion = 111; // The first with every rule the styles use, color-mix the newest of them.
         // ...
         if (Version.TryParse(Android.Webkit.WebView.CurrentWebViewPackage?.VersionName, out var webViewVersion) &&
             webViewVersion.Major < minimumSupportedWebViewVersion)
         {
             var webViewName = Android.Webkit.WebView.CurrentWebViewPackage.PackageName;
             logger.LogWarning("{webViewName} version {version} is not supported.", webViewName, webViewVersion);
-            await App.Current!.Windows[0].Page!.DisplayAlertAsync("Boilerplate", localizer[nameof(AppStrings.UpdateWebViewThroughGooglePlay)], localizer[nameof(AppStrings.Ok)]);
-            await Launcher.OpenAsync($"https://play.google.com/store/apps/details?id={webViewName}");
+            if (await App.Current!.Windows[0].Page!.DisplayAlertAsync("Boilerplate", localizer[nameof(AppStrings.UpdateWebViewThroughGooglePlay)], localizer[nameof(AppStrings.Update)], localizer[nameof(AppStrings.Cancel)]))
+            {
+                await Launcher.OpenAsync($"https://play.google.com/store/apps/details?id={webViewName}");
+            }
         }
-        """, [1, 3, 4, 8, 9]);
+        """, [1, 3, 4, 8, 10]);
 
     public static readonly GuideExcerpt Storage = new(StorageFile, """
         public async ValueTask<string?> GetItem(string key)
@@ -266,7 +268,7 @@ public static class BlazorHybridFacts
                 return;
             }
 
-            var isDark = Application.Current!.UserAppTheme == AppTheme.Dark;
+            var isDark = Application.Current!.RequestedTheme is AppTheme.Dark;
 
             await Browser.OpenAsync(url, options: new()
             {

@@ -200,7 +200,7 @@
     <value>Controleer het adres of ga terug naar de startpagina.</value>
   </data>
   <data name="UpdateWebViewThroughGooglePlay" xml:space="preserve">
-    <value>Update de webview via Google Play.</value>
+    <value>Delen van de app kunnen er verkeerd uitzien of niet werken totdat Android System WebView in Google Play is bijgewerkt.</value>
   </data>
   <data name="Ok" xml:space="preserve">
     <value>Oké</value>

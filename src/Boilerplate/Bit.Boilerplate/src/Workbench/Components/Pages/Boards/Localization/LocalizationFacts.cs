@@ -357,7 +357,7 @@ public static class LocalizationFacts
             ("Nederlands", CreateCultureInfo("nl-NL")),
             ("فارسی", CreateCultureInfo("fa-IR")),
             // ... sv-SE, hi-IN, zh-CN, es-ES, fr-FR, ar-SA, de-DE, da-DK
-            // Adding new cultures requires changing MainActivity's DataPathPrefixes and Client.Web's index.html.
+            // Adding new cultures requires changing MainActivity's DataPathPrefixes, the Apple apps' Platforms/Apple/InfoPlist and Client.Web's index.html.
         ];
         """, [1, 8]);
 

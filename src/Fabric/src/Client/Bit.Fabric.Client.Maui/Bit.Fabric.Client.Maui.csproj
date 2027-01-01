@@ -122,7 +122,6 @@
     </PropertyGroup>
 
     <ItemGroup Condition="$(TargetFramework.Contains('-android'))">
-        <AndroidResource Include="Platforms\Android\Resources\**\styles.xml" />
         <GoogleServicesJson Condition="Exists('Platforms\Android\google-services.json')" Include="Platforms\Android\google-services.json" />
         <PackageReference Include="Xamarin.GooglePlayServices.Auth.Api.Phone" />
         <PackageReference Include="Xamarin.AndroidX.Credentials.PlayServicesAuth" />
@@ -133,6 +132,11 @@
     <ItemGroup>
         <!-- What iOS and macOS share -->
         <MauiPlatformSpecificFolder Include="Platforms\Apple" TargetPlatformIdentifiers="ios;maccatalyst" />
+    </ItemGroup>
+
+    <ItemGroup Condition="($(TargetFramework.Contains('-ios')) or $(TargetFramework.Contains('-maccatalyst'))) and '$(InvariantGlobalization)' != 'true'">
+        <!-- Info.plist's questions in the app's languages. They also bring the system's own words in the app, such as Paste, into those languages. -->
+        <BundleResource Include="Platforms\Apple\InfoPlist\*.strings" LogicalName="%(Filename).lproj/InfoPlist.strings" />
     </ItemGroup>
 
     <ItemGroup Condition="$(TargetFramework.Contains('-ios'))">

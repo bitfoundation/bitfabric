@@ -200,7 +200,7 @@
     <value>Revisa la dirección o vuelve a la página de inicio.</value>
   </data>
   <data name="UpdateWebViewThroughGooglePlay" xml:space="preserve">
-    <value>Por favor actualiza webview a través de Google Play.</value>
+    <value>Es posible que algunas partes de la aplicación se vean mal o no funcionen hasta que actualices Android System WebView en Google Play.</value>
   </data>
   <data name="Ok" xml:space="preserve">
     <value>Aceptar</value>

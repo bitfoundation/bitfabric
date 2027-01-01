@@ -191,7 +191,7 @@
     <value>यहाँ कुछ नहीं है।</value>
   </data>
   <data name="UpdateWebViewThroughGooglePlay" xml:space="preserve">
-    <value>कृपया गूगल प्ले के माध्यम से वेबव्यू अपडेट करें।</value>
+    <value>जब तक आप Google Play से Android System WebView अपडेट नहीं करते, ऐप के कुछ हिस्से ग़लत दिख सकते हैं या काम नहीं कर सकते।</value>
   </data>
   <data name="Ok" xml:space="preserve">
     <value>ठीक है</value>

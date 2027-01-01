@@ -191,7 +191,7 @@
     <value>لا يوجد شيء هنا</value>
   </data>
   <data name="UpdateWebViewThroughGooglePlay" xml:space="preserve">
-    <value>يرجى تحديث webview عبر Google Play</value>
+    <value>قد تظهر أجزاء من التطبيق بشكل غير صحيح أو لا تعمل حتى تقوم بتحديث Android System WebView من Google Play.</value>
   </data>
   <data name="Ok" xml:space="preserve">
     <value>موافق</value>

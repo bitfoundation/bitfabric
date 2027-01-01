@@ -216,7 +216,7 @@ public partial class Program
         Application.Run(form);
     }
 
-    /// <summary>The theme to launch with: the user's own pick, which ThemeService mirrors into IStorageService.</summary>
+    /// <summary>The theme to launch with: the user's own pick, which ThemeService stores in IStorageService.</summary>
     private static bool IsDarkTheme()
     {
         var theme = Services!.GetRequiredService<IStorageService>()

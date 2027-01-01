@@ -1,0 +1,2 @@
+"NSCameraUsageDescription" = "Appen använder kameran när du tar ett foto för att lägga till det, till exempel din profilbild";
+"NSMicrophoneUsageDescription" = "Appen använder mikrofonen för att diktera dina meddelanden till AI-chatten och prata med den i ett röstsamtal";

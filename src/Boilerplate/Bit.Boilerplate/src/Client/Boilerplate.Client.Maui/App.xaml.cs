@@ -88,18 +88,17 @@ public partial class App
             await deviceCoordinator.ApplyTheme(MauiProgram.IsDarkTheme());
             //-:cnd:noEmit
 #if Android
-            const int minimumSupportedWebViewVersion = 85;
-            // Download link for Android emulator (x86 or x86_64)
-            // https://www.apkmirror.com/apk/google-inc/chrome/chrome-85-0-4183-127-release/
-            // https://www.apkmirror.com/apk/google-inc/android-system-webview/android-system-webview-85-0-4183-127-release/
+            const int minimumSupportedWebViewVersion = 111; // The first with every rule the styles use, color-mix the newest of them.
 
             if (Version.TryParse(Android.Webkit.WebView.CurrentWebViewPackage?.VersionName, out var webViewVersion) &&
                 webViewVersion.Major < minimumSupportedWebViewVersion)
             {
                 var webViewName = Android.Webkit.WebView.CurrentWebViewPackage.PackageName;
                 logger.LogWarning("{webViewName} version {version} is not supported.", webViewName, webViewVersion);
-                await App.Current!.Windows[0].Page!.DisplayAlertAsync("Boilerplate", localizer[nameof(AppStrings.UpdateWebViewThroughGooglePlay)], localizer[nameof(AppStrings.Ok)]);
-                await Launcher.OpenAsync($"https://play.google.com/store/apps/details?id={webViewName}");
+                if (await App.Current!.Windows[0].Page!.DisplayAlertAsync("Boilerplate", localizer[nameof(AppStrings.UpdateWebViewThroughGooglePlay)], localizer[nameof(AppStrings.Update)], localizer[nameof(AppStrings.Cancel)]))
+                {
+                    await Launcher.OpenAsync($"https://play.google.com/store/apps/details?id={webViewName}");
+                }
             }
 #endif
             //+:cnd:noEmit

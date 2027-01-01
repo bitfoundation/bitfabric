@@ -191,7 +191,7 @@
     <value>Der er ikke noget her.</value>
   </data>
   <data name="UpdateWebViewThroughGooglePlay" xml:space="preserve">
-    <value>Opdater WebView via Google Play.</value>
+    <value>Dele af appen kan se forkerte ud eller ikke virke, før du opdaterer Android System WebView i Google Play.</value>
   </data>
   <data name="Ok" xml:space="preserve">
     <value>OK</value>

@@ -16,7 +16,7 @@
         <string>arm64</string>
     </array>
     <key>NSCameraUsageDescription</key>
-    <string>This app uses camera for uploading profile photo using FileUpload component</string>
+    <string>This app uses the camera when you take a photo to add it, such as your profile picture</string>
     <key>NSMicrophoneUsageDescription</key>
     <string>This app uses the microphone to dictate your messages to the AI chat and to talk with it in a voice call</string>
     <key>UISupportedInterfaceOrientations</key>

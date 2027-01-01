@@ -21,19 +21,20 @@
          src/Client/Boilerplate.Client.Web/wwwroot/manifest.json, src/Server/Boilerplate.Server.Web/Components/App.razor -->
     <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#292929" media="(prefers-color-scheme: dark)">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <script>
+        // disable auto-zoom of iOS when focusing an input
+        (/iPad|iPhone|iPod/.test(navigator.userAgent)) &&
+            (document.querySelector('meta[name="viewport"]').content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover');
+    </script>
 
     <link rel="preconnect" href="https://use-your-api-server-url-here.com">
 
-    <link rel="preload" href="_content/Bit.BlazorUI.Icons/fonts/FabMDL2.4.66.woff2" as="font" type="font/woff2" crossorigin>
     <!--#if (theme == "Material")-->
     <link rel="preload" href="_content/Bit.BlazorUI.Assets/fonts/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
     <!--#elif (theme == "Fluent2" || theme == "Basic")-->
-    <link rel="preload" href="_content/Bit.BlazorUI.Assets/fonts/segoe-ui-bold.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="_content/Bit.BlazorUI.Assets/fonts/segoe-ui-light.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="_content/Bit.BlazorUI.Assets/fonts/segoe-ui-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="_content/Bit.BlazorUI.Assets/fonts/segoe-ui-semibold.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="_content/Bit.BlazorUI.Assets/fonts/segoe-ui-semilight.woff2" as="font" type="font/woff2" crossorigin>
     <!--#endif-->
 
     <link rel="stylesheet" href="_content/Bit.BlazorUI/styles/bit.blazorui.css" />

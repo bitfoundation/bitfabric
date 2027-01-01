@@ -191,7 +191,7 @@
     <value>چیزی پیدا نشد.</value>
   </data>
     <data name="UpdateWebViewThroughGooglePlay" xml:space="preserve">
-    <value>لطفا وب ویو را از طریق Google Play آپدیت کنید</value>
+    <value>تا وقتی Android System WebView را از Google Play به‌روز نکنید، ممکن است بخش‌هایی از برنامه درست دیده نشوند یا کار نکنند.</value>
   </data>
     <data name="Ok" xml:space="preserve">
     <value>باشه</value>

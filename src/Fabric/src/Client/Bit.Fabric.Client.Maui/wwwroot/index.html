@@ -21,12 +21,16 @@
          src/Client/Bit.Fabric.Client.Web/wwwroot/manifest.json, src/Server/Bit.Fabric.Server.Web/Components/App.razor -->
     <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#1E1D1D" media="(prefers-color-scheme: dark)">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <script>
+        // disable auto-zoom of iOS when focusing an input
+        (/iPad|iPhone|iPod/.test(navigator.userAgent)) &&
+            (document.querySelector('meta[name="viewport"]').content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover');
+    </script>
 
 
     <link rel="preconnect" href="https://use-your-api-server-url-here.com">
 
-    <link rel="preload" href="_content/Bit.BlazorUI.Icons/fonts/FabMDL2.4.66.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="_content/Bit.Fabric.Client.Core/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 
     <link rel="stylesheet" href="_content/Bit.BlazorUI/styles/bit.blazorui.css" />

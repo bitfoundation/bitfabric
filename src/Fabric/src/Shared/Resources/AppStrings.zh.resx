@@ -200,7 +200,7 @@
     <value>请检查网址，或返回首页。</value>
   </data>
   <data name="UpdateWebViewThroughGooglePlay" xml:space="preserve">
-    <value>请通过 Google Play 更新 WebView。</value>
+    <value>在 Google Play 中更新 Android System WebView 之前，应用的某些部分可能显示异常或无法使用。</value>
   </data>
   <data name="Ok" xml:space="preserve">
     <value>确定</value>
