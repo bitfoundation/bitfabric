@@ -167,7 +167,9 @@ public partial class ProjectIncidentsService(AppDbContext dbContext,
             {
                 At = incident.AcknowledgedAt.Value,
                 Phase = ProjectIncidentPhase.Identified,
-                Text = texts.InEveryLanguage(inLanguage => inLanguage[nameof(AppStrings.MonitoringIsOnItUpdate), name])
+                // Visitors of the status page read the text; who it was shows only to the team.
+                Author = name,
+                Text = texts.InEveryLanguage(inLanguage => inLanguage[nameof(AppStrings.MonitoringIsOnItUpdate)])
             };
             incident.Updates.Add(update);
             incident.AuditPost(dbContext, update, opened: false);

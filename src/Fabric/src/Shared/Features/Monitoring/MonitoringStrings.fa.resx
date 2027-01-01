@@ -881,7 +881,7 @@
     <value>هر {0}، {1} – {2}</value>
   </data>
   <data name="MonitoringIsOnItUpdate" xml:space="preserve">
-    <value>{0} پیگیرش است.</value>
+    <value>تیم پیگیرش است.</value>
   </data>
   <data name="MonitoringAutomaticIncidentClosesByItself" xml:space="preserve">
     <value>رخدادی که bit Fabric باز کرده، به محض اینکه بخش‌هایش دو بررسی پشت سر هم را با موفقیت بگذرانند، خودش بسته می‌شود.</value>

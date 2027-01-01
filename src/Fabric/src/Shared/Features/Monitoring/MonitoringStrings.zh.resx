@@ -881,7 +881,7 @@
     <value>每{0} {1} – {2}</value>
   </data>
   <data name="MonitoringIsOnItUpdate" xml:space="preserve">
-    <value>{0} 正在处理。</value>
+    <value>团队正在处理。</value>
   </data>
   <data name="MonitoringAutomaticIncidentClosesByItself" xml:space="preserve">
     <value>bit Fabric 创建的事件会在其相关部分连续两次通过检查后自动关闭。</value>

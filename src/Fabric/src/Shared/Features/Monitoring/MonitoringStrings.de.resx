@@ -881,7 +881,7 @@
     <value>Jeden {0}, {1} – {2}</value>
   </data>
   <data name="MonitoringIsOnItUpdate" xml:space="preserve">
-    <value>{0} kümmert sich darum.</value>
+    <value>Das Team kümmert sich darum.</value>
   </data>
   <data name="MonitoringAutomaticIncidentClosesByItself" xml:space="preserve">
     <value>Ein Vorfall, den bit Fabric geöffnet hat, schließt sich von selbst, sobald seine Teile zwei Prüfungen hintereinander bestehen.</value>
