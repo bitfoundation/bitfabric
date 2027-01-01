@@ -64,7 +64,13 @@ public partial class Routes : ComponentBase, IDisposable
         }
         set;
     }
-    private static readonly TaskCompletionSource ServiceProviderReady = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private static TaskCompletionSource ServiceProviderReady = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+    /// <summary>
+    /// Android can close the app's window and keep its process. A link that opens the next window calls this first, to wait
+    /// for that window's pages instead of opening in the ones that are gone.
+    /// </summary>
+    public static void WaitForNewWindow() => ServiceProviderReady = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
     public static async Task OpenUniversalLink(string url, bool forceLoad = false, bool replace = false)
     {

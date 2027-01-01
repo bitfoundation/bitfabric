@@ -10,11 +10,8 @@ using Android.Runtime;
 [assembly: UsesPermission(Android.Manifest.Permission.ModifyAudioSettings)]
 //#endif
 //#if (notification == true)
-// https://github.com/thudugala/Plugin.LocalNotification/wiki/1.-Usage-10.0.0--.Net-MAUI#android-specific-setup
+// Plugin.LocalNotification also asks for the ones only scheduled notifications need, and this app schedules none: https://github.com/thudugala/Plugin.LocalNotification/wiki/1.-Usage-10.0.0--.Net-MAUI#android-specific-setup
 [assembly: UsesPermission(Android.Manifest.Permission.PostNotifications)]
-[assembly: UsesPermission(Android.Manifest.Permission.Vibrate)]
-[assembly: UsesPermission(Android.Manifest.Permission.WakeLock)]
-[assembly: UsesPermission(Android.Manifest.Permission.ReceiveBootCompleted)]
 //#endif
 //-:cnd:noEmit
 

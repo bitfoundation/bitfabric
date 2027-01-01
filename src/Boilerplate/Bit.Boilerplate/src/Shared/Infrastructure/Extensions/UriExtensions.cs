@@ -183,7 +183,8 @@ public static partial class UriExtensions
             else if (requireLeadingSlash)
                 return false;
 
-            return Uri.IsWellFormedUriString(url, UriKind.Relative);
+            // .NET calls every relative url with a #fragment malformed, and a fragment never leads to another origin.
+            return Uri.IsWellFormedUriString(url.Split('#')[0], UriKind.Relative);
         }
     }
 }

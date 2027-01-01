@@ -64,9 +64,9 @@ public static partial class MauiProgram
                 {
                     if (userActivity is not null && userActivity.ActivityType == NSUserActivityType.BrowsingWeb && userActivity.WebPageUrl is not null)
                     {
-                        var url = $"{userActivity.WebPageUrl.Path}?{userActivity.WebPageUrl.Query}";
+                        var url = new Uri(userActivity.WebPageUrl.AbsoluteString!);
 
-                        _ = Core.Components.Routes.OpenUniversalLink(url);
+                        _ = Core.Components.Routes.OpenUniversalLink(url.PathAndQuery + url.Fragment);
 
                         return true;
                     }
@@ -155,6 +155,7 @@ public static partial class MauiProgram
 
 #elif iOS || Mac
             webView.NavigationDelegate = new CustomWKNavigationDelegate();
+            webView.AllowsBackForwardNavigationGestures = true; // Swiping from the edge is these devices' way back.
             webView.Opaque = false;
 #elif Android
             webView.OverScrollMode = Android.Views.OverScrollMode.Never;
@@ -190,18 +191,36 @@ public static partial class MauiProgram
 #if iOS || Mac
     public partial class CustomWKNavigationDelegate : WKNavigationDelegate
     {
+        /// <summary>
+        /// Only the app's own pages and what a frame loads by itself, such as Google reCAPTCHA, stay in the web view:
+        /// another site in the app's place would leave no way back to the app.
+        /// </summary>
         public override void DecidePolicy(WKWebView webView, WKNavigationAction navigationAction, WKWebpagePreferences preferences, Action<WKNavigationActionPolicy, WKWebpagePreferences> decisionHandler)
         {
-            if (navigationAction.NavigationType is WKNavigationType.LinkActivated)
+            var url = navigationAction.Request.Url.AbsoluteString!;
+
+            var staysInApp = navigationAction.TargetFrame is { } frame &&
+                (frame.MainFrame ? url.StartsWith("app://", StringComparison.Ordinal) : navigationAction.NavigationType is not WKNavigationType.LinkActivated);
+
+            if (staysInApp is false)
             {
-                // https://developer.apple.com/documentation/webkit/wknavigationtype/linkactivated#discussion
-                _ = Browser.OpenAsync(navigationAction.Request.Url!);
-                decisionHandler.Invoke(WKNavigationActionPolicy.Cancel, preferences);
+                _ = OpenOutsideTheApp(url);
             }
-            else
+
+            decisionHandler.Invoke(staysInApp ? WKNavigationActionPolicy.Allow : WKNavigationActionPolicy.Cancel, preferences);
+        }
+
+        private static async Task OpenOutsideTheApp(string url)
+        {
+            var services = IPlatformApplication.Current!.Services;
+
+            try
             {
-                // To open Google reCAPTCHA and similar elements directly within the webview.
-                decisionHandler.Invoke(WKNavigationActionPolicy.Allow, preferences);
+                await services.GetRequiredService<IExternalNavigationService>().NavigateTo(url);
+            }
+            catch (Exception exp)
+            {
+                services.GetRequiredService<ClientExceptionHandlerBase>().Handle(exp);
             }
         }
     }

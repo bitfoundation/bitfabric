@@ -65,13 +65,32 @@ public partial class Routes : ComponentBase, IDisposable
         }
         set;
     }
-    private static readonly TaskCompletionSource ServiceProviderReady = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private static TaskCompletionSource ServiceProviderReady = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+    /// <summary>
+    /// Android can close the app's window and keep its process. A link that opens the next window calls this first, to wait
+    /// for that window's pages instead of opening in the ones that are gone.
+    /// </summary>
+    public static void WaitForNewWindow() => ServiceProviderReady = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+    private static bool startedByLink;
+
+    /// <summary>
+    /// Whether a link to another page started the app. The start page, where the app opens, asks this once: its own way on
+    /// would take the link's page away.
+    /// </summary>
+    public static bool TakeStartedByLink() => Interlocked.Exchange(ref startedByLink, false);
 
     public static async Task OpenUniversalLink(string url, bool forceLoad = false, bool replace = false)
     {
         if (Uri.IsAppRelativeUrl(url, requireLeadingSlash: false) is false)
         {
             url = PageUrls.Home;
+        }
+
+        if (ServiceProviderReady.Task.IsCompleted is false && new Uri(new Uri("https://app"), url).GetPath() is not PageUrls.Home)
+        {
+            startedByLink = true;
         }
 
         await ServiceProviderReady.Task;

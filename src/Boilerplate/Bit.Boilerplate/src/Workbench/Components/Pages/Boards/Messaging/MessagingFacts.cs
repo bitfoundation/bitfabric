@@ -587,7 +587,13 @@ public static class MessagingFacts
         protected override void OnCreate(Bundle? savedInstanceState)
         {
             // ...
-            HandlePushNotificationTap(Intent); // Handling push notification taps when the app was closed.
+            // What started the closed app. Android hands over the same intent again when it recreates the activity and when
+            // the app is reopened from Recents, where following it once more would leave the page the user was on.
+            if (savedInstanceState is null && Intent?.Flags.HasFlag(ActivityFlags.LaunchedFromHistory) is false)
+            {
+                // ...
+                HandlePushNotificationTap(Intent);
+            }
             // ...
         }
 
@@ -596,7 +602,7 @@ public static class MessagingFacts
             // ...
             HandlePushNotificationTap(intent); // Handling push notification taps when the app is running.
         }
-        """, [4, 11]);
+        """, [9, 17]);
 
     public static readonly GuideExcerpt OpenUniversalLink = new(RoutesFile, """
         public static async Task OpenUniversalLink(string url, bool forceLoad = false, bool replace = false)
