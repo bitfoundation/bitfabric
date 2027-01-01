@@ -1,7 +1,6 @@
 name: ci-cli
 
-# bit CLI's build and tests on Linux, Windows and macOS, one after another, then a dry run of bit new on this checkout's
-# template, and a pack.
+# bit CLI's build and tests on Linux, Windows and macOS, then a dry run of bit new on this checkout's template, and a pack.
 on:
   pull_request:
     paths:
@@ -15,7 +14,6 @@ on:
     - '.github/actions/setup-bit-cli/**'
     - '.github/workflows/ci-cli.yml'
   workflow_dispatch:
-  workflow_call:
 
 env:
   DOTNET_SYSTEM_CONSOLE_ALLOW_ANSI_COLOR_REDIRECTION: true
@@ -33,7 +31,6 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
-      max-parallel: 1
       matrix:
         os: [ ubuntu-26.04, windows-2025, macOS-26 ]
 
@@ -65,7 +62,6 @@ jobs:
     - name: dotnet pack
       if: runner.os == 'Linux'
       run: |
-        dotnet build src/Cli/Bit.Cli/Bit.Cli.csproj -c Release -p:GeneratePackageOnBuild=false -p:WarningLevel=0 -p:RunCodeAnalysis=false
         dotnet pack src/Cli/Bit.Cli/Bit.Cli.csproj --output ./packages --configuration Release
         unzip -l ./packages/Bit.Cli.*.nupkg | grep -q "vscode/bit.vsix" || { echo "::error::The package has no bit.vsix, bit's VS Code extension."; exit 1; }
         for rid in win-x64 win-arm64; do

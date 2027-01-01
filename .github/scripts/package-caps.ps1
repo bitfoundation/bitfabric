@@ -1,14 +1,14 @@
 #!/usr/bin/env pwsh
 # The package caps of a bit Boilerplate version: the highest version of each NuGet package its projects restore, direct and
 # transitive, per .NET version, which bit outdated moves the packages a project got from bit Boilerplate no higher than.
-# package-caps.yml runs it: -Make on each runner, for one .NET version, makes projects with the bit on the PATH and restores
-# them; -Merge puts the runners' results together and checks that every package the template's Directory.Packages.props names
-# for a project is in them, so an option no project turned on can't leave its packages out.
+# package-caps.yml runs it: -Make, for one .NET version, makes projects with the bit on the PATH and restores them on Windows,
+# where a project gets the packages of every platform; -Merge puts the results together and checks that every package the
+# template's Directory.Packages.props names for a project is in them, so an option no project turned on can't leave its
+# packages out.
 [CmdletBinding()]
 param(
     [Parameter(Mandatory, ParameterSetName = 'Make')][switch]$Make,
     [Parameter(Mandatory, ParameterSetName = 'Make')][string]$Framework,
-    [Parameter(Mandatory, ParameterSetName = 'Make')][string]$Platforms,
     [Parameter(Mandatory, ParameterSetName = 'Make')][string]$Folder,
     [Parameter(Mandatory, ParameterSetName = 'Merge')][switch]$Merge,
     [Parameter(Mandatory, ParameterSetName = 'Merge')][string]$Partials,
@@ -72,7 +72,7 @@ if ($Make) {
         $name = "Caps$i"
         Write-Host "::group::bit new $name --framework $Framework $($sets[$i] -join ' ')"
         # No git: a project without a first commit asks bit Fabric for no trial.
-        bit new $name --output (Join-Path $Folder $name) --framework $Framework @($sets[$i]) @on --platforms $Platforms --tools none --no-git --no-build --no-format --no-migration --no-trust --no-open --no-run --no-browsers --no-certificate --yes
+        bit new $name --output (Join-Path $Folder $name) --framework $Framework @($sets[$i]) @on --platforms web,android,windows --tools none --no-git --no-build --no-format --no-migration --no-trust --no-open --no-run --no-browsers --no-certificate --yes
         Write-Host '::endgroup::'
     }
 

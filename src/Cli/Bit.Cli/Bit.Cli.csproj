@@ -25,6 +25,7 @@
         <Title>bit CLI</Title>
         <PackageDescription>Creates bit Fabric projects that are ready to run on Windows, macOS and Linux, translates .resx files with an LLM, decodes stack traces minified by Bit.Minifier and writes AOT profiles for Blazor WebAssembly apps.</PackageDescription>
         <PackageTags>$(PackageTags);bit;cli;Blazor;MAUI;Aspire;template;resx;translation;WebAssembly;AOT</PackageTags>
+        <PackageProjectUrl>https://bitfabric.co/cli</PackageProjectUrl>
         <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     </PropertyGroup>
 
@@ -68,6 +69,8 @@
     <PropertyGroup>
         <VsCodeExtensionDirectory>$([MSBuild]::NormalizeDirectory($(MSBuildThisFileDirectory), '..', 'VsCode'))</VsCodeExtensionDirectory>
         <BuildVsCodeExtension Condition=" '$(BuildVsCodeExtension)' == '' and '$(Configuration)' == 'Release' ">true</BuildVsCodeExtension>
+        <!-- The stores publish a prerelease only from a file packaged as one. -->
+        <VsCodeExtensionPackageArguments Condition=" $(ReleaseVersion.Contains('-pre-')) ">-- --pre-release</VsCodeExtensionPackageArguments>
     </PropertyGroup>
 
     <ItemGroup Condition=" '$(BuildVsCodeExtension)' == 'true' ">
@@ -77,7 +80,7 @@
     <Target Name="BuildVsCodeExtension" BeforeTargets="AssignTargetPaths" Condition=" '$(BuildVsCodeExtension)' == 'true' ">
         <Copy SourceFiles="$(MSBuildThisFileDirectory)../../../LICENSE.md" DestinationFolder="$(VsCodeExtensionDirectory)" />
         <Exec Command="npm ci --no-audit --no-fund" WorkingDirectory="$(VsCodeExtensionDirectory)" />
-        <Exec Command="npm run package" WorkingDirectory="$(VsCodeExtensionDirectory)" />
+        <Exec Command="npm run package $(VsCodeExtensionPackageArguments)" WorkingDirectory="$(VsCodeExtensionDirectory)" />
     </Target>
 
     <Target Name="EmbedTemplateTypeNames" BeforeTargets="AssignTargetPaths">
