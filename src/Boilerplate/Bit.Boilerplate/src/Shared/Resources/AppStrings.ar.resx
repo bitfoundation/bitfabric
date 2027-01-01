@@ -521,6 +521,15 @@
   <data name="NoAppCanOpenLinksOfScheme" xml:space="preserve">
     <value>لا يوجد تطبيق على هذا الجهاز يمكنه فتح روابط {0}.</value>
   </data>
+  <data name="AppUpdatesNotSetUp" xml:space="preserve">
+    <value>لم يتم إعداد التحديثات لهذا التطبيق بعد. ثبّت إصداره الجديد من المكان الذي حصلت منه على التطبيق.</value>
+  </data>
+  <data name="NoNewerAppVersion" xml:space="preserve">
+    <value>لا يوجد إصدار أحدث من التطبيق بعد. يُرجى المحاولة مرة أخرى لاحقًا.</value>
+  </data>
+  <data name="AppStartFailed" xml:space="preserve">
+    <value>تعذّر بدء تشغيل التطبيق. إذا تكرر ذلك، فاضغط Ctrl+C لنسخ هذه الرسالة وأرسلها إلى الدعم.</value>
+  </data>
   <!--#if (signalR == true) -->
   <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
     <value>العودة إلى المكالمة الصوتية</value>

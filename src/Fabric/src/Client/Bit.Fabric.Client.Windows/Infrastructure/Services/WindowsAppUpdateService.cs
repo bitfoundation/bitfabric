@@ -7,6 +7,7 @@ public partial class WindowsAppUpdateService : IAppUpdateService
 {
     [AutoInject] private ClientWindowsSettings settings = default!;
     [AutoInject] private ILogger<WindowsAppUpdateService> logger = default!;
+    [AutoInject] private IStringLocalizer<AppStrings> localizer = default!;
 
     /// <summary>
     /// Velopack runs one update at a time and fails any other on its lock file, so a <see cref="ForceUpdate"/> during
@@ -18,9 +19,11 @@ public partial class WindowsAppUpdateService : IAppUpdateService
     {
         var windowsUpdateSettings = settings.WindowsUpdate;
         if (string.IsNullOrWhiteSpace(windowsUpdateSettings?.FilesUrl))
-            return;
+            throw new DomainLogicException(localizer[nameof(AppStrings.AppUpdatesNotSetUp)]);
         windowsUpdateSettings.AutoReload = true; // Force update to reload the app after update
         await Update();
+        // A newer release would have ended the app by now.
+        throw new DomainLogicException(localizer[nameof(AppStrings.NoNewerAppVersion)]);
     }
 
     public async Task Update()

@@ -521,6 +521,15 @@
   <data name="NoAppCanOpenLinksOfScheme" xml:space="preserve">
     <value>Ingen app på denne enhed kan åbne {0}-links.</value>
   </data>
+  <data name="AppUpdatesNotSetUp" xml:space="preserve">
+    <value>Opdateringer er ikke sat op for denne app endnu. Installer den nye version fra det sted, hvor du fik appen.</value>
+  </data>
+  <data name="NoNewerAppVersion" xml:space="preserve">
+    <value>Der er ikke en nyere version af appen endnu. Prøv igen senere.</value>
+  </data>
+  <data name="AppStartFailed" xml:space="preserve">
+    <value>Appen kunne ikke starte. Hvis det sker igen, så tryk på Ctrl+C for at kopiere denne besked, og send den til support.</value>
+  </data>
   <!--#if (signalR == true) -->
   <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
     <value>Tilbage til taleopkaldet</value>

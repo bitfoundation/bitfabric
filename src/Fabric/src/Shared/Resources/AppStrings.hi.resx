@@ -464,6 +464,15 @@
   <data name="NoAppCanOpenLinksOfScheme" xml:space="preserve">
     <value>इस डिवाइस पर कोई भी ऐप {0} लिंक नहीं खोल सकता।</value>
   </data>
+  <data name="AppUpdatesNotSetUp" xml:space="preserve">
+    <value>इस ऐप के लिए अपडेट अभी सेट अप नहीं किए गए हैं। नया संस्करण वहीं से इंस्टॉल करें जहाँ से आपने यह ऐप लिया था।</value>
+  </data>
+  <data name="NoNewerAppVersion" xml:space="preserve">
+    <value>ऐप का कोई नया संस्करण अभी उपलब्ध नहीं है। कृपया बाद में फिर कोशिश करें।</value>
+  </data>
+  <data name="AppStartFailed" xml:space="preserve">
+    <value>ऐप शुरू नहीं हो सका। अगर ऐसा फिर हो, तो इस संदेश को कॉपी करने के लिए Ctrl+C दबाएँ और इसे सहायता टीम को भेजें।</value>
+  </data>
   <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
     <value>वॉइस कॉल पर वापस जाएँ</value>
   </data>

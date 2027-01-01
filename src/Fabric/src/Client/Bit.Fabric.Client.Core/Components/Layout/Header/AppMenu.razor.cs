@@ -276,6 +276,7 @@ public partial class AppMenu
 
     private async Task UpdateApp()
     {
+        CloseMenu();
         await appUpdateService.ForceUpdate();
     }
 

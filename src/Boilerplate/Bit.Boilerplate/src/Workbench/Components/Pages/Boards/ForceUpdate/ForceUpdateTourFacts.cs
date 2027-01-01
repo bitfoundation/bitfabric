@@ -152,7 +152,7 @@ public static class ForceUpdateTourFacts
             new GuideText("The web app asks the service worker, bit Bswup, for the new version. With `autoReload`, a version already downloaded is activated at once and the page reloads; otherwise it checks for one and reloads once it's in:"),
             new GuideCode(ForceUpdateFacts.WebUpdate),
             new GuideCode(ForceUpdateFacts.TryUpdatePwa),
-            new GuideText("The Windows app uses Velopack: it looks for a newer release where `WindowsUpdate:FilesUrl` points, downloads it, and, since a force update sets `AutoReload`, applies it and restarts. Without `FilesUrl`, `ForceUpdate()` returns at once and nothing happens; the update check the app runs each time it starts logs a warning then. It runs one update at a time. The Linux app does the same with `LinuxAppUpdateService`, a `[mirror]` of it, and `LinuxUpdate:FilesUrl` in Client.Linux's `appsettings.json`."),
+            new GuideText("The Windows app uses Velopack: it looks for a newer release where `WindowsUpdate:FilesUrl` points, downloads it, and, since a force update sets `AutoReload`, applies it and restarts. Without `FilesUrl`, `ForceUpdate()` tells the user that updates aren't set up for the app yet, and when the feed has nothing newer, that there is no newer version yet; the update check the app runs each time it starts logs a warning then. It runs one update at a time. The Linux app does the same with `LinuxAppUpdateService`, a `[mirror]` of it, and `LinuxUpdate:FilesUrl` in Client.Linux's `appsettings.json`."),
             new GuideCode(ForceUpdateFacts.WindowsUpdate),
             new GuideCode(ForceUpdateFacts.WindowsSettings),
             new GuideText("The Android, iOS and macOS apps can't replace themselves: they open the app's page in its store, and the user installs the update there."),
@@ -164,9 +164,9 @@ public static class ForceUpdateTourFacts
             new GuideCode(ForceUpdateFacts.VersionButton)
             //#endif
         ],
-        new("windows", "Windows users click Update and nothing happens; each start logs that no update feed is configured. What do you do?",
+        new("windows", "Windows users click Update and read that updates aren't set up for the app yet. What do you do?",
         [
-            new("feed", "Set WindowsUpdate:FilesUrl in the Windows app's appsettings.json to where its releases are published", true, "Velopack looks for releases there; without it ForceUpdate returns at once."),
+            new("feed", "Set WindowsUpdate:FilesUrl in the Windows app's appsettings.json to where its releases are published", true, "Velopack looks for releases there; without it the app has nowhere to update from."),
             new("reload", "Set WindowsUpdate:AutoReload to true", false, "A force update sets it already; with no feed there's nothing to download.", IsCode: true),
             new("minimum", "Raise MinimumSupportedWindowsAppVersion", false, "That only asks more apps to update; they still have nowhere to update from.")
         ]));

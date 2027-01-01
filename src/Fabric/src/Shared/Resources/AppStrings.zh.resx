@@ -464,6 +464,15 @@
   <data name="NoAppCanOpenLinksOfScheme" xml:space="preserve">
     <value>此设备上没有可以打开 {0} 链接的应用。</value>
   </data>
+  <data name="AppUpdatesNotSetUp" xml:space="preserve">
+    <value>此应用尚未设置更新。请从您获取此应用的地方安装新版本。</value>
+  </data>
+  <data name="NoNewerAppVersion" xml:space="preserve">
+    <value>应用暂时没有更新的版本。请稍后再试。</value>
+  </data>
+  <data name="AppStartFailed" xml:space="preserve">
+    <value>应用无法启动。如果再次出现此情况，请按 Ctrl+C 复制此消息并发送给客服。</value>
+  </data>
   <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
     <value>返回语音通话</value>
   </data>

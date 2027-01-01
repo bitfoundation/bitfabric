@@ -464,6 +464,15 @@
   <data name="NoAppCanOpenLinksOfScheme" xml:space="preserve">
     <value>Ninguna aplicación de este dispositivo puede abrir enlaces {0}.</value>
   </data>
+  <data name="AppUpdatesNotSetUp" xml:space="preserve">
+    <value>Las actualizaciones aún no están configuradas para esta app. Instala la nueva versión desde el mismo lugar donde obtuviste la app.</value>
+  </data>
+  <data name="NoNewerAppVersion" xml:space="preserve">
+    <value>Todavía no hay una versión más reciente de la app. Inténtalo de nuevo más tarde.</value>
+  </data>
+  <data name="AppStartFailed" xml:space="preserve">
+    <value>La app no se pudo iniciar. Si vuelve a ocurrir, pulsa Ctrl+C para copiar este mensaje y envíalo a soporte.</value>
+  </data>
   <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
     <value>Volver a la llamada de voz</value>
   </data>

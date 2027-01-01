@@ -326,9 +326,11 @@ public static class ForceUpdateFacts
         {
             var windowsUpdateSettings = settings.WindowsUpdate;
             if (string.IsNullOrWhiteSpace(windowsUpdateSettings?.FilesUrl))
-                return;
+                throw new DomainLogicException(localizer[nameof(AppStrings.AppUpdatesNotSetUp)]);
             windowsUpdateSettings.AutoReload = true; // Force update to reload the app after update
             await Update();
+            // A newer release would have ended the app by now.
+            throw new DomainLogicException(localizer[nameof(AppStrings.NoNewerAppVersion)]);
         }
 
         public async Task Update()
@@ -352,7 +354,7 @@ public static class ForceUpdateFacts
                 updateLock.Release();
             }
         }
-        """, [4, 6, 13, 16, 20, 23]);
+        """, [4, 6, 15, 18, 22, 25]);
 
     public static readonly GuideExcerpt WindowsSettings = new(WindowsSettingsFile, """
         "WindowsUpdate": {

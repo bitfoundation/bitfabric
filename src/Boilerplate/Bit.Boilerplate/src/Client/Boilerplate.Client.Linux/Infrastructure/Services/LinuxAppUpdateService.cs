@@ -10,6 +10,7 @@ public partial class LinuxAppUpdateService : IAppUpdateService
 {
     [AutoInject] private ClientMauiSettings settings = default!;
     [AutoInject] private ILogger<LinuxAppUpdateService> logger = default!;
+    [AutoInject] private IStringLocalizer<AppStrings> localizer = default!;
 
     /// <summary>
     /// Velopack runs one update at a time and fails any other on its lock file, so a <see cref="ForceUpdate"/> during
@@ -21,9 +22,11 @@ public partial class LinuxAppUpdateService : IAppUpdateService
     {
         var linuxUpdateSettings = settings.LinuxUpdate;
         if (string.IsNullOrWhiteSpace(linuxUpdateSettings?.FilesUrl))
-            return;
+            throw new DomainLogicException(localizer[nameof(AppStrings.AppUpdatesNotSetUp)]);
         linuxUpdateSettings.AutoReload = true; // Force update to reload the app after update
         await Update();
+        // A newer release would have ended the app by now.
+        throw new DomainLogicException(localizer[nameof(AppStrings.NoNewerAppVersion)]);
     }
 
     public async Task Update()

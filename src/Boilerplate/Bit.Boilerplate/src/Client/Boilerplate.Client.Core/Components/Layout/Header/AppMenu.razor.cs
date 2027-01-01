@@ -368,6 +368,7 @@ public partial class AppMenu
     //#if (module == "Sales")
     private async Task UpdateApp()
     {
+        CloseMenu();
         await appUpdateService.ForceUpdate();
     }
     //#endif

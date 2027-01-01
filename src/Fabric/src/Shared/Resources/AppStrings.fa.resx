@@ -464,6 +464,15 @@
     <data name="NoAppCanOpenLinksOfScheme" xml:space="preserve">
     <value>هیچ برنامه‌ای روی این دستگاه نمی‌تواند لینک‌های {0} را باز کند.</value>
   </data>
+    <data name="AppUpdatesNotSetUp" xml:space="preserve">
+    <value>به‌روزرسانی هنوز برای این برنامه راه‌اندازی نشده است. نسخه‌ی جدید را از همان جایی که برنامه را گرفته‌اید نصب کنید.</value>
+  </data>
+    <data name="NoNewerAppVersion" xml:space="preserve">
+    <value>هنوز نسخه‌ی جدیدتری از برنامه در دسترس نیست. بعداً دوباره امتحان کنید.</value>
+  </data>
+    <data name="AppStartFailed" xml:space="preserve">
+    <value>برنامه باز نشد. اگر دوباره پیش آمد، با Ctrl+C این پیام را کپی کنید و برای پشتیبانی بفرستید.</value>
+  </data>
     <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
     <value>بازگشت به تماس صوتی</value>
   </data>
