@@ -128,7 +128,12 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
     /// <summary>What's kept of a longer output's start, and again of its end, where a command writes its result and its errors.</summary>
     private const int MaxCapturedCharacters = 512 * 1024;
 
-    public string? FindExecutable(string name)
+    public string? FindExecutable(string name) => FindExecutable(name, environment.GetVariable("PATH"));
+
+    /// <summary>A command that brings a <c>PATH</c> of its own is looked for on that one.</summary>
+    private string? FindExecutable(ProcessSpec spec) => FindExecutable(spec.FileName, spec.Environment?.GetValueOrDefault("PATH") ?? environment.GetVariable("PATH"));
+
+    private string? FindExecutable(string name, string? path)
     {
         if (Path.IsPathRooted(name))
             return File.Exists(name) && IsAppleStandIn(name) is false ? name : null;
@@ -137,7 +142,7 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
             ? (environment.GetVariable("PATHEXT") ?? ".COM;.EXE;.BAT;.CMD").Split(';', StringSplitOptions.RemoveEmptyEntries).Prepend("")
             : [""];
 
-        var directories = (environment.GetVariable("PATH") ?? "").Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries);
+        var directories = (path ?? "").Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries);
 
         foreach (var directory in directories)
         {
@@ -178,8 +183,8 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
             log.Write($"> {spec.CommandLine}{(spec.WorkingDirectory is null ? "" : $"   (in {spec.WorkingDirectory})")}");
         }
 
-        // A bare name would also be looked for in the current folder, where a project could have put one.
-        if (FindExecutable(spec.FileName) is not { } executable)
+        // Never left to the system, whose own search isn't the same on every computer
+        if (FindExecutable(spec) is not { } executable)
             return NotFound(spec, stopwatch);
 
         var startInfo = CreateStartInfo(executable, spec);
@@ -295,7 +300,7 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
     {
         log.Write($"> {spec.CommandLine}   (detached)");
 
-        if (FindExecutable(spec.FileName) is not { } executable)
+        if (FindExecutable(spec) is not { } executable)
         {
             log.Write($"  {spec.FileName} was not found");
             return false;

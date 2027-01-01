@@ -115,7 +115,7 @@ public class ProcessRunnerTests
     }
 
     [TestMethod]
-    public async Task AProgramOnlyTheCurrentFolderHas_Should_NotRun()
+    public async Task AProgram_Should_BeLookedForOnThePath()
     {
         var folder = Directory.CreateTempSubdirectory("bit-cli-tests-").FullName;
         var name = OperatingSystem.IsWindows() ? "bit-cli-stray.exe" : "bit-cli-stray";
@@ -129,6 +129,7 @@ public class ProcessRunnerTests
 
             Assert.IsTrue((await runner.RunAsync(new ProcessSpec { FileName = "bit-cli-stray" })).NotFound);
             Assert.IsFalse(runner.StartDetached(new ProcessSpec { FileName = "bit-cli-stray" }));
+            Assert.IsFalse((await runner.RunAsync(new ProcessSpec { FileName = "bit-cli-stray", Environment = new Dictionary<string, string?> { ["PATH"] = folder } })).NotFound, "It brings its own PATH.");
         }
         finally
         {
