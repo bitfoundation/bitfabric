@@ -310,15 +310,18 @@ public sealed class LicenseCheck(CliServices cli)
     /// </summary>
     private async Task<(CommitPlace Place, string? Problem)> FindCommitAsync(string directory, string commit, CancellationToken cancellationToken)
     {
+        // Every command of the project waits for this check, and nearly always the first question settles it.
+        if ((await GitAsync(directory, ["merge-base", "--is-ancestor", commit, "HEAD"], cancellationToken)).Succeeded)
+            return (CommitPlace.InHistory, null);
+
         var (isShallow, problem) = await ReadRepositoryAsync(directory, cancellationToken);
 
         if (problem is not null)
             return (CommitPlace.Elsewhere, problem);
 
-        if ((await GitAsync(directory, ["cat-file", "-e", $"{commit}^{{commit}}"], cancellationToken)).Succeeded)
-            return ((await GitAsync(directory, ["merge-base", "--is-ancestor", commit, "HEAD"], cancellationToken)).Succeeded ? CommitPlace.InHistory : CommitPlace.Elsewhere, null);
-
-        return (isShallow ? CommitPlace.ShallowClone : CommitPlace.Elsewhere, null);
+        return isShallow && (await GitAsync(directory, ["cat-file", "-e", $"{commit}^{{commit}}"], cancellationToken)).Succeeded is false
+            ? (CommitPlace.ShallowClone, null)
+            : (CommitPlace.Elsewhere, null);
     }
 
     /// <summary>The first commit of the repository's history, or what to do before there is one to name.</summary>
