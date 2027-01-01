@@ -51,7 +51,7 @@ public partial class HomePage
             ["description"] = description,
             // What a visitor builds with it is their business's app, so it isn't filed among developer tools
             ["applicationCategory"] = "BusinessApplication",
-            // Where bit Fabric itself runs while the visitor's AI builds; the apps it makes run on five platforms
+            // Where bit Fabric itself runs while the visitor's AI builds; the apps it makes run on six platforms
             ["operatingSystem"] = "Windows, macOS, Linux",
             ["featureList"] = new JsonArray([.. DayOne.Select(feature => (JsonNode?)JsonValue.Create(feature.Title))]),
             ["publisher"] = new JsonObject { ["@id"] = $"{siteUrl}/#organization" }

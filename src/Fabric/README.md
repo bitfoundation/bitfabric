@@ -22,7 +22,7 @@ bit Fabric never sees your code, data or prompts.
 The code, the data and the server are yours, and your app outlives us.
 
 ### Full featured from day one
-Web, Android, iOS, Windows and macOS, with sign-in, an AI assistant, an admin panel and the rest already in place.
+Web, Android, iOS, Windows, macOS and Linux, with sign-in, an AI assistant, an admin panel and the rest already in place.
 
 ### Agents that work like a team
 Agents that work like a seasoned product designer and a senior software engineer help you build a product that is

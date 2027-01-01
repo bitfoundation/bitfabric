@@ -206,7 +206,7 @@
     <value>کدام اپ‌ها را روی کامپیوتر خودتان می‌خواهید؟</value>
   </data>
     <data name="NewProjectDevicesLead" xml:space="preserve">
-    <value>پروژه‌تان هر پنج اپ را دارد: وب، Android، iPhone و iPad، Windows و Mac. همهٔ آن‌ها را pipeline پروژه می‌سازد، حتی در یک ریپازیتوری private در GitHub، با دقیقه‌های رایگان GitHub که هر ماه محدود است. اگر بخواهید، بعضی‌شان را روی کامپیوتر خودتان هم آماده کنید تا امتحان کردنشان موقع ساختن، هیچ‌کدام از آن دقیقه‌ها را مصرف نکند. بقیه را هر وقت خواستید می‌توانید اضافه کنید.</value>
+    <value>پروژه‌تان هر شش اپ را دارد: وب، Android، iPhone و iPad، Windows، Mac و Linux. همهٔ آن‌ها را pipeline پروژه می‌سازد، حتی در یک ریپازیتوری private در GitHub، با دقیقه‌های رایگان GitHub که هر ماه محدود است. اگر بخواهید، بعضی‌شان را روی کامپیوتر خودتان هم آماده کنید تا امتحان کردنشان موقع ساختن، هیچ‌کدام از آن دقیقه‌ها را مصرف نکند. بقیه را هر وقت خواستید می‌توانید اضافه کنید.</value>
   </data>
     <data name="NewProjectYourComputer" xml:space="preserve">
     <value>کامپیوتر شما</value>
@@ -557,10 +557,10 @@
     <value>ظاهر {0}، با حالت روشن و تیره</value>
   </data>
     <data name="NewProjectSummaryWebOnly" xml:space="preserve">
-    <value>اپ وب آماده روی این کامپیوتر، و هر پنج اپ در کد</value>
+    <value>اپ وب آماده روی این کامپیوتر، و هر شش اپ در کد</value>
   </data>
     <data name="NewProjectSummaryWebAndDevices" xml:space="preserve">
-    <value>اپ وب و {0} آماده روی این کامپیوتر، و هر پنج اپ در کد</value>
+    <value>اپ وب و {0} آماده روی این کامپیوتر، و هر شش اپ در کد</value>
   </data>
     <data name="NewProjectSummaryLanding" xml:space="preserve">
     <value>صفحهٔ معرفی خودتان، و Workbench برای طراحی صفحه‌ها</value>

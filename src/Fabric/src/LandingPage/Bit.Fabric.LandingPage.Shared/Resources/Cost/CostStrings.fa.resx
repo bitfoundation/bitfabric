@@ -134,10 +134,10 @@
     <value>ساخته‌شده و تست‌شده پیش از اولین prompt شما. tokenهایشان صرف ایدهٔ شما می‌شود، و امنیتشان فقط به AI شما بسته نیست.</value>
   </data>
   <data name="CostBuiltPlatforms" xml:space="preserve">
-    <value>پنج platform، یک codebase</value>
+    <value>شش platform، یک codebase</value>
   </data>
   <data name="CostBuiltPlatformsText" xml:space="preserve">
-    <value>Web، Android، iOS، Windows و macOS، همه از یک کد.</value>
+    <value>Web، Android، iOS، Windows، macOS و Linux، همه از یک کد.</value>
   </data>
   <data name="CostBuiltTests" xml:space="preserve">
     <value>تست‌ها و pipeline</value>

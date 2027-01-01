@@ -188,7 +188,7 @@
     <value>Inicia tu aplicación</value>
   </data>
   <data name="CliRunText" xml:space="preserve">
-    <value>Inicia el sitio web y su servidor, o la aplicación de Android, iOS, macOS o Windows, con un emulador de Android preparado cuando no hay ningún teléfono conectado.</value>
+    <value>Inicia el sitio web y su servidor, o la aplicación de Android, iOS, macOS, Windows o Linux, con un emulador de Android preparado cuando no hay ningún teléfono conectado.</value>
   </data>
   <data name="CliKeysTitle" xml:space="preserve">
     <value>Crea tus claves</value>
@@ -269,7 +269,7 @@
     <value>Prepara en este ordenador un proyecto que ya existe, clonándolo primero si se le da la dirección de su repositorio. También añade una aplicación más adelante, como la de Android.</value>
   </data>
   <data name="CliRefRun" xml:space="preserve">
-    <value>Compila e inicia el proyecto: el sitio web y su servidor, o la aplicación de Android, iOS, macOS o Windows.</value>
+    <value>Compila e inicia el proyecto: el sitio web y su servidor, o la aplicación de Android, iOS, macOS, Windows o Linux.</value>
   </data>
   <data name="CliRefShare" xml:space="preserve">
     <value>Da a una dirección de este ordenador un enlace que se abre en tu móvil o en el ordenador de un compañero, abierto a todos o solo a las direcciones de correo que elijas, hasta que lo detengas.</value>
@@ -407,7 +407,7 @@
     <value>¿En qué ordenadores funciona?</value>
   </data>
   <data name="CliAnswerComputers" xml:space="preserve">
-    <value>Windows, macOS y Linux. Lo que puedes ejecutar mientras construyes depende del ordenador: Windows ejecuta las aplicaciones web, Android y Windows; macOS, las aplicaciones web, Android, iOS y macOS; y Linux, las aplicaciones web y Android. El pipeline de tu proyecto compila todas las aplicaciones para su publicación, uses el que uses.</value>
+    <value>Windows, macOS y Linux. Lo que puedes ejecutar mientras construyes depende del ordenador: Windows ejecuta las aplicaciones web, Android y Windows; macOS, las aplicaciones web, Android, iOS y macOS; y Linux, las aplicaciones web, Android y Linux. El pipeline de tu proyecto compila todas las aplicaciones para su publicación, uses el que uses.</value>
   </data>
   <data name="CliQuestionChanges" xml:space="preserve">
     <value>¿Qué cambia en mi ordenador?</value>

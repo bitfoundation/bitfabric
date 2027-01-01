@@ -275,7 +275,7 @@
     <value>لوحة إدارة</value>
   </data>
     <data name="AppHomeAndroidIOSWindowsAndMacOS" xml:space="preserve">
-    <value>Android وiOS وWindows وmacOS</value>
+    <value>Android وiOS وWindows وmacOS وLinux</value>
   </data>
     <data name="AppHomeEveryPlatformFromOneProject" xml:space="preserve">
     <value>كل منصة، من مشروع واحد</value>

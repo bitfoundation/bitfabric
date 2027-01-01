@@ -158,7 +158,7 @@
     <value>Rien encore : votre IA dépense des tokens à construire et tester ce dont chaque app a besoin</value>
   </data>
   <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
-    <value>Une app complète sur le web, Android, iOS, Windows et macOS</value>
+    <value>Une app complète sur le web, Android, iOS, Windows, macOS et Linux</value>
   </data>
   <data name="AppHomeCompareSecurity" xml:space="preserve">
     <value>Sécurité</value>
@@ -227,7 +227,7 @@
     <value>* Votre IA construit sur votre ordinateur, et ce qu'elle voit se joue entre vous et l'IA que vous avez choisie : certains abonnements individuels s'entraînent sur vos sessions sauf si vous le désactivez, les abonnements professionnels non, et un modèle qui tourne sur votre propre ordinateur garde tout sur celui-ci.</value>
   </data>
     <data name="AppHomeHeroLead" xml:space="preserve">
-    <value>Votre IA construit votre app sur votre ordinateur, complète dès le départ sur le web, Android, iOS, Windows et macOS. Le code, la base de données et le serveur vous appartiennent dès le premier jour : rien à exporter, et rien à perdre si nous disparaissons.</value>
+    <value>Votre IA construit votre app sur votre ordinateur, complète dès le départ sur le web, Android, iOS, Windows, macOS et Linux. Le code, la base de données et le serveur vous appartiennent dès le premier jour : rien à exporter, et rien à perdre si nous disparaissons.</value>
   </data>
     <data name="AppHomeSeeDayOne" xml:space="preserve">
     <value>Voyez à quel point le premier jour est complet</value>

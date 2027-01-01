@@ -302,7 +302,7 @@
     <value>Platformen &amp; apparaten</value>
   </data>
   <data name="FeatureAuditGroupPlatformsExamples" xml:space="preserve">
-    <value>Web-, Android-, iOS-, Windows- en macOS-apps, deeplinks, installeerbare webapp</value>
+    <value>Web-, Android-, iOS-, Windows-, macOS- en Linux-apps, deeplinks, installeerbare webapp</value>
   </data>
   <data name="FeatureAuditGroupIdentityExamples" xml:space="preserve">
     <value>Wachtwoord resetten, inloggen in twee stappen, passkeys, inloggen met sociale accounts, mijn account verwijderen</value>

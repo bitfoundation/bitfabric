@@ -341,7 +341,7 @@
     <value>您今天试用的位置</value>
   </data>
     <data name="NewProjectHelpDevicesLead" xml:space="preserve">
-    <value>每个项目都包含五种应用：Web、Android、iPhone 和 iPad、Windows 以及 Mac。这只决定现在要在这台电脑上设置哪些应用。每个原生应用都会为设置过程增加几 GB 的工具和几分钟时间。</value>
+    <value>每个项目都包含六种应用：Web、Android、iPhone 和 iPad、Windows、Mac 以及 Linux。这只决定现在要在这台电脑上设置哪些应用。每个原生应用都会为设置过程增加几 GB 的工具和几分钟时间。</value>
   </data>
     <data name="NewProjectHelpDevicesAdvice" xml:space="preserve">
     <value>赶时间？只保留 Web 应用即可。您仍然可以通过项目提供的链接，在手机浏览器中打开应用。</value>
@@ -359,7 +359,7 @@
     <value>如果只选择 Web 应用，会失去移动应用吗？</value>
   </data>
     <data name="NewProjectFaqLoseAppsAnswer" xml:space="preserve">
-    <value>不会。五种应用的代码始终都在项目中。这只是在此电脑上设置构建它们所需的工具。</value>
+    <value>不会。六种应用的代码始终都在项目中。这只是在此电脑上设置构建它们所需的工具。</value>
   </data>
     <data name="NewProjectFaqIphoneOnWindows" xml:space="preserve">
     <value>可以在 Windows 上构建 iPhone 应用吗？</value>

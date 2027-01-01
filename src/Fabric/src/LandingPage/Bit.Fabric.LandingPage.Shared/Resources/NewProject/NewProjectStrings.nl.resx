@@ -206,7 +206,7 @@
     <value>Welke apps wil je op je eigen computer?</value>
   </data>
     <data name="NewProjectDevicesLead" xml:space="preserve">
-    <value>Je project heeft alle vijf de apps: web, Android, iPhone en iPad, Windows en Mac. De pipeline bouwt ze allemaal, ook in een privé GitHub-repository, met de gratis minuten van GitHub, die elke maand beperkt zijn. Als je wilt, zet je er ook een paar op je eigen computer, zodat uitproberen tijdens het bouwen geen van die minuten kost. De andere kun je altijd later toevoegen.</value>
+    <value>Je project heeft alle zes de apps: web, Android, iPhone en iPad, Windows, Mac en Linux. De pipeline bouwt ze allemaal, ook in een privé GitHub-repository, met de gratis minuten van GitHub, die elke maand beperkt zijn. Als je wilt, zet je er ook een paar op je eigen computer, zodat uitproberen tijdens het bouwen geen van die minuten kost. De andere kun je altijd later toevoegen.</value>
   </data>
     <data name="NewProjectYourComputer" xml:space="preserve">
     <value>Je computer</value>
@@ -557,10 +557,10 @@
     <value>Het {0}-uiterlijk, in lichte en donkere modus</value>
   </data>
     <data name="NewProjectSummaryWebOnly" xml:space="preserve">
-    <value>De webapp ingesteld op deze computer en alle vijf apps in de code</value>
+    <value>De webapp ingesteld op deze computer en alle zes apps in de code</value>
   </data>
     <data name="NewProjectSummaryWebAndDevices" xml:space="preserve">
-    <value>De webapp en de {0} ingesteld op deze computer en alle vijf apps in de code</value>
+    <value>De webapp en de {0} ingesteld op deze computer en alle zes apps in de code</value>
   </data>
     <data name="NewProjectSummaryLanding" xml:space="preserve">
     <value>Je eigen landingspagina en de Workbench om pagina's te ontwerpen</value>

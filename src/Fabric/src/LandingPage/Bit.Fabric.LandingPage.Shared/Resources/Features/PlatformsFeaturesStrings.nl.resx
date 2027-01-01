@@ -275,7 +275,7 @@
     <value>Een beheerpaneel</value>
   </data>
     <data name="AppHomeAndroidIOSWindowsAndMacOS" xml:space="preserve">
-    <value>Android, iOS, Windows en macOS</value>
+    <value>Android, iOS, Windows, macOS en Linux</value>
   </data>
     <data name="AppHomeEveryPlatformFromOneProject" xml:space="preserve">
     <value>Elk platform, vanuit één project</value>

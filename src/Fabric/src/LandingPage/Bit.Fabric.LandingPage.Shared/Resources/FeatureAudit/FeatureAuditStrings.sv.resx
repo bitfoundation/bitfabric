@@ -302,7 +302,7 @@
     <value>Plattformar &amp; enheter</value>
   </data>
   <data name="FeatureAuditGroupPlatformsExamples" xml:space="preserve">
-    <value>Appar för webb, Android, iOS, Windows och macOS, djuplänkar, installerbar webbapp</value>
+    <value>Appar för webb, Android, iOS, Windows, macOS och Linux, djuplänkar, installerbar webbapp</value>
   </data>
   <data name="FeatureAuditGroupIdentityExamples" xml:space="preserve">
     <value>Återställning av lösenord, tvåstegsinloggning, lösenordsnycklar, inloggning med sociala medier, radera mitt konto</value>

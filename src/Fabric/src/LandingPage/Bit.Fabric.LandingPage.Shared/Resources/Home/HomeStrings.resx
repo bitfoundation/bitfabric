@@ -158,7 +158,7 @@
     <value>Nothing yet: your AI spends tokens building and testing what every app needs</value>
   </data>
   <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
-    <value>A full featured app on web, Android, iOS, Windows and macOS</value>
+    <value>A full featured app on web, Android, iOS, Windows, macOS and Linux</value>
   </data>
   <data name="AppHomeCompareSecurity" xml:space="preserve">
     <value>Security</value>
@@ -227,7 +227,7 @@
     <value>* Your AI builds on your computer, and what it sees is between you and the AI you chose: some individual plans train on your sessions unless you turn that off, business plans don't, and a model running on your own computer keeps everything on it.</value>
   </data>
     <data name="AppHomeHeroLead" xml:space="preserve">
-    <value>Your AI builds your app on your computer, starting full featured on web, Android, iOS, Windows and macOS. The code, the database and the server are yours from the start, so there is nothing to export and nothing to lose if we stop.</value>
+    <value>Your AI builds your app on your computer, starting full featured on web, Android, iOS, Windows, macOS and Linux. The code, the database and the server are yours from the start, so there is nothing to export and nothing to lose if we stop.</value>
   </data>
     <data name="AppHomeSeeDayOne" xml:space="preserve">
     <value>See how complete day one is</value>

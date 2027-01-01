@@ -158,7 +158,7 @@
     <value>在这台电脑上准备好它</value>
   </data>
     <data name="SetupProjectLookAroundText" xml:space="preserve">
-    <value>几分钟后，您的应用会在浏览器中打开，VS Code 也会打开您的项目。</value>
+    <value>首次启动会下载约 2 GB，请留出十分钟或更长时间。之后，您的应用会在浏览器中打开，VS Code 也会打开您的项目。</value>
   </data>
     <data name="SetupProjectWaitingForAddress" xml:space="preserve">
     <value>在上方粘贴您的仓库地址，这台电脑对应的那一行就会显示在这里。</value>

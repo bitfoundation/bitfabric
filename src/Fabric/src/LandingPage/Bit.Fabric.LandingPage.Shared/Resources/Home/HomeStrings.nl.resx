@@ -158,7 +158,7 @@
     <value>Nog niets: je AI besteedt tokens aan het bouwen en testen van wat elke app nodig heeft</value>
   </data>
   <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
-    <value>Een volledig uitgeruste app op web, Android, iOS, Windows en macOS</value>
+    <value>Een volledig uitgeruste app op web, Android, iOS, Windows, macOS en Linux</value>
   </data>
   <data name="AppHomeCompareSecurity" xml:space="preserve">
     <value>Beveiliging</value>
@@ -227,7 +227,7 @@
     <value>* Je AI bouwt op je computer, en wat die ziet is iets tussen jou en de AI die je hebt gekozen: sommige persoonlijke abonnementen trainen op je sessies tenzij je dat uitzet, zakelijke abonnementen niet, en een model op je eigen computer houdt alles daar.</value>
   </data>
     <data name="AppHomeHeroLead" xml:space="preserve">
-    <value>Je AI bouwt je app op je eigen computer, vanaf het begin compleet op web, Android, iOS, Windows en macOS. De code, de database en de server zijn vanaf dag één van jou, dus er valt niets te exporteren en niets te verliezen als wij stoppen.</value>
+    <value>Je AI bouwt je app op je eigen computer, vanaf het begin compleet op web, Android, iOS, Windows, macOS en Linux. De code, de database en de server zijn vanaf dag één van jou, dus er valt niets te exporteren en niets te verliezen als wij stoppen.</value>
   </data>
     <data name="AppHomeSeeDayOne" xml:space="preserve">
     <value>Zie hoe compleet dag één is</value>

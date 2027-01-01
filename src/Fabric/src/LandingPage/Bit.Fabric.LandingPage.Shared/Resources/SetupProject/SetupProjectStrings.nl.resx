@@ -158,7 +158,7 @@
     <value>Zet het klaar op deze computer</value>
   </data>
     <data name="SetupProjectLookAroundText" xml:space="preserve">
-    <value>Over een paar minuten wordt je app geopend in je browser en wordt je project geopend in VS Code.</value>
+    <value>De eerste start downloadt ongeveer 2 GB, dus geef het tien minuten of meer. Daarna wordt je app geopend in je browser en wordt je project geopend in VS Code.</value>
   </data>
     <data name="SetupProjectWaitingForAddress" xml:space="preserve">
     <value>Plak hierboven het adres van je repository, dan verschijnt hier de regel voor deze computer.</value>

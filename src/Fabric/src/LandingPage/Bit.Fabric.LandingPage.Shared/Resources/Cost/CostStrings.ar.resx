@@ -134,10 +134,10 @@
     <value>مبنية ومختبرة قبل مطالبتك الأولى. وتذهب رموزها إلى فكرتك بدلًا من ذلك، ولا يعتمد أمانها على الذكاء الاصطناعي لديك وحده.</value>
   </data>
   <data name="CostBuiltPlatforms" xml:space="preserve">
-    <value>خمس منصات، قاعدة كود واحدة</value>
+    <value>ست منصات، قاعدة كود واحدة</value>
   </data>
   <data name="CostBuiltPlatformsText" xml:space="preserve">
-    <value>الويب وAndroid وiOS وWindows وmacOS، كلها من الكود نفسه.</value>
+    <value>الويب وAndroid وiOS وWindows وmacOS وLinux، كلها من الكود نفسه.</value>
   </data>
   <data name="CostBuiltTests" xml:space="preserve">
     <value>اختبارات وpipeline</value>

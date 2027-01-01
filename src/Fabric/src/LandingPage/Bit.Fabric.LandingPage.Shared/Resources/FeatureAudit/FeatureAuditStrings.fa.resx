@@ -302,7 +302,7 @@
         <value>پلتفرم‌ها و دستگاه‌ها</value>
     </data>
     <data name="FeatureAuditGroupPlatformsExamples" xml:space="preserve">
-        <value>اپ‌های وب، Android،‏ iOS،‏ Windows و macOS،‏ deep link، اپ وب نصب‌شدنی</value>
+        <value>اپ‌های وب، Android،‏ iOS،‏ Windows، macOS و Linux،‏ deep link، اپ وب نصب‌شدنی</value>
     </data>
     <data name="FeatureAuditGroupIdentityExamples" xml:space="preserve">
         <value>بازیابی رمز عبور، ورود دومرحله‌ای، Passkey، ورود با شبکه‌های اجتماعی، حذف حساب کاربری</value>

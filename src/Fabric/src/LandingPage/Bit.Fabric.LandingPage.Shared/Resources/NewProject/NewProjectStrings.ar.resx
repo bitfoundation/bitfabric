@@ -206,7 +206,7 @@
     <value>ما التطبيقات التي تريدها على جهازك أنت؟</value>
   </data>
     <data name="NewProjectDevicesLead" xml:space="preserve">
-    <value>يضم مشروعك التطبيقات الخمسة كلها: الويب وAndroid وiPhone وiPad وWindows وMac. ويبنيها pipeline المشروع جميعًا، حتى في مستودع GitHub خاص، بالدقائق المجانية في GitHub، وهي محدودة كل شهر. وإن شئت، جهّز بعضها على جهازك أيضًا، حتى لا تستهلك تجربتها أثناء البناء أيًّا من تلك الدقائق. يمكنك إضافة البقية في أي وقت.</value>
+    <value>يضم مشروعك التطبيقات الستة كلها: الويب وAndroid وiPhone وiPad وWindows وMac وLinux. ويبنيها pipeline المشروع جميعًا، حتى في مستودع GitHub خاص، بالدقائق المجانية في GitHub، وهي محدودة كل شهر. وإن شئت، جهّز بعضها على جهازك أيضًا، حتى لا تستهلك تجربتها أثناء البناء أيًّا من تلك الدقائق. يمكنك إضافة البقية في أي وقت.</value>
   </data>
     <data name="NewProjectYourComputer" xml:space="preserve">
     <value>كمبيوترك</value>
@@ -557,10 +557,10 @@
     <value>مظهر {0}، بالوضعين الفاتح والداكن</value>
   </data>
     <data name="NewProjectSummaryWebOnly" xml:space="preserve">
-    <value>تطبيق الويب مُعدّ على هذا الحاسوب، والتطبيقات الخمسة كلها في الشفرة</value>
+    <value>تطبيق الويب مُعدّ على هذا الحاسوب، والتطبيقات الستة كلها في الشفرة</value>
   </data>
     <data name="NewProjectSummaryWebAndDevices" xml:space="preserve">
-    <value>تطبيق الويب و{0} مُعدّان على هذا الحاسوب، والتطبيقات الخمسة كلها في الشفرة</value>
+    <value>تطبيق الويب و{0} مُعدّان على هذا الحاسوب، والتطبيقات الستة كلها في الشفرة</value>
   </data>
     <data name="NewProjectSummaryLanding" xml:space="preserve">
     <value>صفحة الهبوط الخاصة بك، وWorkbench لتصميم الصفحات</value>

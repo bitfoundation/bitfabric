@@ -275,7 +275,7 @@
     <value>En administrationspanel</value>
   </data>
     <data name="AppHomeAndroidIOSWindowsAndMacOS" xml:space="preserve">
-    <value>Android, iOS, Windows och macOS</value>
+    <value>Android, iOS, Windows, macOS och Linux</value>
   </data>
     <data name="AppHomeEveryPlatformFromOneProject" xml:space="preserve">
     <value>Alla plattformar från ett enda projekt</value>

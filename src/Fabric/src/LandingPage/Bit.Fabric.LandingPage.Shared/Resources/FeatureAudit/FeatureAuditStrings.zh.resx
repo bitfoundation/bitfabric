@@ -302,7 +302,7 @@
     <value>平台和设备</value>
   </data>
   <data name="FeatureAuditGroupPlatformsExamples" xml:space="preserve">
-    <value>Web、Android、iOS、Windows 和 macOS 应用，深层链接，可安装的 Web 应用</value>
+    <value>Web、Android、iOS、Windows、macOS 和 Linux 应用，深层链接，可安装的 Web 应用</value>
   </data>
   <data name="FeatureAuditGroupIdentityExamples" xml:space="preserve">
     <value>密码重置、两步登录、通行密钥、社交账号登录、删除我的账户</value>

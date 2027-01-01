@@ -194,7 +194,7 @@
     <value>अपडेट</value>
   </data>
   <data name="CompareOursDoesWell" xml:space="preserve">
-    <value>पाँच प्लेटफ़ॉर्म पर पूरी सुविधाओं के साथ शुरू होता है, और इसका हर हिस्सा आपके अपने खातों में होता है</value>
+    <value>छह प्लेटफ़ॉर्म पर पूरी सुविधाओं के साथ शुरू होता है, और इसका हर हिस्सा आपके अपने खातों में होता है</value>
   </data>
   <data name="CompareOursDayOne" xml:space="preserve">
     <value>एक पूरा identity समाधान, एक ऐप में कई कंपनियाँ, एक एडमिन पैनल, एक AI सहायक, कई भाषाएँ और offline sync, बना और टेस्ट किया हुआ</value>
@@ -206,7 +206,7 @@
     <value>आपका ऐप आपके सर्वर पर और स्टोर में चलता रहता है, और हमारी ओर से कोई credits नहीं जो खत्म हो जाएँ। मॉनिटरिंग रुक जाती है, और कोई नई सुविधा या सुधार आपके रिन्यू करने तक इंतज़ार करता है।</value>
   </data>
   <data name="CompareOursPlatforms" xml:space="preserve">
-    <value>वेब, Android, iOS, Windows और macOS, एक ही codebase से</value>
+    <value>वेब, Android, iOS, Windows, macOS और Linux, एक ही codebase से</value>
   </data>
   <data name="CompareOursCost" xml:space="preserve">
     <value>आपका पहला प्रोजेक्ट मुफ़्त; 3 प्रोजेक्ट तक के लिए €10 प्रति माह, हर प्रोजेक्ट के लिए €80। आपका सर्वर लगभग {0} प्रति माह, और आपका AI प्लान $10 प्रति माह से; हमारी ओर से कोई credits नहीं</value>
@@ -251,7 +251,7 @@
     <value>एक स्टैक, आपके लिए चुना और टेस्ट किया हुआ</value>
   </data>
   <data name="CompareGapStackText" xml:space="preserve">
-    <value>हर हिस्सा पाँच प्लेटफ़ॉर्म पर एक साथ काम करने के लिए चुना गया है और आपके पहले प्रॉम्प्ट से पहले टेस्ट किया गया है, ताकि आपका AI अपना समय आपके उत्पाद पर लगाए, नींव पर नहीं।</value>
+    <value>हर हिस्सा छह प्लेटफ़ॉर्म पर एक साथ काम करने के लिए चुना गया है और आपके पहले प्रॉम्प्ट से पहले टेस्ट किया गया है, ताकि आपका AI अपना समय आपके उत्पाद पर लगाए, नींव पर नहीं।</value>
   </data>
   <data name="CompareGapMoreInstallTitle" xml:space="preserve">
     <value>एक पंक्ति के बाद बनाने के लिए तैयार</value>
@@ -305,7 +305,7 @@
     <value>मुझे कौन-सा चुनना चाहिए?</value>
   </data>
   <data name="CompareAnswerWhichOne" xml:space="preserve">
-    <value>अगर आप चाहते हैं कि आपका ऐप और उसका डेटा आपके लिए कोई और चलाए, तो एक होस्टेड बिल्डर। अगर आप हर हिस्सा खुद चुनना और नींव खुद बनाना चाहते हैं, तो खाली प्रोजेक्ट पर आपका AI। अगर आप आगे बनाने के लिए कोड चाहते हैं, तो एक स्टार्टर किट। अगर आप यह सब अपने खातों में और पहले दिन से पाँच प्लेटफ़ॉर्म पर पूरी सुविधाओं के साथ चाहते हैं, तो bit Fabric।</value>
+    <value>अगर आप चाहते हैं कि आपका ऐप और उसका डेटा आपके लिए कोई और चलाए, तो एक होस्टेड बिल्डर। अगर आप हर हिस्सा खुद चुनना और नींव खुद बनाना चाहते हैं, तो खाली प्रोजेक्ट पर आपका AI। अगर आप आगे बनाने के लिए कोड चाहते हैं, तो एक स्टार्टर किट। अगर आप यह सब अपने खातों में और पहले दिन से छह प्लेटफ़ॉर्म पर पूरी सुविधाओं के साथ चाहते हैं, तो bit Fabric।</value>
   </data>
   <data name="CompareLovablePageTitle" xml:space="preserve">
     <value>bit Fabric और Lovable की तुलना: आपका ऐप, उसका डेटा और आपके उपयोगकर्ता कहाँ रहते हैं</value>
@@ -368,7 +368,7 @@
     <value>bit Fabric और Bolt, साथ-साथ</value>
   </data>
   <data name="CompareBoltAnswer" xml:space="preserve">
-    <value>अगर आप चाहते हैं कि होस्टिंग और डेटाबेस आपके लिए चलाए जाएँ, और Expo के ज़रिए App Store और Google Play में मोबाइल ऐप हों, तो Bolt बेहतर विकल्प है। अगर आप अपना ऐप अपने खातों में चाहते हैं, Windows और macOS ऐप के साथ भी और बिना tokens खरीदे, तो bit Fabric बेहतर विकल्प है।</value>
+    <value>अगर आप चाहते हैं कि होस्टिंग और डेटाबेस आपके लिए चलाए जाएँ, और Expo के ज़रिए App Store और Google Play में मोबाइल ऐप हों, तो Bolt बेहतर विकल्प है। अगर आप अपना ऐप अपने खातों में चाहते हैं, Windows, macOS और Linux ऐप के साथ भी और बिना tokens खरीदे, तो bit Fabric बेहतर विकल्प है।</value>
   </data>
   <data name="CompareBoltCard" xml:space="preserve">
     <value>होस्टिंग, Bolt Database और tokens, आपके अपने सर्वर और आपके अपने AI प्लान के बगल में</value>
@@ -470,7 +470,7 @@
     <value>bit Fabric और Replit, साथ-साथ</value>
   </data>
   <data name="CompareReplitAnswer" xml:space="preserve">
-    <value>अगर आप एक ही जगह बनाना और होस्ट करना चाहते हैं, आपके लिए सेट किए गए अलग development और production डेटाबेस के साथ, तो Replit बेहतर विकल्प है। अगर आप पहले दिन से अपना ऐप अपने सर्वर पर चाहते हैं, Windows और macOS ऐप के साथ भी, तो bit Fabric बेहतर विकल्प है।</value>
+    <value>अगर आप एक ही जगह बनाना और होस्ट करना चाहते हैं, आपके लिए सेट किए गए अलग development और production डेटाबेस के साथ, तो Replit बेहतर विकल्प है। अगर आप पहले दिन से अपना ऐप अपने सर्वर पर चाहते हैं, Windows, macOS और Linux ऐप के साथ भी, तो bit Fabric बेहतर विकल्प है।</value>
   </data>
   <data name="CompareReplitCard" xml:space="preserve">
     <value>Replit पर होस्टिंग और डेटाबेस, आपके अपने सर्वर पर उन्हीं के बगल में</value>
@@ -524,7 +524,7 @@
     <value>अगर आप वेब ऐप बनाते हैं और दो-तरफ़ा GitHub sync, Vercel की होस्टिंग और कोड को कहीं और डिप्लॉय करने की आज़ादी चाहते हैं, तो v0 बेहतर विकल्प है। अगर आप उसी कोड से फ़ोन और कंप्यूटर ऐप चाहते हैं, अपने डेटा के साथ अपने सर्वर पर, तो bit Fabric बेहतर विकल्प है।</value>
   </data>
   <data name="CompareV0Card" xml:space="preserve">
-    <value>Vercel पर वेब ऐप, आपके अपने सर्वर पर पाँच प्लेटफ़ॉर्म के बगल में</value>
+    <value>Vercel पर वेब ऐप, आपके अपने सर्वर पर छह प्लेटफ़ॉर्म के बगल में</value>
   </data>
   <data name="CompareV0DoesWell" xml:space="preserve">
     <value>कोड GitHub के साथ दोनों तरफ़ sync होता है, और आप "अब भी कोड export करके कहीं और डिप्लॉय कर सकते हैं"; Neon, Supabase या Upstash से डेटाबेस</value>
@@ -572,7 +572,7 @@
     <value>bit Fabric और खाली प्रोजेक्ट, साथ-साथ</value>
   </data>
   <data name="CompareEmptyAnswer" xml:space="preserve">
-    <value>अगर आप हर हिस्सा खुद चुनना और अपने AI के साथ नींव बनाना चाहते हैं, तो खाली प्रोजेक्ट बेहतर विकल्प है। अगर आप चाहते हैं कि वही AI पाँच प्लेटफ़ॉर्म पर पहले से बने और टेस्ट किए ऐप से शुरू करे, तो bit Fabric बेहतर विकल्प है।</value>
+    <value>अगर आप हर हिस्सा खुद चुनना और अपने AI के साथ नींव बनाना चाहते हैं, तो खाली प्रोजेक्ट बेहतर विकल्प है। अगर आप चाहते हैं कि वही AI छह प्लेटफ़ॉर्म पर पहले से बने और टेस्ट किए ऐप से शुरू करे, तो bit Fabric बेहतर विकल्प है।</value>
   </data>
   <data name="CompareEmptyCard" xml:space="preserve">
     <value>वही AI, शून्य से या बने और टेस्ट किए ऐप से शुरू करता हुआ</value>
@@ -704,7 +704,7 @@
     <value>bit Fabric की तुलना</value>
   </data>
   <data name="CompareHubAnswer" xml:space="preserve">
-    <value>अगर आप चाहते हैं कि आपका ऐप और उसका डेटा आपके लिए कोई और चलाए तो होस्टेड बिल्डर, अगर आप हर हिस्सा खुद चुनना चाहते हैं तो खाली प्रोजेक्ट पर आपका AI, और अगर आप एक बार कोड खरीदना चाहते हैं तो स्टार्टर किट आपके लिए सही है। अगर आप चाहते हैं कि आपका अपना AI पाँच प्लेटफ़ॉर्म पर पूरे ऐप से शुरू करे, सब कुछ आपके अपने खातों में, तो bit Fabric आपके लिए सही है।</value>
+    <value>अगर आप चाहते हैं कि आपका ऐप और उसका डेटा आपके लिए कोई और चलाए तो होस्टेड बिल्डर, अगर आप हर हिस्सा खुद चुनना चाहते हैं तो खाली प्रोजेक्ट पर आपका AI, और अगर आप एक बार कोड खरीदना चाहते हैं तो स्टार्टर किट आपके लिए सही है। अगर आप चाहते हैं कि आपका अपना AI छह प्लेटफ़ॉर्म पर पूरे ऐप से शुरू करे, सब कुछ आपके अपने खातों में, तो bit Fabric आपके लिए सही है।</value>
   </data>
   <data name="CompareHubTableTitle" xml:space="preserve">
     <value>तीन तरीके, और bit Fabric</value>

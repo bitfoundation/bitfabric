@@ -188,7 +188,7 @@
     <value>आपका ऐप शुरू करता है</value>
   </data>
   <data name="CliRunText" xml:space="preserve">
-    <value>वेबसाइट और उसका सर्वर, या Android, iOS, macOS या Windows ऐप शुरू करता है, और कोई फ़ोन कनेक्ट न होने पर एक Android एमुलेटर तैयार कर देता है।</value>
+    <value>वेबसाइट और उसका सर्वर, या Android, iOS, macOS, Windows या Linux ऐप शुरू करता है, और कोई फ़ोन कनेक्ट न होने पर एक Android एमुलेटर तैयार कर देता है।</value>
   </data>
   <data name="CliKeysTitle" xml:space="preserve">
     <value>आपकी keys बनाता है</value>
@@ -269,7 +269,7 @@
     <value>मौजूदा प्रोजेक्ट को इस कंप्यूटर पर तैयार करता है, उसकी repository का पता दिया जाए तो पहले उसे clone करता है। यह बाद में कोई ऐप भी जोड़ता है, जैसे Android।</value>
   </data>
   <data name="CliRefRun" xml:space="preserve">
-    <value>प्रोजेक्ट को build करके शुरू करता है: वेबसाइट और उसका सर्वर, या Android, iOS, macOS या Windows ऐप।</value>
+    <value>प्रोजेक्ट को build करके शुरू करता है: वेबसाइट और उसका सर्वर, या Android, iOS, macOS, Windows या Linux ऐप।</value>
   </data>
   <data name="CliRefShare" xml:space="preserve">
     <value>इस कंप्यूटर के किसी पते को एक लिंक देता है जो आपके फ़ोन या किसी साथी के कंप्यूटर पर खुलता है, सबके लिए या सिर्फ़ आपके चुने ईमेल पतों के लिए, जब तक आप उसे रोक न दें।</value>
@@ -407,7 +407,7 @@
     <value>यह किन कंप्यूटरों पर चलता है?</value>
   </data>
   <data name="CliAnswerComputers" xml:space="preserve">
-    <value>Windows, macOS और Linux। बनाते समय आप क्या चला सकते हैं यह कंप्यूटर पर निर्भर करता है: Windows पर वेब, Android और Windows ऐप चलते हैं, macOS पर वेब, Android, iOS और macOS ऐप, और Linux पर वेब और Android ऐप। आप कोई भी इस्तेमाल करें, आपके प्रोजेक्ट की pipeline रिलीज़ के लिए हर ऐप build करती है।</value>
+    <value>Windows, macOS और Linux। बनाते समय आप क्या चला सकते हैं यह कंप्यूटर पर निर्भर करता है: Windows पर वेब, Android और Windows ऐप चलते हैं, macOS पर वेब, Android, iOS और macOS ऐप, और Linux पर वेब, Android और Linux ऐप। आप कोई भी इस्तेमाल करें, आपके प्रोजेक्ट की pipeline रिलीज़ के लिए हर ऐप build करती है।</value>
   </data>
   <data name="CliQuestionChanges" xml:space="preserve">
     <value>यह मेरे कंप्यूटर पर क्या बदलता है?</value>

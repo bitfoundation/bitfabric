@@ -194,7 +194,7 @@
     <value>Updates</value>
   </data>
   <data name="CompareOursDoesWell" xml:space="preserve">
-    <value>Startet mit vollem Funktionsumfang auf fünf Plattformen, und jedes Teil davon liegt in Ihren eigenen Konten</value>
+    <value>Startet mit vollem Funktionsumfang auf sechs Plattformen, und jedes Teil davon liegt in Ihren eigenen Konten</value>
   </data>
   <data name="CompareOursDayOne" xml:space="preserve">
     <value>Eine vollständige Identitätslösung, viele Unternehmen in einer App, ein Adminbereich, ein KI-Assistent, viele Sprachen und Offline-Synchronisierung, gebaut und getestet</value>
@@ -206,7 +206,7 @@
     <value>Ihre App läuft weiter auf Ihrem Server und in den Stores, ohne Credits von uns, die ausgehen könnten. Die Überwachung endet, und eine neue Funktion oder Fehlerbehebung wartet, bis Sie verlängern.</value>
   </data>
   <data name="CompareOursPlatforms" xml:space="preserve">
-    <value>Web, Android, iOS, Windows und macOS aus einer Codebasis</value>
+    <value>Web, Android, iOS, Windows, macOS und Linux aus einer Codebasis</value>
   </data>
   <data name="CompareOursCost" xml:space="preserve">
     <value>Ihr erstes Projekt kostenlos; 10 € pro Monat für bis zu 3 Projekte, 80 € für alle Projekte. Ihr Server etwa {0} pro Monat und Ihr KI-Abo ab 10 $ pro Monat; keine Credits von uns</value>
@@ -251,7 +251,7 @@
     <value>Ein Stack, für Sie ausgewählt und getestet</value>
   </data>
   <data name="CompareGapStackText" xml:space="preserve">
-    <value>Jedes Teil ist so gewählt, dass es auf fünf Plattformen zusammenspielt, und vor Ihrem ersten Prompt getestet, damit Ihre KI ihre Zeit in Ihr Produkt steckt, nicht in die Grundlagen.</value>
+    <value>Jedes Teil ist so gewählt, dass es auf sechs Plattformen zusammenspielt, und vor Ihrem ersten Prompt getestet, damit Ihre KI ihre Zeit in Ihr Produkt steckt, nicht in die Grundlagen.</value>
   </data>
   <data name="CompareGapMoreInstallTitle" xml:space="preserve">
     <value>Nach einer Zeile bereit zum Bauen</value>
@@ -305,7 +305,7 @@
     <value>Welches sollte ich wählen?</value>
   </data>
   <data name="CompareAnswerWhichOne" xml:space="preserve">
-    <value>Wenn Ihre App und ihre Daten für Sie betrieben werden sollen, einen gehosteten Builder. Wenn Sie jedes Teil selbst wählen und die Grundlagen selbst bauen wollen, Ihre KI mit einem leeren Projekt. Wenn Sie Code als Grundlage wollen, ein Starter-Kit. Wenn Sie alles in Ihren eigenen Konten und ab dem ersten Tag mit vollem Funktionsumfang auf fünf Plattformen wollen, bit Fabric.</value>
+    <value>Wenn Ihre App und ihre Daten für Sie betrieben werden sollen, einen gehosteten Builder. Wenn Sie jedes Teil selbst wählen und die Grundlagen selbst bauen wollen, Ihre KI mit einem leeren Projekt. Wenn Sie Code als Grundlage wollen, ein Starter-Kit. Wenn Sie alles in Ihren eigenen Konten und ab dem ersten Tag mit vollem Funktionsumfang auf sechs Plattformen wollen, bit Fabric.</value>
   </data>
   <data name="CompareLovablePageTitle" xml:space="preserve">
     <value>bit Fabric und Lovable im Vergleich: wo Ihre App, ihre Daten und Ihre Benutzer liegen</value>
@@ -368,7 +368,7 @@
     <value>bit Fabric und Bolt nebeneinander</value>
   </data>
   <data name="CompareBoltAnswer" xml:space="preserve">
-    <value>Bolt ist die bessere Wahl, wenn Hosting und Datenbank für Sie betrieben werden sollen, mit mobilen Apps im App Store und bei Google Play über Expo. bit Fabric ist die bessere Wahl, wenn Sie Ihre App in Ihren eigenen Konten wollen, auch mit Apps für Windows und macOS und ohne Tokens, die Sie kaufen müssen.</value>
+    <value>Bolt ist die bessere Wahl, wenn Hosting und Datenbank für Sie betrieben werden sollen, mit mobilen Apps im App Store und bei Google Play über Expo. bit Fabric ist die bessere Wahl, wenn Sie Ihre App in Ihren eigenen Konten wollen, auch mit Apps für Windows, macOS und Linux und ohne Tokens, die Sie kaufen müssen.</value>
   </data>
   <data name="CompareBoltCard" xml:space="preserve">
     <value>Hosting, Bolt Database und Tokens, neben Ihrem eigenen Server und Ihrem eigenen KI-Abo</value>
@@ -470,7 +470,7 @@
     <value>bit Fabric und Replit nebeneinander</value>
   </data>
   <data name="CompareReplitAnswer" xml:space="preserve">
-    <value>Replit ist die bessere Wahl, wenn Sie an einem Ort bauen und hosten wollen, mit getrennten Entwicklungs- und Produktionsdatenbanken, die für Sie eingerichtet werden. bit Fabric ist die bessere Wahl, wenn Sie Ihre App ab dem ersten Tag auf Ihrem eigenen Server wollen, auch mit Apps für Windows und macOS.</value>
+    <value>Replit ist die bessere Wahl, wenn Sie an einem Ort bauen und hosten wollen, mit getrennten Entwicklungs- und Produktionsdatenbanken, die für Sie eingerichtet werden. bit Fabric ist die bessere Wahl, wenn Sie Ihre App ab dem ersten Tag auf Ihrem eigenen Server wollen, auch mit Apps für Windows, macOS und Linux.</value>
   </data>
   <data name="CompareReplitCard" xml:space="preserve">
     <value>Hosting und Datenbanken bei Replit, neben demselben auf Ihrem eigenen Server</value>
@@ -524,7 +524,7 @@
     <value>v0 ist die bessere Wahl, wenn Sie Web-Apps bauen und GitHub-Synchronisierung in beide Richtungen, das Hosting von Vercel und die Freiheit wollen, den Code anderswo bereitzustellen. bit Fabric ist die bessere Wahl, wenn Sie Apps für Telefon und Computer aus demselben Code wollen, mit Ihren Daten auf Ihrem eigenen Server.</value>
   </data>
   <data name="CompareV0Card" xml:space="preserve">
-    <value>Web-Apps bei Vercel, neben fünf Plattformen auf Ihrem eigenen Server</value>
+    <value>Web-Apps bei Vercel, neben sechs Plattformen auf Ihrem eigenen Server</value>
   </data>
   <data name="CompareV0DoesWell" xml:space="preserve">
     <value>Der Code wird in beide Richtungen mit GitHub synchronisiert, und Sie "can still export code and deploy elsewhere"; Datenbanken von Neon, Supabase oder Upstash</value>
@@ -572,7 +572,7 @@
     <value>bit Fabric und ein leeres Projekt nebeneinander</value>
   </data>
   <data name="CompareEmptyAnswer" xml:space="preserve">
-    <value>Ein leeres Projekt ist die bessere Wahl, wenn Sie jedes Teil selbst wählen und die Grundlagen mit Ihrer KI bauen wollen. bit Fabric ist die bessere Wahl, wenn dieselbe KI mit einer App starten soll, die bereits auf fünf Plattformen gebaut und getestet ist.</value>
+    <value>Ein leeres Projekt ist die bessere Wahl, wenn Sie jedes Teil selbst wählen und die Grundlagen mit Ihrer KI bauen wollen. bit Fabric ist die bessere Wahl, wenn dieselbe KI mit einer App starten soll, die bereits auf sechs Plattformen gebaut und getestet ist.</value>
   </data>
   <data name="CompareEmptyCard" xml:space="preserve">
     <value>Dieselbe KI, mit nichts startend oder mit einer gebauten und getesteten App</value>
@@ -704,7 +704,7 @@
     <value>Wie bit Fabric abschneidet</value>
   </data>
   <data name="CompareHubAnswer" xml:space="preserve">
-    <value>Ein gehosteter Builder passt zu Ihnen, wenn Ihre App und ihre Daten für Sie betrieben werden sollen, Ihre KI mit einem leeren Projekt, wenn Sie jedes Teil selbst wählen wollen, und ein Starter-Kit, wenn Sie einmal Code kaufen wollen. bit Fabric passt zu Ihnen, wenn Ihre eigene KI mit einer vollständigen App auf fünf Plattformen starten soll, mit allem in Ihren eigenen Konten.</value>
+    <value>Ein gehosteter Builder passt zu Ihnen, wenn Ihre App und ihre Daten für Sie betrieben werden sollen, Ihre KI mit einem leeren Projekt, wenn Sie jedes Teil selbst wählen wollen, und ein Starter-Kit, wenn Sie einmal Code kaufen wollen. bit Fabric passt zu Ihnen, wenn Ihre eigene KI mit einer vollständigen App auf sechs Plattformen starten soll, mit allem in Ihren eigenen Konten.</value>
   </data>
   <data name="CompareHubTableTitle" xml:space="preserve">
     <value>Drei Wege, und bit Fabric</value>

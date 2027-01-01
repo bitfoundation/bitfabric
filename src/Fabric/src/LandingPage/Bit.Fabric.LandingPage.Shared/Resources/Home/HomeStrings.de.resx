@@ -158,7 +158,7 @@
     <value>Noch nichts: Ihre KI verbraucht Tokens, um zu bauen und zu testen, was jede App braucht</value>
   </data>
   <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
-    <value>Eine voll ausgestattete App für Web, Android, iOS, Windows und macOS</value>
+    <value>Eine voll ausgestattete App für Web, Android, iOS, Windows, macOS und Linux</value>
   </data>
   <data name="AppHomeCompareSecurity" xml:space="preserve">
     <value>Sicherheit</value>
@@ -227,7 +227,7 @@
     <value>* Ihre KI baut auf Ihrem Computer, und was sie sieht, ist eine Sache zwischen Ihnen und der KI, die Sie gewählt haben: Manche Einzelpläne trainieren mit Ihren Sitzungen, wenn Sie das nicht abschalten, Business-Pläne nicht, und ein Modell auf Ihrem eigenen Computer behält alles dort.</value>
   </data>
     <data name="AppHomeHeroLead" xml:space="preserve">
-    <value>Ihre KI baut Ihre App auf Ihrem Computer, von Anfang an voll ausgestattet für Web, Android, iOS, Windows und macOS. Code, Datenbank und Server gehören Ihnen vom ersten Tag an – es gibt nichts zu exportieren und nichts zu verlieren, falls es uns nicht mehr gibt.</value>
+    <value>Ihre KI baut Ihre App auf Ihrem Computer, von Anfang an voll ausgestattet für Web, Android, iOS, Windows, macOS und Linux. Code, Datenbank und Server gehören Ihnen vom ersten Tag an – es gibt nichts zu exportieren und nichts zu verlieren, falls es uns nicht mehr gibt.</value>
   </data>
     <data name="AppHomeSeeDayOne" xml:space="preserve">
     <value>Sehen Sie, wie komplett Tag eins ist</value>

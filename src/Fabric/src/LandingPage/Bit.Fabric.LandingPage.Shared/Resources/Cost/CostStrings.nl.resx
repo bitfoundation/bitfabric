@@ -134,10 +134,10 @@
     <value>Gebouwd en getest vóór je eerste prompt. Hun tokens gaan in plaats daarvan naar je idee, en hun beveiliging rust niet alleen op je AI.</value>
   </data>
   <data name="CostBuiltPlatforms" xml:space="preserve">
-    <value>Vijf platformen, één codebase</value>
+    <value>Zes platformen, één codebase</value>
   </data>
   <data name="CostBuiltPlatformsText" xml:space="preserve">
-    <value>Web, Android, iOS, Windows en macOS, allemaal uit dezelfde code.</value>
+    <value>Web, Android, iOS, Windows, macOS en Linux, allemaal uit dezelfde code.</value>
   </data>
   <data name="CostBuiltTests" xml:space="preserve">
     <value>Tests en een pipeline</value>

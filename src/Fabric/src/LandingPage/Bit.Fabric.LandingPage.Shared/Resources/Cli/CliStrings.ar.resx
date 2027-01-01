@@ -188,7 +188,7 @@
     <value>يشغّل تطبيقك</value>
   </data>
   <data name="CliRunText" xml:space="preserve">
-    <value>يشغّل موقع الويب وخادمه، أو تطبيق Android أو iOS أو macOS أو Windows، مع تجهيز محاكي Android عندما لا يكون هناك هاتف متصل.</value>
+    <value>يشغّل موقع الويب وخادمه، أو تطبيق Android أو iOS أو macOS أو Windows أو Linux، مع تجهيز محاكي Android عندما لا يكون هناك هاتف متصل.</value>
   </data>
   <data name="CliKeysTitle" xml:space="preserve">
     <value>يصنع مفاتيحك</value>
@@ -269,7 +269,7 @@
     <value>يجهز مشروعًا موجودًا على هذا الكمبيوتر، ويستنسخه أولًا إذا أُعطي عنوان مستودعه. كما يضيف تطبيقًا لاحقًا، مثل Android.</value>
   </data>
   <data name="CliRefRun" xml:space="preserve">
-    <value>يبني المشروع ويشغّله: موقع الويب وخادمه، أو تطبيق Android أو iOS أو macOS أو Windows.</value>
+    <value>يبني المشروع ويشغّله: موقع الويب وخادمه، أو تطبيق Android أو iOS أو macOS أو Windows أو Linux.</value>
   </data>
   <data name="CliRefShare" xml:space="preserve">
     <value>يمنح عنوانًا على هذا الكمبيوتر رابطًا يُفتح على هاتفك أو على كمبيوتر أحد زملائك، متاحًا للجميع أو لعناوين البريد الإلكتروني التي تختارها فقط، حتى توقفه.</value>
@@ -407,7 +407,7 @@
     <value>على أي أجهزة كمبيوتر يعمل؟</value>
   </data>
   <data name="CliAnswerComputers" xml:space="preserve">
-    <value>Windows وmacOS وLinux. ما يمكنك تشغيله أثناء البناء يعتمد على الكمبيوتر: يشغّل Windows تطبيقات الويب وAndroid وWindows، ويشغّل macOS تطبيقات الويب وAndroid وiOS وmacOS، ويشغّل Linux تطبيقَي الويب وAndroid. ويبني pipeline مشروعك كل تطبيق للإصدار، أيًّا كان ما تستخدمه.</value>
+    <value>Windows وmacOS وLinux. ما يمكنك تشغيله أثناء البناء يعتمد على الكمبيوتر: يشغّل Windows تطبيقات الويب وAndroid وWindows، ويشغّل macOS تطبيقات الويب وAndroid وiOS وmacOS، ويشغّل Linux تطبيقات الويب وAndroid وLinux. ويبني pipeline مشروعك كل تطبيق للإصدار، أيًّا كان ما تستخدمه.</value>
   </data>
   <data name="CliQuestionChanges" xml:space="preserve">
     <value>ما الذي يغيّره على حاسوبي؟</value>

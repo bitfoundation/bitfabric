@@ -275,7 +275,7 @@
     <value>एक एडमिन पैनल</value>
   </data>
     <data name="AppHomeAndroidIOSWindowsAndMacOS" xml:space="preserve">
-    <value>Android, iOS, Windows और macOS</value>
+    <value>Android, iOS, Windows, macOS और Linux</value>
   </data>
     <data name="AppHomeEveryPlatformFromOneProject" xml:space="preserve">
     <value>एक ही प्रोजेक्ट से हर प्लेटफ़ॉर्म</value>

@@ -341,7 +341,7 @@
     <value>Où l’essayer aujourd’hui</value>
   </data>
     <data name="NewProjectHelpDevicesLead" xml:space="preserve">
-    <value>Chaque projet contient les cinq applications : web, Android, iPhone et iPad, Windows et Mac. Ce choix détermine uniquement celles qui seront configurées sur cet ordinateur. Chaque application native ajoute quelques Go d’outils et quelques minutes à l’installation.</value>
+    <value>Chaque projet contient les six applications : web, Android, iPhone et iPad, Windows, Mac et Linux. Ce choix détermine uniquement celles qui seront configurées sur cet ordinateur. Chaque application native ajoute quelques Go d’outils et quelques minutes à l’installation.</value>
   </data>
     <data name="NewProjectHelpDevicesAdvice" xml:space="preserve">
     <value>Vous êtes pressé ? Gardez uniquement l’application web. Vous pourrez quand même ouvrir votre application sur votre téléphone, dans son navigateur, grâce à un lien fourni par votre projet.</value>
@@ -359,7 +359,7 @@
     <value>Est-ce que je perds les applications mobiles si je choisis uniquement le web ?</value>
   </data>
     <data name="NewProjectFaqLoseAppsAnswer" xml:space="preserve">
-    <value>Non. Le code des cinq applications se trouve toujours dans votre projet. Ce choix configure uniquement les outils nécessaires pour les compiler sur cet ordinateur.</value>
+    <value>Non. Le code des six applications se trouve toujours dans votre projet. Ce choix configure uniquement les outils nécessaires pour les compiler sur cet ordinateur.</value>
   </data>
     <data name="NewProjectFaqIphoneOnWindows" xml:space="preserve">
     <value>Puis-je compiler l’application iPhone sur Windows ?</value>

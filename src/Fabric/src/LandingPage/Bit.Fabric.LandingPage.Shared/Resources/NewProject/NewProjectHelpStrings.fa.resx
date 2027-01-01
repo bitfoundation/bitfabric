@@ -341,7 +341,7 @@
     <value>جایی که امروز امتحانش می‌کنید</value>
   </data>
     <data name="NewProjectHelpDevicesLead" xml:space="preserve">
-    <value>هر پروژه هر پنج اپ را دارد: وب، Android، iPhone و iPad، Windows و Mac. این فقط تعیین می‌کند کدام‌ها همین حالا روی این کامپیوتر آماده شوند. هر اپ نصبی چند گیگابایت ابزار و چند دقیقه به نصب اضافه می‌کند.</value>
+    <value>هر پروژه هر شش اپ را دارد: وب، Android، iPhone و iPad، Windows، Mac و Linux. این فقط تعیین می‌کند کدام‌ها همین حالا روی این کامپیوتر آماده شوند. هر اپ نصبی چند گیگابایت ابزار و چند دقیقه به نصب اضافه می‌کند.</value>
   </data>
     <data name="NewProjectHelpDevicesAdvice" xml:space="preserve">
     <value>عجله دارید؟ فقط وب را نگه دارید. باز هم می‌توانید با لینکی که پروژه‌تان به شما می‌دهد، اپ‌تان را در مرورگر گوشی‌تان باز کنید.</value>
@@ -359,7 +359,7 @@
     <value>اگر فقط وب را انتخاب کنم، اپ‌های موبایل را از دست می‌دهم؟</value>
   </data>
     <data name="NewProjectFaqLoseAppsAnswer" xml:space="preserve">
-    <value>نه. کد هر پنج اپ همیشه در پروژه‌تان هست. این فقط ابزارهای ساختنشان را روی این کامپیوتر آماده می‌کند.</value>
+    <value>نه. کد هر شش اپ همیشه در پروژه‌تان هست. این فقط ابزارهای ساختنشان را روی این کامپیوتر آماده می‌کند.</value>
   </data>
     <data name="NewProjectFaqIphoneOnWindows" xml:space="preserve">
     <value>می‌توانم اپ iPhone را روی Windows بسازم؟</value>

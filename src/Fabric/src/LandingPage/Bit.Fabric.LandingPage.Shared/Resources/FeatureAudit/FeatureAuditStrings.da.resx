@@ -302,7 +302,7 @@
     <value>Platforme &amp; enheder</value>
   </data>
   <data name="FeatureAuditGroupPlatformsExamples" xml:space="preserve">
-    <value>Web-, Android-, iOS-, Windows- og macOS-apps, deep links, installerbar webapp</value>
+    <value>Web-, Android-, iOS-, Windows-, macOS- og Linux-apps, deep links, installerbar webapp</value>
   </data>
   <data name="FeatureAuditGroupIdentityExamples" xml:space="preserve">
     <value>Nulstilling af adgangskode, totrinslogin, adgangsnøgler, login med sociale medier, slet min konto</value>

@@ -158,7 +158,7 @@
     <value>Préparez-le sur cet ordinateur</value>
   </data>
     <data name="SetupProjectLookAroundText" xml:space="preserve">
-    <value>En quelques minutes, votre application s’ouvre dans votre navigateur, et VS Code s’ouvre sur votre projet.</value>
+    <value>Le premier démarrage télécharge environ 2 Go : accordez-lui dix minutes ou plus. Ensuite, votre application s’ouvre dans votre navigateur, et VS Code s’ouvre sur votre projet.</value>
   </data>
     <data name="SetupProjectWaitingForAddress" xml:space="preserve">
     <value>Collez l’adresse de votre dépôt ci-dessus, et la ligne pour cet ordinateur s’affiche ici.</value>

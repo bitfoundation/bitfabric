@@ -14,7 +14,7 @@
     "short_name": "bit Fabric",
     "prefer_related_applications": false,
     "display_override": [ "window-controls-overlay" ],
-    "description": "Build your app with your own AI, starting full featured on web, Android, iOS, Windows and macOS. The code, the data and the server stay yours.",
+    "description": "Build your app with your own AI, starting full featured on web, Android, iOS, Windows, macOS and Linux. The code, the data and the server stay yours.",
 
     "related_applications": [],
     "capture_links": "existing-client-navigate",

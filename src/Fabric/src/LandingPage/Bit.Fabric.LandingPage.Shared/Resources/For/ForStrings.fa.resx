@@ -134,7 +134,7 @@
     <value>{0}، روی اپی که از پیش ساخته شده</value>
   </data>
   <data name="ForLeadStart" xml:space="preserve">
-    <value>{0} پروژه‌ای را باز می‌کند که از پیش یک Identity solution کامل، یک پنل ادمین و اپ برای وب، Android، iOS، Windows و macOS دارد؛ ساخته‌شده و تست‌شده.</value>
+    <value>{0} پروژه‌ای را باز می‌کند که از پیش یک Identity solution کامل، یک پنل ادمین و اپ برای وب، Android، iOS، Windows، macOS و Linux دارد؛ ساخته‌شده و تست‌شده.</value>
   </data>
   <data name="ForReadsTitle" xml:space="preserve">
     <value>آنچه {0} در پروژهٔ شما پیدا می‌کند</value>
@@ -635,7 +635,7 @@
     <value>مدلی را روی کامپیوتر خودتان با Ollama یا LM Studio اجرا کنید، در GitHub Copilot، Claude Code یا Codex، روی یک پروژهٔ bit Fabric که از پیش ساخته شده.</value>
   </data>
   <data name="ForLocalLead" xml:space="preserve">
-    <value>پرامپت‌های شما به مدلی روی کامپیوتر خودتان می‌رود و Copilot، Claude Code و Codex با آن روی پروژه‌ای می‌سازند که از پیش یک Identity solution کامل، یک پنل ادمین و اپ برای پنج پلتفرم دارد.</value>
+    <value>پرامپت‌های شما به مدلی روی کامپیوتر خودتان می‌رود و Copilot، Claude Code و Codex با آن روی پروژه‌ای می‌سازند که از پیش یک Identity solution کامل، یک پنل ادمین و اپ برای شش پلتفرم دارد.</value>
   </data>
   <data name="ForLocalCard" xml:space="preserve">
     <value>با Ollama یا LM Studio، در Copilot، Claude Code یا Codex.</value>
@@ -701,7 +701,7 @@
     <value>DeepSeek، Qwen، Kimi، GLM یا MiniMax را با کلید خودتان در GitHub Copilot یا Claude Code روی یک پروژهٔ bit Fabric به کار ببرید: کلید کجا می‌رود، هر کدام چطور فروخته می‌شود و چه کسی کد شما را می‌بیند.</value>
   </data>
   <data name="ForChineseLead" xml:space="preserve">
-    <value>کلید خودتان، تخفیف‌های سازنده و شرایط خودش: کلید را در GitHub Copilot یا Claude Code بگذارید و روی پروژه‌ای بسازید که از پیش یک Identity solution کامل، یک پنل ادمین و اپ برای پنج پلتفرم دارد.</value>
+    <value>کلید خودتان، تخفیف‌های سازنده و شرایط خودش: کلید را در GitHub Copilot یا Claude Code بگذارید و روی پروژه‌ای بسازید که از پیش یک Identity solution کامل، یک پنل ادمین و اپ برای شش پلتفرم دارد.</value>
   </data>
   <data name="ForChineseCard" xml:space="preserve">
     <value>با کلید خودتان، در Copilot یا Claude Code.</value>

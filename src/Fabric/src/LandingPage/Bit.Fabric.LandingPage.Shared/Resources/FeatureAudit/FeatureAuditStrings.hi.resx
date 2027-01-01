@@ -302,7 +302,7 @@
     <value>प्लेटफ़ॉर्म और डिवाइस</value>
   </data>
   <data name="FeatureAuditGroupPlatformsExamples" xml:space="preserve">
-    <value>वेब, Android, iOS, Windows और macOS ऐप, डीप लिंक, इंस्टॉल होने वाला वेब ऐप</value>
+    <value>वेब, Android, iOS, Windows, macOS और Linux ऐप, डीप लिंक, इंस्टॉल होने वाला वेब ऐप</value>
   </data>
   <data name="FeatureAuditGroupIdentityExamples" xml:space="preserve">
     <value>पासवर्ड रीसेट, दो-चरणीय साइन-इन, पासकी, सोशल साइन-इन, मेरा खाता हटाएँ</value>

@@ -134,10 +134,10 @@
     <value>Construit et testé avant votre premier prompt. Leurs jetons vont plutôt à votre idée, et leur sécurité ne repose pas sur votre seule IA.</value>
   </data>
   <data name="CostBuiltPlatforms" xml:space="preserve">
-    <value>Cinq plateformes, une seule base de code</value>
+    <value>Six plateformes, une seule base de code</value>
   </data>
   <data name="CostBuiltPlatformsText" xml:space="preserve">
-    <value>Web, Android, iOS, Windows et macOS, tous à partir du même code.</value>
+    <value>Web, Android, iOS, Windows, macOS et Linux, tous à partir du même code.</value>
   </data>
   <data name="CostBuiltTests" xml:space="preserve">
     <value>Des tests et un pipeline</value>

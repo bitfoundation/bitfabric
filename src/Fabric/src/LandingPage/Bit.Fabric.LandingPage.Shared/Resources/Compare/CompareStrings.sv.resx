@@ -194,7 +194,7 @@
     <value>Uppdateringar</value>
   </data>
   <data name="CompareOursDoesWell" xml:space="preserve">
-    <value>Börjar med full funktionalitet på fem plattformar, med varje del i dina egna konton</value>
+    <value>Börjar med full funktionalitet på sex plattformar, med varje del i dina egna konton</value>
   </data>
   <data name="CompareOursDayOne" xml:space="preserve">
     <value>En komplett identitetslösning, många företag i en app, en adminpanel, en AI-assistent, många språk och offlinesynkronisering, byggt och testat</value>
@@ -206,7 +206,7 @@
     <value>Din app fortsätter att köras på din server och i butikerna, utan krediter från oss som kan ta slut. Övervakningen upphör, och en ny funktion eller rättning får vänta tills du förnyar.</value>
   </data>
   <data name="CompareOursPlatforms" xml:space="preserve">
-    <value>Webb, Android, iOS, Windows och macOS, från en enda kodbas</value>
+    <value>Webb, Android, iOS, Windows, macOS och Linux, från en enda kodbas</value>
   </data>
   <data name="CompareOursCost" xml:space="preserve">
     <value>Ditt första projekt gratis; 10 € i månaden för upp till 3 projekt, 80 € för alla projekt. Din server cirka {0} i månaden, och ditt AI-abonnemang från 10 dollar i månaden; inga krediter från oss</value>
@@ -251,7 +251,7 @@
     <value>En stack, vald och testad åt dig</value>
   </data>
   <data name="CompareGapStackText" xml:space="preserve">
-    <value>Varje del är vald för att fungera tillsammans på fem plattformar och testad före din första prompt, så att din AI lägger sin tid på din produkt, inte på grunden.</value>
+    <value>Varje del är vald för att fungera tillsammans på sex plattformar och testad före din första prompt, så att din AI lägger sin tid på din produkt, inte på grunden.</value>
   </data>
   <data name="CompareGapMoreInstallTitle" xml:space="preserve">
     <value>Redo att bygga efter en rad</value>
@@ -305,7 +305,7 @@
     <value>Vilken ska jag välja?</value>
   </data>
   <data name="CompareAnswerWhichOne" xml:space="preserve">
-    <value>Om du vill att din app och dess data ska köras åt dig, en hostad byggare. Om du vill välja varje del och bygga grunden själv, din AI på ett tomt projekt. Om du vill ha kod att bygga vidare på, ett startkit. Om du vill ha allt i dina egna konton och full funktionalitet på fem plattformar från dag ett, bit Fabric.</value>
+    <value>Om du vill att din app och dess data ska köras åt dig, en hostad byggare. Om du vill välja varje del och bygga grunden själv, din AI på ett tomt projekt. Om du vill ha kod att bygga vidare på, ett startkit. Om du vill ha allt i dina egna konton och full funktionalitet på sex plattformar från dag ett, bit Fabric.</value>
   </data>
   <data name="CompareLovablePageTitle" xml:space="preserve">
     <value>bit Fabric och Lovable jämförda: var din app, dess data och dina användare finns</value>
@@ -368,7 +368,7 @@
     <value>bit Fabric och Bolt, sida vid sida</value>
   </data>
   <data name="CompareBoltAnswer" xml:space="preserve">
-    <value>Bolt är det bättre valet om du vill ha hosting och en databas som drivs åt dig, med mobilappar i App Store och Google Play via Expo. bit Fabric är det bättre valet om du vill ha din app i dina egna konton, även med appar för Windows och macOS och utan tokens att köpa.</value>
+    <value>Bolt är det bättre valet om du vill ha hosting och en databas som drivs åt dig, med mobilappar i App Store och Google Play via Expo. bit Fabric är det bättre valet om du vill ha din app i dina egna konton, även med appar för Windows, macOS och Linux och utan tokens att köpa.</value>
   </data>
   <data name="CompareBoltCard" xml:space="preserve">
     <value>Hosting, Bolt Database och tokens, bredvid din egen server och ditt eget AI-abonnemang</value>
@@ -470,7 +470,7 @@
     <value>bit Fabric och Replit, sida vid sida</value>
   </data>
   <data name="CompareReplitAnswer" xml:space="preserve">
-    <value>Replit är det bättre valet om du vill bygga och hosta på ett och samma ställe, med separata databaser för utveckling och produktion som konfigureras åt dig. bit Fabric är det bättre valet om du vill ha din app på din egen server från dag ett, även med appar för Windows och macOS.</value>
+    <value>Replit är det bättre valet om du vill bygga och hosta på ett och samma ställe, med separata databaser för utveckling och produktion som konfigureras åt dig. bit Fabric är det bättre valet om du vill ha din app på din egen server från dag ett, även med appar för Windows, macOS och Linux.</value>
   </data>
   <data name="CompareReplitCard" xml:space="preserve">
     <value>Hosting och databaser hos Replit, bredvid detsamma på din egen server</value>
@@ -524,7 +524,7 @@
     <value>v0 är det bättre valet om du bygger webbappar och vill ha tvåvägssynkronisering med GitHub, Vercels hosting och friheten att driftsätta koden någon annanstans. bit Fabric är det bättre valet om du vill ha appar för telefoner och datorer från samma kod, med dina data på din egen server.</value>
   </data>
   <data name="CompareV0Card" xml:space="preserve">
-    <value>Webbappar hos Vercel, bredvid fem plattformar på din egen server</value>
+    <value>Webbappar hos Vercel, bredvid sex plattformar på din egen server</value>
   </data>
   <data name="CompareV0DoesWell" xml:space="preserve">
     <value>Koden synkroniseras åt båda hållen med GitHub, och du "kan fortfarande exportera koden och driftsätta den någon annanstans"; databaser från Neon, Supabase eller Upstash</value>
@@ -572,7 +572,7 @@
     <value>bit Fabric och ett tomt projekt, sida vid sida</value>
   </data>
   <data name="CompareEmptyAnswer" xml:space="preserve">
-    <value>Ett tomt projekt är det bättre valet om du vill välja varje del och bygga grunden med din AI. bit Fabric är det bättre valet om du vill att samma AI ska utgå från en app som redan är byggd och testad på fem plattformar.</value>
+    <value>Ett tomt projekt är det bättre valet om du vill välja varje del och bygga grunden med din AI. bit Fabric är det bättre valet om du vill att samma AI ska utgå från en app som redan är byggd och testad på sex plattformar.</value>
   </data>
   <data name="CompareEmptyCard" xml:space="preserve">
     <value>Samma AI, som börjar från ingenting eller från en app som är byggd och testad</value>
@@ -704,7 +704,7 @@
     <value>Så står sig bit Fabric</value>
   </data>
   <data name="CompareHubAnswer" xml:space="preserve">
-    <value>En hostad byggare passar dig om du vill att din app och dess data ska drivas åt dig, din AI på ett tomt projekt om du vill välja varje del själv, och ett startkit om du vill köpa kod en gång. bit Fabric passar dig om du vill att din egen AI ska utgå från en komplett app på fem plattformar, med allt i dina egna konton.</value>
+    <value>En hostad byggare passar dig om du vill att din app och dess data ska drivas åt dig, din AI på ett tomt projekt om du vill välja varje del själv, och ett startkit om du vill köpa kod en gång. bit Fabric passar dig om du vill att din egen AI ska utgå från en komplett app på sex plattformar, med allt i dina egna konton.</value>
   </data>
   <data name="CompareHubTableTitle" xml:space="preserve">
     <value>Tre sätt, och bit Fabric</value>

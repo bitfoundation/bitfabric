@@ -302,7 +302,7 @@
     <value>Plattformen &amp; Geräte</value>
   </data>
   <data name="FeatureAuditGroupPlatformsExamples" xml:space="preserve">
-    <value>Apps für Web, Android, iOS, Windows und macOS, Deep Links, installierbare Web-App</value>
+    <value>Apps für Web, Android, iOS, Windows, macOS und Linux, Deep Links, installierbare Web-App</value>
   </data>
   <data name="FeatureAuditGroupIdentityExamples" xml:space="preserve">
     <value>Passwort zurücksetzen, Anmeldung in zwei Schritten, Passkeys, Social Sign-in, Konto löschen</value>

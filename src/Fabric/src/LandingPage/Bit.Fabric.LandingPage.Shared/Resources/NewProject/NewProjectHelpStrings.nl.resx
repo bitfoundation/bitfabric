@@ -341,7 +341,7 @@
     <value>Waar je het vandaag uitprobeert</value>
   </data>
     <data name="NewProjectHelpDevicesLead" xml:space="preserve">
-    <value>Elk project heeft alle vijf apps: web, Android, iPhone en iPad, Windows en Mac. Dit bepaalt alleen welke apps nu op deze computer worden ingesteld. Elke native app voegt enkele GB aan tools en enkele minuten aan de installatie toe.</value>
+    <value>Elk project heeft alle zes apps: web, Android, iPhone en iPad, Windows, Mac en Linux. Dit bepaalt alleen welke apps nu op deze computer worden ingesteld. Elke native app voegt enkele GB aan tools en enkele minuten aan de installatie toe.</value>
   </data>
     <data name="NewProjectHelpDevicesAdvice" xml:space="preserve">
     <value>Heb je haast? Houd dan alleen het web. Je kunt je app nog steeds op je telefoon openen in de browser, via een link die je project je geeft.</value>
@@ -359,7 +359,7 @@
     <value>Verlies ik de mobiele apps als ik alleen het web kies?</value>
   </data>
     <data name="NewProjectFaqLoseAppsAnswer" xml:space="preserve">
-    <value>Nee. De code van alle vijf apps staat altijd in je project. Dit stelt alleen de tools in om ze op deze computer te bouwen.</value>
+    <value>Nee. De code van alle zes apps staat altijd in je project. Dit stelt alleen de tools in om ze op deze computer te bouwen.</value>
   </data>
     <data name="NewProjectFaqIphoneOnWindows" xml:space="preserve">
     <value>Kan ik de iPhone-app op Windows bouwen?</value>

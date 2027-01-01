@@ -545,7 +545,7 @@
     <value>bit Fabric: هرچه هر پروژه با خودش دارد</value>
   </data>
     <data name="FeaturesPageDescription" xml:space="preserve">
-    <value>Identity، Multi-tenancy، پنل مدیریت، دستیار AI و اپ برای وب، Android، iOS، Windows و macOS، ساخته و تست‌شده پیش از اولین prompt شما. هرکدام با یک فیلم کوتاه.</value>
+    <value>Identity، Multi-tenancy، پنل مدیریت، دستیار AI و اپ برای وب، Android، iOS، Windows، macOS و Linux، ساخته و تست‌شده پیش از اولین prompt شما. هرکدام با یک فیلم کوتاه.</value>
   </data>
     <data name="FeaturesLead" xml:space="preserve">
     <value>همهٔ این‌ها پیش از اولین prompt شما ساخته و تست شده‌اند، در repository خودتان، جایی که AI شما می‌تواند تک‌تک خط‌ها را بخواند و تغییر دهد. روی ⓘ هر کارت بزنید تا آن را در یک فیلم کوتاه ببینید.</value>

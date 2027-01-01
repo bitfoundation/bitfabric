@@ -158,7 +158,7 @@
     <value>Intet endnu: din AI bruger tokens på at bygge og teste det, enhver app har brug for</value>
   </data>
   <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
-    <value>En fuldt udstyret app på web, Android, iOS, Windows og macOS</value>
+    <value>En fuldt udstyret app på web, Android, iOS, Windows, macOS og Linux</value>
   </data>
   <data name="AppHomeCompareSecurity" xml:space="preserve">
     <value>Sikkerhed</value>
@@ -227,7 +227,7 @@
     <value>* Din AI bygger på din computer, og det, den ser, er mellem dig og den AI, du valgte: nogle individuelle abonnementer træner på dine sessioner, medmindre du slår det fra, erhvervsabonnementer gør ikke, og en model, der kører på din egen computer, holder alt der.</value>
   </data>
     <data name="AppHomeHeroLead" xml:space="preserve">
-    <value>Din AI bygger din app på din computer og starter fuldt udstyret på web, Android, iOS, Windows og macOS. Koden, databasen og serveren er dine fra starten, så der er intet at eksportere og intet at miste, hvis vi stopper.</value>
+    <value>Din AI bygger din app på din computer og starter fuldt udstyret på web, Android, iOS, Windows, macOS og Linux. Koden, databasen og serveren er dine fra starten, så der er intet at eksportere og intet at miste, hvis vi stopper.</value>
   </data>
     <data name="AppHomeSeeDayOne" xml:space="preserve">
     <value>Se, hvor komplet dag ét er</value>

@@ -188,7 +188,7 @@
     <value>Lance votre application</value>
   </data>
   <data name="CliRunText" xml:space="preserve">
-    <value>Lance le site web et son serveur, ou l’application Android, iOS, macOS ou Windows, avec un émulateur Android préparé lorsqu’aucun téléphone n’est connecté.</value>
+    <value>Lance le site web et son serveur, ou l’application Android, iOS, macOS, Windows ou Linux, avec un émulateur Android préparé lorsqu’aucun téléphone n’est connecté.</value>
   </data>
   <data name="CliKeysTitle" xml:space="preserve">
     <value>Génère vos clés</value>
@@ -269,7 +269,7 @@
     <value>Prépare sur cet ordinateur un projet qui existe déjà, en le clonant d’abord si vous lui donnez l’adresse de son dépôt. Il ajoute aussi une application plus tard, comme Android.</value>
   </data>
   <data name="CliRefRun" xml:space="preserve">
-    <value>Compile et lance le projet : le site web et son serveur, ou l’application Android, iOS, macOS ou Windows.</value>
+    <value>Compile et lance le projet : le site web et son serveur, ou l’application Android, iOS, macOS, Windows ou Linux.</value>
   </data>
   <data name="CliRefShare" xml:space="preserve">
     <value>Donne à une adresse de cet ordinateur un lien qui s’ouvre sur votre téléphone ou l’ordinateur d’un collègue, ouvert à tous ou seulement aux adresses e-mail que vous choisissez, jusqu’à ce que vous l’arrêtiez.</value>
@@ -407,7 +407,7 @@
     <value>Sur quels ordinateurs fonctionne-t-il ?</value>
   </data>
   <data name="CliAnswerComputers" xml:space="preserve">
-    <value>Windows, macOS et Linux. Ce que vous pouvez exécuter pendant la construction dépend de l’ordinateur : Windows exécute les applications web, Android et Windows, macOS les applications web, Android, iOS et macOS, et Linux les applications web et Android. Le pipeline de votre projet compile toutes les applications pour la publication, quel que soit l’ordinateur utilisé.</value>
+    <value>Windows, macOS et Linux. Ce que vous pouvez exécuter pendant la construction dépend de l’ordinateur : Windows exécute les applications web, Android et Windows, macOS les applications web, Android, iOS et macOS, et Linux les applications web, Android et Linux. Le pipeline de votre projet compile toutes les applications pour la publication, quel que soit l’ordinateur utilisé.</value>
   </data>
   <data name="CliQuestionChanges" xml:space="preserve">
     <value>Que modifie-t-il sur mon ordinateur ?</value>

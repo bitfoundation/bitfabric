@@ -158,7 +158,7 @@
     <value>什么都还没有：你的 AI 要花 token 来构建和测试每个应用都需要的东西</value>
   </data>
   <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
-    <value>一个功能齐全的应用，覆盖 Web、Android、iOS、Windows 和 macOS</value>
+    <value>一个功能齐全的应用，覆盖 Web、Android、iOS、Windows、macOS 和 Linux</value>
   </data>
   <data name="AppHomeCompareSecurity" xml:space="preserve">
     <value>安全</value>
@@ -227,7 +227,7 @@
     <value>* 你的 AI 在你的电脑上构建，它能看到什么，是你和你所选 AI 之间的事：一些个人套餐会用你的会话来训练，除非你关闭该选项；企业套餐不会；而在你自己电脑上运行的模型会把一切都留在那里。</value>
   </data>
     <data name="AppHomeHeroLead" xml:space="preserve">
-    <value>你的 AI 在你自己的电脑上构建你的应用，从第一天起就功能完整，覆盖 Web、Android、iOS、Windows 和 macOS。代码、数据库和服务器从一开始就属于你，所以没有什么需要导出，即使我们停止运营你也不会失去任何东西。</value>
+    <value>你的 AI 在你自己的电脑上构建你的应用，从第一天起就功能完整，覆盖 Web、Android、iOS、Windows、macOS 和 Linux。代码、数据库和服务器从一开始就属于你，所以没有什么需要导出，即使我们停止运营你也不会失去任何东西。</value>
   </data>
     <data name="AppHomeSeeDayOne" xml:space="preserve">
     <value>看看第一天有多完整</value>

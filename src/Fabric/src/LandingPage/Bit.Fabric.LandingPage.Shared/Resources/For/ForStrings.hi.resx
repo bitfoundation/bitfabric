@@ -134,7 +134,7 @@
     <value>{0}, पहले से बने ऐप पर</value>
   </data>
   <data name="ForLeadStart" xml:space="preserve">
-    <value>{0} ऐसा प्रोजेक्ट खोलता है जिसमें पहले से एक पूरा identity समाधान, एक एडमिन पैनल और वेब, Android, iOS, Windows और macOS के लिए ऐप हैं, बने और टेस्ट किए हुए।</value>
+    <value>{0} ऐसा प्रोजेक्ट खोलता है जिसमें पहले से एक पूरा identity समाधान, एक एडमिन पैनल और वेब, Android, iOS, Windows, macOS और Linux के लिए ऐप हैं, बने और टेस्ट किए हुए।</value>
   </data>
   <data name="ForReadsTitle" xml:space="preserve">
     <value>{0} को आपके प्रोजेक्ट में क्या मिलता है</value>
@@ -635,7 +635,7 @@
     <value>Ollama या LM Studio के ज़रिए अपने कंप्यूटर पर एक मॉडल चलाएँ, GitHub Copilot, Claude Code या Codex में, एक पहले से बने bit Fabric प्रोजेक्ट पर।</value>
   </data>
   <data name="ForLocalLead" xml:space="preserve">
-    <value>आपके प्रॉम्प्ट आपके अपने कंप्यूटर पर एक मॉडल को जाते हैं, और Copilot, Claude Code और Codex उसके साथ ऐसे प्रोजेक्ट पर बनाते हैं जिसमें पहले से एक पूरा identity समाधान, एक एडमिन पैनल और पाँच प्लेटफ़ॉर्म के लिए ऐप हैं।</value>
+    <value>आपके प्रॉम्प्ट आपके अपने कंप्यूटर पर एक मॉडल को जाते हैं, और Copilot, Claude Code और Codex उसके साथ ऐसे प्रोजेक्ट पर बनाते हैं जिसमें पहले से एक पूरा identity समाधान, एक एडमिन पैनल और छह प्लेटफ़ॉर्म के लिए ऐप हैं।</value>
   </data>
   <data name="ForLocalCard" xml:space="preserve">
     <value>Ollama या LM Studio के ज़रिए, Copilot, Claude Code या Codex में।</value>
@@ -701,7 +701,7 @@
     <value>bit Fabric प्रोजेक्ट पर GitHub Copilot या Claude Code में अपनी key के साथ DeepSeek, Qwen, Kimi, GLM या MiniMax इस्तेमाल करें: key कहाँ जाती है, हर एक कैसे बेचा जाता है, और आपका कोड कौन देखता है।</value>
   </data>
   <data name="ForChineseLead" xml:space="preserve">
-    <value>आपकी key, आपके निर्माता के ऑफ़र और उसकी शर्तें: key को GitHub Copilot या Claude Code में डालें, और ऐसे प्रोजेक्ट पर बनाएँ जिसमें पहले से एक पूरा identity समाधान, एक एडमिन पैनल और पाँच प्लेटफ़ॉर्म के लिए ऐप हैं।</value>
+    <value>आपकी key, आपके निर्माता के ऑफ़र और उसकी शर्तें: key को GitHub Copilot या Claude Code में डालें, और ऐसे प्रोजेक्ट पर बनाएँ जिसमें पहले से एक पूरा identity समाधान, एक एडमिन पैनल और छह प्लेटफ़ॉर्म के लिए ऐप हैं।</value>
   </data>
   <data name="ForChineseCard" xml:space="preserve">
     <value>आपकी अपनी key के साथ, Copilot या Claude Code में।</value>

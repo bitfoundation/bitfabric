@@ -545,7 +545,7 @@
     <value>bit Fabric : Tout ce qu&apos;inclut chaque projet</value>
   </data>
     <data name="FeaturesPageDescription" xml:space="preserve">
-    <value>Identité, multi-tenant, un panneau d&apos;administration, un assistant IA et des apps pour le web, Android, iOS, Windows et macOS, construits et testés avant votre premier prompt. Chacun avec un court film.</value>
+    <value>Identité, multi-tenant, un panneau d&apos;administration, un assistant IA et des apps pour le web, Android, iOS, Windows, macOS et Linux, construits et testés avant votre premier prompt. Chacun avec un court film.</value>
   </data>
     <data name="FeaturesLead" xml:space="preserve">
     <value>Tout est construit et testé avant votre premier prompt, dans votre propre dépôt, où votre IA peut lire et modifier chaque ligne. Appuyez sur ⓘ d&apos;une carte pour la voir dans un court film.</value>

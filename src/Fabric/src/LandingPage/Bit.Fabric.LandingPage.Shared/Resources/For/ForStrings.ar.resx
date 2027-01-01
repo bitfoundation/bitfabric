@@ -134,7 +134,7 @@
     <value>{0}، على تطبيق مبني بالفعل</value>
   </data>
   <data name="ForLeadStart" xml:space="preserve">
-    <value>يفتح {0} مشروعًا يحتوي بالفعل على حل هوية متكامل ولوحة إدارة وتطبيقات للويب وAndroid وiOS وWindows وmacOS، مبنية ومختبرة.</value>
+    <value>يفتح {0} مشروعًا يحتوي بالفعل على حل هوية متكامل ولوحة إدارة وتطبيقات للويب وAndroid وiOS وWindows وmacOS وLinux، مبنية ومختبرة.</value>
   </data>
   <data name="ForReadsTitle" xml:space="preserve">
     <value>ما يجده {0} في مشروعك</value>
@@ -635,7 +635,7 @@
     <value>شغّل نموذجًا على حاسوبك عبر Ollama أو LM Studio، في GitHub Copilot أو Claude Code أو Codex، على مشروع bit Fabric مبني بالفعل.</value>
   </data>
   <data name="ForLocalLead" xml:space="preserve">
-    <value>تذهب مطالباتك إلى نموذج على حاسوبك، ويبني به Copilot وClaude Code وCodex على مشروع يحتوي بالفعل على حل هوية متكامل ولوحة إدارة وتطبيقات لخمس منصات.</value>
+    <value>تذهب مطالباتك إلى نموذج على حاسوبك، ويبني به Copilot وClaude Code وCodex على مشروع يحتوي بالفعل على حل هوية متكامل ولوحة إدارة وتطبيقات لست منصات.</value>
   </data>
   <data name="ForLocalCard" xml:space="preserve">
     <value>عبر Ollama أو LM Studio، في Copilot أو Claude Code أو Codex.</value>
@@ -701,7 +701,7 @@
     <value>استخدم DeepSeek أو Qwen أو Kimi أو GLM أو MiniMax بمفتاحك الخاص في GitHub Copilot أو Claude Code، على مشروع bit Fabric: أين يذهب المفتاح، وكيف يُباع كل منها، ومن يرى كودك.</value>
   </data>
   <data name="ForChineseLead" xml:space="preserve">
-    <value>مفتاحك، وعروض صانع النموذج وشروطه: ضع المفتاح في GitHub Copilot أو Claude Code، وابنِ على مشروع يحتوي بالفعل على حل هوية متكامل ولوحة إدارة وتطبيقات لخمس منصات.</value>
+    <value>مفتاحك، وعروض صانع النموذج وشروطه: ضع المفتاح في GitHub Copilot أو Claude Code، وابنِ على مشروع يحتوي بالفعل على حل هوية متكامل ولوحة إدارة وتطبيقات لست منصات.</value>
   </data>
   <data name="ForChineseCard" xml:space="preserve">
     <value>بمفتاحك الخاص، في Copilot أو Claude Code.</value>

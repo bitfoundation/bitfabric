@@ -206,7 +206,7 @@
     <value>Vilka appar vill du ha på din egen dator?</value>
   </data>
     <data name="NewProjectDevicesLead" xml:space="preserve">
-    <value>Ditt projekt har alla fem apparna: webb, Android, iPhone och iPad, Windows och Mac. Dess pipeline bygger alla, även i ett privat GitHub-repository, på GitHubs gratisminuter, som är begränsade varje månad. Om du vill kan du också sätta upp några på din egen dator, så att du kan prova dem medan du bygger utan att använda några av de minuterna. De andra kan du lägga till när som helst.</value>
+    <value>Ditt projekt har alla sex apparna: webb, Android, iPhone och iPad, Windows, Mac och Linux. Dess pipeline bygger alla, även i ett privat GitHub-repository, på GitHubs gratisminuter, som är begränsade varje månad. Om du vill kan du också sätta upp några på din egen dator, så att du kan prova dem medan du bygger utan att använda några av de minuterna. De andra kan du lägga till när som helst.</value>
   </data>
     <data name="NewProjectYourComputer" xml:space="preserve">
     <value>Din dator</value>
@@ -557,10 +557,10 @@
     <value>{0}-utseendet, i ljust och mörkt läge</value>
   </data>
     <data name="NewProjectSummaryWebOnly" xml:space="preserve">
-    <value>Webbappen konfigurerad på den här datorn, och alla fem appar i koden</value>
+    <value>Webbappen konfigurerad på den här datorn, och alla sex appar i koden</value>
   </data>
     <data name="NewProjectSummaryWebAndDevices" xml:space="preserve">
-    <value>Webbappen och {0} konfigurerad på den här datorn, och alla fem appar i koden</value>
+    <value>Webbappen och {0} konfigurerad på den här datorn, och alla sex appar i koden</value>
   </data>
     <data name="NewProjectSummaryLanding" xml:space="preserve">
     <value>Din egen landningssida och Workbench för att designa sidor</value>

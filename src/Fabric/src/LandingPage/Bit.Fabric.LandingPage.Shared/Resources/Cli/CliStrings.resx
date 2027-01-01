@@ -188,7 +188,7 @@
     <value>Starts your app</value>
   </data>
   <data name="CliRunText" xml:space="preserve">
-    <value>Starts the website and its server, or the Android, iOS, macOS or Windows app, with an Android emulator made ready when no phone is connected.</value>
+    <value>Starts the website and its server, or the Android, iOS, macOS, Windows or Linux app, with an Android emulator made ready when no phone is connected.</value>
   </data>
   <data name="CliKeysTitle" xml:space="preserve">
     <value>Makes your keys</value>
@@ -269,7 +269,7 @@
     <value>Gets a project that exists ready on this computer, cloning it first when given its repository's address. It also adds an app later, such as Android.</value>
   </data>
   <data name="CliRefRun" xml:space="preserve">
-    <value>Builds and starts the project: the website and its server, or the Android, iOS, macOS or Windows app.</value>
+    <value>Builds and starts the project: the website and its server, or the Android, iOS, macOS, Windows or Linux app.</value>
   </data>
   <data name="CliRefShare" xml:space="preserve">
     <value>Gives an address on this computer a link that opens on your phone or a teammate's computer, open to everyone or only to the email addresses you pick, until you stop it.</value>
@@ -407,7 +407,7 @@
     <value>Which computers does it run on?</value>
   </data>
   <data name="CliAnswerComputers" xml:space="preserve">
-    <value>Windows, macOS and Linux. What you can run while you build depends on the computer: Windows runs the web, Android and Windows apps, macOS the web, Android, iOS and macOS apps, and Linux the web and Android apps. Your project's pipeline builds every app for release, whichever you use.</value>
+    <value>Windows, macOS and Linux. What you can run while you build depends on the computer: Windows runs the web, Android and Windows apps, macOS the web, Android, iOS and macOS apps, and Linux the web, Android and Linux apps. Your project's pipeline builds every app for release, whichever you use.</value>
   </data>
   <data name="CliQuestionChanges" xml:space="preserve">
     <value>What does it change on my computer?</value>

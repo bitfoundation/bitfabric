@@ -194,7 +194,7 @@
     <value>Mises à jour</value>
   </data>
   <data name="CompareOursDoesWell" xml:space="preserve">
-    <value>Démarre complet sur cinq plateformes, avec chaque élément dans vos propres comptes</value>
+    <value>Démarre complet sur six plateformes, avec chaque élément dans vos propres comptes</value>
   </data>
   <data name="CompareOursDayOne" xml:space="preserve">
     <value>Une solution d’identité complète, plusieurs entreprises dans une seule application, un panneau d’administration, un assistant IA, de nombreuses langues et la synchronisation hors ligne, construits et testés</value>
@@ -206,7 +206,7 @@
     <value>Votre application continue de tourner sur votre serveur et dans les stores, sans crédits de notre part à épuiser. La surveillance s’arrête, et une nouvelle fonctionnalité ou un correctif attend que vous renouveliez.</value>
   </data>
   <data name="CompareOursPlatforms" xml:space="preserve">
-    <value>Web, Android, iOS, Windows et macOS, à partir d’une seule base de code</value>
+    <value>Web, Android, iOS, Windows, macOS et Linux, à partir d’une seule base de code</value>
   </data>
   <data name="CompareOursCost" xml:space="preserve">
     <value>Votre premier projet gratuit ; 10 € par mois pour jusqu’à 3 projets, 80 € pour tous vos projets. Votre serveur environ {0} par mois, et votre abonnement IA à partir de 10 $ par mois ; aucun crédit de notre part</value>
@@ -251,7 +251,7 @@
     <value>Une seule stack, choisie et testée pour vous</value>
   </data>
   <data name="CompareGapStackText" xml:space="preserve">
-    <value>Chaque élément est choisi pour fonctionner avec les autres sur cinq plateformes et testé avant votre premier prompt, pour que votre IA consacre son temps à votre produit, pas aux fondations.</value>
+    <value>Chaque élément est choisi pour fonctionner avec les autres sur six plateformes et testé avant votre premier prompt, pour que votre IA consacre son temps à votre produit, pas aux fondations.</value>
   </data>
   <data name="CompareGapMoreInstallTitle" xml:space="preserve">
     <value>Prêt à construire après une seule ligne</value>
@@ -305,7 +305,7 @@
     <value>Lequel choisir ?</value>
   </data>
   <data name="CompareAnswerWhichOne" xml:space="preserve">
-    <value>Si vous voulez que votre application et ses données soient gérées pour vous, un générateur hébergé. Si vous voulez choisir chaque élément et construire les fondations vous-même, votre IA sur un projet vide. Si vous voulez du code sur lequel construire, un kit de démarrage. Si vous voulez tout dans vos propres comptes et une application complète sur cinq plateformes dès le premier jour, bit Fabric.</value>
+    <value>Si vous voulez que votre application et ses données soient gérées pour vous, un générateur hébergé. Si vous voulez choisir chaque élément et construire les fondations vous-même, votre IA sur un projet vide. Si vous voulez du code sur lequel construire, un kit de démarrage. Si vous voulez tout dans vos propres comptes et une application complète sur six plateformes dès le premier jour, bit Fabric.</value>
   </data>
   <data name="CompareLovablePageTitle" xml:space="preserve">
     <value>bit Fabric et Lovable comparés : où se trouvent votre application, ses données et vos utilisateurs</value>
@@ -368,7 +368,7 @@
     <value>bit Fabric et Bolt, côte à côte</value>
   </data>
   <data name="CompareBoltAnswer" xml:space="preserve">
-    <value>Bolt est le meilleur choix si vous voulez un hébergement et une base de données gérés pour vous, avec des applications mobiles dans l’App Store et Google Play via Expo. bit Fabric est le meilleur choix si vous voulez votre application dans vos propres comptes, avec aussi des applications Windows et macOS et aucun jeton à acheter.</value>
+    <value>Bolt est le meilleur choix si vous voulez un hébergement et une base de données gérés pour vous, avec des applications mobiles dans l’App Store et Google Play via Expo. bit Fabric est le meilleur choix si vous voulez votre application dans vos propres comptes, avec aussi des applications Windows, macOS et Linux et aucun jeton à acheter.</value>
   </data>
   <data name="CompareBoltCard" xml:space="preserve">
     <value>Hébergement, Bolt Database et jetons, face à votre propre serveur et votre propre abonnement IA</value>
@@ -470,7 +470,7 @@
     <value>bit Fabric et Replit, côte à côte</value>
   </data>
   <data name="CompareReplitAnswer" xml:space="preserve">
-    <value>Replit est le meilleur choix si vous voulez construire et héberger au même endroit, avec des bases de données de développement et de production distinctes configurées pour vous. bit Fabric est le meilleur choix si vous voulez votre application sur votre propre serveur dès le premier jour, avec aussi des applications Windows et macOS.</value>
+    <value>Replit est le meilleur choix si vous voulez construire et héberger au même endroit, avec des bases de données de développement et de production distinctes configurées pour vous. bit Fabric est le meilleur choix si vous voulez votre application sur votre propre serveur dès le premier jour, avec aussi des applications Windows, macOS et Linux.</value>
   </data>
   <data name="CompareReplitCard" xml:space="preserve">
     <value>Hébergement et bases de données chez Replit, face à la même chose sur votre propre serveur</value>
@@ -524,7 +524,7 @@
     <value>v0 est le meilleur choix si vous construisez des applications web et voulez une synchronisation GitHub bidirectionnelle, l’hébergement de Vercel et la liberté de déployer le code ailleurs. bit Fabric est le meilleur choix si vous voulez des applications pour téléphone et ordinateur à partir du même code, avec vos données sur votre propre serveur.</value>
   </data>
   <data name="CompareV0Card" xml:space="preserve">
-    <value>Des applications web sur Vercel, face à cinq plateformes sur votre propre serveur</value>
+    <value>Des applications web sur Vercel, face à six plateformes sur votre propre serveur</value>
   </data>
   <data name="CompareV0DoesWell" xml:space="preserve">
     <value>Le code se synchronise dans les deux sens avec GitHub, et vous « pouvez toujours exporter le code et le déployer ailleurs » ; des bases de données de Neon, Supabase ou Upstash</value>
@@ -572,7 +572,7 @@
     <value>bit Fabric et un projet vide, côte à côte</value>
   </data>
   <data name="CompareEmptyAnswer" xml:space="preserve">
-    <value>Un projet vide est le meilleur choix si vous voulez choisir chaque élément et construire les fondations avec votre IA. bit Fabric est le meilleur choix si vous voulez que la même IA parte d’une application déjà construite et testée sur cinq plateformes.</value>
+    <value>Un projet vide est le meilleur choix si vous voulez choisir chaque élément et construire les fondations avec votre IA. bit Fabric est le meilleur choix si vous voulez que la même IA parte d’une application déjà construite et testée sur six plateformes.</value>
   </data>
   <data name="CompareEmptyCard" xml:space="preserve">
     <value>La même IA, partant de rien ou d’une application construite et testée</value>
@@ -704,7 +704,7 @@
     <value>Comment bit Fabric se compare</value>
   </data>
   <data name="CompareHubAnswer" xml:space="preserve">
-    <value>Un générateur hébergé vous convient si vous voulez que votre application et ses données soient gérées pour vous, votre IA sur un projet vide si vous voulez choisir chaque élément vous-même, et un kit de démarrage si vous voulez acheter du code une fois. bit Fabric vous convient si vous voulez que votre propre IA parte d’une application complète sur cinq plateformes, avec tout dans vos propres comptes.</value>
+    <value>Un générateur hébergé vous convient si vous voulez que votre application et ses données soient gérées pour vous, votre IA sur un projet vide si vous voulez choisir chaque élément vous-même, et un kit de démarrage si vous voulez acheter du code une fois. bit Fabric vous convient si vous voulez que votre propre IA parte d’une application complète sur six plateformes, avec tout dans vos propres comptes.</value>
   </data>
   <data name="CompareHubTableTitle" xml:space="preserve">
     <value>Trois approches, et bit Fabric</value>

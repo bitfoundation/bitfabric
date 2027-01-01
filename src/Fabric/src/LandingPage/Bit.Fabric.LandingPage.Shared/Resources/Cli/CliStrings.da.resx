@@ -188,7 +188,7 @@
     <value>Starter din app</value>
   </data>
   <data name="CliRunText" xml:space="preserve">
-    <value>Starter websitet og dets server eller Android-, iOS-, macOS- eller Windows-appen, med en Android-emulator gjort klar, når der ikke er tilsluttet en telefon.</value>
+    <value>Starter websitet og dets server eller Android-, iOS-, macOS-, Windows- eller Linux-appen, med en Android-emulator gjort klar, når der ikke er tilsluttet en telefon.</value>
   </data>
   <data name="CliKeysTitle" xml:space="preserve">
     <value>Laver dine nøgler</value>
@@ -269,7 +269,7 @@
     <value>Gør et eksisterende projekt klar på denne computer og kloner det først, når det får adressen på dets repository. Det tilføjer også en app senere, som Android.</value>
   </data>
   <data name="CliRefRun" xml:space="preserve">
-    <value>Bygger og starter projektet: websitet og dets server eller Android-, iOS-, macOS- eller Windows-appen.</value>
+    <value>Bygger og starter projektet: websitet og dets server eller Android-, iOS-, macOS-, Windows- eller Linux-appen.</value>
   </data>
   <data name="CliRefShare" xml:space="preserve">
     <value>Giver en adresse på denne computer et link, der åbner på din telefon eller en kollegas computer, åbent for alle eller kun for de e-mailadresser, du vælger, indtil du stopper det.</value>
@@ -407,7 +407,7 @@
     <value>Hvilke computere kører det på?</value>
   </data>
   <data name="CliAnswerComputers" xml:space="preserve">
-    <value>Windows, macOS og Linux. Hvad du kan køre, mens du bygger, afhænger af computeren: Windows kører web-, Android- og Windows-apps, macOS web-, Android-, iOS- og macOS-apps, og Linux web- og Android-apps. Dit projekts pipeline bygger alle apps til udgivelse, uanset hvilken du bruger.</value>
+    <value>Windows, macOS og Linux. Hvad du kan køre, mens du bygger, afhænger af computeren: Windows kører web-, Android- og Windows-apps, macOS web-, Android-, iOS- og macOS-apps, og Linux web-, Android- og Linux-apps. Dit projekts pipeline bygger alle apps til udgivelse, uanset hvilken du bruger.</value>
   </data>
   <data name="CliQuestionChanges" xml:space="preserve">
     <value>Hvad ændrer det på min computer?</value>

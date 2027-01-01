@@ -545,7 +545,7 @@
     <value>bit Fabric: Det varje projekt kommer med</value>
   </data>
     <data name="FeaturesPageDescription" xml:space="preserve">
-    <value>Identitet, multi-tenancy, en adminpanel, en AI-assistent och appar för webben, Android, iOS, Windows och macOS, byggda och testade före din första prompt. Var och en med en kort film.</value>
+    <value>Identitet, multi-tenancy, en adminpanel, en AI-assistent och appar för webben, Android, iOS, Windows, macOS och Linux, byggda och testade före din första prompt. Var och en med en kort film.</value>
   </data>
     <data name="FeaturesLead" xml:space="preserve">
     <value>Allt är byggt och testat före din första prompt, i ditt eget repository, där din AI kan läsa och ändra varje rad. Tryck på ⓘ på ett kort för att se det i en kort film.</value>

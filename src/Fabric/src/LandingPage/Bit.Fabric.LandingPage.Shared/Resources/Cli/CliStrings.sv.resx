@@ -188,7 +188,7 @@
     <value>Startar din app</value>
   </data>
   <data name="CliRunText" xml:space="preserve">
-    <value>Startar webbplatsen och dess server, eller appen för Android, iOS, macOS eller Windows, med en Android-emulator som görs redo när ingen telefon är ansluten.</value>
+    <value>Startar webbplatsen och dess server, eller appen för Android, iOS, macOS, Windows eller Linux, med en Android-emulator som görs redo när ingen telefon är ansluten.</value>
   </data>
   <data name="CliKeysTitle" xml:space="preserve">
     <value>Skapar dina nycklar</value>
@@ -269,7 +269,7 @@
     <value>Gör ett befintligt projekt redo på den här datorn och klonar det först om det får adressen till dess kodförråd. Det lägger också till en app senare, till exempel Android.</value>
   </data>
   <data name="CliRefRun" xml:space="preserve">
-    <value>Bygger och startar projektet: webbplatsen och dess server, eller appen för Android, iOS, macOS eller Windows.</value>
+    <value>Bygger och startar projektet: webbplatsen och dess server, eller appen för Android, iOS, macOS, Windows eller Linux.</value>
   </data>
   <data name="CliRefShare" xml:space="preserve">
     <value>Ger en adress på den här datorn en länk som öppnas på din telefon eller en kollegas dator, öppen för alla eller bara för de e-postadresser du väljer, tills du stoppar den.</value>
@@ -407,7 +407,7 @@
     <value>Vilka datorer körs det på?</value>
   </data>
   <data name="CliAnswerComputers" xml:space="preserve">
-    <value>Windows, macOS och Linux. Vad du kan köra medan du bygger beror på datorn: Windows kör webb-, Android- och Windows-apparna, macOS webb-, Android-, iOS- och macOS-apparna, och Linux webb- och Android-apparna. Ditt projekts pipeline bygger varje app för release, vilken dator du än använder.</value>
+    <value>Windows, macOS och Linux. Vad du kan köra medan du bygger beror på datorn: Windows kör webb-, Android- och Windows-apparna, macOS webb-, Android-, iOS- och macOS-apparna, och Linux webb-, Android- och Linux-apparna. Ditt projekts pipeline bygger varje app för release, vilken dator du än använder.</value>
   </data>
   <data name="CliQuestionChanges" xml:space="preserve">
     <value>Vad ändrar det på min dator?</value>

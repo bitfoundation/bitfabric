@@ -341,7 +341,7 @@
     <value>أين تجربه اليوم</value>
   </data>
     <data name="NewProjectHelpDevicesLead" xml:space="preserve">
-    <value>يحتوي كل مشروع على التطبيقات الخمسة: الويب وAndroid وiPhone وiPad وWindows وMac. يحدد هذا فقط التطبيقات التي ستُعد على هذا الكمبيوتر الآن. يضيف كل تطبيق أصلي بضعة غيغابايت من الأدوات وبضع دقائق إلى الإعداد.</value>
+    <value>يحتوي كل مشروع على التطبيقات الستة: الويب وAndroid وiPhone وiPad وWindows وMac وLinux. يحدد هذا فقط التطبيقات التي ستُعد على هذا الكمبيوتر الآن. يضيف كل تطبيق أصلي بضعة غيغابايت من الأدوات وبضع دقائق إلى الإعداد.</value>
   </data>
     <data name="NewProjectHelpDevicesAdvice" xml:space="preserve">
     <value>هل أنت مستعجل؟ احتفظ بالويب فقط. سيظل بإمكانك فتح تطبيقك على هاتفك، في متصفحه، عبر رابط يمنحه مشروعك.</value>
@@ -359,7 +359,7 @@
     <value>هل أفقد تطبيقات الهاتف إذا اخترت الويب فقط؟</value>
   </data>
     <data name="NewProjectFaqLoseAppsAnswer" xml:space="preserve">
-    <value>لا. يظل كود التطبيقات الخمسة كلها موجودًا في مشروعك دائمًا. يقتصر هذا على إعداد الأدوات اللازمة لبنائها على هذا الكمبيوتر.</value>
+    <value>لا. يظل كود التطبيقات الستة كلها موجودًا في مشروعك دائمًا. يقتصر هذا على إعداد الأدوات اللازمة لبنائها على هذا الكمبيوتر.</value>
   </data>
     <data name="NewProjectFaqIphoneOnWindows" xml:space="preserve">
     <value>هل يمكنني بناء تطبيق iPhone على Windows؟</value>

@@ -206,7 +206,7 @@
     <value>¿Qué aplicaciones quieres en tu propio ordenador?</value>
   </data>
     <data name="NewProjectDevicesLead" xml:space="preserve">
-    <value>Tu proyecto tiene las cinco aplicaciones: web, Android, iPhone y iPad, Windows y Mac. Su pipeline las compila todas, incluso en un repositorio privado de GitHub, con los minutos gratuitos de GitHub, que son limitados cada mes. Si quieres, prepara algunas también en tu ordenador, para que probarlas mientras construyes no gaste ninguno de esos minutos. Puedes añadir las demás cuando quieras.</value>
+    <value>Tu proyecto tiene las seis aplicaciones: web, Android, iPhone y iPad, Windows, Mac y Linux. Su pipeline las compila todas, incluso en un repositorio privado de GitHub, con los minutos gratuitos de GitHub, que son limitados cada mes. Si quieres, prepara algunas también en tu ordenador, para que probarlas mientras construyes no gaste ninguno de esos minutos. Puedes añadir las demás cuando quieras.</value>
   </data>
     <data name="NewProjectYourComputer" xml:space="preserve">
     <value>Tu ordenador</value>
@@ -557,10 +557,10 @@
     <value>El aspecto {0}, en modo claro y oscuro</value>
   </data>
     <data name="NewProjectSummaryWebOnly" xml:space="preserve">
-    <value>La aplicación web configurada en este ordenador y las cinco aplicaciones en el código</value>
+    <value>La aplicación web configurada en este ordenador y las seis aplicaciones en el código</value>
   </data>
     <data name="NewProjectSummaryWebAndDevices" xml:space="preserve">
-    <value>La aplicación web y {0} configuradas en este ordenador, y las cinco aplicaciones en el código</value>
+    <value>La aplicación web y {0} configuradas en este ordenador, y las seis aplicaciones en el código</value>
   </data>
     <data name="NewProjectSummaryLanding" xml:space="preserve">
     <value>Tu propia página de inicio y Workbench para diseñar páginas</value>

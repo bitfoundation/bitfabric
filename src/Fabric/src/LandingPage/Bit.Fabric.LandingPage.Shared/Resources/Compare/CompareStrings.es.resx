@@ -194,7 +194,7 @@
     <value>Actualizaciones</value>
   </data>
   <data name="CompareOursDoesWell" xml:space="preserve">
-    <value>Empieza con todas las funciones en cinco plataformas, con cada pieza en tus propias cuentas</value>
+    <value>Empieza con todas las funciones en seis plataformas, con cada pieza en tus propias cuentas</value>
   </data>
   <data name="CompareOursDayOne" xml:space="preserve">
     <value>Una solución de identidad completa, muchas empresas en una sola aplicación, un panel de administración, un asistente de IA, muchos idiomas y sincronización sin conexión, construidos y probados</value>
@@ -206,7 +206,7 @@
     <value>Tu aplicación sigue funcionando en tu servidor y en las tiendas, sin créditos nuestros que se agoten. La monitorización se detiene, y una nueva función o corrección espera hasta que renueves.</value>
   </data>
   <data name="CompareOursPlatforms" xml:space="preserve">
-    <value>Web, Android, iOS, Windows y macOS, desde un único código base</value>
+    <value>Web, Android, iOS, Windows, macOS y Linux, desde un único código base</value>
   </data>
   <data name="CompareOursCost" xml:space="preserve">
     <value>Tu primer proyecto gratis; 10 € al mes por hasta 3 proyectos, 80 € por todos los proyectos. Tu servidor, unos {0} al mes, y tu plan de IA desde 10 $ al mes; sin créditos nuestros</value>
@@ -251,7 +251,7 @@
     <value>Un stack, elegido y probado para ti</value>
   </data>
   <data name="CompareGapStackText" xml:space="preserve">
-    <value>Cada parte está elegida para funcionar en conjunto en cinco plataformas y probada antes de tu primer prompt, para que tu IA dedique su tiempo a tu producto y no a los cimientos.</value>
+    <value>Cada parte está elegida para funcionar en conjunto en seis plataformas y probada antes de tu primer prompt, para que tu IA dedique su tiempo a tu producto y no a los cimientos.</value>
   </data>
   <data name="CompareGapMoreInstallTitle" xml:space="preserve">
     <value>Listo para construir tras una línea</value>
@@ -305,7 +305,7 @@
     <value>¿Cuál debo elegir?</value>
   </data>
   <data name="CompareAnswerWhichOne" xml:space="preserve">
-    <value>Si quieres que te gestionen tu aplicación y sus datos, un creador alojado. Si quieres elegir cada parte y construir los cimientos tú mismo, tu IA sobre un proyecto vacío. Si quieres código sobre el que construir, un kit de inicio. Si lo quieres todo en tus propias cuentas y con todas las funciones en cinco plataformas desde el primer día, bit Fabric.</value>
+    <value>Si quieres que te gestionen tu aplicación y sus datos, un creador alojado. Si quieres elegir cada parte y construir los cimientos tú mismo, tu IA sobre un proyecto vacío. Si quieres código sobre el que construir, un kit de inicio. Si lo quieres todo en tus propias cuentas y con todas las funciones en seis plataformas desde el primer día, bit Fabric.</value>
   </data>
   <data name="CompareLovablePageTitle" xml:space="preserve">
     <value>bit Fabric y Lovable comparados: dónde viven tu aplicación, sus datos y tus usuarios</value>
@@ -368,7 +368,7 @@
     <value>bit Fabric y Bolt, lado a lado</value>
   </data>
   <data name="CompareBoltAnswer" xml:space="preserve">
-    <value>Bolt es la mejor opción si quieres que te gestionen el alojamiento y una base de datos, con aplicaciones móviles en la App Store y Google Play a través de Expo. bit Fabric es la mejor opción si quieres tu aplicación en tus propias cuentas, también con aplicaciones para Windows y macOS y sin tokens que comprar.</value>
+    <value>Bolt es la mejor opción si quieres que te gestionen el alojamiento y una base de datos, con aplicaciones móviles en la App Store y Google Play a través de Expo. bit Fabric es la mejor opción si quieres tu aplicación en tus propias cuentas, también con aplicaciones para Windows, macOS y Linux y sin tokens que comprar.</value>
   </data>
   <data name="CompareBoltCard" xml:space="preserve">
     <value>Alojamiento, Bolt Database y tokens, frente a tu propio servidor y tu propio plan de IA</value>
@@ -470,7 +470,7 @@
     <value>bit Fabric y Replit, lado a lado</value>
   </data>
   <data name="CompareReplitAnswer" xml:space="preserve">
-    <value>Replit es la mejor opción si quieres construir y alojar en un mismo lugar, con bases de datos de desarrollo y de producción separadas configuradas para ti. bit Fabric es la mejor opción si quieres tu aplicación en tu propio servidor desde el primer día, también con aplicaciones para Windows y macOS.</value>
+    <value>Replit es la mejor opción si quieres construir y alojar en un mismo lugar, con bases de datos de desarrollo y de producción separadas configuradas para ti. bit Fabric es la mejor opción si quieres tu aplicación en tu propio servidor desde el primer día, también con aplicaciones para Windows, macOS y Linux.</value>
   </data>
   <data name="CompareReplitCard" xml:space="preserve">
     <value>Alojamiento y bases de datos en Replit, frente a lo mismo en tu propio servidor</value>
@@ -524,7 +524,7 @@
     <value>v0 es la mejor opción si construyes aplicaciones web y quieres sincronización bidireccional con GitHub, el alojamiento de Vercel y la libertad de desplegar el código en otro lugar. bit Fabric es la mejor opción si quieres aplicaciones para teléfonos y ordenadores desde el mismo código, con tus datos en tu propio servidor.</value>
   </data>
   <data name="CompareV0Card" xml:space="preserve">
-    <value>Aplicaciones web en Vercel, frente a cinco plataformas en tu propio servidor</value>
+    <value>Aplicaciones web en Vercel, frente a seis plataformas en tu propio servidor</value>
   </data>
   <data name="CompareV0DoesWell" xml:space="preserve">
     <value>El código se sincroniza en ambos sentidos con GitHub, y "aún puedes exportar el código y desplegarlo en otro lugar"; bases de datos de Neon, Supabase o Upstash</value>
@@ -572,7 +572,7 @@
     <value>bit Fabric y un proyecto vacío, lado a lado</value>
   </data>
   <data name="CompareEmptyAnswer" xml:space="preserve">
-    <value>Un proyecto vacío es la mejor opción si quieres elegir cada parte y construir los cimientos con tu IA. bit Fabric es la mejor opción si quieres que la misma IA parta de una aplicación ya construida y probada en cinco plataformas.</value>
+    <value>Un proyecto vacío es la mejor opción si quieres elegir cada parte y construir los cimientos con tu IA. bit Fabric es la mejor opción si quieres que la misma IA parta de una aplicación ya construida y probada en seis plataformas.</value>
   </data>
   <data name="CompareEmptyCard" xml:space="preserve">
     <value>La misma IA, partiendo de cero o de una aplicación ya construida y probada</value>
@@ -704,7 +704,7 @@
     <value>Cómo se compara bit Fabric</value>
   </data>
   <data name="CompareHubAnswer" xml:space="preserve">
-    <value>Un creador alojado te conviene si quieres que te gestionen tu aplicación y sus datos; tu IA sobre un proyecto vacío, si quieres elegir cada parte tú mismo; y un kit de inicio, si quieres comprar código una vez. bit Fabric te conviene si quieres que tu propia IA parta de una aplicación completa en cinco plataformas, con todo en tus propias cuentas.</value>
+    <value>Un creador alojado te conviene si quieres que te gestionen tu aplicación y sus datos; tu IA sobre un proyecto vacío, si quieres elegir cada parte tú mismo; y un kit de inicio, si quieres comprar código una vez. bit Fabric te conviene si quieres que tu propia IA parta de una aplicación completa en seis plataformas, con todo en tus propias cuentas.</value>
   </data>
   <data name="CompareHubTableTitle" xml:space="preserve">
     <value>Tres caminos, y bit Fabric</value>

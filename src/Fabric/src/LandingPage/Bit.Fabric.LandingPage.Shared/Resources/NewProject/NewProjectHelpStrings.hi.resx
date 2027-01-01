@@ -341,7 +341,7 @@
     <value>आज आप इसे कहाँ आज़मा रहे हैं</value>
   </data>
     <data name="NewProjectHelpDevicesLead" xml:space="preserve">
-    <value>हर प्रोजेक्ट में पाँचों ऐप होते हैं: वेब, Android, iPhone और iPad, Windows और Mac। यह केवल तय करता है कि अभी इस कंप्यूटर पर किन ऐप्स का सेटअप किया जाए। हर नेटिव ऐप सेटअप में कुछ GB टूल और कुछ मिनट जोड़ता है।</value>
+    <value>हर प्रोजेक्ट में छहों ऐप होते हैं: वेब, Android, iPhone और iPad, Windows, Mac और Linux। यह केवल तय करता है कि अभी इस कंप्यूटर पर किन ऐप्स का सेटअप किया जाए। हर नेटिव ऐप सेटअप में कुछ GB टूल और कुछ मिनट जोड़ता है।</value>
   </data>
     <data name="NewProjectHelpDevicesAdvice" xml:space="preserve">
     <value>जल्दी में हैं? केवल वेब रखें। फिर भी आप अपने फ़ोन पर ऐप को उसके ब्राउज़र में, आपके प्रोजेक्ट द्वारा दिए गए लिंक से खोल सकते हैं।</value>
@@ -359,7 +359,7 @@
     <value>अगर मैं केवल वेब चुनूँ, तो क्या मोबाइल ऐप खो जाएँगे?</value>
   </data>
     <data name="NewProjectFaqLoseAppsAnswer" xml:space="preserve">
-    <value>नहीं। पाँचों ऐप्स का कोड हमेशा आपके प्रोजेक्ट में रहता है। यह केवल इस कंप्यूटर पर उन्हें बनाने के टूल सेट अप करता है।</value>
+    <value>नहीं। छहों ऐप्स का कोड हमेशा आपके प्रोजेक्ट में रहता है। यह केवल इस कंप्यूटर पर उन्हें बनाने के टूल सेट अप करता है।</value>
   </data>
     <data name="NewProjectFaqIphoneOnWindows" xml:space="preserve">
     <value>क्या मैं Windows पर iPhone ऐप बना सकता हूँ?</value>
