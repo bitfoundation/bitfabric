@@ -41,7 +41,7 @@
         @* Past five pages, the bar shows four and a More tab with the rest (See app.scss): in a menu over the tab, or in a sheet
            that rises from the bottom of a phone's screen, as the design system has it. *@
         <FooterTemplate>
-            <BitDropMenu NoChevron Transparent AutoClose
+            <BitDropMenu NoChevron Transparent AutoClose LazyRender
                          @bind-IsOpen="isMoreOpen"
                          Responsive="CurrentDesignSystem.MoreAsMenu is false"
                          PanelPlacement="BitPlacement.Bottom"

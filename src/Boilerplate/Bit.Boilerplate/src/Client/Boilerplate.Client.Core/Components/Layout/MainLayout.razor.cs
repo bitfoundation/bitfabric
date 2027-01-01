@@ -73,8 +73,6 @@ public partial class MainLayout : IAsyncDisposable
     private Guid? tenantProfileClaim;
     private bool isTenantProfileLoaded;
     //#endif
-    private AppThemeType? currentTheme;
-    private RouteData? currentRouteData;
     private List<Action> unsubscribers = [];
     private CancellationTokenSource getCurrentUserCts = new();
 
@@ -100,7 +98,7 @@ public partial class MainLayout : IAsyncDisposable
     /// </summary>
     protected override bool ShouldRender()
     {
-        object state = (Body, currentDir, currentUser, currentUserVersion, isCurrentUserLoadFailed, currentTheme, currentRouteData, IsOnline, isIdentityPage, partsDeferred
+        object state = (Body, currentDir, currentUser, currentUserVersion, isCurrentUserLoadFailed, IsOnline, isIdentityPage, partsDeferred
             //#if (multitenant == true)
             , currentTenant, TenantProfile
             //#endif
@@ -147,17 +145,10 @@ public partial class MainLayout : IAsyncDisposable
             authManager.AuthenticationStateChanged += AuthManager_AuthenticationStateChanged;
             bitThemeNotifications.ThemeChanged += BitThemeNotifications_ThemeChanged;
 
-            unsubscribers.Add(pubSubService.Subscribe(ClientAppMessages.THEME_CHANGED, async payload =>
-            {
-                if (payload is null) return;
-                currentTheme = (AppThemeType)payload;
-                StateHasChanged();
-            }));
-
             unsubscribers.Add(pubSubService.Subscribe(ClientAppMessages.ROUTE_DATA_UPDATED, async payload =>
             {
-                currentRouteData = (RouteData?)payload;
-                SetRouteData();
+                var page = (payload as RouteData)?.PageType;
+                isIdentityPage = IsIdentityPageType(page);
                 StateHasChanged();
             }));
 
@@ -220,7 +211,7 @@ public partial class MainLayout : IAsyncDisposable
             })));
 
             //#endif
-            await Task.WhenAll(SetCurrentUser(AuthenticationStateTask), SetCurrentThemeAndRootCssClasses());
+            await Task.WhenAll(SetCurrentUser(AuthenticationStateTask), bitExtraServices.AddRootCssClasses());
         }
         catch (Exception exp)
         {
@@ -277,13 +268,6 @@ public partial class MainLayout : IAsyncDisposable
         {
             exceptionHandler.Handle(ex);
         }
-    }
-
-    private async Task SetCurrentThemeAndRootCssClasses()
-    {
-        currentTheme = await themeService.GetCurrentTheme();
-
-        await bitExtraServices.AddRootCssClasses();
     }
 
     private ClaimsPrincipal? lastAuthUser;
@@ -428,30 +412,10 @@ public partial class MainLayout : IAsyncDisposable
         await document.SetDir(culture.TextInfo.IsRightToLeft ? DocumentDir.Rtl : DocumentDir.Ltr);
     }
 
-    private void SetRouteData()
+    private static bool IsIdentityPageType(Type? page)
     {
-        if (currentRouteData is null)
-        {
-            isIdentityPage = false;
-            return;
-        }
-
-        var type = currentRouteData.PageType;
-
-        if (type.GetCustomAttributes<AuthorizeAttribute>(inherit: true).Any())
-        {
-            isIdentityPage = false;
-            return;
-        }
-
-        if (type.Namespace?.Contains("Client.Core.Components.Pages.Identity") is true)
-        {
-            isIdentityPage = true;
-            pubSubService.Publish(ClientAppMessages.CLOSE_NAV_PANEL);
-            return;
-        }
-
-        isIdentityPage = false;
+        return page?.Namespace?.Contains("Client.Core.Components.Pages.Identity") is true
+            && page.GetCustomAttributes<AuthorizeAttribute>(inherit: true).Any() is false;
     }
 
 

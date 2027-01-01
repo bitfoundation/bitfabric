@@ -41,6 +41,7 @@
                     {
                         var key = section.Key;
                         <BitDropMenu Text="@section.Text"
+                                     LazyRender="InPrerenderSession is false"
                                      Width="@(section.IsWide ? "40rem" : "22rem")"
                                      MaxWidth="calc(100vw - 2rem)"
                                      IsOpen="openSection == key"

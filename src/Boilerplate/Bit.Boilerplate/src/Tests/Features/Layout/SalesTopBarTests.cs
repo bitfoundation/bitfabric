@@ -31,6 +31,7 @@ public class SalesTopBarTests : AppPageTest
 
         await Expect(Section(AppStrings.NavMenuCompany)).ToBeVisibleAsync();
         await Expect(Section(AppStrings.Management)).ToHaveCountAsync(0);
+        await Expect(Page.Locator(".section-callout .tile-wrap")).ToHaveCountAsync(0);
 
         foreach (var (name, url) in comingSoon)
         {
@@ -145,7 +146,7 @@ public class SalesTopBarTests : AppPageTest
 
     private ILocator Section(string text) => Page.Locator(".top-bar nav.sections").GetByRole(AriaRole.Button, new() { Name = text, Exact = true });
 
-    /// <summary>The menu of the section open now; the others wait in the page, hidden.</summary>
+    /// <summary>The menu of the section open now: each is built as it first opens.</summary>
     private ILocator SectionMenu() => Page.Locator(".section-callout:visible");
 
     /// <summary>

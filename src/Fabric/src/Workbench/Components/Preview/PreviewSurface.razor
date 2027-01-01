@@ -6,7 +6,7 @@
 @inherits WorkbenchComponentBase
 
 @{ FollowTheUser(); }
-<CascadingValue Value="tenants.Current"><CascadingValue Value="TenantProfile"><CascadingValue Value="currentUser"><CascadingValue Value="currentTheme"><CascadingValue Name="@Parameters.IsOnline" Value="(bool?)true">
+<CascadingValue Value="tenants.Current"><CascadingValue Value="TenantProfile"><CascadingValue Value="currentUser"><CascadingValue Name="@Parameters.IsOnline" Value="(bool?)true">
 @if (ShowStatusBar && Page.HasDeviceStatusBar && Scenario.BrowserBars == (0, 0) && Scenario.DevicePreset.IsHandheld && Scenario.DevicePreset.GetSafeArea(Scenario.Rotated).Top > 0)
 {
     <DeviceStatusBar Device="Scenario.DevicePreset" />
@@ -47,4 +47,4 @@ else
 @* The app's snack bars, which the page's messages show in, and the anchor its downloads go through (See FileSaveService). *@
 <AppSnackBar />
 <AppFileSaveAnchor />
-</CascadingValue></CascadingValue></CascadingValue></CascadingValue></CascadingValue>
+</CascadingValue></CascadingValue></CascadingValue></CascadingValue>
