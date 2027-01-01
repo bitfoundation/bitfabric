@@ -705,7 +705,7 @@ BIT_CLI_VERSION=11.3.0 bit run
 - **oasdiff**, for `bit api`, and **cloudflared**, for `bit share`, in `~/.bitplatform/tools`. `bit new` and `bit setup` install cloudflared with the other tools, unless `--tools` leaves it out or `--no-tools` is given, and CI never gets it. cloudflared reports its own crashes to Cloudflare through Sentry, which it has no setting to turn off.
 - **The project's development database**, only with `bit db reset`, after you confirm or with `--yes`: its container and data volume, or its SQLite file.
 - **Worktrees**, with `bit worktree`: `add` creates a folder next to the repository and a branch in it, and `remove` deletes one.
-- **Its own folder**, `~/.bitplatform`: `settings.json`, `projects.json` with the settings you made for one project, the template cache, logs, the repositories `bit diff` creates, and in `keys` the keys `bit pipeline` and `bit keys android` create, which only your user can read on macOS and Linux.
+- **Its own folder**, `~/.bitplatform`: `settings.json`, `projects.json` with the settings you made for one project, the template cache, logs, which only your user can read on macOS and Linux, the repositories `bit diff` creates, and in `keys` the keys `bit pipeline` and `bit keys android` create, which only your user can read there too.
 
 ## Telemetry
 

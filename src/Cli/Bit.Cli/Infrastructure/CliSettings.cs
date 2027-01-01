@@ -8,31 +8,38 @@ public sealed class CliSettings
     private readonly string path;
     private readonly JsonObject root;
 
-    private CliSettings(string path, JsonObject root)
+    private CliSettings(string path)
     {
         this.path = path;
-        this.root = root;
+        var read = Read(path);
+        IsUnread = read is null;
+        root = read ?? [];
     }
+
+    /// <summary>Whether the file is there and couldn't be read: nothing it says is known, and <see cref="Save"/> leaves it as it is.</summary>
+    public bool IsUnread { get; }
 
     public static CliSettings Load(CliEnvironment environment)
     {
-        var path = Path.Combine(environment.BitDirectory, "settings.json");
-
-        return new CliSettings(path, Read(path));
+        return new CliSettings(PathOf(environment));
     }
 
-    private static JsonObject Read(string path)
+    public static string PathOf(CliEnvironment environment) => Path.Combine(environment.BitDirectory, "settings.json");
+
+    /// <summary>A settings file people may edit by hand, with its comments and trailing commas; empty when there is none, null when it can't be read.</summary>
+    public static JsonObject? Read(string path)
     {
         try
         {
-            if (File.Exists(path) && JsonNode.Parse(File.ReadAllText(path)) is JsonObject existing)
-                return existing;
+            if (File.Exists(path) is false || File.ReadAllText(path) is not { } text || string.IsNullOrWhiteSpace(text))
+                return [];
+
+            return JsonNode.Parse(text, documentOptions: new() { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true }) as JsonObject;
         }
         catch (Exception exp) when (exp is JsonException or IOException or UnauthorizedAccessException)
         {
+            return null;
         }
-
-        return [];
     }
 
     public string? Telemetry
@@ -116,7 +123,7 @@ public sealed class CliSettings
     {
         VsCodeTelemetryOff = off;
 
-        var saved = new CliSettings(path, Read(path));
+        var saved = new CliSettings(path);
 
         if (saved.VsCodeTelemetryOff != off)
         {
@@ -143,6 +150,9 @@ public sealed class CliSettings
 
     public bool Save()
     {
+        if (IsUnread)
+            return false;
+
         try
         {
             AtomicFile.WriteAllText(path, root.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));

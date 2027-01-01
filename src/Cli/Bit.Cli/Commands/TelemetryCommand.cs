@@ -63,7 +63,7 @@ public static class TelemetryCommand
 
                     if (projects.Save() is false)
                     {
-                        cli.Console.Fail($"Couldn't write {ProjectSettings.PathOf(cli.Environment)}.");
+                        cli.Console.Fail(NotSaved(ProjectSettings.PathOf(cli.Environment), projects.IsUnread));
                         return CliApp.ExitFailed;
                     }
                 }
@@ -73,7 +73,7 @@ public static class TelemetryCommand
 
                     if (cli.Settings.Save() is false)
                     {
-                        cli.Console.Fail($"Couldn't write {Path.Combine(cli.Environment.BitDirectory, "settings.json")}.");
+                        cli.Console.Fail(NotSaved(CliSettings.PathOf(cli.Environment), cli.Settings.IsUnread));
                         return CliApp.ExitFailed;
                     }
                 }
@@ -115,4 +115,8 @@ public static class TelemetryCommand
 
         return command;
     }
+
+    private static string NotSaved(string file, bool unread) => unread
+        ? $"Couldn't read {file}, so it stays as it is. Correct it or delete it, then run this again."
+        : $"Couldn't write {file}.";
 }

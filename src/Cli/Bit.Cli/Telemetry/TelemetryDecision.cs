@@ -34,6 +34,8 @@ public sealed record TelemetryDecision(TelemetryLevel Level, bool Logs, string R
 
     public const string VsCodeReason = "VS Code's telemetry setting";
 
+    public const string UnreadReason = "a settings file bit can't read";
+
     public static TelemetryLevel? ParseLevel(string? value) => value?.Trim().ToLowerInvariant() switch
     {
         "off" or "false" or "0" or "none" or "no" or "errors" or "error" => TelemetryLevel.Errors,
@@ -83,7 +85,13 @@ public sealed record TelemetryDecision(TelemetryLevel Level, bool Logs, string R
             return new(TelemetryLevel.Errors, false, VsCodeReason, canSend);
 
         // The file is read first: without one, finding the project is work for nothing.
-        if (folder is not null && ProjectSettings.Load(environment) is { IsEmpty: false } projects && ProjectKey.Find(folder) is { } project
+        var projects = folder is null ? null : ProjectSettings.Load(environment);
+
+        // An off may be in the file that can't be read.
+        if (settings.IsUnread || projects is { IsUnread: true })
+            return new(TelemetryLevel.Errors, false, UnreadReason, canSend);
+
+        if (folder is not null && projects is { IsEmpty: false } && ProjectKey.Find(folder) is { } project
             && ParseLevel(projects.Telemetry(project)) is { } fromProject)
             return new(fromProject, false, ProjectReason, canSend);
 

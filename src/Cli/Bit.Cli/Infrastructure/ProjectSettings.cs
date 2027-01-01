@@ -21,29 +21,20 @@ public sealed class ProjectSettings
     private readonly string path;
     private readonly JsonObject root;
 
-    private ProjectSettings(string path, JsonObject root)
+    private ProjectSettings(string path)
     {
         this.path = path;
-        this.root = root;
+        var read = CliSettings.Read(path);
+        IsUnread = read is null;
+        root = read ?? [];
     }
+
+    /// <summary>Whether the file is there and couldn't be read, as <see cref="CliSettings.IsUnread"/>.</summary>
+    public bool IsUnread { get; }
 
     public static string PathOf(CliEnvironment environment) => Path.Combine(environment.BitDirectory, FileName);
 
-    public static ProjectSettings Load(CliEnvironment environment)
-    {
-        var path = PathOf(environment);
-
-        try
-        {
-            if (File.Exists(path) && JsonNode.Parse(File.ReadAllText(path), documentOptions: new() { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true }) is JsonObject existing)
-                return new ProjectSettings(path, existing);
-        }
-        catch (Exception exp) when (exp is JsonException or IOException or UnauthorizedAccessException)
-        {
-        }
-
-        return new ProjectSettings(path, []);
-    }
+    public static ProjectSettings Load(CliEnvironment environment) => new(PathOf(environment));
 
     /// <summary>Whether the file names no project.</summary>
     public bool IsEmpty => Projects is not { Count: > 0 };
@@ -102,6 +93,9 @@ public sealed class ProjectSettings
 
     public bool Save()
     {
+        if (IsUnread)
+            return false;
+
         try
         {
             AtomicFile.WriteAllText(path, root.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));

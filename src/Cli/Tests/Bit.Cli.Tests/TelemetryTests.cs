@@ -62,6 +62,55 @@ public class TelemetryTests
     }
 
     [TestMethod]
+    public void SettingsThatCantBeRead_Should_StayAsTheyAreAndKeepTheUsageHome()
+    {
+        using var host = new TestHost();
+        var file = CliSettings.PathOf(host.Environment);
+        Directory.CreateDirectory(host.Environment.BitDirectory);
+        File.WriteAllText(file, "{ \"telemetry\": \"off\", oops");
+
+        var settings = CliSettings.Load(host.Environment);
+
+        Assert.AreEqual(TelemetryLevel.Errors, TelemetryDecision.Resolve(host.Environment, settings, canSend: true, host.WorkingDirectory).Level, "The off may be in the file that can't be read.");
+
+        settings.Telemetry = "all";
+
+        Assert.IsFalse(settings.Save());
+        Assert.AreEqual("{ \"telemetry\": \"off\", oops", File.ReadAllText(file));
+    }
+
+    [TestMethod]
+    public async Task AProjectsSettingsThatCantBeRead_Should_StayAsTheyAre()
+    {
+        using var host = new TestHost();
+        var file = ProjectSettings.PathOf(host.Environment);
+        Directory.CreateDirectory(host.Environment.BitDirectory);
+        File.WriteAllText(file, "{ \"projects\": { \"another\": { \"telemetry\": \"off\" }");
+        File.WriteAllText(Path.Combine(host.WorkingDirectory, "bit.json"), "{ \"template\": \"bit-bp\", \"name\": \"Shop\", \"projectId\": \"4b0f5c9e-2f7a-4c1e-9a6d-1f2e3d4c5b6a\" }");
+
+        Assert.AreEqual(TelemetryLevel.Errors, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, host.WorkingDirectory).Level);
+        Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("telemetry", "off", "--project"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "Couldn't read");
+        Assert.AreEqual("{ \"projects\": { \"another\": { \"telemetry\": \"off\" }", File.ReadAllText(file));
+    }
+
+    [TestMethod]
+    public void SettingsWithACommentInThem_Should_BeRead()
+    {
+        using var host = new TestHost();
+        Directory.CreateDirectory(host.Environment.BitDirectory);
+        File.WriteAllText(CliSettings.PathOf(host.Environment), """
+            {
+                // not on this computer
+                "telemetry": "off",
+            }
+            """);
+
+        Assert.AreEqual("off", CliSettings.Load(host.Environment).Telemetry);
+    }
+
+    [TestMethod]
     public void TheSetting_Should_ApplyWhenNoVariableOverridesIt()
     {
         using var host = new TestHost();

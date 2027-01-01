@@ -55,6 +55,12 @@ public sealed class CliLog : IDisposable
     private StreamWriter Open()
     {
         Directory.CreateDirectory(directory!);
+
+        if (OperatingSystem.IsWindows() is false)
+        {
+            File.SetUnixFileMode(directory!, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+        }
+
         RemoveOldLogs();
 
         FilePath = Path.Combine(directory!, string.Create(CultureInfo.InvariantCulture, $"{name}-{DateTime.Now:yyyyMMdd-HHmmss}-{Environment.ProcessId}.log"));
@@ -63,18 +69,15 @@ public sealed class CliLog : IDisposable
 
     private void RemoveOldLogs()
     {
-        try
+        foreach (var oldLog in new DirectoryInfo(directory!).GetFiles("*.log").OrderByDescending(f => f.LastWriteTimeUtc).Skip(KeptLogFiles))
         {
-            foreach (var oldLog in new DirectoryInfo(directory!).GetFiles("*.log").OrderByDescending(f => f.LastWriteTimeUtc).Skip(KeptLogFiles))
+            try
             {
                 oldLog.Delete();
             }
-        }
-        catch (IOException)
-        {
-        }
-        catch (UnauthorizedAccessException)
-        {
+            catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
+            {
+            }
         }
     }
 }
