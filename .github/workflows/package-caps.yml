@@ -2,12 +2,13 @@ name: package-caps
 
 # Writes what bit outdated moves the packages a project got from bit Boilerplate no higher than, for one published version:
 # it makes projects with that version's bit new for net10.0 and net11.0, with every option that brings a package, restores them
-# on Windows (web, Android and Windows) and on macOS (web, Android, iOS and macOS), and takes the highest version of every
-# package their project.assets.json files name, direct and transitive (.github/scripts/package-caps.ps1). The file belongs
-# beside that version's release notes, in src/Fabric/src/Server/Bit.Fabric.Server.Shared/Features/ReleaseNotes/package-caps,
-# and is announced with them. Started by hand or by cd-release.yml, the run pushes it to the branch package-caps/<version> for
-# a pull request, since GitHub Actions can't open one in this repository. A pull request that changes this workflow or its
-# script runs it on the newest bit Boilerplate NuGet has, and keeps the file as the run's artifact.
+# on Windows, where a project gets the packages of every platform, and takes the highest version of every package their
+# project.assets.json files name, direct and transitive (.github/scripts/package-caps.ps1). bit CLI and bit Boilerplate come
+# from the version's GitHub release, so nothing waits for NuGet to index them. The file belongs beside that version's release
+# notes, in src/Fabric/src/Server/Bit.Fabric.Server.Shared/Features/ReleaseNotes/package-caps, and is announced with them.
+# Started by hand or by cd-release.yml, the run pushes it to the branch package-caps/<version> for a pull request, since
+# GitHub Actions can't open one in this repository. A pull request that changes this workflow or its script runs it on the
+# newest bit Boilerplate NuGet has, and keeps the file as the run's artifact.
 on:
   workflow_dispatch:
     inputs:
@@ -38,54 +39,29 @@ concurrency:
 
 jobs:
   version:
-    name: wait for NuGet
+    name: find the version
     runs-on: ubuntu-26.04
-    timeout-minutes: 70
+    timeout-minutes: 5
     outputs:
       version: ${{ steps.version.outputs.version }}
 
     steps:
 
-    - name: Wait until NuGet has the version
+    - name: Take the version asked for, or NuGet's newest
       id: version
-      shell: pwsh
       env:
         VERSION: ${{ inputs.version }}
-      run: |
-        # A version cd-release.yml just pushed takes NuGet a while to index; a pull request takes the newest one. Only bit CLI
-        # has to be on NuGet: bit new falls back to bit Boilerplate's GitHub release, which the merge below reads.
-        for ($attempt = 1; $attempt -le 60; $attempt++) {
-          $version = if ($env:VERSION) { $env:VERSION } else { @((Invoke-RestMethod https://api.nuget.org/v3-flatcontainer/bit.boilerplate/index.json).versions)[-1] }
-
-          # Installed as the restore jobs do: NuGet lists a version in its other indexes minutes before this finds it.
-          dotnet tool install Bit.Cli --version $version --tool-path (Join-Path $env:RUNNER_TEMP 'bit-cli') --no-http-cache
-          if ($LASTEXITCODE -eq 0) {
-            "version=$version" >> $env:GITHUB_OUTPUT
-            Write-Host "bit CLI $version is on NuGet."
-            exit 0
-          }
-
-          Write-Host "Not on NuGet yet: $version ($attempt)"
-          Start-Sleep -Seconds 60
-        }
-
-        throw "bit CLI $env:VERSION didn't reach NuGet within an hour."
+      run: echo "version=${VERSION:-$(curl -fsSL --retry 5 https://api.nuget.org/v3-flatcontainer/bit.boilerplate/index.json | jq -r '.versions[-1]')}" >> "$GITHUB_OUTPUT"
 
   restore:
-    name: restore (${{ matrix.os }}, ${{ matrix.framework }})
+    name: restore (${{ matrix.framework }})
     needs: version
-    runs-on: ${{ matrix.os }}
+    runs-on: windows-2025
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
-        os: [ windows-2025, macOS-26 ]
         framework: [ net10.0, net11.0 ]
-        include:
-        - os: windows-2025
-          platforms: web,android,windows
-        - os: macOS-26
-          platforms: web,android,ios,macos
 
     steps:
 
@@ -104,20 +80,23 @@ jobs:
       shell: pwsh
       env:
         VERSION: ${{ needs.version.outputs.version }}
+        GH_TOKEN: ${{ github.token }}
       run: |
         $PSNativeCommandUseErrorActionPreference = $true
+        $packages = Join-Path $env:RUNNER_TEMP 'bit-cli-package'
         $tools = Join-Path $env:RUNNER_TEMP 'bit-cli'
-        dotnet tool install Bit.Cli --version $env:VERSION --tool-path $tools
+        gh release download "v-$env:VERSION" --pattern 'Bit.Cli.*.nupkg' --dir $packages
+        dotnet tool install Bit.Cli --version $env:VERSION --tool-path $tools --add-source $packages
         Add-Content $env:GITHUB_PATH $tools
 
     - name: Make the projects and restore them
       shell: pwsh
-      run: ./.github/scripts/package-caps.ps1 -Make -Framework ${{ matrix.framework }} -Platforms '${{ matrix.platforms }}' -Folder (Join-Path $env:RUNNER_TEMP 'caps') -Output (Join-Path $env:RUNNER_TEMP 'partial.json')
+      run: ./.github/scripts/package-caps.ps1 -Make -Framework ${{ matrix.framework }} -Folder (Join-Path $env:RUNNER_TEMP 'caps') -Output (Join-Path $env:RUNNER_TEMP 'partial.json')
 
     - name: Upload what they restored
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
-        name: partial-${{ matrix.os }}-${{ matrix.framework }}
+        name: partial-${{ matrix.framework }}
         path: ${{ runner.temp }}/partial.json
         retention-days: 7
 
@@ -136,7 +115,7 @@ jobs:
       with:
           persist-credentials: ${{ github.event_name != 'pull_request' }}
 
-    - name: Download what the runners restored
+    - name: Download what they restored
       uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
       with:
         pattern: partial-*

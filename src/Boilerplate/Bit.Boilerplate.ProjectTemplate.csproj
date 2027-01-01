@@ -13,8 +13,8 @@
         <PackageId>Bit.Boilerplate</PackageId>
         <PackageType>Template</PackageType>
         <Title>bit Boilerplate</Title>
-        <PackageDescription>A template for creating a full featured app using the bit platform products</PackageDescription>
-        <PackageTags>bit;c#;asp;template;web;blazor;ef;api;rest;maui;</PackageTags>
+        <PackageDescription>The project template every bit Fabric app starts from: web, Android, iOS, Windows, macOS and Linux apps, an ASP.NET Core server, a complete identity solution, an AI assistant, an admin panel, tests and deployment, for your AI agent to build on. Make a project with bit CLI's bit new.</PackageDescription>
+        <PackageTags>bit;bit-fabric;template;boilerplate;starter;blazor;hybrid;maui;aspire;aspnetcore;ef;api;pwa;saas;multi-tenant;identity;ai;c#</PackageTags>
         <PackageCopyright>Copyright © bit platform 2026</PackageCopyright>
         <PackageIcon>bit-icon-512.png</PackageIcon>
         

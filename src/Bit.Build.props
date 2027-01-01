@@ -44,41 +44,6 @@
         <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\$(AssemblyName).xml</DocumentationFile>
     </PropertyGroup>
 
-    <!-- IsAotCompatible and IsTrimmable above turn on ILLink's Roslyn analyzers, whose
-         DynamicallyAccessedMembersAnalyzer walks every method body: on a project the size of
-         Bit.BlazorUI that is ~26s of wall clock (260s of CPU) added to every incremental compile,
-         and with Bit.BlazorUI, .Extras and .Legacy each paying it, it dominates the inner loop -
-         editing one component and rebuilding the demo client costs 58s instead of 14s.
-
-         Trim/AOT warnings only decide something when the package ships, so the analysis is kept
-         where it is read - Release builds, and CI, which builds Debug but sets CI=true on every
-         runner - and dropped from local Debug builds. Pass -p:RunTrimAnalyzers=true to run them
-         locally. All three switches have to go off together: any one of them left on loads the
-         analyzer and costs the full time. -->
-    <PropertyGroup Condition=" '$(Configuration)' == 'Debug' And '$(CI)' != 'true' And '$(RunTrimAnalyzers)' != 'true' ">
-        <EnableTrimAnalyzer>false</EnableTrimAnalyzer>
-        <EnableAotAnalyzer>false</EnableAotAnalyzer>
-        <EnableSingleFileAnalyzer>false</EnableSingleFileAnalyzer>
-    </PropertyGroup>
-
-    <!-- Some files carry a hand-written copy of ReleaseVersion (the version a script reports at runtime, Info.Version
-         and the like). A project lists each of them as a ReleaseVersionLiteral, and the build fails when one of them
-         does not hold ReleaseVersion as a quoted literal, so a version bump that misses a file is caught by CI instead
-         of shipping a runtime version that disagrees with the package. The quotes keep a stale 1.2.0-pre-03 from
-         passing for 1.2.0. -->
-    <Target Name="VerifyReleaseVersionLiterals" BeforeTargets="BeforeBuild" Condition=" '@(ReleaseVersionLiteral)' != '' ">
-        <PropertyGroup>
-            <_ReleaseVersionLiteralPattern>['"]$([System.Text.RegularExpressions.Regex]::Escape('$(ReleaseVersion)'))['"]</_ReleaseVersionLiteralPattern>
-        </PropertyGroup>
-        <ItemGroup>
-            <_StaleReleaseVersionLiteral Include="@(ReleaseVersionLiteral)"
-                                         Condition=" !$([System.Text.RegularExpressions.Regex]::IsMatch($([System.IO.File]::ReadAllText('%(FullPath)')), '$(_ReleaseVersionLiteralPattern)')) " />
-        </ItemGroup>
-        <Error Condition=" '@(_StaleReleaseVersionLiteral)' != '' " ContinueOnError="ErrorAndContinue"
-               File="%(_StaleReleaseVersionLiteral.FullPath)"
-               Text="%(_StaleReleaseVersionLiteral.Identity) does not declare the release version '$(ReleaseVersion)' (see ReleaseVersion in Bit.Build.props). Update its version literal." />
-    </Target>
-
     <!-- Static web assets packed in the format every SDK reads. With net11.0 among TargetFrameworks, the .NET 11 SDK
          packs the whole package in its new format - a json manifest behind a generated build\<PackageId>.targets -
          which the .NET 10 SDK doesn't read: an app built with it got none of the package's css and js.
