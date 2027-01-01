@@ -20,7 +20,10 @@ public sealed record WorkbenchPageInfo(string Key,
     public WorkbenchPageSwitch[] Switches { get; init; } = [];
 
     /// <summary>False for what the app shows in place of its shell, like its error card, and for a page that isn't a page of the app, like a landing page.</summary>
-    public bool HasAppShell { get; init; } = true;
+    public bool HasAppShell { get => field && IsSitePage is false; init; } = true;
+
+    /// <summary>A page of bitfabric.co, which the view shows in the site's own layout.</summary>
+    public bool IsSitePage => ComponentType.IsAssignableTo(typeof(Components.Pages.Site.SitePageHost));
 
     /// <summary>What the app's router would read from the address, such as a project's Id.</summary>
     public IReadOnlyDictionary<string, object?> RouteValues { get; init; } = new Dictionary<string, object?>();

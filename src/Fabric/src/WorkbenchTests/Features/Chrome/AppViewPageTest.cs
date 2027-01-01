@@ -26,7 +26,7 @@ public abstract class AppViewPageTest : WorkbenchPageTest
     /// <summary>A section or a page in the sheet by its name, which the card's own name goes on from with a line on what it gives.</summary>
     protected ILocator SheetCard(string name) => Sheet.GetByRole(AriaRole.Button).Or(Sheet.GetByRole(AriaRole.Link)).Filter(new() { Has = View().GetByText(name, new() { Exact = true }) });
 
-    protected ILocator BottomBar => View().Locator(".app-bottom-bar");
+    protected ILocator BottomBar => View().Locator(".app-bottom-bar, .bottom-bar");
 
     protected ILocator SignInTools => Tools.Locator("div.sign-in");
 

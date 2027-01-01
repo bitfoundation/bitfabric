@@ -168,7 +168,7 @@ public abstract partial class SitePageHost : WorkbenchComponentBase
             var version = path[(PageUrls.Releases.Length + 1)..];
 
             return version == WorkbenchReleaseNotesController.Prerelease.Version ? (ReleasesKey, PrereleasePage)
-                : version == WorkbenchReleaseNotesController.Release.Version ? (ReleasesKey, ReleasePage)
+                : WorkbenchReleaseNotesController.Versions.Any(sample => sample.Version == version) ? (ReleasesKey, ReleasePage)
                 : (NotFoundKey, null);
         }
 

@@ -783,6 +783,8 @@ host.workbench = {
                 const element = document.querySelector<HTMLElement>(selector);
 
                 if (element && !element.closest('[aria-busy="true"]') && !(element as HTMLButtonElement).disabled) {
+                    // What it opens is under it
+                    if (element.getBoundingClientRect().top > window.innerHeight) element.scrollIntoView({ block: 'start', behavior: 'instant' });
                     element.click();
                     resolve(true);
                 } else if (Date.now() - startedAt > timeoutMs) {

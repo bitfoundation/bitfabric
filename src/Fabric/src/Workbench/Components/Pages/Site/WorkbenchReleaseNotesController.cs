@@ -15,19 +15,24 @@ public sealed class WorkbenchReleaseNotesController(WorkbenchScenarioState scena
 
     public static readonly ReleaseVersionDto Release = new() { Version = "11.2.0", ReleasedOn = new(2026, 12, 18) };
 
-    /// <summary>Newest first, as the server lists them.</summary>
-    private static readonly ReleaseVersionDto[] sampleVersions = [Prerelease, Release];
+    /// <summary>Newest first, as the server lists them, and as many as the site has.</summary>
+    public static readonly ReleaseVersionDto[] Versions =
+    [
+        Prerelease,
+        Release,
+        .. Enumerable.Range(1, 10).Select(i => new ReleaseVersionDto { Version = $"10.{10 - i}.0", ReleasedOn = Release.ReleasedOn.AddDays(-21 * i), IsPrerelease = i % 5 is 0 })
+    ];
 
     public Task<ReleaseVersionDto[]> GetVersions(CancellationToken cancellationToken)
-        => Load("versions", () => sampleVersions, () => [], cancellationToken);
+        => Load("versions", () => Versions, () => [], cancellationToken);
 
     public Task<ReleaseNotesDto?> GetNotes(string version, string? language, CancellationToken cancellationToken)
-        => sampleVersions.FirstOrDefault(sample => sample.Version == version) is { } found
+        => Versions.FirstOrDefault(sample => sample.Version == version) is { } found
             ? Load<ReleaseNotesDto?>("notes", () => Sample(found, language), () => Sample(found, language), cancellationToken)
             : Task.FromResult<ReleaseNotesDto?>(null);
 
     public Task<ReleaseStoriesDto?> GetStories(string? language, CancellationToken cancellationToken)
-        => Load<ReleaseStoriesDto?>("stories", () => SampleStories(language), () => SampleStories(language), cancellationToken);
+        => Load<ReleaseStoriesDto?>("stories", () => SampleStories(language), () => null, cancellationToken);
 
     private static ReleaseNotesDto Sample(ReleaseVersionDto version, string? language)
     {

@@ -12,7 +12,18 @@
     <DeviceStatusBar Device="Scenario.DevicePreset" />
 }
 
-@if (Page.HasAppShell is false)
+@if (Page.IsSitePage)
+{
+    // Read here rather than in the content below: the layout renders again only for a content that holds another value.
+    var page = Page;
+
+    <Bit.Fabric.LandingPage.Client.Components.Layout.SiteLayout @key="restarts">
+        <Body>
+            <PreviewPageView Page="page" />
+        </Body>
+    </Bit.Fabric.LandingPage.Client.Components.Layout.SiteLayout>
+}
+else if (Page.HasAppShell is false)
 {
     <div class="wb-no-shell">
         <PreviewPageView @key="restarts" Page="Page" />
