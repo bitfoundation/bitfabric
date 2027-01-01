@@ -6,14 +6,10 @@
         <!-- See https://aka.ms/blazor-hybrid-developer-tools -->
         <key>com.apple.security.get-task-allow</key>
         <true />
-        <key>com.apple.developer.associated-domains</key>
-        <array>
-            <string>applinks:use-your-web-app-url-here.com</string>
-            <string>webcredentials:use-your-web-app-url-here.com</string>
-        </array>
+        <!-- On a Mac, your website's links and passkeys need a provisioning profile, and this build has none. Once you sign it
+             with one, add com.apple.developer.associated-domains as Entitlements.Production.plist has it. -->
         <!--#if (notification == true)-->
-        <key>aps-environment</key>
-        <string>development</string>
+        <!-- So do push notifications: add com.apple.developer.aps-environment, with the value development. -->
         <!--#endif-->
     </dict>
 </plist>

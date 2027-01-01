@@ -135,6 +135,17 @@
         <CodesignEntitlements>Platforms/iOS/Entitlements.Production.plist</CodesignEntitlements>
     </PropertyGroup>
 
+    <!-- Apple's SDK asks for a provisioning profile as soon as an app names its entitlements, and the iOS simulator needs none. -->
+    <PropertyGroup Condition="$(TargetFramework.Contains('-ios'))">
+        <CodesignConfigureDependsOn>$(CodesignConfigureDependsOn);RunInTheSimulatorWithoutAProvisioningProfile</CodesignConfigureDependsOn>
+    </PropertyGroup>
+
+    <Target Name="RunInTheSimulatorWithoutAProvisioningProfile" Condition="$(RuntimeIdentifier.StartsWith('iossimulator-'))">
+        <PropertyGroup>
+            <CodesignRequireProvisioningProfile>false</CodesignRequireProvisioningProfile>
+        </PropertyGroup>
+    </Target>
+
     <!-- Build Properties must be defined within these property groups to ensure successful publishing
        to the Mac App Store. See: https://aka.ms/maui-publish-app-store#define-build-properties-in-your-project-file -->
     <PropertyGroup Condition="$(TargetFramework.Contains('-maccatalyst')) and '$(Environment)' == 'Development'">
