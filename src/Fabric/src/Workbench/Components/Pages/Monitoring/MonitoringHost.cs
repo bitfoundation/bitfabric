@@ -146,10 +146,6 @@ public abstract partial class MonitoringHost : WorkbenchComponentBase
         }
     };
 
-    /// <summary>Presses a control of the app's page once it shows, as a case that starts from a press needs; a screenshot waits for it.</summary>
-    protected Task Press(string selector, int timeoutMs = 8000)
-        => ScenarioState.Track(JSRuntime.InvokeAsync<bool>("workbench.pressWhenShown", CurrentCancellationToken, selector, timeoutMs).AsTask());
-
     public override async ValueTask DisposeAsync()
     {
         linkHandler?.Dispose();

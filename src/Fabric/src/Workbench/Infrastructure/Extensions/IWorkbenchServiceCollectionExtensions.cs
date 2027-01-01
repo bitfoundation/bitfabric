@@ -61,7 +61,7 @@ public static class IWorkbenchServiceCollectionExtensions
             // The landing page's services its pages read: bitfabric.co's release notes, which the home page's and the new project
             // page's stories read, as a sample version, and what the landing page's own client registers.
             services.AddScoped<Bit.Fabric.LandingPage.Client.Infrastructure.Api.IReleaseNotesClient, Components.Pages.Site.WorkbenchReleaseNotesController>();
-            services.AddScoped<Bit.Fabric.LandingPage.Client.Infrastructure.Services.IBitCliInstallVersion, Bit.Fabric.LandingPage.Client.Infrastructure.Services.ClientBitCliInstallVersion>();
+            services.AddScoped<Bit.Fabric.LandingPage.Client.Infrastructure.Services.IBitCliInstallVersion, Components.Pages.Site.WorkbenchBitCliInstallVersion>();
             services.AddScoped<Bit.Fabric.LandingPage.Client.Infrastructure.Services.ISiteText, Bit.Fabric.LandingPage.Client.Infrastructure.Services.NoSiteText>();
             services.AddScoped<Bit.Fabric.LandingPage.Client.Infrastructure.Services.IPageCompleteness, Bit.Fabric.LandingPage.Client.Infrastructure.Services.NoPageCompleteness>();
             services.AddScoped<Bit.Fabric.LandingPage.Client.Infrastructure.Services.LandingAssistant>();
@@ -94,13 +94,6 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddScoped<IOAuthController, WorkbenchOAuthController>();
             services.AddScoped<IDiagnosticController, WorkbenchDiagnosticController>();
             services.AddScoped<ILicenseController, WorkbenchLicenseController>();
-
-            // The app's own pages, on stand-ins of its server: the settings page on the view's sample account, through the
-            // user and attachment controllers and the device's passkeys, and the dashboard on a sample product catalog.
-            services.AddScoped<SettingsSampleAccount>();
-            services.AddScoped<IUserController, WorkbenchUserController>();
-            services.AddScoped<IAttachmentController, WorkbenchAttachmentController>();
-            services.AddScoped<IWebAuthnService, WorkbenchWebAuthnService>();
 
             // The assistant page's chat runs on the sample replies of AssistantService.
             services.AddBitBlazorUIAIServices(ai =>

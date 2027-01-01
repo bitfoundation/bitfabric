@@ -643,7 +643,22 @@ public static class WorkbenchPageCatalog
             typeof(HomeHost),
             nameof(WorkbenchStrings.CategoryBitFabric),
             ["BitButton", "BitModal", "BitAccordion", "BitToggle", "BitLink"],
-            "Build with AI. Own everything."),
+            "Build with AI. Own everything.")
+        {
+            Switches =
+            [
+                new(HomeHost.OpenSwitch, "Open",
+                [
+                    new("closed", "Nothing"),
+                    new("question", "A question"),
+                    new("film", "A film"),
+                    new("stories", "The release stories"),
+                    new("fact-check", "The fact check"),
+                    new("menu", "The menu"),
+                    new("section", "A section of the menu")
+                ])
+            ]
+        },
         // Everything every project comes with, each with its film, moved off the home page (bitfabric-internal/specs/home-page.md,
         // 2026-11-18).
         new(SitePageHost.FeaturesKey,

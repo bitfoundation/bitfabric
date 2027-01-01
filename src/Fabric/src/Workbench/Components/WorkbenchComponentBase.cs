@@ -53,6 +53,10 @@ public partial class WorkbenchComponentBase : BlexComponentBase, IAsyncDisposabl
     /// </summary>
     protected Task ReportScenario(WorkbenchScenario scenario, bool isApplied = true) => ScenarioReporter.Report(scenario, isApplied);
 
+    /// <summary>Presses a control of the page once it shows, as a case that starts from a press needs; a screenshot waits for it.</summary>
+    protected Task Press(string selector, int timeoutMs = 8000)
+        => ScenarioState.Track(JSRuntime.InvokeAsync<bool>("workbench.pressWhenShown", CurrentCancellationToken, selector, timeoutMs).AsTask());
+
     public virtual async ValueTask DisposeAsync()
     {
         // Let go of the source first, so nothing reads the token of a disposed source while it cancels.
