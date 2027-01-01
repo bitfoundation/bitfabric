@@ -81,7 +81,6 @@ public class CopyTests
         StringAssert.Contains(tracked, "\tdocs/new.md\n");
         StringAssert.Contains(tracked, "\tsrc/Client/Contoso.Client.Web/wwwroot/brand.css\n", "git ignores it and the project tracks it.");
         StringAssert.Matches(tracked, new Regex("^100755 .*\tdeploy/Contoso.sh$", RegexOptions.Multiline));
-        StringAssert.Matches(tracked, new Regex("^100755 .*\t.githooks/pre-commit$", RegexOptions.Multiline));
 
         foreach (var left in new[] { ".env", "docs/gone.md", ".claude", "src/Server/Contoso.Server.Api/bin" })
         {
@@ -243,7 +242,6 @@ public class CopyTests
         Write(project, "bit.json", $$"""{ "template": "bit-bp", "version": "11.0.0", "name": "Old", "projectId": "{{ProjectId}}", "license": "bfl1.old.old", "options": {} }""");
         Write(project, ".mcp.json", $$"""{ "mcpServers": { "bitplatform": { "url": "https://api.bitfabric.co/public-mcp?project={{ProjectId}}" } } }""");
         Write(project, ".gitignore", "bin/\n.env\n*.css\n");
-        Write(project, ".githooks/pre-commit", "#!/bin/sh\n");
         Write(project, ".env", "OpenAI__ApiKey=local");
         Write(project, "deploy/Old.sh", "#!/bin/sh\n");
         Write(project, "docs/Notes about Old [draft].md", "As committed");

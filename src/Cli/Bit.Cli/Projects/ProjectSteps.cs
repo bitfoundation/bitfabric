@@ -136,15 +136,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             await Git(["config", "core.longpaths", "true"], cancellationToken);
         }
 
-        // dotnet new drops the hooks' executable bit and Windows doesn't record it, and git on macOS and Linux skips a hook without it
-        GitHooks.MakeExecutable(project.Directory);
         await Git(["add", "-A"], cancellationToken);
-
-        if (GitHooks.Shims.Select(shim => $"{GitHooks.Folder}/{shim}").Where(shim => File.Exists(Path.Combine(project.Directory, shim))).ToArray() is { Length: > 0 } shims)
-        {
-            await Git(["add", "--chmod=+x", "--", .. shims], cancellationToken);
-        }
-
         await AddAsync(["-f"], tracked);
         await AddAsync(["-f", "--chmod=+x"], tracked.Where(file => file.IsExecutable));
 
