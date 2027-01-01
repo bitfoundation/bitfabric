@@ -4,10 +4,10 @@
             "url": "https://api.bitfabric.co/public-mcp"
         },
         "dev-mcp-test": {
-            "url": "https://use-your-test-api-server-url-here.com/dev-mcp"
+            "url": "https://use-your-test-api-server-url-here.com.invalid/dev-mcp"
         },
         "dev-mcp-production": {
-            "url": "https://use-your-api-server-url-here.com/dev-mcp"
+            "url": "https://use-your-api-server-url-here.com.invalid/dev-mcp"
         },
         "bitfabric": {
             "url": "https://api.bitfabric.co/mcp"

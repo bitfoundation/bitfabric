@@ -75,11 +75,11 @@
             "trust": true
         },
         "dev-mcp-test": {
-            "httpUrl": "https://use-your-test-api-server-url-here.com/dev-mcp",
+            "httpUrl": "https://use-your-test-api-server-url-here.com.invalid/dev-mcp",
             "trust": true
         },
         "dev-mcp-production": {
-            "httpUrl": "https://use-your-api-server-url-here.com/dev-mcp",
+            "httpUrl": "https://use-your-api-server-url-here.com.invalid/dev-mcp",
             "trust": true
         },
         "bitfabric": {

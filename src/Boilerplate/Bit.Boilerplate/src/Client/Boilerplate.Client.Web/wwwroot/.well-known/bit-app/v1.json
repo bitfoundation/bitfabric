@@ -1,5 +1,5 @@
 {
-    "server": "https://use-your-api-server-url-here.com/",
+    "server": "https://use-your-api-server-url-here.com.invalid/",
     "front_end": "static",
     "manifest": "/manifest.json"
 }

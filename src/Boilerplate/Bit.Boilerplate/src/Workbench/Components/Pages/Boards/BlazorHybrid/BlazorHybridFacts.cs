@@ -280,7 +280,7 @@ public static class BlazorHybridFacts
     public static readonly GuideExcerpt IntentFilter = new(MainActivityFile, """
         [IntentFilter([Intent.ActionView],
             DataSchemes = ["https", "http"],
-            DataHosts = ["use-your-web-app-url-here.com"],
+            DataHosts = ["use-your-web-app-url-here.com.invalid"],
             // the following app links will be opened in app instead of browser if the app is installed on Android device.
             DataPaths = [PageUrls.Home],
             DataPathPrefixes = [
@@ -325,8 +325,8 @@ public static class BlazorHybridFacts
     public static readonly GuideExcerpt Entitlements = new(EntitlementsFile, """
         <key>com.apple.developer.associated-domains</key>
         <array>
-            <string>applinks:use-your-web-app-url-here.com</string>
-            <string>webcredentials:use-your-web-app-url-here.com</string>
+            <string>applinks:use-your-web-app-url-here.com.invalid</string>
+            <string>webcredentials:use-your-web-app-url-here.com.invalid</string>
         </array>
         """, [3, 4]);
 

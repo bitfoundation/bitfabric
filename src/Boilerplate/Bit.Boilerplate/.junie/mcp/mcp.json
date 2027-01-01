@@ -6,11 +6,11 @@
         },
         "dev-mcp-test": {
             "type": "http",
-            "url": "https://use-your-test-api-server-url-here.com/dev-mcp"
+            "url": "https://use-your-test-api-server-url-here.com.invalid/dev-mcp"
         },
         "dev-mcp-production": {
             "type": "http",
-            "url": "https://use-your-api-server-url-here.com/dev-mcp"
+            "url": "https://use-your-api-server-url-here.com.invalid/dev-mcp"
         },
         "bitfabric": {
             "type": "http",

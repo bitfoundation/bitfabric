@@ -277,8 +277,8 @@ public static class WebAuthnFacts
     public static readonly GuideExcerpt Entitlements = new(EntitlementsFile, """
         <key>com.apple.developer.associated-domains</key>
         <array>
-            <string>applinks:use-your-web-app-url-here.com</string>
-            <string>webcredentials:use-your-web-app-url-here.com</string>
+            <string>applinks:use-your-web-app-url-here.com.invalid</string>
+            <string>webcredentials:use-your-web-app-url-here.com.invalid</string>
         </array>
         """, [4]);
 

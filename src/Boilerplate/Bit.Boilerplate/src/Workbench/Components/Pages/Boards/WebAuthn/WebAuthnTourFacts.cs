@@ -112,7 +112,7 @@ public static class WebAuthnTourFacts
             new GuideCode(WebAuthnFacts.AssetLinks),
             new GuideText("The template's files name bit's sample apps for their links only, and share the passkeys with no app. `bit keys android` and `bit pipeline` add your Android app with both relations and your signing key's fingerprint, and `bit pipeline` adds your Apple app here:"),
             new GuideCode(WebAuthnFacts.AppleWebCredentials),
-            new GuideText("On iOS and macOS the app names the domain too, in its entitlements, beside its Universal Links. Put your domain in place of `use-your-web-app-url-here.com`, in the Development and Production entitlements of both `Platforms/iOS` and `Platforms/MacCatalyst`:"),
+            new GuideText("On iOS and macOS the app names the domain too, in its entitlements, beside its Universal Links. Put your domain in place of `use-your-web-app-url-here.com.invalid`, in the Development and Production entitlements of both `Platforms/iOS` and `Platforms/MacCatalyst`:"),
             new GuideCode(WebAuthnFacts.Entitlements),
             new GuideText("The server accepts an answer only when its origin is among those `WebAuthnOrigins` lists: the web app's address, `https://<its host>`, and an Android origin for each fingerprint `assetlinks.json` gives `get_login_creds`. Outside Development a loopback web app address gets none (stop 10):"),
             new GuideCode(WebAuthnFacts.AcceptedOrigins),

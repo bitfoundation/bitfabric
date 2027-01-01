@@ -660,7 +660,7 @@ version stays, the database's container, Redis' and the others go back to what i
   takes from Caddy, and the address each provider of section 5 was registered with.
 <!--#endif-->
 - `bit new` writes the addresses given as `--apiServerUrl` and `--webAppUrl` into the project, and leaves
-  `use-your-api-server-url-here.com` and `use-your-web-app-url-here.com` wherever one wasn't given. The CD fills in only
+  `use-your-api-server-url-here.com.invalid` and `use-your-web-app-url-here.com.invalid` wherever one wasn't given. The CD fills in only
   the settings, `ServerAddress` and `TrustedOrigins`, so nothing replaces them in the files: the Android app's
   `DataHosts`, the iOS and macOS `applinks:` entitlements, the static client's `robots.txt` and
   `.well-known/bit-app/v1.json`, and the MCP files of the next line. Before the first deployment, search the repository
