@@ -223,25 +223,25 @@ public class NewWorkflowTests
     [TestMethod]
     public async Task ASystemFolder_Should_GiveWayToSourceReposInTheHomeFolder()
     {
-        var windows = OperatingSystem.IsWindows() ? Directory.CreateTempSubdirectory("bit-cli-windows-").FullName : null;
+        using var host = new TestHost(HostOs.Windows, new Dictionary<string, string> { ["SystemRoot"] = Path.GetTempPath() });
 
-        try
-        {
-            using var host = new TestHost(variables: windows is null ? null : new Dictionary<string, string> { ["SystemRoot"] = windows });
-            var output = windows is null ? "/usr/src/Contoso" : Path.Combine(windows, "System32", "Contoso");
+        var exitCode = await host.RunAsync("new", "Contoso", "--template-package", FakeTemplatePackage(host), "--dry-run", "--yes");
 
-            var exitCode = await host.RunAsync("new", "Contoso", "-o", output, "--template-package", FakeTemplatePackage(host), "--dry-run", "--yes");
+        Assert.AreEqual(0, exitCode, host.Output);
+        StringAssert.Contains(host.FlatOutput, Path.Combine(host.Home, "source", "repos", "Contoso"));
+    }
 
-            Assert.AreEqual(0, exitCode, host.Output);
-            StringAssert.Contains(host.FlatOutput, Path.Combine(host.Home, "source", "repos", "Contoso"));
-        }
-        finally
-        {
-            if (windows is not null)
-            {
-                Directory.Delete(windows, recursive: true);
-            }
-        }
+    [TestMethod]
+    public async Task ASystemFolderTypedWithO_Should_BeRefused()
+    {
+        var windows = Path.Combine(Path.GetTempPath(), "Windows");
+        using var host = new TestHost(HostOs.Windows, new Dictionary<string, string> { ["SystemRoot"] = windows });
+
+        var exitCode = await host.RunAsync("new", "Contoso", "-o", Path.Combine(windows, "Contoso"), "--yes");
+
+        Assert.AreEqual(CliApp.ExitUsage, exitCode, host.Output);
+        StringAssert.Contains(host.FlatOutput, "is a system folder");
+        Assert.IsEmpty(host.Runner.Calls, Calls(host));
     }
 
     [TestMethod]

@@ -77,7 +77,7 @@ And these of its own:
 
 | Option | What it does |
 |---|---|
-| `-o, --output <dir>` | Create the project there. Default: `./<name>`. It has to be empty, but for the `.git` of a repository you just made and cloned. A folder in a system folder (like `C:\Windows\System32`, where some terminals start) or one bit can't write to becomes `~/source/repos/<name>`. |
+| `-o, --output <dir>` | Create the project there. Default: `./<name>`. It has to be empty, but for the `.git` of a repository you just made and cloned. Without `-o`, when the terminal is in a system folder (like `C:\Windows\System32`, where some start) or one bit can't write to, it is `~/source/repos/<name>`. |
 | `--platforms web,android,ios,macos,windows,linux` | Platforms to set up and build on this machine now. Every project has all of them; the web app is always set up. Android, iOS, macOS or Windows means building the whole solution, which adds several GB of build support and minutes of build, so it can wait for `bit setup`; Linux builds only its own app, which needs no build support. iOS and macOS build on Windows and on a Mac, Windows builds on Windows, and Android and Linux build everywhere. Running the iOS app from Windows needs a Mac on the network, the macOS app runs on macOS, and the Linux app runs on Linux. |
 | `--tools node,docker,...` | Tools to install when missing. Default: the ones the project needs. `none` installs nothing. |
 | `--ide code\|vs\|rider\|none` | Open the project in this IDE. Default: VS Code; `none` in CI, and in a dev container or Codespace, which opens the folder itself. bit installs and sets up VS Code only; Visual Studio and Rider are opened when they're already installed. |
