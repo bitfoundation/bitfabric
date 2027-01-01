@@ -79,6 +79,7 @@ public class Program : GtkMauiApplication
                 "Type=Application",
                 $"Name={DesktopEntryName}",
                 $"Exec=\"{appImagePath}\"",
+                $"TryExec={appImagePath}", // Hides the launcher once the AppImage is gone.
                 $"Icon={ApplicationId}",
                 "Terminal=false",
                 $"StartupWMClass={ApplicationId}",
