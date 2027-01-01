@@ -45,51 +45,21 @@ public sealed class CliSettings
     public string? Telemetry
     {
         get => GetString("telemetry");
-        set
-        {
-            if (value is null)
-            {
-                root.Remove("telemetry");
-            }
-            else
-            {
-                root["telemetry"] = value;
-            }
-        }
+        set => SetString("telemetry", value);
     }
 
     /// <summary>The AI the user works with, picked in bit's VS Code extension: its key in the extension's list, such as claude.</summary>
     public string? Ai
     {
         get => GetString("ai");
-        set
-        {
-            if (value is null)
-            {
-                root.Remove("ai");
-            }
-            else
-            {
-                root["ai"] = value;
-            }
-        }
+        set => SetString("ai", value);
     }
 
     /// <summary>The language the user picked for bit's VS Code extension, such as fa; unset, it follows VS Code and the computer (ExtensionLanguage).</summary>
     public string? Language
     {
         get => GetString("language");
-        set
-        {
-            if (value is null)
-            {
-                root.Remove("language");
-            }
-            else
-            {
-                root["language"] = value;
-            }
-        }
+        set => SetString("language", value);
     }
 
     /// <summary>The user ticked "Don't show this again" on the note that a stopped Workbench's board or page name was copied for their AI.</summary>
@@ -167,5 +137,17 @@ public sealed class CliSettings
     private string? GetString(string key)
     {
         return root[key]?.GetValueKind() is JsonValueKind.String ? root[key]!.GetValue<string>() : null;
+    }
+
+    private void SetString(string key, string? value)
+    {
+        if (value is null)
+        {
+            root.Remove(key);
+        }
+        else
+        {
+            root[key] = value;
+        }
     }
 }

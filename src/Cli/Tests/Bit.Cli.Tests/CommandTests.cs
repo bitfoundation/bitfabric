@@ -51,6 +51,8 @@ public class CommandTests
 
         Assert.AreEqual(0, await host.RunAsync("telemetry", "off"));
         StringAssert.Contains(File.ReadAllText(Path.Combine(host.Home, ".bitplatform", "settings.json")), "\"telemetry\": \"off\"");
+        StringAssert.Contains(host.FlatOutput, "Telemetry is off, apart from error reports");
+        StringAssert.Contains(host.FlatOutput, "a random id for this computer and the project's id");
     }
 
     [TestMethod]

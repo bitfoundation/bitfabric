@@ -161,7 +161,7 @@ public static class CliApp
         // The pages bit serves to its VS Code extension aren't a run anyone reads: their notice would be marked seen unseen.
         if (isMeta is false && commandName is not "telemetry" && topCommandName is not ExtensionCommand.Name && TelemetryNotice.ShouldShow(decision, services.Settings))
         {
-            TelemetryNotice.Show(commandName is "decode" ? console.Error : console.Out, services.Settings);
+            TelemetryNotice.Show(console.Error, services.Settings);
         }
 
         services.Telemetry = isMeta && isHook is false

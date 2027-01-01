@@ -709,7 +709,7 @@ BIT_CLI_VERSION=11.3.0 bit run
 
 ## Telemetry
 
-bit sends the bit platform team what it needs to fix failed runs and see how bit is used: whether each step worked and how long it took, error codes like `NU1301`, which check refused a command, like `folder-not-empty` or `name-missing`, the type and stack trace of a crash, the OS, .NET and bit versions, the bit version a run was handed over from, whether it runs in CI, through `dnx` or for a coding agent, which hardware warnings it showed, and the template options, platforms, tools and IDE you pick, and translation volumes. A random ID, made on the first run, ties one machine's runs together, and a run in a project carries the `projectId` of its `bit.json`, the id its license names, so the bit platform team can help the team that holds it. Turning it off, with `bit telemetry off` or `bit telemetry errors`, the same, leaves out everything but a failed run's error report, which bit sends at every setting.
+bit sends the bit platform team what it needs to fix failed runs and see how bit is used: whether each step worked and how long it took, error codes like `NU1301`, which check refused a command, like `folder-not-empty` or `name-missing`, the type and stack trace of a crash, the exit code, the OS, the processor's architecture, the .NET and bit versions, the bit version a run was handed over from, which terminal it runs in and whether somebody is at it, whether it runs in CI, through `dnx` or for a coding agent, the HTTP status an AI endpoint answered a translation with, which hardware warnings it showed, and the template options, platforms, tools and IDE you pick, and translation volumes. A random ID, made on the first run, ties one machine's runs together, another one the steps of one run, and a run in a project carries the `projectId` of its `bit.json`, the id its license names, so the bit platform team can help the team that holds it. Turning it off, with `bit telemetry off` or `bit telemetry errors`, the same, leaves out everything but a failed run's error report, which bit sends at every setting.
 
 It never sends project names, paths, user or machine names, file contents, `.resx` text, prompts, API keys, environment variable values, feed URLs, git remotes, exception messages or the output of the tools it runs.
 
@@ -731,7 +731,7 @@ Every run that fails, or has a step fail, is sent whole, at every setting. While
 | change it for one project only | `bit telemetry off --project` in the project, or `--project <folder>` |
 | follow VS Code | VS Code's own telemetry setting below `all` turns bit's off on that computer, in a terminal too, once bit's VS Code extension has seen it, and back on when it returns to `all` |
 | drop a setting and follow the one above it | `bit telemetry default`, or `bit telemetry default --project` |
-| turn it off in CI or a container | `BIT_CLI_TELEMETRY=off`, or `DO_NOT_TRACK=1` |
+| turn it off in CI or a container | `BIT_CLI_TELEMETRY=off`, or `DO_NOT_TRACK=1`; a word bit doesn't know turns it off too |
 | see exactly what is sent | `BIT_CLI_TELEMETRY=log` prints every item to stderr as it sends it, every run included |
 | cap it for a tool that runs bit for you | `BIT_CLI_TELEMETRY_MAX=errors` or `all`: bit's VS Code extension sets it from VS Code's own telemetry setting |
 

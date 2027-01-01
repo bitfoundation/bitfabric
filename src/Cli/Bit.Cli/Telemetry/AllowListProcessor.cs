@@ -4,7 +4,7 @@ namespace Bit.Cli.Telemetry;
 
 /// <summary>
 /// Takes off a span every field that isn't on <see cref="TelemetryFields"/>' list, and the usage fields below
-/// <see cref="TelemetryLevel.All"/>, so nothing else leaves the machine whatever the code set on it.
+/// <see cref="TelemetryLevel.All"/>, so no other one leaves the machine whatever the code set on it. An event, such as an exception, goes as the code wrote it.
 /// </summary>
 public sealed class AllowListProcessor(TelemetryLevel level) : IBelemetryProcessor
 {

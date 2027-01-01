@@ -58,13 +58,17 @@ public sealed record TelemetryDecision(TelemetryLevel Level, bool Logs, string R
         var decision = Decide(environment, settings, canSend, folder);
 
         // A tool that runs bit on the user's behalf, such as bit's VS Code extension with VS Code's own telemetry setting, caps what bit sends.
-        return ParseLevel(environment.GetVariable(MaxVariable)) is { } max && max < decision.Level
+        return LevelIn(environment, MaxVariable) is { } max && max < decision.Level
             ? decision with { Level = max, Reason = MaxVariable }
             : decision;
     }
 
     /// <summary>The most a run may send, whatever else decides: errors (or off, the same) or all.</summary>
     public const string MaxVariable = "BIT_CLI_TELEMETRY_MAX";
+
+    /// <summary>Whoever sets one of these to a word bit doesn't know, such as <c>disabled</c>, wants less, not the default.</summary>
+    private static TelemetryLevel? LevelIn(CliEnvironment environment, string variable) =>
+        environment.GetVariable(variable) is { } value && string.IsNullOrWhiteSpace(value) is false ? ParseLevel(value) ?? TelemetryLevel.Errors : null;
 
     private static TelemetryDecision Decide(CliEnvironment environment, CliSettings settings, bool canSend, string? folder)
     {
@@ -76,7 +80,7 @@ public sealed record TelemetryDecision(TelemetryLevel Level, bool Logs, string R
             if (variable.Trim().Equals("log", StringComparison.OrdinalIgnoreCase))
                 return new(TelemetryLevel.All, true, "BIT_CLI_TELEMETRY=log", canSend);
 
-            if (ParseLevel(variable) is { } fromVariable)
+            if (LevelIn(environment, "BIT_CLI_TELEMETRY") is { } fromVariable)
                 return new(fromVariable, false, "BIT_CLI_TELEMETRY", canSend);
         }
 

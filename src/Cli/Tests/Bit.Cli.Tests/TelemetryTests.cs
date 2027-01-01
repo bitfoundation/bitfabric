@@ -29,6 +29,8 @@ public class TelemetryTests
     [DataRow("BIT_CLI_TELEMETRY", "off", TelemetryLevel.Errors)]
     [DataRow("BIT_CLI_TELEMETRY", "all", TelemetryLevel.All)]
     [DataRow("BIT_CLI_TELEMETRY", "errors", TelemetryLevel.Errors)]
+    [DataRow("BIT_CLI_TELEMETRY", "disabled", TelemetryLevel.Errors)]
+    [DataRow("BIT_CLI_TELEMETRY_MAX", "disabled", TelemetryLevel.Errors)]
     public void Variables_Should_SetTheLevel(string name, string value, TelemetryLevel expected)
     {
         using var host = new TestHost(variables: new Dictionary<string, string> { [name] = value });
@@ -575,6 +577,31 @@ public class TelemetryTests
         CollectionAssert.DoesNotContain(tags, "file.path");
         CollectionAssert.DoesNotContain(tags, TelemetryFields.Platforms);
         CollectionAssert.DoesNotContain(tags, TelemetryFields.TemplatePrefix + "database");
+    }
+
+    [TestMethod]
+    [DataRow("1.6.2", "1.6.2")]
+    [DataRow("canary", null)]
+    public async Task TheBitARunCameFrom_Should_LeaveTheMachineOnlyAsAVersion(string variable, string? sent)
+    {
+        using var host = new TestHost(variables: new Dictionary<string, string> { [SelfUpdate.HandedOffVariable] = variable });
+        using var trace = Trace(sampled: true);
+        var (exported, telemetry) = Start(host, TelemetryLevel.All);
+
+        await telemetry.CompleteAsync(0);
+
+        Assert.AreEqual(sent, RootOf(exported, trace).Attributes.GetString(TelemetryFields.UpdatedFrom));
+    }
+
+    [TestMethod]
+    public void TheNotice_Should_NameTheIds()
+    {
+        using var host = new TestHost();
+
+        TelemetryNotice.Show(host.Error, host.Services.Settings);
+
+        StringAssert.Contains(host.FlatOutput, "a random id for this computer and your project's id");
+        StringAssert.Contains(host.FlatOutput, "bit telemetry off");
     }
 
     [TestMethod]
