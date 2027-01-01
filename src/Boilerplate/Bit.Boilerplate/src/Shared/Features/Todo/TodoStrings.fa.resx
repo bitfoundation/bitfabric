@@ -201,4 +201,7 @@
     <value>{0} به‌عنوان عکس باز نمی‌شود.</value>
   </data>
   <!--#endif-->
+    <data name="ActiveTodos" xml:space="preserve">
+        <value>در جریان</value>
+    </data>
 </root>

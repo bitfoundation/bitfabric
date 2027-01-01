@@ -634,4 +634,19 @@
   <data name="ChartSeriesPositionFormat" xml:space="preserve">
     <value>السلسلة {0} من {1}</value>
   </data>
+    <data name="TextFieldRevealPasswordAriaLabel" xml:space="preserve">
+        <value>إظهار كلمة المرور</value>
+    </data>
+    <data name="PhoneInputDropdownAriaLabel" xml:space="preserve">
+        <value>الدولة</value>
+    </data>
+    <data name="PhoneInputNoResultsText" xml:space="preserve">
+        <value>لا توجد نتائج</value>
+    </data>
+    <data name="NumberFieldIncrementAriaLabel" xml:space="preserve">
+        <value>زيادة</value>
+    </data>
+    <data name="NumberFieldDecrementAriaLabel" xml:space="preserve">
+        <value>إنقاص</value>
+    </data>
 </root>

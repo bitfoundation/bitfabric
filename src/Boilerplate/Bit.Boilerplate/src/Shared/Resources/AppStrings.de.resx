@@ -688,10 +688,10 @@
     <value>Zeitzone auswählen</value>
   </data>
     <data name="FindTimeZone" xml:space="preserve">
-    <value>Zeitzone suchen</value>
+    <value>Stadt auf Englisch oder +3:30</value>
   </data>
     <data name="NoTimeZoneMatchesSearchMessage" xml:space="preserve">
-    <value>Keine Zeitzone entspricht Ihrer Suche.</value>
+    <value>Keine Zeitzone passt. Geben Sie eine große Stadt auf Englisch ein, etwa Vienna, oder einen Abstand wie +3:30.</value>
   </data>
   <!--#if (notification == true) -->
     <data name="PushNotificationsBlockedMessage" xml:space="preserve">

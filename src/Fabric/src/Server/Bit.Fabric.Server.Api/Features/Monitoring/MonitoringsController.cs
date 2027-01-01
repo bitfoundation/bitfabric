@@ -341,7 +341,10 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
                 CreatedOn = now,
                 Health = ProjectHealth.NoData,
                 // An SLA month follows the zone of whoever added the project until someone changes it in Settings.
-                TimeZoneId = request.TimeZoneId is { } zone && TimeZoneInfo.TryFindSystemTimeZoneById(zone, out _) ? zone : "UTC",
+                // Its IANA name: the Windows app sends Windows' own.
+                TimeZoneId = request.TimeZoneId is { } zone && TimeZoneInfo.TryFindSystemTimeZoneById(zone, out _)
+                    ? TimeZoneInfo.TryConvertWindowsIdToIanaId(zone, out var iana) ? iana : zone
+                    : "UTC",
                 // Besides Germany, which reads the report; a reconnect keeps the locations the customer picked.
                 Locations = [.. NetworkLocations.Defaults]
             };

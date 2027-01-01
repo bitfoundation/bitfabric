@@ -1028,9 +1028,6 @@
   <data name="OAuthErrorAccountChanged" xml:space="preserve">
     <value>यह अनुरोध दिखाए जाने के बाद आपने खाता बदल दिया। इसे अधिकृत करने से पहले इसे फिर से देखें।</value>
   </data>
-  <data name="OAuthConsentWorkspace" xml:space="preserve">
-    <value>कार्यक्षेत्र</value>
-  </data>
   <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
     <value>यह एप्लिकेशन जिस कार्यक्षेत्र की माँग कर रहा है, आप उसके सदस्य नहीं हैं।</value>
   </data>

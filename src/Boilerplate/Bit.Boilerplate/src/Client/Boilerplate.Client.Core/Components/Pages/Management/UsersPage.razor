@@ -192,7 +192,7 @@
                             </div>
                             <div class="fact">
                                 <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.BirthDate)]</BitText>
-                                <BitText>@(selectedUser.BirthDate is { } birthDate ? birthDate.ToString("d") : "—")</BitText>
+                                <BitText>@(selectedUser.BirthDate is { } birthDate ? birthDate.UtcDateTime.ToString("d") : "—")</BitText>
                             </div>
                             <div class="fact wide">
                                 <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.Id)]</BitText>
@@ -261,7 +261,7 @@
                                                             Presence="@session.GetPresence(TimeProvider.GetUtcNow())"
                                                             CoinVariant="@(session.Privileged ? BitVariant.Fill : BitVariant.Outline)">
                                                     <PrimaryTextTemplate>
-                                                        <div class="session-address app-latin-digits">@session.DisplayAddress</div>
+                                                        <div class="session-address app-latin-digits"><bdi>@session.DisplayAddress</bdi></div>
                                                         @if (session.DisplayIP is not null)
                                                         {
                                                             <div class="session-ip"><BreakableAddress Value="@session.DisplayIP" /></div>

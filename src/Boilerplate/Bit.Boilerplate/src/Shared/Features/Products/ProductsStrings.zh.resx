@@ -505,4 +505,7 @@
   <data name="ProductSpecificationValuePlaceholder" xml:space="preserve">
     <value>炻瓷</value>
   </data>
+    <data name="BreadcrumbAriaLabel" xml:space="preserve">
+        <value>页面路径</value>
+    </data>
 </root>

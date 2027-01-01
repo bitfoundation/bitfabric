@@ -13,10 +13,7 @@ public static class TimeProviderExtensions
 
     extension(TimeProvider timeProvider)
     {
-        /// <summary>
-        /// <inheritdoc cref="TimeProvider.GetUtcNow"/>
-        /// </summary>
-        /// <returns></returns>
+        /// <summary>This device's clock corrected to the server's, unlike <c>GetUtcNow()</c> on an injected <see cref="TimeProvider"/>.</summary>
         public static DateTimeOffset GetUtcNow() => Instance.GetUtcNow() + ServerTimeDifference;
     }
 }

@@ -634,4 +634,19 @@
   <data name="ChartSeriesPositionFormat" xml:space="preserve">
     <value>série {0} sur {1}</value>
   </data>
+    <data name="TextFieldRevealPasswordAriaLabel" xml:space="preserve">
+        <value>Afficher le mot de passe</value>
+    </data>
+    <data name="PhoneInputDropdownAriaLabel" xml:space="preserve">
+        <value>Pays</value>
+    </data>
+    <data name="PhoneInputNoResultsText" xml:space="preserve">
+        <value>Aucun résultat trouvé</value>
+    </data>
+    <data name="NumberFieldIncrementAriaLabel" xml:space="preserve">
+        <value>Augmenter</value>
+    </data>
+    <data name="NumberFieldDecrementAriaLabel" xml:space="preserve">
+        <value>Diminuer</value>
+    </data>
 </root>

@@ -688,10 +688,10 @@
     <value>समय क्षेत्र चुनें</value>
   </data>
     <data name="FindTimeZone" xml:space="preserve">
-    <value>समय क्षेत्र खोजें</value>
+    <value>अंग्रेज़ी में शहर, या +3:30</value>
   </data>
     <data name="NoTimeZoneMatchesSearchMessage" xml:space="preserve">
-    <value>आपकी खोज से मेल खाने वाला कोई समय क्षेत्र नहीं है।</value>
+    <value>कोई समय क्षेत्र नहीं मिला। किसी बड़े शहर का नाम अंग्रेज़ी अक्षरों में लिखें, जैसे Kolkata, या +3:30 जैसा अंतर।</value>
   </data>
   <!--#if (notification == true) -->
     <data name="PushNotificationsBlockedMessage" xml:space="preserve">

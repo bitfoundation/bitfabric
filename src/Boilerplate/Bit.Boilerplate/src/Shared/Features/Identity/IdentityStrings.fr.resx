@@ -1091,9 +1091,6 @@ Tout appareil supplémentaire se connecte avec moins de fonctionnalités.</value
   <data name="OAuthErrorAccountChanged" xml:space="preserve">
     <value>Vous avez changé de compte après l'affichage de cette demande. Vérifiez-la de nouveau avant de l'autoriser.</value>
   </data>
-  <data name="OAuthConsentWorkspace" xml:space="preserve">
-    <value>Espace de travail</value>
-  </data>
   <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
     <value>Vous n'êtes pas membre de l'espace de travail demandé par cette application.</value>
   </data>

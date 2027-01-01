@@ -14,7 +14,7 @@ public static class SettingsExports
 {
     private static readonly JsonSerializerOptions jsonOptions = new(JsonSerializerDefaults.Web) { WriteIndented = true };
 
-    public static string FileNameOf(Guid userId, DateTimeOffset exportedOn) => $"personal-data-{userId}-{exportedOn:yyyy-MM-dd}.zip";
+    public static string FileNameOf(Guid userId, DateTimeOffset exportedOn) => $"personal-data-{userId}-{exportedOn.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}.zip";
 
     public static byte[] PersonalData(UserDto user, IEnumerable<UserSessionDto> sessions, DateTimeOffset exportedOn, string? photoPath)
     {

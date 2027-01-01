@@ -167,7 +167,7 @@ public partial class OfflineTodoList
     {
         var condition1 = string.IsNullOrWhiteSpace(searchText) || todoItem.Title!.Contains(searchText!, StringComparison.OrdinalIgnoreCase);
 
-        var condition2 = selectedFilter == nameof(AppStrings.Active) ? todoItem.IsDone is false
+        var condition2 = selectedFilter == nameof(AppStrings.ActiveTodos) ? todoItem.IsDone is false
             : selectedFilter == nameof(AppStrings.Completed) ? todoItem.IsDone
             : true;
 

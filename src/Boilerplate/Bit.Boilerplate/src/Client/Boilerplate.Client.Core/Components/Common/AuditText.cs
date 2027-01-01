@@ -429,14 +429,17 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         if (day == today.AddDays(-1))
             return localizer[nameof(AppStrings.AuditYesterday)];
 
-        return Local(at).ToString(brief ? "ddd d MMM" : "dddd d MMMM", CultureInfo.CurrentCulture);
+        // The day and the month in the language's own order
+        var dayOfMonth = CultureInfo.CurrentCulture.DateTimeFormat.MonthDayPattern;
+
+        return Local(at).ToString(brief ? $"ddd {dayOfMonth.Replace("MMMM", "MMM")}" : $"dddd {dayOfMonth}", CultureInfo.CurrentCulture);
     }
 
     public string Time(DateTimeOffset at) => Local(at).ToString("HH:mm", CultureInfo.CurrentCulture);
 
     public string Exact(DateTimeOffset at) => $"{Local(at):D} {Time(at)}";
 
-    public string ShortDate(DateTimeOffset at) => Local(at).ToString("d MMMM", CultureInfo.CurrentCulture);
+    public string ShortDate(DateTimeOffset at) => Local(at).ToString("M", CultureInfo.CurrentCulture);
 
     /// <summary>The start of the day <paramref name="daysAgo"/> days before today in the user's time zone, for the period filters.</summary>
     public DateTimeOffset StartOfDay(int daysAgo)

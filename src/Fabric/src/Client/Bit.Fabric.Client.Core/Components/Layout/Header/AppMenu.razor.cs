@@ -45,10 +45,7 @@ public partial class AppMenu
     private BitChoiceGroupItem<string>[] tenants = [];
     private HashSet<string> pendingInvitationTenantIds = [];
 
-    private bool ShowMainMenu =>
-        showCultures is false
-        && showTenants is false
-        ;
+    private bool ShowMainMenu => showCultures is false && showTenants is false;
 
 
     private string? ProfileImageUrl => CurrentUser?.GetProfileImageUrl(AbsoluteServerAddress);
@@ -97,16 +94,6 @@ public partial class AppMenu
     private async Task OnCultureChanged(string? cultureName)
     {
         await cultureService.ChangeCulture(cultureName);
-    }
-
-    private bool ShowNotificationsToggle
-    {
-        get
-        {
-            var show = AppPlatform.IsWindows is false; // Push is not implemented on Windows.
-            show = true; // In-app messages reach every platform, and a signed out choice applies at the next sign-in.
-            return show;
-        }
     }
 
     private string NotificationsToggleLabel => notificationsEnabled

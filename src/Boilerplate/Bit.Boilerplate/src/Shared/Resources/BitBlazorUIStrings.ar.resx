@@ -702,4 +702,10 @@
   <data name="AccentColorRose" xml:space="preserve">
     <value>الوردي</value>
   </data>
+    <data name="TextFieldRevealPasswordAriaLabel" xml:space="preserve">
+        <value>إظهار كلمة المرور</value>
+    </data>
+    <data name="PhoneInputDropdownAriaLabel" xml:space="preserve">
+        <value>الدولة</value>
+    </data>
 </root>

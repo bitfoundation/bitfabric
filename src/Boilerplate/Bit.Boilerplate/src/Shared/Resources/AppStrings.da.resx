@@ -688,10 +688,10 @@
     <value>Vælg tidszone</value>
   </data>
     <data name="FindTimeZone" xml:space="preserve">
-    <value>Find en tidszone</value>
+    <value>By på engelsk eller +3:30</value>
   </data>
     <data name="NoTimeZoneMatchesSearchMessage" xml:space="preserve">
-    <value>Ingen tidszone matcher din søgning.</value>
+    <value>Ingen tidszone matcher. Skriv en stor by på engelsk, f.eks. Copenhagen, eller en forskel som +3:30.</value>
   </data>
   <!--#if (notification == true) -->
     <data name="PushNotificationsBlockedMessage" xml:space="preserve">

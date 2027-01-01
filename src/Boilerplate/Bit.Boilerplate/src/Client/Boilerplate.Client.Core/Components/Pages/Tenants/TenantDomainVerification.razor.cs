@@ -18,7 +18,7 @@ public partial class TenantDomainVerification
     private string? copied;
 
     private string Message => Tenant.DomainRecordMissingSince is { } missingSince
-        ? Localizer[nameof(AppStrings.TenantDomainRecordMissing), Tenant.Domain!, (missingSince + TenantDto.DomainRecordGracePeriod).ToLocalTime().ToString("D")]
+        ? Localizer[nameof(AppStrings.TenantDomainRecordMissing), Tenant.Domain!, TimeZoneService.ToLocalTime(missingSince + TenantDto.DomainRecordGracePeriod).ToString("D")]
         : Localizer[nameof(AppStrings.TenantDomainAddTxtRecord), Tenant.Domain!];
 
     private (string Label, string Value)[] Record =>

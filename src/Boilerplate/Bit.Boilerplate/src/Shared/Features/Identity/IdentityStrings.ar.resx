@@ -1091,9 +1091,6 @@
   <data name="OAuthErrorAccountChanged" xml:space="preserve">
     <value>لقد بدّلت الحساب بعد عرض هذا الطلب. راجعه مرة أخرى قبل تفويضه.</value>
   </data>
-  <data name="OAuthConsentWorkspace" xml:space="preserve">
-    <value>مساحة العمل</value>
-  </data>
   <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
     <value>أنت لست عضوًا في مساحة العمل التي يطلبها هذا التطبيق.</value>
   </data>

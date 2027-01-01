@@ -1028,9 +1028,6 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
   <data name="OAuthErrorAccountChanged" xml:space="preserve">
     <value>U bent van account gewisseld nadat dit verzoek werd getoond. Bekijk het opnieuw voordat u het autoriseert.</value>
   </data>
-  <data name="OAuthConsentWorkspace" xml:space="preserve">
-    <value>Werkruimte</value>
-  </data>
   <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
     <value>U bent geen lid van de werkruimte waar deze applicatie om vraagt.</value>
   </data>

@@ -505,4 +505,7 @@
   <data name="ProductSpecificationValuePlaceholder" xml:space="preserve">
     <value>Gres</value>
   </data>
+    <data name="BreadcrumbAriaLabel" xml:space="preserve">
+        <value>Ruta de navegación</value>
+    </data>
 </root>

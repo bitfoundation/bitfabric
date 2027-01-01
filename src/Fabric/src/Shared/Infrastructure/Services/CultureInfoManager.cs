@@ -43,6 +43,10 @@ public partial class CultureInfoManager
         {
             CustomizeCultureInfoForFaCulture(cultureInfo);
         }
+        else if (name == "ar-SA")
+        {
+            CustomizeCultureInfoForArCulture(cultureInfo);
+        }
 
         return cultureInfo;
     }
@@ -111,10 +115,8 @@ public partial class CultureInfoManager
         return new RegionInfo(cultureInfo.LCID).TwoLetterISORegionName;
     }
 
-    /// <summary>
-    /// This is an example to demonstrate the way you can customize application culture
-    /// </summary>
-    private static CultureInfo CustomizeCultureInfoForFaCulture(CultureInfo cultureInfo)
+    /// <summary>The Persian calendar, with its month and day names.</summary>
+    private static void CustomizeCultureInfoForFaCulture(CultureInfo cultureInfo)
     {
         Get_CalendarField(cultureInfo) = new PersianCalendar();
 
@@ -122,6 +124,7 @@ public partial class CultureInfoManager
         cultureInfo.DateTimeFormat.PMDesignator = "ب.ظ";
         cultureInfo.DateTimeFormat.ShortDatePattern = "yyyy/MM/dd";
         cultureInfo.DateTimeFormat.LongDatePattern = "dddd d MMMM yyyy";
+        cultureInfo.DateTimeFormat.YearMonthPattern = "MMMM yyyy";
         cultureInfo.DateTimeFormat.ShortestDayNames =
         [
             "ی", "د", "س", "چ", "پ", "ج", "ش"
@@ -142,8 +145,14 @@ public partial class CultureInfoManager
         ];
         cultureInfo.DateTimeFormat.DayNames = dayNames;
         cultureInfo.DateTimeFormat.AbbreviatedDayNames = dayNames;
+    }
 
-        return cultureInfo;
+    /// <summary>Latin separators between the Latin digits .NET writes in Arabic.</summary>
+    private static void CustomizeCultureInfoForArCulture(CultureInfo cultureInfo)
+    {
+        var numbers = cultureInfo.NumberFormat;
+        numbers.NumberDecimalSeparator = numbers.CurrencyDecimalSeparator = numbers.PercentDecimalSeparator = ".";
+        numbers.NumberGroupSeparator = numbers.CurrencyGroupSeparator = numbers.PercentGroupSeparator = ",";
     }
 
     [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_calendar")]

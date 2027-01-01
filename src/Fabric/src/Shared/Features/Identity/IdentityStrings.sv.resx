@@ -1028,9 +1028,6 @@ Enheter utöver det loggar in med färre funktioner.</value>
   <data name="OAuthErrorAccountChanged" xml:space="preserve">
     <value>Du bytte konto efter att den här begäran visades. Granska den igen innan du auktoriserar den.</value>
   </data>
-  <data name="OAuthConsentWorkspace" xml:space="preserve">
-    <value>Arbetsyta</value>
-  </data>
   <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
     <value>Du är inte medlem i arbetsytan som den här applikationen frågar efter.</value>
   </data>

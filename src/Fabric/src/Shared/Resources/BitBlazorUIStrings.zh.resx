@@ -634,4 +634,19 @@
   <data name="ChartSeriesPositionFormat" xml:space="preserve">
     <value>第 {0} 个系列，共 {1} 个</value>
   </data>
+    <data name="TextFieldRevealPasswordAriaLabel" xml:space="preserve">
+        <value>显示密码</value>
+    </data>
+    <data name="PhoneInputDropdownAriaLabel" xml:space="preserve">
+        <value>国家/地区</value>
+    </data>
+    <data name="PhoneInputNoResultsText" xml:space="preserve">
+        <value>未找到结果</value>
+    </data>
+    <data name="NumberFieldIncrementAriaLabel" xml:space="preserve">
+        <value>增加</value>
+    </data>
+    <data name="NumberFieldDecrementAriaLabel" xml:space="preserve">
+        <value>减少</value>
+    </data>
 </root>

@@ -105,6 +105,7 @@ public static class LandingCultures
         culture.DateTimeFormat.PMDesignator = "ب.ظ";
         culture.DateTimeFormat.ShortDatePattern = "yyyy/MM/dd";
         culture.DateTimeFormat.LongDatePattern = "dddd d MMMM yyyy";
+        culture.DateTimeFormat.YearMonthPattern = "MMMM yyyy";
         culture.DateTimeFormat.MonthNames = monthNames;
         culture.DateTimeFormat.MonthGenitiveNames = monthNames;
         culture.DateTimeFormat.AbbreviatedMonthNames = monthNames;

@@ -7,9 +7,12 @@ The app speaks to each user in their own language, in its direction, with dates 
 ## Requirements
 
 - **The languages**, in `CultureInfoManager.SupportedCultures`: English (US, the default, and UK), Dutch, Persian, Swedish, Hindi, Chinese, Spanish, French, Arabic, German and Danish. Each text file ships English and the ten translations (`ar`, `da`, `de`, `es`, `fa`, `fr`, `hi`, `nl`, `sv`, `zh`): the `AppStrings` files in `src/Shared` (the shared texts in `Resources/AppStrings`, .NET's own, such as the validation messages, in `Resources/DotNetStrings`, bit BlazorUI's in `Resources/BitBlazorUIStrings`, each feature's own in `Features/<Feature>/<Feature>Strings`), and the `ApiStrings` files in `src/Server/Boilerplate.Server.Api` (the emails' in `Features/Identity/Resources/EmailStrings`). A text missing from a language shows its English.
-  - Acceptance: every language file has every key of its English file, with the same placeholders, and none blank.
+  - Acceptance: every language file has every key of its English file, with the same placeholders, and none blank, and no text in the code is without a key.
 - **Right to left.** Arabic and Persian lay the whole app out right to left: the page's `lang` and `dir`, the components and the arrows follow the language.
-- **Calendars and formats** follow the language. Persian shows dates in the Persian calendar with its own month and day names; `CultureInfoManager.CreateCultureInfo` is where a language's formats are adjusted.
+- **Calendars and formats** follow the language. Persian shows dates in the Persian calendar with its own month and day names; `CultureInfoManager.CreateCultureInfo` is where a language's formats are adjusted. Arabic writes Latin separators between its Latin digits, and a day with its month stands in the language's own order.
+  - What a machine reads, such as a file's name, has its dates in the Gregorian calendar in every language.
+  - A birth date is a day, not a moment: it is the same wherever it is read.
+  - In right-to-left text, an IP address, a device and a phone number keep their own direction.
 <!--#if (module == "Admin" || module == "Sales")-->
   - Acceptance: a price keeps its amount and currency in every language; the language formats only the number.
 <!--#endif-->
@@ -18,6 +21,7 @@ The app speaks to each user in their own language, in its direction, with dates 
   - Acceptance: a picked right-to-left language shows at once, with its `lang` and `dir`, survives a reload and outranks the browser's on an address that names none; the redirect is never cached; files, the app shell and api calls are never redirected.
   - Acceptance: a Blazor Server page keeps the language it was served in when it turns interactive.
 - **The time zone** is picked in the app menu, searchable, and kept on the device. Until one is picked, the device's zone is used. Every date and time on screen is shown in it through `TimeZoneService.ToLocalTime`, and picking another rebuilds the screen.
+  - The list finds a zone by a large city's English name or its offset, such as +3:30, and says so.
   - Acceptance: a first visit shows the browser's zone; a zone picked in the menu shows at once and is still picked after a reload.
 - **The server answers in the user's language.** The app sends its language with every call, and the server's messages, validation errors, sign-in errors and wait times ("try again in ...") come back translated.
 - **Emails** are written in the language of the request that sends them and declare their `lang` and `dir`; the links of the sign-in emails open the app in the same language.

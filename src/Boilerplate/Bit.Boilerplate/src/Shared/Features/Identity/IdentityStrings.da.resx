@@ -1091,9 +1091,6 @@ Enheder ud over det logger ind med færre funktioner.</value>
   <data name="OAuthErrorAccountChanged" xml:space="preserve">
     <value>Du skiftede konto, efter at denne anmodning blev vist. Gennemgå den igen, før du godkender den.</value>
   </data>
-  <data name="OAuthConsentWorkspace" xml:space="preserve">
-    <value>Arbejdsområde</value>
-  </data>
   <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
     <value>Du er ikke medlem af det arbejdsområde, som denne applikation beder om.</value>
   </data>

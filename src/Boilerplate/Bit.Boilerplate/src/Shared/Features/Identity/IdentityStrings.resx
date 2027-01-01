@@ -1091,9 +1091,6 @@ Any device past {0} signs in with fewer features.</value>
   <data name="OAuthErrorAccountChanged" xml:space="preserve">
     <value>You switched accounts after this request was shown. Review it again before authorizing it.</value>
   </data>
-  <data name="OAuthConsentWorkspace" xml:space="preserve">
-    <value>Workspace</value>
-  </data>
   <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
     <value>You are not a member of the workspace this application is asking for.</value>
   </data>

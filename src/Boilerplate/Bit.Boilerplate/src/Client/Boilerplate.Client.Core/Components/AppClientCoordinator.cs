@@ -93,6 +93,11 @@ public partial class AppClientCoordinator : AppComponentBase
             }));
             //#endif
 
+            if (AppPlatform.IsBlazorHybridOrBrowser)
+            {
+                await TimeZoneService.ApplyPreferredTimeZone(); // Before the first paint, which shows times. A circuit starts in it (See blazorStart.ts).
+            }
+
             // The rest waits for the page's first paint: these JavaScript calls resolve at once, so awaited here they'd run in the first render's browser task.
             await Task.Delay(1);
 
@@ -114,7 +119,6 @@ public partial class AppClientCoordinator : AppComponentBase
                 // PropagateAuthState below cancels the component's own token.
                 _ = savedAppSettingsService.Refresh(CancellationToken.None);
             }
-            await TimeZoneService.ApplyPreferredTimeZone();
             TelemetryContext.PageUrl = new Uri(NavigationManager.Uri).GetUrlWithMaskedQueryValues();
 
             await ApplyTelemetryConsent();

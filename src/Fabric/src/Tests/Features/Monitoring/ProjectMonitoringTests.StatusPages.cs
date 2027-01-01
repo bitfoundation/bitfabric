@@ -311,6 +311,14 @@ public partial class ProjectMonitoringTests
 
         var now = DateTimeOffset.UtcNow;
         var window = await Purged("A maintenance scheduled", () => incidents.AddMaintenanceWindow(new() { MonitoringId = project.Id, Title = "Moving the database", StartsAt = now.AddDays(1), EndsAt = now.AddDays(1).AddHours(1) }, TestContext.CancellationToken));
+
+        // A calendar app reads the dates, so they stay Gregorian whoever's language the file is asked in.
+        foreach (var culture in new[] { "fa-IR", "ar-SA" })
+        {
+            var calendar = await http.GetStringAsync($"api/v1/PublicStatus/Calendar/{page.Slug}?culture={culture}", TestContext.CancellationToken);
+            Assert.Contains($"DTSTART:{window.StartsAt.UtcDateTime.ToString("yyyyMMdd'T'HHmmss'Z'", CultureInfo.InvariantCulture)}", calendar, culture);
+        }
+
         await Purged("A maintenance cancelled", async () => { await incidents.DeleteMaintenanceWindow(window.Id, window.Version, TestContext.CancellationToken); return true; });
 
         // The team's color, which the app's layout reads from GetProfile and wears around the page.

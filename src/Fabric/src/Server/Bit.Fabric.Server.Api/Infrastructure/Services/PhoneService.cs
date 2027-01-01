@@ -27,6 +27,9 @@ public partial class PhoneService
         {
             var parsedPhoneNumber = phoneNumberUtil.Parse(phoneNumber, region);
 
+            if (phoneNumberUtil.IsPossibleNumber(parsedPhoneNumber) is false)
+                throw new NumberParseException(ErrorType.NOT_A_NUMBER, "No number of its country has this length.");
+
             return phoneNumberUtil.Format(parsedPhoneNumber, PhoneNumberFormat.E164);
         }
         catch (NumberParseException exp)

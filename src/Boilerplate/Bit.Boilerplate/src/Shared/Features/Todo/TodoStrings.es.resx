@@ -201,4 +201,7 @@
     <value>{0} no se puede abrir como foto.</value>
   </data>
   <!--#endif-->
+    <data name="ActiveTodos" xml:space="preserve">
+        <value>Activas</value>
+    </data>
 </root>

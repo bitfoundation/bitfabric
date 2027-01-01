@@ -33,6 +33,9 @@ public partial class AppBitParams
             new BitDeferredParams(BitNumberFieldParams.ParamName, () => new BitNumberFieldParams
             {
                 NormalizeDigits = true,
+                ClearButtonAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.Clear)],
+                IncrementAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.NumberFieldIncrementAriaLabel)],
+                DecrementAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.NumberFieldDecrementAriaLabel)],
                 ParsingErrorMessage = bitBlazorUILocalizer[nameof(AppStrings.NumberFieldParsingErrorMessage)]
             }),
             // What is searched for, such as an email or a user name, keeps the digits it was typed with in Persian too
@@ -49,9 +52,13 @@ public partial class AppBitParams
                 FullWidth = true,
                 Class = "app-latin-digits",
                 DefaultCountry = BitCountries.Current,
+                DropdownAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.PhoneInputDropdownAriaLabel)],
+                NoResultsText = bitBlazorUILocalizer[nameof(AppStrings.PhoneInputNoResultsText)],
                 SearchBoxPlaceholder = bitBlazorUILocalizer[nameof(AppStrings.SearchBoxSearchButtonAriaLabel)],
                 Styles = new() { SearchBox = pickerSearchBoxStyle, Item = PickerTextStyle, ItemName = PickerNameStyle }
             }),
+            new BitDeferredParams(BitTagParams.ParamName, () => new BitTagParams { DismissLabel = bitBlazorUILocalizer[nameof(AppStrings.Remove)] }),
+            new BitDeferredParams(BitTextFieldParams.ParamName, () => new BitTextFieldParams { RevealPasswordAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.TextFieldRevealPasswordAriaLabel)] }),
             new BitDeferredParams(BitTimeZonePickerParams.ParamName, () => new BitTimeZonePickerParams
             {
                 Styles = new() { Text = PickerTextStyle, SearchBox = pickerSearchBoxStyle, Item = PickerTextStyle, ItemName = "flex-shrink:0.01" }

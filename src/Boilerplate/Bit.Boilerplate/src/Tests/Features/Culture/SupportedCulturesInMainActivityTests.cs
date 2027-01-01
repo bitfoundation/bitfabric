@@ -112,7 +112,7 @@ public partial class SupportedCulturesInMainActivityTests
     /// Walks up from the test binaries to the directory holding <c>Bit.ResxTranslator.json</c> - the repository root
     /// of the template's own tree AND of every generated project, which is what lets this test run in both.
     /// </summary>
-    private static string FindRepositoryRoot()
+    internal static string FindRepositoryRoot()
     {
         for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
         {

@@ -67,7 +67,7 @@ public partial class ReleasesPage
 
     private static string UrlOf(ReleaseVersionDto version) => LandingCultures.GetCurrentCultureUrl(LandingRoutes.Release(version.Version));
 
-    private static string DayOf(ReleaseVersionDto version) => version.ReleasedOn.ToString("d MMMM yyyy", CultureInfo.CurrentUICulture);
+    private static string DayOf(ReleaseVersionDto version) => version.ReleasedOn.ToString("D", CultureInfo.CurrentUICulture);
 
     /// <summary>The page as JSON-LD: a WebPage about bit Fabric, dated for a version, and the way back to the home page.</summary>
     private string BuildJsonLd()
