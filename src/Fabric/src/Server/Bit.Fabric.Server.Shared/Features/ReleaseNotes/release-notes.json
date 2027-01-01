@@ -851,14 +851,6 @@
                 "title": { "en": "On bitfabric.co", "fa": "در bitfabric.co" },
                 "highlights": [
                     {
-                        "icon": "View",
-                        "title": { "en": "Look around before you sign up", "fa": "پیش از ثبت‌نام نگاهی بیندازید" },
-                        "text": {
-                            "en": "The projects page shows a sample project with every tab, a failing Test database included, so you see how an incident, its history and its status pages read for your app.",
-                            "fa": "صفحهٔ projects یک پروژهٔ نمونه را با همهٔ tabهایش نشان می‌دهد، با یک database از کار افتادهٔ Test، تا ببینید یک incident، تاریخچه‌اش و status pageهایش برای اپ شما چطور خوانده می‌شوند."
-                        }
-                    },
-                    {
                         "icon": "GlobalNavButton",
                         "title": { "en": "Easier to find your way, in your language", "fa": "پیدا کردن راه آسان‌تر، به زبان خودتان" },
                         "text": {

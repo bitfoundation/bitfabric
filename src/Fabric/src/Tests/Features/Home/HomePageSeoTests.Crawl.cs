@@ -115,14 +115,14 @@ public partial class HomePageSeoTests
         var fields = (await response.Content.ReadAsStringAsync(TestContext.CancellationToken)).Split('\n')
             .Where(line => line.Length > 0 && line.StartsWith('#') is false)
             .Select(line => line.Split(": ", 2))
-            .ToDictionary(field => field[0], field => field[1]);
+            .ToLookup(field => field[0], field => field[1]);
 
-        Assert.AreEqual($"mailto:{FabricSite.Email}", fields["Contact"]);
-        Assert.AreEqual("en, fa", fields["Preferred-Languages"]);
-        Assert.AreEqual(new Uri(server.Address, ".well-known/security.txt").ToString(), fields["Canonical"]);
+        Assert.AreSequenceEqual(new[] { "https://github.com/bitfoundation/bitfabric/security/advisories/new", $"mailto:{FabricSite.Email}" }, fields["Contact"].ToArray(), "GitHub's private report first, as SECURITY.md says.");
+        Assert.AreEqual("en, fa", fields["Preferred-Languages"].Single());
+        Assert.AreEqual(new Uri(server.Address, ".well-known/security.txt").ToString(), fields["Canonical"].Single());
 
         // RFC 9116 asks for less than a year ahead. When this fails, LandingPage.Server/Features/Seo/security.txt needs a new Expires.
-        var expires = DateTimeOffset.Parse(fields["Expires"], CultureInfo.InvariantCulture);
+        var expires = DateTimeOffset.Parse(fields["Expires"].Single(), CultureInfo.InvariantCulture);
         Assert.IsGreaterThan(DateTimeOffset.UtcNow, expires, "security.txt has expired: give LandingPage.Server/Features/Seo/security.txt a new Expires, less than a year ahead.");
         Assert.IsLessThanOrEqualTo(DateTimeOffset.UtcNow.AddYears(1), expires, "Expires is less than a year ahead.");
     }

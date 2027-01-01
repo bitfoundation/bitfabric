@@ -415,7 +415,7 @@ public partial class DocsMcpTests
 
     /// <summary>
     /// The command line installs itself from codebase-memory's GitHub release, the archive for this machine checked against
-    /// the checksums published with it. One that doesn't match leaves nothing behind to run.
+    /// the checksum the api's settings hold for it. One that doesn't match leaves nothing behind to run.
     /// </summary>
     [TestMethod, TestCategory("FastTest")]
     public async Task TheCommandLine_Should_BeInstalled_OnlyAsPublished()
@@ -425,7 +425,7 @@ public partial class DocsMcpTests
 
         try
         {
-            var settings = Microsoft.Extensions.Options.Options.Create(new Server.Api.ServerApiSettings { DocsMcp = new() { CodeIndex = new() { DataDirectoryPath = directory.FullName } } });
+            var settings = Microsoft.Extensions.Options.Options.Create(new Server.Api.ServerApiSettings { DocsMcp = new() { CodeIndex = new() { DataDirectoryPath = directory.FullName, CliChecksums = FakeBitPlatform.CliChecksums } } });
 
             var tampered = new CodebaseMemoryCli(HttpClientFactoryOf(platform), settings, NullLogger<CodebaseMemoryCli>.Instance);
             Assert.AreEqual("codebase-memory 0.13.0 could not be installed", await tampered.EnsureInstalled(TestContext.CancellationToken));
@@ -826,6 +826,12 @@ public partial class DocsMcpTests
         }, configureTestConfiguration: configuration =>
         {
             configuration["DocsMcp:FeedbackEmailAddress"] = TeamAddress;
+
+            foreach (var (archive, checksum) in FakeBitPlatform.CliChecksums)
+            {
+                configuration[$"DocsMcp:CodeIndex:CliChecksums:{archive}"] = checksum;
+            }
+
             configure?.Invoke(configuration);
         }).Start(TestContext.CancellationToken);
 

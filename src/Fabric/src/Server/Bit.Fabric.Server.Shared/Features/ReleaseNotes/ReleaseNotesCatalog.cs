@@ -107,7 +107,7 @@ public static partial class ReleaseNotesCatalog
     {
         public static VersionComparer Instance { get; } = new();
 
-        [GeneratedRegex(@"^v?-?(?<number>\d+\.\d+\.\d+)(-pre-(?<prerelease>\d+))?$", RegexOptions.IgnoreCase)]
+        [GeneratedRegex(@"^v?-?(?<number>[0-9]{1,9}\.[0-9]{1,9}\.[0-9]{1,9})(-pre-(?<prerelease>[0-9]{1,9}))?$", RegexOptions.IgnoreCase)]
         private static partial Regex VersionRegex();
 
         /// <summary>A version as bit.json records it, from one an agent may pass otherwise, such as v-11.0.0 or 11.0.0-PRE-26; null for none.</summary>

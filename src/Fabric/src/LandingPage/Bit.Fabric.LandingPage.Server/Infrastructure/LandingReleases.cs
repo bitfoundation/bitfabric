@@ -37,7 +37,7 @@ public static partial class LandingReleases
     {
         public static VersionComparer Instance { get; } = new();
 
-        [GeneratedRegex(@"^v?-?(?<number>\d+\.\d+\.\d+)(-pre-(?<prerelease>\d+))?$", RegexOptions.IgnoreCase)]
+        [GeneratedRegex(@"^v?-?(?<number>[0-9]{1,9}\.[0-9]{1,9}\.[0-9]{1,9})(-pre-(?<prerelease>[0-9]{1,9}))?$", RegexOptions.IgnoreCase)]
         private static partial Regex VersionRegex();
 
         public int Compare(string? x, string? y)
