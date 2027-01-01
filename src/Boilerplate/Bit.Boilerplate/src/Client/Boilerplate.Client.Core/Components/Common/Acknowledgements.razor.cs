@@ -147,18 +147,14 @@ public partial class Acknowledgements
 
     /// <summary>
     /// SDKs, runtimes, and platform tooling used to build, containerize, and run the app
-    /// (from .devcontainer features, .vsconfig, global.json, and native Apple/Android build requirements).
+    /// (from .devcontainer's Docker feature, .vsconfig, global.json, and native Apple/Android build requirements).
     /// </summary>
     private static readonly Dependency[] Tooling =
     [
         new(".NET SDK", "https://dotnet.microsoft.com", "https://github.com/dotnet/sdk", "MIT"),
         new("Node.js", "https://nodejs.org", "https://github.com/nodejs/node", "MIT"),
         new("Docker", "https://www.docker.com", "https://github.com/moby/moby", "Apache-2.0"),
-        new("Kubernetes", "https://kubernetes.io", "https://github.com/kubernetes/kubernetes", "Apache-2.0"),
-        new("Python", "https://www.python.org", "https://github.com/python/cpython", "PSF-2.0"),
         new("PowerShell", "https://learn.microsoft.com/powershell", "https://github.com/PowerShell/PowerShell", "MIT"),
-        new("Helm", "https://helm.sh", "https://github.com/helm/helm", "Apache-2.0"),
-        new("Minikube", "https://minikube.sigs.k8s.io", "https://github.com/kubernetes/minikube", "Apache-2.0"),
         new("Apple Xcode", "https://developer.apple.com/xcode", null, "Proprietary"),
         new("Android SDK", "https://developer.android.com/studio", null, "Proprietary"),
     ];

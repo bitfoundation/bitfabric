@@ -13,6 +13,11 @@
     --bit-ToggleButton-checked-active-background: transparent;
 }
 
+// On the card it opens in, not on a box of its own
+::deep .ahh-open {
+    background: transparent;
+}
+
 ::deep .ahh-text {
     padding-top: .25rem;
     padding-inline-start: .5rem;

@@ -4,6 +4,7 @@
 @import '../../../Styles/abstracts/_bit-css-variables.scss';
 
 .ah-page {
+    overflow-wrap: break-word;
     display: flex;
     flex-direction: column;
     gap: 4rem;
@@ -93,7 +94,7 @@
 
 .ah-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
     gap: 1rem;
 }
 
@@ -106,6 +107,8 @@
 
 // The ways on from a band to the pages that say more, side by side, one under the other on a phone
 .ah-band-links {
+    // An email address in a button is longer than a phone's line with large letters
+    overflow-wrap: anywhere;
     display: flex;
     flex-wrap: wrap;
     gap: .75rem;

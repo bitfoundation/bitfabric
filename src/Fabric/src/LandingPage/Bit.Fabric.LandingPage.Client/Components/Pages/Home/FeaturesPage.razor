@@ -346,7 +346,7 @@ else
                         <div class="ah-customer">
                             <span class="ah-customer-name">@customer.Name</span>
                             <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@customer.Text</BitText>
-                            <BitLink Href="@customer.Url" Target="_blank">@Localizer[nameof(LandingStrings.AppHomeVisit)]</BitLink>
+                            <BitLink Href="@customer.Url" Target="_blank" AriaLabel="@($"{Localizer[nameof(LandingStrings.AppHomeVisit)]}: {customer.Name}")">@Localizer[nameof(LandingStrings.AppHomeVisit)]</BitLink>
                         </div>
                     </BitCarouselItem>
                 }

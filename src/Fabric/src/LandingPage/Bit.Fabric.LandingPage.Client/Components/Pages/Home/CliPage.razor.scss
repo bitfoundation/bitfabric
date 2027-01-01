@@ -347,8 +347,10 @@
 
 // A word of the line, kept whole, in the line's own font rather than the one the app gives a span
 .cli-word {
+    display: inline-block;
+    max-width: 100%;
     font-family: inherit;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
 }
 
 ::deep .cli-paste-copy {

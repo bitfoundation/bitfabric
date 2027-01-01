@@ -59,7 +59,8 @@
         }
     </text>;
 
-    RenderFragment<AgentPage> cardLink = target => @<BitLink Href="@UrlOf(target.Url)" Class="for-card-link">
+    RenderFragment<AgentPage> cardLink = target => @<BitLink Href="@UrlOf(target.Url)" Class="for-card-link"
+                                                        AriaLabel="@($"{Localizer[nameof(LandingStrings.ForSeePage)]}: {target.Name}")">
         @Localizer[nameof(LandingStrings.ForSeePage)]
         <BitIcon IconName="@BitIconName.Forward" FlipRtl Class="for-forward-icon" />
     </BitLink>;

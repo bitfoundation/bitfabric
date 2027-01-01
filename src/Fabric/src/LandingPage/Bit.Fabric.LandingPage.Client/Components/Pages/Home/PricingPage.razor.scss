@@ -10,12 +10,13 @@
     list-style: none;
 
     @include lt-md {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
 .pr-plan {
     position: relative;
+    overflow-wrap: anywhere;
     display: flex;
     flex-direction: column;
     gap: .5rem;
@@ -38,6 +39,7 @@
 
 .pr-price {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     gap: .375rem;
     margin-block-start: .5rem;
@@ -76,7 +78,7 @@
 
 .pr-why {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
     gap: .75rem 2rem;
 }
 

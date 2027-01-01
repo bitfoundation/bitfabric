@@ -47,9 +47,9 @@
             @foreach (var (founder, index) in FabricSite.CoFounders.Select((founder, index) => (founder, index + 1)))
             {
                 <li @key="founder.GitHub">
-                    <BitLink Href="@founder.GitHub" AriaLabel="@Localizer[nameof(LandingStrings.TrustCoFounderOn), index, "GitHub"]">GitHub</BitLink>
+                    <BitLink Href="@founder.GitHub" Target="_blank" AriaLabel="@Localizer[nameof(LandingStrings.TrustCoFounderOn), index, "GitHub"]">GitHub</BitLink>
                     <span aria-hidden="true">·</span>
-                    <BitLink Href="@founder.LinkedIn" AriaLabel="@Localizer[nameof(LandingStrings.TrustCoFounderOn), index, "LinkedIn"]">LinkedIn</BitLink>
+                    <BitLink Href="@founder.LinkedIn" Target="_blank" AriaLabel="@Localizer[nameof(LandingStrings.TrustCoFounderOn), index, "LinkedIn"]">LinkedIn</BitLink>
                 </li>
             }
         </ol>

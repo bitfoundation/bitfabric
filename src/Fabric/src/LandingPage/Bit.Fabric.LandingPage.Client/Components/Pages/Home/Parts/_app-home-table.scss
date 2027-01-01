@@ -49,6 +49,9 @@
     }
 
     @include lt-md {
+        // A long word with large letters
+        overflow-wrap: anywhere;
+
         thead {
             display: none;
         }

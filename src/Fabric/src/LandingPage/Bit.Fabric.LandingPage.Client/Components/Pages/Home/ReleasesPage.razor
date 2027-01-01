@@ -23,7 +23,7 @@
 <div class="ah-page rl">
     <section class="ah-hero">
         <span class="ah-eyebrow">@Localizer[nameof(LandingStrings.ReleasesEyebrow)]</span>
-        <BitText Typography="BitTypography.H2" Element="h1" Class="ah-hero-title">@Title</BitText>
+        <BitText Typography="BitTypography.H2" Element="h1" Class="ah-hero-title app-latin-digits">@Title</BitText>
         @if (Notes is null)
         {
             <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary" Class="ah-hero-lead">@Localizer[nameof(LandingStrings.ReleasesPageDescription)]</BitText>
@@ -51,7 +51,7 @@
                 <header class="ah-band-head">
                     <AppHomeBandTitle Anchor="@anchor" Element="@sectionHeading" Text="@group.Title" />
                 </header>
-                <AppHomeTiles Tiles="@TilesOf(group)" HeadingElement="@cardHeading" MinWidth="13rem" />
+                <AppHomeTiles Tiles="@TilesOf(group)" HeadingElement="@cardHeading" MinWidth="20rem" />
             </section>
         }
     }
@@ -76,7 +76,7 @@
 
                 <li @key="version.Version" class="rl-version">
                     <BitLink Href="@UrlOf(version)" aria-current="@(isThis ? "page" : null)" Class="rl-version-link">
-                        bit Fabric <bdi dir="ltr" class="app-latin-digits">@version.Version</bdi>
+                        <bdi dir="ltr" class="app-latin-digits">bit Fabric @version.Version</bdi>
                     </BitLink>
                     <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary" Element="span">@DayOf(version)</BitText>
                     @if (version.IsPrerelease)

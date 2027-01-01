@@ -225,6 +225,7 @@
 
 .fa-report-head {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 1rem;
 }
@@ -273,7 +274,6 @@
     border-radius: $bit-shape-radius-full;
     color: $bit-color-foreground-secondary;
     font-size: $bit-typography-fs-xs;
-    white-space: nowrap;
 }
 
 .fa-pill-has {
@@ -302,6 +302,7 @@
 
     li {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         gap: .75rem;
         padding: .625rem 0;
@@ -454,18 +455,13 @@
     text-align: left;
 }
 
-// A word of the line, kept whole, in the line's own font rather than the one the app gives a span
+// A word of the line, kept whole unless it is longer than the line, in the line's own font rather than the app's for a span
 .fa-word {
-    font-family: inherit;
-    white-space: nowrap;
-}
-
-// An address longer than a phone's line, broken where it has to be
-.fa-word-long {
+    display: inline-block;
+    max-width: 100%;
     font-family: inherit;
     overflow-wrap: anywhere;
 }
-
 
 ::deep .fa-paste-copy {
     --bit-Button-min-width: 5.5rem;

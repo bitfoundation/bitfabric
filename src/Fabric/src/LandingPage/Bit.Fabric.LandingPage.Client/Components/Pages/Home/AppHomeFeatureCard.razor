@@ -48,7 +48,7 @@
 
     @if (Feature.More is not null)
     {
-        <BitLink Href="@Feature.More" Target="_blank" Class="ah-card-more">@Localizer[nameof(LandingStrings.LearnMore)] <BitIcon IconName="@BitIconName.OpenInNewWindow" Size="BitSize.Small" /></BitLink>
+        <BitLink Href="@Feature.More" Target="_blank" Class="ah-card-more" AriaLabel="@($"{Localizer[nameof(LandingStrings.LearnMore)]}: {Feature.Title}")">@Localizer[nameof(LandingStrings.LearnMore)] <BitIcon IconName="@BitIconName.OpenInNewWindow" Size="BitSize.Small" /></BitLink>
     }
 
     @ChildContent

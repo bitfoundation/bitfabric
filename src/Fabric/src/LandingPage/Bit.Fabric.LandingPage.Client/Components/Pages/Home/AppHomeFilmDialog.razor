@@ -1,7 +1,7 @@
 @inherits LandingComponentBase
 
 @* A film's components load the first time one opens (See AppHomePageBase.Explain), so this names none of their types *@
-<BitModal IsOpen="Playing is not null" IsOpenChanged="WrapHandled<bool>(Changed)" MaxWidth="30rem">
+<BitModal IsOpen="Playing is not null" IsOpenChanged="WrapHandled<bool>(Changed)" MaxWidth="30rem" ModeFull AriaLabel="@Playing?.Title">
     @if (Playing?.Note is { } note)
     {
         <AppHomeNoteView @key="Playing.Id" Title="@Playing.Title" Note="note" OnClose="WrapHandled(Close)" />

@@ -34,10 +34,7 @@ public partial class HomePageUITests : AppPageTest
         await Expect(total).ToHaveTextAsync("€9");
 
         // The server can't come off the bill
-        var linuxVm = Page.GetByRole(AriaRole.Switch, new() { Name = "Linux VM" });
-        await linuxVm.ClickAsync();
-        await Expect(linuxVm).ToBeCheckedAsync();
-        await Expect(total).ToHaveTextAsync("€9");
+        await Expect(Page.GetByRole(AriaRole.Switch, new() { Name = "Linux VM" })).ToHaveCountAsync(0);
 
         // A band's title copies the address that leads to it
         await Context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"]);

@@ -35,7 +35,7 @@
     color: $bit-color-foreground-primary;
     font-family: $bit-typography-font-family-mono;
     font-size: $bit-typography-fs-sm;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
 }
 
 // What the agent does well, one calm line under the lead
