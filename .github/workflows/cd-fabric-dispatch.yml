@@ -27,8 +27,10 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     # The environment holds BITFABRIC_DISPATCH_TOKEN and lets only main and the Production tags use it; a workflow_run
-    # workflow runs on main.
-    environment: Production
+    # workflow runs on main. This job deploys nothing itself, so GitHub records no deployment for it.
+    environment:
+      name: Production
+      deployment: false
     steps:
 
       - name: Start the deployment in bitfabric-internal
@@ -67,8 +69,8 @@ jobs:
           esac
 
           if [ -z "$GH_TOKEN" ]; then
-            echo "::warning::BITFABRIC_DISPATCH_TOKEN isn't set, so run $RUN_ID isn't deployed. Deploy it by hand: gh workflow run $target --repo bitfoundation/bitfabric-internal -f run_id=$RUN_ID"
-            exit 0
+            echo "::error::BITFABRIC_DISPATCH_TOKEN isn't set, so run $RUN_ID isn't deployed. Deploy it by hand: gh workflow run $target --repo bitfoundation/bitfabric-internal -f run_id=$RUN_ID"
+            exit 1
           fi
           # --ref spares the token a read of that repository's default branch, which it may not do: it can only start workflows.
           gh workflow run "$target" --repo bitfoundation/bitfabric-internal --ref main -f run_id="$RUN_ID"

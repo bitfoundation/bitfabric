@@ -53,15 +53,13 @@ jobs:
       with:
         global-json-file: src/Fabric/global.json
 
+    - name: Install bit CLI
+      uses: ./.github/actions/install-bit-cli
+
     # It builds the web app, the Workbench among it, and installs Playwright's Chromium.
     - name: Set up and build with bit setup
       timeout-minutes: 25
-      shell: pwsh
-      run: |
-        $PSNativeCommandUseErrorActionPreference = $true
-        $tools = Join-Path $env:RUNNER_TEMP 'bit-cli'
-        dotnet tool install Bit.Cli --version 12.0.0-pre-04 --tool-path $tools
-        & (Join-Path $tools 'bit') setup --yes
+      run: bit setup --yes
 
     - name: Test the Workbench
       id: test

@@ -19,11 +19,6 @@ on:
         description: The libraries from bitplatform's newest CD Prerelease nuget packages run instead of nuget.org
         type: boolean
         default: false
-  workflow_call:
-    inputs:
-      prerelease_packages:
-        type: boolean
-        default: false
 
 env:
   DOTNET_SYSTEM_CONSOLE_ALLOW_ANSI_COLOR_REDIRECTION: true
