@@ -125,13 +125,13 @@ public class ProjectBitTests
     [TestMethod]
     public void TheOldestProjectsBitWorksWith_Should_BeVersionsInTheOrderTheyCameOut()
     {
-        var comparer = Comparer<string>.Create(SelfUpdate.CompareVersions);
+        var comparer = VersionOrder.Comparer;
 
         foreach (var oldest in ProjectBit.OldestProjects)
         {
             Assert.IsTrue(SelfUpdate.IsValidVersion(oldest.SinceBit), $"{oldest.SinceBit} isn't a bit version.");
             Assert.IsTrue(SelfUpdate.IsValidVersion(oldest.Template), $"{oldest.Template} isn't a bit Boilerplate version.");
-            Assert.IsTrue(SelfUpdate.CompareVersions(oldest.Template, oldest.SinceBit) <= 0, $"bit {oldest.SinceBit} works with the template of its own version, so the oldest one it works with can't be {oldest.Template}.");
+            Assert.IsTrue(VersionOrder.Compare(oldest.Template, oldest.SinceBit) <= 0, $"bit {oldest.SinceBit} works with the template of its own version, so the oldest one it works with can't be {oldest.Template}.");
         }
 
         CollectionAssert.AreEqual(ProjectBit.OldestProjects.OrderBy(o => o.SinceBit, comparer).ToList(), ProjectBit.OldestProjects.ToList());
@@ -611,7 +611,8 @@ public class ProjectBitTests
         Official(offline);
         Assert.AreEqual(CliApp.ExitUsage, await offline.RunAsync("run"), offline.Output);
 
-        Assert.HasCount(1, offline.Runner.Calls, "The next command doesn't wait for a lookup that just found nothing.");
+        Assert.AreEqual(1, offline.BitFabric.VersionRequests, "The next command doesn't wait for a lookup that just found nothing.");
+        Assert.IsEmpty(offline.Runner.Calls, "Without bit Fabric's list, NuGet's answer would change nothing.");
 
         using var notOut = new TestHost(HostOs.Linux);
         Official(notOut);
@@ -1001,6 +1002,63 @@ public class ProjectBitTests
         Assert.AreEqual(0, await host.RunAsync("update", "--unlock"), host.Output);
         Assert.IsNull(ProjectBit.Find(host.WorkingDirectory, [])!.Locked);
         StringAssert.Contains(File.ReadAllText(file), "\"maxVersion\": \"1.6.9\"");
+    }
+
+    [TestMethod]
+    public async Task ACopyOfABitThatIsntOnTheList_Should_OnlyRunTheProjectLockedToIt()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        Official(host);
+        WriteBitJson(host.WorkingDirectory, "1.6.0", null);
+        Offers(host, "1.6.0", "1.6.2", "1.7.0");
+        var copy = InstallsCopy(host, "1.7.0", "bit");
+        var held = WriteCopy(host, "1.8.0", "bit");
+        RunsCopy(host, 0);
+
+        Assert.AreEqual(0, await host.RunAsync("clean"), host.Output);
+
+        Official(host);
+        host.BitFabric.Online = false;
+        Assert.AreEqual(0, await host.RunAsync("diff"), host.Output);
+
+        Assert.IsTrue(host.Runner.Calls.Where(c => Path.GetFileName(c.FileName) is "bit").All(c => c.FileName == Path.Combine(copy, "bit")), "Without an answer, the list as it last was says which copies may run.");
+
+        Official(host);
+        WriteLockedBitJson(host.WorkingDirectory, "1.6.0", "1.8.0");
+        Assert.AreEqual(0, await host.RunAsync("clean"), host.Output);
+
+        Assert.AreEqual(Path.Combine(held, "bit"), host.Runner.Calls[^1].FileName);
+    }
+
+    [TestMethod]
+    public async Task ANuGetThatAnswersNothing_Should_BeAskedAgainBeforeTheNextDay()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        var copies = Official(host).CopiesDirectory;
+        WriteBitJson(host.WorkingDirectory, "1.6.0", null);
+        Offers(host, "1.6.2", "1.7.0");
+        host.Runner.On("dotnet", "package search", 1, "error: Unable to load the service index.");
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run"), host.Output);
+
+        Assert.IsNotEmpty(Directory.GetFiles(copies, ".missed-*"));
+        Assert.IsEmpty(Directory.GetFiles(copies, ".newest-*"));
+    }
+
+    [TestMethod]
+    public async Task ALockToAVersionThatIsntOnTheList_Should_SaySo()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        Official(host);
+        WriteBitJson(host.WorkingDirectory, "1.6.0", null);
+        Offers(host, "1.6.0", "1.6.2", "1.7.0");
+
+        Assert.AreEqual(0, await host.RunAsync("update", "--lock", "1.7.0"), host.Output);
+        Assert.IsFalse(host.FlatOutput.Contains("doesn't list", StringComparison.Ordinal), host.Output);
+
+        Assert.AreEqual(0, await host.RunAsync("update", "--lock", "1.7.1"), host.Output);
+        StringAssert.Contains(host.FlatOutput, "bit Fabric doesn't list bit 1.7.1");
+        Assert.AreEqual("1.7.1", ProjectBit.Find(host.WorkingDirectory, [])!.Locked);
     }
 
     private static void WriteLockedBitJson(string directory, string version, string locked)

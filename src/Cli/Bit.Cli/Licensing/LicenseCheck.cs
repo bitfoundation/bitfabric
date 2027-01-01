@@ -64,7 +64,7 @@ public sealed class LicenseCheck(CliServices cli)
     public static bool IsLicensed(BitJsonFile bitJson) => bitJson.IsTemplateSource is false
         && (bitJson.TemplateVersion is not { } version
             || Infrastructure.SelfUpdate.IsValidVersion(version) is false
-            || Infrastructure.SelfUpdate.CompareVersions(version, FirstLicensedTemplate) >= 0);
+            || Projects.VersionOrder.Compare(version, FirstLicensedTemplate) >= 0);
 
     /// <summary>Before a command that works on the project in <paramref name="folder"/>: true when the command goes on.</summary>
     public async Task<bool> BeforeCommandAsync(string folder, CancellationToken cancellationToken)

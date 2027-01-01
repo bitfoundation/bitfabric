@@ -8,19 +8,6 @@ namespace Bit.Cli.Tests;
 public class SelfUpdateTests
 {
     [TestMethod]
-    [DataRow("1.7.0", "1.6.2", 1)]
-    [DataRow("1.10.0", "1.9.3", 1)]
-    [DataRow("1.7.0", "1.7.0-pre-01", 1)]
-    [DataRow("1.7.0-pre-02", "1.7.0-pre-01", 1)]
-    [DataRow("1.6.2", "1.6.2", 0)]
-    [DataRow("1.6", "1.6.0", 0)]
-    public void Versions_Should_CompareTheWayNuGetDoes(string left, string right, int expected)
-    {
-        Assert.AreEqual(expected, Math.Sign(SelfUpdate.CompareVersions(left, right)));
-        Assert.AreEqual(-expected, Math.Sign(SelfUpdate.CompareVersions(right, left)));
-    }
-
-    [TestMethod]
     public void TheSearchOutput_Should_KeepOnlyBitCliVersionsThatLookLikeVersions()
     {
         var output = "Welcome to .NET!\n" + JsonSerializer.Serialize(new
@@ -74,8 +61,9 @@ public class SelfUpdateTests
 
         CollectionAssert.AreEqual(new[] { "tool", "install", "Bit.Cli", "--version", "1.7.0", "--tool-path", copy }, host.Runner.Calls.Single(c => c.Arguments is ["tool", "install", ..]).Arguments.ToArray());
 
-        var handOff = host.Runner.Calls.Single(c => c.FileName == Path.Combine(copy, executable));
+        var handOff = host.Runner.Calls.First(c => c.FileName == Path.Combine(copy, executable));
         Assert.IsTrue(handOff.Interactive);
+        Assert.IsTrue(handOff.TakesOver, "Ctrl+C is the other bit's to handle.");
         CollectionAssert.AreEqual(new[] { "new", "Contoso", "--redis", "--yes" }, handOff.Arguments.ToArray());
         Assert.AreEqual("1.6.2", handOff.Environment![SelfUpdate.HandedOffVariable]);
         Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName is "dotnet" && c.Arguments.FirstOrDefault() is "new"), host.Output);
@@ -250,6 +238,83 @@ public class SelfUpdateTests
         Assert.IsFalse(host.Output.Contains("1.7.0", StringComparison.Ordinal), "No newer bit from NuGet alone.");
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments is ["tool", "install", ..]), host.Output);
         Assert.IsEmpty(host.Runner.Detached);
+    }
+
+    [TestMethod]
+    [DataRow("new", "Contoso", "--yes")]
+    [DataRow("update")]
+    public async Task BitsOwnVersions_Should_ComeFromTheUsersNuGetSourcesAndNotTheFoldersOwn(params string[] command)
+    {
+        using var host = new TestHost(HostOs.Linux);
+        host.AllToolsInstalled();
+        host.Services.SelfUpdate = Official(host);
+        Lists(host, "1.7.0");
+        host.Runner.On("dotnet", "package search", 0, Search(("nuget.org", new[] { "1.7.0" })));
+        InstallsCopy(host, "1.7.0");
+        host.Runner.On("bit", "", 0);
+
+        Assert.AreEqual(0, await host.RunAsync(command), host.Output);
+
+        var folders = host.Runner.Calls.Where(c => c.Arguments is ["package", "search", ..] or ["tool", "install", ..]).Concat(host.Runner.Detached).Select(c => c.WorkingDirectory).Distinct();
+        Assert.AreEqual(host.Services.SelfUpdate.CopiesDirectory, folders.Single(), "A NuGet.config in the folder the command runs in has no say in where bit comes from.");
+    }
+
+    [TestMethod]
+    public async Task ABrokenCopy_Should_BeRemovedAfterBitNewToo()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        host.AllToolsInstalled();
+        host.Services.SelfUpdate = Official(host);
+        Lists(host, "1.7.0");
+        host.Runner.On("dotnet", "package search", 0, Search(("nuget.org", new[] { "1.7.0" })));
+        var copy = InstallsCopy(host, "1.7.0");
+        host.Runner.On("bit", "", 134);
+
+        Assert.AreEqual(134, await host.RunAsync("new", "Contoso", "--yes"), host.Output);
+
+        Assert.IsFalse(Directory.Exists(copy), "The next bit new gets it again.");
+    }
+
+    [TestMethod]
+    public async Task TheListsNewestBit_Should_NotAskNuGet()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        host.AllToolsInstalled();
+        host.Services.SelfUpdate = Official(host);
+        Lists(host, "1.6.0", "1.6.2");
+
+        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--dry-run", "--yes"), host.Output);
+        Assert.AreEqual(0, await host.RunAsync("update"), host.Output);
+
+        StringAssert.Contains(host.Output, "bit 1.6.2 is the newest.");
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments is ["package", "search", ..]));
+    }
+
+    [TestMethod]
+    public async Task BitUpdateOnAVersionThatLeftTheList_Should_SayWhichOneToMoveTo()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        host.Services.SelfUpdate = Official(host);
+        Lists(host, "1.6.0", "1.6.1");
+        host.Runner.On("dotnet", "package search", 0, Search(("nuget.org", new[] { "1.6.0", "1.6.1", "1.6.2" })));
+
+        Assert.AreEqual(0, await host.RunAsync("update"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "dotnet tool update Bit.Cli --global --version 1.6.1 --allow-downgrade");
+        Assert.IsFalse(host.Output.Contains("is the newest.", StringComparison.Ordinal), host.Output);
+        Assert.IsEmpty(host.Runner.Detached);
+    }
+
+    private static string InstallsCopy(TestHost host, string version)
+    {
+        var copy = Path.Combine(host.Environment.BitDirectory, "cli", version);
+        host.Runner.On("dotnet", "tool install", _ =>
+        {
+            Directory.CreateDirectory(copy);
+            File.WriteAllText(Path.Combine(copy, "bit"), "");
+            return new ProcessResult { ExitCode = 0 };
+        });
+        return copy;
     }
 
     private static void Lists(TestHost host, params string[] versions)

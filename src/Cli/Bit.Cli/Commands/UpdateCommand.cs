@@ -22,7 +22,7 @@ public static class UpdateCommand
             var cli = services();
 
             if (parseResult.GetResult(lockOption) is not null || parseResult.GetValue(unlockOption))
-                return cli.SelfUpdate.Lock(cli.Environment.CurrentDirectory, parseResult.GetValue(lockOption), parseResult.GetValue(unlockOption));
+                return await cli.SelfUpdate.LockAsync(cli.Environment.CurrentDirectory, parseResult.GetValue(lockOption), parseResult.GetValue(unlockOption), cancellationToken);
 
             return await cli.SelfUpdate.UpdateAsync(parseResult.GetValue(checkOption), cancellationToken);
         });

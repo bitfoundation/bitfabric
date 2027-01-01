@@ -22,11 +22,11 @@ public sealed record ProjectBit(string FilePath, string? MinVersion, string? Max
 
     public bool Fits(string version) => NeedsNewerThan(version) is false && NeedsOlderThan(version) is false;
 
-    public bool NeedsNewerThan(string version) => MinVersion is not null && SelfUpdate.CompareVersions(version, MinVersion) < 0;
+    public bool NeedsNewerThan(string version) => MinVersion is not null && VersionOrder.Compare(version, MinVersion) < 0;
 
-    public bool NeedsOlderThan(string version) => (MaxVersion is not null && SelfUpdate.CompareVersions(version, MaxVersion) > 0) || IsTooOldFor(version);
+    public bool NeedsOlderThan(string version) => (MaxVersion is not null && VersionOrder.Compare(version, MaxVersion) > 0) || IsTooOldFor(version);
 
-    public bool IsTooOldFor(string version) => TooOldFor is not null && SelfUpdate.CompareVersions(version, TooOldFor) >= 0;
+    public bool IsTooOldFor(string version) => TooOldFor is not null && VersionOrder.Compare(version, TooOldFor) >= 0;
 
     /// <summary>The nearest bit.json at or above a folder; null when there is none.</summary>
     public static string? FindFile(string directory)
@@ -74,13 +74,13 @@ public sealed record ProjectBit(string FilePath, string? MinVersion, string? Max
 
         var version = Version(record.Version);
         var max = Version(record.CliMaxVersion);
-        var min = version is not null && max is not null && SelfUpdate.CompareVersions(version, max) > 0 ? null : version;
+        var min = version is not null && max is not null && VersionOrder.Compare(version, max) > 0 ? null : version;
 
         var tooOldFor = version is null ? null : oldestProjects
             .Where(o => SelfUpdate.IsValidVersion(o.SinceBit) && SelfUpdate.IsValidVersion(o.Template))
-            .Where(o => SelfUpdate.CompareVersions(version, o.Template) < 0 && SelfUpdate.CompareVersions(version, o.SinceBit) < 0)
+            .Where(o => VersionOrder.Compare(version, o.Template) < 0 && VersionOrder.Compare(version, o.SinceBit) < 0)
             .Select(o => o.SinceBit)
-            .Order(Comparer<string>.Create(SelfUpdate.CompareVersions))
+            .Order(VersionOrder.Comparer)
             .FirstOrDefault();
 
         var locked = Version(record.CliVersion);
