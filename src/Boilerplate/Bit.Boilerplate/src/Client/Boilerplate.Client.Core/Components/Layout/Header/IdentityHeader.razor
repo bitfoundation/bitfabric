@@ -2,7 +2,7 @@
 
 <header>
     <BitStack Horizontal Gap="0.5rem" VerticalAlign="BitAlignment.Center">
-        <BitLink NoUnderline Href="@PageUrls.Home">
+        <BitLink NoUnderline Href="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.Home)">
             <BitStack Horizontal Gap="0.5rem" VerticalAlign="BitAlignment.Center">
                 <BitIcon IconName="@(BitIconName.Home)" Size="BitSize.Small" />
                 <BitText Typography="BitTypography.Body2">@Localizer[nameof(AppStrings.BackToHome)]</BitText>

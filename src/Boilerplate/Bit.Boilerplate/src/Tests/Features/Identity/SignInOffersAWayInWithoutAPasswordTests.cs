@@ -52,6 +52,6 @@ public class SignInOffersAWayInWithoutAPasswordTests : AppPageTest
 
         // A link leaves the open code box at the first press.
         await Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.BackToHome }).ClickAsync();
-        await Expect(Page).ToHaveURLAsync(new Uri(server.WebAppAddress, PageUrls.Home).ToString());
+        await Expect(Page).ToHaveURLAsync(new Uri(server.WebAppAddress, CultureInfoManager.GetCurrentCultureUrl(PageUrls.Home)).ToString());
     }
 }
