@@ -10,7 +10,7 @@ public interface IPrompter
 
     T Select<T>(string question, IReadOnlyList<T> choices, T defaultChoice, Func<T, string> display) where T : notnull;
 
-    IReadOnlyList<T> MultiSelect<T>(string question, IReadOnlyList<T> choices, IEnumerable<T> selected, Func<T, string> display) where T : notnull;
+    IReadOnlyList<T> MultiSelect<T>(string question, IReadOnlyList<T> choices, IEnumerable<T> selected, Func<T, string> display, Func<T, string>? name = null) where T : notnull;
 
     bool Confirm(string question, bool defaultValue);
 
@@ -26,7 +26,7 @@ public sealed class NonInteractivePrompter : IPrompter
 
     public T Select<T>(string question, IReadOnlyList<T> choices, T defaultChoice, Func<T, string> display) where T : notnull => defaultChoice;
 
-    public IReadOnlyList<T> MultiSelect<T>(string question, IReadOnlyList<T> choices, IEnumerable<T> selected, Func<T, string> display) where T : notnull
+    public IReadOnlyList<T> MultiSelect<T>(string question, IReadOnlyList<T> choices, IEnumerable<T> selected, Func<T, string> display, Func<T, string>? name = null) where T : notnull
         => [.. selected];
 
     public bool Confirm(string question, bool defaultValue) => defaultValue;
@@ -71,7 +71,7 @@ public sealed class SpectrePrompter(IAnsiConsole console) : IPrompter
         return answer;
     }
 
-    public IReadOnlyList<T> MultiSelect<T>(string question, IReadOnlyList<T> choices, IEnumerable<T> selected, Func<T, string> display) where T : notnull
+    public IReadOnlyList<T> MultiSelect<T>(string question, IReadOnlyList<T> choices, IEnumerable<T> selected, Func<T, string> display, Func<T, string>? name = null) where T : notnull
     {
         if (choices.Count == 0)
             return [];
@@ -90,7 +90,7 @@ public sealed class SpectrePrompter(IAnsiConsole console) : IPrompter
         }
 
         var answer = console.Prompt(prompt);
-        var summary = answer.Count == 0 ? "none" : string.Join(", ", answer.Select(display));
+        var summary = answer.Count == 0 ? "none" : string.Join(", ", answer.Select(name ?? display));
         console.MarkupLine($"[bold]{Markup.Escape(question)}[/] [blue]{Markup.Escape(summary)}[/]");
         return answer;
     }

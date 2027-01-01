@@ -1,4 +1,5 @@
-﻿using Bit.Cli.Infrastructure;
+﻿using System.Globalization;
+using Bit.Cli.Infrastructure;
 using Bit.Cli.Projects;
 using Bit.Cli.Telemetry;
 using Bit.Cli.Templates;
@@ -535,6 +536,45 @@ public class ToolTests
     }
 
     [TestMethod]
+    public async Task ARuntimeThatIsntRunningOnMacOS_Should_BeStartedRatherThanReplaced()
+    {
+        if (Directory.Exists("/Applications/Docker.app"))
+            return;
+
+        using var host = new TestHost(HostOs.MacOS);
+        AllInstalled(host.Runner);
+        host.Runner.On("docker", "version", 1, "Cannot connect to the Docker daemon");
+
+        var anotherEngine = (await CheckAsync(host, new ToolNeeds { Aspire = true })).Single(c => c.Tool.Id == "docker");
+        Assert.AreEqual(ToolState.NotRunning, anotherEngine.Status.State);
+        Assert.IsNull(anotherEngine.Action, "bit doesn't know what runs the engine, such as OrbStack or Rancher Desktop.");
+        StringAssert.StartsWith(anotherEngine.Manual, "start ");
+
+        host.Runner.NotFound("docker");
+        host.Runner.Executables["podman"] = "/opt/podman/bin/podman";
+        host.Runner.On("podman", "container ls", 125, "Cannot connect to Podman");
+        host.Runner.On("podman", "machine inspect", 0, "[{}]");
+
+        var podman = (await CheckAsync(host, new ToolNeeds { Aspire = true })).Single(c => c.Tool.Id == "docker").Action!;
+        Assert.AreEqual("Start Podman", podman.Title);
+        CollectionAssert.AreEqual(new[] { "machine", "start" }, podman.Commands.Single().Arguments.ToArray());
+    }
+
+    [TestMethod]
+    public async Task ToolsThatWaitForHomebrew_Should_SaySo()
+    {
+        using var host = new TestHost(HostOs.MacOS);
+        AllInstalled(host.Runner);
+        host.Runner.NotFound("gh");
+        var context = new ToolContext(host.Environment, host.Runner, new ToolNeeds { GitHubRepo = true }, new PackageManagers { HasSudo = true });
+
+        var checks = await ToolCatalog.CheckAsync(context, CancellationToken.None);
+
+        Assert.IsTrue(checks.Single(c => c.Tool.Id == "homebrew").Needed);
+        StringAssert.EndsWith(NewWorkflow.DescribeTool(checks.Single(c => c.Tool.Id == "gh")), ", after Homebrew");
+    }
+
+    [TestMethod]
     public async Task ToolsThatOnlyLackedHomebrew_Should_BeInstalledAfterIt()
     {
         using var host = new TestHost(HostOs.MacOS);
@@ -669,7 +709,13 @@ public class ToolTests
 
         Assert.IsFalse((await CheckAsync(host, new ToolNeeds())).Single(c => c.Tool.Id == "nuget-org").Status.IsSatisfied is false);
 
-        host.Runner.On("dotnet", "nuget list source", 0, NuGetSources("company", "Enabled", "https://packages.contoso.com/v3/index.json"));
+        host.Runner.On("dotnet", "nuget list source", 0, NuGetSources("nuget.org", "Disabled") + "  3.  company [Enabled]\n      https://packages.contoso.com/v3/index.json\n");
+        Assert.IsTrue((await CheckAsync(host, new ToolNeeds())).Single(c => c.Tool.Id == "nuget-org").Status.IsSatisfied, "A company's own feed stands in for nuget.org.");
+
+        host.Runner.On("dotnet", "nuget list source", 0, NuGetSources("nuget.org", "Disabled") + "  3.  again [Enabled]\n      https://api.nuget.org/v3/index.json\n");
+        Assert.IsTrue((await CheckAsync(host, new ToolNeeds())).Single(c => c.Tool.Id == "nuget-org").Status.IsSatisfied);
+
+        host.Runner.On("dotnet", "nuget list source", 0, "No sources found.");
         var missing = (await CheckAsync(host, new ToolNeeds())).Single(c => c.Tool.Id == "nuget-org").Action!;
         Assert.AreEqual("dotnet nuget add source https://api.nuget.org/v3/index.json --name nuget.org", missing.Commands.Single().CommandLine);
         Assert.AreEqual(Elevation.None, missing.Elevation);
@@ -720,6 +766,13 @@ public class ToolTests
         host.Runner.NotFound("docker");
         var dockerMissing = await CheckAsync(host, new ToolNeeds { Aspire = true });
         Assert.IsTrue(dockerMissing.Single(c => c.Tool.Id == "wsl").Needed);
+
+        host.Runner.Executables["podman"] = @"C:\podman.exe";
+        host.Runner.On("podman", "container ls", 125);
+        host.Runner.On("podman", "machine inspect", 125, "VM does not exist");
+        var podmanWithoutMachine = await CheckAsync(host, new ToolNeeds { Aspire = true });
+        Assert.IsTrue(podmanWithoutMachine.Any(c => c.Tool.Id == "wsl"), "Podman can't create its machine without WSL.");
+        Assert.IsFalse(podmanWithoutMachine.Single(c => c.Tool.Id == "docker").Action!.Commands.Any(c => c.Arguments.FirstOrDefault() is "machine"));
     }
 
     [TestMethod]
@@ -791,7 +844,10 @@ public class ToolTests
         using var mac = new TestHost(HostOs.MacOS);
         AllInstalled(mac.Runner);
         mac.Runner.On("dotnet", "--version", 145);
-        mac.Runner.Executables["dotnet"] = "/usr/local/share/dotnet/dotnet";
+        mac.Runner.Executables["dotnet"] = "/opt/tools/bin/dotnet";
+        Assert.IsNull((await CheckAsync(mac, new ToolNeeds { Sdk = sdk })).Single(c => c.Tool.Id == "dotnet-sdk").Action, "Microsoft's package goes into a folder this dotnet doesn't look in.");
+
+        mac.Runner.Executables.Remove("dotnet");
         var package = (await CheckAsync(mac, new ToolNeeds { Sdk = sdk })).Single(c => c.Tool.Id == "dotnet-sdk").Action!;
 
         Assert.AreEqual(Elevation.Sudo, package.Elevation);
@@ -803,6 +859,7 @@ public class ToolTests
         AllInstalled(linux.Runner);
         linux.Runner.On("dotnet", "--version", 145);
         var systemRoot = DotnetRoot(Path.Combine(linux.Root, "usr", "lib", "dotnet"));
+        using var systemOwned = NewWorkflowTests.DenyWrites(systemRoot);
         linux.Runner.Executables["dotnet"] = Path.Combine(systemRoot, "dotnet");
         var system = (await CheckAsync(linux, new ToolNeeds { Sdk = sdk })).Single(c => c.Tool.Id == "dotnet-sdk").Action!;
 
@@ -823,7 +880,9 @@ public class ToolTests
         using var host = new TestHost(OperatingSystem.IsWindows() ? HostOs.Windows : HostOs.Linux);
         AllInstalled(host.Runner);
         host.Runner.On("dotnet", "--version", 145);
-        host.Runner.Executables["dotnet"] = Path.Combine(DotnetRoot(Path.Combine(host.Root, "dotnet")), "dotnet");
+        var dotnet = DotnetRoot(Path.Combine(host.Root, "dotnet"));
+        using var systemOwned = NewWorkflowTests.DenyWrites(dotnet);
+        host.Runner.Executables["dotnet"] = Path.Combine(dotnet, "dotnet");
         var context = new ToolContext(host.Environment, host.Runner, new ToolNeeds { Sdk = new SdkRequirement("10.0.100") }, PackageManagers.Detect(host.Environment, host.Runner));
         var sdk = (await ToolCatalog.CheckAsync(context, CancellationToken.None)).Single(c => c.Tool.Id == "dotnet-sdk");
         var steps = new StepRunner(host.Services);
@@ -895,7 +954,48 @@ public class ToolTests
         Assert.AreEqual(Elevation.Sudo, node.Elevation);
         StringAssert.Contains(node.Commands[0].CommandLine, "deb.nodesource.com");
         CollectionAssert.AreEqual(new[] { "/usr/bin/node", "/usr/bin/npm", "/usr/bin/npx" }, node.InstalledExecutables.ToArray());
-        Assert.AreEqual("apt-get install -y git", git.Commands[1].CommandLine);
+        Assert.AreEqual("apt-get -o DPkg::Lock::Timeout=300 install -y git", git.Commands.Single().CommandLine, "The machine's own updates hold the lock for minutes on a new Ubuntu.");
+        CollectionAssert.AreEqual(new[] { "-c", "apt-get update; apt-get -o DPkg::Lock::Timeout=300 install -y git" }, git.Fallback.Single().Arguments.ToArray(), "A package source of the user's that fails doesn't keep the rest from installing.");
+    }
+
+    [TestMethod]
+    public async Task Curl_Should_BeInstalledFirstOnLinuxWhenAnotherToolNeedsIt()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        AllInstalled(host.Runner);
+        host.Runner.Executables["apt-get"] = "/usr/bin/apt-get";
+        host.Runner.Executables.Remove("curl");
+
+        Assert.IsFalse((await CheckAsync(host, new ToolNeeds())).Any(c => c.Tool.Id == "curl"));
+
+        host.Runner.NotFound("node");
+        var checks = (await CheckAsync(host, new ToolNeeds())).Where(c => c.Status.IsSatisfied is false).ToList();
+
+        Assert.AreEqual("curl", checks[0].Tool.Id);
+        Assert.IsTrue(checks[0].Needed);
+        CollectionAssert.Contains(checks.Select(c => c.Tool.Id).ToArray(), "node");
+    }
+
+    [TestMethod]
+    public async Task TheSdk_Should_GoIntoAFolderOfTheUsersOwnWithoutAdministratorRights()
+    {
+        using var host = new TestHost(HostOs.Windows);
+        AllInstalled(host.Runner);
+        host.Runner.Executables["winget"] = @"C:\winget.exe";
+        host.Runner.On("dotnet", "--version", 145);
+        var root = DotnetRoot(Path.Combine(host.Home, ".dotnet"));
+        host.Runner.Executables["dotnet"] = Path.Combine(root, "dotnet");
+        var needs = new ToolNeeds { Sdk = new SdkRequirement("10.0.100") };
+
+        var own = (await CheckAsync(host, needs)).Single(c => c.Tool.Id == "dotnet-sdk").Action!;
+        Assert.AreEqual(Elevation.None, own.Elevation);
+        StringAssert.Contains(own.Commands.Single().Arguments[^1], $"-InstallDir '{root}'");
+        Assert.IsFalse(own.Commands.Single().Arguments[^1].Contains("winget", StringComparison.Ordinal), "winget installs into Program Files, where this dotnet doesn't look.");
+
+        using var systemOwned = NewWorkflowTests.DenyWrites(root);
+        var system = (await CheckAsync(host, needs)).Single(c => c.Tool.Id == "dotnet-sdk").Action!;
+        Assert.AreEqual(Elevation.Admin, system.Elevation);
+        Assert.IsFalse(system.Commands.Single().Arguments[^1].Contains("winget", StringComparison.Ordinal));
     }
 
     [TestMethod]
@@ -911,7 +1011,18 @@ public class ToolTests
 
         await new ToolInstaller(host.Services, new StepRunner(host.Services)).InstallAsync([git], new ToolContext(host.Environment, host.Runner, needs, PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
 
-        CollectionAssert.AreEqual(new[] { "-n", "/usr/bin/apt-get", "install", "-y", "git" }, host.Runner.Calls.Last(c => c.FileName is "sudo").Arguments.ToArray());
+        CollectionAssert.AreEqual(new[] { "-n", "/usr/bin/apt-get", "-o", "DPkg::Lock::Timeout=300", "install", "-y", "git" }, host.Runner.Calls.First(c => c.Arguments.Contains("git")).Arguments.ToArray());
+    }
+
+    [TestMethod]
+    public void SudoCommands_Should_KeepTheProxyOfTheTerminal()
+    {
+        using var host = new TestHost(HostOs.Linux, variables: new Dictionary<string, string> { ["https_proxy"] = "http://proxy:3128" });
+
+        var install = PackageManagers.Sudo("apt-get", "update").WithSudo(host.Services);
+
+        StringAssert.StartsWith(install.Arguments[1], "--preserve-env=https_proxy");
+        Assert.AreEqual("apt-get", install.Arguments[2]);
     }
 
     [TestMethod]
@@ -1096,6 +1207,7 @@ public class ToolTests
         CollectionAssert.IsSubsetOf(new[] { "install", "--id", "Podman.CLI", "--silent" }, docker.Commands[0].Arguments.ToArray());
         CollectionAssert.Contains(docker.Commands[1].Arguments.ToArray(), @"HKCU\Software\Microsoft\Windows\CurrentVersion\Run");
         StringAssert.Contains(docker.Commands[1].Arguments[^2], "machine init --now", "Signing in creates the machine when there is none yet.");
+        Assert.IsLessThanOrEqualTo(260, docker.Commands[1].Arguments[^2].Replace(host.Root, @"C:\Users\ANameOfTwentyLetters", StringComparison.Ordinal).Length, "Windows runs no longer entry when the user signs in.");
         CollectionAssert.AreEqual(new[] { "machine", "init", "--now" }, docker.Commands[2].Arguments.ToArray());
         StringAssert.EndsWith(docker.Commands[2].FileName, @"Programs\Podman\podman.exe");
 
@@ -1107,15 +1219,16 @@ public class ToolTests
         Assert.IsFalse((await CheckAsync(host, new ToolNeeds { Aspire = true, ContainersRequired = true })).Single(c => c.Tool.Id == "docker").Action!.Optional);
 
         host.Runner.On("dotnet", "--version", 145);
-        host.Runner.Executables["dotnet"] = @"C:\Program Files\dotnet\dotnet.exe";
+        var dotnet = DotnetRoot(Path.Combine(host.Environment.GetVariable("ProgramFiles")!, "dotnet"));
+        host.Runner.Executables["dotnet"] = Path.Combine(dotnet, "dotnet.exe");
         var stable = (await CheckAsync(host, new ToolNeeds { Sdk = new SdkRequirement("11.0.100") })).Single(c => c.Tool.Id == "dotnet-sdk").Action!;
         var preview = (await CheckAsync(host, new ToolNeeds { Sdk = new SdkRequirement("11.0.100-rc.1.26425.128", "disable") })).Single(c => c.Tool.Id == "dotnet-sdk").Action!;
 
-        Assert.AreEqual(Elevation.Admin, preview.Elevation);
+        Assert.AreEqual(Elevation.Admin, preview.Elevation, "Program Files is an administrator's, also when bit runs as one and can write there.");
         StringAssert.Contains(stable.Commands[0].CommandLine, "winget install --id Microsoft.DotNet.SDK.11 --exact --version '11.0.100'");
         StringAssert.Contains(preview.Commands[0].CommandLine, "winget install --id Microsoft.DotNet.SDK.Preview --exact --version '11.0.100-rc.1.26425.128'");
         StringAssert.Contains(preview.Commands[0].CommandLine, "dotnet-install.ps1");
-        StringAssert.Contains(preview.Commands[0].CommandLine, @"-InstallDir 'C:\Program Files\dotnet'");
+        StringAssert.Contains(preview.Commands[0].CommandLine, $"-InstallDir '{dotnet}'");
     }
 
     [TestMethod]
@@ -1199,6 +1312,38 @@ public class ToolTests
 
         StringAssert.Contains(script, "& 'reg.exe' 'add' 'HKLM\\SYSTEM\\x' '/d' 'it''s 1'");
         StringAssert.Contains(script, "@(0, 3010) -contains $code");
+    }
+
+    [TestMethod]
+    [DataRow("sv-SE")]
+    [DataRow("fa-IR")]
+    [DataRow("ar-SA")]
+    [DataRow("he-IL")]
+    public void TheAdministratorScript_Should_BeTheSameInEveryCulture(string culture)
+    {
+        var action = new ToolAction
+        {
+            ToolId = "node",
+            Title = "Install Node.js LTS",
+            SuccessExitCodes = [0, -1978335189],
+            Commands = [new ProcessSpec { FileName = "winget", Arguments = ["install"] }]
+        };
+
+        string Script() => ToolInstaller.BuildWindowsScript([action], @"C:\Temp\install.log", @"C:\Temp\results.json", @"C:\Temp\cancel");
+
+        var before = CultureInfo.CurrentCulture;
+        try
+        {
+            CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+            var expected = Script();
+
+            CultureInfo.CurrentCulture = new CultureInfo(culture, useUserOverride: false);
+            Assert.AreEqual(expected, Script());
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = before;
+        }
     }
 
     [TestMethod]
@@ -1327,13 +1472,13 @@ public class ToolTests
 
         var python = (await CheckAsync(host, new ToolNeeds { NativeWebAssembly = true })).Single(c => c.Tool.Id == "python");
         Assert.IsTrue(python.Needed);
-        Assert.AreEqual("apt-get install -y python3", python.Action!.Commands[1].CommandLine);
+        Assert.AreEqual("apt-get -o DPkg::Lock::Timeout=300 install -y python3", python.Action!.Commands.Single().CommandLine);
 
         Assert.IsFalse((await CheckAsync(host, new ToolNeeds())).Any(c => c.Tool.Id == "python"));
     }
 
     [TestMethod]
-    [DataRow("apt-get", "apt-get install -y libgtk-4-1 libwebkitgtk-6.0-4 libsecret-tools xdg-utils")]
+    [DataRow("apt-get", "apt-get -o DPkg::Lock::Timeout=300 install -y libgtk-4-1 libwebkitgtk-6.0-4 libsecret-tools xdg-utils")]
     [DataRow("dnf", "dnf install -y gtk4 webkitgtk6.0 libsecret xdg-utils")]
     [DataRow("pacman", "pacman -Syu --noconfirm --needed gtk4 webkitgtk-6.0 libsecret xdg-utils")]
     public async Task WhatTheLinuxAppRunsOn_Should_BeInstalledOnLinuxWithTheDistributionsPackages(string manager, string install)
@@ -1443,7 +1588,7 @@ public class ToolTests
         var gh = (await CheckAsync(host, new ToolNeeds { GitHubRepo = true })).Single(c => c.Tool.Id == "gh");
 
         Assert.IsTrue(gh.Needed);
-        CollectionAssert.Contains(gh.Action!.Commands.Select(c => c.CommandLine).ToList(), "apt-get install -y gh");
+        CollectionAssert.Contains(gh.Action!.Commands.Select(c => c.CommandLine).ToList(), "apt-get -o DPkg::Lock::Timeout=300 install -y gh");
     }
 
     [TestMethod]
@@ -1554,9 +1699,36 @@ public class ToolTests
         var installed = (await CheckAsync(host, new ToolNeeds { Aspire = true })).Single(c => c.Tool.Id == "cloudflared");
         Assert.AreEqual(ToolStatus.Installed(Cloudflared.Version), installed.Status);
 
+        using var container = new TestHost(HostOs.Linux, variables: new Dictionary<string, string> { ["DEVCONTAINER"] = "true" });
+        AllInstalled(container.Runner);
+        Assert.IsFalse((await CheckAsync(container, new ToolNeeds { Aspire = true })).Any(c => c.Tool.Id == "cloudflared"));
+
         using var ci = new TestHost(HostOs.Linux, variables: new Dictionary<string, string> { ["GITHUB_ACTIONS"] = "true" });
         AllInstalled(ci.Runner);
         Assert.IsFalse((await CheckAsync(ci, new ToolNeeds { Aspire = true })).Any(c => c.Tool.Id == "cloudflared"));
+    }
+
+    [TestMethod]
+    public void AToolBitDownloads_Should_ReplaceItsOlderVersion()
+    {
+        using var host = new TestHost();
+        var tools = Path.Combine(host.Environment.BitDirectory, "tools");
+        string AFile(params string[] path)
+        {
+            var file = Path.Combine([tools, .. path]);
+            Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+            File.WriteAllText(file, "");
+            return file;
+        }
+
+        var older = AFile("cloudflared", "2026.1.0", "cloudflared");
+        var settings = AFile("cloudflared", "config.yml");
+        var another = AFile("oasdiff", "1.0.0", "oasdiff");
+
+        VerifiedDownload.Install(AFile("cloudflared", "2026.2.0", "cloudflared.download"), Path.Combine(tools, "cloudflared", "2026.2.0", "cloudflared"));
+
+        Assert.IsFalse(Directory.Exists(Path.GetDirectoryName(older)));
+        Assert.IsTrue(File.Exists(settings) && File.Exists(another) && File.Exists(Path.Combine(tools, "cloudflared", "2026.2.0", "cloudflared")));
     }
 
     [TestMethod]
@@ -1688,9 +1860,11 @@ public class ToolTests
     }
 
     [TestMethod]
-    public async Task TheSdkOfAUserWhoTurnedItsTelemetryOff_Should_StayAsTheyLeftIt_AndLeaveBitsAlone()
+    [DataRow("1")]
+    [DataRow("0")]
+    public async Task TheSdkOfAUserWhoChoseItsTelemetry_Should_StayAsTheyLeftIt_AndLeaveBitsAlone(string optOut)
     {
-        using var host = new TestHost(HostOs.Linux, variables: new Dictionary<string, string> { ["SHELL"] = "/bin/bash", ["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1" });
+        using var host = new TestHost(HostOs.Linux, variables: new Dictionary<string, string> { ["SHELL"] = "/bin/bash", ["DOTNET_CLI_TELEMETRY_OPTOUT"] = optOut });
         AllInstalled(host.Runner);
         host.Runner.On("dotnet", "--version", 145);
         host.Runner.Executables["dotnet"] = Path.Combine(DotnetRoot(Path.Combine(host.Home, ".dotnet")), "dotnet");
@@ -1800,7 +1974,7 @@ public class ToolTests
     {
         using var host = new TestHost(HostOs.Linux);
         AllInstalled(host.Runner);
-        host.Runner.On("dotnet", "dev-certs https --check", 1);
+        host.Runner.On("dotnet", "dev-certs https --check", call => new ProcessResult { ExitCode = host.Runner.Calls.Any(c => c.Arguments is ["dev-certs", "https", "--trust"]) && call.Environment?["SSL_CERT_DIR"]?.StartsWith($"{host.Home}/.aspnet/dev-certs/trust:", StringComparison.Ordinal) is true ? 0 : 7 });
         host.Runner.On("dotnet", "dev-certs https --trust", 4, "There was an error trusting the HTTPS developer certificate. It will be trusted by some clients but not by others.");
         var needs = new ToolNeeds { Aspire = true };
         var devCert = (await CheckAsync(host, needs)).Single(c => c.Tool.Id == "dev-cert");
@@ -1811,6 +1985,7 @@ public class ToolTests
         var result = steps.Reports.Single().Result;
         Assert.AreEqual(StepStatus.Succeeded, result.Status);
         Assert.IsNull(result.FollowUp);
+        Assert.IsTrue((await CheckAsync(host, needs)).Single(c => c.Tool.Id == "dev-cert").Status.IsSatisfied, "The next run doesn't trust it again.");
     }
 
     private static async Task<IReadOnlyList<ToolCheck>> CheckAsync(TestHost host, ToolNeeds needs)
@@ -1853,5 +2028,6 @@ public class ToolTests
         runner.On("xcodebuild", "-version", 0, "Xcode 26.0");
         runner.Executables["code"] = typeof(ToolTests).Assembly.Location;
         runner.Executables["brew"] = "/opt/homebrew/bin/brew";
+        runner.Executables["curl"] = "/usr/bin/curl";
     }
 }

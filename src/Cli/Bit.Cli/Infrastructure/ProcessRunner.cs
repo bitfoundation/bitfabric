@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.Diagnostics;
+using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Text;
 
@@ -62,7 +63,12 @@ public sealed record ProcessSpec
         return os is HostOs.Windows && line[0] is '"' or '\'' ? "& " + line : line;
     }
 
-    public ProcessSpec WithSudo(IProcessRunner runner) => this with { FileName = "sudo", Arguments = ["-n", runner.FindExecutable(FileName) ?? FileName, .. Arguments], Timeout = null };
+    public ProcessSpec WithSudo(CliServices cli)
+    {
+        string[] proxy = cli.Environment.ProxyVariables is { Count: > 0 } variables ? [$"--preserve-env={string.Join(',', variables)}"] : [];
+
+        return this with { FileName = "sudo", Arguments = ["-n", .. proxy, cli.Runner.FindExecutable(FileName) ?? FileName, .. Arguments], Timeout = null };
+    }
 
     /// <summary>Commands to run in a folder, one a line: Windows PowerShell can't read &amp;&amp;.</summary>
     public static string CommandsIn(string directory, HostOs os, params string[] commands) => string.Join('\n', [$"cd {ShellQuote(directory, os)}", .. commands]);
@@ -275,7 +281,7 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
 
         if (spec.Quiet is false)
         {
-            log.Write($"  exited with {process.ExitCode} in {stopwatch.Elapsed.TotalSeconds:0.0}s");
+            log.Write(string.Create(CultureInfo.InvariantCulture, $"  exited with {process.ExitCode} in {stopwatch.Elapsed.TotalSeconds:0.0}s"));
         }
 
         lock (outputLock)

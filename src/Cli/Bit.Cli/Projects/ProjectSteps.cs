@@ -280,7 +280,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
                     Arguments = ["workload", "install", .. needed],
                     WorkingDirectory = folder,
                     OnOutputLine = progress
-                }.WithSudo(Runner), cancellationToken));
+                }.WithSudo(cli), cancellationToken));
             }
             else
             {
@@ -1155,7 +1155,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             if (await AdministratorNeeds.SudoWorksAsync(cli, cancellationToken) is false)
                 return StepResult.Warning(title, "its system libraries need sudo", followUp);
 
-            dependencies = dependencies.WithSudo(Runner);
+            dependencies = dependencies.WithSudo(cli);
         }
 
         var installed = await RunTwiceInCIAsync(dependencies, cancellationToken);
@@ -1379,13 +1379,15 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
     private async Task<StepResult> GitHubSignInAsync(string withoutIt, Action<string> progress, CancellationToken cancellationToken)
     {
+        // The gh of Ubuntu 24.04 and Debian 13 can't copy the code
+        string[] copy = (await Gh(["auth", "login", "--help"], cancellationToken)).Output.Contains("--clipboard", StringComparison.Ordinal) ? ["--clipboard"] : [];
         using var signIn = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         var codeShown = 0;
 
         var login = Runner.RunAsync(new ProcessSpec
         {
             FileName = "gh",
-            Arguments = ["auth", "login", "--web", "--clipboard", "--git-protocol", "https", "--hostname", "github.com"],
+            Arguments = ["auth", "login", "--web", .. copy, "--git-protocol", "https", "--hostname", "github.com"],
             WorkingDirectory = ExistingDirectory,
             // gh asks whether git should use its sign-in, unless git does already; the user's own git settings change only after the sign-in
             Environment = GitSettings(("credential.https://github.com.helper", "!gh auth git-credential")),
@@ -1588,6 +1590,8 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             // Fail instead of waiting for a password nobody can type, here or in Git Credential Manager's window
             environment["GIT_TERMINAL_PROMPT"] = "0";
             environment["GCM_INTERACTIVE"] = "never";
+            // bit reads what git says when it can't clone
+            environment["LC_ALL"] = "C";
         }
 
         return Runner.RunAsync(new ProcessSpec

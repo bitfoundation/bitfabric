@@ -154,7 +154,7 @@ public static class SetupCommand
 
                 if (name is null)
                 {
-                    return cli.UsageError("not-a-project", $"{repository.Url} is cloned in {directory}, but it isn't a bit Boilerplate project (no *.Web.slnf or *.slnx at its root). If git couldn't check its files out, finish that there first: git restore --source=HEAD :/, then bit setup");
+                    return cli.UsageError("not-a-project", $"{repository.Url} is cloned in {directory}, but it isn't a bit Boilerplate project (no *.Web.slnf or *.slnx at its root). If git couldn't check its files out, finish that there first: git restore --source=HEAD :/, then bit setup. If the clone was interrupted, delete the folder and run this again");
                 }
 
                 (parts, partsError) = projectOptions.Read(parseResult, cli, directory);

@@ -135,6 +135,9 @@ public sealed record ToolAction
 
     public IReadOnlyList<ProcessSpec> Fallback { get; init; } = [];
 
+    /// <summary>The commands for someone who runs them with sudo themselves: the fallback does all the work on its own.</summary>
+    public IReadOnlyList<ProcessSpec> ByHand => Elevation is Elevation.Sudo && Fallback.Count > 0 ? Fallback : Commands;
+
     public Elevation Elevation { get; init; }
 
     public bool Interactive { get; init; }
@@ -224,4 +227,6 @@ public sealed record ToolCheck(Tool Tool, ToolStatus Status, bool Needed, string
     public bool CanInstall => Action is not null;
 
     public bool Required { get; init; } = Needed;
+
+    public bool AfterHomebrew { get; init; }
 }

@@ -1616,14 +1616,27 @@ public class ProjectStepTests
         var project = CreateFakeProject(host, "Contoso");
         host.Runner.Executables["gh"] = "/usr/bin/gh";
         host.Runner.On("gh", "auth login", exitCode);
+        host.Runner.On("gh", "auth login --help", 0, "  -c, --clipboard   Copy one-time OAuth device code to clipboard");
 
         var result = await new ProjectSteps(host.Services, project).GitHubSignInAsync(_ => { }, CancellationToken.None);
 
         Assert.AreEqual(exitCode == 0 ? StepStatus.Succeeded : StepStatus.Warning, result.Status);
-        var gh = host.Runner.Calls.Where(c => c.FileName is "gh").ToList();
+        var gh = host.Runner.Calls.Where(c => c.FileName is "gh" && c.Arguments.Contains("--help") is false).ToList();
         CollectionAssert.AreEqual(new[] { "auth login --web --clipboard --git-protocol https --hostname github.com", "auth setup-git --hostname github.com" }[..(exitCode == 0 ? 2 : 1)],
             gh.Select(c => string.Join(' ', c.Arguments)).ToArray());
         Assert.AreEqual("!gh auth git-credential", gh[0].Environment?["GIT_CONFIG_VALUE_0"], "Without gh as git's helper, gh asks whether to make it that, on top of the code.");
+    }
+
+    [TestMethod]
+    public async Task GitHubSignIn_Should_WorkWithAnOlderGitHubCli()
+    {
+        using var host = new TestHost();
+        var project = CreateFakeProject(host, "Contoso");
+        host.Runner.On("gh", "auth login", call => new ProcessResult { ExitCode = call.Arguments.Contains("--clipboard") ? 1 : 0, Output = call.Arguments.Contains("--help") ? "  -w, --web   Open a browser to authenticate" : "" });
+
+        var result = await new ProjectSteps(host.Services, project).GitHubSignInAsync(_ => { }, CancellationToken.None);
+
+        Assert.AreEqual(StepStatus.Succeeded, result.Status);
     }
 
     [TestMethod]
@@ -1649,6 +1662,7 @@ public class ProjectStepTests
 
             return new ProcessResult { ExitCode = 0 };
         });
+        host.Runner.On("gh", "auth login --help", 0);
 
         var result = await new ProjectSteps(host.Services, project) { SkipRequested = _ => Task.CompletedTask }.GitHubSignInAsync(_ => { }, CancellationToken.None);
 

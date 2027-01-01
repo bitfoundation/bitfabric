@@ -44,6 +44,9 @@ public sealed class CliEnvironment
 
     public bool IsLinux => Os is HostOs.Linux;
 
+    /// <summary>The proxy settings of the terminal, which sudo and Windows' administrator prompt leave behind.</summary>
+    public IReadOnlyList<string> ProxyVariables => [.. new[] { "http_proxy", "https_proxy", "no_proxy", "all_proxy", "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "ALL_PROXY" }.Where(name => GetVariable(name) is not null)];
+
     public string? GetVariable(string name)
     {
         return Variables.TryGetValue(name, out var value) && string.IsNullOrEmpty(value) is false ? value : null;

@@ -14,8 +14,6 @@ public sealed record PackageManagers
 
     public string? Pacman { get; init; }
 
-    public string? Zypper { get; init; }
-
     public string? Snap { get; init; }
 
     public bool HasSudo { get; init; }
@@ -41,7 +39,6 @@ public sealed record PackageManagers
             Apt = runner.FindExecutable("apt-get"),
             Dnf = runner.FindExecutable("dnf"),
             Pacman = runner.FindExecutable("pacman"),
-            Zypper = runner.FindExecutable("zypper"),
             Snap = runner.FindExecutable("snap"),
             HasSudo = runner.FindExecutable("sudo") is not null || environment.IsElevated,
             Distribution = ReadDistribution()
@@ -101,18 +98,23 @@ public sealed record PackageManagers
 
     public ToolAction? LinuxInstall(string toolId, string title, string aptPackages, string dnfPackages, string pacmanPackages, string? afterInstall = null)
     {
-        IReadOnlyList<ProcessSpec>? commands = this switch
+        var action = new ToolAction { ToolId = toolId, Title = title, Elevation = Elevation.Sudo, Commands = [], AfterInstall = afterInstall };
+
+        return this switch
         {
-            { Apt: not null } => [Sudo("apt-get", "update"), Sudo("apt-get", ["install", "-y", .. aptPackages.Split(' ')])],
-            { Dnf: not null } => [Sudo("dnf", ["install", "-y", .. dnfPackages.Split(' ')])],
-            { Pacman: not null } => [Sudo("pacman", ["-Syu", "--noconfirm", "--needed", .. pacmanPackages.Split(' ')])],
+            { Apt: not null } => action with
+            {
+                Commands = [Sudo("apt-get", [.. AptInstall, .. aptPackages.Split(' ')])],
+                Fallback = [Sudo("sh", "-c", $"apt-get update; apt-get {string.Join(' ', AptInstall)} {aptPackages}")]
+            },
+            { Dnf: not null } => action with { Commands = [Sudo("dnf", ["install", "-y", .. dnfPackages.Split(' ')])] },
+            { Pacman: not null } => action with { Title = $"{title}, with an update of the whole system", Commands = [Sudo("pacman", ["-Syu", "--noconfirm", "--needed", .. pacmanPackages.Split(' ')])] },
             _ => null
         };
-
-        return commands is null
-            ? null
-            : new ToolAction { ToolId = toolId, Title = title, Elevation = Elevation.Sudo, Commands = commands, AfterInstall = afterInstall };
     }
+
+    /// <summary>Waits for another program that installs packages, such as the system's own updates, which a new machine runs first.</summary>
+    public static readonly string[] AptInstall = ["-o", "DPkg::Lock::Timeout=300", "install", "-y"];
 
     public static ProcessSpec Sudo(string fileName, params string[] arguments)
     {

@@ -263,5 +263,7 @@ public class TemplateTests
         CollectionAssert.AreEqual(new[] { "NU1301", "MSB3073", "CS0246", "NETSDK1147" }, DiagnosticCodes.Extract(output).ToArray());
         StringAssert.Contains(DiagnosticCodes.FirstErrorLine(output), "NU1301");
         Assert.IsNull(DiagnosticCodes.FirstErrorLine("Restore complete."));
+        Assert.AreEqual("curl: (6) Could not resolve host: get.docker.com", DiagnosticCodes.FirstErrorLine("Downloading\ncurl: (6) Could not resolve host: get.docker.com\n"));
+        Assert.AreEqual("E: Unable to locate package gh", DiagnosticCodes.FirstErrorLine("Reading package lists...\nE: Unable to locate package gh\n"));
     }
 }
