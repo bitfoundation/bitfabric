@@ -9,6 +9,10 @@
         <EnableWindowsTargeting>true</EnableWindowsTargeting>
         <RootNamespace>Bit.Fabric.Client.Windows</RootNamespace>
         <StartupObject>Bit.Fabric.Client.Windows.Program</StartupObject>
+        <!-- The app's name on its About page and in Task Manager. -->
+        <AssemblyTitle>bit Fabric</AssemblyTitle>
+        <!-- Without it, Windows stretches the window on a second monitor with another scaling. -->
+        <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
         <ApplicationIcon>wwwroot\favicon.ico</ApplicationIcon>
         <NoWarn>$(NoWarn);WFO5001</NoWarn>
 

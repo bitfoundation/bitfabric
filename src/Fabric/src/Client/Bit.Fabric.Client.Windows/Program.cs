@@ -93,26 +93,29 @@ public partial class Program
         // theme's own background, so the app does not open on one color and turn another once the page arrives.
         var backgroundColor = WindowsDeviceCoordinator.GetBackgroundColor(isDarkTheme);
 
+        // The Test and Production apps run side by side.
+        var appTitle = AppEnvironment.IsProduction() ? "bit Fabric" : $"bit Fabric ({AppEnvironment.Current})";
+
         var form = new Form()
         {
-            Text = "Bit.Fabric",
-            Height = 768,
-            Width = 1024,
-            MinimumSize = new Size(375, 667),
-            WindowState = FormWindowState.Maximized,
+            Text = appTitle,
             BackColor = backgroundColor,
             FormCaptionBackColor = backgroundColor,
             Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath),
             FormRevealMode = FormRevealMode.Deferred
         };
+        // For a screen at 100 %, and as much larger as this one's scaling asks.
+        form.MinimumSize = form.LogicalToDeviceUnits(new Size(375, 480));
+        form.Size = form.LogicalToDeviceUnits(new Size(1024, 640));
+        form.WindowState = FormWindowState.Maximized;
 
-        // F11 toggles full screen and Escape leaves it. bit Fabric's own app has no kiosk mode.
+        // bit Fabric's own app has no kiosk mode, only full screen. The manager sees only the keys of the form's own thread,
+        // and the page's come through the web view: see KeyUp below.
         fullScreenManagerReferenceToKeepAlive = new KioskModeManager
         {
             ContainerControl = form,
-            TopMostInFullScreen = true,
-            ToggleFullScreenKeys = Keys.F11,
-            EscapeExitsFullScreen = true
+            ToggleFullScreenKeys = Keys.None,
+            EscapeExitsFullScreen = false
         };
         var pubSubService = Services.GetRequiredService<PubSubService>();
         pubSubHandlerReferenceToKeepAlive = pubSubService.Subscribe(ClientAppMessages.PAGE_DATA_CHANGED, async args =>
@@ -120,7 +123,7 @@ public partial class Program
             var (title, _, __) = ((string? title, string?, bool))args!;
             await form.InvokeAsync(() =>
             {
-                form.Text = title ?? "Bit.Fabric";
+                form.Text = title is null ? appTitle : $"{title} - {appTitle}";
             });
         });
 
@@ -160,6 +163,12 @@ public partial class Program
             args.State = COREWEBVIEW2_PERMISSION_STATE.COREWEBVIEW2_PERMISSION_STATE_ALLOW;
         };
 
+        blazorWebView.KeyUp += (_, args) =>
+        {
+            if (args.KeyData is Keys.F11) fullScreenManagerReferenceToKeepAlive.ToggleFullScreen();
+            else if (args.KeyData is Keys.Escape) fullScreenManagerReferenceToKeepAlive.FullScreen = false;
+        };
+
         form.Controls.Add(blazorWebView);
 
         form.Shown += (_, _) => ThreadPool.RegisterWaitForSingleObject(openedAgain, (_, _) => form.BeginInvoke(() => WindowsForeground.BringToFront(form.Handle)), null, Timeout.Infinite, executeOnlyOnce: false);
@@ -183,7 +192,7 @@ public partial class Program
     /// <summary>No page is there yet to show the error on, and without a word the app would only seem not to open.</summary>
     internal static void EndFailedStart(Exception exp)
     {
-        MessageBox.Show($"{AppStrings.AppStartFailed}{Environment.NewLine}{Environment.NewLine}{exp}", "Bit.Fabric", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        MessageBox.Show($"{AppStrings.AppStartFailed}{Environment.NewLine}{Environment.NewLine}{exp}", "bit Fabric", MessageBoxButtons.OK, MessageBoxIcon.Error);
         LogException(exp, reportedBy: nameof(EndFailedStart));
         Environment.Exit(1);
     }

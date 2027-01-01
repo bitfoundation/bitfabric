@@ -42,7 +42,7 @@ public partial class KioskOptions
     public bool Enabled { get; set; }
 
     /// <summary>
-    /// Keeps the display and the machine awake for as long as the app runs.
+    /// Keeps the display and the machine awake while the kiosk runs.
     /// </summary>
     public bool PreventSleep { get; set; }
 }
