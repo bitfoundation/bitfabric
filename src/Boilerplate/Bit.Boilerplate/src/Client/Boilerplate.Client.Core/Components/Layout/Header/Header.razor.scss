@@ -28,6 +28,11 @@ header {
     }
 }
 
+// Without this Chrome scrolls the page as a closing menu gives its button the focus back (specs/workarounds.md).
+header ::deep button {
+    scroll-margin-top: -5rem;
+}
+
 ::deep {
     // A long title, or one in large text, wraps rather than pushing the account menu off a phone's screen.
     .app-header-title {

@@ -142,6 +142,11 @@ $sections-min: 60rem;
     background-image: linear-gradient($bit-color-primary, $bit-color-primary);
 }
 
+// Without this Chrome scrolls the page as a closing menu gives its button the focus back (specs/workarounds.md).
+.top-bar ::deep button {
+    scroll-margin-top: -5rem;
+}
+
 ::deep .menu-button {
     @media (min-width: $sections-min) {
         display: none;

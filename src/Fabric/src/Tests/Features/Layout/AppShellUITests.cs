@@ -93,6 +93,50 @@ public partial class AppShellUITests : AppPageTest
         await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.About}$"));
     }
 
+    /// <summary>A section that opens a menu has the same mark as one that is a page, while a page of its menu is open.</summary>
+    [TestMethod]
+    public async Task ASection_Should_BeMarked_WhileAPageOfItsMenuIsOpen()
+    {
+        await using var server = new AppTestServer(Context);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await Page.SetViewportSizeAsync(1366, 800);
+        await new TestUser(Guid.Empty, TestData.DefaultTestEmail, TestData.DefaultTestPassword).SignIn(Page, server);
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Projects).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+
+        var open = await Background(AppShellPage.Section(Page, AppStrings.AppMenuProduct));
+        Assert.AreNotEqual(await Background(AppShellPage.Section(Page, "Workbench")), open);
+
+        static Task<string> Background(ILocator section) => section.EvaluateAsync<string>("section => getComputedStyle(section.parentElement).backgroundColor");
+    }
+
+    [TestMethod]
+    public async Task ClosingTheMenu_Should_LeaveThePageWhereItIs()
+    {
+        await using var server = new AppTestServer(Context);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        // Low enough for the page to scroll, whatever it holds
+        await Page.SetViewportSizeAsync(320, 480);
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.About).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+
+        await Page.EvaluateAsync("() => { const shell = document.querySelector('.bit-ash-main'); shell.scrollTo({ top: shell.scrollHeight, behavior: 'instant' }); }");
+        var before = await ScrollTop();
+        Assert.IsGreaterThan(50, before);
+
+        await AppShellPage.OpenSheet(Page);
+        Assert.AreEqual("", await AppShellPage.Sheet(Page).EvaluateAsync<string>("sheet => [...sheet.querySelectorAll('.tile-line')].filter(line => line.scrollHeight > line.clientHeight + 1).map(line => line.textContent.trim()).join(', ')"), "These lines end early.");
+
+        await Page.Keyboard.PressAsync("Escape");
+        await Expect(AppShellPage.Sheet(Page)).ToHaveCountAsync(0);
+        await Page.WaitForTimeoutAsync(500);
+        Assert.AreEqual(before, await ScrollTop(), 10);
+
+        Task<double> ScrollTop() => Page.EvaluateAsync<double>("() => document.querySelector('.bit-ash-main').scrollTop");
+    }
+
     /// <summary>
     /// On a phone the sign in at the foot of the menu closes the menu, and its popup stays open over the page: it opens once
     /// the menu's steps are gone from the history, since the popup closes as the address changes.
