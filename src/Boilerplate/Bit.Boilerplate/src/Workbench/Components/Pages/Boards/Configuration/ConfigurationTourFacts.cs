@@ -100,7 +100,7 @@ public static class ConfigurationTourFacts
             new GuideCode(ConfigurationFacts.Refused),
             new GuideText("And the CD refuses to deploy to an environment named Development, where those checks are off:"),
             new GuideCode(ConfigurationFacts.CdRefuses),
-            new GuideCallout(false, "Secret scanners skip these files", "`.github/secret_scanning.yml` (GitHub) and `.gitleaks.toml` (gitleaks) leave every `appsettings.Development.json` out, as it holds only values the app refuses elsewhere. So a secret they do report is worth a look.")
+            new GuideCallout(false, "A key of an outside service doesn't belong here", "`.gitleaks.toml` allows only the sample values of `appsettings.Development.json`, so the git hooks and gitleaks stop on a real key next to them. Yours goes into dotnet user-secrets.")
         ],
         new("smtp", "Your Test environment needs its own mail server. Where does its connection string go?",
         [

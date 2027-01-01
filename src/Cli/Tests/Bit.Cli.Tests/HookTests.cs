@@ -120,8 +120,9 @@ public class HookTests
         using var identity = new GitIdentity(host.Root);
         var repository = await CreateRepositoryAsync(host);
 
-        Write(repository, ".gitleaks.toml", "[extend]\nuseDefault = true\n\n[allowlist]\ndescription = \"Values for a developer's machine only\"\npaths = [\n    '''(^|/)appsettings\\.Development\\.json$''',\n    '''(^|/)AppCertificate\\.key$''',\n]\n");
-        Write(repository, "src/Server/appsettings.Development.json", $"{{ \"GitHub\": {{ \"Token\": \"{gitHubToken}\" }} }}");
+        var template = Path.GetDirectoryName(TestHost.RepositoryFile("src", "Boilerplate", "Bit.Boilerplate", "Boilerplate.slnx"))!;
+        Write(repository, ".gitleaks.toml", File.ReadAllText(Path.Combine(template, ".gitleaks.toml")));
+        Write(repository, "src/Server/appsettings.Development.json", File.ReadAllText(Path.Combine(template, "src", "Server", "Boilerplate.Server.Api", "appsettings.Development.json")));
         Write(repository, "src/Server/AppCertificate.key", privateKey);
         Write(repository, "src/Server/Keys.cs", $"var pem = $\"-----BEGIN {"PRIVATE"} KEY-----\\n{{Body(key)}}\\n-----END {"PRIVATE"} KEY-----\";\nvar sample = \"{gitHubToken}\"; // gitleaks:allow\n");
         Write(repository, ".env.example", "OpenAI__ApiKey=");
@@ -131,6 +132,11 @@ public class HookTests
 
         Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("hook", "pre-commit"), host.Output);
         Assert.AreEqual("", host.Output, "A hook says nothing when all is well.");
+
+        Write(repository, "src/Server/appsettings.Development.json", $"{{ \"GitHub\": {{ \"Token\": \"{gitHubToken}\" }} }}");
+        await GitAsync(repository, "add", "-A");
+        Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("hook", "pre-commit"), "A key of an outside service isn't one of the sample values.");
+        StringAssert.Contains(host.FlatOutput, "src/Server/appsettings.Development.json:1");
     }
 
     [TestMethod]
