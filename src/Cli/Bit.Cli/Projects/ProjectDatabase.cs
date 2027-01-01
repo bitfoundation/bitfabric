@@ -290,7 +290,7 @@ public sealed partial class ProjectDatabase(CliServices cli, ProjectContext proj
     };
 
     private Task<ProcessResult> AspireAsync(string[] arguments, CancellationToken cancellationToken, TimeSpan? timeout = null) =>
-        cli.Runner.RunAsync(new ProcessSpec { FileName = "aspire", Arguments = arguments, WorkingDirectory = project.Directory, Timeout = timeout ?? ToolTimeout }, cancellationToken);
+        cli.Runner.RunAsync(new ProcessSpec { FileName = "aspire", Arguments = arguments, WorkingDirectory = project.Directory, Timeout = timeout ?? ToolTimeout, Quiet = arguments is ["describe", ..] }, cancellationToken);
 
     private Task<ProcessResult> ContainerAsync(string runtime, string[] arguments, CancellationToken cancellationToken) =>
         cli.Runner.RunAsync(new ProcessSpec { FileName = runtime, Arguments = arguments, Timeout = ToolTimeout }, cancellationToken);

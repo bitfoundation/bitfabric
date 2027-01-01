@@ -1,9 +1,10 @@
 ﻿using System.Globalization;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace Bit.Cli.Infrastructure;
 
-public sealed class CliLog : IDisposable
+public sealed partial class CliLog : IDisposable
 {
     private const int KeptLogFiles = 30;
 
@@ -32,7 +33,7 @@ public sealed class CliLog : IDisposable
             try
             {
                 writer ??= Open();
-                writer.WriteLine($"{DateTime.Now:HH:mm:ss.fff} {line}");
+                writer.WriteLine($"{DateTime.Now:HH:mm:ss.fff} {WithoutSecrets(line)}");
             }
             catch (IOException)
             {
@@ -52,6 +53,12 @@ public sealed class CliLog : IDisposable
         }
     }
 
+    /// <summary>The line without what is known to be a secret by its shape: who signs in to an address, such as https://user:token@github.com, a password in a connection string, and a GitHub token.</summary>
+    public static string WithoutSecrets(string line) => SecretRegex().Replace(line, "***");
+
+    [GeneratedRegex(@"(?<=://)[^/\s@""']+(?=@)|(?<=(?:password|pwd|secret|token|accountkey|accesskey|apikey)=)[^;\s""']+|\b(?:gh[opsur]|github_pat)_\w+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex SecretRegex();
+
     private StreamWriter Open()
     {
         Directory.CreateDirectory(directory!);
@@ -63,8 +70,10 @@ public sealed class CliLog : IDisposable
 
         RemoveOldLogs();
 
-        FilePath = Path.Combine(directory!, string.Create(CultureInfo.InvariantCulture, $"{name}-{DateTime.Now:yyyyMMdd-HHmmss}-{Environment.ProcessId}.log"));
-        return new StreamWriter(new FileStream(FilePath, FileMode.Create, FileAccess.Write, FileShare.Read), new UTF8Encoding(false)) { AutoFlush = true };
+        var file = Path.Combine(directory!, string.Create(CultureInfo.InvariantCulture, $"{name}-{DateTime.Now:yyyyMMdd-HHmmss}-{Environment.ProcessId}.log"));
+        var log = new StreamWriter(new FileStream(file, FileMode.Create, FileAccess.Write, FileShare.Read), new UTF8Encoding(false)) { AutoFlush = true };
+        FilePath = file;
+        return log;
     }
 
     private void RemoveOldLogs()

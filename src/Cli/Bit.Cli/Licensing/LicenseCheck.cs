@@ -2,6 +2,7 @@
 using System.Globalization;
 using System.Security.Cryptography;
 using Bit.Cli.Infrastructure;
+using Bit.Cli.Projects;
 using Bit.Cli.Telemetry;
 using Spectre.Console;
 
@@ -69,7 +70,20 @@ public sealed class LicenseCheck(CliServices cli)
     /// <summary>Before a command that works on the project in <paramref name="folder"/>: true when the command goes on.</summary>
     public async Task<bool> BeforeCommandAsync(string folder, CancellationToken cancellationToken)
     {
-        if (Options.ChecksCommands is false || BitJsonFile.Find(folder) is not { } bitJson || IsLicensed(bitJson) is false)
+        if (Options.ChecksCommands is false)
+            return true;
+
+        if (BitJsonFile.Find(folder) is not { } bitJson)
+        {
+            if (ProjectBit.FindFile(folder) is { } file)
+            {
+                cli.Console.Warn($"bit can't read {file}, so it doesn't know this project's version or license. If it has merge conflict marks or a name twice, solve them first.");
+            }
+
+            return true;
+        }
+
+        if (IsLicensed(bitJson) is false)
             return true;
 
         if (bitJson.ProjectId is null)

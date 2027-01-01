@@ -64,7 +64,7 @@ public sealed class LicenseServer(LicenseOptions options, CliLog log)
             {
                 if (response.IsSuccessStatusCode is false)
                 {
-                    log.Write($"bit Fabric answered {request.RequestUri} with {(int)response.StatusCode}.");
+                    log.Write($"bit Fabric answered {request.RequestUri?.GetLeftPart(UriPartial.Path)} with {(int)response.StatusCode}.");
 
                     if (response.StatusCode is not HttpStatusCode.Conflict)
                         return default;
@@ -79,7 +79,7 @@ public sealed class LicenseServer(LicenseOptions options, CliLog log)
         }
         catch (Exception exp) when (exp is HttpRequestException or TaskCanceledException or JsonException or InvalidOperationException && cancellationToken.IsCancellationRequested is false)
         {
-            log.Write($"bit Fabric couldn't be reached for {request.RequestUri}: {exp.Message}");
+            log.Write($"bit Fabric couldn't be reached for {request.RequestUri?.GetLeftPart(UriPartial.Path)}: {exp.Message}");
             return default;
         }
     }

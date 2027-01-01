@@ -34,7 +34,7 @@ public sealed class CliSettings
             if (File.Exists(path) is false || File.ReadAllText(path) is not { } text || string.IsNullOrWhiteSpace(text))
                 return [];
 
-            return JsonNode.Parse(text, documentOptions: new() { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true }) as JsonObject;
+            return JsonNode.Parse(text, documentOptions: new() { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true, AllowDuplicateProperties = false }) as JsonObject;
         }
         catch (Exception exp) when (exp is JsonException or IOException or UnauthorizedAccessException)
         {

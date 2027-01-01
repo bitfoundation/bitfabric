@@ -624,7 +624,7 @@ public sealed partial class Outdated(CliServices cli, string folder)
         if (cli.Runner.FindExecutable("gh") is null)
             return null;
 
-        var auth = await cli.Runner.RunAsync(new ProcessSpec { FileName = "gh", Arguments = ["auth", "token"], Timeout = TimeSpan.FromSeconds(10) }, cancellationToken);
+        var auth = await cli.Runner.RunAsync(new ProcessSpec { FileName = "gh", Arguments = ["auth", "token"], Timeout = TimeSpan.FromSeconds(10), Quiet = true }, cancellationToken);
         return auth.Succeeded && auth.Output.Trim() is { Length: > 0 } fromGh && fromGh.Contains(' ', StringComparison.Ordinal) is false ? fromGh : null;
     }
 

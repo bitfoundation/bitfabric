@@ -94,7 +94,7 @@ public sealed class BitJsonFile
         {
             var text = File.ReadAllText(path);
 
-            return JsonNode.Parse(text, documentOptions: new() { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true }) is JsonObject root
+            return JsonNode.Parse(text, documentOptions: new() { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true, AllowDuplicateProperties = false }) is JsonObject root
                 ? new BitJsonFile(path, root, text)
                 : null;
         }

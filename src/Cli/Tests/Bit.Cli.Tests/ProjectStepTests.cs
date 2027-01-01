@@ -595,6 +595,7 @@ public class ProjectStepTests
         Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail);
         Assert.AreEqual("https://localhost:2030/login?t=abc", steps.Running!.DashboardUrl);
         Assert.AreEqual("http://localhost:5030", steps.Running.AppUrl);
+        Assert.IsTrue(host.Runner.Calls.Where(c => c.Arguments.FirstOrDefault() is "describe").All(c => c.Quiet), "It writes the app's connection strings, which bit's log leaves out.");
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "stop"), "A project that keeps running isn't stopped.");
 
         await steps.Running.StopAsync(true);
