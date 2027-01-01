@@ -8,7 +8,6 @@ namespace Bit.Cli.Tests;
 public class CliLogTests
 {
     [TestMethod]
-    [OSCondition(ConditionMode.Exclude, OperatingSystems.Windows)]
     public void TheLogs_Should_BeTheUsersAlone()
     {
         using var host = new TestHost();
@@ -17,7 +16,10 @@ public class CliLogTests
         using var log = new CliLog(host.Environment.LogsDirectory, "test");
         log.Write("a line");
 
-        Assert.AreEqual(UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute, File.GetUnixFileMode(host.Environment.LogsDirectory));
+        if (OperatingSystem.IsLinux() || OperatingSystem.IsMacOS())
+        {
+            Assert.AreEqual(UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute, File.GetUnixFileMode(host.Environment.LogsDirectory));
+        }
     }
 
     [TestMethod]

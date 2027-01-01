@@ -63,7 +63,7 @@ public sealed partial class CliLog : IDisposable
     {
         Directory.CreateDirectory(directory!);
 
-        if (OperatingSystem.IsWindows() is false)
+        if (OperatingSystem.IsLinux() || OperatingSystem.IsMacOS())
         {
             File.SetUnixFileMode(directory!, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
         }
