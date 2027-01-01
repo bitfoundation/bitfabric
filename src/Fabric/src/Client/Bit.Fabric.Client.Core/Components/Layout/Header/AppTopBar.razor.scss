@@ -14,7 +14,7 @@
     align-items: center;
     // Above the bottom bar and the assistant's button: the sign-out dialog opens inside the header.
     z-index: calc(#{$bit-zindex-base} + 1);
-    padding: 0.5rem;
+    padding: 0.5rem min(0.5rem, 2.25vw);
     background-color: $bit-color-background-primary;
     transition: box-shadow $bit-motion-duration $bit-motion-easing;
     --bit-Button-text-color: #{$bit-color-foreground-primary};
@@ -64,6 +64,10 @@
     font-weight: $bit-typography-fw-bold;
     font-size: 1.125rem;
     letter-spacing: -0.01em;
+
+    @include lt-md {
+        font-size: min(1.125rem, 5vw);
+    }
 }
 
 .sections {
@@ -106,16 +110,15 @@
 }
 
 ::deep .get-started {
+    // 0 where the screen is narrower than 22.5rem, counted in the text size, which a media query does not follow.
+    --room: max(0px, (100vw - 22.5rem + 1px) * 99);
+
     @include lt-md {
         --bit-Button-min-height: 2rem;
-        --bit-Button-padding: 0.25rem 0.75rem;
-        --bit-Button-font-size: #{$bit-typography-body2-font-size};
-    }
-
-    // On the narrowest phones its icon's room keeps the account's button on the screen.
-    @media (max-width: 359px) {
-        --bit-Button-gap: 0;
-        --bit-Button-icon-size: 0;
+        --bit-Button-gap: min(var(--room), 0.5rem);
+        --bit-Button-icon-size: min(var(--room), 1.125rem);
+        --bit-Button-padding: 0.25rem clamp(0.375rem, var(--room), 0.75rem);
+        --bit-Button-font-size: min(#{$bit-typography-body2-font-size}, 4.45vw);
     }
 }
 

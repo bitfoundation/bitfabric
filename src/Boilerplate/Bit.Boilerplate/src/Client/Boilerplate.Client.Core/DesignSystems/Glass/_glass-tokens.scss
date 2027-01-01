@@ -254,7 +254,7 @@ $glass-spring-bouncy: linear(0, 0.075, 0.241, 0.436, 0.62, 0.772, 0.887, 0.965, 
 }
 
 // A size of the iOS type ramp at the default text size (Large), following the size the user picked (the browser's in rem,
-// iOS's through glass.ts) up to the largest before the accessibility sizes, where Body is 23.
+// iOS's through textSize.ts) up to the largest before the accessibility sizes, where Body is 23.
 @function glass-pt($size) {
     @return min(calc(var(--glass-text-scale, 1) * #{math.div($size, 16)}rem), #{math.div(math.round(math.div($size * 2300, 17)), 100)}px);
 }

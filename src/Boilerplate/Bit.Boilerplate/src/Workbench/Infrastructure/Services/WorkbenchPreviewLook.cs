@@ -9,10 +9,14 @@ public static class WorkbenchPreviewLook
 
         if (scenario.TextScale != 100)
         {
-            // Glass follows an iPhone's or an iPad's text size in its letters alone, up to 23pt where 17 is the usual (See glass.ts).
-            style += scenario.DesignSystem.Key is "glass" && scenario.DevicePreset is { IsHandheld: true, IsAndroid: false }
-                ? FormattableString.Invariant($"--glass-text-scale:{Math.Min(scenario.TextScale / 100d, 23 / 17d)};")
-                : FormattableString.Invariant($"font-size:{scenario.TextScale}%;");
+            // An iPhone's or an iPad's text size reaches the app up to 23pt where 17 is the usual (See textSize.ts).
+            var isIPhoneOrIPad = scenario.DevicePreset is { IsHandheld: true, IsAndroid: false };
+            var textScale = isIPhoneOrIPad ? Math.Min(scenario.TextScale, 23 * 100d / 17) : scenario.TextScale;
+
+            // Glass follows it in its letters alone.
+            style += isIPhoneOrIPad && scenario.DesignSystem.Key is "glass"
+                ? FormattableString.Invariant($"--glass-text-scale:{textScale / 100};")
+                : FormattableString.Invariant($"font-size:{textScale:0.##}%;");
         }
 
         return style;

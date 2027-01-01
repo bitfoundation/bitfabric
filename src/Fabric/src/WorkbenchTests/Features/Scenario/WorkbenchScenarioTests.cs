@@ -77,6 +77,17 @@ public class WorkbenchScenarioTests
     }
 
     [TestMethod]
+    public void AnIPhonesView_Should_GrowNoLargerThanAnIPhonesText()
+    {
+        Assert.AreEqual("font-size:130%;", RootStyle("iphone-18-pro", 130));
+        Assert.AreEqual("font-size:135.29%;", RootStyle("iphone-18-pro", 200));
+        Assert.AreEqual("font-size:135.29%;", RootStyle("ipad-mini", 200));
+        Assert.AreEqual("font-size:200%;", RootStyle("pixel-10", 200));
+
+        static string RootStyle(string device, int textScale) => WorkbenchPreviewLook.GetRootStyle(new() { Device = device, TextScale = textScale });
+    }
+
+    [TestMethod]
     public void ACaption_Should_BeTrimmedCutAndOnlyWrittenWithABackdrop()
     {
         var longCaption = new string('x', WorkbenchScenario.MaxCaptionLength + 50);

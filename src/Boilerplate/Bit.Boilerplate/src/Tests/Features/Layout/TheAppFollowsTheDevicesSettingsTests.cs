@@ -40,4 +40,36 @@ public class TheAppFollowsTheDevicesSettingsTests : AppPageTest
         await Expect(page).ToHaveCSSAsync("scroll-behavior", "auto");
         await Expect(dot).ToHaveCSSAsync("animation-name", "none");
     }
+
+    /// <summary>Chromium has no iPhone's system font, so the page reads its size from what the test sets.</summary>
+    [TestMethod]
+    public async Task AnIPhonesTextSize_Should_EnlargeThePagesText()
+    {
+        await using var server = new AppTestServer(Context);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await Page.AddInitScriptAsync("""
+            window.systemBody = 23;
+            Object.defineProperty(navigator, 'userAgent', { get: () => 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X)' });
+            const supports = CSS.supports;
+            CSS.supports = (...query) => query[1] === '-apple-system-body' || supports.apply(CSS, query);
+            const read = window.getComputedStyle;
+            window.getComputedStyle = (element, pseudo) => element.localName === 'span' && element.parentElement === document.body && element.style.visibility === 'hidden'
+                ? { fontSize: `${window.systemBody}px` }
+                : read.call(window, element, pseudo);
+            """);
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.SignIn).ToString());
+
+        // Glass sizes its letters alone, and smaller ones too.
+        var isGlass = AppDesignSystems.Current.Key is "glass";
+        var page = Page.Locator("html");
+        await Expect(page).ToHaveCSSAsync(isGlass ? "--glass-text-scale" : "font-size", isGlass ? "1.3529" : "21.6464px");
+
+        // Changed in the iPhone's settings meanwhile: larger, smaller than usual, an accessibility size, and the usual one.
+        foreach (var (body, size, glassScale) in new[] { (19, "17.8816px", "1.1176"), (14, "16px", "0.8235"), (53, "21.6464px", "1.3529"), (17, "16px", "1.0000") })
+        {
+            await Page.EvaluateAsync("body => { window.systemBody = body; document.dispatchEvent(new Event('visibilitychange')); }", body);
+            await Expect(page).ToHaveCSSAsync(isGlass ? "--glass-text-scale" : "font-size", isGlass ? glassScale : size);
+        }
+    }
 }

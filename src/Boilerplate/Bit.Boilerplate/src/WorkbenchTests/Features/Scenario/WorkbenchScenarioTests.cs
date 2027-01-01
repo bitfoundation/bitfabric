@@ -88,6 +88,20 @@ public class WorkbenchScenarioTests
         Assert.AreSame(AppDesignSystems.Current, WorkbenchScenario.Parse("?design=no-such-design").DesignSystem);
     }
 
+    /// <summary>Glass grows its letters alone (See GlassUITests).</summary>
+    [TestMethod]
+    public void AnIPhonesView_Should_GrowNoLargerThanAnIPhonesText()
+    {
+        if (AppDesignSystems.Current.Key is "glass") return;
+
+        Assert.AreEqual("font-size:130%;", RootStyle("iphone-18-pro", 130));
+        Assert.AreEqual("font-size:135.29%;", RootStyle("iphone-18-pro", 200));
+        Assert.AreEqual("font-size:135.29%;", RootStyle("ipad-mini", 200));
+        Assert.AreEqual("font-size:200%;", RootStyle("pixel-10", 200));
+
+        static string RootStyle(string device, int textScale) => WorkbenchPreviewLook.GetRootStyle(new() { Device = device, TextScale = textScale });
+    }
+
     [TestMethod]
     public void ACaption_Should_BeTrimmedCutAndOnlyWrittenWithABackdrop()
     {

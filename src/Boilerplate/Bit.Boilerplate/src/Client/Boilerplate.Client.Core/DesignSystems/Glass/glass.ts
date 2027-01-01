@@ -1,11 +1,6 @@
 // The Glass design system's behavior that its styles (_glass.scss) can't draw alone: refraction where the engine draws it,
-// the cheap glass of a low-end Android, the user's text size on iOS, the large title that collapses into the bar, and the
-// sheet that turns opaque once it fills the screen.
-
-// Body at the largest text size before the accessibility sizes (xxxLarge) and at the smallest (xSmall).
-const largestBody = 23;
-const smallestBody = 14;
-const defaultBody = 17;
+// the cheap glass of a low-end Android, the large title that collapses into the bar, and the sheet that turns opaque once it
+// fills the screen.
 
 class Glass {
     public static init() {
@@ -27,8 +22,6 @@ class Glass {
                 Glass.addRefractionFilter();
             }
 
-            Glass.followTextSize();
-            document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && Glass.followTextSize());
             document.addEventListener('scroll', () => Glass.isActive() && Glass.collapseTitles(), { capture: true, passive: true });
 
             const observer = new MutationObserver(() => Glass.watch());
@@ -86,28 +79,6 @@ class Glass {
             + `</filter>`;
 
         document.body.appendChild(svg);
-    }
-
-    // iOS's text size reaches the page only through the system font keywords, so a probe reads Body in it and the ramp
-    // scales by its ratio to the default Large, up to the last size before the accessibility sizes.
-    private static followTextSize() {
-        if (CSS.supports('font', '-apple-system-body') === false || Glass.isIOS() === false) return;
-
-        const probe = document.createElement('span');
-        probe.style.cssText = 'font: -apple-system-body; position: absolute; visibility: hidden;';
-        document.body.appendChild(probe);
-        const body = parseFloat(getComputedStyle(probe).fontSize);
-        probe.remove();
-
-        if (Number.isFinite(body) === false || body <= 0) return;
-
-        const scale = Math.min(Math.max(body, smallestBody), largestBody) / defaultBody;
-        document.documentElement.style.setProperty('--glass-text-scale', scale.toFixed(4));
-    }
-
-    // macOS's -apple-system-body is its own 13pt, which follows no setting.
-    private static isIOS() {
-        return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     }
 
     private static collapsePending = false;

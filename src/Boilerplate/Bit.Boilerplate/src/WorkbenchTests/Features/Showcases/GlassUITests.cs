@@ -109,7 +109,7 @@ public class GlassUITests : ShowcaseUITest
     [TestMethod, Surfaces(WorkbenchSurface.PhoneWithoutAgent)]
     public async Task AnIPhonesView_Should_GrowItsLettersAloneAndDrawNoRefraction(WorkbenchSurface surface)
     {
-        // The page's rem stays. Body grows from 17 to 22.1, and at 200% to 23, the largest an iPhone gives it (See glass.ts).
+        // The page's rem stays. Body grows from 17 to 22.1, and at 200% to 23, the largest an iPhone gives it (See textSize.ts).
         foreach (var (textScale, body) in new[] { (130, "22.1px"), (200, "23px") })
         {
             await OpenTheThemePage("buttons", "light", query: $"&device=iphone-18-pro&text={textScale}");
