@@ -1,8 +1,10 @@
 @*+:cnd:noEmit*@
 @inherits AppComponentBase
 
-@* The app's menu: each item in the order it shows, inside an AuthorizeView with the policy its page asks for,
-   so it shows only to someone who may open the page. A group none of whose items shows isn't shown either. *@
+@* The app's menu: each item in the order it shows, inside an AuthorizeView with the feature its page asks for, so it
+   shows only to someone who may open the page; what else the page asks of the session, such as a verified one, isn't
+   asked here (specs/sessions.md). A group none of whose items shows isn't shown either. The menu renders only as its
+   entries come and go, so what changes by itself in one, such as a count, is a component of its own that listens for it. *@
 @*#if (module == "Sales")*@
 @*#if (IsInsideProjectTemplate == true)*@
 @* The template's own tree holds both menus, and shows the nav panel's. *@
@@ -11,8 +13,8 @@
     @*#endif*@
 <AppNavMenu>
     @* Coming soon: the store's own pages, each of which opens ComingSoonPage for now. As your app gets one
-       of them, point its item at the page; remove an item, or this whole group, along with its PageUrls
-       constant and the route in ComingSoonPage. *@
+       of them, take its Soon tag away here, its [NoIndex] in PageUrls and its route in ComingSoonPage; remove
+       an item, or this whole group, along with its PageUrls constant and that route. *@
     <AppNavGroup Text="@Localizer[nameof(AppStrings.NavMenuStore)]" IconName="@BitIconName.Shop" Line="@Localizer[nameof(AppStrings.NavMenuStoreLine)]">
         <AppNavItem Text="@Localizer[nameof(AppStrings.NavMenuOrders)]" IconName="@BitIconName.ShoppingCart" Url="@PageUrls.Orders" Line="@Localizer[nameof(AppStrings.NavMenuOrdersLine)]">
             <BitTag Text="@Localizer[nameof(AppStrings.NavMenuSoon)]" Size="BitSize.Small" Variant="BitVariant.Outline" />

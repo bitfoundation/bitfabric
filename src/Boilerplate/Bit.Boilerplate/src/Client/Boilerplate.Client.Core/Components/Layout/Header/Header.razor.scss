@@ -29,6 +29,12 @@ header {
 }
 
 ::deep {
+    // A long title, or one in large text, wraps rather than pushing the account menu off a phone's screen.
+    .app-header-title {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
     .menu-btn {
         @include gt-sm {
             display: none;

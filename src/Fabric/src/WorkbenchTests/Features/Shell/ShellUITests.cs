@@ -687,7 +687,7 @@ public class ShellUITests : ShellPageTest
         await OpenPreview("theme");
 
         await Press(Page.Locator(".persona").First);
-        await Press(Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Light, Exact = true }).Locator("visible=true"));
+        await Press(Page.GetByRole(AriaRole.Radio, new() { Name = AppStrings.Dark, Exact = true }).Locator("visible=true"));
 
         await Expect(Page.Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
         await Expect(Page).ToHaveURLAsync(new Regex("theme=dark"));
@@ -787,7 +787,7 @@ public class ShellUITests : ShellPageTest
 
         // A change keeps the device in the address, for whoever opens it on a desktop.
         await Press(View().Locator(".persona").First);
-        await Press(View().GetByRole(AriaRole.Button, new() { Name = AppStrings.Light, Exact = true }));
+        await Press(View().GetByRole(AriaRole.Radio, new() { Name = AppStrings.Dark, Exact = true }));
 
         await Expect(Page).ToHaveURLAsync(new Regex(@"theme=dark&device=ipad-mini$"));
     }

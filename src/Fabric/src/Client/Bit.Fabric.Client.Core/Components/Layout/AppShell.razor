@@ -4,7 +4,7 @@
 
 @* TrackScrollState lifts the top bar and, where the browser can't follow the scroll in CSS, takes the bottom bar away
    once the page leaves its top; the named scroll timeline lets the bottom bar follow the scroll (See NavBar.razor.scss). *@
-<BitAppShell PersistScroll TrackScrollState ScrollPadding="5rem 0 4rem" Styles="@(new() { Main = "scroll-timeline:--app-scroll block" })">
+<BitAppShell PersistScroll ScrollRestoration="BitAppShellScrollRestoration.History" TrackScrollState ScrollPadding="5rem 0 4rem" Styles="@(new() { Main = "scroll-timeline:--app-scroll block" })">
     <main class="@GetMainCssClass()">
         <div class="main-container">
             <div class="main-body">

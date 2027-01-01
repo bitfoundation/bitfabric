@@ -2,6 +2,11 @@
 @import '../../Styles/abstracts/_media-queries.scss';
 @import '../../Styles/abstracts/_bit-css-variables.scss';
 
+//#if (module != "Sales")
+// It grows with the text, up to where the page would be left with too little.
+$nav-panel-width: min(18.75rem, 40vw);
+
+//#endif
 main {
     width: 100%;
     min-height: 100%;
@@ -24,7 +29,7 @@ main {
         // The bar is above the page rather than beside it (AppTopBar)
         width: 100%;
         //#else
-        width: calc(100% - 300px);
+        width: calc(100% - #{$nav-panel-width});
 
         @include lt-md {
             width: 100%;
@@ -125,7 +130,7 @@ main {
     //#if (module != "Sales")
     // The nav panel AppNavPanel draws
     .nav-panel {
-        --bit-NavPanel-width: 300px;
+        --bit-NavPanel-width: #{$nav-panel-width};
 
         // The drawer runs to the screen's edges, with its items inside the safe area.
         @include lt-md {

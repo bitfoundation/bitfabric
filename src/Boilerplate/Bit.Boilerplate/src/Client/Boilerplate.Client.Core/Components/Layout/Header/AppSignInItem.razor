@@ -1,6 +1,6 @@
 @inherits AppComponentBase
 
-@* One way in: Sign in opens the quick sign-in dialog, and the arrow at its end the sign-in page *@
+@* One way in: Sign in opens the quick sign-in dialog, and the arrow at its end the sign-in page. Under it, Sign up *@
 <div class="sign-in-item @(IconOnly ? null : "full")">
     <BitActionButton FullWidth="IconOnly is false"
                      IconOnly="IconOnly"
@@ -16,9 +16,20 @@
         <BitButton IconOnly
                    Size="BitSize.Small"
                    Variant="BitVariant.Text"
-                   Href="@SignInPageUrl"
+                   Href="@UrlOf(PageUrls.SignIn)"
                    IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.ArrowTallUpLeft : BitIconName.ArrowTallUpRight)"
                    Title="@Localizer[nameof(AppStrings.OpenSignInPage)]"
                    AriaLabel="@Localizer[nameof(AppStrings.OpenSignInPage)]" />
     }
 </div>
+@if (FeatureSwitches.SignUp)
+{
+    <BitActionButton FullWidth="IconOnly is false"
+                     IconOnly="IconOnly"
+                     IconName="@BitIconName.AddFriend"
+                     Href="@UrlOf(PageUrls.SignUp)"
+                     Title="@Localizer[nameof(AppStrings.SignUp)]"
+                     AriaLabel="@Localizer[nameof(AppStrings.SignUp)]">
+        @Localizer[nameof(AppStrings.SignUp)]
+    </BitActionButton>
+}

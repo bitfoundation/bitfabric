@@ -6,7 +6,7 @@
 
 @* TrackScrollState lifts the top bar and, where the browser can't follow the scroll in CSS, takes the bottom bar away
    once the page leaves its top; the named scroll timeline lets the bottom bar follow the scroll (See LandingNavBar.razor.scss). *@
-<BitAppShell PersistScroll TrackScrollState ScrollPadding="5rem 0 4rem" Styles="@(new() { Main = "scroll-timeline:--app-scroll block" })">
+<BitAppShell PersistScroll ScrollRestoration="BitAppShellScrollRestoration.History" TrackScrollState ScrollPadding="5rem 0 4rem" Styles="@(new() { Main = "scroll-timeline:--app-scroll block" })">
     <div class="site">
         @* The page's own address, since the document's base is the home page. Blazor only scrolls to the anchor. *@
         <a class="skip" href="@($"{new Uri(NavigationManager.Uri).AbsolutePath}#main")" onclick="document.getElementById('main').focus()">@Localizer[nameof(LandingStrings.SkipToContent)]</a>

@@ -13,16 +13,6 @@
             <AuthorizeView>
                 <NotAuthorized>
                     <AppSignInItem IconOnly="isNavPanelToggled" OnClick="WrapHandled(ModalSignIn)" />
-                    @if (FeatureSwitches.SignUp)
-                    {
-                        <BitActionButton IconOnly="isNavPanelToggled"
-                                         IconName="@BitIconName.AddFriend"
-                                         Title="@Localizer[nameof(AppStrings.SignUp)]"
-                                         AriaLabel="@Localizer[nameof(AppStrings.SignUp)]"
-                                         Href="@($"{CultureInfoManager.GetCurrentCultureUrl(PageUrls.SignUp)}?return-url={Uri.EscapeDataString(NavigationManager.GetRelativePath())}")">
-                            @Localizer[nameof(AppStrings.SignUp)]
-                        </BitActionButton>
-                    }
                 </NotAuthorized>
             </AuthorizeView>
             @if (isNavPanelToggled is false)
@@ -36,7 +26,7 @@
                                      Title="@Localizer[nameof(AppStrings.CurrentTenant)]"
                                      NoWrap>
                         <BitText Typography="BitTypography.Caption1">
-                            @(string.IsNullOrWhiteSpace(CurrentTenant.Title) ? CurrentTenant.Name : CurrentTenant.Title)
+                            @CurrentTenant.DisplayName
                         </BitText>
                     </BitActionButton>
                 }

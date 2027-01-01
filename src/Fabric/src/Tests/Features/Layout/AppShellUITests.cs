@@ -132,13 +132,21 @@ public partial class AppShellUITests : AppPageTest
         await Expect(html).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
 
         await AppShellPage.OpenAccountMenu(Page, AppStrings.AccountMenuTitle);
-        await AppShellPage.AccountMenu(Page).GetByRole(AriaRole.Button, new() { Name = AppStrings.Dark, Exact = true }).ClickAsync();
+        await Expect(AppShellPage.ThemeChoice(Page, AppStrings.SameAsDevice)).ToBeCheckedAsync();
+        await AppShellPage.ThemeChoice(Page, AppStrings.Light).ClickAsync();
 
         await Expect(html).ToHaveAttributeAsync("bit-theme", new Regex("light"));
-        await Expect(AppShellPage.AccountMenu(Page).GetByRole(AriaRole.Button, new() { Name = AppStrings.Light, Exact = true })).ToBeVisibleAsync();
+        await Expect(AppShellPage.ThemeChoice(Page, AppStrings.Light)).ToBeCheckedAsync();
 
         await Page.ReloadAsync(new() { WaitUntil = WaitUntilState.NetworkIdle });
 
+        await Expect(html).ToHaveAttributeAsync("bit-theme", new Regex("light"));
+        await Page.WaitForBlazorInteractive();
+
+        // And back to the device's own, whichever it is by then.
+        await AppMenuUtils.ClickItem(Page, AppStrings.SameAsDevice, AriaRole.Radio);
+        await Expect(html).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
+        await Page.EmulateMediaAsync(new() { ColorScheme = ColorScheme.Light });
         await Expect(html).ToHaveAttributeAsync("bit-theme", new Regex("light"));
     }
 

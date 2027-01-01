@@ -42,12 +42,12 @@ public abstract partial class ThemeAndAccentTestsBase : AppTestBase
         await Expect(page.Locator("html")).ToHaveAttributeAsync("bit-theme", ThemeName(dark));
     }
 
-    /// <summary>Through the menu's Light / Dark entry, which is named after the theme in use.</summary>
+    /// <summary>Through the other theme's button in the menu's Theme row.</summary>
     protected async Task ToggleTheme(IPage page)
     {
         var dark = await IsDark(page);
 
-        await ClickAppMenuItem(page, dark ? AppStrings.Dark : AppStrings.Light);
+        await ClickAppMenuItem(page, dark ? AppStrings.Light : AppStrings.Dark, AriaRole.Radio);
 
         await ExpectTheme(page, dark: !dark);
     }

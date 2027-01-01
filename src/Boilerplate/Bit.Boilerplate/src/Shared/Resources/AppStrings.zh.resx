@@ -175,6 +175,12 @@
   <data name="Light" xml:space="preserve">
     <value>浅色</value>
   </data>
+  <data name="SameAsDevice" xml:space="preserve">
+    <value>与设备相同</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>主题</value>
+  </data>
   <data name="Language" xml:space="preserve">
     <value>语言</value>
   </data>
@@ -588,12 +594,6 @@
   </data>
   <data name="Notifications" xml:space="preserve">
     <value>通知</value>
-  </data>
-  <data name="TurnNotificationsOn" xml:space="preserve">
-    <value>开启通知</value>
-  </data>
-  <data name="TurnNotificationsOff" xml:space="preserve">
-    <value>关闭通知</value>
   </data>
   <data name="TestPushNotificationTitle" xml:space="preserve">
     <value>推送通知已开启</value>

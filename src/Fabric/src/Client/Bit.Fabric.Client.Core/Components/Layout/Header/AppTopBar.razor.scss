@@ -3,6 +3,9 @@
 @import '../../../Styles/abstracts/_media-queries.scss';
 @import '../../../Styles/abstracts/_bit-css-variables.scss';
 
+// The width the sections need. In rem, so in large text they move into the sheet too, rather than push the account menu out.
+$sections-min: 60rem;
+
 // The sections read as text on the page, and a soft shade marks the one pointed at, open or shown
 .top-bar {
     top: 0;
@@ -60,6 +63,12 @@
     }
 }
 
+.top-bar ::deep .logo-image {
+    @media (max-width: 12rem) {
+        display: none;
+    }
+}
+
 .logo-word {
     font-weight: $bit-typography-fw-bold;
     font-size: 1.125rem;
@@ -67,17 +76,17 @@
 }
 
 .sections {
-    gap: 0.125rem;
-    display: flex;
-    // One line of text, although Persian and Latin names stand at different heights in their fonts.
-    align-items: baseline;
+    display: none;
 
-    @include lt-md {
-        display: none;
+    @media (min-width: $sections-min) {
+        gap: 0.125rem;
+        display: flex;
+        // One line of text, although Persian and Latin names stand at different heights in their fonts.
+        align-items: baseline;
     }
 
-    // Below 1280px the sections share the bar with the ways in, so their buttons sit closer
-    @include md {
+    // Below 80rem the sections share the bar with the ways in, so their buttons sit closer
+    @media (max-width: 79.99rem) {
         --bit-Button-padding: 0.3125rem 0.5rem;
         --bit-DropMenu-padding: 0.3125rem 0.5rem;
     }
@@ -92,6 +101,14 @@
     --bit-DropMenu-text-background: #{$bit-color-background-secondary};
 }
 
+// The shade alone can hardly be seen, so a line in the app's color goes with it
+::deep .section.current {
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: 1.5rem $bit-shape-border-width-thick;
+    background-image: linear-gradient($bit-color-primary, $bit-color-primary);
+}
+
 .end {
     gap: 0.25rem;
     display: flex;
@@ -100,7 +117,7 @@
 }
 
 ::deep .wide-only {
-    @include lt-md {
+    @media (max-width: #{$sections-min - 0.01rem}) {
         display: none;
     }
 }
@@ -112,15 +129,20 @@
         --bit-Button-font-size: #{$bit-typography-body2-font-size};
     }
 
-    // On the narrowest phones its icon's room keeps the account's button on the screen.
-    @media (max-width: 359px) {
+    // On the narrowest phones its icon's room keeps the account's button on the screen, and in large text all of its room does:
+    // the sheet has it too.
+    @media (max-width: 22.49rem) {
         --bit-Button-gap: 0;
         --bit-Button-icon-size: 0;
+    }
+
+    @media (max-width: 19.99rem) {
+        display: none;
     }
 }
 
 ::deep .menu-button {
-    @include gt-sm {
+    @media (min-width: $sections-min) {
         display: none;
     }
 }

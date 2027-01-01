@@ -65,8 +65,9 @@
         @*#endif*@
 
         @*#if (multitenant == true && module != "Sales")*@
-        <AuthorizeView Policy="@AuthPolicies.TENANT_SELECTED">
-            <NotAuthorized>
+        <AuthorizeView Context="auth">
+            @if (auth.User.GetTenantId() is null)
+            {
                 <BitCard FullWidth Class="app-page-card">
                     <BitStack HorizontalAlign="BitAlignment.Center">
                         <BitIcon IconName="@BitIconName.Org" Color="BitColor.Primary" />
@@ -78,7 +79,7 @@
                         </BitButton>
                     </BitStack>
                 </BitCard>
-            </NotAuthorized>
+            }
         </AuthorizeView>
         @*#endif*@
 

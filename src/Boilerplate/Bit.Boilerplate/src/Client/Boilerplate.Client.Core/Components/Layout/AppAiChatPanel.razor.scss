@@ -23,6 +23,15 @@
         }
     }
 
+    // Beside the page rather than over it, so the bar and its menus can still be used.
+    .panel-cnt:not(.maximized) {
+        @include gt-xs {
+            height: auto;
+            top: 4rem;
+            padding-top: 0;
+        }
+    }
+
     .panel-cnt.maximized {
         width: 100%;
         max-width: 100%;

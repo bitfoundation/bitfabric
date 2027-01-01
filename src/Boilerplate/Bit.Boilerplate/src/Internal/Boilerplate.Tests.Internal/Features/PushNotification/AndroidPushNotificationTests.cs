@@ -46,7 +46,7 @@ public class AndroidPushNotificationTests : AppTestBase
 
         // Signed out on purpose: with no session to store the preference on, the switch asks the deployment for the
         // welcome push directly, and nothing else about the account or its data is touched by the run.
-        await ClickAppMenuItem(page, AppStrings.Notifications);
+        await ClickAppMenuItem(page, AppStrings.Notifications, AriaRole.Switch);
 
         var deviceId = await WaitForRegistration(registeredAfter);
 

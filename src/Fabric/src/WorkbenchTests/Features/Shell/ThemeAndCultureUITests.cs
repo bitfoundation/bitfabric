@@ -204,7 +204,7 @@ public class ThemeAndCultureUITests : WorkbenchPageTest
         await OpenWorkbench("theme");
 
         await OpenTheAppMenu();
-        await Press(View().GetByRole(AriaRole.Button, new() { Name = AppStrings.Light, Exact = true }));
+        await Press(View().GetByRole(AriaRole.Radio, new() { Name = AppStrings.Dark, Exact = true }));
 
         await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", dark);
         await Expect(Page).ToHaveURLAsync(new Regex(@"\?theme=dark$"));

@@ -47,6 +47,12 @@ section {
     }
 }
 
+// The keyboard reaches its tabs while it's away, and has to show where it is.
+section:has(:focus-visible) {
+    animation: none;
+    transform: none;
+}
+
 @keyframes leave {
     from {
         transform: none;

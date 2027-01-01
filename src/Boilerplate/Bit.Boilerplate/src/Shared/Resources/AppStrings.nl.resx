@@ -175,6 +175,12 @@
   <data name="Light" xml:space="preserve">
     <value>Licht</value>
   </data>
+  <data name="SameAsDevice" xml:space="preserve">
+    <value>Zelfde als apparaat</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Thema</value>
+  </data>
   <data name="Language" xml:space="preserve">
     <value>Taal</value>
   </data>
@@ -588,12 +594,6 @@
   </data>
   <data name="Notifications" xml:space="preserve">
     <value>Meldingen</value>
-  </data>
-  <data name="TurnNotificationsOn" xml:space="preserve">
-    <value>Meldingen inschakelen</value>
-  </data>
-  <data name="TurnNotificationsOff" xml:space="preserve">
-    <value>Meldingen uitschakelen</value>
   </data>
   <data name="TestPushNotificationTitle" xml:space="preserve">
     <value>Meldingen staan aan</value>

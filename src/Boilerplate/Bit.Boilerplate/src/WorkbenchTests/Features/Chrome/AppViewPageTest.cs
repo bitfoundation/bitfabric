@@ -10,7 +10,7 @@ public abstract class AppViewPageTest : WorkbenchPageTest
     protected ILocator PageTitle => View().Locator(".main-body > header:not([data-bit-callout-link]), .page-title").GetByRole(AriaRole.Heading, new() { Level = 1 });
 
     /// <summary>The account menu's button, named after the signed-in user, or after the menu when signed out.</summary>
-    protected ILocator AccountButton(string name) => Header.GetByRole(AriaRole.Button, new() { Name = name, Exact = true });
+    protected ILocator AccountButton(string name) => Header.GetByRole(AriaRole.Button, new() { NameRegex = new($"^{Regex.Escape(name)}(, .+)?$") });
 
     protected ILocator AccountMenu => View().Locator(".app-menu-card");
 

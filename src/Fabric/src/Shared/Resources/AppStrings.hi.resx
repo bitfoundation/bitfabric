@@ -181,6 +181,12 @@
   <data name="Light" xml:space="preserve">
     <value>लाइट</value>
   </data>
+  <data name="SameAsDevice" xml:space="preserve">
+    <value>डिवाइस जैसी</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>थीम</value>
+  </data>
   <data name="Language" xml:space="preserve">
     <value>भाषा</value>
   </data>
@@ -511,12 +517,6 @@
   </data>
   <data name="Notifications" xml:space="preserve">
     <value>सूचनाएँ</value>
-  </data>
-  <data name="TurnNotificationsOn" xml:space="preserve">
-    <value>सूचनाएँ चालू करें</value>
-  </data>
-  <data name="TurnNotificationsOff" xml:space="preserve">
-    <value>सूचनाएँ बंद करें</value>
   </data>
   <data name="TestPushNotificationTitle" xml:space="preserve">
     <value>सूचनाएँ चालू हैं</value>

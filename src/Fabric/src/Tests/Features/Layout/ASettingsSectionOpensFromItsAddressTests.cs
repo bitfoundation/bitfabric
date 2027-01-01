@@ -21,7 +21,7 @@ public class ASettingsSectionOpensFromItsAddressTests : AppPageTest
 
         await OpenPrivacy();
         await AppShellPage.OpenAccountMenu(Page, TestData.DefaultTestFullName);
-        await AppShellPage.AccountMenu(Page).Locator(".persona .bit-prs-imc").First.ClickAsync();
+        await AppShellPage.AccountMenu(Page).Locator(".bit-prs-imc").First.ClickAsync();
         await Expect(profile).ToHaveAttributeAsync("aria-expanded", "true");
 
         // The assistant's NavigateToPage and a notification come as this message

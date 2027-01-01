@@ -38,12 +38,19 @@ $mark-size: 2rem;
 ::deep .tile-text {
     min-width: 0;
     align-items: flex-start;
+    overflow-wrap: anywhere;
 }
 
 // As tall as the mark beside it, so a name with no line under it sits level with the mark's middle
 ::deep .tile:not(.card) .tile-text {
     min-height: $mark-size;
     justify-content: center;
+}
+
+// The page shown, as its shade alone can hardly be seen
+::deep .tile.current .mark {
+    background-color: $bit-color-primary;
+    --bit-Icon-color: #{$bit-color-primary-text};
 }
 
 // The name, and what its item adds after it, such as a "Soon" mark
