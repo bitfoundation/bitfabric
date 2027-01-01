@@ -998,6 +998,23 @@ public class LicenseTests
         Assert.AreEqual(CliApp.ExitFailed, await project.Host.RunAsync(aCommand), project.Host.Output);
     }
 
+    [TestMethod]
+    [DataRow(CliApp.ExitFailed, "codespace")]
+    [DataRow(CliApp.ExitFailed, "codespace", "code")]
+    [DataRow(CommandRan, "codespace", "stop")]
+    [DataRow(CommandRan, "codespace", "delete")]
+    public async Task ATrialThatHasEnded_Should_StillLetACodespaceBeStoppedAndDeleted(int exitCode, params string[] command)
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var project = await LicensedProject.CreateAsync(now: issued.AddDays(30).AddHours(1));
+        project.SaveLicense(project.Sign("trial", issued, issued.AddDays(30)));
+
+        Assert.AreEqual(exitCode, await project.Host.RunAsync(command), project.Host.Output);
+        Assert.AreEqual(exitCode is CliApp.ExitFailed, project.Host.FlatOutput.Contains("trial ended", StringComparison.Ordinal), project.Host.Output);
+    }
+
     /// <summary>
     /// --project-id with the id of a project someone else made: bit Fabric answers with that project's trial, which names
     /// that project's first commit, not this repository's, so bit doesn't keep it, and this project has no license. Putting

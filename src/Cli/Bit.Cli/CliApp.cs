@@ -78,7 +78,10 @@ public static class CliApp
     /// <summary>The project folder whose license is checked before the command; null for a command that works on no project.</summary>
     private static string? LicensedFolder(RootCommand root, ParseResult parseResult, CliServices services, string[] args)
     {
-        if (parseResult.Errors.Count > 0 || CommandPath(parseResult.CommandResult, root).FirstOrDefault() is not { } command || Licensing.LicenseCheck.CommandsWithoutACheck.Contains(command))
+        var command = CommandPath(parseResult.CommandResult, root);
+
+        // What ends a codespace's cost needs no license
+        if (parseResult.Errors.Count > 0 || command.Count is 0 || Licensing.LicenseCheck.CommandsWithoutACheck.Contains(command[0]) || command is ["codespace", "stop" or "delete"])
             return null;
 
         return ProjectFolder(root, parseResult, services, args);
