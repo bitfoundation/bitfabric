@@ -702,4 +702,10 @@
   <data name="AccentColorRose" xml:space="preserve">
     <value>玫瑰色</value>
   </data>
+    <data name="TextFieldRevealPasswordAriaLabel" xml:space="preserve">
+        <value>显示密码</value>
+    </data>
+    <data name="PhoneInputDropdownAriaLabel" xml:space="preserve">
+        <value>国家/地区</value>
+    </data>
 </root>

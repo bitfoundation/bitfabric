@@ -618,10 +618,10 @@
     <value>اختر المنطقة الزمنية</value>
   </data>
     <data name="FindTimeZone" xml:space="preserve">
-    <value>ابحث عن منطقة زمنية</value>
+    <value>المدينة بالإنجليزية، أو ‎+3:30</value>
   </data>
     <data name="NoTimeZoneMatchesSearchMessage" xml:space="preserve">
-    <value>لا توجد منطقة زمنية تطابق بحثك.</value>
+    <value>لا توجد منطقة زمنية مطابقة. اكتب اسم مدينة كبيرة بالأحرف الإنجليزية، مثل Riyadh، أو فارقًا زمنيًا مثل ‎+3:30.</value>
   </data>
     <data name="PushNotificationsBlockedMessage" xml:space="preserve">
     <value>الإشعارات الفورية محظورة لهذا التطبيق. اسمح بالإشعارات في إعدادات المتصفح أو نظام التشغيل ثم حاول مرة أخرى.</value>

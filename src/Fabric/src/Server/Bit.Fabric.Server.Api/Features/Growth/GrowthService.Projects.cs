@@ -1,5 +1,6 @@
 using Bit.Fabric.Shared.Features.Growth;
 using Bit.Fabric.Shared.Features.Growth.Dtos;
+using Bit.Fabric.Shared.Features.Monitoring;
 
 namespace Bit.Fabric.Server.Api.Features.Growth;
 
@@ -28,7 +29,7 @@ public partial class GrowthService
         var licensedIds = firstLicenses.Select(first => first.Id);
 
         // Made by its Trial, one from CI only once the codebase holds a License, or by its first License when it had none.
-        var until = StartOf(today.AddDays(1), zone);
+        var until = ProjectHistoryDays.StartOf(today.AddDays(1), zone);
 
         var made = trials.Where(trial => trial.Ci == null || licensedIds.Contains(trial.Id))
                          .Select(trial => new { trial.Id, On = trial.IssuedOn })
@@ -37,7 +38,7 @@ public partial class GrowthService
 
         if (period is not GrowthPeriod.All)
         {
-            var since = StartOf(today.AddDays(1 - GrowthReport.Days(period)), zone);
+            var since = ProjectHistoryDays.StartOf(today.AddDays(1 - GrowthReport.Days(period)), zone);
 
             made = made.Where(project => project.On >= since);
         }
@@ -100,18 +101,5 @@ public partial class GrowthService
                 };
             })]
         };
-    }
-
-    /// <summary>When <paramref name="day"/> starts in <paramref name="zone"/>: an hour later on a day whose clocks skip midnight.</summary>
-    private static DateTimeOffset StartOf(DateOnly day, TimeZoneInfo zone)
-    {
-        var start = day.ToDateTime(TimeOnly.MinValue);
-
-        if (zone.IsInvalidTime(start))
-        {
-            start = start.AddHours(1);
-        }
-
-        return new(TimeZoneInfo.ConvertTimeToUtc(start, zone), TimeSpan.Zero);
     }
 }

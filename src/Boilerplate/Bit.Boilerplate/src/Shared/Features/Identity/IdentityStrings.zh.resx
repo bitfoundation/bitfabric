@@ -1091,9 +1091,6 @@
   <data name="OAuthErrorAccountChanged" xml:space="preserve">
     <value>显示此请求后，您切换了账户。请在授权前重新查看。</value>
   </data>
-  <data name="OAuthConsentWorkspace" xml:space="preserve">
-    <value>工作区</value>
-  </data>
   <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
     <value>您不是该应用所请求的工作区的成员。</value>
   </data>

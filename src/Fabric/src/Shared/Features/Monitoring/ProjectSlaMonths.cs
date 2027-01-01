@@ -11,18 +11,8 @@ public static class ProjectSlaMonths
 {
     private static readonly ConcurrentDictionary<string, CultureInfo> gregorianCultures = new();
 
-    /// <summary>The instant a month starts in <paramref name="zone"/>; a midnight a clock change skips starts at the hour after it.</summary>
-    public static DateTimeOffset StartOf(int year, int month, TimeZoneInfo zone)
-    {
-        var midnight = new DateTime(year, month, 1, 0, 0, 0, DateTimeKind.Unspecified);
-
-        while (zone.IsInvalidTime(midnight))
-        {
-            midnight = midnight.AddHours(1);
-        }
-
-        return new(TimeZoneInfo.ConvertTimeToUtc(midnight, zone), TimeSpan.Zero);
-    }
+    /// <summary>The instant a month starts in <paramref name="zone"/>.</summary>
+    public static DateTimeOffset StartOf(int year, int month, TimeZoneInfo zone) => ProjectHistoryDays.StartOf(new(year, month, 1), zone);
 
     /// <summary>The month <paramref name="at"/> falls in, in <paramref name="zone"/>.</summary>
     public static (int Year, int Month) MonthOf(DateTimeOffset at, TimeZoneInfo zone)

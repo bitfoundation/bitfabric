@@ -24,7 +24,7 @@ public partial class PersonalDataExportService
 
         response.ContentType = "application/zip";
         response.Headers.CacheControl = "no-store";
-        response.Headers.ContentDisposition = $"attachment; filename=\"personal-data-{userId}-{exportedOn:yyyy-MM-dd}.zip\"";
+        response.Headers.ContentDisposition = $"attachment; filename=\"personal-data-{userId}-{exportedOn.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}.zip\"";
 
         // ZipArchive writes synchronously and Kestrel's response body refuses that. FileBufferingWriteStream keeps
         // memory bounded (spilling to a temp file), and nothing reaches the response until the archive is complete -

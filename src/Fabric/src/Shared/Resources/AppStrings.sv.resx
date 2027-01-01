@@ -618,10 +618,10 @@
     <value>Välj tidszon</value>
   </data>
     <data name="FindTimeZone" xml:space="preserve">
-    <value>Sök tidszon</value>
+    <value>Stad på engelska, eller +3:30</value>
   </data>
     <data name="NoTimeZoneMatchesSearchMessage" xml:space="preserve">
-    <value>Ingen tidszon matchar din sökning.</value>
+    <value>Ingen tidszon matchar. Skriv en stor stad på engelska, till exempel Stockholm, eller en skillnad som +3:30.</value>
   </data>
     <data name="PushNotificationsBlockedMessage" xml:space="preserve">
     <value>Pushnotiser är blockerade för den här appen. Tillåt notiser i webbläsarens eller operativsystemets inställningar och försök igen.</value>

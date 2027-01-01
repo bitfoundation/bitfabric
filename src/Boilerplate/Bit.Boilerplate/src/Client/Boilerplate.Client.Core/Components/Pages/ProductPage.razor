@@ -47,7 +47,7 @@
     }
     else
     {
-        <BitBreadcrumb Items="BreadcrumbItems" Wrap Class="breadcrumb" />
+        <BitBreadcrumb Items="BreadcrumbItems" AriaLabel="@Localizer[nameof(AppStrings.BreadcrumbAriaLabel)]" Wrap Class="breadcrumb" />
 
         <div class="hero">
             <ProductGallery @key="product.Id" Images="product.Images" />

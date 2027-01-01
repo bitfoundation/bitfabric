@@ -148,7 +148,7 @@ public class OneTimeCodeSignInTests
         Assert.IsFalse(string.IsNullOrWhiteSpace(phoneTokens.AccessToken), "The texted code didn't sign her in.");
         Assert.IsEmpty(await identityController.GetPhoneCodeChannels(numbers[^1].Typed, cancellationToken), "WhatsApp or Telegram is offered with no settings for it.");
 
-        foreach (var notANumber in (string[])["+1", "+999999999999999999"])
+        foreach (var notANumber in (string[])["+1", "+999999999999999999", "+120255501234567"])
         {
             await Assert.ThrowsExactlyAsync<BadRequestException>(() => identityController.SendConfirmPhoneToken(new() { PhoneNumber = notANumber }, cancellationToken));
         }

@@ -1091,9 +1091,6 @@
   <data name="OAuthErrorAccountChanged" xml:space="preserve">
     <value>پس از نمایش این درخواست، حساب کاربری را عوض کردید. پیش از اجازه دادن، دوباره آن را بررسی کنید.</value>
   </data>
-  <data name="OAuthConsentWorkspace" xml:space="preserve">
-    <value>فضای کاری</value>
-  </data>
   <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
     <value>شما عضو فضای کاری‌ای که این برنامه خواسته نیستید.</value>
   </data>

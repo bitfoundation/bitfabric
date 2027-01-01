@@ -618,10 +618,10 @@
     <value>Vælg tidszone</value>
   </data>
     <data name="FindTimeZone" xml:space="preserve">
-    <value>Find en tidszone</value>
+    <value>By på engelsk eller +3:30</value>
   </data>
     <data name="NoTimeZoneMatchesSearchMessage" xml:space="preserve">
-    <value>Ingen tidszoner matcher din søgning.</value>
+    <value>Ingen tidszone matcher. Skriv en stor by på engelsk, f.eks. Copenhagen, eller en forskel som +3:30.</value>
   </data>
     <data name="PushNotificationsBlockedMessage" xml:space="preserve">
     <value>Pushnotifikationer er blokeret for denne app. Tillad notifikationer i indstillingerne for din browser eller dit styresystem, og prøv igen.</value>

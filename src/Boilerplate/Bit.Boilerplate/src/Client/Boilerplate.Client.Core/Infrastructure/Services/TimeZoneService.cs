@@ -34,12 +34,14 @@ public partial class TimeZoneService
     /// The zone a Blazor Server circuit starts in, which its page names (See blazorStart.ts): <see cref="TimeZoneInfo.Local"/>
     /// is the server's there.
     /// </summary>
-    public void StartIn(string? timeZoneId) => CurrentTimeZone = Find(timeZoneId) ?? CurrentTimeZone;
+    public void StartIn(string? timeZoneId)
+    {
+        CurrentTimeZone = Find(timeZoneId) ?? CurrentTimeZone;
 
-    // An id this runtime cannot resolve at all keeps the current zone - failing every consumer would be worse than
-    // ignoring a stale preference.
-    public async Task<TimeZoneInfo> GetCurrentTimeZone() => Find(await storageService.GetItem(TimeZoneStoreKey)) ?? CurrentTimeZone;
+        telemetryContext.TimeZone = CurrentTimeZone.Id;
+    }
 
+    /// <summary>Null for an id this runtime cannot resolve: a stale preference is ignored rather than failing every consumer.</summary>
     private static TimeZoneInfo? Find(string? timeZoneId)
     {
         return string.IsNullOrWhiteSpace(timeZoneId) is false && TimeZoneInfo.TryFindSystemTimeZoneById(NormalizeToPlatformId(timeZoneId), out var timeZone)
@@ -68,12 +70,7 @@ public partial class TimeZoneService
     /// Resolves <see cref="CurrentTimeZone"/> from the stored preference - called by AppClientCoordinator at startup
     /// and by <see cref="ChangeTimeZone"/>.
     /// </summary>
-    public async Task ApplyPreferredTimeZone()
-    {
-        CurrentTimeZone = await GetCurrentTimeZone();
-
-        telemetryContext.TimeZone = CurrentTimeZone.Id;
-    }
+    public async Task ApplyPreferredTimeZone() => StartIn(await storageService.GetItem(TimeZoneStoreKey));
 
     public async Task ChangeTimeZone(string timeZoneId)
     {

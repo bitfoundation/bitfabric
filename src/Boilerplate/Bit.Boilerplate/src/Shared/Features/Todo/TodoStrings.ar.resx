@@ -201,4 +201,7 @@
     <value>تعذر فتح {0} كصورة.</value>
   </data>
   <!--#endif-->
+    <data name="ActiveTodos" xml:space="preserve">
+        <value>نشطة</value>
+    </data>
 </root>

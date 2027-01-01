@@ -618,10 +618,10 @@
     <value>选择时区</value>
   </data>
     <data name="FindTimeZone" xml:space="preserve">
-    <value>查找时区</value>
+    <value>英文城市名，或 +3:30</value>
   </data>
     <data name="NoTimeZoneMatchesSearchMessage" xml:space="preserve">
-    <value>没有与您的搜索匹配的时区。</value>
+    <value>没有匹配的时区。请用英文输入大城市名，例如 Shanghai，或输入 +3:30 这样的时差。</value>
   </data>
     <data name="PushNotificationsBlockedMessage" xml:space="preserve">
     <value>此应用的推送通知已被阻止。请在浏览器或操作系统设置中允许通知，然后重试。</value>

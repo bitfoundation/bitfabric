@@ -75,13 +75,27 @@ public class TranslationsMatchTheirNeutralFileTests
         Assert.IsEmpty(failures, $"Translations that no longer match their neutral file:{Environment.NewLine}{string.Join(Environment.NewLine, failures)}");
     }
 
+    /// <summary>A text is first written as <c>Localizer["..."]</c> in English, which every other language shows in English until it has a key.</summary>
+    [TestMethod, TestCategory("FastTest"), TestCategory("Localization")]
+    public void EveryText_Should_HaveAKey()
+    {
+        var src = Path.Combine(SupportedCulturesInMainActivityTests.FindRepositoryRoot(), "src");
+
+        string[] texts = [.. new[] { "Client", "Server", "Shared" }
+            .SelectMany(folder => Directory.EnumerateFiles(Path.Combine(src, folder), "*.*", SearchOption.AllDirectories))
+            .Where(file => Path.GetExtension(file) is ".cs" or ".razor" && Path.GetRelativePath(src, file).Split(Path.DirectorySeparatorChar).Contains("obj") is false)
+            .SelectMany(file => Regex.Matches(File.ReadAllText(file), "[Ll]ocalizer\\[\"[^\"]+\"").Select(match => $"{Path.GetFileName(file)}: {match.Value}]"))];
+
+        Assert.IsEmpty(texts, $"Move these texts into the .resx files: {string.Join(", ", texts)}");
+    }
+
     /// <summary>
     /// Each neutral <c>.resx</c> under <c>src</c> that has translations next to it (<c>AppStrings.resx</c> and
     /// <c>AppStrings.fa.resx</c>, ...), found on disk so a new family or language is covered the day it is added.
     /// </summary>
     private static IEnumerable<(string NeutralFile, string[] LocaleFiles)> ResourceFamilies()
     {
-        var src = FindSrcDirectory();
+        var src = Path.Combine(SupportedCulturesInMainActivityTests.FindRepositoryRoot(), "src");
 
         foreach (var neutralFile in Directory.EnumerateFiles(src, "*.resx", SearchOption.AllDirectories)
                      .Where(file => Path.GetRelativePath(src, file).Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar).Any(part => part is "bin" or "obj" or "node_modules") is false)
@@ -106,16 +120,4 @@ public class TranslationsMatchTheirNeutralFileTests
             .ToDictionary(data => data.Attribute("name")!.Value, data => (IReadOnlyList<string>)data.Elements("value").Select(value => value.Value).ToArray());
 
     private static HashSet<int> PlaceholderIndexes(string value) => placeholderRegex.Matches(value).Select(match => int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture)).ToHashSet();
-
-    private static string FindSrcDirectory()
-    {
-        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
-        {
-            if (Directory.Exists(Path.Combine(directory.FullName, "Shared", "Resources")) && Directory.Exists(Path.Combine(directory.FullName, "Server")))
-                return directory.FullName;
-        }
-
-        Assert.Inconclusive($"No src directory with Shared/Resources was found above {AppContext.BaseDirectory}.");
-        return default!;
-    }
 }

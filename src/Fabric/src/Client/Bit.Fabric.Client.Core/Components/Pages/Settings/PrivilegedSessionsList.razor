@@ -30,11 +30,11 @@
                                 CoinIcon="@BitIconInfo.Css("session-os")"
                                 Styles="@(new() { CoinIcon = $"--session-os:url({session.ImageUrl})" })">
                         <PrimaryTextTemplate>
-                            <div class="session-address app-latin-digits">@(session.DeviceInfo ?? session.DisplayAddress)</div>
+                            <div class="session-address app-latin-digits"><bdi>@(session.DeviceInfo ?? session.DisplayAddress)</bdi></div>
                         </PrimaryTextTemplate>
                         <SecondaryTextTemplate>
                             <div>@session.GetLastSeenOn(TimeProvider.GetUtcNow(), Localizer, TimeZoneService)</div>
-                            <div class="app-latin-digits">@session.DisplayAddress</div>
+                            <div class="app-latin-digits"><bdi>@session.DisplayAddress</bdi></div>
                         </SecondaryTextTemplate>
                     </BitPersona>
                     <BitButton Color="BitColor.Error"

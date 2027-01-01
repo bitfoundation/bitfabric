@@ -66,56 +66,15 @@ public partial class AppDataAnnotationsValidator : AppComponentBase
         var propertyInfo = fieldIdentifier.Model.GetType().GetProperty(fieldIdentifier.FieldName);
         if (propertyInfo is null) return;
 
-        var propertyValue = propertyInfo.GetValue(fieldIdentifier.Model);
-        var propValidationContext = new ValidationContext(fieldIdentifier.Model, serviceProvider, items: null)
-        {
-            MemberName = propertyInfo.Name
-        };
         var results = new List<ValidationResult>();
 
-        var parent = propertyInfo.DeclaringType!;
-        var dtoResourceTypeAttr = parent.GetCustomAttribute<DtoResourceTypeAttribute>(inherit: true);
-        if (dtoResourceTypeAttr is not null)
+        if (fieldIdentifier.Model.GetType().GetCustomAttribute<DtoResourceTypeAttribute>(inherit: true) is { } dtoResourceTypeAttr)
         {
-            var resourceType = dtoResourceTypeAttr.ResourceType;
-            var stringLocalizer = stringLocalizerFactory.Create(resourceType);
-            var validationAttributes = propertyInfo.GetCustomAttributes<ValidationAttribute>();
-            var displayAttribute = propertyInfo.GetCustomAttribute<DisplayAttribute>();
-
-            displayAttribute?.ResourceType ??= resourceType;
-
-            foreach (var attribute in validationAttributes)
-            {
-                if (string.IsNullOrWhiteSpace(attribute.ErrorMessage) is false)
-                {
-                    attribute.ErrorMessageResourceName = attribute.ErrorMessage;
-                    attribute.ErrorMessage = null;
-                }
-
-                if (string.IsNullOrWhiteSpace(attribute.ErrorMessageResourceName) is false && attribute.ErrorMessageResourceType is null)
-                {
-                    attribute.ErrorMessageResourceType = resourceType;
-                    propValidationContext.DisplayName = stringLocalizer.GetString(displayAttribute?.Name ?? propertyInfo.Name);
-
-                    if (attribute is CompareAttribute compareAttribute)
-                    {
-                        var otherPropertyInfoDisplayAttribute = (parent.GetProperty(compareAttribute.OtherProperty) ?? throw new InvalidOperationException($"Invalid OtherProperty {compareAttribute.OtherProperty}")).GetCustomAttribute<DisplayAttribute>();
-                        otherPropertyInfoDisplayAttribute?.ResourceType ??= resourceType;
-                        SetOtherPropertyDisplayName(compareAttribute, stringLocalizer.GetString(otherPropertyInfoDisplayAttribute?.Name ?? compareAttribute.OtherProperty).ToString());
-                    }
-                }
-
-                var result = attribute.GetValidationResult(propertyValue, propValidationContext);
-
-                if (result is not null)
-                {
-                    results.Add(result);
-                }
-            }
+            results.AddRange(ValidateProperty(fieldIdentifier.Model, propertyInfo, dtoResourceTypeAttr.ResourceType));
         }
         else
         {
-            Validator.TryValidateProperty(propertyValue, propValidationContext, results);
+            Validator.TryValidateProperty(propertyInfo.GetValue(fieldIdentifier.Model), new ValidationContext(fieldIdentifier.Model, serviceProvider, items: null) { MemberName = propertyInfo.Name }, results);
         }
 
         validationMessageStore.Clear(fieldIdentifier);
@@ -127,6 +86,42 @@ public partial class AppDataAnnotationsValidator : AppComponentBase
         EditContext.NotifyValidationStateChanged();
     }
 
+    /// <summary>What the property's rules say of its value, in the user's language: their messages are keys of <paramref name="resourceType"/>.</summary>
+    private IEnumerable<ValidationResult> ValidateProperty(object model, PropertyInfo propertyInfo, Type resourceType)
+    {
+        var propertyValue = propertyInfo.GetValue(model);
+        var stringLocalizer = stringLocalizerFactory.Create(resourceType);
+        var displayAttribute = propertyInfo.GetCustomAttribute<DisplayAttribute>();
+        var validationContext = new ValidationContext(model, serviceProvider, items: null) { MemberName = propertyInfo.Name };
+
+        displayAttribute?.ResourceType ??= resourceType;
+
+        foreach (var attribute in propertyInfo.GetCustomAttributes<ValidationAttribute>())
+        {
+            if (string.IsNullOrWhiteSpace(attribute.ErrorMessage) is false)
+            {
+                attribute.ErrorMessageResourceName = attribute.ErrorMessage;
+                attribute.ErrorMessage = null;
+            }
+
+            if (string.IsNullOrWhiteSpace(attribute.ErrorMessageResourceName) is false && attribute.ErrorMessageResourceType is null)
+            {
+                attribute.ErrorMessageResourceType = resourceType;
+                validationContext.DisplayName = stringLocalizer.GetString(displayAttribute?.Name ?? propertyInfo.Name);
+
+                if (attribute is CompareAttribute compareAttribute)
+                {
+                    var otherPropertyInfoDisplayAttribute = (model.GetType().GetProperty(compareAttribute.OtherProperty) ?? throw new InvalidOperationException($"Invalid OtherProperty {compareAttribute.OtherProperty}")).GetCustomAttribute<DisplayAttribute>();
+                    otherPropertyInfoDisplayAttribute?.ResourceType ??= resourceType;
+                    SetOtherPropertyDisplayName(compareAttribute, stringLocalizer.GetString(otherPropertyInfoDisplayAttribute?.Name ?? compareAttribute.OtherProperty).ToString());
+                }
+            }
+
+            if (attribute.GetValidationResult(propertyValue, validationContext) is { } result)
+                yield return result;
+        }
+    }
+
     private void OnValidationRequested(object? sender, ValidationRequestedEventArgs e)
     {
         var modelValidationContext = new ValidationContext(EditContext.Model, serviceProvider, items: null);
@@ -136,54 +131,15 @@ public partial class AppDataAnnotationsValidator : AppComponentBase
         var objectInstance = modelValidationContext.ObjectInstance;
         var dtoResourceTypeAttr = objectType.GetCustomAttribute<DtoResourceTypeAttribute>(inherit: true);
 
-        validationMessageStore.Clear();
         if (dtoResourceTypeAttr is not null)
         {
             var resourceType = dtoResourceTypeAttr.ResourceType;
 
             var stringLocalizer = stringLocalizerFactory.Create(resourceType);
 
-            var properties = objectType.GetProperties(BindingFlags.Instance | BindingFlags.Public);
-
-            foreach (var propertyInfo in properties)
+            foreach (var propertyInfo in objectType.GetProperties(BindingFlags.Instance | BindingFlags.Public))
             {
-                var propValidationContext = new ValidationContext(objectInstance, modelValidationContext, modelValidationContext.Items)
-                {
-                    MemberName = propertyInfo.Name
-                };
-                var propertyValue = propertyInfo.GetValue(objectInstance);
-                var validationAttributes = propertyInfo.GetCustomAttributes<ValidationAttribute>();
-                var displayAttribute = propertyInfo.GetCustomAttribute<DisplayAttribute>();
-
-                displayAttribute?.ResourceType ??= resourceType;
-
-                foreach (var attribute in validationAttributes)
-                {
-                    if (string.IsNullOrWhiteSpace(attribute.ErrorMessage) is false)
-                    {
-                        attribute.ErrorMessageResourceName = attribute.ErrorMessage;
-                        attribute.ErrorMessage = null;
-                    }
-
-                    if (string.IsNullOrWhiteSpace(attribute.ErrorMessageResourceName) is false && attribute.ErrorMessageResourceType is null)
-                    {
-                        attribute.ErrorMessageResourceType = resourceType;
-                        propValidationContext.DisplayName = stringLocalizer.GetString(displayAttribute?.Name ?? propertyInfo.Name);
-                        if (attribute is CompareAttribute compareAttribute)
-                        {
-                            var otherPropertyInfoDisplayAttribute = (properties.FirstOrDefault(p => p.Name == compareAttribute.OtherProperty) ?? throw new InvalidOperationException($"Invalid OtherProperty {compareAttribute.OtherProperty}")).GetCustomAttribute<DisplayAttribute>();
-                            otherPropertyInfoDisplayAttribute?.ResourceType ??= resourceType;
-                            SetOtherPropertyDisplayName(compareAttribute, stringLocalizer.GetString(otherPropertyInfoDisplayAttribute?.Name ?? compareAttribute.OtherProperty).ToString());
-                        }
-                    }
-
-                    var result = attribute.GetValidationResult(propertyValue, propValidationContext);
-
-                    if (result is not null)
-                    {
-                        results.Add(result);
-                    }
-                }
+                results.AddRange(ValidateProperty(objectInstance, propertyInfo, resourceType));
             }
 
             if (EditContext.Model is IValidatableObject validatableObject)

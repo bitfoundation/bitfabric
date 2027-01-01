@@ -201,4 +201,7 @@
     <value>{0} को फ़ोटो के रूप में नहीं खोला जा सकता।</value>
   </data>
   <!--#endif-->
+    <data name="ActiveTodos" xml:space="preserve">
+        <value>सक्रिय</value>
+    </data>
 </root>

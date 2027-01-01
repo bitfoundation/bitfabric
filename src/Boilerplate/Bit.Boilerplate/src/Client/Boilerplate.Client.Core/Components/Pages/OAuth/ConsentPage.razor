@@ -104,7 +104,7 @@
                     @if (string.IsNullOrEmpty(consent.TenantName) is false)
                     {
                         <BitStack Horizontal Wrap VerticalAlign="BitAlignment.Baseline" Gap="0 1rem">
-                            <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.OAuthConsentWorkspace)]</BitText>
+                            <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.Tenant)]</BitText>
                             <BitText Typography="BitTypography.Subtitle2" Class="consent-fact">@consent.TenantName</BitText>
                         </BitStack>
                     }

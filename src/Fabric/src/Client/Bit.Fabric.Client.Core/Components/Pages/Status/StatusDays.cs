@@ -1,3 +1,4 @@
+using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 
 namespace Bit.Fabric.Client.Core.Components.Pages.Status;
@@ -21,8 +22,8 @@ public static class StatusDays
         return [.. Enumerable.Range(0, count).Select(index =>
         {
             var date = today.AddDays(index - count + 1);
-            var start = StartOf(date, zone);
-            var end = StartOf(date.AddDays(1), zone);
+            var start = ProjectHistoryDays.StartOf(date, zone);
+            var end = ProjectHistoryDays.StartOf(date.AddDays(1), zone);
             var countedFrom = start > watchedSince ? start : watchedSince;
             var countedTo = end < now ? end : now;
 
@@ -83,17 +84,5 @@ public static class StatusDays
         }
 
         return false;
-    }
-
-    private static DateTimeOffset StartOf(DateOnly date, TimeZoneInfo zone)
-    {
-        var midnight = date.ToDateTime(TimeOnly.MinValue, DateTimeKind.Unspecified);
-
-        while (zone.IsInvalidTime(midnight))
-        {
-            midnight = midnight.AddHours(1);
-        }
-
-        return new(TimeZoneInfo.ConvertTimeToUtc(midnight, zone), TimeSpan.Zero);
     }
 }

@@ -247,9 +247,9 @@ public partial class PublicStatusController : AppControllerBase, IPublicStatusCo
         {
             ics.Append("BEGIN:VEVENT\r\n");
             ics.Append($"UID:{window.StartsAt.UtcTicks}-{status.Slug}@bitfabric\r\n");
-            ics.Append($"DTSTAMP:{TimeProvider.GetUtcNow():yyyyMMdd'T'HHmmss'Z'}\r\n");
-            ics.Append($"DTSTART:{window.StartsAt.UtcDateTime:yyyyMMdd'T'HHmmss'Z'}\r\n");
-            ics.Append($"DTEND:{window.EndsAt.UtcDateTime:yyyyMMdd'T'HHmmss'Z'}\r\n");
+            ics.Append(CultureInfo.InvariantCulture, $"DTSTAMP:{TimeProvider.GetUtcNow():yyyyMMdd'T'HHmmss'Z'}\r\n");
+            ics.Append(CultureInfo.InvariantCulture, $"DTSTART:{window.StartsAt.UtcDateTime:yyyyMMdd'T'HHmmss'Z'}\r\n");
+            ics.Append(CultureInfo.InvariantCulture, $"DTEND:{window.EndsAt.UtcDateTime:yyyyMMdd'T'HHmmss'Z'}\r\n");
             if (window.RepeatsWeekly)
             {
                 ics.Append("RRULE:FREQ=WEEKLY\r\n");

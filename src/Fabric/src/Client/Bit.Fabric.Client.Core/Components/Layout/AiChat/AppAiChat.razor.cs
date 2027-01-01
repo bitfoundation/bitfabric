@@ -72,7 +72,7 @@ public partial class AppAiChat : IAppAiChat
             Strings = strings,
             ShowTimestamps = true,
             // The zone the user picked, rather than the device's (See TimeZoneService)
-            TimeZone = await TimeZoneService.GetCurrentTimeZone(),
+            TimeZone = TimeZoneService.CurrentTimeZone,
             // What each answer cost and which model wrote it, for the developer tuning the prompt and the settings
             ShowUsage = AppEnvironment.IsDevelopment(),
             ShowModelName = AppEnvironment.IsDevelopment(),
@@ -136,7 +136,7 @@ public partial class AppAiChat : IAppAiChat
             InterruptOnSubmit = true
         });
 
-        await RefreshRequestContext();
+        RefreshRequestContext();
 
         foreach (var call in session.Conversation.Messages.SelectMany(message => message.PartsOf<BitAiToolCallPart>()))
         {
@@ -195,7 +195,7 @@ public partial class AppAiChat : IAppAiChat
             return;
         }
 
-        await RefreshRequestContext();
+        RefreshRequestContext();
 
         var answering = session.SubmitAsync(prompt);
 
@@ -260,7 +260,7 @@ public partial class AppAiChat : IAppAiChat
                 return;
             }
 
-            await RefreshRequestContext();
+            RefreshRequestContext();
 
             // The images went up as they were picked (See UploadImage), so the message carries only their ids
             var answering = session!.SubmitAsync(submission.Text, submission.Attachments);
@@ -281,16 +281,16 @@ public partial class AppAiChat : IAppAiChat
     }
 
     /// <summary>The user may pick another time zone (See TimeZoneService) or ask for a person between two questions.</summary>
-    private async Task RefreshRequestContext()
+    private void RefreshRequestContext()
     {
-        session!.Options = session.Options with { RequestOptions = new() { Extra = await RequestContext() } };
+        session!.Options = session.Options with { RequestOptions = new() { Extra = RequestContext() } };
     }
 
     /// <summary>What the server needs besides the conversation (See <see cref="AiChatProtocol"/>), sent with every question.</summary>
-    private async Task<IReadOnlyDictionary<string, object?>> RequestContext() => new Dictionary<string, object?>
+    private IReadOnlyDictionary<string, object?> RequestContext() => new Dictionary<string, object?>
     {
         [AiChatProtocol.CultureId] = CultureInfo.CurrentCulture.LCID.ToString(CultureInfo.InvariantCulture),
-        [AiChatProtocol.TimeZoneId] = (await TimeZoneService.GetCurrentTimeZone()).Id,
+        [AiChatProtocol.TimeZoneId] = TimeZoneService.CurrentTimeZone.Id,
         [AiChatProtocol.DeviceInfo] = TelemetryContext.Platform,
         [AiChatProtocol.SupportRequestCodes] = SupportRequestCodes()
     };

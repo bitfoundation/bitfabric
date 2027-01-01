@@ -688,10 +688,10 @@
     <value>Select time zone</value>
   </data>
     <data name="FindTimeZone" xml:space="preserve">
-    <value>Find a time zone</value>
+    <value>City in English, or +3:30</value>
   </data>
     <data name="NoTimeZoneMatchesSearchMessage" xml:space="preserve">
-    <value>No time zone matches your search.</value>
+    <value>No time zone matches. Type a large city in English letters, such as Tehran, or an offset such as +3:30.</value>
   </data>
   <!--#if (notification == true) -->
     <data name="PushNotificationsBlockedMessage" xml:space="preserve">

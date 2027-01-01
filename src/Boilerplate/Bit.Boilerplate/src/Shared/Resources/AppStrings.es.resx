@@ -688,10 +688,10 @@
     <value>Seleccionar zona horaria</value>
   </data>
     <data name="FindTimeZone" xml:space="preserve">
-    <value>Buscar una zona horaria</value>
+    <value>Ciudad en inglés o +3:30</value>
   </data>
     <data name="NoTimeZoneMatchesSearchMessage" xml:space="preserve">
-    <value>Ninguna zona horaria coincide con tu búsqueda.</value>
+    <value>Ninguna zona horaria coincide. Escribe una ciudad grande en inglés, como Havana, o una diferencia como +3:30.</value>
   </data>
   <!--#if (notification == true) -->
     <data name="PushNotificationsBlockedMessage" xml:space="preserve">

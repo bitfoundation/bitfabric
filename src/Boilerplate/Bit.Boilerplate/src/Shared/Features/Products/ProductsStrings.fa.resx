@@ -505,4 +505,7 @@
   <data name="ProductSpecificationValuePlaceholder" xml:space="preserve">
     <value>سرامیک</value>
   </data>
+    <data name="BreadcrumbAriaLabel" xml:space="preserve">
+        <value>مسیر صفحه</value>
+    </data>
 </root>

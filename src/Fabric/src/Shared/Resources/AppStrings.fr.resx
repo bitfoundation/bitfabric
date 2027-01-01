@@ -618,10 +618,10 @@
     <value>Sélectionner le fuseau horaire</value>
   </data>
     <data name="FindTimeZone" xml:space="preserve">
-    <value>Rechercher un fuseau horaire</value>
+    <value>Ville en anglais, ou +3:30</value>
   </data>
     <data name="NoTimeZoneMatchesSearchMessage" xml:space="preserve">
-    <value>Aucun fuseau horaire ne correspond à votre recherche.</value>
+    <value>Aucun fuseau horaire ne correspond. Saisissez une grande ville en anglais, comme Brussels, ou un décalage comme +3:30.</value>
   </data>
     <data name="PushNotificationsBlockedMessage" xml:space="preserve">
     <value>Les notifications push sont bloquées pour cette application. Autorisez les notifications dans les paramètres de votre navigateur ou de votre système d&apos;exploitation, puis réessayez.</value>

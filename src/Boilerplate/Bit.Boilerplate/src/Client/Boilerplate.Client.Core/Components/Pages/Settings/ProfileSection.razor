@@ -75,7 +75,9 @@
 
                     @if (FeatureSwitches.BirthDateAndGender)
                     {
+                        @* In UTC, so that the day stays the same wherever it is read. *@
                         <BitDatePicker Responsive @bind-Value="editUserDto.BirthDate"
+                                       TimeZone="TimeZoneInfo.Utc"
                                        DisableFuture
                                        ShowClearButton
                                        Label="@Localizer[nameof(AppStrings.BirthDate)]"

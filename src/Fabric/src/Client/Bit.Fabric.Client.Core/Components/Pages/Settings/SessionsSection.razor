@@ -40,7 +40,7 @@
                                     CoinVariant="@(currentSession.Privileged ? BitVariant.Fill : BitVariant.Outline)"
                                     Presence="@(IsOnline is null ? BitPersonaPresence.None : IsOnline is true ? BitPersonaPresence.Online : BitPersonaPresence.Offline)">
                             <PrimaryTextTemplate>
-                                <div class="session-address app-latin-digits">@currentSession.DisplayAddress</div>
+                                <div class="session-address app-latin-digits"><bdi>@currentSession.DisplayAddress</bdi></div>
                                 @if (currentSession.DisplayIP is not null)
                                 {
                                     <div class="session-ip app-latin-digits"><BreakableAddress Value="@currentSession.DisplayIP" /></div>
@@ -80,7 +80,7 @@
                                             CoinColor="@(session.Privileged ? null : BitColor.SecondaryForeground)"
                                             CoinVariant="@(session.Privileged ? BitVariant.Fill : BitVariant.Outline)">
                                     <PrimaryTextTemplate>
-                                        <div class="session-address app-latin-digits">@session.DisplayAddress</div>
+                                        <div class="session-address app-latin-digits"><bdi>@session.DisplayAddress</bdi></div>
                                         @if (session.DisplayIP is not null)
                                         {
                                             <div class="session-ip app-latin-digits"><BreakableAddress Value="@session.DisplayIP" /></div>

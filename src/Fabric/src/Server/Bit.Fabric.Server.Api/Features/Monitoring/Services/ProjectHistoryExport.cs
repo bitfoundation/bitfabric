@@ -25,7 +25,7 @@ public partial class ProjectHistoryExport(AppDbContext dbContext, TimeProvider t
 
     /// <summary>"Sales-history-2026-11-13.csv".</summary>
     public static string FileNameOf(ProjectMonitoring project, Format format, DateTimeOffset now)
-        => $"{MonitoringFiles.NameOf(project.Name)}-history-{now.UtcDateTime:yyyy-MM-dd}.{(format is Format.Csv ? "csv" : "json")}";
+        => $"{MonitoringFiles.NameOf(project.Name)}-history-{now.UtcDateTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}.{(format is Format.Csv ? "csv" : "json")}";
 
     public async Task Write(ProjectMonitoring project, Format format, Stream output, CancellationToken cancellationToken)
     {

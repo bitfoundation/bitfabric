@@ -201,4 +201,7 @@
     <value>无法将 {0} 作为照片打开。</value>
   </data>
   <!--#endif-->
+    <data name="ActiveTodos" xml:space="preserve">
+        <value>进行中</value>
+    </data>
 </root>
