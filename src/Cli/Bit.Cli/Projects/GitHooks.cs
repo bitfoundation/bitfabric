@@ -20,22 +20,20 @@ public sealed class GitHooks(CliServices cli)
 
     public static readonly IReadOnlyList<string> Shims = ["pre-commit", "pre-push"];
 
-    public static readonly TimeSpan PublicLifetime = TimeSpan.FromDays(1);
+    private static readonly string[] diffOptions = ["--raw", "-p", "-U1", "--no-color", "--no-ext-diff", "--no-textconv", "--no-renames", "--src-prefix=a/", "--dst-prefix=b/", "--diff-filter=ACMRT", "--no-abbrev"];
 
-    public static readonly TimeSpan NotPublicLifetime = TimeSpan.FromMinutes(15);
+    private const string SecretsAdvice = "Keep keys in dotnet user-secrets or a GitHub secret. If one is a false alarm, add its path to the allowlist of .gitleaks.toml";
 
-    private static readonly string[] diffOptions = ["--raw", "-p", "-U0", "--no-color", "--no-ext-diff", "--no-textconv", "--no-renames", "--src-prefix=a/", "--dst-prefix=b/", "--diff-filter=ACMRT", "--no-abbrev"];
+    private const string LargeFilesAdvice = "A file over 10 MB stays out of git: add it to .gitignore.";
 
-    private const string SecretsAdvice = "Keep keys in dotnet user-secrets or a GitHub secret, and large files out of git. If one is a false alarm, add its path to the allowlist of .gitleaks.toml, or end its line with a gitleaks:allow comment.";
-
-    private string RemotesCache => Path.Combine(cli.Environment.BitDirectory, "git-remotes.json");
+    private string? allowlistError;
 
     public async Task<int> PreCommitAsync(CancellationToken cancellationToken)
     {
         if (await RootAsync(cancellationToken) is not { } root)
             return CliApp.ExitOk;
 
-        var scan = new HookScan(HookRules.Allowlist(root));
+        var scan = new HookScan(Allowlist(root));
         var diff = await GitAsync(root, ["diff", "--cached", .. diffOptions], scan.Read, cancellationToken);
 
         if (diff.Succeeded is false)
@@ -44,14 +42,15 @@ public sealed class GitHooks(CliServices cli)
             return CliApp.ExitOk;
         }
 
-        var findings = scan.Secrets.Concat(await TooLargeAsync(root, scan.Blobs, cancellationToken)).ToList();
+        var large = await TooLargeAsync(root, scan.Blobs, cancellationToken);
 
-        if (findings.Count == 0)
+        if (scan.Secrets.Count == 0 && large.Count == 0)
             return CliApp.ExitOk;
 
         Say("bit stopped this commit: it adds what must not be committed.");
-        List(findings);
-        Say($"Take them out of it (git restore --staged <file>). {SecretsAdvice}");
+        List(scan.Secrets.Concat(large));
+        Say($"{(scan.Secrets.Count > 0 ? "Take the key out of its file and git add it again, or leave" : "Leave")} the file out with git reset <file>.");
+        SayAdvice(scan.Secrets, large, ", or end its line with a gitleaks:allow comment.");
         return CliApp.ExitCheckFailed;
     }
 
@@ -70,13 +69,12 @@ public sealed class GitHooks(CliServices cli)
             return CliApp.ExitOk;
 
         var place = Describe(url);
-        var isPublic = IsPublicAsync(root, remote, url, cancellationToken);
         var pushedBefore = await ExistingAsync(root, updates.Select(update => update.Remote).Where(sha => IsZero(sha) is false).Distinct(), cancellationToken);
         var (tracking, listed) = await RemoteHasAsync(root, remote, url, updates, cancellationToken);
 
-        var scan = new HookScan(HookRules.Allowlist(root));
-        var log = await GitAsync(root, ["log", "--format=%x01%H", "--cc", "--root", "--no-show-signature", .. diffOptions, .. tips, .. (tracking is null ? Array.Empty<string>() : ["--not", $"--remotes={tracking}"]), "--stdin", "--"], scan.Read, cancellationToken, string.Concat(pushedBefore.Concat(listed).Select(sha => $"^{sha}\n")));
-        var visibility = await isPublic;
+        var scan = new HookScan(Allowlist(root));
+        var log = await GitAsync(root, ["log", "--format=%x01%H", "--cc", "--root", "--no-show-signature", .. diffOptions, "--stdin", .. (tracking is null ? Array.Empty<string>() : ["--not", $"--remotes={tracking}"]), "--"], scan.Read, cancellationToken, string.Concat(tips.Concat(pushedBefore.Concat(listed).Select(sha => $"^{sha}")).Select(line => $"{line}\n")));
+        bool? visibility = log.Succeeded && scan.Private.Count == 0 ? false : await IsPublicAsync(root, remote, url, cancellationToken);
         var guardsPrivate = visibility is not false;
 
         if (log.Succeeded is false)
@@ -91,11 +89,14 @@ public sealed class GitHooks(CliServices cli)
             return CliApp.ExitOk;
         }
 
-        var secrets = scan.Secrets.Concat(await TooLargeAsync(root, scan.Blobs, cancellationToken)).ToList();
+        var large = await TooLargeAsync(root, scan.Blobs, cancellationToken);
+        var secrets = scan.Secrets.Concat(large).ToList();
         var marked = guardsPrivate ? scan.Private : [];
 
         if (secrets.Count == 0 && marked.Count == 0)
             return CliApp.ExitOk;
+
+        var write = "Write";
 
         Say($"bit stopped this push to {place}.");
 
@@ -107,28 +108,27 @@ public sealed class GitHooks(CliServices cli)
 
         if (marked.Count > 0)
         {
-            Say(visibility is true
-                ? $"{place} is public, and its commits add lines marked bit:private:"
-                : $"{place} may be public, as bit can't tell (git config remote.{(remote != url ? remote : "<name>")}.public false says it isn't), and its commits add lines marked bit:private:");
+            Say($"{place} {(visibility is true ? "is public" : "may be public, as bit can't tell")}, and its commits add lines marked bit:private:");
             List(marked);
+
+            if (visibility is null)
+            {
+                Say($"If it isn't public, run git config remote.{(remote != url ? remote : "<name>")}.public false and push again.");
+                write = secrets.Count == 0 ? "If it is, write" : write;
+            }
         }
 
-        Say("Write those commits again without them, such as with git reset --soft to the last commit the remote has and a new commit, then push again: once pushed, a commit stays readable through its pull request even after a force push.");
-
-        if (secrets.Count > 0)
-        {
-            Say(SecretsAdvice);
-        }
-
+        Say($"{write} those commits again without them, such as with git reset --soft to the last commit the remote has and a new commit, then push again: once pushed, a commit stays readable through its pull request even after a force push.");
+        SayAdvice(scan.Secrets, large, ", which counts at once.");
         return CliApp.ExitCheckFailed;
     }
 
     /// <summary>
     /// Whether anyone can read the remote, so private content must not reach it: git config remote.&lt;name&gt;.public says so
-    /// when set, else github.com or gitlab.com, asked without a sign-in, with the answer kept for a while. Null for any other
-    /// host and for no answer, which the private guard takes as public.
+    /// when set, else github.com or gitlab.com, asked without a sign-in. Null for any other host and for no answer, which the
+    /// private guard takes as public.
     /// </summary>
-    public async Task<bool?> IsPublicAsync(string root, string remote, string url, CancellationToken cancellationToken)
+    private async Task<bool?> IsPublicAsync(string root, string remote, string url, CancellationToken cancellationToken)
     {
         if (remote != url)
         {
@@ -138,22 +138,7 @@ public sealed class GitHooks(CliServices cli)
                 return value;
         }
 
-        if (RepositoryAddress.HostAndPath(url) is not var (host, path))
-            return null;
-
-        var key = $"{host.ToLowerInvariant()}/{(host.Equals("github.com", StringComparison.OrdinalIgnoreCase) ? path.ToLowerInvariant() : path)}";
-
-        if (ReadCache(key) is { } cached)
-            return cached;
-
-        var answer = await AskHostAsync(host, path, cancellationToken);
-
-        if (answer is { } known)
-        {
-            WriteCache(key, known);
-        }
-
-        return answer;
+        return RepositoryAddress.HostAndPath(url) is var (host, path) ? await AskHostAsync(host, path, cancellationToken) : null;
     }
 
     private async Task<bool?> AskHostAsync(string host, string path, CancellationToken cancellationToken)
@@ -190,38 +175,6 @@ public sealed class GitHooks(CliServices cli)
         }
     }
 
-    private bool? ReadCache(string key)
-    {
-        try
-        {
-            if (File.Exists(RemotesCache) is false || JsonNode.Parse(File.ReadAllText(RemotesCache))?[key] is not JsonObject entry)
-                return null;
-
-            var isPublic = entry["public"]?.GetValue<bool>() is true;
-            var checkedAt = entry["checked"]?.GetValue<DateTimeOffset>();
-            var age = DateTimeOffset.UtcNow - checkedAt;
-
-            return age is { } known && known >= TimeSpan.Zero && known < (isPublic ? PublicLifetime : NotPublicLifetime) ? isPublic : null;
-        }
-        catch (Exception exp) when (exp is IOException or UnauthorizedAccessException or JsonException or InvalidOperationException or FormatException)
-        {
-            return null;
-        }
-    }
-
-    private void WriteCache(string key, bool isPublic)
-    {
-        try
-        {
-            var cache = File.Exists(RemotesCache) ? JsonNode.Parse(File.ReadAllText(RemotesCache)) as JsonObject ?? [] : [];
-            cache[key] = new JsonObject { ["public"] = isPublic, ["checked"] = DateTimeOffset.UtcNow };
-            AtomicFile.WriteAllText(RemotesCache, cache.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
-        }
-        catch (Exception exp) when (exp is IOException or UnauthorizedAccessException or JsonException)
-        {
-        }
-    }
-
     /// <summary>
     /// Points the repository's git at its .githooks, in the repository's own config and relative to its working tree, so
     /// every worktree runs its own branch's hooks. It leaves hooks the repository already runs alone.
@@ -229,6 +182,7 @@ public sealed class GitHooks(CliServices cli)
     public static async Task<StepResult> SetUpAsync(CliServices cli, string directory, CancellationToken cancellationToken)
     {
         const string skipped = "Skipped the git hooks";
+        const string oneFolder = $"git runs the hooks of one folder only, so switching to {Folder} turns those off.";
 
         if (cli.Runner.FindExecutable("git") is null)
             return StepResult.Skipped(skipped, "git isn't installed");
@@ -249,7 +203,7 @@ public sealed class GitHooks(CliServices cli)
         var isSet = current.TrimEnd('/', '\\') is Folder or "./" + Folder;
 
         if (current.Length > 0 && isSet is false)
-            return StepResult.Warning("Left the git hooks as they are", $"core.hooksPath is {current}", followUp);
+            return StepResult.Warning("Left the git hooks as they are", $"core.hooksPath is {current}", followUp, oneFolder);
 
         if (isSet is false)
         {
@@ -260,7 +214,7 @@ public sealed class GitHooks(CliServices cli)
                 : [];
 
             if (own.Count > 0)
-                return StepResult.Warning("Left the git hooks as they are", $"{Path.GetRelativePath(root, hooks!)} has hooks of its own: {string.Join(", ", own)}", followUp);
+                return StepResult.Warning("Left the git hooks as they are", $"{Path.GetRelativePath(root, hooks!)} has hooks of its own: {string.Join(", ", own)}", followUp, oneFolder);
         }
 
         var detail = $"{string.Join(" and ", shims)}, from {Folder}{(MakeExecutable(root) ? "; made executable, which git add --chmod=+x records" : "")}";
@@ -342,44 +296,51 @@ public sealed class GitHooks(CliServices cli)
     }
 
     /// <summary>
-    /// What the remote has already, which git log leaves out: its tracking refs when they describe where git pushes, else
-    /// the branches it lists that the repository has. They describe another repository when the remote fetches from one
-    /// address and pushes to another, or when its address changed since they were fetched, which shows in a branch the
-    /// push names whose tracking ref isn't where the remote has it.
+    /// What the remote has already, which git log leaves out: its tracking refs when a branch the push names shows that they
+    /// describe where git pushes, else the branches the remote lists. They describe another repository when the remote
+    /// fetches from one address and pushes to another, or when its address changed since they were fetched.
     /// </summary>
     private async Task<(string? Tracking, IReadOnlyList<string> Listed)> RemoteHasAsync(string root, string remote, string url, IReadOnlyList<(string Local, string RemoteRef, string Remote)> updates, CancellationToken cancellationToken)
     {
+        const string heads = "refs/heads/";
+
         var name = remote != url ? remote : await RemoteNamedAsync(root, url, cancellationToken);
-
-        if (name is null || await GitAsync(root, ["remote", "get-url", name], null, cancellationToken) is not { Succeeded: true } fetchUrl)
-            return (null, []);
-
+        var fetches = name is not null && await GitAsync(root, ["remote", "get-url", name], null, cancellationToken) is { Succeeded: true } fetchUrl && IsSameRepository(fetchUrl.Output.Trim(), url);
         var tracked = new Dictionary<string, string>(StringComparer.Ordinal);
-        await GitAsync(root, ["for-each-ref", "--format=%(objectname) %(refname)", $"refs/remotes/{name}"], line =>
+
+        if (fetches)
         {
-            if (line.Split(' ', 2) is [var sha, var trackingRef])
+            await GitAsync(root, ["for-each-ref", "--format=%(objectname) %(refname)", $"refs/remotes/{name}/"], line =>
             {
-                tracked[trackingRef] = sha;
-            }
-        }, cancellationToken);
+                if (line.Split(' ', 2) is [var sha, var trackingRef])
+                {
+                    tracked[trackingRef[$"refs/remotes/{name}/".Length..]] = sha;
+                }
+            }, cancellationToken);
+        }
 
-        var agrees = IsSameRepository(fetchUrl.Output.Trim(), url) && updates
-            .Where(update => update.RemoteRef.StartsWith("refs/heads/", StringComparison.Ordinal))
-            .All(update => tracked.TryGetValue($"refs/remotes/{name}/{update.RemoteRef["refs/heads/".Length..]}", out var sha) ? sha == update.Remote : IsZero(update.Remote));
+        var branches = updates.Where(update => update.RemoteRef.StartsWith(heads, StringComparison.Ordinal)).Select(update => (Name: update.RemoteRef[heads.Length..], update.Remote)).ToList();
+        var agrees = fetches && branches.All(branch => tracked.TryGetValue(branch.Name, out var sha) ? sha == branch.Remote : IsZero(branch.Remote));
 
-        if (agrees)
+        if (agrees && branches.Any(branch => tracked.ContainsKey(branch.Name)))
             return (name, []);
 
-        var listed = new List<string>();
-        var branches = await GitAsync(root, ["ls-remote", "--heads", url], line =>
+        var listed = new Dictionary<string, string>(StringComparer.Ordinal);
+        var answer = await GitAsync(root, ["ls-remote", "--heads", url], line =>
         {
-            if (line.Split('\t') is [var sha, _])
+            if (line.Split('\t') is [var sha, var branch] && branch.StartsWith(heads, StringComparison.Ordinal))
             {
-                listed.Add(sha);
+                listed[branch[heads.Length..]] = sha;
             }
         }, cancellationToken, timeout: TimeSpan.FromSeconds(30));
 
-        return (null, branches.Succeeded ? await ExistingAsync(root, listed, cancellationToken) : []);
+        if (answer.Succeeded is false)
+            return (agrees ? name : null, []);
+
+        // With one branch where it was last fetched, what was fetched of a branch that moved on since counts too
+        var fetched = listed.Any(branch => tracked.GetValueOrDefault(branch.Key) == branch.Value) ? tracked.Where(branch => listed.ContainsKey(branch.Key)).Select(branch => branch.Value) : [];
+
+        return (null, await ExistingAsync(root, listed.Values.Concat(fetched).Distinct(), cancellationToken));
     }
 
     /// <summary>The name of a configured remote at the address git pushes to.</summary>
@@ -428,6 +389,26 @@ public sealed class GitHooks(CliServices cli)
     private static string GitError(ProcessResult result) => result.OutputLines.LastOrDefault(line => line.StartsWith("fatal:", StringComparison.Ordinal) || line.StartsWith("error:", StringComparison.Ordinal))
         ?? $"exit code {result.ExitCode}";
 
+    private IReadOnlyList<Regex> Allowlist(string root) => HookRules.Allowlist(root, error => allowlistError = error);
+
+    private void SayAdvice(IReadOnlyList<HookFinding> secrets, IReadOnlyList<HookFinding> large, string falseAlarm)
+    {
+        if (secrets.Count > 0)
+        {
+            Say(SecretsAdvice + falseAlarm);
+
+            if (allowlistError is not null)
+            {
+                Say($".gitleaks.toml can't be read, so its allowlist doesn't count: {allowlistError}");
+            }
+        }
+
+        if (large.Count > 0)
+        {
+            Say(LargeFilesAdvice);
+        }
+    }
+
     private void List(IEnumerable<HookFinding> findings)
     {
         var lines = findings
@@ -460,6 +441,7 @@ internal sealed class HookScan(IReadOnlyList<Regex> allowlist)
     private string? path;
     private bool allowed;
     private bool inHunk;
+    private bool added;
     private int parents = 1;
     private int line;
     private int? keyHeader;
@@ -472,18 +454,15 @@ internal sealed class HookScan(IReadOnlyList<Regex> allowlist)
 
     public void Read(string text)
     {
-        if (inHunk && text.Length > 0 && text[0] is '+' or '-' or ' ')
-        {
-            ReadContent(text);
-            return;
-        }
-
-        if (text.StartsWith('\\'))
-            return;
-
         if (text.StartsWith("@@", StringComparison.Ordinal))
         {
             StartHunk(text);
+            return;
+        }
+
+        if (inHunk && text.StartsWith("diff ", StringComparison.Ordinal) is false && text.StartsWith('\x01') is false)
+        {
+            ReadContent(text);
             return;
         }
 
@@ -514,6 +493,7 @@ internal sealed class HookScan(IReadOnlyList<Regex> allowlist)
     private void StartHunk(string text)
     {
         inHunk = true;
+        added = false;
         keyHeader = null;
         parents = Math.Max(1, text.TakeWhile(c => c is '@').Count() - 1);
         var range = text.Split(' ').Skip(1).FirstOrDefault(part => part.StartsWith('+'));
@@ -522,7 +502,22 @@ internal sealed class HookScan(IReadOnlyList<Regex> allowlist)
 
     private void ReadContent(string text)
     {
+        if (text.StartsWith('\\'))
+            return;
+
+        // The rest of a line that has a carriage return in it, which ends a line as it's read here
+        if (text.Length == 0 || text[0] is not ('+' or '-' or ' '))
+        {
+            if (added)
+            {
+                Check(text, line - 1);
+            }
+
+            return;
+        }
+
         var prefix = text.AsSpan(0, Math.Min(parents, text.Length));
+        added = false;
 
         // A line only a parent has isn't in the result
         if (prefix.Contains('-'))
@@ -530,10 +525,19 @@ internal sealed class HookScan(IReadOnlyList<Regex> allowlist)
 
         var number = line++;
 
-        if (path is null || prefix.ContainsAnyExcept('+'))
+        if (path is null)
             return;
 
-        Check(text.Length > parents ? text[parents..] : "", number);
+        var content = text.Length > parents ? text[parents..] : "";
+
+        if (prefix.ContainsAnyExcept('+'))
+        {
+            keyHeader = IsKeyHeader(content) ? number : null;
+            return;
+        }
+
+        added = true;
+        Check(content, number);
     }
 
     private void Check(string content, int number)
@@ -564,11 +568,13 @@ internal sealed class HookScan(IReadOnlyList<Regex> allowlist)
         {
             Secrets.Add(new HookFinding(commit, path!, number, kind));
         }
-        else if (HookRules.IsPrivateKeyHeader(content) && content.Contains("gitleaks:allow", StringComparison.Ordinal) is false)
+        else if (IsKeyHeader(content))
         {
             keyHeader = number;
         }
     }
+
+    private static bool IsKeyHeader(string content) => HookRules.IsPrivateKeyHeader(content) && content.Contains("gitleaks:allow", StringComparison.Ordinal) is false;
 
     private void ReadRaw(string text)
     {
