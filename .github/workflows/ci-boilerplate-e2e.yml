@@ -470,47 +470,9 @@ jobs:
         path: ./TestDefaults/src/WorkbenchTests/TestResults
         retention-days: 14
 
-  # Apple's SDK checks the Mac app's entitlements as it builds, and builds the app only on a Mac.
-  build_boilerplate_mac:
-    name: create project with bit new with the defaults and build its mac app
-    needs: test_boilerplate_defaults
-    if: ${{ !cancelled() && inputs.boilerplate_mac }}
-    runs-on: xcode-27
-    timeout-minutes: 90
-
-    steps:
-    - name: Checkout source code
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-          persist-credentials: false
-
-    - name: Setup .NET 11
-      uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
-      with:
-        global-json-file: src/global.json
-
-    - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
-      with:
-        xcode-version: '27.3'
-
-    - name: Use prerelease packages
-      if: inputs.prerelease_packages
-      uses: ./.github/actions/use-prerelease-packages
-      with:
-        project-folder: src/Boilerplate/Bit.Boilerplate
-
-    - name: Setup bit CLI
-      uses: ./.github/actions/setup-bit-cli
-
-    - name: Create project with bit new and build its Mac app
-      working-directory: ${{ runner.temp }}
-      run: |
-        bit new TestMac --platforms macos --template-package "$BIT_TEMPLATE_PACKAGE" --yes --no-trust --no-format --no-browsers
-        ls -d TestMac/src/Client/TestMac.Client.Maui/bin/*/net11.0-maccatalyst/*/*.app
-
   build_boilerplate_configurations:
     name: create several projects with bit new and build them
-    needs: build_boilerplate_mac
+    needs: test_boilerplate_defaults
     if: ${{ !cancelled() && inputs.boilerplate_configurations }}
     runs-on: ubuntu-26.04
 
@@ -571,3 +533,41 @@ jobs:
         test "$(dotnet msbuild TestProject2/src/Client/TestProject2.Client.Maui/TestProject2.Client.Maui.csproj -getProperty:PublishAot -p:TargetFramework=net11.0-android -p:Configuration=Release -p:Environment=Production)" = true
         test "$(dotnet msbuild TestProject2/src/Client/TestProject2.Client.Maui/TestProject2.Client.Maui.csproj -getProperty:AndroidEnableAssemblyCompression -p:TargetFramework=net11.0-android -p:Configuration=Release -p:Environment=Production)" = false
         rm -r "TestProject2"
+
+  # Apple's SDK checks the Mac app's entitlements as it builds, and builds the app only on a Mac. Last, as a Mac runner can take an hour to get.
+  build_boilerplate_mac:
+    name: create project with bit new with the defaults and build its mac app
+    needs: build_boilerplate_configurations
+    if: ${{ !cancelled() && inputs.boilerplate_mac }}
+    runs-on: xcode-27
+    timeout-minutes: 90
+
+    steps:
+    - name: Checkout source code
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+          persist-credentials: false
+
+    - name: Setup .NET 11
+      uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+      with:
+        global-json-file: src/global.json
+
+    - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
+      with:
+        xcode-version: '27.3'
+
+    - name: Use prerelease packages
+      if: inputs.prerelease_packages
+      uses: ./.github/actions/use-prerelease-packages
+      with:
+        project-folder: src/Boilerplate/Bit.Boilerplate
+
+    - name: Setup bit CLI
+      uses: ./.github/actions/setup-bit-cli
+
+    - name: Create project with bit new and build its Mac app
+      working-directory: ${{ runner.temp }}
+      run: |
+        bit new TestMac --platforms macos --template-package "$BIT_TEMPLATE_PACKAGE" --yes --no-trust --no-format --no-browsers
+        ls -d TestMac/src/Client/TestMac.Client.Maui/bin/*/net11.0-maccatalyst/*/*.app
