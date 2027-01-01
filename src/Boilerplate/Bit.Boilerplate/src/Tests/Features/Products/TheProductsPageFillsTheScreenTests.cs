@@ -49,7 +49,7 @@ public class TheProductsPageFillsTheScreenTests : AppPageTest
 
         var grid = Page.Locator(".products-grid:visible");
         await grid.GetByRole(AriaRole.Button, new() { Name = AppStrings.DataGridNextPageLabel, Exact = true }).ClickAsync();
-        var secondPage = grid.GetByText(new Regex("^Page 2 of "));
+        var secondPage = grid.GetByText(new Regex("^Page 2 of ")).Last; // The first says it to a screen reader.
         await Expect(secondPage).ToBeVisibleAsync();
 
         await grid.GetByRole(AriaRole.Link, new() { NameRegex = new($"^{AppStrings.Edit}: ") }).First.ClickAsync();

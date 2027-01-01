@@ -17,6 +17,7 @@ public class APageThatOpensHasTheFocusTests : AppPageTest
 
         await Page.GoToInApp(PageUrls.ManageMyTenants);
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1 })).ToBeFocusedAsync();
+        await Expect(Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.CreateNewTenant })).ToBeVisibleAsync();
 
         await Page.Keyboard.PressAsync("Tab");
         Assert.IsTrue(await Page.EvaluateAsync<bool>("() => document.activeElement.closest('main, .page-title') !== null && document.activeElement.closest('nav, .nav-panel') === null"), "The next Tab is outside the page.");
