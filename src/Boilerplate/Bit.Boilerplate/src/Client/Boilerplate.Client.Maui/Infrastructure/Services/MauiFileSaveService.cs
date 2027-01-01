@@ -11,11 +11,29 @@ public partial class MauiFileSaveService : FileSaveService
     // them. A new base dependency breaks this line, which is the point.
     public MauiFileSaveService(Bit.Butil.ObjectUrls objectUrls) : base(objectUrls) { }
 
+    private static readonly string exportsDirectory = Path.Combine(FileSystem.Current.CacheDirectory, "exports");
+
+    /// <summary>Runs as the app starts: an export may hold other people's personal data, and no app is reading the last one any more.</summary>
+    public static void DeleteEarlierExports()
+    {
+        try
+        {
+            if (Directory.Exists(exportsDirectory))
+            {
+                Directory.Delete(exportsDirectory, recursive: true);
+            }
+        }
+        catch (Exception exp)
+        {
+            MauiProgram.LogException(exp, reportedBy: nameof(DeleteEarlierExports));
+        }
+    }
+
     public override async Task Save(string fileName, string contentType, byte[] content)
     {
-        // App-private and cleared by the OS. The copy outlives the call: the app shared into may still be reading it -
+        // App-private. The copy outlives the call: the app shared into may still be reading it -
         // which is also why each export gets its own folder, so a second one cannot overwrite it mid-read.
-        var directory = Directory.CreateDirectory(Path.Combine(FileSystem.Current.CacheDirectory, Guid.NewGuid().ToString("N"))).FullName;
+        var directory = Directory.CreateDirectory(Path.Combine(exportsDirectory, Guid.NewGuid().ToString("N"))).FullName;
         var filePath = Path.Combine(directory, fileName);
 
         await File.WriteAllBytesAsync(filePath, content);
@@ -23,7 +41,8 @@ public partial class MauiFileSaveService : FileSaveService
         await Share.Default.RequestAsync(new ShareFileRequest
         {
             Title = fileName,
-            File = new ShareFile(filePath, contentType)
+            File = new ShareFile(filePath, contentType),
+            PresentationSourceBounds = new(App.Current!.Windows[0].Page!.Bounds.Center, Size.Zero) // Where iPad and Mac open the sheet, which would be a corner otherwise.
         });
     }
 }

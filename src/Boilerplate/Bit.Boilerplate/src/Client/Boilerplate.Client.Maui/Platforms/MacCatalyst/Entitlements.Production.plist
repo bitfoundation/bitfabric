@@ -10,6 +10,9 @@
         <true />
         <key>com.apple.security.network.server</key>
         <true />
+        <!-- The files the user picks to upload, and where an export is saved. -->
+        <key>com.apple.security.files.user-selected.read-write</key>
+        <true />
         <key>com.apple.security.cs.allow-jit</key>
         <true/>
         <!--#if (signalR == true)-->

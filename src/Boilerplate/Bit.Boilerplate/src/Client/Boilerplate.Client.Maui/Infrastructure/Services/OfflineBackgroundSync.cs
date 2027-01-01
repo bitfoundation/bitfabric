@@ -40,6 +40,10 @@ public sealed class OfflineBackgroundSync(IServiceProvider services, ILogger<Off
         BsyncBackgroundSyncRuntime.Current = new(Open, async _ => [Account.StorageKey]);
 #if iOS || Mac
         scheduler.Register();
+
+        // Kept out of Apple's backups too (See data_extraction_rules.xml).
+        using var offlineData = Foundation.NSUrl.CreateFileUrl(Directory.CreateDirectory(OfflineAccount.RootDirectory).FullName, isDir: true);
+        offlineData.SetResource(Foundation.NSUrl.IsExcludedFromBackupKey, Foundation.NSNumber.FromBoolean(true));
 #endif
     }
 

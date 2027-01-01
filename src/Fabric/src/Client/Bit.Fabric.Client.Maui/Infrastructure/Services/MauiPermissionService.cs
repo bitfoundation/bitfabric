@@ -14,22 +14,7 @@ public partial class MauiPermissionService : IPermissionService
 {
     public async Task<bool> RequestMicrophonePermission()
     {
-        return await RequestPermission<Permissions.Microphone>();
-    }
-
-    /// <summary>
-    /// The status is checked before it is requested because a request is only ever answered by the user once: after
-    /// a refusal the platform returns Denied without showing anything, and on the platforms where it does show the
-    /// dialog, asking for something already granted would put it in front of the user again.
-    /// </summary>
-    private static async Task<bool> RequestPermission<TPermission>()
-        where TPermission : Permissions.BasePermission, new()
-    {
-        if (await Permissions.CheckStatusAsync<TPermission>() is PermissionStatus.Granted)
-            return true;
-
-        var status = await MainThread.InvokeOnMainThreadAsync(Permissions.RequestAsync<TPermission>);
-
-        return status is PermissionStatus.Granted;
+        // MAUI asks nobody when the app already has it.
+        return await MainThread.InvokeOnMainThreadAsync(Permissions.RequestAsync<Permissions.Microphone>) is PermissionStatus.Granted;
     }
 }
