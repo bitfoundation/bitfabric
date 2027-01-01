@@ -10,15 +10,20 @@ namespace Bit.Cli.Projects;
 public sealed record HookFinding(string? Commit, string Path, int? Line, string Reason);
 
 /// <summary>
-/// The checks of the git hooks in a project's .githooks, which bit new and bit setup point git at, and which call bit hook:
-/// pre-commit stops secrets and files that must not be committed, and pre-push stops them in any commit it pushes, and,
+/// The two git hooks bit new, bit setup and bit copy write into the repository's own hooks folder, and the checks they call
+/// with bit hook: pre-commit stops secrets and files that must not be committed, and pre-push stops them in any commit it pushes, and,
 /// when the remote is public, a line marked private. Each returns <see cref="CliApp.ExitCheckFailed"/> to stop git.
 /// </summary>
 public sealed class GitHooks(CliServices cli)
 {
-    public const string Folder = ".githooks";
+    // What tells a hook bit wrote from one of the repository's own
+    private const string Signature = "# bit setup writes this file";
 
-    public static readonly IReadOnlyList<string> Shims = ["pre-commit", "pre-push"];
+    private static readonly (string Hook, string Script)[] scripts =
+    [
+        ("pre-commit", Script("pre-commit", "commit", "secrets")),
+        ("pre-push", Script("pre-push", "push", "secrets or private content"))
+    ];
 
     private static readonly string[] diffOptions = ["--raw", "-p", "-U1", "--no-color", "--no-ext-diff", "--no-textconv", "--no-renames", "--src-prefix=a/", "--dst-prefix=b/", "--diff-filter=ACMRT", "--no-abbrev"];
 
@@ -176,13 +181,13 @@ public sealed class GitHooks(CliServices cli)
     }
 
     /// <summary>
-    /// Points the repository's git at its .githooks, in the repository's own config and relative to its working tree, so
-    /// every worktree runs its own branch's hooks. It leaves hooks the repository already runs alone.
+    /// Writes the two hooks into the folder git names, which every branch and worktree of the repository shares. It leaves
+    /// hooks the repository already has alone.
     /// </summary>
     public static async Task<StepResult> SetUpAsync(CliServices cli, string directory, CancellationToken cancellationToken)
     {
         const string skipped = "Skipped the git hooks";
-        const string oneFolder = $"git runs the hooks of one folder only, so switching to {Folder} turns those off.";
+        const string left = "Left the git hooks as they are";
 
         if (cli.Runner.FindExecutable("git") is null)
             return StepResult.Skipped(skipped, "git isn't installed");
@@ -193,69 +198,68 @@ public sealed class GitHooks(CliServices cli)
             return StepResult.Skipped(skipped, "the project isn't in a git repository");
 
         var root = Path.GetFullPath(topLevel);
-        var shims = Shims.Where(shim => File.Exists(Path.Combine(root, Folder, shim))).ToList();
 
-        if (shims.Count == 0)
-            return StepResult.Skipped(skipped, $"{root} has no {Folder} folder");
-
-        var followUp = $"cd {ProcessSpec.Quote(root)} && git config core.hooksPath {Folder}";
-        var current = (await Git(root, ["config", "--get", "core.hooksPath"])).Output.Trim();
-        var isSet = current.TrimEnd('/', '\\') is Folder or "./" + Folder;
-
-        if (current.Length > 0 && isSet is false)
-            return StepResult.Warning("Left the git hooks as they are", $"core.hooksPath is {current}", followUp, oneFolder);
-
-        if (isSet is false)
+        // bit's own setting, which would keep git from the folder the hooks are in
+        if ((await Git(root, ["config", "--local", "--get", "core.hooksPath"])).Output.Trim() is ".githooks")
         {
-            var hooksPath = await Git(root, ["rev-parse", "--git-path", "hooks"]);
-            var hooks = hooksPath.Succeeded && hooksPath.Output.Trim() is { Length: > 0 } relative ? Path.GetFullPath(relative, root) : null;
-            var own = hooks is not null && Directory.Exists(hooks)
-                ? Directory.EnumerateFiles(hooks).Select(Path.GetFileName).OfType<string>().Where(name => name.StartsWith('.') is false && name.EndsWith(".sample", StringComparison.Ordinal) is false).Order(StringComparer.Ordinal).ToList()
-                : [];
-
-            if (own.Count > 0)
-                return StepResult.Warning("Left the git hooks as they are", $"{Path.GetRelativePath(root, hooks!)} has hooks of its own: {string.Join(", ", own)}", followUp, oneFolder);
+            await Git(root, ["config", "--local", "--unset-all", "core.hooksPath"]);
         }
 
-        var detail = $"{string.Join(" and ", shims)}, from {Folder}{(MakeExecutable(root) ? "; made executable, which git add --chmod=+x records" : "")}";
+        if ((await Git(root, ["config", "--get", "core.hooksPath"])).Output.Trim() is { Length: > 0 } other)
+            return StepResult.Warning(left, $"core.hooksPath is {other}", hint: "git runs the hooks of one folder only: without that setting, bit setup sets bit's up, and git stops running those.");
 
-        if (isSet)
-            return StepResult.Succeeded("The git hooks are set up", detail);
+        var hooksPath = await Git(root, ["rev-parse", "--git-path", "hooks"]);
 
-        var set = await Git(root, ["config", "core.hooksPath", Folder]);
+        if (hooksPath.Succeeded is false)
+            return StepResult.FromProcess(hooksPath, "", "Couldn't set up the git hooks", followUp: null);
 
-        return set.Succeeded
-            ? StepResult.Succeeded("Set up the git hooks", detail)
-            : StepResult.FromProcess(set, "", "Couldn't set up the git hooks", followUp);
+        var folder = Directory.CreateDirectory(Path.GetFullPath(hooksPath.Output.Trim(), root)).FullName;
+        var own = new List<string>();
+
+        foreach (var (hook, script) in scripts)
+        {
+            var file = Path.Combine(folder, hook);
+
+            if (File.Exists(file) && (await File.ReadAllTextAsync(file, cancellationToken)).Contains(Signature, StringComparison.Ordinal) is false)
+            {
+                own.Add(hook);
+                continue;
+            }
+
+            await File.WriteAllTextAsync(file, script, cancellationToken);
+
+            if (OperatingSystem.IsWindows() is false)
+            {
+                File.SetUnixFileMode(file, File.GetUnixFileMode(file) | UnixFileMode.UserExecute | UnixFileMode.GroupExecute | UnixFileMode.OtherExecute);
+            }
+        }
+
+        var place = Path.GetRelativePath(root, folder);
+
+        return own.Count is 0
+            ? StepResult.Succeeded("Set up the git hooks", $"{string.Join(" and ", scripts.Select(script => script.Hook))}, in {place}")
+            : StepResult.Warning(left, $"{place} has its own {string.Join(" and ", own)}", hint: "Delete it and run bit setup again to have bit's instead, which turns yours off.");
 
         Task<ProcessResult> Git(string workingDirectory, string[] arguments) => cli.Runner.RunAsync(new ProcessSpec { FileName = "git", Arguments = arguments, WorkingDirectory = workingDirectory, Timeout = TimeSpan.FromMinutes(1) }, cancellationToken);
     }
 
-    /// <summary>
-    /// Gives the shims in the folder's .githooks their executable bit, which git needs to run them on macOS and Linux and
-    /// dotnet new doesn't keep. True when one lacked it.
-    /// </summary>
-    public static bool MakeExecutable(string root)
-    {
-        if (OperatingSystem.IsWindows())
-            return false;
+    /// <summary>A hook for sh, which runs bit once and stops git only when bit says so.</summary>
+    private static string Script(string hook, string work, string sought) => $$"""
+        #!/bin/sh
+        {{Signature}} and keeps it up to date, so a change made here is lost (bit hook {{hook}} --help says what it stops).
+        # A git app started outside a terminal may not have the folder of .NET's global tools on its PATH
+        PATH="$PATH:$HOME/.dotnet/tools"
+        command -v bit >/dev/null 2>&1 || { echo "bit isn't on the PATH, so this {{work}} wasn't checked for {{sought}}: dotnet tool install --global Bit.Cli brings it." >&2; exit 0; }
+        out=$(bit hook {{hook}} "$@" 2>&1)
+        code=$?
+        case $code in
+            0) [ -z "$out" ] || printf '%s\n' "$out" >&2 ;;
+            3) printf '%s\n' "$out" >&2; exit 1 ;;
+            *) echo "bit didn't check this {{work}} for {{sought}} (bit hook ended with $code); bit update brings a bit that can." >&2 ;;
+        esac
+        exit 0
 
-        var made = false;
-        const UnixFileMode executable = UnixFileMode.UserExecute | UnixFileMode.GroupExecute | UnixFileMode.OtherExecute;
-
-        foreach (var shim in Shims.Select(shim => Path.Combine(root, Folder, shim)).Where(File.Exists))
-        {
-            var mode = File.GetUnixFileMode(shim);
-
-            if ((mode & UnixFileMode.UserExecute) is 0)
-            {
-                File.SetUnixFileMode(shim, mode | executable);
-                made = true;
-            }
-        }
-
-        return made;
-    }
+        """.ReplaceLineEndings("\n");
 
     /// <summary>The files a commit adds that are over the size limit, by their blobs' sizes.</summary>
     private async Task<IReadOnlyList<HookFinding>> TooLargeAsync(string root, IReadOnlyList<(string? Commit, string Path, string Blob)> blobs, CancellationToken cancellationToken)

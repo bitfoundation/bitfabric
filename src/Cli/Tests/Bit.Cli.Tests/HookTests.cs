@@ -377,7 +377,7 @@ public class HookTests
         using var identity = new GitIdentity(host.Root);
         var repository = await CreateRepositoryAsync(host);
         var remote = await CreateRemoteAsync(host, repository);
-        await UseTheTemplatesHooksAsync(repository);
+        await SetUpAsync(host, repository);
         var path = $"{BuiltBit()}{Path.PathSeparator}{Environment.GetEnvironmentVariable("PATH")}";
 
         Write(repository, ".env", "OpenAI__ApiKey=local");
@@ -419,7 +419,7 @@ public class HookTests
         using var identity = new GitIdentity(host.Root);
         var repository = await CreateRepositoryAsync(host);
         await CreateRemoteAsync(host, repository);
-        await UseTheTemplatesHooksAsync(repository);
+        await SetUpAsync(host, repository);
 
         // The PATH without any bit, so only the stand-ins below answer to it
         var withoutBit = string.Join(Path.PathSeparator, (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator)
@@ -460,35 +460,42 @@ public class HookTests
     }
 
     [TestMethod]
-    public async Task SetUp_Should_PointGitAtTheRepositorysHooks()
+    public async Task SetUp_Should_GiveEveryBranchAndWorktreeTheSameHooks()
     {
         if (await GitIdentity.GitAvailableAsync() is false)
             return;
 
         using var host = new TestHost(variables: GitIdentity.RealPath(), realProcesses: true);
         using var identity = new GitIdentity(host.Root);
+        Assert.AreEqual(StepStatus.Skipped, (await GitHooks.SetUpAsync(host.Services, host.WorkingDirectory, CancellationToken.None)).Status);
+
         var repository = await CreateRepositoryAsync(host);
+        var hooks = Path.Combine(repository, ".git", "hooks");
+        Write(repository, ".githooks/post-checkout", "#!/bin/sh\necho ran > ran.txt\n");
+        MakeExecutable(Path.Combine(repository, ".githooks", "post-checkout"));
+        await GitAsync(repository, "add", "-A");
+        await GitAsync(repository, "commit", "-q", "-m", "A hook of the branch");
+        await GitAsync(repository, "config", "core.hooksPath", ".githooks");
 
-        var none = await GitHooks.SetUpAsync(host.Services, repository, CancellationToken.None);
-        Assert.AreEqual(StepStatus.Skipped, none.Status, none.Detail);
+        await SetUpAsync(host, Path.Combine(repository, "src"));
+        Assert.AreEqual("", (await GitWithAsync(host, repository, null, "config", "--get", "core.hooksPath")).Output.Trim());
 
-        await UseTheTemplatesHooksAsync(repository, configure: false);
-        var set = await GitHooks.SetUpAsync(host.Services, Path.Combine(repository, "src"), CancellationToken.None);
+        var commit = File.ReadAllText(Path.Combine(hooks, "pre-commit"));
+        Assert.IsFalse(commit.Contains('\r', StringComparison.Ordinal), "sh fails on a CRLF line.");
 
-        Assert.AreEqual(StepStatus.Succeeded, set.Status, set.Detail + set.FollowUp);
-        Assert.AreEqual(".githooks", (await GitAsync(repository, "config", "--local", "--get", "core.hooksPath")).Trim());
-
-        var again = await GitHooks.SetUpAsync(host.Services, repository, CancellationToken.None);
-        Assert.AreEqual(StepStatus.Succeeded, again.Status, "Its own hooks path isn't taken for another tool's.");
-
-        // A worktree shares the setting, and runs its own branch's hooks
         var worktree = Path.Combine(host.Root, "Contoso.Worktrees", "cart");
         await GitAsync(repository, "worktree", "add", "-q", "-b", "cart", worktree);
-        Assert.AreEqual(".githooks", (await GitAsync(worktree, "config", "--get", "core.hooksPath")).Trim());
+        Assert.IsFalse(File.Exists(Path.Combine(worktree, "ran.txt")));
+        string[] whereHooksAre = ["rev-parse", "--path-format=absolute", "--git-path", "hooks"];
+        Assert.AreEqual(await GitAsync(repository, whereHooksAre), await GitAsync(worktree, whereHooksAre));
+
+        File.WriteAllText(Path.Combine(hooks, "pre-commit"), commit.Replace("exit 1", "exit 0", StringComparison.Ordinal));
+        await SetUpAsync(host, worktree);
+        Assert.AreEqual(commit, File.ReadAllText(Path.Combine(hooks, "pre-commit")), "bit brings its own up to date.");
     }
 
     [TestMethod]
-    public async Task SetUp_Should_LeaveHooksTheRepositoryRunsAlone()
+    public async Task SetUp_Should_LeaveHooksTheRepositoryHasAlone()
     {
         if (await GitIdentity.GitAvailableAsync() is false)
             return;
@@ -496,43 +503,25 @@ public class HookTests
         using var host = new TestHost(variables: GitIdentity.RealPath(), realProcesses: true);
         using var identity = new GitIdentity(host.Root);
         var repository = await CreateRepositoryAsync(host);
-        await UseTheTemplatesHooksAsync(repository, configure: false);
+        var hooks = Path.Combine(repository, ".git", "hooks");
+        const string lfs = "#!/bin/sh\ngit lfs pre-push \"$@\"\n";
 
-        Write(repository, ".git/hooks/pre-push", "#!/bin/sh\ngit lfs pre-push \"$@\"\n");
-        var lfs = await GitHooks.SetUpAsync(host.Services, repository, CancellationToken.None);
-
-        Assert.AreEqual(StepStatus.Warning, lfs.Status);
-        StringAssert.Contains(lfs.Hint, "turns those off");
-        StringAssert.Contains(lfs.Detail, "pre-push");
-        StringAssert.Contains(lfs.FollowUp, "git config core.hooksPath .githooks");
-        Assert.AreEqual("", (await GitWithAsync(host, repository, null, "config", "--local", "--get", "core.hooksPath")).Output.Trim());
-
-        File.Delete(Path.Combine(repository, ".git", "hooks", "pre-push"));
         await GitAsync(repository, "config", "core.hooksPath", ".husky");
         var husky = await GitHooks.SetUpAsync(host.Services, repository, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Warning, husky.Status);
-        StringAssert.Contains(husky.Hint, "turns those off");
+        StringAssert.Contains(husky.Detail, ".husky");
         Assert.AreEqual(".husky", (await GitAsync(repository, "config", "--get", "core.hooksPath")).Trim());
-    }
+        Assert.IsFalse(File.Exists(Path.Combine(hooks, "pre-commit")));
 
-    [TestMethod]
-    public async Task NewProject_Should_CommitTheHooksAsExecutable()
-    {
-        if (await GitIdentity.GitAvailableAsync() is false)
-            return;
+        await GitAsync(repository, "config", "--unset", "core.hooksPath");
+        Write(hooks, "pre-push", lfs);
+        var result = await GitHooks.SetUpAsync(host.Services, repository, CancellationToken.None);
 
-        using var host = new TestHost(variables: GitIdentity.RealPath(), realProcesses: true);
-        using var identity = new GitIdentity(host.Root);
-        var project = ProjectContext.At(Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Contoso")).FullName, "Contoso");
-        Write(project.Directory, "README.md", "# Contoso");
-        await UseTheTemplatesHooksAsync(project.Directory, configure: false, makeExecutable: false);
-
-        var result = await new ProjectSteps(host.Services, project).GitAsync(_ => { }, CancellationToken.None);
-
-        Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail + result.FollowUp);
-        var modes = (await GitAsync(project.Directory, "ls-files", "-s", "--", ".githooks")).Split('\n', StringSplitOptions.RemoveEmptyEntries).Select(line => line.Split(' ')[0]).ToArray();
-        CollectionAssert.AreEqual(new[] { "100755", "100755" }, modes);
+        Assert.AreEqual(StepStatus.Warning, result.Status);
+        StringAssert.Contains(result.Detail, "pre-push");
+        Assert.AreEqual(lfs, File.ReadAllText(Path.Combine(hooks, "pre-push")));
+        Assert.IsTrue(File.Exists(Path.Combine(hooks, "pre-commit")), "The one the repository has none of is bit's.");
     }
 
     /// <summary>A made-up value of each kind, put together here so that this file holds none.</summary>
@@ -611,8 +600,7 @@ public class HookTests
     [TestMethod]
     public void Template_Should_HoldNothingTheHooksStop()
     {
-        var root = Path.GetDirectoryName(Path.GetDirectoryName(TestHost.RepositoryFile(".githooks", "pre-commit"))!)!;
-        var directory = Path.Combine(root, "src", "Boilerplate", "Bit.Boilerplate");
+        var directory = Path.GetDirectoryName(TestHost.RepositoryFile("src", "Boilerplate", "Bit.Boilerplate", "Boilerplate.slnx"))!;
         var allowlist = HookRules.Allowlist(directory);
         var scan = new HookScan(allowlist);
         var stopped = new List<string>();
@@ -669,9 +657,9 @@ public class HookTests
     /// </summary>
     private static string BuiltBit()
     {
-        var root = Path.GetDirectoryName(Path.GetDirectoryName(TestHost.RepositoryFile(".githooks", "pre-commit"))!)!;
+        var project = Path.GetDirectoryName(TestHost.RepositoryFile("src", "Cli", "Bit.Cli", "Bit.Cli.csproj"))!;
         var configuration = new DirectoryInfo(AppContext.BaseDirectory).Parent!.Name;
-        var bin = new DirectoryInfo(Path.Combine(root, "src", "Cli", "Bit.Cli", "bin", configuration));
+        var bin = new DirectoryInfo(Path.Combine(project, "bin", configuration));
 
         if (bin.Exists is false || bin.EnumerateFiles("bit.dll", SearchOption.AllDirectories).OrderByDescending(f => f.LastWriteTimeUtc).FirstOrDefault() is not { } bit)
         {
@@ -702,26 +690,10 @@ public class HookTests
         return remote;
     }
 
-    /// <summary>The template's .githooks in the repository, as a project bit new makes has them, and git pointed at them.</summary>
-    private static async Task UseTheTemplatesHooksAsync(string repository, bool configure = true, bool makeExecutable = true)
+    private static async Task SetUpAsync(TestHost host, string directory)
     {
-        var root = Path.GetDirectoryName(Path.GetDirectoryName(TestHost.RepositoryFile(".githooks", "pre-commit"))!)!;
-        Directory.CreateDirectory(Path.Combine(repository, GitHooks.Folder));
-
-        foreach (var shim in GitHooks.Shims)
-        {
-            File.WriteAllText(Path.Combine(repository, GitHooks.Folder, shim), File.ReadAllText(Path.Combine(root, "src", "Boilerplate", "Bit.Boilerplate", GitHooks.Folder, shim)).ReplaceLineEndings("\n"));
-        }
-
-        if (makeExecutable)
-        {
-            GitHooks.MakeExecutable(repository);
-        }
-
-        if (configure)
-        {
-            await GitAsync(repository, "config", "core.hooksPath", GitHooks.Folder);
-        }
+        var result = await GitHooks.SetUpAsync(host.Services, directory, CancellationToken.None);
+        Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail + result.Hint);
     }
 
     private static void MakeExecutable(string file)
