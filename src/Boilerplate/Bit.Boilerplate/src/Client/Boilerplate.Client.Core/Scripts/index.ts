@@ -5,6 +5,7 @@ import './bswup';
 import './theme';
 import './events';
 import './reconnect';
+import './textSize';
 import { App } from './App';
 import { WebInteropApp } from './WebInteropApp';
 import { GoogleSignIn } from './GoogleSignIn';

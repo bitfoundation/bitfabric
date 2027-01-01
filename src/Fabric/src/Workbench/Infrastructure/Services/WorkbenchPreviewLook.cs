@@ -9,7 +9,10 @@ public static class WorkbenchPreviewLook
 
         if (scenario.TextScale != 100)
         {
-            style += FormattableString.Invariant($"font-size:{scenario.TextScale}%;");
+            // An iPhone's or an iPad's text size reaches the app up to 23pt where 17 is the usual (See textSize.ts).
+            var textScale = scenario.DevicePreset is { IsHandheld: true, IsAndroid: false } ? Math.Min(scenario.TextScale, 23 * 100d / 17) : scenario.TextScale;
+
+            style += FormattableString.Invariant($"font-size:{textScale:0.##}%;");
         }
 
         return style;
