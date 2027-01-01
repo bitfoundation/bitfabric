@@ -304,8 +304,8 @@ public static class RemoveCommand
 
         if (deletion.IsGone is false)
         {
-            // The files that were held when bit last got to them, or, when it never did, the folder's own, as many as Windows checks at once
-            forced = ProjectProcesses.ForceFree(cli, folder, held.Count > 0 ? held.Select(f => f.Path) : [folder], wait);
+            // The folder's other files too: the polite time can end before bit has tried all of them
+            forced = ProjectProcesses.ForceFree(cli, folder, held.Select(f => f.Path).Append(folder), wait);
             stopped.AddRange(forced.Stopped);
             deletion = FolderRemover.Delete(folder, wait, cancellationToken);
 

@@ -103,7 +103,7 @@ public static class ProjectProcesses
 
         // The other half of the time is for stopping them and deleting what they held
         var search = deadline?.Earlier(deadline.Left / 2);
-        var holdFiles = OperatingSystem.IsWindows() ? FileHolders.Find(paths, search) : [];
+        var holdFiles = OperatingSystem.IsWindows() ? FileHolders.Find(paths, search, atLeast: TimeSpan.FromSeconds(3)) : [];
         var inFolder = OperatingSystem.IsWindows() ? FolderHolders.Find(folder) : [];
 
         return Free(cli, holdFiles, [.. inFolder.Except(holdFiles)], (_, _, _) => true, "it still used the folder when bit was done waiting", deadline);

@@ -14,9 +14,10 @@ public static class FileHolders
 
     /// <summary>
     /// Finds the apps that hold the files. Windows is slow to answer for many files, so it's asked about a few at a time until the
-    /// deadline, or for 5 seconds, and at least once: first the ones that are surely in use, and never the ones the account has no rights to delete.
+    /// deadline, or for 5 seconds: first the ones that are surely in use, and never the ones the account has no rights to delete.
     /// </summary>
-    public static IReadOnlyList<int> Find(IEnumerable<string> files, Deadline? deadline = null)
+    /// <param name="atLeast">How long it waits for the first answer, even past the deadline.</param>
+    public static IReadOnlyList<int> Find(IEnumerable<string> files, Deadline? deadline = null, TimeSpan atLeast = default)
     {
         deadline ??= Deadline.After(TimeSpan.FromSeconds(5));
 
@@ -28,12 +29,22 @@ public static class FileHolders
 
         var ids = new HashSet<int>();
 
+        var limit = deadline.Left > atLeast ? deadline.Left : atLeast;
+
         foreach (var some in paths.Chunk(FilesAtOnce))
         {
-            ids.UnionWith(HoldersOf(some));
+            // One answer can take half a minute on a busy machine
+            var holders = Task.Factory.StartNew(() => HoldersOf(some), TaskCreationOptions.LongRunning);
+
+            if (holders.Wait(limit))
+            {
+                ids.UnionWith(holders.Result);
+            }
 
             if (deadline.IsOver)
                 break;
+
+            limit = deadline.Left;
         }
 
         return [.. ids];
