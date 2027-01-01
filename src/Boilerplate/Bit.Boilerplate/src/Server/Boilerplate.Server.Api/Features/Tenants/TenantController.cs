@@ -135,7 +135,7 @@ public partial class TenantController : AppControllerBase, ITenantController
     /// <inheritdoc cref="AppFeatures.Management.Tenant_Manage"/>
     /// </summary>
     [HttpPut]
-    [Authorize(Policy = AppFeatures.Management.Tenant_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Tenant_Manage), Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task<TenantDto> Update(TenantDto dto, CancellationToken cancellationToken)
     {
         if (dto.Id != User.GetTenantId())
@@ -162,7 +162,7 @@ public partial class TenantController : AppControllerBase, ITenantController
     /// <inheritdoc cref="ITenantController.VerifyDomain"/>
     /// </summary>
     [HttpPost]
-    [Authorize(Policy = AppFeatures.Management.Tenant_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Tenant_Manage), Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task<TenantDto> VerifyDomain(CancellationToken cancellationToken)
     {
         var tenantId = User.GetTenantId();

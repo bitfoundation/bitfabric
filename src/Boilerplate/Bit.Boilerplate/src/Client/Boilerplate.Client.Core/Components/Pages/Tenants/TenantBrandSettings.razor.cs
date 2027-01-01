@@ -53,8 +53,12 @@ public partial class TenantBrandSettings
         }
     }
 
-    private Task<string?> GetLogoUploadUrl()
-        => Task.FromResult<string?>(new Uri(AbsoluteServerAddress, $"api/v1/Attachment/UploadTenantLogo?culture={CultureInfo.CurrentUICulture.Name}").ToString());
+    private async Task<string?> GetLogoUploadUrl()
+    {
+        await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken);
+
+        return new Uri(AbsoluteServerAddress, $"api/v1/Attachment/UploadTenantLogo?culture={CultureInfo.CurrentUICulture.Name}").ToString();
+    }
 
     private async Task<Dictionary<string, string>> GetLogoUploadHeaders()
     {
@@ -80,7 +84,7 @@ public partial class TenantBrandSettings
 
     private async Task RemoveLogo()
     {
-        if (isUploadingLogo) return;
+        if (isUploadingLogo || await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
         isUploadingLogo = true;
 

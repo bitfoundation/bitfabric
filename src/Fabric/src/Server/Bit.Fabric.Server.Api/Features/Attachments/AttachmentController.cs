@@ -79,7 +79,7 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
     /// </summary>
     [HttpPost]
     [RequestSizeLimit(MaxUploadSizeBytes)]
-    [Authorize(Policy = AuthPolicies.TENANT_SELECTED), Authorize(Policy = AppFeatures.Management.Tenant_Manage)]
+    [Authorize(Policy = AuthPolicies.TENANT_SELECTED), Authorize(Policy = AppFeatures.Management.Tenant_Manage), Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
     public async Task<IActionResult> UploadTeamLogo(IFormFile? file, CancellationToken cancellationToken)
     {
         var tenantId = User.GetTenantId();
@@ -109,7 +109,7 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
     }
 
     [HttpDelete]
-    [Authorize(Policy = AuthPolicies.TENANT_SELECTED), Authorize(Policy = AppFeatures.Management.Tenant_Manage)]
+    [Authorize(Policy = AuthPolicies.TENANT_SELECTED), Authorize(Policy = AppFeatures.Management.Tenant_Manage), Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
     public async Task DeleteTeamLogo(CancellationToken cancellationToken)
     {
         var tenantId = User.GetTenantId();
