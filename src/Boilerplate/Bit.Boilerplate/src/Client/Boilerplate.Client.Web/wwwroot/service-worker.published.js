@@ -78,9 +78,14 @@ self.assetsExclude = [
     // The in-app dev tools, which nobody downloads before opening them (See AppDevTools)
     /Bit\.BevTools/,
 
-    // Host configuration, not app assets: the host consumes them and answers 404, which stalls the offline install.
+    // The host's own configuration, which it answers with 404.
     /staticwebapp\.config\.json$/,
-    /_headers$/,
+
+    //#if (signalR == true)
+
+    // The AI chat, which nobody has offline.
+    /Bit\.BlazorUI\.AI/,
+    //#endif
 
     // The standalone app's css bundle; Server.Web serves that css inside its own bundle below instead.
     ...(isServerHosted ? [/Boilerplate\.Client\.Web\.styles\.css$/, /^_framework\/blazor\.webassembly\.js$/] : [])
@@ -100,6 +105,7 @@ self.externalAssets = [
     ] : [])
 ];
 
+// What the server answers itself when somebody opens it in a tab. An address missing here opens the app instead.
 self.serverHandledUrls = [
     /\/api\//,
     /\/odata\//,
@@ -122,29 +128,8 @@ self.serverHandledUrls = [
     /\/web-interop-app.html/
 ];
 
-// How the app loads, from the App settings page's Advanced group (WebAppRender:ServiceWorkerMode), which App.razor passes in
-// this file's url. A change re-registers the service worker, so it applies on the app's next start. The modes:
-//
-// 'FullOffline': A traditional PWA app that **first** downloads all assets and **then** runs the app.
-// This ensures the app won't break if network connectivity is lost and the user navigates to a new page requiring lazy-loaded JS/WASM/image files.
-// Recommended if the app primarily uses PWA for offline support and keeps its data on the device (check out Bit.Bsync)
-// Demo: https://todo-offline.bitfabric.co/offline-todo
-//
-// 'NoPrerender': A modern PWA app that **starts immediately** and lazy-loads assets as needed.
-// If network connectivity is lost and the user navigates to a new page requiring lazy-loaded JS/WASM/image files, the app might break.
-// Recommended if the app uses PWA for benefits other than offline support, such as installability, push notifications, etc.
-// Demo: https://adminpanel.bitfabric.co/
-//
-// 'InitialPrerender': If pre-rendering is enabled in the `Server.Web` configuration, this mode fetches the site's document only on the first load of the app.
-// Useful for SEO-friendly apps, and to display content on the initial visit while files download. Subsequent visits avoid server pressure from pre-rendering.
-// Demo: https://todo.bitfabric.co/
-//
-// 'AlwaysPrerender': If pre-rendering is enabled in the Server.Web configuration, this mode fetches the site's document on every load of the app.
-// The reason behind fetching the document on every app load is that Blazor WebAssembly's runtime might takes some time to kick in on low-end mobile devices,
-// so if the user refreshes the page or visits a new page, it shows the pre-rendered document while the Blazor WebAssembly runtime is loading.
-// Downside: Increases server load due to frequent pre-rendering.
-// Demo: https://sales.bitfabric.co/
-//
+// How the app loads, one of ServerWebSettings.cs's ServiceWorkerMode: App.razor passes WebAppRender:ServiceWorkerMode in this
+// file's url. A change re-registers the service worker, so it applies on the app's next start.
 // Client.Web's own index.html, with no Server.Web in front of it, passes no mode, so it gets the default below.
 //#if (offlineDb == true)
 self.mode = new URL(self.location.href).searchParams.get('mode') || 'FullOffline';
@@ -152,6 +137,26 @@ self.mode = new URL(self.location.href).searchParams.get('mode') || 'FullOffline
 //#if (offlineDb != true)
 self.mode = new URL(self.location.href).searchParams.get('mode') || 'NoPrerender';
 //#endif
+
+if (self.mode === 'AlwaysPrerender') {
+    // The page kept with the files shows only when the server can't answer, at any address, so it is the app's empty shell.
+    self.noPrerenderQuery = 'no-prerender=true';
+}
+
+if (isServerHosted && self.mode === 'FullOffline') {
+    // The home page kept with the files is the one a visitor who isn't signed in sees, in the language picked on the device.
+    const fetchWithCookies = self.fetch;
+    self.fetch = async (request, init) => {
+        if (!(request instanceof Request) || request.mode === 'navigate' || new URL(request.url).pathname !== '/')
+            return fetchWithCookies(request, init);
+
+        const url = new URL(request.url);
+        const culture = (await self.cookieStore?.get('.AspNetCore.Culture'))?.value.match(/uic(?:=|%3D)([\w-]+)/i)?.[1];
+        if (culture) url.searchParams.set('culture', culture);
+
+        return fetchWithCookies(new Request(url, request), { ...init, credentials: 'omit' });
+    };
+}
 
 self.enableCacheControl = false; // false means origin's cache headers are respected, true means service worker would manage the cache headers.
 

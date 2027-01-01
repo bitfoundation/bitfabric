@@ -92,3 +92,11 @@ Code that works around a defect in a library, a tool or the platform this app bu
 - **Workaround:** the project trims only in the Native AOT build, whose compiler doesn't have the defect: the Windows 7 build (`-p:PublishAot=false`) isn't trimmed, so it is bigger, and .NET's own assemblies keep their precompiled code and Microsoft's signatures.
 - **Upstream:** https://github.com/dotnet/runtime/issues/136766, with the fix in https://github.com/dotnet/runtime/pull/136767.
 - **Remove when:** an ILLink release has the fix; the Windows 7 build may then trim again (`PublishTrimmed` with `TrimMode` `partial`). To check, publish it with `-p:PublishTrimmed=true -p:TrimMode=partial`: the trimmer must finish in a few minutes.
+
+## bit Bswup has no option for how it asks for the home page it keeps
+
+- **Symptom:** in `FullOffline`, the home page the service worker keeps with the app's files would depend on who has the app open while a version installs, rather than be the one a visitor who isn't signed in sees.
+- **Cause:** bit Bswup's worker requests the default document as the browser would, and has no option to leave the cookies out. The picked language is a cookie too, so without them the page would come in the browser's language.
+- **Workaround:** `src/Client/Boilerplate.Client.Web/wwwroot/service-worker.published.js` wraps `self.fetch` before it imports bit Bswup's worker: the request for the home page goes without cookies, with the picked language in its `culture` query. `TheServiceWorkersHomePageTests` covers it.
+- **Upstream:** https://github.com/bitfoundation/bitplatform/issues/16249 (bit Bswup 12.0.0-pre-04, reported 2027-01-01).
+- **Remove when:** the project's bit Bswup has an option for the default document's request. To check, use that option in place of the wrapper, and run `TheServiceWorkersHomePageTests`.
