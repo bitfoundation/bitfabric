@@ -153,6 +153,14 @@ public partial class MauiStorageService : IStorageService
 
     private static bool InitializeTokenStorage()
     {
+        //-:cnd:noEmit
+#if iOS || Mac
+        // Encrypted backups and the move to a new device leave the tokens behind, as on Android (See data_extraction_rules.xml):
+        // two devices on one session would end it for both.
+        SecureStorage.DefaultAccessible = Security.SecAccessible.AfterFirstUnlockThisDeviceOnly;
+#endif
+        //+:cnd:noEmit
+
         if (Preferences.ContainsKey(TokenStorageInitializedKey) is false)
         {
             TryRemoveAllSecureItems();

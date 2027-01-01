@@ -39,7 +39,7 @@ public partial class MauiLocalHttpServer : ILocalHttpServer
     public int EnsureStarted()
     {
         if (localHttpServer?.State is WebServerState.Listening or WebServerState.Loading)
-            return port is -1 ? throw new InvalidOperationException() : port;
+            return port;
 
         localHttpServer?.Dispose();
 
@@ -47,40 +47,27 @@ public partial class MauiLocalHttpServer : ILocalHttpServer
 
         var webAppOrigin = clientMauiSettings.WebAppUrl ?? absoluteServerAddressProvider.GetAddress();
 
-        string[] staticFiles = Directory.Exists(AppContext.BaseDirectory)
-            ? Directory.GetFiles(AppContext.BaseDirectory, "*.*", SearchOption.AllDirectories)
-            : [];
-
         async Task GoBackToApp()
         {
-            if (AppPlatform.IsIos)
-            {
-                // CloseBrowserPage.razor's `window.close()` does NOT work on iOS's in app browser.
-                await MainThread.InvokeOnMainThreadAsync(() =>
-                {
-                    //-:cnd:noEmit
+            //-:cnd:noEmit
 #if iOS
-                    if (UIKit.UIApplication.SharedApplication.KeyWindow?.RootViewController?.PresentedViewController is SafariServices.SFSafariViewController controller)
-                    {
-                        controller.DismissViewController(animated: true, completionHandler: null);
-                    }
-#endif
-                    //+:cnd:noEmit
-                });
-            }
-            else if (AppPlatform.IsAndroid)
+            await MainThread.InvokeOnMainThreadAsync(() =>
             {
-                //-:cnd:noEmit
-#if Android
-                await MainThread.InvokeOnMainThreadAsync(() =>
+                // web-interop-app.html's `window.close()` does NOT work on iOS's in app browser.
+                if (UIKit.UIApplication.SharedApplication.KeyWindow?.RootViewController?.PresentedViewController is SafariServices.SFSafariViewController controller)
                 {
-                    var intent = new Android.Content.Intent(Platform.AppContext, typeof(Platforms.Android.MainActivity));
-                    intent.SetFlags(Android.Content.ActivityFlags.NewTask | Android.Content.ActivityFlags.ClearTop);
-                    Platform.AppContext.StartActivity(intent);
-                });
+                    controller.DismissViewController(animated: true, completionHandler: null);
+                }
+            });
+#elif Android
+            await MainThread.InvokeOnMainThreadAsync(() =>
+            {
+                var intent = new Android.Content.Intent(Platform.AppContext, typeof(Platforms.Android.MainActivity));
+                intent.SetFlags(Android.Content.ActivityFlags.NewTask | Android.Content.ActivityFlags.ClearTop);
+                Platform.AppContext.StartActivity(intent);
+            });
 #endif
-                //+:cnd:noEmit
-            }
+            //+:cnd:noEmit
         }
 
         localHttpServer = new WebServer(o => o
@@ -92,7 +79,7 @@ public partial class MauiLocalHttpServer : ILocalHttpServer
                 // A POST with no custom headers is a CORS "simple request", so any page the user has open could
                 // reach this once it guessed the port. It takes the pending sign-in's nonce, once, and only a
                 // RELATIVE url, so it can't inject an absolute sign-in url carrying an attacker's email/otp.
-                if (IsRelativeUrl(ctx.Request.QueryString["urlToOpen"]) is false || ConsumeExternalSignInNonce(ctx.Request.QueryString["nonce"]) is false)
+                if (Uri.IsAppRelativeUrl(ctx.Request.QueryString["urlToOpen"]) is false || ConsumeExternalSignInNonce(ctx.Request.QueryString["nonce"]) is false)
                 {
                     ctx.Response.StatusCode = (int)HttpStatusCode.BadRequest;
                     return;
@@ -119,31 +106,18 @@ public partial class MauiLocalHttpServer : ILocalHttpServer
             }))
             .OnAny(async ctx =>
             {
-                var ctxImplementation = (IHttpContextImpl)ctx;
-                var requestFilePath = ctxImplementation.Request.Url.LocalPath.TrimStart('/').Replace('/', Path.DirectorySeparatorChar);
-                Stream? staticFileStream = null;
-                if (staticFiles.FirstOrDefault(f => f.EndsWith(requestFilePath, StringComparison.OrdinalIgnoreCase)) is string staticFilePath)
-                {
-                    staticFileStream = File.OpenRead(staticFilePath);
-                }
-                //-:cnd:noEmit
-#if Android
-                try
-                {
-                    staticFileStream ??= Platform.AppContext.Assets!.Open(Path.Combine("wwwroot", requestFilePath), Android.Content.Res.Access.Streaming);
-                }
-                catch { /* Android's AssetManager.Open throws for every miss rather than returning null; the null check below turns that into a 404. */ }
-#endif
-                //+:cnd:noEmit
-                if (staticFileStream is null)
+                // Every app on the device can reach this port, so it serves the sign-in page and its script and nothing else.
+                var path = ctx.Request.Url.LocalPath;
+                if (path is not (PageUrls.WebInteropApp or "/_content/Boilerplate.Client.Core/scripts/app.js"))
                 {
                     ctx.Response.StatusCode = (int)HttpStatusCode.NotFound;
                     return;
                 }
-                ctx.Response.ContentType = ctx.GetMimeType(Path.GetExtension(requestFilePath!));
+
+                ctx.Response.ContentType = ctx.GetMimeType(Path.GetExtension(path));
                 ctx.Response.Headers["Cache-Control"] = "no-cache, max-age=0, must-revalidate, no-store";
-                await using (staticFileStream)
-                    await staticFileStream.CopyToAsync(ctx.Response.OutputStream, ctx.CancellationToken);
+                await using var file = await FileSystem.OpenAppPackageFileAsync($"wwwroot{path}");
+                await file.CopyToAsync(ctx.Response.OutputStream, ctx.CancellationToken);
             });
 
         localHttpServer.HandleHttpException(async (context, exception) =>
@@ -166,8 +140,6 @@ public partial class MauiLocalHttpServer : ILocalHttpServer
 
         return port;
     }
-
-    private static bool IsRelativeUrl(string? url) => Uri.IsAppRelativeUrl(url);
 
     public async ValueTask DisposeAsync()
     {

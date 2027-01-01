@@ -6,6 +6,7 @@
         <!-- See https://aka.ms/blazor-hybrid-developer-tools -->
         <key>com.apple.security.get-task-allow</key>
         <true />
+        <!-- Without a provisioning profile macOS refuses this build the keychain, so a sign-in ends with the app. -->
         <!-- On a Mac, your website's links and passkeys need a provisioning profile, and this build has none. Once you sign it
              with one, add com.apple.developer.associated-domains as Entitlements.Production.plist has it. -->
         <!--#if (notification == true)-->

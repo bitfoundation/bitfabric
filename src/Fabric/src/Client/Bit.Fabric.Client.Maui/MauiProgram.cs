@@ -99,6 +99,8 @@ public static partial class MauiProgram
             startupValidator.ValidateAsync().GetAwaiter().GetResult();
         }
 
+        MauiFileSaveService.DeleteEarlierExports();
+
         mauiApp.Services.GetRequiredService<PubSubService>()
             .Subscribe(ClientAppMessages.PAGE_DATA_CHANGED, async (args) =>
             {
@@ -155,6 +157,7 @@ public static partial class MauiProgram
 
 #elif iOS || Mac
             webView.NavigationDelegate = new CustomWKNavigationDelegate();
+            webView.UIDelegate = new CustomWKUIDelegate((NSObject)webView.UIDelegate!);
             webView.AllowsBackForwardNavigationGestures = true; // Swiping from the edge is these devices' way back.
             webView.Opaque = false;
 #elif Android
@@ -189,6 +192,21 @@ public static partial class MauiProgram
     }
 
 #if iOS || Mac
+    /// <summary>
+    /// Lets the app's own page use the microphone once the device allows the app to. Otherwise WebKit asks a question of
+    /// its own on top of the device's, again after every start. The page's dialogs stay MAUI's.
+    /// </summary>
+    private partial class CustomWKUIDelegate(NSObject mauiDelegate) : WKUIDelegate
+    {
+        public override void RequestMediaCapturePermission(WKWebView webView, WKSecurityOrigin origin, WKFrameInfo frame, WKMediaCaptureType type, Action<WKPermissionDecision> decisionHandler)
+            => decisionHandler(type is WKMediaCaptureType.Microphone && frame.MainFrame ? WKPermissionDecision.Grant : WKPermissionDecision.Prompt);
+
+        public override bool RespondsToSelector(ObjCRuntime.Selector? selector) => base.RespondsToSelector(selector) || mauiDelegate.RespondsToSelector(selector);
+
+        [Export("forwardingTargetForSelector:")]
+        private NSObject ForwardingTarget(ObjCRuntime.Selector selector) => mauiDelegate;
+    }
+
     public partial class CustomWKNavigationDelegate : WKNavigationDelegate
     {
         /// <summary>

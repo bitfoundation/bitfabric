@@ -26,8 +26,10 @@ public partial class App
         this.deviceCoordinator = deviceCoordinator;
         this.mainPage = new NavigationPage(mainPage);
 
-        pubSubHandlerReferenceToKeepAlive = pubSubService.Subscribe(ClientAppMessages.PROFILE_UPDATED, async _ =>
+        pubSubHandlerReferenceToKeepAlive = pubSubService.Subscribe(ClientAppMessages.PROFILE_UPDATED, async payload =>
         {
+            if (payload is JsonElement) return; // The server tells of a change made on another device.
+
             // It's an opportune moment to request a store review. (:
             await Dispatcher.DispatchAsync(async () =>
             {

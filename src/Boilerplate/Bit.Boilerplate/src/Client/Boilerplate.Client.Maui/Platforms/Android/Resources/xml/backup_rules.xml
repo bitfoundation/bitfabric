@@ -2,6 +2,9 @@
 <!-- Android 11 and earlier, the same as data_extraction_rules.xml. -->
 <full-backup-content>
     <exclude domain="sharedpref" path="." />
+    <!--#if (signalR == true)-->
+    <exclude domain="root" path="app_webview" />
+    <!--#endif-->
     <!--#if (offlineDb == true)-->
     <exclude domain="file" path="Boilerplate.OfflineData" />
     <!--#endif-->

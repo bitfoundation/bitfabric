@@ -22,6 +22,13 @@ public class MacAppEntitlementsTests
             "without the entitlement, the AI chat gets no microphone in the published macOS app.");
     }
 
+    /// <summary>With the App Sandbox on, a page's "choose a file" opens no window without this entitlement, and nothing says why.</summary>
+    [TestMethod, TestCategory("FastTest")]
+    public void ChoosingAFile_Should_HaveItsEntitlement()
+    {
+        Assert.MatchesRegex(new Regex(@"<key>com\.apple\.security\.files\.user-selected\.read-write</key>\s*<true\s*/>"), ReadMacFile("Entitlements.Production.plist"));
+    }
+
     /// <summary>A build checks the names too, and the Production one needs a provisioning profile, which no automated build has.</summary>
     [TestMethod, TestCategory("FastTest")]
     [DataRow("Entitlements.Development.plist")]
