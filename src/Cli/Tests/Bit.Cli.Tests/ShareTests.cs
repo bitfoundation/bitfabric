@@ -56,6 +56,8 @@ public class ShareTests
         Assert.AreEqual(CliApp.ExitOk, await share, host.Output);
         Assert.IsTrue(stopped, "Ctrl+C stops cloudflared too.");
         StringAssert.Contains(host.Out.Output, $"{Link}/boards/payments");
+        StringAssert.Contains(host.FlatOutput, "everything at http://localhost:5000 to anyone who has it");
+        StringAssert.Contains(host.FlatOutput, "--allowed-mail");
         Assert.IsFalse(host.Output.Contains('▀'), "Output that isn't a terminal gets no QR code.");
 
         var tunnel = host.Runner.Calls.Single();
@@ -79,6 +81,41 @@ public class ShareTests
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("share", "https://localhost:5001"), host.Output);
 
         StringAssert.Contains(host.FlatOutput, "429 Too Many Requests");
+        StringAssert.Contains(host.FlatOutput, "wait a few minutes");
+    }
+
+    [TestMethod]
+    public async Task Share_Should_SayWhenCloudflareDoesntTakeTheLinkBackAndWhenItDoes()
+    {
+        using var host = new TestHost();
+        host.GiveCloudflared();
+        Action<string>? say = null;
+        host.Runner.OnAsync("cloudflared", "tunnel", async (spec, token) =>
+        {
+            Announce(spec);
+            say = spec.OnOutputLine;
+            await Task.Delay(Timeout.Infinite, token);
+            return new ProcessResult { ExitCode = 0 };
+        });
+
+        using var ctrlC = CancellationTokenSource.CreateLinkedTokenSource(TestContext.CancellationToken);
+        var share = ShareCommand.RunAsync(host.Services, new ShareCommand.ShareRequest("5000"), ctrlC.Token);
+        await UntilAsync(() => host.Out.Output.Contains("Ctrl+C", StringComparison.Ordinal));
+
+        for (var attempt = 0; attempt < 3; attempt++)
+        {
+            say!("2026-12-01T08:00:00Z ERR Register tunnel error from server side error=\"Unauthorized: Tunnel not found\" connIndex=0 event=0 ip=198.41.200.113");
+        }
+
+        Assert.HasCount(2, host.FlatOutput.Split("Unauthorized: Tunnel not found"), "It says so once, however often cloudflared tries.");
+        StringAssert.Contains(host.FlatOutput, "run bit share again");
+        Assert.IsFalse(share.IsCompleted, "cloudflared goes on trying, so the link can come back.");
+
+        say!("2026-12-01T08:05:00Z INF Registered tunnel connection connIndex=0 location=ams15 protocol=quic");
+        StringAssert.Contains(host.FlatOutput, "The link works again");
+
+        await ctrlC.CancelAsync();
+        Assert.AreEqual(CliApp.ExitOk, await share, host.Output);
     }
 
     [TestMethod]
@@ -182,6 +219,7 @@ public class ShareTests
         await ctrlC.CancelAsync();
 
         Assert.AreEqual(CliApp.ExitOk, await share, host.Output);
+        Assert.IsFalse(host.Output.Contains("--allowed-mail", StringComparison.Ordinal), "The two options don't go together.");
         CollectionAssert.AreEqual(new[] { "tunnel", "--config", Cloudflared.ConfigPath(host.Environment), "--no-autoupdate", "--url", "http://localhost:5030", "--origincert", Cloudflared.AccountKeyPath(host.Environment), "--name", "bit-share-dev-example-com", "--hostname", "dev.example.com" }, host.Runner.Calls.Single().Arguments.ToArray());
     }
 
@@ -221,6 +259,7 @@ public class ShareTests
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("share", "5030", "--hostname", "www.example.com"), host.Output);
 
         StringAssert.Contains(host.FlatOutput, "An A, AAAA, or CNAME record with that host already exists");
+        StringAssert.Contains(Joined(host), $"delete{Cloudflared.AccountKeyPath(host.Environment)}tosigninforanotherdomain");
     }
 
     [TestMethod]
@@ -280,7 +319,8 @@ public class ShareTests
 
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("share", "5000", "--allowed-mail", "alice@example.com"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "You are being rate limited");
+        StringAssert.Contains(host.FlatOutput, "TryCloudflare answered 429: [1015] You are being rate limited");
+        StringAssert.Contains(host.FlatOutput, "wait a few minutes");
         Assert.IsEmpty(host.Runner.Calls);
     }
 
@@ -304,6 +344,8 @@ public class ShareTests
     [TestMethod]
     [DataRow("--allowed-mail", "alice")]
     [DataRow("--allowed-mail", "*@")]
+    [DataRow("--allowed-mail", "")]
+    [DataRow("--allowed-mail", " , ")]
     [DataRow("--hostname", "localhost")]
     [DataRow("--hostname", "https://dev.example.com")]
     public async Task Share_Should_RefuseAWrongHostnameOrAllowedMail(string option, string value)
@@ -411,6 +453,9 @@ public class ShareTests
             }
         }
     }
+
+    // A path can be wrapped in the middle
+    private static string Joined(TestHost host) => System.Text.RegularExpressions.Regex.Replace(host.Output, @"\s+", "");
 
     private static void GiveAccountKey(TestHost host)
     {

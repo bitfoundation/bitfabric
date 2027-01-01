@@ -18,6 +18,8 @@ namespace Bit.Cli.Commands;
 /// </summary>
 public static partial class ShareCommand
 {
+    private const string TryAgain = "If this device is online, wait a few minutes, then run bit share again.";
+
     private static readonly TimeSpan LinkWait = TimeSpan.FromMinutes(1);
 
     /// <summary>How long a new link's name gets to resolve in DNS before it's printed anyway.</summary>
@@ -29,7 +31,7 @@ public static partial class ShareCommand
 
         var hostnameOption = new Option<string?>("--hostname") { Description = "A name on your own domain in Cloudflare, such as dev.example.com, for a link that stays the same, which Sign in with Apple needs. It needs a Cloudflare account: the first time, Cloudflare's sign-in opens in the browser, where you pick the domain, and the key it gives stays with cloudflared in ~/.cloudflared. The name mustn't have a DNS record of its own yet.", HelpName = "name" };
 
-        var allowedMailOption = new Option<string[]>("--allowed-mail") { Description = "Open the link only to these email addresses, or to every address of a domain written as *@example.com, each after a code Cloudflare emails them; a sign-in lasts four hours. Repeat it, or separate them with commas. It needs no account, and doesn't go with --hostname: a link on your own domain is limited with Cloudflare Access, in your Cloudflare account.", HelpName = "email" };
+        var allowedMailOption = new Option<string[]>("--allowed-mail") { Description = "Open the link only to these email addresses, or to every address of a domain written as \"*@example.com\", each after a code Cloudflare emails them; a sign-in lasts four hours. Repeat it, or separate them with commas, in quotes: \"alice@example.com,bob@example.com\". It needs no account, and doesn't go with --hostname: a link on your own domain is limited with Cloudflare Access, in your Cloudflare account.", HelpName = "email" };
 
         var command = new Command("share", "Give a port or address on this device a public https link that opens on any other device, such as a phone or a teammate's computer, and keep it open until Ctrl+C. Anyone who has the link can open it, unless --allowed-mail names who may.")
         {
@@ -57,8 +59,10 @@ public static partial class ShareCommand
 
         var allowedMail = (request.AllowedMail ?? []).SelectMany(m => m.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)).ToList();
 
-        if (allowedMail.FirstOrDefault(m => AllowedMailRegex().IsMatch(m) is false) is { } wrong)
-            return cli.UsageError("allowed-mail-invalid", $"'{wrong}' is neither an email address nor a domain's addresses written as *@example.com.");
+        var wrong = allowedMail is [] && request.AllowedMail is { Count: > 0 } ? "" : allowedMail.FirstOrDefault(m => AllowedMailRegex().IsMatch(m) is false);
+
+        if (wrong is not null)
+            return cli.UsageError("allowed-mail-invalid", $"'{wrong}' is neither an email address nor a domain's addresses written as \"*@example.com\".");
 
         if (hostname is not null && allowedMail.Count > 0)
             return cli.UsageError("allowed-mail-with-hostname", "--allowed-mail limits a link whose name bit share makes up. A link on your own domain is limited with Cloudflare Access, in your Cloudflare account, which bit share doesn't set up: leave out --hostname, or add an Access application for the name in Cloudflare.");
@@ -115,6 +119,8 @@ public static partial class ShareCommand
         var link = hostname is null ? null : $"https://{hostname}";
         string? lastError = null;
         var connected = false;
+        var shown = false;
+        var lost = false;
 
         void OnLine(string line)
         {
@@ -132,6 +138,17 @@ public static partial class ShareCommand
                 if (link is not null && connected)
                 {
                     announced.TrySetResult(link);
+                }
+
+                if (shown && lost is false && Cloudflared.IsRegistrationRefused(line))
+                {
+                    lost = true;
+                    cli.Console.StepWarning($"Cloudflare doesn't take the link back: {lastError}. If it no longer opens, run bit share again.");
+                }
+                else if (lost && Cloudflared.IsConnected(line))
+                {
+                    lost = false;
+                    cli.Console.Step(StepStatus.Succeeded, "The link works again");
                 }
             }
         }
@@ -165,7 +182,7 @@ public static partial class ShareCommand
                     }
                     catch (HttpRequestException exp)
                     {
-                        return StepResult.Failed("Couldn't get a link", exp.Message, hint: "Check that this device is online, then run bit share again.");
+                        return StepResult.Failed("Couldn't get a link", hint: $"{exp.Message.TrimEnd('.')}. {TryAgain}");
                     }
 
                     signInGate = await SignInGate.StartAsync(target, granted.Hostname, allowedMail, new CloudflareSignIn(http, TimeProvider.System), TimeProvider.System, cli.Log.Write, token);
@@ -199,13 +216,13 @@ public static partial class ShareCommand
                 lock (gate)
                 {
                     if (first == refused.Task)
-                        return StepResult.Failed($"Couldn't point {hostname} at the link", "its DNS record wasn't added", hint: $"It has to be a name on the domain you picked at Cloudflare's sign-in, without a DNS record of its own: pick another name, or delete that record in Cloudflare. cloudflared said: {lastError}") with { Attempt = Shown(tunnel) };
+                        return StepResult.Failed($"Couldn't point {hostname} at the link", "its DNS record wasn't added", hint: $"It has to be a name on the domain you picked at Cloudflare's sign-in, without a DNS record of its own: pick another name, delete that record in Cloudflare, or delete {Cloudflared.AccountKeyPath(cli.Environment)} to sign in for another domain. cloudflared said: {lastError}") with { Attempt = Shown(tunnel) };
 
                     var why = first == running ? $"cloudflared exited with {running.Result.ExitCode}" : $"none came in {LinkWait.TotalSeconds:0} seconds";
                     var said = lastError is null ? "" : $"cloudflared said: {lastError}. ";
-                    return StepResult.Failed("Couldn't get a link", why, hint: $"{said}Check that this device is online, then run bit share again.") with { Attempt = Shown(tunnel) };
+                    return StepResult.Failed("Couldn't get a link", why, hint: said + TryAgain) with { Attempt = Shown(tunnel) };
                 }
-            }, cancellationToken);
+            }, stop.Token);
 
             if (ready.Status is not StepStatus.Succeeded)
                 return CliApp.ExitFailed;
@@ -213,27 +230,34 @@ public static partial class ShareCommand
             var local = Authority(target) + PathOf(target);
             var shared = announced.Task.Result + PathOf(target);
 
-            // The link is written as it is, never wrapped, so it can be copied, and read by an agent, in one piece
-            cli.Console.Out.WriteLine();
-            cli.Console.UnwrappedLine($"  Link  {shared}");
-            cli.Console.Out.WriteLine();
+            var who = allowedMail.Count > 0 ? $"{string.Join(", ", allowedMail)}, each after a code Cloudflare emails them," : "anyone who has it";
+            var limits = hostname is null && allowedMail.Count == 0 ? " --allowed-mail limits it to the email addresses you name." : "";
+            var next = hostname is null ? "the next bit share gets another link" : $"bit share with --hostname {hostname} brings the same link back";
 
-            if (TerminalQrCode.CanDraw(cli))
+            lock (gate)
             {
-                foreach (var line in TerminalQrCode.Markup(shared))
+                // The link is written as it is, never wrapped, so it can be copied, and read by an agent, in one piece
+                cli.Console.Out.WriteLine();
+                cli.Console.UnwrappedLine($"  Link  {shared}");
+                cli.Console.Out.WriteLine();
+                cli.Console.Text($"  It opens everything at {Authority(target)} to {who} while this runs.{limits}");
+                cli.Console.Dim($"  Ctrl+C stops it, and {next}.");
+                cli.Console.Out.WriteLine();
+
+                if (TerminalQrCode.CanDraw(cli))
                 {
-                    cli.Console.Out.MarkupLine("  " + line);
+                    foreach (var line in TerminalQrCode.Markup(shared))
+                    {
+                        cli.Console.Out.MarkupLine("  " + line);
+                    }
+
+                    cli.Console.Dim("  Point a phone's camera at it to open the link there.");
+                    cli.Console.Out.WriteLine();
                 }
 
-                cli.Console.Out.MarkupLine("  [grey]Point a phone's camera at it to open the link there.[/]");
-                cli.Console.Out.WriteLine();
+                cli.Console.Title.Settle($"Sharing {local}");
+                shown = true;
             }
-
-            var who = allowedMail.Count > 0 ? $"for {string.Join(", ", allowedMail)}, each after a code Cloudflare emails them," : "for anyone who has it,";
-            var next = hostname is null ? "the next bit share gets another link" : $"bit share with --hostname {hostname} brings the same link back";
-            cli.Console.Out.MarkupLine($"  [grey]It opens {Markup.Escape(local)} on any device, {Markup.Escape(who)} while this runs. Ctrl+C stops it, and {Markup.Escape(next)}.[/]");
-            cli.Console.Out.WriteLine();
-            cli.Console.Title.Settle($"Sharing {local}");
 
             try
             {
@@ -241,7 +265,7 @@ public static partial class ShareCommand
 
                 lock (gate)
                 {
-                    cli.Console.Fail($"The link stopped working: {lastError ?? $"cloudflared exited with {ended.ExitCode}"}. Run bit share again for a new one.");
+                    cli.Console.Fail($"The link stopped working: {lastError ?? $"cloudflared exited with {ended.ExitCode}"}. Run bit share again.");
                 }
 
                 return CliApp.ExitFailed;
