@@ -1171,6 +1171,14 @@ jobs:
           ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
 #endif
 
+      # Each environment's app opens the links, and on Apple's devices has the passkeys, of that environment's site.
+      - name: Name only this environment's site in the app
+        env:
+          SERVER_ADDRESS: ${{ vars.SERVER_ADDRESS }}
+        run: |
+          host="$(sed -E 's#^https?://##; s#[/:].*##' <<< "$SERVER_ADDRESS")"
+          HOST="$host" perl -pi -e 's/\Quse-your-web-app-url-here.com\E/$ENV{HOST}/g' src/Client/Boilerplate.Client.Maui/Platforms/Android/MainActivity.cs
+
       # Native AOT compiles the whole app once for each processor, so only for the phones' and tablets', arm64. To install
       # this build on an x64 emulator or Chromebook too, remove -r here and android-arm64 from the path of Upload artifact.
       - name: Publish aab
@@ -1180,7 +1188,9 @@ jobs:
           # quotes of its own, so a comma in it doesn't end the property.
           APP_TITLE: ${{ vars.APP_TITLE }}
           BUILD_NUMBER: ${{ inputs.ENV_NAME != 'Production' && github.run_number || '' }}
-        run: dotnet publish src/Client/Boilerplate.Client.Maui/Boilerplate.Client.Maui.csproj -c Release -p:ApplicationId=${{ vars.APP_ID }} "-p:ApplicationTitle=\"$APP_TITLE\"" ${BUILD_NUMBER:+-p:ApplicationVersion=$BUILD_NUMBER} -r android-arm64 -p:AndroidPackageFormat=aab -p:AndroidKeyStore=true -p:AndroidSigningKeyStore="Boilerplate.keystore" -p:AndroidSigningKeyAlias=Boilerplate -p:AndroidSigningKeyPass="${{ secrets.ANDROID_RELEASE_KEYSTORE_PASSWORD }}" -p:AndroidSigningStorePass="${{ secrets.ANDROID_RELEASE_SIGNING_PASSWORD }}" -p:Environment=${{ inputs.ENV_NAME }} -p:GITHUB_SHA=${{ inputs.CODE_SHA }} -f net11.0-android
+          ANDROID_RELEASE_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_RELEASE_KEYSTORE_PASSWORD }}
+          ANDROID_RELEASE_SIGNING_PASSWORD: ${{ secrets.ANDROID_RELEASE_SIGNING_PASSWORD }}
+        run: dotnet publish src/Client/Boilerplate.Client.Maui/Boilerplate.Client.Maui.csproj -c Release -p:ApplicationId=${{ vars.APP_ID }} "-p:ApplicationTitle=\"$APP_TITLE\"" ${BUILD_NUMBER:+-p:ApplicationVersion=$BUILD_NUMBER} -r android-arm64 -p:AndroidPackageFormat=aab -p:AndroidKeyStore=true -p:AndroidSigningKeyStore="Boilerplate.keystore" -p:AndroidSigningKeyAlias=Boilerplate -p:AndroidSigningKeyPass=env:ANDROID_RELEASE_KEYSTORE_PASSWORD -p:AndroidSigningStorePass=env:ANDROID_RELEASE_SIGNING_PASSWORD -p:Environment=${{ inputs.ENV_NAME }} -p:GITHUB_SHA=${{ inputs.CODE_SHA }} -f net11.0-android
 
       - name: Upload artifact
         id: artifact
@@ -1258,6 +1268,14 @@ jobs:
 #if (appInsights == true)
           ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
 #endif
+
+      # Each environment's app opens the links, and on Apple's devices has the passkeys, of that environment's site.
+      - name: Name only this environment's site in the app
+        env:
+          SERVER_ADDRESS: ${{ vars.SERVER_ADDRESS }}
+        run: |
+          host="$(sed -E 's#^https?://##; s#[/:].*##' <<< "$SERVER_ADDRESS")"
+          HOST="$host" perl -pi -e 's/\Quse-your-web-app-url-here.com\E/$ENV{HOST}/g' src/Client/Boilerplate.Client.Maui/Platforms/iOS/Entitlements.Production.plist
 
       - name: Import Code-Signing Certificates
         uses: apple-actions/import-codesign-certs@288b8ec97b82c66b6f2a6baaf7acc8dfbcbe331c # v7.2.0

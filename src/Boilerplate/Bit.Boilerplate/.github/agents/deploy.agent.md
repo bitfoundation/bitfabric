@@ -661,8 +661,9 @@ version stays, the database's container, Redis' and the others go back to what i
 <!--#endif-->
 - `bit new` writes the addresses given as `--apiServerUrl` and `--webAppUrl` into the project, and leaves
   `use-your-api-server-url-here.com` and `use-your-web-app-url-here.com` wherever one wasn't given. The CD fills in only
-  the settings, `ServerAddress` and `TrustedOrigins`, so nothing replaces them in the files: the Android app's
-  `DataHosts`, the iOS and macOS `applinks:` entitlements, the `preconnect` links of both `index.html` files, the static
+  the settings, `ServerAddress` and `TrustedOrigins`, and each environment's site in the Android and iOS apps it builds
+  (`DataHosts` and the `applinks:` entitlements), so nothing replaces them in the other files: the macOS entitlements,
+  the `preconnect` links of both `index.html` files, the static
   client's `robots.txt` and `.well-known/bit-app/v1.json`, and the MCP files of the next line. Before the first
   deployment, search the repository for both and put Production's real address in each, the api's and the web app's, or
   settle it another way, such as removing the app links of an app the user doesn't ship, so nothing is published with a
