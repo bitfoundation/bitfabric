@@ -12,14 +12,11 @@ namespace Bit.Fabric.LandingPage.Client.Components.Pages.Home.Parts;
 /// </summary>
 public partial class AppHomeFactCheck
 {
-    [AutoInject] private Clipboard clipboard = default!;
-
     [AutoInject] private LandingAssistant landingAssistant = default!;
 
     [AutoInject] private LandingAddresses addresses = default!;
 
     private bool isOpen;
-    private bool isCopied;
     private FactCheckExample? example;
 
     /// <summary>The kinds of business a visitor most often builds for, each a project meant to last rather than a prototype.</summary>
@@ -68,17 +65,7 @@ public partial class AppHomeFactCheck
     private void Toggle() => isOpen = isOpen is false;
 
     /// <summary>Picks an example, or drops it when it is picked again, back to the blanks the visitor fills in.</summary>
-    private void Pick(FactCheckExample picked)
-    {
-        example = example?.Name == picked.Name ? null : picked;
-        isCopied = false;
-    }
-
-    private async Task Copy()
-    {
-        await clipboard.WriteText(Prompt);
-        isCopied = true;
-    }
+    private void Pick(FactCheckExample picked) => example = example?.Name == picked.Name ? null : picked;
 
     /// <summary>Opens the assistant on the evaluation, as the visitor's first message (See AppAiChatPanel).</summary>
     private async Task AskTheAssistant()

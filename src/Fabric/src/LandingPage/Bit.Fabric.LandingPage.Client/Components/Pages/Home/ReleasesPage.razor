@@ -56,6 +56,14 @@
         }
     }
 
+    @if (isFailed)
+    {
+        <div class="rl-failed" role="alert">
+            <BitText Typography="BitTypography.Body1">@Localizer[nameof(LandingStrings.ErrorPageTitle)]</BitText>
+            <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.Refresh" OnClick="WrapHandled(Load)">@Localizer[nameof(LandingStrings.NewProjectTryAgain)]</BitButton>
+        </div>
+    }
+
     @* Every version, the one on this page marked *@
     <section class="ah-band" id="ah-versions" aria-labelledby="ah-versions-title">
         <header class="ah-band-head">

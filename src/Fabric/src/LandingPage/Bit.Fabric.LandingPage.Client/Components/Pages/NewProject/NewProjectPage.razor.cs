@@ -17,6 +17,9 @@ public partial class NewProjectPage
 
     private readonly NewProjectState state = new();
 
+    /// <summary>This page's own path, which its answers are written after.</summary>
+    private string path = default!;
+
     /// <summary>The steps this visit reached, each counted once (See LandingMetrics.NewProjectStepReached).</summary>
     private readonly HashSet<int> reachedSteps = [];
 
@@ -60,6 +63,8 @@ public partial class NewProjectPage
     {
         await base.OnAfterFirstRenderAsync();
 
+        path = new Uri(NavigationManager.Uri).AbsolutePath;
+        NavigationManager.LocationChanged += KeepAddress;
         state.Changed += WriteAddress;
         state.Changed += CountStep;
         CountStep();
@@ -70,23 +75,24 @@ public partial class NewProjectPage
     }
 
     /// <summary>
-    /// Keeps the answers and the step in the address, without a history entry for each and without the router: the page
-    /// stays as it is, and a reload or a copied address opens it the same way.
+    /// Keeps the answers, the computer picked and the step in the address, without a history entry for each and without the
+    /// router: the page stays as it is, and a reload or a copied address opens it the same way.
     /// </summary>
     private void WriteAddress() => _ = InvokeAsync(async () =>
     {
-        var share = new Uri(Answers.ShareLink).Query;
-        var step = CurrentStep is 0 ? string.Empty : $"step={CurrentStep.ToString(CultureInfo.InvariantCulture)}";
-        var query = (share, step) switch
-        {
-            (_, "") => share,
-            ("", _) => $"?{step}",
-            _ => $"{share}&{step}"
-        };
-        var path = new Uri(NavigationManager.Uri).AbsolutePath;
+        var step = CurrentStep is 0 ? null : $"step={CurrentStep.ToString(CultureInfo.InvariantCulture)}";
 
-        await history.ReplaceState(null, $"{path}{query}");
+        await history.ReplaceState(null, $"{path}{state.QueryOf(Answers.ShareLink, step)}");
     });
+
+    /// <summary>A link to this page, such as the header's "Get started", takes the answers out of the address, and the page still has them.</summary>
+    private void KeepAddress(object? sender, LocationChangedEventArgs args)
+    {
+        if (new Uri(args.Location).AbsolutePath == path)
+        {
+            WriteAddress();
+        }
+    }
 
     private void Render() => _ = InvokeAsync(StateHasChanged);
 
@@ -103,6 +109,7 @@ public partial class NewProjectPage
     {
         state.Changed -= Render;
         state.Changed -= WriteAddress;
+        NavigationManager.LocationChanged -= KeepAddress;
         state.Changed -= CountStep;
 
         await base.DisposeAsync(disposing);

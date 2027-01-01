@@ -200,7 +200,7 @@ public static class WebApplicationExtensions
                     && LandingReleases.Find(version) is null)
                 {
                     context.Response.GetTypedHeaders().CacheControl = new() { NoStore = true, Private = true };
-                    context.Response.Redirect($"{LandingRoutes.NotFound}{QueryString.Create("url", context.Request.GetEncodedPathAndQuery())}");
+                    context.Response.Redirect($"{LandingCultures.GetCurrentCultureUrl(LandingRoutes.NotFound)}{QueryString.Create("url", context.Request.GetEncodedPathAndQuery())}");
                     return;
                 }
 

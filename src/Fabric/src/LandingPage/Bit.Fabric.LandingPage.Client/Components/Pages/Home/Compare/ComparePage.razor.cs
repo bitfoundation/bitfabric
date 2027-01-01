@@ -76,7 +76,7 @@ public partial class ComparePage
             return;
 
         pages = HubComparison.Subjects(Localizer);
-        current = pages.FirstOrDefault(page => page.Url == path) ?? HubComparison.Build(Localizer);
+        current = pages.FirstOrDefault(page => string.Equals(page.Url, path, StringComparison.OrdinalIgnoreCase)) ?? HubComparison.Build(Localizer);
         builtFor = key;
     }
 

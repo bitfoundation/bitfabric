@@ -1,6 +1,6 @@
 namespace Bit.Fabric.LandingPage.Client.Components;
 
-public partial class Routes
+public partial class Routes : IDisposable
 {
     [AutoInject] private NavigationManager navigationManager = default!;
 
@@ -28,6 +28,15 @@ public partial class Routes
         })
     ];
 
+    private ErrorBoundary? errorBoundary;
+
+    protected override void OnInitialized() => navigationManager.LocationChanged += LeaveError;
+
+    public void Dispose() => navigationManager.LocationChanged -= LeaveError;
+
+    // The panel took the router's place too, so without this Back and every link would only change the address
+    private void LeaveError(object? sender, LocationChangedEventArgs args) => _ = InvokeAsync(() => errorBoundary?.Recover());
+
     private Task OnNavigateAsync(NavigationContext context)
     {
         if (RendererInfo.IsInteractive is false)
@@ -39,6 +48,9 @@ public partial class Routes
         if (culture.Name != CultureInfo.CurrentUICulture.Name)
         {
             navigationManager.NavigateTo(context.Path, forceLoad: true);
+
+            // The router would go on and draw the page in the language it leaves, until the new one is here
+            return Task.Delay(Timeout.Infinite, context.CancellationToken);
         }
 
         return Task.CompletedTask;

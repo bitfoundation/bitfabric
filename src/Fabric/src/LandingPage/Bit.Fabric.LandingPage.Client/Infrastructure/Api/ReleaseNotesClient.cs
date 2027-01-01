@@ -21,25 +21,49 @@ public sealed class ReleaseNotesClient([FromKeyedServices(LandingApi.HttpClientK
 {
     private const string Route = "api/v1/ReleaseNotes";
 
+    /// <summary>What an answer may take: the server waits for it while it makes a page, and a page without it is better than none.</summary>
+    private static readonly TimeSpan Limit = TimeSpan.FromSeconds(5);
+
+    /// <summary>The stories last read: they change with a release, and every move to the home page or the wizard asks for them again.</summary>
+    private (string? Language, ReleaseStoriesDto Stories)? kept;
+
     public async Task<ReleaseVersionDto[]> GetVersions(CancellationToken cancellationToken)
     {
-        return await api.GetFromJsonAsync($"{Route}/GetVersions/", LandingApiJsonContext.Default.ReleaseVersionDtoArray, cancellationToken) ?? [];
+        using var limited = Limited(cancellationToken);
+
+        return await api.GetFromJsonAsync($"{Route}/GetVersions/", LandingApiJsonContext.Default.ReleaseVersionDtoArray, limited.Token) ?? [];
     }
 
     public async Task<ReleaseNotesDto?> GetNotes(string version, string? language, CancellationToken cancellationToken)
     {
-        using var response = await api.GetAsync($"{Route}/GetNotes/{Uri.EscapeDataString(version)}?language={Uri.EscapeDataString(language ?? "")}", cancellationToken);
+        using var limited = Limited(cancellationToken);
+        using var response = await api.GetAsync($"{Route}/GetNotes/{Uri.EscapeDataString(version)}?language={Uri.EscapeDataString(language ?? "")}", limited.Token);
 
         if (response.StatusCode is HttpStatusCode.NotFound)
             return null;
 
         response.EnsureSuccessStatusCode();
 
-        return await response.Content.ReadFromJsonAsync(LandingApiJsonContext.Default.ReleaseNotesDto, cancellationToken);
+        return await response.Content.ReadFromJsonAsync(LandingApiJsonContext.Default.ReleaseNotesDto, limited.Token);
     }
 
-    public Task<ReleaseStoriesDto?> GetStories(string? language, CancellationToken cancellationToken)
+    public async Task<ReleaseStoriesDto?> GetStories(string? language, CancellationToken cancellationToken)
     {
-        return api.GetFromJsonAsync($"{Route}/GetStories/?language={Uri.EscapeDataString(language ?? "")}", LandingApiJsonContext.Default.ReleaseStoriesDto, cancellationToken);
+        if (kept is { } last && last.Language == language)
+            return last.Stories;
+
+        using var limited = Limited(cancellationToken);
+        var stories = await api.GetFromJsonAsync($"{Route}/GetStories/?language={Uri.EscapeDataString(language ?? "")}", LandingApiJsonContext.Default.ReleaseStoriesDto, limited.Token);
+        kept = stories is null ? null : (language, stories);
+
+        return stories;
+    }
+
+    private static CancellationTokenSource Limited(CancellationToken cancellationToken)
+    {
+        var limited = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        limited.CancelAfter(Limit);
+
+        return limited;
     }
 }

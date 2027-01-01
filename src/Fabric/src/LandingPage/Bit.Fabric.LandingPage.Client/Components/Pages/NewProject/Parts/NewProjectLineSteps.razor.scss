@@ -81,10 +81,11 @@
 }
 
 ::deep .np-line-copy {
-    min-width: 92px;
+    --bit-Button-min-width: 92px;
 
     @include lt-sm {
         width: 100%;
+        --bit-Button-min-width: 100%;
     }
 }
 

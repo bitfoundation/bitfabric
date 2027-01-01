@@ -42,7 +42,6 @@ public sealed class WorkbenchReleaseNotesController(WorkbenchScenarioState scena
             ReleasedOn = version.ReleasedOn,
             IsPrerelease = version.IsPrerelease,
             Language = fa ? "fa" : "en",
-            Highlights = "",
             Groups =
             [
                 new()

@@ -73,6 +73,9 @@
     <Link rel="icon" Href="favicon.ico" type="image/x-icon" />
     <Link rel="apple-touch-icon" sizes="512x512" Href="images/icons/bit-icon-512.png" />
 
+    @* The text's own font, which the browser would otherwise ask for only once it has the styles, and then draw the page again *@
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="@(CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "fonts/vazirmatn/vazirmatn-arabic.woff2" : "fonts/inter/inter-latin.woff2")" />
+
     <Link rel="stylesheet" Href="_content/Bit.BlazorUI/styles/bit.blazorui.css" />
     <Link rel="stylesheet" Href="_content/Bit.BlazorUI.Icons/styles/bit.blazorui.icons.css" />
     <Link rel="stylesheet" Href="_content/Bit.BlazorUI.Icons/styles/bit.blazorui.icons.fluent.css" />
@@ -89,8 +92,9 @@
 <body class="@BitCss.Class.Color.Background.Primary.Main @BitCss.Class.Color.Foreground.Primary.Main bit-blazor-web">
     <Routes @rendermode="renderMode" />
 
-    @* A crawler and a benchmark want the prerendered page on its own: the scripts would only cost them *@
-    @if (OmitScripts is false)
+    @* A crawler and a benchmark want the prerendered page on its own, and a page without interactivity is only read: the
+       scripts would only cost them *@
+    @if (OmitScripts is false && renderMode is not null)
     {
         @* Only a Blazor Server circuit drops and reconnects *@
         if (renderMode is InteractiveServerRenderMode or InteractiveAutoRenderMode)

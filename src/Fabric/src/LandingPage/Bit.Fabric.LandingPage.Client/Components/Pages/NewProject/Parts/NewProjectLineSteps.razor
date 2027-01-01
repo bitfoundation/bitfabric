@@ -38,18 +38,16 @@
                 </div>
                 <div class="np-line-box">
                     <code class="np-line-text" dir="ltr">@Tokens(ManualLines)</code>
-                    <BitButton Size="BitSize.Small" IconName="@(copiedText == ManualLines ? BitIconName.CheckMark : BitIconName.Copy)" OnClick="WrapHandled(() => Copy(ManualLines))" Class="np-line-copy">
-                        @(copiedText == ManualLines ? Localizer[nameof(LandingStrings.NewProjectCopied)] : Localizer[nameof(LandingStrings.NewProjectCopy)])
-                    </BitButton>
+                    <BitCopyButton Value="@ManualLines" Text="@Localizer[nameof(LandingStrings.NewProjectCopy)]" CopiedText="@Localizer[nameof(LandingStrings.NewProjectCopied)]"
+                                   Size="BitSize.Small" Class="np-line-copy" OnCopy="WrapHandled<string>(CountCopy)" />
                 </div>
             }
             else
             {
                 <div class="np-line-box">
                     <code class="np-line-text" dir="ltr">@Tokens(InstallLine)</code>
-                    <BitButton Size="BitSize.Small" IconName="@(copiedText == InstallLine ? BitIconName.CheckMark : BitIconName.Copy)" OnClick="WrapHandled(() => Copy(InstallLine))" Class="np-line-copy">
-                        @(copiedText == InstallLine ? Localizer[nameof(LandingStrings.NewProjectCopied)] : Localizer[nameof(LandingStrings.NewProjectCopy)])
-                    </BitButton>
+                    <BitCopyButton Value="@InstallLine" Text="@Localizer[nameof(LandingStrings.NewProjectCopy)]" CopiedText="@Localizer[nameof(LandingStrings.NewProjectCopied)]"
+                                   Size="BitSize.Small" Class="np-line-copy" OnCopy="WrapHandled<string>(CountCopy)" />
                 </div>
             }
 

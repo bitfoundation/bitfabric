@@ -21,28 +21,64 @@ public partial class ReleasesPage
     /// <summary>The version's notes, the prerendered page's kept for the browser's.</summary>
     [PersistentState] public ReleaseNotesDto? Notes { get; set; }
 
+    /// <summary>Whether what this address shows couldn't be fetched, so the page says so and offers to try again.</summary>
+    private bool isFailed;
+
     private static string GetStartedUrl => LandingCultures.GetCurrentCultureUrl(LandingRoutes.NewProject);
 
     protected override async Task OnParamsSetAsync()
     {
         await base.OnParamsSetAsync();
 
-        Versions ??= await releaseNotes.GetVersions(CurrentCancellationToken);
+        await Load();
+    }
 
-        if (Version is null)
+    private async Task Load()
+    {
+        var version = Version;
+        isFailed = false;
+
+        try
         {
-            Notes = null;
-            return;
+            if (version is null)
+            {
+                Notes = null;
+            }
+            else if (string.Equals(Notes?.Version, version, StringComparison.OrdinalIgnoreCase) is false)
+            {
+                var notes = await releaseNotes.GetNotes(version, CultureInfo.CurrentUICulture.Name, CurrentCancellationToken);
+
+                // The visitor has moved on meanwhile, to what another call brings
+                if (version != Version)
+                    return;
+
+                Notes = notes;
+
+                if (notes is null)
+                {
+                    LeaveUnknownVersion();
+                    return;
+                }
+            }
+
+            Versions ??= await releaseNotes.GetVersions(CurrentCancellationToken);
         }
+        catch when (version == Version)
+        {
+            isFailed = true;
 
-        if (string.Equals(Notes?.Version, Version, StringComparison.OrdinalIgnoreCase))
-            return;
+            // Not another version's under this one's address
+            if (string.Equals(Notes?.Version, version, StringComparison.OrdinalIgnoreCase) is false)
+            {
+                Notes = null;
+            }
 
-        Notes = await releaseNotes.GetNotes(Version, CultureInfo.CurrentUICulture.Name, CurrentCancellationToken);
+            throw;
+        }
+    }
 
-        if (Notes is not null)
-            return;
-
+    private void LeaveUnknownVersion()
+    {
         if (InPrerenderSession)
         {
             // LandingReleases has the version and the api doesn't know it yet
@@ -50,7 +86,7 @@ public partial class ReleasesPage
         }
         else
         {
-            NavigationManager.NavigateTo($"{LandingRoutes.NotFound}?url={Uri.EscapeDataString(NavigationManager.ToBaseRelativePath(NavigationManager.Uri))}", replace: true);
+            NavigationManager.NavigateTo($"{LandingCultures.GetCurrentCultureUrl(LandingRoutes.NotFound)}?url={Uri.EscapeDataString(NavigationManager.ToBaseRelativePath(NavigationManager.Uri))}", replace: true);
         }
     }
 

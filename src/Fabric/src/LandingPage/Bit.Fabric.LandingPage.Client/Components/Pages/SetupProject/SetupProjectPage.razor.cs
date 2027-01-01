@@ -17,6 +17,9 @@ public partial class SetupProjectPage
 
     private readonly NewProjectState state = new();
 
+    /// <summary>This page's own path, which its answers are written after.</summary>
+    private string path = default!;
+
     /// <summary>An address reads left to right in every language; the field's label and description follow the page.</summary>
     private readonly Dictionary<string, object> ltrInput = new() { ["dir"] = "ltr" };
 
@@ -48,8 +51,8 @@ public partial class SetupProjectPage
             .GroupBy(pair => Uri.UnescapeDataString(pair[0]), StringComparer.OrdinalIgnoreCase)
             .ToDictionary(group => group.Key, group => group.First() is [_, var value] ? Uri.UnescapeDataString(value.Replace('+', ' ')) : string.Empty, StringComparer.OrdinalIgnoreCase);
 
-        // The apps the link names; the state reads nothing else from this page's address
-        state.Restore(key => key is "devices" ? query.GetValueOrDefault(key) : null);
+        // The apps the link names and the computer picked; the state reads nothing else from this page's address
+        state.Restore(key => key is "devices" or "computer" ? query.GetValueOrDefault(key) : null);
         repository = address.Fragment.StartsWith(SetupProjectAnswers.RepositoryFragment, StringComparison.Ordinal)
             ? Uri.UnescapeDataString(address.Fragment[SetupProjectAnswers.RepositoryFragment.Length..])
             : null;
@@ -63,6 +66,8 @@ public partial class SetupProjectPage
     {
         await base.OnAfterFirstRenderAsync();
 
+        path = new Uri(NavigationManager.Uri).AbsolutePath;
+        NavigationManager.LocationChanged += KeepAddress;
         state.Changed += WriteAddress;
 
         // The visitor's operating system, so the computer is guessed for them; a phone or tablet leaves it to them.
@@ -93,11 +98,19 @@ public partial class SetupProjectPage
     /// </summary>
     private void WriteAddress() => _ = InvokeAsync(async () =>
     {
-        var path = new Uri(NavigationManager.Uri).AbsolutePath;
-        var share = new Uri(Answers.ShareLink);
+        var link = Answers.ShareLink;
 
-        await history.ReplaceState(null, $"{path}{share.Query}{share.Fragment}");
+        await history.ReplaceState(null, $"{path}{state.QueryOf(link)}{new Uri(link).Fragment}");
     });
+
+    /// <summary>A link to this page, such as the one past the menu, takes the answers out of the address, and the page still has them.</summary>
+    private void KeepAddress(object? sender, LocationChangedEventArgs args)
+    {
+        if (new Uri(args.Location).AbsolutePath == path)
+        {
+            WriteAddress();
+        }
+    }
 
     private void Render() => _ = InvokeAsync(StateHasChanged);
 
@@ -105,6 +118,7 @@ public partial class SetupProjectPage
     {
         state.Changed -= Render;
         state.Changed -= WriteAddress;
+        NavigationManager.LocationChanged -= KeepAddress;
 
         await base.DisposeAsync(disposing);
     }

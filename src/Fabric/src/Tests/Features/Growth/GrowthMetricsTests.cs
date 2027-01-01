@@ -64,7 +64,8 @@ public class GrowthMetricsTests
             .Add(p => p.Value, state)
             .AddChildContent<NewProjectLineSteps>(line => line.Add(p => p.Arguments, "new Bluebird --yes").Add(p => p.Name, "Bluebird")));
 
-        cut.WaitForElement(".np-line-copy").Click();
+        ctx.JSInterop.Setup<bool>("BitBlazorUI.Extras.copyToClipboard", _ => true).SetResult(true);
+        cut.WaitForElement(".np-line-copy button").Click();
 
         cut.WaitForAssertion(() => Assert.AreEqual(1, recorder.Count("site.lines_copied", ("site.line.command", "new"), ("site.line.computer", "linux"))));
         Assert.AreEqual(1, recorder.Count("site.lines_copied"), "The one copy.");

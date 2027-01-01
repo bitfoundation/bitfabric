@@ -1,7 +1,7 @@
 namespace Bit.Fabric.LandingPage.Client.Infrastructure.Api;
 
 // [mirror] the api's release notes DTOs - keep in sync with:
-// - src/Shared/Features/ReleaseNotes/Dtos/ReleaseNotesDtos.cs
+// - src/Shared/Features/ReleaseNotes/Dtos/ReleaseNotesDtos.cs, whose highlights as Markdown this site never shows
 
 /// <summary>A version of bit Fabric that has release notes.</summary>
 public class ReleaseVersionDto
@@ -19,9 +19,6 @@ public class ReleaseNotesDto : ReleaseVersionDto
 {
     /// <summary>en or fa.</summary>
     public string Language { get; set; } = "en";
-
-    /// <summary>The highlights as Markdown: a <c>###</c> heading per group, then a <c>- **Title**: text</c> line per highlight.</summary>
-    public string Highlights { get; set; } = default!;
 
     public List<ReleaseHighlightGroupDto> Groups { get; set; } = [];
 }

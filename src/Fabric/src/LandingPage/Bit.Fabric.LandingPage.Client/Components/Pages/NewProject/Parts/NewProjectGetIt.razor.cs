@@ -10,19 +10,9 @@ namespace Bit.Fabric.LandingPage.Client.Components.Pages.NewProject.Parts;
 /// </summary>
 public partial class NewProjectGetIt
 {
-    [AutoInject] private Clipboard clipboard = default!;
-
-    private bool isLinkCopied;
-
     [Parameter] public string HeadingElement { get; set; } = "h2";
 
     private string SubheadingElement => HeadingElement is "h2" ? "h3" : "h4";
-
-    private async Task CopyLink()
-    {
-        await clipboard.WriteText(Answers.ShareLink);
-        isLinkCopied = true;
-    }
 
     private string MailLink
     {

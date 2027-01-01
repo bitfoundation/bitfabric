@@ -177,5 +177,7 @@ public partial class HomePageSeoTests
 
         Assert.Contains($"id=\"page-{parts.Length}\"", html, "Every page of the file is on the page.");
         Assert.Contains("href=\"/llms-full.txt\"", html, "It leads to the file itself.");
+        Assert.DoesNotContain("bit.blazor.web", html, "A page that is only read starts no app.");
+        Assert.DoesNotContain("service-worker.js", html, "A page that is only read keeps no app in the browser.");
     }
 }

@@ -39,13 +39,10 @@
     </text>;
 
     // A line to paste, with its copy button
-    RenderFragment<string> paste = text => @<div class="cli-paste">
-        <code class="cli-paste-text" dir="ltr">@words(text)</code>
-        <BitButton Size="BitSize.Small" Variant="BitVariant.Outline"
-                   IconName="@(copied == text ? BitIconName.CheckMark : BitIconName.Copy)"
-                   OnClick="WrapHandled(() => Copy(text))" Class="cli-paste-copy">
-            @(copied == text ? Localizer[nameof(LandingStrings.NewProjectCopied)] : Localizer[nameof(LandingStrings.NewProjectCopy)])
-        </BitButton>
+    RenderFragment<(string Name, string Text)> paste = line => @<div class="cli-paste">
+        <code class="cli-paste-text" dir="ltr">@words(line.Text)</code>
+        <BitCopyButton Value="@line.Text" Text="@Localizer[nameof(LandingStrings.NewProjectCopy)]" CopiedText="@Localizer[nameof(LandingStrings.NewProjectCopied)]"
+                       Size="BitSize.Small" Variant="BitVariant.Outline" Class="cli-paste-copy" AriaLabel="@($"{Localizer[nameof(LandingStrings.NewProjectCopy)]}: {line.Name}")" />
     </div>;
 
     RenderFragment source = @<span class="cli-links">
@@ -202,7 +199,7 @@
                         </div>
                         <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@install.Text</BitText>
                     </div>
-                    @paste(install.Line)
+                    @paste((install.Title, install.Line))
                 </li>
             }
         </ul>
