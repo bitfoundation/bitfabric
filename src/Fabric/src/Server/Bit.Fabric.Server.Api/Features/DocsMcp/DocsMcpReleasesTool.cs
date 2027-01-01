@@ -22,8 +22,9 @@ public partial class DocsMcpReleasesTool
         Title = ToolTitle,
         Description = """
             Tells whether a bit platform version is the newest and, when it is not, what each newer version with release notes
-            brings, newest first. bit Boilerplate, bit CLI, bit BlazorUI and every other bit library ship together under one
-            version number, so one answer covers all of them, and a stable version, such as 11.0.0, comes after every prerelease of it, such
+            brings, newest first. bit Boilerplate and bit CLI ship together under one version number, so one answer covers
+            both. The template pins each bit library's own version, which may be an earlier one, so never derive a library's
+            version from this answer. A stable version, such as 11.0.0, comes after every prerelease of it, such
             as 11.0.0-pre-26. Pass the version a project is on as its bit.json records it. Each version comes with its
             highlights in plain words, grouped, as Markdown, the address of its page on bitfabric.co and of its full release
             notes on GitHub. Without a version, it lists every version with release notes and gives the newest one's

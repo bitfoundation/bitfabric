@@ -34,9 +34,12 @@ public class DocsMcpCodeIndexOptions
 
     /// <summary>
     /// The release of https://github.com/DeusData/codebase-memory-mcp installed into <see cref="DataDirectoryPath"/>, its
-    /// archive checked against the checksums published with it. A new version replaces the old one.
+    /// archive checked against <see cref="CliChecksums"/>. A new version replaces the old one.
     /// </summary>
     public string CliVersion { get; set; } = "0.13.0";
+
+    /// <summary>The SHA-256 of the archive of <see cref="CliVersion"/> for each platform, by the archive's file name.</summary>
+    public Dictionary<string, string> CliChecksums { get; set; } = [];
 
     /// <summary>An executable to run instead of the one installed from <see cref="CliVersion"/>, such as a developer's own.</summary>
     public string? CliPath { get; set; }

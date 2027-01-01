@@ -46,7 +46,7 @@ public sealed class FakeBitPlatform : IAsyncDisposable
     /// <summary>How many requests have reached <paramref name="host"/> so far.</summary>
     public int RequestsTo(string host) => Requested.Count(requested => requested == host);
 
-    /// <summary>codebase-memory's archives don't match the checksums published with them, as a tampered download wouldn't.</summary>
+    /// <summary>codebase-memory's archives don't match their checksums, as a tampered download wouldn't.</summary>
     public bool ServesTamperedCli { get; set; }
 
     /// <summary>
@@ -214,17 +214,12 @@ public sealed class FakeBitPlatform : IAsyncDisposable
     }
 
     /// <summary>
-    /// codebase-memory's release: checksums.txt, and an archive per platform holding a stand-in executable - a few bytes no
-    /// test runs, as the install is what's under test.
+    /// codebase-memory's release: an archive per platform holding a stand-in executable - a few bytes no test runs, as the
+    /// install is what's under test.
     /// </summary>
     private HttpResponseMessage CliDownload(HttpRequestMessage request, string fileName)
     {
-        string[] archives = [.. new[] { "linux-amd64-portable.tar.gz", "linux-arm64-portable.tar.gz", "darwin-amd64.tar.gz", "darwin-arm64.tar.gz", "windows-amd64.zip", "windows-arm64.zip" }.Select(platform => $"codebase-memory-mcp-{platform}")];
-
-        if (fileName is "checksums.txt")
-            return Content(request, Encoding.UTF8.GetBytes(string.Join('\n', archives.Select(archive => $"{Convert.ToHexStringLower(SHA256.HashData(CliArchive(archive, tampered: false)))}  {archive}"))), "text/plain");
-
-        if (archives.Contains(fileName))
+        if (CliChecksums.ContainsKey(fileName))
             return Content(request, CliArchive(fileName, ServesTamperedCli), "application/octet-stream");
 
         return new HttpResponseMessage(HttpStatusCode.NotFound) { RequestMessage = request };
@@ -234,11 +229,16 @@ public sealed class FakeBitPlatform : IAsyncDisposable
 
     /// <summary>
     /// Each archive is built once: an archive's headers carry the time it was written (a tar's to a fraction of a second),
-    /// so the one served has to be the very one checksums.txt was computed from.
+    /// so the one served has to be the very one its checksum was computed from.
     /// </summary>
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<(string FileName, bool Tampered), byte[]> cliArchives = new();
 
     private static byte[] CliArchive(string fileName, bool tampered) => cliArchives.GetOrAdd((fileName, tampered), key => BuildCliArchive(key.FileName, key.Tampered));
+
+    /// <summary>The stand-ins' own DocsMcp:CodeIndex:CliChecksums.</summary>
+    public static Dictionary<string, string> CliChecksums { get; } = new[] { "linux-amd64-portable.tar.gz", "linux-arm64-portable.tar.gz", "darwin-amd64.tar.gz", "darwin-arm64.tar.gz", "windows-amd64.zip", "windows-arm64.zip" }
+        .Select(platform => $"codebase-memory-mcp-{platform}")
+        .ToDictionary(archive => archive, archive => Convert.ToHexStringLower(SHA256.HashData(CliArchive(archive, tampered: false))));
 
     private static byte[] BuildCliArchive(string fileName, bool tampered)
     {

@@ -116,6 +116,17 @@ public class ReleaseNotesTests
         Assert.AreEqual(ReleaseNotesCatalog.All[0], ReleaseNotesCatalog.Newest);
     }
 
+    [TestMethod, TestCategory("FastTest")]
+    public void AVersion_Should_BeReadInPlainDigitsAlone()
+    {
+        Assert.AreEqual("11.0.0-pre-26", ReleaseNotesCatalog.VersionComparer.Normalize("v-11.0.0-PRE-26"));
+
+        foreach (var none in new[] { "۱۱.۰.۰", "11.0.0-pre-۲۶", "11.99999999999.0", "11.0.0-pre-99999999999" })
+        {
+            Assert.IsNull(ReleaseNotesCatalog.VersionComparer.Normalize(none), none);
+        }
+    }
+
     /// <summary>
     /// release-stories.json, edited by hand when the founder picks the stories again: every text in English and Persian,
     /// an icon the app has, a call to action to a page of the site, and the major version bit Fabric's newest stable release is
@@ -152,7 +163,8 @@ public class ReleaseNotesTests
     [TestMethod]
     public async Task TheApi_Should_GiveAVersionsPackageCapsPerDotNetVersion()
     {
-        Assert.IsNotEmpty(PackageCapsCatalog.All, "At least one version has its package caps.");
+        // bit outdated has no caps for a version without them. 11.2.0-pre-01's were never written.
+        Assert.AreSequenceEqual(new[] { "11.2.0-pre-01" }, ReleaseNotesCatalog.All.Select(notes => notes.Version).Except(PackageCapsCatalog.All.Keys).ToArray(), "Each version with release notes has its package caps: merge its branch package-caps/<version> with them.");
 
         foreach (var (version, caps) in PackageCapsCatalog.All)
         {

@@ -159,14 +159,8 @@ public class CodebaseMemoryCli(IHttpClientFactory httpClientFactory, IOptions<Se
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         timeout.CancelAfter(TimeSpan.FromMinutes(10));
 
-        // "<sha256>  <file name>" per line.
-        var checksums = await http.GetStringAsync($"{releaseUrl}/checksums.txt", timeout.Token);
-        var expected = checksums.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-                                .Select(line => line.Split(' ', StringSplitOptions.RemoveEmptyEntries))
-                                .Where(parts => parts.Length is 2 && parts[1].TrimStart('*') == platform.Archive)
-                                .Select(parts => parts[0])
-                                .SingleOrDefault()
-                       ?? throw new InvalidOperationException($"checksums.txt of codebase-memory {Options.CliVersion} lists no {platform.Archive}.");
+        if (Options.CliChecksums.TryGetValue(platform.Archive, out var expected) is false)
+            throw new InvalidOperationException($"DocsMcp:CodeIndex:CliChecksums has no {platform.Archive} of codebase-memory {Options.CliVersion}.");
 
         var installDirectory = Directory.CreateDirectory(Path.GetDirectoryName(executablePath)!).FullName;
 
@@ -195,7 +189,7 @@ public class CodebaseMemoryCli(IHttpClientFactory httpClientFactory, IOptions<Se
                 }
 
                 if (string.Equals(Convert.ToHexString(hash.GetHashAndReset()), expected, StringComparison.OrdinalIgnoreCase) is false)
-                    throw new InvalidOperationException($"{platform.Archive} of codebase-memory {Options.CliVersion} does not match its published checksum.");
+                    throw new InvalidOperationException($"{platform.Archive} of codebase-memory {Options.CliVersion} does not match its checksum in DocsMcp:CodeIndex:CliChecksums.");
             }
 
             await using (var archive = File.OpenRead(archivePath))
