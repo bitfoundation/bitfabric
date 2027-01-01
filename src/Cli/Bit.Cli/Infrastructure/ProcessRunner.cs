@@ -117,6 +117,7 @@ public interface IProcessRunner
 {
     Task<ProcessResult> RunAsync(ProcessSpec spec, CancellationToken cancellationToken = default);
 
+    /// <summary>Starts a program that goes on after bit, without bit's own output: a pipe or an AI agent that reads it waits until nobody holds it.</summary>
     bool StartDetached(ProcessSpec spec);
 
     string? FindExecutable(string name);
@@ -300,7 +301,9 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
             return false;
         }
 
-        var startInfo = CreateStartInfo(executable, spec);
+        var startInfo = environment.IsWindows
+            ? CreateStartInfo(executable, spec)
+            : new ProcessStartInfo("/bin/sh", ["-c", "exec \"$0\" \"$@\" </dev/null >/dev/null 2>&1", executable, .. spec.Arguments]);
         startInfo.UseShellExecute = false;
         startInfo.WorkingDirectory = spec.WorkingDirectory ?? environment.CurrentDirectory;
         startInfo.CreateNoWindow = true;
@@ -309,6 +312,7 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
 
         try
         {
+            using var output = environment.IsWindows ? new OwnOutput() : null;
             using var process = Process.Start(startInfo);
             return process is not null;
         }
@@ -420,5 +424,52 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
 
         [DllImport("libc", SetLastError = true)]
         private static extern int kill(int pid, int signal);
+    }
+
+    /// <summary>On Windows, keeps bit's input and output from the programs started until it's disposed: they'd get them as their own, or as handles they inherit.</summary>
+    private sealed class OwnOutput : IDisposable
+    {
+        private const int Inherit = 1;
+
+        private readonly List<(int Standard, nint Handle, int Flags)> taken = [];
+
+        public OwnOutput()
+        {
+            foreach (var standard in (int[])[-10, -11, -12])
+            {
+                var handle = GetStdHandle(standard);
+
+                if (GetHandleInformation(handle, out var flags))
+                {
+                    taken.Add((standard, handle, flags));
+                    _ = SetHandleInformation(handle, Inherit, 0);
+                    _ = SetStdHandle(standard, 0);
+                }
+            }
+        }
+
+        public void Dispose()
+        {
+            foreach (var (standard, handle, flags) in taken)
+            {
+                _ = SetStdHandle(standard, handle);
+                _ = SetHandleInformation(handle, Inherit, flags);
+            }
+        }
+
+        [DllImport("kernel32.dll")]
+        private static extern nint GetStdHandle(int standard);
+
+        [DllImport("kernel32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool SetStdHandle(int standard, nint handle);
+
+        [DllImport("kernel32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool GetHandleInformation(nint handle, out int flags);
+
+        [DllImport("kernel32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool SetHandleInformation(nint handle, int mask, int flags);
     }
 }

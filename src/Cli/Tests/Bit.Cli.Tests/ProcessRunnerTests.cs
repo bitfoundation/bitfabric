@@ -1,4 +1,6 @@
-﻿using Bit.Cli.Infrastructure;
+﻿using System.IO.Pipes;
+using System.Runtime.InteropServices;
+using Bit.Cli.Infrastructure;
 using Bit.Cli.Tests.Infrastructure;
 
 namespace Bit.Cli.Tests;
@@ -134,6 +136,36 @@ public class ProcessRunnerTests
             Directory.Delete(folder, recursive: true);
         }
     }
+
+    /// <summary>A pipe or an AI agent reads bit's output until nobody holds it, so a program that goes on after bit can't.</summary>
+    [TestMethod]
+    [OSCondition(OperatingSystems.Windows)]
+    public async Task AProgramThatGoesOnAfterBit_Should_NotHoldItsOutput()
+    {
+        const int output = -11;
+        using var reader = new AnonymousPipeServerStream(PipeDirection.In, HandleInheritability.Inheritable);
+        var before = GetStdHandle(output);
+
+        SetStdHandle(output, reader.ClientSafePipeHandle.DangerousGetHandle());
+
+        try
+        {
+            Assert.IsTrue(new ProcessRunner(CliEnvironment.FromProcess(), CliLog.None).StartDetached(new ProcessSpec { FileName = "ping", Arguments = ["-n", "10", "127.0.0.1"] }));
+        }
+        finally
+        {
+            SetStdHandle(output, before);
+            reader.DisposeLocalCopyOfClientHandle();
+        }
+
+        Assert.AreEqual(-1, await Task.Run(reader.ReadByte).WaitAsync(TimeSpan.FromSeconds(5)));
+    }
+
+    [DllImport("kernel32.dll")]
+    private static extern nint GetStdHandle(int standard);
+
+    [DllImport("kernel32.dll")]
+    private static extern bool SetStdHandle(int standard, nint handle);
 
     [TestMethod]
     public void Executables_Should_BeFoundOnThePath()
