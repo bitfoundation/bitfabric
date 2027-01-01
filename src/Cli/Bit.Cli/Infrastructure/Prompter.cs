@@ -1,4 +1,5 @@
-﻿using Spectre.Console;
+﻿using System.Runtime.InteropServices;
+using Spectre.Console;
 
 namespace Bit.Cli.Infrastructure;
 
@@ -53,7 +54,7 @@ public sealed class SpectrePrompter(IAnsiConsole console) : IPrompter
             prompt.Validate(answer => validate(answer) is { } error ? ValidationResult.Error($"[red]{Markup.Escape(error)}[/]") : ValidationResult.Success());
         }
 
-        return console.Prompt(prompt).Trim();
+        return Ask(prompt).Trim();
     }
 
     public T Select<T>(string question, IReadOnlyList<T> choices, T defaultChoice, Func<T, string> display) where T : notnull
@@ -66,7 +67,7 @@ public sealed class SpectrePrompter(IAnsiConsole console) : IPrompter
             .UseConverter(c => Markup.Escape(display(c)))
             .AddChoices(ordered);
 
-        var answer = console.Prompt(prompt);
+        var answer = Ask(prompt);
         console.MarkupLine($"[bold]{Markup.Escape(question)}[/] [blue]{Markup.Escape(display(answer))}[/]");
         return answer;
     }
@@ -89,7 +90,7 @@ public sealed class SpectrePrompter(IAnsiConsole console) : IPrompter
             prompt.Select(item);
         }
 
-        var answer = console.Prompt(prompt);
+        var answer = Ask(prompt);
         var summary = answer.Count == 0 ? "none" : string.Join(", ", answer.Select(name ?? display));
         console.MarkupLine($"[bold]{Markup.Escape(question)}[/] [blue]{Markup.Escape(summary)}[/]");
         return answer;
@@ -97,11 +98,24 @@ public sealed class SpectrePrompter(IAnsiConsole console) : IPrompter
 
     public bool Confirm(string question, bool defaultValue)
     {
-        return console.Prompt(new ConfirmationPrompt($"[bold]{Markup.Escape(question)}[/]") { DefaultValue = defaultValue });
+        return Ask(new ConfirmationPrompt($"[bold]{Markup.Escape(question)}[/]") { DefaultValue = defaultValue });
     }
 
     public string Secret(string question)
     {
-        return console.Prompt(new TextPrompt<string>($"[bold]{Markup.Escape(question)}[/]").Secret().AllowEmpty()).Trim();
+        return Ask(new TextPrompt<string>($"[bold]{Markup.Escape(question)}[/]").Secret().AllowEmpty()).Trim();
+    }
+
+    // Nothing runs while a question waits, so Ctrl+C has nothing to give time to.
+    private T Ask<T>(IPrompt<T> prompt)
+    {
+        using var stopping = new CancellationTokenSource();
+        using var registration = PosixSignalRegistration.Create(PosixSignal.SIGINT, context =>
+        {
+            context.Cancel = true;
+            stopping.Cancel();
+        });
+
+        return prompt.ShowAsync(console, stopping.Token).GetAwaiter().GetResult();
     }
 }

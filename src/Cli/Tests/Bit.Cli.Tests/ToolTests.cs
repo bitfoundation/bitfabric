@@ -195,7 +195,7 @@ public class ToolTests
         using var guard = new CancellationTokenSource(TimeSpan.FromSeconds(30));
         var stopwatch = System.Diagnostics.Stopwatch.StartNew();
 
-        var result = await new ProcessRunner(host.Environment, CliLog.None).RunAsync(command with { Arguments = [.. command.Arguments.SkipLast(1), command.Arguments[^1].Replace(desktop, app, StringComparison.Ordinal)], Interactive = start.Interactive || command.Interactive }, guard.Token);
+        var result = await new ProcessRunner(host.Environment, CliLog.None).RunAsync(command with { Arguments = [.. command.Arguments.SkipLast(1), command.Arguments[^1].Replace(desktop, app, StringComparison.Ordinal)], Interactive = start.Interactive || command.Interactive, Environment = new Dictionary<string, string?> { ["PATH"] = Environment.GetEnvironmentVariable("PATH") } }, guard.Token);
 
         Assert.IsTrue(result.Succeeded, result.Output);
         Assert.IsLessThan(4.0, stopwatch.Elapsed.TotalSeconds, "Docker Desktop keeps what bit reads open until it quits.");

@@ -592,7 +592,9 @@ public class HookTests
             environment["PATH"] = path;
         }
 
-        return new ProcessRunner(host.Environment, CliLog.None).RunAsync(new ProcessSpec { FileName = "git", Arguments = arguments, WorkingDirectory = folder, Environment = environment, Timeout = TimeSpan.FromMinutes(2) });
+        // By its path: of "git" only the answer is kept once it succeeds, without what the hooks say beside it
+        var runner = new ProcessRunner(host.Environment, CliLog.None);
+        return runner.RunAsync(new ProcessSpec { FileName = runner.FindExecutable("git")!, Arguments = arguments, WorkingDirectory = folder, Environment = environment, Timeout = TimeSpan.FromMinutes(2) });
     }
 
     private sealed class GitHub(HttpStatusCode status, string body) : HttpMessageHandler

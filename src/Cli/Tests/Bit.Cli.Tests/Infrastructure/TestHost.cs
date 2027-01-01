@@ -140,7 +140,7 @@ public sealed class TestHost : IDisposable
     {
         var root = CliApp.BuildRootCommand(() => Services);
 
-        return await CliApp.InvokeAsync(root, root.Parse(args), Services, args, new System.CommandLine.InvocationConfiguration { EnableDefaultExceptionHandler = false, Output = new StringWriter(), Error = new StringWriter() });
+        return await CliApp.InvokeAsync(root, CliApp.Parse(root, args), Services, args, new System.CommandLine.InvocationConfiguration { EnableDefaultExceptionHandler = false, Output = Out.Profile.Out.Writer, Error = Error.Profile.Out.Writer });
     }
 
     public void Dispose()

@@ -21,6 +21,13 @@ public sealed partial class NewWorkflow(CliServices cli)
             cli.DisablePrompts(systemToo: request.NonInteractive);
         }
 
+        // What no other bit would see differently comes before it's looked for
+        if (request.Name is null)
+            return cli.UsageError("name-missing", $"Pass the project name: bit new <name>. {CreateProjectPage} builds the whole command.");
+
+        if (request.GitHubRepo && request.NoGit)
+            return cli.UsageError("github-repo-no-git", "--github-repo pushes the project's git repository, so it can't go with --no-git.");
+
         var interactive = cli.IsInteractive && cli.Prompter.CanPrompt;
         var newer = await cli.SelfUpdate.FindTargetAsync(request, cancellationToken);
 
@@ -51,9 +58,6 @@ public sealed partial class NewWorkflow(CliServices cli)
 
         var name = request.Name;
 
-        if (name is null)
-            return cli.UsageError("name-missing", $"Pass the project name: bit new <name>. {CreateProjectPage} builds the whole command.");
-
         var typeNames = package is null ? TypeNames.Template : TypeNames.FromPackage(package);
         var namespaceNames = package is null ? NamespaceNames.Template : NamespaceNames.FromPackage(package);
 
@@ -72,9 +76,6 @@ public sealed partial class NewWorkflow(CliServices cli)
 
             projectId = parsedId;
         }
-
-        if (request.GitHubRepo && request.NoGit)
-            return cli.UsageError("github-repo-no-git", "--github-repo pushes the project's git repository, so it can't go with --no-git.");
 
         if (request.Output?.StartsWith('-') is true)
             return cli.UsageError("output-missing", $"--output needs a folder, not '{request.Output}'.");
@@ -307,7 +308,7 @@ public sealed partial class NewWorkflow(CliServices cli)
             var before = index > 0 ? request.Arguments[index - 1] : "";
             var afterYesNo = before.StartsWith('-') && (request.YesNoOptions.Contains(before) || manifest.Find(before.TrimStart('-'))?.Type is TemplateParameterType.Bool);
 
-            return afterYesNo ? $"bit new has no {token} option. To turn {before} off, write {before} no." : $"bit new has no {token} option.";
+            return afterYesNo ? $"bit new has no {token} option. To turn {before} off, write {before} no." : $"bit new has no {token} option. bit new --help lists them.";
         }
 
         return null;
@@ -667,7 +668,7 @@ public sealed partial class NewWorkflow(CliServices cli)
         var stepsList = new List<string> { "create" };
         if (request.NoCertificate is false) stepsList.Add("unique app certificate and web push keys");
         if (request.NoGit is false) stepsList.Add("git with main");
-        if (request.NoGit is false) stepsList.Add("trial license");
+        if (request.NoGit is false) stepsList.Add("trial license (bit Fabric gets the project's name and first commit)");
         stepsList.Add(".NET SDK check");
         if (selection.Aspire && cli.Environment.IsCI is false) stepsList.Add("container runtime for Aspire");
         if (request.NoWorkloads is false) stepsList.Add(Platforms.BuildSupport([Platform.Web]));

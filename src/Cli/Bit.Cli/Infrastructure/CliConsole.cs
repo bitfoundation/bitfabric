@@ -23,7 +23,8 @@ public sealed partial class CliConsole(IAnsiConsole output, IAnsiConsole error)
 
     public bool Unicode => Out.Profile.Capabilities.Unicode;
 
-    public bool IsInteractive => Out.Profile.Capabilities.Interactive;
+    /// <summary>Whether bit can ask, and draw over what it wrote: not in a terminal without escape sequences, such as with <c>TERM=dumb</c>.</summary>
+    public bool IsInteractive => Out.Profile.Capabilities is { Interactive: true, Ansi: true };
 
     public int Width => Math.Clamp(Out.Profile.Width, 60, 110);
 
@@ -41,12 +42,24 @@ public sealed partial class CliConsole(IAnsiConsole output, IAnsiConsole error)
 
     public AgentIdeas? Ideas { get; set; }
 
-    public static CliConsole Create()
+    public static CliConsole Create() => new(Create(Console.Out, Console.IsOutputRedirected), Create(Console.Error, Console.IsErrorRedirected));
+
+    /// <param name="redirected">A file, a pipe or an AI agent takes each line whole: a wrapped one breaks a path or a command in two.</param>
+    public static IAnsiConsole Create(TextWriter writer, bool redirected)
     {
-        return new CliConsole(
-            AnsiConsole.Create(new AnsiConsoleSettings { Out = new AnsiConsoleOutput(Console.Out) }),
-            AnsiConsole.Create(new AnsiConsoleSettings { Out = new AnsiConsoleOutput(Console.Error) }));
+        var console = AnsiConsole.Create(new AnsiConsoleSettings { Out = new AnsiConsoleOutput(writer) });
+
+        if (redirected)
+        {
+            console.Profile.Width = Unwrapped;
+        }
+
+        return console;
     }
+
+    private const int Unwrapped = 10_000;
+
+    private int? TextWidth => Out.Profile.Width is Unwrapped ? null : Width;
 
     public void Line(string markup = "") => Out.MarkupLine(markup);
 
@@ -60,7 +73,7 @@ public sealed partial class CliConsole(IAnsiConsole output, IAnsiConsole error)
 
     public void StepWarning(string text, string? nextLine = null)
     {
-        var grid = new Grid { Width = Width }
+        var grid = new Grid { Width = TextWidth }
             .AddColumn(new GridColumn().NoWrap().PadLeft(2).PadRight(1))
             .AddColumn(new GridColumn().PadLeft(0).PadRight(0));
 
@@ -70,9 +83,9 @@ public sealed partial class CliConsole(IAnsiConsole output, IAnsiConsole error)
 
     public void StepHint(string text)
     {
-        var grid = new Grid { Width = Width }.AddColumn(new GridColumn().PadLeft(6).PadRight(0));
+        var grid = new Grid { Width = TextWidth }.AddColumn(new GridColumn().PadLeft(6).PadRight(0));
 
-        grid.AddRow(new Markup($"[grey]{Markup.Escape(text)}[/]"));
+        grid.AddRow(new Text(text));
         Out.Write(grid);
     }
 
@@ -112,17 +125,20 @@ public sealed partial class CliConsole(IAnsiConsole output, IAnsiConsole error)
         };
 
         var durationText = duration is { } d ? FormatDuration(d) : "";
-        var titlePart = title.Length < TitleWidth ? title.PadRight(TitleWidth) : title + " ";
-        var remaining = Width - 4 - titlePart.Length;
-        var room = Math.Max(0, remaining - durationText.Length - 2);
-        var onItsOwnLine = status is not StepStatus.Succeeded && detail?.Length > room;
-        var shownDetail = onItsOwnLine ? "" : Truncate(detail ?? "", room);
-        var spaces = new string(' ', Math.Max(1, remaining - shownDetail.Length - durationText.Length));
-        var titleMarkup = status is StepStatus.Skipped ? $"[grey]{Markup.Escape(titlePart)}[/]" : Markup.Escape(titlePart);
+        var titlePart = title.Length < TitleWidth ? title.PadRight(TitleWidth) : $"{title}: ";
+        var onItsOwnLine = detail?.Length > Width - 4 - titlePart.Length - durationText.Length - 2;
+        var line = onItsOwnLine || string.IsNullOrEmpty(detail) ? title : titlePart + detail;
+        var spaces = new string(' ', Math.Max(1, Width - 4 - line.Length - durationText.Length));
+        var lineMarkup = status is StepStatus.Skipped ? $"[grey]{Markup.Escape(line)}[/]" : Markup.Escape(line);
 
-        Out.MarkupLine($"  [{color}]{symbol}[/] {titleMarkup}[grey]{Markup.Escape(shownDetail)}{spaces}{durationText}[/]");
+        Out.MarkupLine($"  [{color}]{symbol}[/] {lineMarkup}[grey]{spaces}{durationText}[/]");
 
-        if (onItsOwnLine)
+        if (onItsOwnLine && status is StepStatus.Succeeded)
+        {
+            // A path or a password to copy, so never wrapped
+            StepAttempt(detail!);
+        }
+        else if (onItsOwnLine)
         {
             StepHint(detail!);
         }

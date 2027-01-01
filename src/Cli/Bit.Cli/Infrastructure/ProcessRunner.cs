@@ -98,6 +98,7 @@ public sealed record ProcessResult
 {
     public required int ExitCode { get; init; }
 
+    /// <summary>What it wrote, its errors included; only its answer after a git command that succeeded, as git writes its warnings beside it.</summary>
     public string Output { get; init; } = "";
 
     public TimeSpan Duration { get; init; }
@@ -117,6 +118,7 @@ public interface IProcessRunner
 {
     Task<ProcessResult> RunAsync(ProcessSpec spec, CancellationToken cancellationToken = default);
 
+    /// <summary>Starts a program that goes on after bit, without bit's own output: a pipe or an AI agent that reads it waits until nobody holds it.</summary>
     bool StartDetached(ProcessSpec spec);
 
     string? FindExecutable(string name);
@@ -127,7 +129,12 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
     /// <summary>What's kept of a longer output's start, and again of its end, where a command writes its result and its errors.</summary>
     private const int MaxCapturedCharacters = 512 * 1024;
 
-    public string? FindExecutable(string name)
+    public string? FindExecutable(string name) => FindExecutable(name, environment.GetVariable("PATH"));
+
+    /// <summary>A command that brings a <c>PATH</c> of its own is looked for on that one.</summary>
+    private string? FindExecutable(ProcessSpec spec) => FindExecutable(spec.FileName, spec.Environment?.GetValueOrDefault("PATH") ?? environment.GetVariable("PATH"));
+
+    private string? FindExecutable(string name, string? path)
     {
         if (Path.IsPathRooted(name))
             return File.Exists(name) && IsAppleStandIn(name) is false ? name : null;
@@ -136,7 +143,7 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
             ? (environment.GetVariable("PATHEXT") ?? ".COM;.EXE;.BAT;.CMD").Split(';', StringSplitOptions.RemoveEmptyEntries).Prepend("")
             : [""];
 
-        var directories = (environment.GetVariable("PATH") ?? "").Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries);
+        var directories = (path ?? "").Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries);
 
         foreach (var directory in directories)
         {
@@ -171,14 +178,14 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
     private async Task<ProcessResult> RunCoreAsync(ProcessSpec spec, CancellationToken cancellationToken)
     {
         var stopwatch = Stopwatch.StartNew();
-        var executable = FindExecutable(spec.FileName) ?? spec.FileName;
 
         if (spec.Quiet is false)
         {
             log.Write($"> {spec.CommandLine}{(spec.WorkingDirectory is null ? "" : $"   (in {spec.WorkingDirectory})")}");
         }
 
-        if (IsAppleStandIn(Path.IsPathRooted(executable) ? executable : $"/usr/bin/{executable}"))
+        // Never left to the system, whose own search isn't the same on every computer
+        if (FindExecutable(spec) is not { } executable)
             return NotFound(spec, stopwatch);
 
         var startInfo = CreateStartInfo(executable, spec);
@@ -197,6 +204,7 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
         using var process = new Process { StartInfo = startInfo };
         var output = new StringBuilder();
         var outputEnd = new StringBuilder();
+        var gitErrors = spec.FileName is "git" ? new StringBuilder() : null;
         var outputLock = new object();
 
         void OnData(string? line, bool isError)
@@ -206,7 +214,7 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
 
             lock (outputLock)
             {
-                (output.Length < MaxCapturedCharacters ? output : outputEnd).AppendLine(line);
+                (isError && gitErrors is not null ? gitErrors : output.Length < MaxCapturedCharacters ? output : outputEnd).AppendLine(line);
 
                 if (outputEnd.Length > 2 * MaxCapturedCharacters)
                 {
@@ -286,7 +294,7 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
 
         lock (outputLock)
         {
-            return new ProcessResult { ExitCode = process.ExitCode, Output = $"{output}{outputEnd}", Duration = stopwatch.Elapsed };
+            return new ProcessResult { ExitCode = process.ExitCode, Output = $"{output}{outputEnd}{(process.ExitCode is 0 ? null : gitErrors)}", Duration = stopwatch.Elapsed };
         }
     }
 
@@ -294,7 +302,15 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
     {
         log.Write($"> {spec.CommandLine}   (detached)");
 
-        var startInfo = CreateStartInfo(FindExecutable(spec.FileName) ?? spec.FileName, spec);
+        if (FindExecutable(spec) is not { } executable)
+        {
+            log.Write($"  {spec.FileName} was not found");
+            return false;
+        }
+
+        var startInfo = environment.IsWindows
+            ? CreateStartInfo(executable, spec)
+            : new ProcessStartInfo("/bin/sh", ["-c", "exec \"$0\" \"$@\" </dev/null >/dev/null 2>&1", executable, .. spec.Arguments]);
         startInfo.UseShellExecute = false;
         startInfo.WorkingDirectory = spec.WorkingDirectory ?? environment.CurrentDirectory;
         startInfo.CreateNoWindow = true;
@@ -303,6 +319,7 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
 
         try
         {
+            using var output = environment.IsWindows ? new OwnOutput() : null;
             using var process = Process.Start(startInfo);
             return process is not null;
         }
@@ -414,5 +431,52 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
 
         [DllImport("libc", SetLastError = true)]
         private static extern int kill(int pid, int signal);
+    }
+
+    /// <summary>On Windows, keeps bit's input and output from the programs started until it's disposed: they'd get them as their own, or as handles they inherit.</summary>
+    private sealed class OwnOutput : IDisposable
+    {
+        private const int Inherit = 1;
+
+        private readonly List<(int Standard, nint Handle, int Flags)> taken = [];
+
+        public OwnOutput()
+        {
+            foreach (var standard in (int[])[-10, -11, -12])
+            {
+                var handle = GetStdHandle(standard);
+
+                if (GetHandleInformation(handle, out var flags))
+                {
+                    taken.Add((standard, handle, flags));
+                    _ = SetHandleInformation(handle, Inherit, 0);
+                    _ = SetStdHandle(standard, 0);
+                }
+            }
+        }
+
+        public void Dispose()
+        {
+            foreach (var (standard, handle, flags) in taken)
+            {
+                _ = SetStdHandle(standard, handle);
+                _ = SetHandleInformation(handle, Inherit, flags);
+            }
+        }
+
+        [DllImport("kernel32.dll")]
+        private static extern nint GetStdHandle(int standard);
+
+        [DllImport("kernel32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool SetStdHandle(int standard, nint handle);
+
+        [DllImport("kernel32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool GetHandleInformation(nint handle, out int flags);
+
+        [DllImport("kernel32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool SetHandleInformation(nint handle, int mask, int flags);
     }
 }

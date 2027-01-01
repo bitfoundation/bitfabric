@@ -1,4 +1,6 @@
 ﻿using System.CommandLine;
+using System.CommandLine.Invocation;
+using System.Runtime.InteropServices;
 using System.Text;
 using Bit.Cli.Commands;
 using Bit.Cli.Infrastructure;
@@ -20,7 +22,7 @@ public static class CliApp
 
     public static RootCommand BuildRootCommand(Func<CliServices> services)
     {
-        var root = new RootCommand("bit CLI: create bit platform projects that are ready to run, translate .resx files and decode minified stack traces.")
+        var root = new RootCommand("bit CLI: create bit Fabric projects that are ready to run, translate .resx files and decode minified stack traces.")
         {
             NewCommand.Create(services),
             SetupCommand.Create(services),
@@ -54,28 +56,84 @@ public static class CliApp
             AdminHelperCommand.Create(services)
         };
 
+        root.Options.OfType<VersionOption>().Single().Action = new PrintVersion();
+
         return root;
     }
 
-    public static async Task<int> InvokeAsync(RootCommand root, ParseResult parseResult, CliServices services, string[] args, InvocationConfiguration configuration)
+    private sealed class PrintVersion : SynchronousCommandLineAction
+    {
+        public override int Invoke(ParseResult parseResult)
+        {
+            parseResult.InvocationConfiguration.Output.WriteLine(BuildInfo.Version);
+            return ExitOk;
+        }
+    }
+
+    /// <summary>Reads the command line: none asks for the help, and an argument may start with an @, such as bit share's @contoso.com.</summary>
+    public static ParseResult Parse(RootCommand root, string[] args) => root.Parse(args.Length is 0 ? ["--help"] : args, new ParserConfiguration { ResponseFileTokenReplacer = null });
+
+    public static async Task<int> InvokeAsync(RootCommand root, ParseResult parseResult, CliServices services, string[] args, InvocationConfiguration configuration, CancellationToken cancellationToken = default)
     {
         services.Arguments = args;
 
         if (ProjectFolder(root, parseResult, services, args) is { } folder
-            && await services.SelfUpdate.HandOffToProjectBitAsync(folder, args, CancellationToken.None, CommandPath(parseResult.CommandResult, root).FirstOrDefault()) is { } exitCode)
+            && await services.SelfUpdate.HandOffToProjectBitAsync(folder, args, cancellationToken, CommandPath(parseResult.CommandResult, root).FirstOrDefault()) is { } exitCode)
             return exitCode;
 
         if (parseResult.Errors is [var error, ..] && AsksAboutBit(parseResult, args) is false && parseResult.CommandResult.Command.Subcommands.Count == 0)
             return services.UsageError("command-line", error.Message);
 
         if (LicensedFolder(root, parseResult, services, args) is { } licensed
-            && await new Licensing.LicenseCheck(services).BeforeCommandAsync(licensed, CancellationToken.None) is false)
+            && await new Licensing.LicenseCheck(services).BeforeCommandAsync(licensed, cancellationToken) is false)
         {
             services.Telemetry.SetTag(TelemetryFields.UsageError, "no-license");
+            services.Console.Fail("The command didn't run, as the project needs its license first.");
             return ExitFailed;
         }
 
-        return await parseResult.InvokeAsync(configuration);
+        var misused = parseResult.Errors.Count > 0 && AsksAboutBit(parseResult, args) is false;
+
+        if (misused && parseResult.UnmatchedTokens is [var typed, ..])
+            return services.UsageError("command-line", NoSuchCommand(parseResult, root, typed));
+
+        // What's left of a misuse is a command that lacks its own, such as bit keys, and the help lists them.
+        var commandExitCode = await parseResult.InvokeAsync(configuration);
+
+        return misused ? ExitUsage : commandExitCode;
+    }
+
+    private static string NoSuchCommand(ParseResult parseResult, RootCommand root, string typed)
+    {
+        var command = parseResult.CommandResult.Command;
+        var path = string.Join(' ', CommandPath(parseResult.CommandResult, root).Prepend("bit"));
+
+        var closest = command.Subcommands.Where(c => c.Hidden is false).Select(c => c.Name).Concat(command.Options.Select(o => o.Name))
+            .Select(name => (Name: name, Distance: Distance(name.TrimStart('-'), typed.TrimStart('-'))))
+            .Where(n => n.Distance <= 2 && n.Distance < typed.Length)
+            .OrderBy(n => n.Distance)
+            .FirstOrDefault().Name;
+
+        return $"There's no {path} {typed}.{(closest is null ? "" : $" Did you mean {path} {closest}?")} {path} --help lists what there is.";
+    }
+
+    /// <summary>How many letters to add, drop or change to get from one word to the other.</summary>
+    private static int Distance(string from, string to)
+    {
+        var row = Enumerable.Range(0, to.Length + 1).ToArray();
+
+        for (var i = 1; i <= from.Length; i++)
+        {
+            var diagonal = row[0];
+            row[0] = i;
+
+            for (var j = 1; j <= to.Length; j++)
+            {
+                (diagonal, row[j]) = (row[j], Math.Min(Math.Min(row[j], row[j - 1]) + 1, diagonal + (from[i - 1] == to[j - 1] ? 0 : 1)));
+            }
+        }
+
+        return row[^1];
     }
 
     /// <summary>The project folder whose license is checked before the command; null for a command that works on no project.</summary>
@@ -89,7 +147,7 @@ public static class CliApp
 
     private static string? ProjectFolder(RootCommand root, ParseResult parseResult, CliServices services, string[] args)
     {
-        if (args.Length == 0 || AsksAboutBit(parseResult, args))
+        if (AsksAboutBit(parseResult, args))
             return null;
 
         var current = services.Environment.CurrentDirectory;
@@ -119,7 +177,8 @@ public static class CliApp
         }
     }
 
-    private static bool AsksAboutBit(ParseResult parseResult, string[] args) => args.Any(a => a is "--help" or "-h" or "-?" or "/?")
+    /// <summary>Whether a command line only asks for bit's help or version: no run to log or report, which a mistyped one is.</summary>
+    public static bool AsksAboutBit(ParseResult parseResult, string[] args) => args.Length is 0 || args.Any(a => a is "--help" or "-h" or "-?" or "/?")
         || (args.Contains("--version") && (parseResult.CommandResult.Command is RootCommand || parseResult.CommandResult.Command.Options.Any(o => o.Name is "--version") is false));
 
     public static async Task<int> RunAsync(string[] args)
@@ -132,25 +191,36 @@ public static class CliApp
         {
         }
 
-        var environment = CliEnvironment.FromProcess();
+        CliEnvironment environment;
+
+        try
+        {
+            environment = CliEnvironment.FromProcess();
+        }
+        catch (IOException)
+        {
+            Console.Error.WriteLine("The folder this terminal is in isn't there anymore. Go to another one, then run bit again.");
+            return ExitFailed;
+        }
+
         Environment.SetEnvironmentVariable(SelfUpdate.HandedOffVariable, null);
         var console = CliConsole.Create();
         CliServices? services = null;
 
         var root = BuildRootCommand(() => services!);
-        var parseResult = root.Parse(args);
-        var command = parseResult.CommandResult.Command;
+        var parseResult = Parse(root, args);
         var commandPath = CommandPath(parseResult.CommandResult, root);
         var commandName = commandPath.Count == 0 ? "bit" : string.Join('-', commandPath);
         var topCommandName = commandPath.Count == 0 ? "bit" : commandPath[0];
 
-        // A git hook runs on every commit and push, so it keeps no log, which would push the other commands' logs out
+        // A git hook runs on every commit and push, and an AI agent asks for the help often, so neither keeps a log, which would push the other commands' logs out
         var isHook = topCommandName is HookCommand.Name;
-        using var log = new CliLog(isHook ? null : environment.LogsDirectory, commandName);
+        var asksAboutBit = AsksAboutBit(parseResult, args);
+        using var log = new CliLog(isHook || asksAboutBit ? null : environment.LogsDirectory, commandName);
         services = new CliServices(environment, console, log: log);
         log.Write($"bit {BuildInfo.Version} ({BuildInfo.Commit ?? "local build"}) on {environment.Os} {environment.Architecture}: {string.Join(' ', args.Select(ProcessSpec.Quote))}");
 
-        var isMeta = parseResult.Errors.Count > 0 || command == root || commandName is Tools.AdministratorSession.CommandName || isHook || AsksAboutBit(parseResult, args);
+        var isMeta = commandName is Tools.AdministratorSession.CommandName || isHook || asksAboutBit;
         // A project's own setting applies to every command that works in it, or on it.
         var folder = isMeta && isHook is false ? null : ProjectFolder(root, parseResult, services, args) ?? environment.CurrentDirectory;
         var decision = TelemetryDecision.Resolve(environment, services.Settings, BuildInfo.CanSendTelemetry, folder);
@@ -184,11 +254,23 @@ public static class CliApp
         using var title = new ConsoleTitle(isMeta is false && console.IsInteractive && Console.IsOutputRedirected is false && environment.IsCI is false, console.Unicode, $"bit {string.Join(' ', commandPath)}");
         console.Title = title;
 
+        // The command has its own; this is for what comes before it: getting another bit, and the wait for a license
+        using var stopping = new CancellationTokenSource();
+        using var ctrlC = PosixSignalRegistration.Create(PosixSignal.SIGINT, signal =>
+        {
+            // Pressed again, it ends bit at once, unless the command sees to it itself
+            if (stopping.IsCancellationRequested is false)
+            {
+                signal.Cancel = true;
+                stopping.Cancel();
+            }
+        });
+
         var exitCode = ExitFailed;
 
         try
         {
-            exitCode = await InvokeAsync(root, parseResult, services, args, new InvocationConfiguration { EnableDefaultExceptionHandler = false, ProcessTerminationTimeout = TimeSpan.FromSeconds(10) });
+            exitCode = await InvokeAsync(root, parseResult, services, args, new InvocationConfiguration { EnableDefaultExceptionHandler = false, ProcessTerminationTimeout = TimeSpan.FromSeconds(10) }, stopping.Token);
             return exitCode;
         }
         catch (OperationCanceledException)

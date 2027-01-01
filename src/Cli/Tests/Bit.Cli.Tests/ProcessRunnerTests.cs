@@ -1,4 +1,6 @@
-﻿using Bit.Cli.Infrastructure;
+﻿using System.IO.Pipes;
+using System.Runtime.InteropServices;
+using Bit.Cli.Infrastructure;
 using Bit.Cli.Tests.Infrastructure;
 
 namespace Bit.Cli.Tests;
@@ -46,6 +48,19 @@ public class ProcessRunnerTests
         Assert.IsTrue(result.Succeeded, result.Output);
         Assert.IsNotNull(Bit.Cli.Tools.ToolCatalog.ParseVersion(result.Output));
         Assert.IsNotEmpty(lines);
+    }
+
+    [TestMethod]
+    [DataRow(0, "answer")]
+    [DataRow(3, "answer\nwarning: look")]
+    public async Task AWarningOfGit_Should_NotBeReadAsItsAnswer(int exitCode, string output)
+    {
+        var runner = new ProcessRunner(CliEnvironment.FromProcess(), CliLog.None);
+
+        var result = await runner.RunAsync(new ProcessSpec { FileName = "git", Arguments = ["-c", $"alias.say=!echo 'warning: look' >&2; echo answer; exit {exitCode}", "say"] });
+
+        Assert.AreEqual(exitCode, result.ExitCode, result.Output);
+        Assert.AreEqual(output, string.Join('\n', result.OutputLines));
     }
 
     [TestMethod]
@@ -111,6 +126,60 @@ public class ProcessRunnerTests
         CollectionAssert.AreEqual(arguments, result.OutputLines.ToArray(), result.Output);
         Directory.Delete(directory, recursive: true);
     }
+
+    [TestMethod]
+    public async Task AProgram_Should_BeLookedForOnThePath()
+    {
+        var folder = Directory.CreateTempSubdirectory("bit-cli-tests-").FullName;
+        var name = OperatingSystem.IsWindows() ? "bit-cli-stray.exe" : "bit-cli-stray";
+        File.Copy(OperatingSystem.IsWindows() ? Path.Combine(Environment.SystemDirectory, "whoami.exe") : "/bin/ls", Path.Combine(folder, name));
+        var current = Directory.GetCurrentDirectory();
+
+        try
+        {
+            Directory.SetCurrentDirectory(folder);
+            var runner = new ProcessRunner(CliEnvironment.FromProcess(), CliLog.None);
+
+            Assert.IsTrue((await runner.RunAsync(new ProcessSpec { FileName = "bit-cli-stray" })).NotFound);
+            Assert.IsFalse(runner.StartDetached(new ProcessSpec { FileName = "bit-cli-stray" }));
+            Assert.IsFalse((await runner.RunAsync(new ProcessSpec { FileName = "bit-cli-stray", Environment = new Dictionary<string, string?> { ["PATH"] = folder } })).NotFound, "It brings its own PATH.");
+        }
+        finally
+        {
+            Directory.SetCurrentDirectory(current);
+            Directory.Delete(folder, recursive: true);
+        }
+    }
+
+    /// <summary>A pipe or an AI agent reads bit's output until nobody holds it, so a program that goes on after bit can't.</summary>
+    [TestMethod]
+    [OSCondition(OperatingSystems.Windows)]
+    public async Task AProgramThatGoesOnAfterBit_Should_NotHoldItsOutput()
+    {
+        const int output = -11;
+        using var reader = new AnonymousPipeServerStream(PipeDirection.In, HandleInheritability.Inheritable);
+        var before = GetStdHandle(output);
+
+        SetStdHandle(output, reader.ClientSafePipeHandle.DangerousGetHandle());
+
+        try
+        {
+            Assert.IsTrue(new ProcessRunner(CliEnvironment.FromProcess(), CliLog.None).StartDetached(new ProcessSpec { FileName = "ping", Arguments = ["-n", "10", "127.0.0.1"] }));
+        }
+        finally
+        {
+            SetStdHandle(output, before);
+            reader.DisposeLocalCopyOfClientHandle();
+        }
+
+        Assert.AreEqual(-1, await Task.Run(reader.ReadByte).WaitAsync(TimeSpan.FromSeconds(5)));
+    }
+
+    [DllImport("kernel32.dll")]
+    private static extern nint GetStdHandle(int standard);
+
+    [DllImport("kernel32.dll")]
+    private static extern bool SetStdHandle(int standard, nint handle);
 
     [TestMethod]
     public void Executables_Should_BeFoundOnThePath()

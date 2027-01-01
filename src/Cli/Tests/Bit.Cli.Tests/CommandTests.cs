@@ -35,6 +35,89 @@ public class CommandTests
     }
 
     [TestMethod]
+    [DataRow("There's no bit nwe. Did you mean bit new? bit --help lists what there is.", "nwe", "Contoso")]
+    [DataRow("There's no bit version. Did you mean bit --version? bit --help lists what there is.", "version")]
+    [DataRow("There's no bit migration ad. Did you mean bit migration add? bit migration --help lists what there is.", "migration", "ad")]
+    [DataRow("There's no bit something. bit --help lists what there is.", "something")]
+    public async Task AMistypedCommand_Should_GetTheClosestOneWithoutTheWholeHelp(string answer, params string[] args)
+    {
+        using var host = new TestHost();
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync(args), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, answer);
+        Assert.IsFalse(host.Output.Contains("Usage:", StringComparison.Ordinal), host.Output);
+    }
+
+    [TestMethod]
+    public async Task ACommandWithoutItsOwn_Should_ListThem()
+    {
+        using var host = new TestHost();
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("migration"), host.Output);
+
+        StringAssert.Contains(host.Output, "Usage:");
+    }
+
+    [TestMethod]
+    public async Task BitAlone_Should_ShowItsHelp()
+    {
+        using var host = new TestHost();
+
+        Assert.AreEqual(0, await host.RunAsync(), host.Output);
+
+        StringAssert.Contains(host.Output, "Usage:");
+        Assert.IsFalse(host.Output.Contains("Required command", StringComparison.Ordinal), host.Output);
+    }
+
+    [TestMethod]
+    [DataRow(true)]
+    [DataRow(true, "--version")]
+    [DataRow(true, "new", "--help")]
+    [DataRow(false, "nwe")]
+    [DataRow(false, "new", "Contoso", "--rediss")]
+    [DataRow(false, "migration")]
+    public void AMistypedCommandLine_Should_CountAsARun(bool asks, params string[] args)
+    {
+        Assert.AreEqual(asks, CliApp.AsksAboutBit(CliApp.Parse(CliApp.BuildRootCommand(() => null!), args), args));
+    }
+
+    [TestMethod]
+    public async Task TheVersion_Should_BeThePackagesOwn()
+    {
+        using var host = new TestHost();
+
+        Assert.AreEqual(0, await host.RunAsync("--version"), host.Output);
+
+        Assert.AreEqual(BuildInfo.Version, host.Output.Trim());
+    }
+
+    [TestMethod]
+    public void AnArgumentThatStartsWithAnAt_Should_StayAsItIs()
+    {
+        var parsed = CliApp.Parse(CliApp.BuildRootCommand(() => null!), ["share", "5000", "--allowed-mail", "@contoso.com"]);
+
+        Assert.IsEmpty(parsed.Errors);
+        Assert.IsTrue(parsed.Tokens.Any(t => t.Value is "@contoso.com"));
+    }
+
+    [TestMethod]
+    public void WhatAnAgentOrAFileReads_Should_KeepEachLineWhole()
+    {
+        var writer = new StringWriter();
+        var console = CliConsole.Create(writer, redirected: true);
+        var path = $"/home/me/{string.Join('/', Enumerable.Repeat("a-long-folder", 20))}/Contoso.slnx";
+
+        new CliConsole(console, console).Warn($"Look at {path} first.");
+        new CliConsole(console, console).StepHint($"Look at {path} next.");
+        new CliConsole(console, console).Step(StepStatus.Succeeded, "Built it", "Contoso.slnx");
+
+        StringAssert.Contains(writer.ToString(), $"Look at {path} first.");
+        StringAssert.Contains(writer.ToString(), $"Look at {path} next.");
+        Assert.IsTrue(writer.ToString().Split('\n').All(line => line.Length < 400), "Nothing fills the width of a terminal that isn't there.");
+    }
+
+    [TestMethod]
     public async Task About_Should_SayWhereTheBuildComesFrom()
     {
         using var host = new TestHost();
@@ -42,6 +125,45 @@ public class CommandTests
         Assert.AreEqual(0, await host.RunAsync("about"));
 
         StringAssert.Contains(host.Output, BuildInfo.Version);
+    }
+
+    [TestMethod]
+    public async Task About_Should_WriteEachRowOnOneLine()
+    {
+        using var host = new TestHost();
+        host.Out.Profile.Width = 60;
+
+        Assert.AreEqual(0, await host.RunAsync("about"));
+
+        var logs = host.Out.Output.Split('\n').Single(line => line.StartsWith("Logs", StringComparison.Ordinal));
+        Assert.EndsWith(host.Environment.LogsDirectory, logs.TrimEnd());
+    }
+
+    [TestMethod]
+    [DataRow(StepStatus.Succeeded)]
+    [DataRow(StepStatus.Warning)]
+    public void AStepsDetail_Should_BeWholeInANarrowTerminal(StepStatus status)
+    {
+        using var host = new TestHost();
+        host.Out.Profile.Width = 80;
+        var password = $"password {new string('x', 31)}y";
+
+        host.Console.Step(status, "Created AppCertificate.pfx", password, TimeSpan.FromSeconds(1));
+        host.Console.Step(status, "Created AppCertificate.crt and .key", "CN=Contoso");
+
+        StringAssert.Contains(host.Out.Output, password);
+        StringAssert.Contains(host.Out.Output, "Created AppCertificate.crt and .key: CN=Contoso", "A long title is told from its detail without a color, too.");
+    }
+
+    [TestMethod]
+    public void ATerminalWithoutEscapeSequences_Should_BeWrittenToLineByLine()
+    {
+        using var host = new TestHost();
+        host.Out.Profile.Capabilities.Interactive = true;
+        Assert.IsTrue(host.Console.IsInteractive);
+
+        host.Out.Profile.Capabilities.Ansi = false;
+        Assert.IsFalse(host.Console.IsInteractive);
     }
 
     [TestMethod]

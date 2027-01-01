@@ -146,7 +146,7 @@ public class CopyTests
         Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("copy", "Contoso"), host.Output);
 
         StringAssert.Contains(host.FlatOutput, "the app id in src/Client/Contoso.Client.Maui/Contoso.Client.Maui.csproj");
-        StringAssert.Contains(host.FlatOutput, "run bit license to get it", "Without bit Fabric the copy is made, with no license yet.");
+        StringAssert.Contains(host.FlatOutput, "bit Fabric didn't give one", "Without bit Fabric the copy is made, with no license yet.");
         Assert.IsNull(JsonNode.Parse(File.ReadAllText(Path.Combine(host.Root, "Contoso", "bit.json")))!["license"]);
     }
 
