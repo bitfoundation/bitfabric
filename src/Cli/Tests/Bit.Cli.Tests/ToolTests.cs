@@ -189,15 +189,15 @@ public class ToolTests
         File.WriteAllText(desktop, "");
         var start = (await CheckAsync(host, new ToolNeeds { Aspire = true })).Single(c => c.Tool.Id == "docker").Action!;
         var app = Path.Combine(host.Root, "long-running-app.cmd");
-        File.WriteAllText(app, "@ping -n 6 127.0.0.1 >nul & exit\r\n");
+        var hasQuit = Path.Combine(host.Root, "has-quit.txt");
+        File.WriteAllText(app, $"@ping -n 11 127.0.0.1 >nul & echo. > \"{hasQuit}\" & exit\r\n");
         var command = start.Commands[0];
         using var guard = new CancellationTokenSource(TimeSpan.FromSeconds(30));
-        var stopwatch = System.Diagnostics.Stopwatch.StartNew();
 
         var result = await new ProcessRunner(host.Environment, CliLog.None).RunAsync(command with { Arguments = [.. command.Arguments.SkipLast(1), command.Arguments[^1].Replace(desktop, app, StringComparison.Ordinal)], Interactive = start.Interactive || command.Interactive }, guard.Token);
 
         Assert.IsTrue(result.Succeeded, result.Output);
-        Assert.IsLessThan(4.0, stopwatch.Elapsed.TotalSeconds, "Docker Desktop keeps what bit reads open until it quits.");
+        Assert.IsFalse(File.Exists(hasQuit), "Docker Desktop keeps what bit reads open until it quits.");
     }
 
     [TestMethod]
