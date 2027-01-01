@@ -49,6 +49,68 @@ public class HookTests
     }
 
     [TestMethod]
+    public async Task PreCommit_Should_ReadTheWholeOfAnAddedFileAndAKeyUnderAHeaderThatWasThere()
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var host = new TestHost(variables: GitIdentity.RealPath(), realProcesses: true);
+        using var identity = new GitIdentity(host.Root);
+        var repository = await CreateRepositoryAsync(host);
+
+        Write(repository, "deploy/signing.pem", $"-----BEGIN {"PRIVATE"} KEY-----\nplaceholder\n-----END {"PRIVATE"} KEY-----\n");
+        await GitAsync(repository, "add", "-A");
+        await GitAsync(repository, "commit", "-q", "-m", "Placeholder");
+
+        Write(repository, "deploy/signing.pem", privateKey);
+        Write(repository, "build.log", $"Restoring 50%\r100%\nusing {gitHubToken}\n");
+        Write(repository, "notes.txt", $"a line\r\r\nanother\r\r\n{gitHubToken}\r\r\n");
+        Write(repository, "progress.txt", $"50%\rusing {gitHubToken}\n");
+        await GitAsync(repository, "add", "-A");
+
+        Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("hook", "pre-commit"), host.Output);
+
+        foreach (var finding in new[] { "deploy/signing.pem:1", "build.log:2", "notes.txt:3", "progress.txt:1" })
+        {
+            StringAssert.Contains(host.FlatOutput, finding);
+        }
+    }
+
+    [TestMethod]
+    public async Task TheAdvice_Should_FitWhatStoppedTheCommitOrThePush()
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var host = new TestHost(variables: GitIdentity.RealPath(), realProcesses: true);
+        using var identity = new GitIdentity(host.Root);
+        var repository = await CreateRepositoryAsync(host);
+
+        Write(repository, "media/demo.mp4", new string('x', 11 * 1024 * 1024));
+        await GitAsync(repository, "add", "-A");
+        Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("hook", "pre-commit"), host.Output);
+        StringAssert.Contains(host.FlatOutput, "stays out of git");
+        Assert.IsFalse(host.FlatOutput.Contains(".gitleaks.toml", StringComparison.Ordinal), "The size has no allowlist.");
+
+        using var second = new TestHost(variables: GitIdentity.RealPath(), realProcesses: true);
+        repository = await CreateRepositoryAsync(second);
+        Write(repository, ".gitleaks.toml", "[allowlist]\npaths = [ \"a\" \"b\" ]\n");
+        Write(repository, "src/Settings.cs", $"var token = \"{gitHubToken}\";\n");
+        await GitAsync(repository, "add", "-A");
+        Assert.AreEqual(CliApp.ExitCheckFailed, await second.RunAsync("hook", "pre-commit"), second.Output);
+        StringAssert.Contains(second.FlatOutput, "git add it again");
+        StringAssert.Contains(second.FlatOutput, "gitleaks:allow");
+        StringAssert.Contains(second.FlatOutput, ".gitleaks.toml can't be read");
+        Assert.IsFalse(second.FlatOutput.Contains("stays out of git", StringComparison.Ordinal));
+
+        await GitAsync(repository, "commit", "-q", "--no-verify", "-m", "Token");
+        var before = second.FlatOutput.Length;
+        Assert.AreEqual(CliApp.ExitCheckFailed, await PrePushAsync(second, repository, "origin", "https://git.contoso.com/contoso/app.git"), second.Output);
+        StringAssert.Contains(second.FlatOutput[before..], ".gitleaks.toml");
+        Assert.IsFalse(second.FlatOutput[before..].Contains("with a gitleaks:allow comment", StringComparison.Ordinal), "A comment in a later commit doesn't change the one that is pushed.");
+    }
+
+    [TestMethod]
     public async Task PreCommit_Should_LetACommitThroughThatHasNothingToStop()
     {
         if (await GitIdentity.GitAvailableAsync() is false)
@@ -190,9 +252,62 @@ public class HookTests
         await GitAsync(repository, "remote", "set-url", "origin", publicRemote);
         await GitAsync(repository, "checkout", "-q", "main");
         var main = (await GitAsync(repository, "rev-parse", "HEAD")).Trim();
-        host.Services.ReadStandardInput = () => $"refs/heads/main {main} refs/heads/main {none}\n";
 
-        Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("hook", "pre-push", "origin", publicRemote), host.Output);
+        // Nothing here says what the public repository has: a branch of a name neither has, and a tag without a branch
+        foreach (var refs in new[] { $"refs/heads/main {main} refs/heads/main {none}\n", $"refs/heads/main {main} refs/heads/other {none}\n", $"refs/tags/v1 {main} refs/tags/v1 {none}\n" })
+        {
+            host.Services.ReadStandardInput = () => refs;
+
+            Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("hook", "pre-push", "origin", publicRemote), refs + host.Output);
+        }
+    }
+
+    [TestMethod]
+    public async Task PrePush_Should_AskARemoteItNeverFetchedWhatItHas()
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var host = new TestHost(variables: GitIdentity.RealPath(), realProcesses: true);
+        using var identity = new GitIdentity(host.Root);
+        var repository = await CreateRepositoryAsync(host);
+        var remote = await CreateRemoteAsync(host, repository);
+        Write(repository, "old.env", "DB_PASSWORD=local");
+        await GitAsync(repository, "add", "-A");
+        await GitAsync(repository, "commit", "-m", "Old");
+        await GitAsync(repository, "push", "-q", remote, "main");
+        await GitAsync(repository, "remote", "add", "other", remote);
+        await GitAsync(repository, "checkout", "-q", "-b", "cart");
+        Write(repository, "README.md", "# Contoso\n\nCart.\n");
+        await GitAsync(repository, "commit", "-qam", "Cart");
+        var cart = (await GitAsync(repository, "rev-parse", "HEAD")).Trim();
+        host.Services.ReadStandardInput = () => $"refs/heads/cart {cart} refs/heads/cart {new string('0', 40)}\n";
+
+        // By the name of a remote without tracking refs, and by its address alone
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("hook", "pre-push", "other", remote), host.Output);
+        await GitAsync(repository, "remote", "remove", "other");
+        await GitAsync(repository, "remote", "remove", "origin");
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("hook", "pre-push", remote, remote), host.Output);
+    }
+
+    [TestMethod]
+    public async Task PrePush_Should_ReadAPushOfManyBranches()
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var host = new TestHost(variables: GitIdentity.RealPath(), realProcesses: true);
+        using var identity = new GitIdentity(host.Root);
+        var repository = await CreateRepositoryAsync(host);
+        var head = (await GitAsync(repository, "rev-parse", "HEAD")).Trim();
+        var commits = string.Concat(Enumerable.Range(0, 1200).Select(i => $"commit refs/heads/b{i}\ncommitter A <a@example.com> {1_700_000_000 + i} +0000\ndata 1\nx\nfrom {head}\n\n"));
+        var import = await new ProcessRunner(host.Environment, CliLog.None).RunAsync(new ProcessSpec { FileName = "git", Arguments = ["fast-import", "--quiet"], WorkingDirectory = repository, StandardInput = commits });
+        Assert.IsTrue(import.Succeeded, import.Output);
+        var refs = await GitAsync(repository, "for-each-ref", $"--format=%(refname) %(objectname) %(refname) {new string('0', 40)}", "refs/heads/b*");
+        host.Services.ReadStandardInput = () => refs;
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("hook", "pre-push", "https://git.contoso.com/a/b.git", "https://git.contoso.com/a/b.git"), host.Output);
+        Assert.AreEqual("", host.Output);
     }
 
     [TestMethod]
@@ -206,7 +321,7 @@ public class HookTests
     }
 
     [TestMethod]
-    public async Task PrePush_Should_AskGitHubWhetherTheRemoteIsPublic_AndKeepItsAnswer()
+    public async Task PrePush_Should_AskGitHubWhetherTheRemoteIsPublic_OnlyForAMarkedLine()
     {
         if (await GitIdentity.GitAvailableAsync() is false)
             return;
@@ -214,23 +329,22 @@ public class HookTests
         using var host = new TestHost(variables: GitIdentity.RealPath(), realProcesses: true);
         using var identity = new GitIdentity(host.Root);
         var repository = await CreateRepositoryAsync(host);
+        var github = new GitHub(HttpStatusCode.NotFound, "{}");
+        host.Services.Http = github;
+
+        Assert.AreEqual(CliApp.ExitOk, await PrePushAsync(host, repository, "origin", "https://github.com/contoso/app.git"), host.Output);
+        Assert.IsEmpty(github.Asked, "Nothing in this push depends on it.");
+
         Write(repository, "Board.razor", $"@* {marker} *@\n");
         await GitAsync(repository, "add", "-A");
         await GitAsync(repository, "commit", "-m", "Board");
 
-        var github = new GitHub(HttpStatusCode.NotFound, "{}");
-        host.Services.Http = github;
-
         Assert.AreEqual(CliApp.ExitOk, await PrePushAsync(host, repository, "origin", "https://jane:secret@github.com/contoso/app.git"), host.Output);
-        Assert.AreEqual(CliApp.ExitOk, await PrePushAsync(host, repository, "origin", "git@github.com:Contoso/App.git"), host.Output);
-        CollectionAssert.AreEqual(new[] { "https://api.github.com/repos/contoso/app" }, github.Asked, "The answer is kept, for an address over SSH too.");
+        CollectionAssert.AreEqual(new[] { "https://api.github.com/repos/contoso/app" }, github.Asked);
 
-        var cache = File.ReadAllText(Path.Combine(host.Home, ".bitplatform", "git-remotes.json"));
-        StringAssert.Contains(cache, "github.com/contoso/app");
-        Assert.IsFalse(cache.Contains("secret", StringComparison.Ordinal), "The remote's token isn't kept.");
-
+        // Made public a moment later
         host.Services.Http = new GitHub(HttpStatusCode.OK, """{ "private": false }""");
-        Assert.AreEqual(CliApp.ExitCheckFailed, await PrePushAsync(host, repository, "origin", "https://github.com/contoso/public-app"), host.Output);
+        Assert.AreEqual(CliApp.ExitCheckFailed, await PrePushAsync(host, repository, "origin", "git@github.com:Contoso/App.git"), host.Output);
         Assert.IsFalse(host.FlatOutput.Contains("secret", StringComparison.Ordinal));
     }
 
@@ -250,7 +364,7 @@ public class HookTests
         // The tests' own handler answers nothing, as when github.com can't be reached
         Assert.AreEqual(CliApp.ExitCheckFailed, await PrePushAsync(host, repository, "origin", "https://github.com/contoso/app.git"), host.Output);
         Assert.AreEqual(CliApp.ExitCheckFailed, await PrePushAsync(host, repository, "origin", "https://git.contoso.com/contoso/app.git"), host.Output);
-        Assert.IsFalse(File.Exists(Path.Combine(host.Home, ".bitplatform", "git-remotes.json")), "No answer is kept.");
+        Assert.IsTrue(host.FlatOutput.IndexOf("git config remote.origin.public false", StringComparison.Ordinal) is var answer and > 0 && answer < host.FlatOutput.IndexOf("git reset --soft", StringComparison.Ordinal), $"The short way out comes first: {host.FlatOutput}");
     }
 
     [TestMethod]
@@ -316,7 +430,17 @@ public class HookTests
         var missing = await GitWithAsync(host, repository, withoutBit, "commit", "-m", "No bit");
 
         Assert.AreEqual(0, missing.ExitCode, missing.Output);
-        StringAssert.Contains(missing.Output, "bit isn't installed");
+        StringAssert.Contains(missing.Output, "bit isn't on the PATH");
+        StringAssert.Contains(missing.Output, "dotnet tool install --global Bit.Cli");
+
+        // A git program whose PATH lacks the folder of .NET's global tools
+        var tools = Path.Combine(host.Root, "user", ".dotnet", "tools");
+        Write(tools, "bit", "#!/bin/sh\necho \"stopped by $1 $2\"\nexit 3\n");
+        MakeExecutable(Path.Combine(tools, "bit"));
+        Write(repository, "README.md", "# Contoso\n\nFrom the Dock.\n");
+        var fromTheDock = await GitWithAsync(host, repository, withoutBit, Path.Combine(host.Root, "user"), ["commit", "-am", "From the Dock"]);
+        Assert.AreNotEqual(0, fromTheDock.ExitCode, fromTheDock.Output);
+        StringAssert.Contains(fromTheDock.Output, "stopped by hook pre-commit");
 
         // What bit 11.1.0-pre-02, which has no bit hook, answers
         var old = Directory.CreateDirectory(Path.Combine(host.Root, "old-bit")).FullName;
@@ -378,6 +502,7 @@ public class HookTests
         var lfs = await GitHooks.SetUpAsync(host.Services, repository, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Warning, lfs.Status);
+        StringAssert.Contains(lfs.Hint, "turns those off");
         StringAssert.Contains(lfs.Detail, "pre-push");
         StringAssert.Contains(lfs.FollowUp, "git config core.hooksPath .githooks");
         Assert.AreEqual("", (await GitWithAsync(host, repository, null, "config", "--local", "--get", "core.hooksPath")).Output.Trim());
@@ -387,6 +512,7 @@ public class HookTests
         var husky = await GitHooks.SetUpAsync(host.Services, repository, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Warning, husky.Status);
+        StringAssert.Contains(husky.Hint, "turns those off");
         Assert.AreEqual(".husky", (await GitAsync(repository, "config", "--get", "core.hooksPath")).Trim());
     }
 
@@ -407,6 +533,45 @@ public class HookTests
         Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail + result.FollowUp);
         var modes = (await GitAsync(project.Directory, "ls-files", "-s", "--", ".githooks")).Split('\n', StringSplitOptions.RemoveEmptyEntries).Select(line => line.Split(' ')[0]).ToArray();
         CollectionAssert.AreEqual(new[] { "100755", "100755" }, modes);
+    }
+
+    /// <summary>A made-up value of each kind, put together here so that this file holds none.</summary>
+    [TestMethod]
+    [DataRow("an AWS access key", "AKIA", 16)]
+    [DataRow("a GitHub token", "gho_", 36)]
+    [DataRow("a GitHub token", "github_pat_{22}_", 59)]
+    [DataRow("a GitLab token", "glpat-", 20)]
+    [DataRow("a GitLab token", "glpat-{44}.01.", 9)]
+    [DataRow("a Slack token", "xoxb-1234567890-", 24)]
+    [DataRow("a Slack token", "xapp-1-A0123456789-1234567890-", 64)]
+    [DataRow("an OpenAI API key", "sk-proj-{20}T3BlbkFJ", 20)]
+    [DataRow("an Anthropic API key", "sk-ant-api03-", 93)]
+    [DataRow("an Anthropic API key", "sk-ant-oat01-", 95)]
+    [DataRow("a Google API key", "AIza", 35)]
+    [DataRow("a Google OAuth client secret", "GOCSPX-", 28)]
+    [DataRow("a Stripe live key", "sk_live_", 24)]
+    [DataRow("an Azure Storage account key", "AccountKey=", 86, "==")]
+    [DataRow("an npm token", "npm_", 36)]
+    [DataRow("a NuGet API key", "oy2", 43)]
+    [DataRow("a SendGrid API key", "SG.{22}.", 43)]
+    [DataRow("a Hugging Face token", "hf_", 34)]
+    [DataRow("a Telegram bot token", "123456789:AA", 33)]
+    [DataRow("a private key", "-----BEGIN {KEY}-----\\n", 64)]
+    [DataRow("a private key", "-----BEGIN RSA {KEY}-----\\\\r\\\\n", 64)]
+    [DataRow("a private key", "-----BEGIN {KEY}----- ", 64)]
+    [DataRow("a private key", "-----BEGIN {KEY}-----", 64)]
+    public void Secret_Should_NameEachKind(string kind, string start, int length, string end = "")
+    {
+        Assert.AreEqual(kind, HookRules.Secret($"  \"Key\": \"{Value(int.MaxValue)}\","));
+        Assert.IsNull(HookRules.Secret($"  \"Key\": \"{Value(int.MaxValue)}\", // gitleaks:allow"));
+        Assert.IsNull(HookRules.Secret($"  \"Key\": \"{Value(5)}\","), "One that is too short is no token.");
+
+        string Value(int most)
+        {
+            string Fill(int count) => new(kind is "an AWS access key" ? 'A' : 'a', Math.Min(count, most));
+            var head = start.Replace("{KEY}", $"{"PRIVATE"} KEY", StringComparison.Ordinal);
+            return System.Text.RegularExpressions.Regex.Replace(head, @"\{(\d+)\}", m => Fill(int.Parse(m.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture))) + Fill(length) + end;
+        }
     }
 
     [TestMethod]
@@ -583,9 +748,12 @@ public class HookTests
     }
 
     /// <summary>git with the PATH its hooks see, and bit's home in the test's own folder.</summary>
-    private static Task<ProcessResult> GitWithAsync(TestHost host, string folder, string? path, params string[] arguments)
+    private static Task<ProcessResult> GitWithAsync(TestHost host, string folder, string? path, params string[] arguments) => GitWithAsync(host, folder, path, host.Home, arguments);
+
+    private static Task<ProcessResult> GitWithAsync(TestHost host, string folder, string? path, string home, string[] arguments)
     {
-        var environment = new Dictionary<string, string?> { ["BIT_CLI_HOME"] = host.Home };
+        // The user's own bit in ~/.dotnet/tools isn't one of the test's
+        var environment = new Dictionary<string, string?> { ["BIT_CLI_HOME"] = host.Home, ["HOME"] = home };
 
         if (path is not null)
         {

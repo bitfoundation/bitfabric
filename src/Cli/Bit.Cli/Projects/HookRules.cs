@@ -89,7 +89,7 @@ public static partial class HookRules
     /// The paths of the repository's .gitleaks.toml allowlist, which gitleaks reads too and .github/secret_scanning.yml
     /// repeats: the files the secrets checks leave alone, such as appsettings.Development.json. Empty without the file.
     /// </summary>
-    public static IReadOnlyList<Regex> Allowlist(string repositoryRoot)
+    public static IReadOnlyList<Regex> Allowlist(string repositoryRoot, Action<string>? onError = null)
     {
         var file = Path.Combine(repositoryRoot, ".gitleaks.toml");
 
@@ -104,6 +104,7 @@ public static partial class HookRules
         }
         catch (Exception exp) when (exp is IOException or UnauthorizedAccessException or TomlException)
         {
+            onError?.Invoke(exp.Message);
             return [];
         }
 
@@ -143,13 +144,13 @@ public static partial class HookRules
 
     // One pass for every kind, each a token with a prefix of its own that leaves little room for a false alarm
     [GeneratedRegex(
-        @"(?<pem>-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY(?: BLOCK)?-----(?:\\r)?\\n[A-Za-z0-9+/=]{64})" +
+        @"(?<pem>-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY(?: BLOCK)?-----(?:\\+[rn]|\s)*[A-Za-z0-9+/=]{64})" +
         @"|(?<aws>\b(?:AKIA|ASIA|ABIA|ACCA)[A-Z2-7]{16}\b)" +
         @"|(?<github>\b(?:gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9]{22}_[A-Za-z0-9]{59})\b)" +
-        @"|(?<gitlab>\bglpat-[A-Za-z0-9_-]{20}\b)" +
-        @"|(?<slack>\bxox[baprs]-[0-9]{9,13}-[0-9A-Za-z-]{10,})" +
+        @"|(?<gitlab>\bglpat-[A-Za-z0-9_-]{20,})" +
+        @"|(?<slack>\b(?:xox[baprs]-[0-9]{9,13}-[0-9A-Za-z-]{10,}|xapp-[0-9]-[A-Z0-9]+-[0-9]+-[A-Za-z0-9]{10,}))" +
         @"|(?<openai>\bsk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_-]{20,}T3BlbkFJ[A-Za-z0-9_-]{20,})" +
-        @"|(?<anthropic>\bsk-ant-(?:api03|admin01)-[A-Za-z0-9_-]{80,})" +
+        @"|(?<anthropic>\bsk-ant-[a-z]{3,8}[0-9]{2}-[A-Za-z0-9_-]{80,})" +
         @"|(?<google>\bAIza[0-9A-Za-z_-]{35}(?![0-9A-Za-z_-]))" +
         @"|(?<googleoauth>\bGOCSPX-[A-Za-z0-9_-]{28}(?![A-Za-z0-9_-]))" +
         @"|(?<stripe>\b[rs]k_live_[0-9A-Za-z]{24,}\b)" +
