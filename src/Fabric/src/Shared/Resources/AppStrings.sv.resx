@@ -464,6 +464,15 @@
   <data name="NoAppCanOpenLinksOfScheme" xml:space="preserve">
     <value>Ingen app på den här enheten kan öppna {0}-länkar.</value>
   </data>
+  <data name="AppUpdatesNotSetUp" xml:space="preserve">
+    <value>Uppdateringar är inte konfigurerade för den här appen än. Installera den nya versionen från samma ställe som du fick appen.</value>
+  </data>
+  <data name="NoNewerAppVersion" xml:space="preserve">
+    <value>Det finns ingen nyare version av appen än. Försök igen senare.</value>
+  </data>
+  <data name="AppStartFailed" xml:space="preserve">
+    <value>Appen kunde inte starta. Om det händer igen trycker du på Ctrl+C för att kopiera meddelandet och skickar det till supporten.</value>
+  </data>
   <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
     <value>Tillbaka till röstsamtalet</value>
   </data>

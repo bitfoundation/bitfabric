@@ -20,10 +20,23 @@ public partial class Program
     [DynamicDependency(DynamicallyAccessedMemberTypes.All, typeof(HeadOutlet))]
     public static void Main(string[] args)
     {
-        VelopackApp.Build().Run();
+        try
+        {
+            Start();
+        }
+        catch (Exception exp)
+        {
+            EndFailedStart(exp);
+        }
+    }
 
+    private static void Start()
+    {
         // Two copies would each renew the one saved sign-in, and the server ends a sign-in whose replaced token comes back.
         using var openedAgain = new EventWaitHandle(false, EventResetMode.AutoReset, $@"Local\{Application.ExecutablePath.Replace('\\', '/')}", out var isFirstCopy);
+        // Applying a downloaded update ends every copy that is open, and what is typed in it.
+        VelopackApp.Build().SetAutoApplyOnStartup(isFirstCopy).Run();
+
         if (isFirstCopy is false)
         {
             openedAgain.Set();
@@ -31,7 +44,7 @@ public partial class Program
         }
 
         Application.ThreadException += (_, e) => LogException(e.Exception, reportedBy: nameof(Application.ThreadException));
-        AppDomain.CurrentDomain.UnhandledException += (_, e) => LogException(e.ExceptionObject, reportedBy: nameof(AppDomain.UnhandledException));
+        AppDomain.CurrentDomain.UnhandledException += (_, e) => LogException((Exception)e.ExceptionObject, reportedBy: nameof(AppDomain.UnhandledException));
         TaskScheduler.UnobservedTaskException += (_, e) => { LogException(e.Exception, reportedBy: nameof(TaskScheduler.UnobservedTaskException)); e.SetObserved(); };
 
         ApplicationConfiguration.Initialize();
@@ -119,7 +132,7 @@ public partial class Program
             }
             catch (Exception exp)
             {
-                Services.GetRequiredService<ClientExceptionHandlerBase>().Handle(exp);
+                LogException(exp, reportedBy: nameof(WindowsAppUpdateService));
             }
         });
 
@@ -147,8 +160,6 @@ public partial class Program
             args.State = COREWEBVIEW2_PERMISSION_STATE.COREWEBVIEW2_PERMISSION_STATE_ALLOW;
         };
 
-        blazorWebView.WebViewInitialized += (_, _) => _ = StartBlazor(blazorWebView);
-
         form.Controls.Add(blazorWebView);
 
         form.Shown += (_, _) => ThreadPool.RegisterWaitForSingleObject(openedAgain, (_, _) => form.BeginInvoke(() => WindowsForeground.BringToFront(form.Handle)), null, Timeout.Infinite, executeOnlyOnce: false);
@@ -169,36 +180,20 @@ public partial class Program
             : Application.SystemColorMode is SystemColorMode.Dark; // 2- OS Settings
     }
 
-    static async Task StartBlazor(WindowsBlazorWebView blazorWebView)
+    /// <summary>No page is there yet to show the error on, and without a word the app would only seem not to open.</summary>
+    internal static void EndFailedStart(Exception exp)
     {
-        while (await blazorWebView.ExecuteScriptAsync("Blazor.start()") is "null")
-        {
-            await Task.Yield();
-        }
+        MessageBox.Show($"{AppStrings.AppStartFailed}{Environment.NewLine}{Environment.NewLine}{exp}", "Bit.Fabric", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        LogException(exp, reportedBy: nameof(EndFailedStart));
+        Environment.Exit(1);
     }
 
-    private static void LogException(object? error, string reportedBy)
+    private static void LogException(Exception exp, string reportedBy)
     {
-        if (Services is not null && error is Exception exp)
+        Services?.GetRequiredService<ClientExceptionHandlerBase>().Handle(exp, parameters: new()
         {
-            Services.GetRequiredService<ClientExceptionHandlerBase>().Handle(exp, parameters: new()
-            {
-                { nameof(reportedBy), reportedBy }
-            }, displayKind: AppEnvironment.IsDevelopment() ? ExceptionDisplayKind.NonInterrupting : ExceptionDisplayKind.None);
-        }
-        else
-        {
-            var errorMessage = error?.ToString() ?? "Unknown error";
-            // The dialog first: this branch runs before the DI container exists, so it is the only report a WinForms
-            // process launched from Explorer can make. Clipboard.SetText throws when another process is holding the
-            // clipboard (and off an STA thread), which would otherwise swallow the dialog with it.
-            System.Windows.Forms.MessageBox.Show(errorMessage, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            try
-            {
-                Clipboard.SetText(errorMessage); // so the user can paste it into a bug report
-            }
-            catch { }
-        }
+            { nameof(reportedBy), reportedBy }
+        }, displayKind: AppEnvironment.IsDevelopment() ? ExceptionDisplayKind.NonInterrupting : ExceptionDisplayKind.None);
     }
 
     public static IServiceProvider? Services { get; private set; }

@@ -60,8 +60,6 @@ public sealed class WindowsBlazorWebView : Control
 
     public void AddRootComponent(string selector, Type componentType) => rootComponents.Add((selector, componentType));
 
-    public async Task<string?> ExecuteScriptAsync(string script) => webView is null ? null : await webView.ExecuteScriptAsync(script);
-
     protected override void OnHandleCreated(EventArgs e)
     {
         base.OnHandleCreated(e);
@@ -149,6 +147,8 @@ public sealed class WindowsBlazorWebView : Control
             webViewEvents.WebResourceRequested += OnWebResourceRequested;
             webViewEvents.NavigationStarting += OnNavigationStarting;
             webViewEvents.NewWindowRequested += OnNewWindowRequested;
+            // On every load of the page, so the app is back after F5 too.
+            webViewEvents.DOMContentLoaded += (_, _) => _ = coreWebView.ExecuteScriptAsync("Blazor.start()");
             webViewEvents.PermissionRequested += (sender, args) => PermissionRequested?.Invoke(this, args);
             webViewEvents.WebMessageReceived += (_, args) => manager?.OnMessageReceived(args.Source!, args.TryGetWebMessageAsString()!);
 
@@ -173,6 +173,11 @@ public sealed class WindowsBlazorWebView : Control
         catch (Exception exp)
         {
             Services.GetRequiredService<ILogger<WindowsBlazorWebView>>().LogError(exp, "Failed to start WebView2.");
+            // Without a handle, the window was closed before the web view was ready.
+            if (IsHandleCreated)
+            {
+                Program.EndFailedStart(exp);
+            }
             throw;
         }
     }

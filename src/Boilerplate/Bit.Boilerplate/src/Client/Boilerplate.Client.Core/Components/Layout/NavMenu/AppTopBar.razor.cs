@@ -149,6 +149,7 @@ public partial class AppTopBar
 
     private async Task UpdateApp()
     {
+        isSheetOpen = false;
         await appUpdateService.ForceUpdate();
     }
 
