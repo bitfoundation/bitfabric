@@ -28,26 +28,6 @@ on:
         description: Boilerplate configurations
         type: boolean
         default: true
-  workflow_call:
-    inputs:
-      prerelease_packages:
-        type: boolean
-        default: false
-      boilerplate_postgres:
-        type: boolean
-        default: true
-      boilerplate_mysql:
-        type: boolean
-        default: true
-      boilerplate_mssql:
-        type: boolean
-        default: true
-      boilerplate_workbench:
-        type: boolean
-        default: true
-      boilerplate_configurations:
-        type: boolean
-        default: true
 
 env:
   DOTNET_SYSTEM_CONSOLE_ALLOW_ANSI_COLOR_REDIRECTION: true

@@ -1,0 +1,25 @@
+name: Install bit CLI
+description: Installs the version of bit CLI that bit Fabric's builds pin from nuget.org and puts it on the PATH. While nuget.org doesn't have that version, as from the pull request that raises it until its release, bit CLI is packed from this checkout. Use it after setup-dotnet.
+
+runs:
+  using: composite
+
+  steps:
+
+    - name: Install it from nuget.org
+      id: nuget
+      shell: pwsh
+      run: |
+        $PSNativeCommandUseErrorActionPreference = $false
+        $tools = Join-Path $env:RUNNER_TEMP 'bit-cli'
+        # Every version bump moves the version.
+        dotnet tool install Bit.Cli --version 12.0.0-pre-04 --tool-path $tools
+        $installed = $LASTEXITCODE -eq 0
+        if ($installed) { Add-Content $env:GITHUB_PATH $tools }
+        else { Write-Host "::notice title=bit CLI::nuget.org doesn't have this version, so it is packed from the checkout." }
+        Add-Content $env:GITHUB_OUTPUT "installed=$installed"
+        exit 0
+
+    - name: Pack it from the checkout
+      if: steps.nuget.outputs.installed != 'True'
+      uses: ./.github/actions/setup-bit-cli

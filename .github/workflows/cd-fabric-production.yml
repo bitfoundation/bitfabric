@@ -4,8 +4,10 @@ name: cd-fabric-production
 # src/Fabric/src/Directory.Build.props, on a commit of main: `git tag fabric-v0.0.25 && git push origin fabric-v0.0.25`.
 # A merge into main publishes nothing. When the build ends, cd-fabric-dispatch.yml starts its deployment in
 # bitfoundation/bitfabric-internal, which also rolls back to an earlier run of this without a build. By hand on an older
-# tag this builds that version again: `gh workflow run cd-fabric-production.yml --ref fabric-v0.0.24`. The Production
-# environment lets no branch but main, which only cd-fabric-dispatch.yml runs on, and no tag but fabric-v*, use it.
+# tag this builds that version again: `gh workflow run cd-fabric-production.yml --ref fabric-v0.0.24`. Either
+# takes back the server alone: an installed Windows app moves only to a higher version, so it goes back with a new
+# version of the older code. The Production environment lets no branch but main, which only cd-fabric-dispatch.yml runs
+# on, and no tag but fabric-v*, use it.
 
 on:
   push:

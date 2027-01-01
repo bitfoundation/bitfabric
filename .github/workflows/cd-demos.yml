@@ -38,29 +38,6 @@ on:
         description: Bit packages of bitfoundation/bitplatform's latest CD Prerelease nuget packages run instead of nuget.org (every demo)
         type: boolean
         default: false
-  workflow_call:
-    inputs:
-      server:
-        type: boolean
-        default: true
-      wasm:
-        type: boolean
-        default: true
-      windows:
-        type: boolean
-        default: true
-      linux:
-        type: boolean
-        default: true
-      android:
-        type: boolean
-        default: true
-      ios:
-        type: boolean
-        default: true
-      prerelease_packages:
-        type: boolean
-        default: false
 
 permissions:
   contents: read
