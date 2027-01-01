@@ -1,3 +1,5 @@
+using System.Reflection;
+
 namespace Bit.Fabric.Tests.Features.Culture;
 
 /// <summary>
@@ -80,6 +82,28 @@ public partial class SupportedCulturesInMainActivityTests
         Assert.IsEmpty(missingLanguages,
             $"Bit.ResxTranslator.json's SupportedLanguages is missing: {string.Join(", ", missingLanguages)}. " +
             "Without them, the CD pipelines deploy those cultures with untranslated resources.");
+    }
+
+    /// <summary>A page the same list doesn't cover opens in the phone's browser, unless its link names a culture. The website's pages and a project's public status page stay there.</summary>
+    [TestMethod, TestCategory("FastTest")]
+    public void EveryPageOfTheApp_Should_OpenInTheAndroidApp()
+    {
+        var mainActivity = File.ReadAllText(Directory
+            .EnumerateFiles(Path.Combine(FindRepositoryRoot(), "src", "Client"), "MainActivity.cs", SearchOption.AllDirectories)
+            .Single(file => file.Replace('\\', '/').Contains("/Platforms/Android/", StringComparison.Ordinal)));
+
+        var prefixes = Regex.Matches(mainActivity, @"PageUrls\.(\w+)")
+            .Select(match => (string)typeof(PageUrls).GetField(match.Groups[1].Value)!.GetRawConstantValue()!)
+            .Where(url => url is not PageUrls.Home)
+            .ToArray();
+
+        var missingPages = typeof(Client.Core.Components.Routes).Assembly.GetTypes()
+            .SelectMany(type => type.GetCustomAttributes<RouteAttribute>())
+            .Select(route => route.Template)
+            .Where(url => url.StartsWith('/') && url is not PageUrls.Home && url.StartsWith("/status/") is false && prefixes.Any(url.StartsWith) is false)
+            .ToArray();
+
+        Assert.IsEmpty(missingPages, $"MainActivity.cs's DataPathPrefixes is missing: {string.Join(", ", missingPages)}.");
     }
 
     [TestMethod, TestCategory("FastTest"), TestCategory("Localization")]

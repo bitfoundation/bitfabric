@@ -23,6 +23,7 @@ namespace Boilerplate.Client.Maui.Platforms.Android;
                             PageUrls.Confirm, PageUrls.ForgotPassword, PageUrls.Settings, PageUrls.ResetPassword, PageUrls.SignIn,
                             PageUrls.SignUp, PageUrls.NotAuthorized, PageUrls.NotFound, PageUrls.Terms, PageUrls.PrivacyPolicy, PageUrls.About,
                             PageUrls.Roles, PageUrls.Users, PageUrls.OAuthClients, PageUrls.OAuthConsent, PageUrls.BackgroundJobs,
+                            PageUrls.AppSettings, PageUrls.ActivityLog, PageUrls.Diagnostic,
                             //#if (multitenant == true)
                             PageUrls.ManageMyTenants, PageUrls.ManageAllTenants,
                             //#endif
@@ -30,7 +31,7 @@ namespace Boilerplate.Client.Maui.Platforms.Android;
                             PageUrls.AddOrEditProduct, PageUrls.Categories, PageUrls.Dashboard, PageUrls.Products,
                             //#endif
                             //#if (module == "Sales")
-                            PageUrls.Product,
+                            PageUrls.Product, PageUrls.Orders, PageUrls.Customers, PageUrls.Payments, PageUrls.Discounts, PageUrls.Reports,
                             //#endif
                             //#if (offlineDb == true)
                             PageUrls.OfflineTodo,
@@ -46,7 +47,7 @@ namespace Boilerplate.Client.Maui.Platforms.Android;
                         Categories = [Intent.CategoryDefault, Intent.CategoryBrowsable])]
 
 [Activity(Theme = "@style/Maui.SplashTheme", MainLauncher = true, LaunchMode = LaunchMode.SingleTask,
-    ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation | ConfigChanges.UiMode | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.Density)]
+    ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation | ConfigChanges.UiMode | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.Density | ConfigChanges.Keyboard | ConfigChanges.KeyboardHidden | ConfigChanges.Navigation)]
 public partial class MainActivity : MauiAppCompatActivity
     //#if (notification == true)
     , IOnSuccessListener
@@ -58,15 +59,24 @@ public partial class MainActivity : MauiAppCompatActivity
 
     protected override void OnCreate(Bundle? savedInstanceState)
     {
+        Routes.WaitForNewWindow();
+
         // https://github.com/dotnet/maui/issues/24742
         Theme?.ApplyStyle(Resource.Style.OptOutEdgeToEdgeEnforcement, force: false);
 
         base.OnCreate(savedInstanceState);
 
-        OpenDeepLink(Intent); // Handling universal deep links handling when the app was closed.
+        // What started the closed app. Android hands over the same intent again when it recreates the activity and when
+        // the app is reopened from Recents, where following it once more would leave the page the user was on.
+        if (savedInstanceState is null && Intent?.Flags.HasFlag(ActivityFlags.LaunchedFromHistory) is false)
+        {
+            OpenDeepLink(Intent);
+            //#if (notification == true)
+            HandlePushNotificationTap(Intent);
+            //#endif
+        }
 
         //#if (notification == true)
-        HandlePushNotificationTap(Intent); // Handling push notification taps when the app was closed.
         PushNotificationService.IsAvailable(default).ContinueWith(task =>
         {
             if (task.IsFaulted)
@@ -98,7 +108,8 @@ public partial class MainActivity : MauiAppCompatActivity
         string? path;
         try
         {
-            path = new URL(url).File;
+            var parsedUrl = new URL(url);
+            path = parsedUrl.Ref is { } fragment ? $"{parsedUrl.File}#{fragment}" : parsedUrl.File;
         }
         catch (Exception exp)
         {
@@ -115,6 +126,7 @@ public partial class MainActivity : MauiAppCompatActivity
         if (intent is null)
             return;
 
+        // The app was open as the notification arrived (See PushNotificationFirebaseMessagingService's OnMessageReceived).
         var dataString = intent.GetStringExtra(RequestConstants.ReturnRequest);
         string? pageUrl = null;
         if (string.IsNullOrWhiteSpace(dataString) is false)
@@ -130,7 +142,7 @@ public partial class MainActivity : MauiAppCompatActivity
                     var returningData = JsonSerializer.Deserialize<Dictionary<string, object>>(request.ReturningData);
                     if (returningData?.ContainsKey("pageUrl") is true)
                     {
-                        pageUrl = returningData["pageUrl"]?.ToString(); // The time that the notification received, the app was open. (See PushNotificationFirebaseMessagingService's OnMessageReceived)
+                        pageUrl = returningData["pageUrl"]?.ToString();
                     }
                 }
             }
@@ -140,10 +152,11 @@ public partial class MainActivity : MauiAppCompatActivity
             }
         }
 
-        pageUrl ??= intent?.Extras?.Get("pageUrl")?.ToString();
+        // The app was closed as the notification arrived, so Android itself showed it.
+        pageUrl ??= intent.Extras?.Get("pageUrl")?.ToString();
         if (string.IsNullOrWhiteSpace(pageUrl) is false)
         {
-            _ = Routes.OpenUniversalLink(pageUrl ?? PageUrls.Home); // The time that the notification received, the app was closed.
+            _ = Routes.OpenUniversalLink(pageUrl);
         }
     }
     //#endif

@@ -16,7 +16,7 @@ public class RedirectsStayOnTheAppsOriginsTests
     {
         // Every return-url goes through IsAppRelativeUrl before the app navigates to it. The ones the app builds itself,
         // the rootless ones included, must pass, or every sign-in started from a page lands on the home page...
-        string[] returnUrlsTheAppBuilds = ["/", "/products/1", "/confirm?email=a%40b.c&emailToken=123456", "products/1", "sign-in"];
+        string[] returnUrlsTheAppBuilds = ["/", "/products/1", "/confirm?email=a%40b.c&emailToken=123456", "products/1", "sign-in", "/terms#privacy"];
 
         foreach (var url in returnUrlsTheAppBuilds)
         {
@@ -25,7 +25,7 @@ public class RedirectsStayOnTheAppsOriginsTests
 
         // ...while anything a browser resolves to another site is refused, or the sign-in page becomes an open redirect.
         // "//" and "/\" are well-formed relative urls, so a plain relative-url check lets them through.
-        string[] returnUrlsThatLeaveTheApp = ["//evil.example", "///evil.example", "/\\evil.example", "\\\\evil.example", "https://evil.example", "javascript:alert(1)", ""];
+        string[] returnUrlsThatLeaveTheApp = ["//evil.example", "//evil.example#privacy", "///evil.example", "/\\evil.example", "\\\\evil.example", "https://evil.example", "javascript:alert(1)", ""];
 
         foreach (var url in returnUrlsThatLeaveTheApp)
         {

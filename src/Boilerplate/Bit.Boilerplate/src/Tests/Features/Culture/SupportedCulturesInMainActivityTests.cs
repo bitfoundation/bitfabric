@@ -82,6 +82,22 @@ public partial class SupportedCulturesInMainActivityTests
             "Without them, the CD pipelines deploy those cultures with untranslated resources.");
     }
 
+    /// <summary>A page left out of the same list opens in the phone's browser, unless its link names a culture.</summary>
+    [TestMethod, TestCategory("FastTest")]
+    public void EveryPage_Should_OpenInTheAndroidApp()
+    {
+        var mainActivity = File.ReadAllText(Directory
+            .EnumerateFiles(Path.Combine(FindRepositoryRoot(), "src", "Client"), "MainActivity.cs", SearchOption.AllDirectories)
+            .Single(file => file.Replace('\\', '/').Contains("/Platforms/Android/", StringComparison.Ordinal)));
+
+        var missingPages = typeof(PageUrls).GetFields()
+            .Select(field => $"{nameof(PageUrls)}.{field.Name}")
+            .Where(page => page is not $"{nameof(PageUrls)}.{nameof(PageUrls.WebInteropApp)}" && Regex.IsMatch(mainActivity, $@"{Regex.Escape(page)}\b") is false)
+            .ToArray();
+
+        Assert.IsEmpty(missingPages, $"MainActivity.cs's DataPathPrefixes is missing: {string.Join(", ", missingPages)}.");
+    }
+
     [TestMethod, TestCategory("FastTest"), TestCategory("Localization")]
     public void EverySupportedCulture_Should_AppearInClientWebIndexHtml()
     {

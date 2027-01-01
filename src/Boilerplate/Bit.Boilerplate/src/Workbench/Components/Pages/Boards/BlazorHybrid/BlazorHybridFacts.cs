@@ -196,7 +196,7 @@ public static class BlazorHybridFacts
     public static readonly string[][] WebViewSettings =
     [
         ["Windows", "WebView2", "Paints the theme's background before the page does (`DefaultBackgroundColor`), and once `CoreWebView2` is ready, answers its `PermissionRequested`: the microphone, reading the clipboard and notifications are allowed, every other kind is left to WebView2's own prompt"],
-        ["iOS, macOS", "WKWebView", "Opens a tapped link in the browser (`CustomWKNavigationDelegate`) and keeps reCAPTCHA and the like inside and makes it transparent"],
+        ["iOS, macOS", "WKWebView", "Goes back and forward with a swipe from the edge, opens links and other sites outside the app (`CustomWKNavigationDelegate`) and keeps what a frame loads, such as reCAPTCHA, inside, and makes it transparent"],
         ["Android", "Android.Webkit.WebView", "No overscroll or haptic feedback; DOM storage and databases on; mixed content allowed only in Development; and `AppWebChromeClient`, which grants the page the microphone and nothing else"],
         ["Linux", "WebKitGTK's `WebKit.WebView`", "Its developer tools on, the page's console written to the terminal in Development, new windows from JavaScript and media without a tap allowed, the theme's background painted before the page is; and its `OnPermissionRequest`: the microphone (sound only), the clipboard and notifications are allowed, every other kind is refused"]
     ];
@@ -300,11 +300,12 @@ public static class BlazorHybridFacts
         {
             var url = intent?.DataString;
             // ...
-            path = new URL(url).File;
+            var parsedUrl = new URL(url);
+            path = parsedUrl.Ref is { } fragment ? $"{parsedUrl.File}#{fragment}" : parsedUrl.File;
             // ...
             _ = Routes.OpenUniversalLink(string.IsNullOrWhiteSpace(path) ? PageUrls.Home : path);
         }
-        """, [7]);
+        """, [8]);
 
     public static readonly GuideExcerpt AppleAssociation = new(AppleAssociationFile, """
         "applinks": {
