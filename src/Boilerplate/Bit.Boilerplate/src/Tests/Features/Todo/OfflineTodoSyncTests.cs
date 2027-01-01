@@ -104,6 +104,7 @@ public partial class OfflineTodoSyncTests : AppPageTest
         await globalAdmin.SignIn(Page, server);
         await KeepOnTheDevice(server, title);
 
+        Page.Dialog += (_, dialog) => _ = dialog.AcceptAsync();
         await Page.EvaluateAsync("App.showDevTools()");
         await Page.GetByRole(AriaRole.Button, new() { Name = "Clear app files" }).ClickAsync();
 

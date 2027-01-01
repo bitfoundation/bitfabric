@@ -45,10 +45,8 @@ public partial class ClearAppFilesService(Cookie cookie,
         {
             await jsRuntime.InvokeVoidAsync("BitBswup.forceRefresh", cancellationToken); // Clears cache storages and uninstalls service-worker.
         }
-        else
-        {
-            navigationManager.Refresh(forceReload: true);
-        }
+
+        navigationManager.Refresh(forceReload: true); // forceRefresh reloads only where the browser has service workers.
     }
 
     /// <summary>

@@ -438,7 +438,7 @@
     <value>Il est temps de mettre à jour</value>
   </data>
   <data name="ForceUpdateBody" xml:space="preserve">
-    <value>Cette mise à jour est nécessaire pour que votre application fonctionne correctement</value>
+    <value>Cette version ne fonctionne plus avec le serveur. Rien n'est chargé ni enregistré tant que vous n'avez pas mis à jour.</value>
   </data>
   <data name="About" xml:space="preserve">
     <value>À propos</value>

@@ -96,6 +96,10 @@ export class App {
         const bswup = window.BitBswup; // https://bitplatform.dev/bswup
         if (!bswup) return;
 
+        // Without a service worker, as in a private window, a reload brings the newest version.
+        const registration = await navigator.serviceWorker?.getRegistration();
+        if (autoReload && registration === undefined) return location.reload();
+
         if (autoReload) {
             if (await bswup.skipWaiting()) return; // Use new service worker if available and reload the page.
         }
@@ -105,7 +109,10 @@ export class App {
 
         bswupProgress.config({ autoReload });
 
-        bswup.checkForUpdate();
+        await bswup.checkForUpdate();
+
+        // With nothing newer there, a version that comes later doesn't reload the page by itself.
+        if (!registration?.installing && !registration?.waiting) bswupProgress.config({ autoReload: false });
     }
 }
 

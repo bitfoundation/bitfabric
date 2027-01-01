@@ -1,6 +1,6 @@
 @inherits AppComponentBase
 
-<BitSnackBar @ref="bitSnackBar" Persistent Class="force-update-snack-bar">
+<BitSnackBar @ref="bitSnackBar" Persistent Class="force-update-snack-bar" Style="margin-block-end:var(--app-bottom-bar-lift,0rem)">
     <TitleTemplate>
         <BitStack FitHeight>
             <BitText Typography="BitTypography.H5">
@@ -13,8 +13,7 @@
             <BitText Typography="BitTypography.Body1">
                 @Localizer[nameof(AppStrings.ForceUpdateBody)]
             </BitText>
-            <BitButton Color="BitColor.PrimaryBackground"
-                       OnClick="WrapHandled(Update)"
+            <BitButton OnClick="WrapHandled(Update)"
                        IconName="@BitIconName.Download">
                 @Localizer[nameof(AppStrings.Update)]
             </BitButton>

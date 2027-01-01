@@ -11,13 +11,16 @@
 
 <style>
     #bit-bswup {
-        top: 2px;
         left: 50%;
         display: none;
         position: fixed;
         z-index: 999999999;
         text-align: center;
+        border-radius: 50%;
+        pointer-events: none;
+        background: var(--bit-clr-bg-pri, Canvas);
         transform: translateX(-50%);
+        bottom: calc(1rem + env(safe-area-inset-bottom, 0px) + var(--app-bottom-bar-lift, 0rem) + var(--app-bottom-dock, 0rem));
         font-family: var(--bit-tpg-font-family, "Segoe UI", "Segoe UI Web (West European)", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif);
     }
 
@@ -45,7 +48,8 @@
         #bit-bswup .bswup-progress-text {
             top: 50%;
             left: 50%;
-            font-size: 12px;
+            font-size: 0.75rem;
+            color: var(--bit-clr-fg-pri, CanvasText);
             position: absolute;
             text-align: center;
             font-weight: normal;
@@ -66,7 +70,7 @@
     @* Boilerplate.Client.Core/Scripts/bswup.ts would apply latest version when user is not activly using the app,
     so the `AutoReload` can be set to false to avoid reload during active use. *@
     <BswupProgress AppContainer="#app-container" HideApp="false" AutoReload="false" ShowLogs="false" ShowAssets="false" AutoHide="true">
-        <div class="bswup-progress-text" />
+        <div class="bswup-progress-text" role="progressbar" aria-label="@Localizer[nameof(AppStrings.Update)]" />
         <svg class="bswup-container">
             <circle r="40%" cx="50%" cy="50%" />
             <circle r="40%" cx="50%" cy="50%" />

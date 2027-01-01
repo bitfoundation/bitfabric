@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 namespace Boilerplate.Client.Core.Components.Layout.Diagnostic;
 
 /// <summary>
@@ -26,6 +27,10 @@ public partial class AppDevToolsPanel
 
     private async Task ClearAppFiles()
     {
+        //#if (offlineDb == true)
+        if (await JSRuntime.InvokeAsync<bool>("confirm", "Changes made offline that the server doesn't have yet will be lost. Clear the app's files?") is false) return;
+
+        //#endif
         await clearAppFilesService.ClearAppFiles(CurrentCancellationToken);
     }
 

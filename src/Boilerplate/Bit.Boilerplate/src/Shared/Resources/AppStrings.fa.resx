@@ -448,13 +448,13 @@
     <value>اخیراً</value>
   </data>
     <data name="Update" xml:space="preserve">
-    <value>بروز رسانی</value>
+    <value>به‌روزرسانی</value>
   </data>
     <data name="ForceUpdateTitle" xml:space="preserve">
-    <value>زمان بروز‌رسانی</value>
+    <value>زمان به‌روزرسانی</value>
   </data>
     <data name="ForceUpdateBody" xml:space="preserve">
-    <value>دریافت این بروز‌رسانی برای عملکرد صحیح برنامه الزامی است</value>
+    <value>این نسخه دیگر با سرور کار نمی‌کند. تا به‌روزرسانی نکنید، چیزی بارگیری یا ذخیره نمی‌شود.</value>
   </data>
     <data name="About" xml:space="preserve">
     <value>درباره</value>

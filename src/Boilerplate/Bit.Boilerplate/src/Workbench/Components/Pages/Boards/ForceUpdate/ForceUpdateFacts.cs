@@ -255,13 +255,13 @@ public static class ForceUpdateFacts
         """, [1]);
 
     public static readonly GuideExcerpt SnackBar = new(SnackBarFile, """
-        <BitSnackBar @ref="bitSnackBar" Persistent Class="force-update-snack-bar">
+        <BitSnackBar @ref="bitSnackBar" Persistent Class="force-update-snack-bar" Style="margin-block-end:var(--app-bottom-bar-lift,0rem)">
             <TitleTemplate>
                 <BitText Typography="BitTypography.H5">@Localizer[nameof(AppStrings.ForceUpdateTitle)]</BitText>
             </TitleTemplate>
             <BodyTemplate>
                 <BitText Typography="BitTypography.Body1">@Localizer[nameof(AppStrings.ForceUpdateBody)]</BitText>
-                <BitButton Color="BitColor.PrimaryBackground" OnClick="WrapHandled(Update)" IconName="@BitIconName.Download">
+                <BitButton OnClick="WrapHandled(Update)" IconName="@BitIconName.Download">
                     @Localizer[nameof(AppStrings.Update)]
                 </BitButton>
             </BodyTemplate>
@@ -278,7 +278,7 @@ public static class ForceUpdateFacts
                 if (isShown) return;
 
                 isShown = true;
-                await bitSnackBar.Error(Localizer[nameof(AppStrings.ForceUpdateTitle)], Localizer[nameof(AppStrings.ForceUpdateBody)]);
+                await bitSnackBar.Info(Localizer[nameof(AppStrings.ForceUpdateTitle)], Localizer[nameof(AppStrings.ForceUpdateBody)]);
             });
         }
 
@@ -308,6 +308,10 @@ public static class ForceUpdateFacts
             const bswup = window.BitBswup; // https://bitplatform.dev/bswup
             if (!bswup) return;
 
+            // Without a service worker, as in a private window, a reload brings the newest version.
+            const registration = await navigator.serviceWorker?.getRegistration();
+            if (autoReload && registration === undefined) return location.reload();
+
             if (autoReload) {
                 if (await bswup.skipWaiting()) return; // Use new service worker if available and reload the page.
             }
@@ -317,9 +321,12 @@ public static class ForceUpdateFacts
 
             bswupProgress.config({ autoReload });
 
-            bswup.checkForUpdate();
+            await bswup.checkForUpdate();
+
+            // With nothing newer there, a version that comes later doesn't reload the page by itself.
+            if (!registration?.installing && !registration?.waiting) bswupProgress.config({ autoReload: false });
         }
-        """, [6, 14]);
+        """, [7, 10, 18]);
 
     public static readonly GuideExcerpt WindowsUpdate = new(WindowsUpdateServiceFile, """
         public async Task ForceUpdate()

@@ -438,7 +438,7 @@
     <value>अपडेट का समय</value>
   </data>
   <data name="ForceUpdateBody" xml:space="preserve">
-    <value>आपके ऐप को सुचारू रूप से चलाने के लिए यह अपडेट आवश्यक है</value>
+    <value>यह संस्करण अब सर्वर के साथ काम नहीं करता। अपडेट करने तक न कुछ लोड होगा और न ही सहेजा जाएगा।</value>
   </data>
   <data name="About" xml:space="preserve">
     <value>के बारे में</value>

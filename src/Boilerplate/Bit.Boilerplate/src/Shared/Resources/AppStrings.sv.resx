@@ -454,7 +454,7 @@
     <value>Tid för en uppdatering</value>
   </data>
   <data name="ForceUpdateBody" xml:space="preserve">
-    <value>Denna uppdatering krävs för att hålla din app igång smidigt</value>
+    <value>Den här versionen fungerar inte längre med servern. Inget laddas eller sparas förrän du uppdaterar.</value>
   </data>
   <data name="About" xml:space="preserve">
     <value>Om</value>

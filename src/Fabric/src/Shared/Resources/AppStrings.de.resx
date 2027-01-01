@@ -438,7 +438,7 @@
     <value>Zeit für ein Update</value>
   </data>
   <data name="ForceUpdateBody" xml:space="preserve">
-    <value>Dieses Update ist erforderlich, um Ihre App reibungslos laufen zu lassen</value>
+    <value>Diese Version funktioniert nicht mehr mit dem Server. Bis zur Aktualisierung wird nichts geladen oder gespeichert.</value>
   </data>
   <data name="About" xml:space="preserve">
     <value>Über</value>

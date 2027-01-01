@@ -18,7 +18,7 @@ public partial class ForceUpdateSnackBar
             if (isShown) return;
 
             isShown = true;
-            await bitSnackBar.Error(Localizer[nameof(AppStrings.ForceUpdateTitle)], Localizer[nameof(AppStrings.ForceUpdateBody)]);
+            await bitSnackBar.Info(Localizer[nameof(AppStrings.ForceUpdateTitle)], Localizer[nameof(AppStrings.ForceUpdateBody)]);
         });
     }
 
