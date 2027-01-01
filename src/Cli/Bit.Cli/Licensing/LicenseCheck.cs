@@ -77,7 +77,7 @@ public sealed class LicenseCheck(CliServices cli)
         {
             if (ProjectBit.FindFile(folder) is { } file)
             {
-                cli.Console.Warn($"bit can't read {file}, so it doesn't know this project's version or license. If it has merge conflict marks or a name twice, solve them first.");
+                cli.Console.Warn($"bit can't read {file}, so it didn't check this project's license. If it has merge conflict marks or a name twice, solve them first.");
             }
 
             return true;

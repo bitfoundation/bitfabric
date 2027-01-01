@@ -576,7 +576,7 @@ public class LicenseTests
         File.WriteAllText(Path.Combine(host.WorkingDirectory, "bit.json"), bitJson);
 
         Assert.AreEqual(CommandRan, await host.RunAsync(aCommand), host.Output);
-        StringAssert.Contains(host.FlatOutput, "so it doesn't know this project's version or license.");
+        StringAssert.Contains(host.FlatOutput, "so it didn't check this project's license.");
     }
 
     /// <summary>At a terminal, bit waits for the license the link's page issues, saves it, and the command goes on.</summary>
