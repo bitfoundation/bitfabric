@@ -95,6 +95,12 @@ public class ALanguagePickedWhileSigningInTests
         await cut.InvokeAsync(() => navigationManager.NavigateTo($"/{picked.Name}{PageUrls.SignIn}"));
 
         await cut.WaitForAssertionAsync(() => Assert.AreEqual(navigationManager.ToAbsoluteUri($"/{picked.Name}{PageUrls.SignIn}").ToString(), navigationManager.Uri), timeout: TimeSpan.FromSeconds(30));
+
+        // Another page, whatever language its address names, only closes the step.
+        await cut.InvokeAsync(() => navigationManager.NavigateTo($"/{CultureInfoManager.DefaultCulture.Name}{PageUrls.Home}"));
+
+        await cut.WaitForAssertionAsync(() => Assert.IsEmpty(cut.FindComponents<BitOtpInput>()), timeout: TimeSpan.FromSeconds(30));
+        Assert.AreEqual(navigationManager.ToAbsoluteUri($"/{picked.Name}{PageUrls.SignIn}").ToString(), navigationManager.Uri);
     }
 
     private static IRenderedComponent<CascadingAuthenticationState> RenderSignInPanel(BunitContext ctx)

@@ -126,8 +126,7 @@ public partial class SignInPanel
         // We're treating OtpPanel and TfaPanel as modal dialogs. This means that no matter where the user tries to navigate,
         // we will block the navigation and close either the TfaPanel or OtpPanel if it's visible.
         // The exceptions are a successful sign-in and a change of language.
-        if (successfulSignIn
-            || NavigationManager.ToAbsoluteUri(args.TargetLocation).GetCulture() != new Uri(NavigationManager.Uri).GetCulture())
+        if (successfulSignIn || IsThisPageInAnotherLanguage(NavigationManager.ToAbsoluteUri(args.TargetLocation)))
             return;
 
         args.PreventNavigation();
@@ -135,6 +134,15 @@ public partial class SignInPanel
         CloseTfaAndOtpPanels();
 
         await InvokeAsync(StateHasChanged);
+    }
+
+    private bool IsThisPageInAnotherLanguage(Uri target)
+    {
+        var current = new Uri(NavigationManager.Uri);
+
+        return target.GetCulture() is string culture
+            && culture != current.GetCulture()
+            && target.ToString() == current.GetUrlWithCulture(culture);
     }
 
     /// <summary>What SignInModal does as the user goes back: its dialog, not the router, hears of it (See HideTfaAndOtpPanels).</summary>
