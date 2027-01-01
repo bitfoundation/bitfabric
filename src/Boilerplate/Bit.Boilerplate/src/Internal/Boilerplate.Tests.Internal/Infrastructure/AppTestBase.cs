@@ -117,11 +117,11 @@ public abstract class AppTestBase : AppPageTest
     }
 
     /// <summary>Opens the header's app menu and clicks the entry named <paramref name="itemName"/>.</summary>
-    protected async Task ClickAppMenuItem(IPage page, string itemName)
+    protected async Task ClickAppMenuItem(IPage page, string itemName, AriaRole role = AriaRole.Button)
     {
         await OpenAppMenu(page);
 
-        await page.Locator(".app-menu-callout").GetByRole(AriaRole.Button, new() { Name = itemName }).ClickAsync();
+        await page.Locator(".app-menu-callout").GetByRole(role, new() { Name = itemName }).ClickAsync();
     }
 
     /// <summary>

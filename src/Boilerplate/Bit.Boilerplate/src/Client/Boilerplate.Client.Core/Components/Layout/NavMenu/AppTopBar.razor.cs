@@ -23,7 +23,7 @@ public partial class AppTopBar
     [Parameter, EditorRequired] public AppNavMenu Menu { get; set; } = default!;
 
     //#if (multitenant == true)
-    /// <summary>The tenant the user is signed into, shown next to the logo, or null when none is.</summary>
+    /// <summary>The tenant the user is signed into, shown next to the logo, or null when there is none to show.</summary>
     [CascadingParameter] public TenantDto? CurrentTenant { get; set; }
 
     /// <summary>Holds the logo of the tenant, a visitor's included.</summary>
@@ -55,7 +55,7 @@ public partial class AppTopBar
     protected override object? GetParametersRenderKey()
         => (Menu
             //#if (multitenant == true)
-            , CurrentTenant?.Title, CurrentTenant?.Name, TenantProfile?.LogoId
+            , CurrentTenant?.DisplayName, TenantProfile?.LogoId
             //#endif
             );
 
@@ -73,10 +73,6 @@ public partial class AppTopBar
         });
     }
 
-
-    //#if (multitenant == true)
-    private string? TenantName => string.IsNullOrWhiteSpace(CurrentTenant?.Title) ? CurrentTenant?.Name : CurrentTenant.Title;
-    //#endif
 
     /// <summary>
     /// Built when the bar renders, once for all the entries that showed up since its last render: a group of the menu is a

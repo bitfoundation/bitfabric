@@ -175,6 +175,12 @@
   <data name="Light" xml:space="preserve">
     <value>فاتح</value>
   </data>
+  <data name="SameAsDevice" xml:space="preserve">
+    <value>مثل الجهاز</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>المظهر</value>
+  </data>
   <data name="Language" xml:space="preserve">
     <value>اللغة</value>
   </data>
@@ -588,12 +594,6 @@
   </data>
   <data name="Notifications" xml:space="preserve">
     <value>الإشعارات</value>
-  </data>
-  <data name="TurnNotificationsOn" xml:space="preserve">
-    <value>تشغيل الإشعارات</value>
-  </data>
-  <data name="TurnNotificationsOff" xml:space="preserve">
-    <value>إيقاف الإشعارات</value>
   </data>
   <data name="TestPushNotificationTitle" xml:space="preserve">
     <value>تم تفعيل الإشعارات</value>

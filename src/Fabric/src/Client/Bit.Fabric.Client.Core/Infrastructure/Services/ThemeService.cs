@@ -24,6 +24,23 @@ public partial class ThemeService
         return await ApplyTheme(await bitThemeManager.ToggleDarkLightAsync());
     }
 
+    /// <summary>What the user chose: one of the two themes, or following the device, as every app starts.</summary>
+    public async Task<string> GetChosenTheme()
+    {
+        var chosen = await bitThemeManager.GetCurrentPersistedThemeAsync();
+
+        return chosen is null || chosen == BitThemeName.System.Value ? BitThemeName.System.Value
+            : ToAppTheme(chosen) is AppThemeType.Dark ? AppThemePresets.Dark
+            : AppThemePresets.Light;
+    }
+
+    public async Task<AppThemeType> ChooseTheme(string theme)
+    {
+        await bitThemeManager.SetThemeAsync(theme);
+
+        return await ApplyTheme(await bitThemeManager.GetCurrentThemeAsync());
+    }
+
     public async Task<AppThemeType> ApplyTheme(string? themeName)
     {
         var theme = ToAppTheme(themeName);

@@ -106,6 +106,8 @@ public static class AppShellPage
 
     public static ILocator AccountMenuButtonNamed(IPage page, string text) => AccountMenu(page).GetByRole(AriaRole.Button, new() { Name = text, Exact = true });
 
+    public static ILocator ThemeChoice(IPage page, string text) => AccountMenu(page).GetByRole(AriaRole.Radio, new() { Name = text, Exact = true });
+
     public static ILocator AccountMenuLink(IPage page, string text) => AccountMenu(page).GetByRole(AriaRole.Link, new() { Name = text, Exact = true });
 
     public static ILocator AiChatLauncher(IPage page) => page.GetByRole(AriaRole.Button, new() { Name = AppStrings.AiChatPanelTitle, Exact = true });

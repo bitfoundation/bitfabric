@@ -1,3 +1,5 @@
+@using Bit.Fabric.Shared.Features.Tenants.Dtos
+@using Bit.Fabric.Client.Core.Components.Pages.Tenants
 @inherits AppComponentBase
 
 <section>
@@ -17,7 +19,7 @@
                         <BitText Typography="BitTypography.Subtitle2" Class="menu-displayname app-latin-digits">@CurrentUser?.DisplayName</BitText>
                         @if (CurrentTenant is not null)
                         {
-                            <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="current-tenant app-latin-digits">@CurrentTenantName</BitText>
+                            <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="current-tenant app-latin-digits">@CurrentTenant.DisplayName</BitText>
                         }
                     </span>
                     <BitPersona Class="persona"
@@ -45,11 +47,10 @@
             <BitCard FullSize Class="app-menu-card">
                 @if (ShowMainMenu)
                 {
-                    <BitStack AutoSize>
+                    <BitStack AutoSize Gap="0.5rem">
                         <AuthorizeView>
                             <Authorized>
-                                <BitPersona Class="persona"
-                                            ImageUrl="@ProfileImageUrl"
+                                <BitPersona ImageUrl="@ProfileImageUrl"
                                             OnImageClick="WrapHandled(GoToProfile)"
                                             Size="BitPersonaSize.Size48"
                                             PrimaryText="@CurrentUser?.DisplayName"
@@ -140,39 +141,37 @@
                                                ResponsiveCloseButtonAriaLabel="@Localizer[nameof(AppStrings.Close)]" />
                         </BitStack>
 
-                        @if (ShowNotificationsToggle)
-                        {
-                            <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0">
-                                <BitActionButton Style="flex-grow:1"
-                                                 OnClick="WrapHandled(ToggleNotifications)"
-                                                 IconName="@(notificationsEnabled ? BitIconName.Ringer : BitIconName.RingerOff)">
+                        @* One-way bound on purpose: the preference lives in NotificationPreferenceService, so the switch only reports the click. *@
+                        <BitToggle AutoLoading Inline FullWidth
+                                   Class="menu-toggle"
+                                   OnChange="WrapHandled(ToggleNotifications)"
+                                   Value="notificationsEnabled">
+                            <LabelTemplate>
+                                <span class="menu-row-label">
+                                    <BitIcon IconName="@(notificationsEnabled ? BitIconName.Ringer : BitIconName.RingerOff)" />
                                     @Localizer[nameof(AppStrings.Notifications)]
-                                </BitActionButton>
-                                @* One-way bound on purpose: the preference lives in NotificationPreferenceService, so the switch only reports the click. *@
-                                <BitToggle AutoLoading
-                                           AriaLabel="@NotificationsToggleLabel"
-                                           OnChange="WrapHandled(ToggleNotifications)"
-                                           Value="notificationsEnabled" />
-                            </BitStack>
-                            @if (pushNotificationsBlocked)
-                            {
-                                <BitText Block Typography="BitTypography.Caption1" Color="BitColor.Warning" Class="push-blocked-hint">
-                                    @Localizer[nameof(AppStrings.PushNotificationsBlockedMessage)]
-                                </BitText>
-                            }
+                                </span>
+                            </LabelTemplate>
+                        </BitToggle>
+                        @if (pushNotificationsBlocked)
+                        {
+                            <BitText Block Typography="BitTypography.Caption1" Color="BitColor.Warning" Class="push-blocked-hint">
+                                @Localizer[nameof(AppStrings.PushNotificationsBlockedMessage)]
+                            </BitText>
                         }
 
-                        <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0">
-                            <BitActionButton Style="flex-grow:1"
-                                             OnClick="WrapHandled(ToggleTheme)"
-                                             IconName="@(CurrentTheme == AppThemeType.Light ? BitIconName.Sunny : BitIconName.ClearNight)">
-                                @(CurrentTheme == AppThemeType.Light ? Localizer[nameof(AppStrings.Light)] : Localizer[nameof(AppStrings.Dark)])
-                            </BitActionButton>
-                            @* One-way bound on purpose: the theme lives in ThemeService, so the switch only reports the click. *@
-                            <BitToggle AriaLabel="@ThemeToggleLabel"
-                                       OnChange="WrapHandled(ToggleTheme)"
-                                       Value="CurrentTheme == AppThemeType.Light" />
-                        </BitStack>
+                        <div class="menu-row">
+                            <span class="menu-row-label">
+                                <BitIcon IconName="@BitIconName.Contrast" />
+                                @Localizer[nameof(AppStrings.Theme)]
+                            </span>
+                            <BitButtonGroup Toggle FixedToggle IconOnly
+                                            Items="themeChoices"
+                                            Variant="BitVariant.Text"
+                                            ToggleKey="@themeChoice"
+                                            AriaLabel="@Localizer[nameof(AppStrings.Theme)]"
+                                            ToggleKeyChanged="WrapHandled((string? theme) => ChooseTheme(theme))" />
+                        </div>
 
                         <AuthorizeView>
                             @if (isPinSupported)
@@ -234,40 +233,34 @@
                             @Localizer[nameof(AppStrings.SwitchTenant)]
                         </BitActionButton>
 
-                        @if (tenants.Length is > 0)
+                        <BitSeparator />
+
+                        @if (tenantsFailed)
                         {
-                            <BitSeparator />
-
-                            <BitChoiceGroup Items="tenants" NoCircle FullWidth StretchItemLabel Class="menu-choices"
-                                            AriaLabel="@Localizer[nameof(AppStrings.SwitchTenant)]"
-                                            DefaultValue="@currentTenantId"
-                                            OnChange="WrapHandled((string? t) => OnTenantChanged(t))">
-                                <ItemTemplate Context="item">
-                                    <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.625rem">
-                                        <BitIcon Size="BitSize.Small"
-                                                 IconName="@(item.IsDisabled ? BitIconName.Blocked : IsPendingInvitation(item.Value) ? BitIconName.Mail : BitIconName.Org)"
-                                                 Color="@(item.IsDisabled ? BitColor.Error : IsPendingInvitation(item.Value) ? BitColor.Warning : BitColor.Info)" />
-                                        <BitText Typography="BitTypography.Body1" Weight="@(item.IsSelected ? BitFontWeight.Bold : null)">
-                                            @item.Text
-                                        </BitText>
-                                        @if (item.IsDisabled)
-                                        {
-                                            <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">
-                                                @Localizer[nameof(AppStrings.TenantAccessDisabled)]
-                                            </BitText>
-                                        }
-                                        else if (IsPendingInvitation(item.Value))
-                                        {
-                                            <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">
-                                                @Localizer[nameof(AppStrings.PendingInvitation)]
-                                            </BitText>
-                                        }
-                                    </BitStack>
-                                </ItemTemplate>
-                            </BitChoiceGroup>
-
-                            <BitSeparator />
+                            <LoadFailedMessage OnRetry="WrapHandled(LoadTenants)" />
                         }
+                        else if (tenants is null)
+                        {
+                            <BitSpinnerLoading Style="margin:0.5rem auto" />
+                        }
+                        else
+                        {
+                            @if (tenants.FirstOrDefault(tenant => tenant.Id == currentTenantId) is { } current)
+                            {
+                                <div class="menu-row">
+                                    <span class="menu-row-label" title="@Localizer[nameof(AppStrings.CurrentTenant)]">
+                                        <BitIcon IconName="@BitIconName.Accept" Title="@Localizer[nameof(AppStrings.CurrentTenant)]" />
+                                        <BitText BreakWord Weight="BitFontWeight.Bold">@current.DisplayName</BitText>
+                                    </span>
+                                </div>
+                            }
+                            <TenantSwitchList Tenants="tenants"
+                                              IsGlobalAdmin="isGlobalAdmin"
+                                              CurrentTenantId="currentTenantId"
+                                              OnSwitch="WrapHandled((TenantDto tenant) => SwitchTenant(tenant))" />
+                        }
+
+                        <BitSeparator />
 
                         <BitActionButton IconName="@BitIconName.Settings" FullWidth Href="@PageUrls.ManageMyTenants" OnClick="CloseMenu">
                             @Localizer[nameof(AppStrings.ManageMyTenants)]

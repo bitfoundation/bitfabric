@@ -99,7 +99,7 @@ public abstract class AppTestBase : AppPageTest
     }
 
     /// <summary>Opens the header's account menu and clicks the entry named <paramref name="itemName"/>.</summary>
-    protected static Task ClickAppMenuItem(IPage page, string itemName) => AppMenuUtils.ClickItem(page, itemName);
+    protected static Task ClickAppMenuItem(IPage page, string itemName, AriaRole role = AriaRole.Button) => AppMenuUtils.ClickItem(page, itemName, role);
 
     /// <summary>
     /// Signs <paramref name="account"/> in through the app's own sign in page, and signs that session out at the end of

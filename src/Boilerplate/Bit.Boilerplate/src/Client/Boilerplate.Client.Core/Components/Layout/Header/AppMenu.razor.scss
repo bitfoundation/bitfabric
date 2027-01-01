@@ -7,7 +7,7 @@
         @include lt-sm {
             height: auto;
             box-shadow: none;
-            width: min(20rem, 75vw);
+            width: min(20rem, 85vw);
             inset-block: 0 !important;
             inset-inline-end: 0 !important;
             padding-block: $bit-env-inset-top $bit-env-inset-bottom;
@@ -32,6 +32,7 @@
         }
     }
 
+    // In the header's button; in the menu a name has the whole row.
     .persona {
         max-width: 12rem;
     }
@@ -40,12 +41,40 @@
         display: none;
     }
 
-
     .menu-chevron,
     .menu-displayname {
         @include lt-sm {
             display: none;
         }
+    }
+
+    // A row with its control at the end. In large text the control goes under the label rather than out of the menu.
+    .menu-row {
+        gap: 0.25rem 0.5rem;
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        min-height: $bit-size-control-md;
+        padding-inline: $bit-size-control-padding-x-sm;
+    }
+
+    .menu-toggle {
+        flex-wrap: wrap;
+        min-height: $bit-size-control-md;
+        padding-inline: $bit-size-control-padding-x-sm;
+    }
+
+    .menu-row-label {
+        gap: 0.5rem;
+        min-width: 0;
+        display: inline-flex;
+        align-items: center;
+        overflow-wrap: anywhere;
+        font-weight: var(--bit-ActionButton-font-weight, #{$bit-typography-font-weight});
+        --bit-Icon-color: var(--bit-ActionButton-icon-color, #{$bit-color-primary});
+        font-size: var(--bit-ActionButton-font-size, #{$bit-typography-fs-sm});
     }
 
     .time-zone-row {
@@ -121,8 +150,8 @@
     }
 
     .menu-icon {
-        width: 32px;
-        height: 32px;
+        width: 2rem;
+        height: 2rem;
     }
 
     // An account's name and email read in their own direction, so each is cut at its own end, yet line up on the page's side

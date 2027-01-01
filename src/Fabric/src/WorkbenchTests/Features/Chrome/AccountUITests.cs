@@ -10,6 +10,11 @@ public class AccountUITests : AppViewPageTest
 
     private ILocator TimeZoneSearch => View().GetByRole(AriaRole.Combobox, new() { Name = AppStrings.FindTimeZone, Exact = true });
 
+    /// <summary>The team the view is in, over the list of those it can switch to.</summary>
+    private ILocator CurrentTenant(string name) => AccountMenu.Locator(".menu-row", new() { HasText = name }).Filter(new() { Has = View().GetByTitle(AppStrings.CurrentTenant) });
+
+    private ILocator ThemeChoice(string name) => AccountMenu.GetByRole(AriaRole.Radio, new() { Name = name, Exact = true });
+
     private ILocator FullName => View().GetByRole(AriaRole.Textbox, new() { Name = AppStrings.FullName, Exact = true });
 
     [TestMethod]
@@ -55,7 +60,7 @@ public class AccountUITests : AppViewPageTest
         await OpenWorkbench("theme");
 
         await OpenAccountMenu();
-        await Press(AccountMenu.Locator(".persona").GetByRole(AriaRole.Button));
+        await Press(MenuItem(AppStrings.Edit));
 
         await ExpectTheAccountMenuClosed();
         await Expect(PageTitle).ToHaveTextAsync(WorkbenchStrings.SettingsTitle);
@@ -219,11 +224,10 @@ public class AccountUITests : AppViewPageTest
         await OpenAccountMenu();
         await Press(MenuItem(AppStrings.Tenant));
 
-        var tenants = AccountMenu.GetByRole(AriaRole.Radiogroup, new() { Name = AppStrings.SwitchTenant, Exact = true });
-        var headOffice = tenants.GetByRole(AriaRole.Radio, new() { Name = WorkbenchStrings.DemoTenantHeadOffice, Exact = true });
+        var tenants = AccountMenu.GetByRole(AriaRole.List, new() { Name = AppStrings.YourTenants, Exact = true });
 
-        await Expect(tenants.GetByRole(AriaRole.Radio)).ToHaveCountAsync(WorkbenchDemoUsers.TenantKeys.Count);
-        await Expect(tenants.GetByRole(AriaRole.Radio, new() { Name = WorkbenchStrings.DemoTenantStore, Exact = true })).ToBeCheckedAsync();
+        await Expect(CurrentTenant(WorkbenchStrings.DemoTenantStore)).ToBeVisibleAsync();
+        await Expect(tenants.GetByRole(AriaRole.Button)).ToHaveCountAsync(WorkbenchDemoUsers.TenantKeys.Count - 1);
         await Expect(MenuItem(AppStrings.SignOut)).ToHaveCountAsync(0);
 
         await Press(MenuItem(AppStrings.SwitchTenant));
@@ -244,7 +248,7 @@ public class AccountUITests : AppViewPageTest
         await OpenAccountMenu();
         await Press(MenuItem(AppStrings.Tenant));
 
-        await Expect(headOffice).ToBeCheckedAsync();
+        await Expect(CurrentTenant(WorkbenchStrings.DemoTenantHeadOffice)).ToBeVisibleAsync();
 
         await Press(MenuItem(AppStrings.ManageMyTenants));
 
@@ -286,45 +290,44 @@ public class AccountUITests : AppViewPageTest
 
         await OpenAccountMenu();
 
-        var turnOff = AccountMenu.GetByRole(AriaRole.Switch, new() { Name = AppStrings.TurnNotificationsOff, Exact = true });
-        var turnOn = AccountMenu.GetByRole(AriaRole.Switch, new() { Name = AppStrings.TurnNotificationsOn, Exact = true });
+        var notifications = AccountMenu.GetByRole(AriaRole.Switch, new() { Name = AppStrings.Notifications, Exact = true });
 
-        await Expect(turnOn).Not.ToBeCheckedAsync();
+        await Expect(notifications).Not.ToBeCheckedAsync();
 
-        await Press(turnOn);
+        await Press(notifications);
 
-        await Expect(turnOff).ToBeCheckedAsync();
+        await Expect(notifications).ToBeCheckedAsync();
 
-        await Press(MenuItem(AppStrings.Notifications));
+        await Press(AccountMenu.GetByText(AppStrings.Notifications, new() { Exact = true }));
 
-        await Expect(turnOn).Not.ToBeCheckedAsync();
+        await Expect(notifications).Not.ToBeCheckedAsync();
 
-        await Press(MenuItem(AppStrings.Notifications));
+        await Press(notifications);
 
-        await Expect(turnOff).ToBeCheckedAsync();
+        await Expect(notifications).ToBeCheckedAsync();
 
         await ReloadTheViewOnceSaved("\"NotificationsEnabled\":\"true\"");
         await OpenAccountMenu();
 
-        await Expect(turnOff).ToBeCheckedAsync();
+        await Expect(notifications).ToBeCheckedAsync();
     }
 
     [TestMethod]
-    public async Task TheThemeSwitch_Should_GoBothWays()
+    public async Task TheThemeRow_Should_GoBothWays()
     {
         await OpenWorkbench("theme");
 
         await OpenAccountMenu();
 
-        await Press(AccountMenu.GetByRole(AriaRole.Switch, new() { Name = AppStrings.SwitchToDarkThemeTitle, Exact = true }));
+        await Press(ThemeChoice(AppStrings.Dark));
 
         await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-        await Expect(MenuItem(AppStrings.Dark)).ToBeVisibleAsync();
+        await Expect(ThemeChoice(AppStrings.Dark)).ToBeCheckedAsync();
 
-        await Press(AccountMenu.GetByRole(AriaRole.Switch, new() { Name = AppStrings.SwitchToLightThemeTitle, Exact = true }));
+        await Press(ThemeChoice(AppStrings.Light));
 
         await Expect(View().Locator("html")).Not.ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-        await Expect(MenuItem(AppStrings.Light)).ToBeVisibleAsync();
+        await Expect(ThemeChoice(AppStrings.Light)).ToBeCheckedAsync();
         await Expect(Page).Not.ToHaveURLAsync(new Regex("theme=dark"));
     }
 }

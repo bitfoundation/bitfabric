@@ -16,7 +16,7 @@ section {
         @include lt-sm {
             height: auto;
             box-shadow: none;
-            width: min(20rem, 75vw);
+            width: min(20rem, 85vw);
             inset-block: 0 !important;
             inset-inline-end: 0 !important;
             padding-block: $bit-env-inset-top $bit-env-inset-bottom;
@@ -41,6 +41,7 @@ section {
         }
     }
 
+    // In the header's button; in the menu a name has the whole row.
     .persona {
         max-width: 12rem;
     }
@@ -49,7 +50,6 @@ section {
         display: none;
     }
 
-
     .menu-names {
         display: flex;
         line-height: 1.2;
@@ -57,14 +57,11 @@ section {
         align-items: flex-start;
     }
 
-    // Only the picture on a phone, and next to the top bar's sections until the screen has room for the name too
+    // Only the picture on a phone, and next to the top bar's sections until the bar has room for the name too. In rem, as
+    // the bar's own widths are (See AppTopBar.razor.scss).
     .menu-chevron,
     .menu-names {
-        @include lt-sm {
-            display: none;
-        }
-
-        @include md {
+        @media (max-width: 79.99rem) {
             display: none;
         }
     }
@@ -79,6 +76,35 @@ section {
         white-space: nowrap;
         text-overflow: ellipsis;
         unicode-bidi: plaintext;
+    }
+
+    // A row with its control at the end. In large text the control goes under the label rather than out of the menu.
+    .menu-row {
+        gap: 0.25rem 0.5rem;
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        min-height: $bit-size-control-md;
+        padding-inline: $bit-size-control-padding-x-sm;
+    }
+
+    .menu-toggle {
+        flex-wrap: wrap;
+        min-height: $bit-size-control-md;
+        padding-inline: $bit-size-control-padding-x-sm;
+    }
+
+    .menu-row-label {
+        gap: 0.5rem;
+        min-width: 0;
+        display: inline-flex;
+        align-items: center;
+        overflow-wrap: anywhere;
+        font-weight: var(--bit-ActionButton-font-weight, #{$bit-typography-font-weight});
+        --bit-Icon-color: var(--bit-ActionButton-icon-color, #{$bit-color-primary});
+        font-size: var(--bit-ActionButton-font-size, #{$bit-typography-fs-sm});
     }
 
     .time-zone-row {

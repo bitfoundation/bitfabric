@@ -181,6 +181,12 @@
   <data name="Light" xml:space="preserve">
     <value>Hell</value>
   </data>
+  <data name="SameAsDevice" xml:space="preserve">
+    <value>Wie auf dem Gerät</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Design</value>
+  </data>
   <data name="Language" xml:space="preserve">
     <value>Sprache</value>
   </data>
@@ -511,12 +517,6 @@
   </data>
   <data name="Notifications" xml:space="preserve">
     <value>Benachrichtigungen</value>
-  </data>
-  <data name="TurnNotificationsOn" xml:space="preserve">
-    <value>Benachrichtigungen einschalten</value>
-  </data>
-  <data name="TurnNotificationsOff" xml:space="preserve">
-    <value>Benachrichtigungen ausschalten</value>
   </data>
   <data name="TestPushNotificationTitle" xml:space="preserve">
     <value>Benachrichtigungen sind aktiv</value>

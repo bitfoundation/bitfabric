@@ -9,8 +9,6 @@ public partial class AppMenu
 
     [CascadingParameter] public UserDto? CurrentUser { get; set; }
 
-    [CascadingParameter] public AppThemeType? CurrentTheme { get; set; }
-
     /// <summary>
     /// <inheritdoc cref="Parameters.IsOnline"/>
     /// </summary>
@@ -38,12 +36,15 @@ public partial class AppMenu
     private bool isSignOutConfirmRendered;
     private DeviceUserSessionDto[] otherUserSessions = [];
     private BitChoiceGroupItem<string>[] cultures = default!;
+    private string? themeChoice;
+    private BitButtonGroupItem[] themeChoices = default!;
     private bool notificationsEnabled;
     private bool pushNotificationsBlocked;
     private bool showTenants;
-    private string? currentTenantId;
-    private BitChoiceGroupItem<string>[] tenants = [];
-    private HashSet<string> pendingInvitationTenantIds = [];
+    private bool isGlobalAdmin;
+    private bool tenantsFailed;
+    private Guid? currentTenantId;
+    private List<TenantDto>? tenants;
 
     private bool ShowMainMenu =>
         showCultures is false
@@ -53,23 +54,16 @@ public partial class AppMenu
 
     private string? ProfileImageUrl => CurrentUser?.GetProfileImageUrl(AbsoluteServerAddress);
 
-    private string? CurrentTenantName => string.IsNullOrWhiteSpace(CurrentTenant?.Title) ? CurrentTenant?.Name : CurrentTenant.Title;
-
-    /// <summary>What the button shows: the user's name, and the team's under it.</summary>
-    private string AccountMenuLabel => CurrentUser?.DisplayName is not { } name ? Localizer[nameof(AppStrings.AccountMenuTitle)].Value
-        : string.IsNullOrWhiteSpace(CurrentTenantName) ? name
-        : $"{name}, {CurrentTenantName}";
-
-    private string ThemeToggleLabel => CurrentTheme == AppThemeType.Light
-        ? Localizer[nameof(AppStrings.SwitchToDarkThemeTitle)]
-        : Localizer[nameof(AppStrings.SwitchToLightThemeTitle)];
+    /// <summary>What the button shows, the user's name and the team's under it, then what it opens.</summary>
+    private string AccountMenuLabel => string.Join(", ", new[] { CurrentUser?.DisplayName, CurrentUser is null ? null : CurrentTenant?.DisplayName, Localizer[nameof(AppStrings.AccountMenuTitle)].Value }
+        .Where(part => string.IsNullOrWhiteSpace(part) is false));
 
 
     /// <summary>
     /// MainLayout cascades CurrentUser and CurrentTenant, so each of its renders would re-render this menu as well.
     /// </summary>
     protected override object? GetParametersRenderKey()
-        => (CurrentDir, CurrentTheme, IsOnline, AuthenticationStateTask, CurrentTenant?.Title, CurrentTenant?.Name,
+        => (CurrentDir, IsOnline, AuthenticationStateTask, CurrentTenant?.DisplayName,
             CurrentUser?.Id, CurrentUser?.DisplayName, CurrentUser?.Email, CurrentUser?.PhoneNumber, CurrentUser?.HasProfileImage, CurrentUser?.Version);
 
     protected override async Task OnInitAsync()
@@ -77,7 +71,13 @@ public partial class AppMenu
         await base.OnInitAsync();
 
         NavigationManager.LocationChanged += NavigationManager_LocationChanged;
-        AuthManager.AuthenticationStateChanged += AuthManager_AuthenticationStateChanged;
+
+        themeChoices =
+        [
+            new() { Key = BitThemeName.System.Value, IconName = BitIconName.System, Text = Localizer[nameof(AppStrings.SameAsDevice)], Title = Localizer[nameof(AppStrings.SameAsDevice)] },
+            new() { Key = AppThemePresets.Light, IconName = BitIconName.Sunny, Text = Localizer[nameof(AppStrings.Light)], Title = Localizer[nameof(AppStrings.Light)] },
+            new() { Key = AppThemePresets.Dark, IconName = BitIconName.ClearNight, Text = Localizer[nameof(AppStrings.Dark)], Title = Localizer[nameof(AppStrings.Dark)] }
+        ];
 
         if (CultureInfoManager.InvariantGlobalization is false)
         {
@@ -89,13 +89,9 @@ public partial class AppMenu
 
     private void NavigationManager_LocationChanged(object? sender, LocationChangedEventArgs e)
     {
-        if (isOpen)
-        {
-            CloseMenu(); // The device's back button changes the page, and the menu would stay over the next one.
-        }
+        if (isOpen is false) return;
 
-        // The sign-in and sign-up buttons href are bound to NavigationManager.GetRelativePath().
-        // To ensure the bound values update with each route change, it's necessary to call StateHasChanged on location changes.
+        CloseMenu(); // The device's back button changes the page, and the menu would stay over the next one.
         StateHasChanged();
     }
 
@@ -103,20 +99,6 @@ public partial class AppMenu
     {
         await cultureService.ChangeCulture(cultureName);
     }
-
-    private bool ShowNotificationsToggle
-    {
-        get
-        {
-            var show = AppPlatform.IsWindows is false; // Push is not implemented on Windows.
-            show = true; // In-app messages reach every platform, and a signed out choice applies at the next sign-in.
-            return show;
-        }
-    }
-
-    private string NotificationsToggleLabel => notificationsEnabled
-        ? Localizer[nameof(AppStrings.TurnNotificationsOff)].Value
-        : Localizer[nameof(AppStrings.TurnNotificationsOn)].Value;
 
     /// <summary>
     /// The switch shows the device's choice, which covers in-app messages too, so a push the platform refuses is
@@ -149,16 +131,21 @@ public partial class AppMenu
         // notifications, and in-app messages need no permission at all.
         await notificationPreferenceService.SetEnabled(enable);
 
-        if (enable)
+        try
         {
-            await pushNotificationService.Subscribe(CurrentCancellationToken);
+            if (enable)
+            {
+                await pushNotificationService.Subscribe(CurrentCancellationToken);
+            }
+            else
+            {
+                await pushNotificationService.Unsubscribe(CurrentCancellationToken);
+            }
         }
-        else
+        finally
         {
-            await pushNotificationService.Unsubscribe(CurrentCancellationToken);
+            await RefreshNotificationsState(); // A push that fails leaves the switch on what is stored.
         }
-
-        await RefreshNotificationsState();
 
         await ConfirmNotifications(enable);
     }
@@ -200,47 +187,48 @@ public partial class AppMenu
     private async Task ShowTenants()
     {
         showTenants = true;
+        await LoadTenants();
+    }
 
-        var user = (await AuthenticationStateTask).User;
-        currentTenantId = user.GetTenantId()?.ToString();
+    /// <summary>Loaded each time the panel opens, as a tenant can invite or disable the user meanwhile.</summary>
+    private async Task LoadTenants()
+    {
+        tenants = null;
+        tenantsFailed = false;
 
-        // GetTenants also returns tenants the user has only been INVITED to, and switching into one of those is what
-        // accepts the invitation (See IdentityController.Refresh) - so they have to be told apart in the list rather
-        // than offered as if they were memberships. A pending invitation is only relevant for regular users; a global
-        // admin is listed every active tenant and always just switches (See ManageMyTenantsPage.IsPendingInvitation).
-        var isGlobalAdmin = await AuthorizationService.IsAuthorized(user, AppFeatures.Management.Tenant_Manage_Global);
-
-        var userTenants = await userController.GetTenants(CurrentCancellationToken);
-
-        pendingInvitationTenantIds = isGlobalAdmin
-            ? []
-            : [.. userTenants.Where(t => t.CurrentUserMembershipStatus is TenantMembershipStatus.Invited).Select(t => t.Id.ToString())];
-
-        // The ones that disabled the user stay in the list, so they see why they can't switch into them.
-        tenants = [.. userTenants.Select(t => new BitChoiceGroupItem<string>
+        try
         {
-            Value = t.Id.ToString(),
-            Text = t.Title ?? t.Name,
-            IsDisabled = isGlobalAdmin is false && t.CurrentUserMembershipStatus is TenantMembershipStatus.Disabled
-        })];
+            var user = (await AuthenticationStateTask).User;
+            currentTenantId = user.GetTenantId();
+            isGlobalAdmin = await AuthorizationService.IsAuthorized(user, AppFeatures.Management.Tenant_Manage_Global);
+            tenants = await userController.GetTenants(CurrentCancellationToken);
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException)
+        {
+            tenantsFailed = true;
+            ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
+        }
     }
 
-    private bool IsPendingInvitation(string? tenantId) => tenantId is not null && pendingInvitationTenantIds.Contains(tenantId);
-
-    private async Task OnTenantChanged(string? tenantId)
+    private async Task SwitchTenant(TenantDto tenant)
     {
-        if (Guid.TryParse(tenantId, out var newTenantId) is false || tenantId == currentTenantId)
-            return;
-
-        CloseMenu(); // A switch that fails leaves the menu closed rather than sitting on the tenant panel behind the error.
-
-        // Switching calls the refresh token api that stores the new tenant id in the token's claims (See IdentityController.Refresh).
-        await AuthManager.SwitchTenant(newTenantId, CurrentCancellationToken);
+        try
+        {
+            // Switching calls the refresh token api that stores the new tenant id in the token's claims (See IdentityController.Refresh).
+            await AuthManager.SwitchTenant(tenant.Id, CurrentCancellationToken);
+        }
+        finally
+        {
+            CloseMenu(); // A switch that fails leaves the menu closed rather than sitting on the tenant panel behind the error.
+        }
     }
 
-    private async Task ToggleTheme()
+    private async Task ChooseTheme(string? theme)
     {
-        await themeService.ToggleTheme();
+        if (theme is null) return;
+
+        themeChoice = theme;
+        await themeService.ChooseTheme(theme);
     }
 
     private async Task GoToProfile()
@@ -258,6 +246,7 @@ public partial class AppMenu
     {
         otherUserSessions = await AuthManager.GetOtherUserSessions();
         isPinSupported = await AuthManager.IsPinSupported();
+        themeChoice = await themeService.GetChosenTheme();
 
         await RefreshNotificationsState();
     }
@@ -284,20 +273,10 @@ public partial class AppMenu
         await appUpdateService.ForceUpdate();
     }
 
-    private void AuthManager_AuthenticationStateChanged(Task<AuthenticationState> task)
-    {
-        _ = InvokeAsync(() =>
-        {
-            showTenants = false; // This would help refreshing the list of tenants, so they would get loaded again the next time user opens the tenant menu.
-            StateHasChanged();
-        });
-    }
-
 
     protected override async ValueTask DisposeAsync(bool disposing)
     {
         NavigationManager.LocationChanged -= NavigationManager_LocationChanged;
-        AuthManager.AuthenticationStateChanged -= AuthManager_AuthenticationStateChanged;
 
         await base.DisposeAsync(disposing);
     }

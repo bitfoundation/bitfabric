@@ -127,10 +127,9 @@ public partial class AppNavPanel
 
     private void NavigationManager_LocationChanged(object? sender, LocationChangedEventArgs e)
     {
-        isNavPanelOpen = false; // The device's back button changes the page, and the drawer would stay over the next one.
+        if (isNavPanelOpen is false) return;
 
-        // The sign-in and sign-up buttons href are bound to NavigationManager.GetRelativePath().
-        // To ensure the bound values update with each route change, it's necessary to call StateHasChanged on location changes.
+        isNavPanelOpen = false; // The device's back button changes the page, and the drawer would stay over the next one.
         StateHasChanged();
     }
 

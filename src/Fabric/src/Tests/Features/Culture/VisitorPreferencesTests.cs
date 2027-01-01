@@ -93,7 +93,7 @@ public class VisitorPreferencesTests : AppPageTest
         // With nothing picked yet, the theme follows the system's.
         await Expect(Page.Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark$", RegexOptions.IgnoreCase));
 
-        await AppMenuUtils.ClickItem(Page, Localized(nameof(AppStrings.Dark), language));
+        await AppMenuUtils.ClickItem(Page, Localized(nameof(AppStrings.Light), language), AriaRole.Radio);
         await Expect(Page.Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("light$", RegexOptions.IgnoreCase));
 
         var tokyo = "Tokyo";

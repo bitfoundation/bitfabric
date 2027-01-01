@@ -175,6 +175,12 @@
   <data name="Light" xml:space="preserve">
     <value>Lys</value>
   </data>
+  <data name="SameAsDevice" xml:space="preserve">
+    <value>Samme som enheden</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
   <data name="Language" xml:space="preserve">
     <value>Sprog</value>
   </data>
@@ -588,12 +594,6 @@
   </data>
   <data name="Notifications" xml:space="preserve">
     <value>Notifikationer</value>
-  </data>
-  <data name="TurnNotificationsOn" xml:space="preserve">
-    <value>Slå notifikationer til</value>
-  </data>
-  <data name="TurnNotificationsOff" xml:space="preserve">
-    <value>Slå notifikationer fra</value>
   </data>
   <data name="TestPushNotificationTitle" xml:space="preserve">
     <value>Pushnotifikationer er slået til</value>

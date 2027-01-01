@@ -94,7 +94,7 @@ public class VisitorPreferencesTests : AppPageTest
         // With nothing picked yet, the theme follows the system's.
         await Expect(Page.Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark$", RegexOptions.IgnoreCase));
 
-        await AppMenuUtils.ClickItem(Page, Localized(nameof(AppStrings.Dark), language));
+        await AppMenuUtils.ClickItem(Page, Localized(nameof(AppStrings.Light), language), AriaRole.Radio);
         await Expect(Page.Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("light$", RegexOptions.IgnoreCase));
 
         // Not the first swatch: that one is the packaged palette, so picking it looks the same as never picking.
@@ -121,6 +121,10 @@ public class VisitorPreferencesTests : AppPageTest
         await Expect(Page.GetByRole(AriaRole.Button, new() { Name = accentSwatch })).ToHaveAttributeAsync("aria-pressed", "true");
         await Expect(Page.Locator(".app-menu-callout").GetByRole(AriaRole.Combobox, new() { Name = Localized(nameof(AppStrings.TimeZone), language), Exact = true }))
             .ToContainTextAsync(tokyo);
+
+        // And back to the device's own, whichever it is by then.
+        await AppMenuUtils.ClickItem(Page, Localized(nameof(AppStrings.SameAsDevice), language), AriaRole.Radio);
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark$", RegexOptions.IgnoreCase));
 
         if (CultureInfoManager.InvariantGlobalization || pickedCulture is null)
             return;

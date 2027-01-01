@@ -27,7 +27,7 @@ public partial class AppNavMenu
     /// </summary>
     private bool entriesDeferred;
 
-    /// <summary>AppMainMenu's declaration is the same delegate on each of its renders.</summary>
+    /// <summary>AppMainMenu's declaration is a new delegate on each of its renders, but one that compares equal.</summary>
     protected override object? GetParametersRenderKey() => ChildContent;
 
     protected override async Task OnInitAsync()

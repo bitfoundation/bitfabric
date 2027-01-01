@@ -1,6 +1,9 @@
 @import '../../../Styles/abstracts/_media-queries.scss';
 @import '../../../Styles/abstracts/_bit-css-variables.scss';
 
+// The width the sections need. In rem, so in large text they move into the sheet too, rather than push the account menu out.
+$sections-min: 60rem;
+
 // The sections read as text on the page, and a soft shade marks the one pointed at, open or shown
 .top-bar {
     top: 0;
@@ -77,12 +80,19 @@
 }
 
 // The tenant's name gives way to the sections, cut short at its end
-::deep .tenant {
+.top-bar > ::deep .tenant {
     min-width: 0;
     flex: 0 1 auto;
     max-width: 14rem;
     --bit-ActionButton-color: #{$bit-color-foreground-secondary};
     --bit-ActionButton-icon-color: #{$bit-color-foreground-secondary};
+}
+
+// A phone's bar has room for one name: the page's, on a page that puts it there
+:root:has(.app-page-title) .top-bar > ::deep .tenant {
+    @include lt-sm {
+        display: none;
+    }
 }
 
 .sheet-footer {
@@ -93,6 +103,7 @@
 
 ::deep .sheet-tenant {
     min-width: 0;
+    --bit-ActionButton-font-size: #{$bit-typography-caption1-font-size};
 }
 
 ::deep .sheet-version {
@@ -101,12 +112,14 @@
 }
 
 .sections {
-    gap: 0.125rem;
-    display: flex;
-    align-items: center;
+    display: none;
 
-    @include lt-md {
-        display: none;
+    // It takes as much of the free room as the page's title before it, so the sections stay in the middle.
+    @media (min-width: $sections-min) {
+        gap: 0.125rem;
+        display: flex;
+        flex: 1 0 auto;
+        align-items: center;
     }
 }
 
@@ -121,8 +134,16 @@
     --bit-DropMenu-text-background: #{$bit-color-background-secondary};
 }
 
+// The shade alone can hardly be seen, so a line in the app's color goes with it, as in the nav panel
+::deep .section.current {
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: 1.5rem $bit-shape-border-width-thick;
+    background-image: linear-gradient($bit-color-primary, $bit-color-primary);
+}
+
 ::deep .menu-button {
-    @include gt-sm {
+    @media (min-width: $sections-min) {
         display: none;
     }
 }

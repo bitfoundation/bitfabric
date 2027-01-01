@@ -121,6 +121,22 @@ public class SalesTopBarTests : AppPageTest
         await Expect(Page).ToHaveURLAsync(home);
     }
 
+    //#if (multitenant == true)
+    [TestMethod]
+    public async Task SomeoneInNoTenant_Should_BeLedToSelectOne()
+    {
+        await using var server = new AppTestServer(Context);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await Page.SetViewportSizeAsync(1366, 800);
+        await MagicLinkSignInUtils.SignInViaMagicLinkOtp(Page, server, MagicLinkSignInUtils.NewTestEmail(), TestContext.CancellationToken);
+
+        var tenant = Page.Locator(".top-bar .tenant");
+        await Expect(tenant).ToHaveTextAsync(AppStrings.SelectATenant);
+        await Expect(tenant).ToHaveAttributeAsync("href", new Regex($"{PageUrls.ManageMyTenants}$"));
+    }
+    //#endif
+
     private async Task ExpectTheComingSoonPage(string name, string url)
     {
         await Expect(Page).ToHaveURLAsync(new Regex($"{url}$"));

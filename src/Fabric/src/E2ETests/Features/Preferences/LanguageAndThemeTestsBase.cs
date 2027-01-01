@@ -21,7 +21,7 @@ public abstract partial class LanguageAndThemeTestsBase : AppTestBase
         await GoToWhenInteractive(page, PageUrls.About);
 
         var dark = await IsDark(page);
-        await ClickAppMenuItem(page, dark ? AppStrings.Dark : AppStrings.Light);
+        await ClickAppMenuItem(page, dark ? AppStrings.Light : AppStrings.Dark, AriaRole.Radio);
         await ExpectTheme(page, dark: !dark);
 
         await ClickAppMenuItem(page, AppStrings.Language);

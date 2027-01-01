@@ -1,10 +1,30 @@
 @*+:cnd:noEmit*@
 @inherits AppComponentBase
+@*#if (multitenant == true)*@
+
+@{
+    // The tenant signed into, or the way to select one: in the bar, and at the foot of a phone's sheet.
+    RenderFragment<string> tenantButton = (cssClass) =>
+        @<AuthorizeView Context="auth">
+            @if (CurrentTenant is not null || auth.User.GetTenantId() is null)
+            {
+                <BitActionButton NoWrap
+                                 Class="@cssClass"
+                                 IconName="@BitIconName.Org"
+                                 Href="@PageUrls.ManageMyTenants"
+                                 Title="@(CurrentTenant is null ? null : Localizer[nameof(AppStrings.CurrentTenant)])">
+                    @(CurrentTenant?.DisplayName ?? Localizer[nameof(AppStrings.SelectATenant)])
+                </BitActionButton>
+            }
+        </AuthorizeView>;
+}
+@*#endif*@
 
 @* The logo and the current tenant at the start, the sections in the middle and the account menu at the end. On a phone the
    sections move into a sheet that rises from the bottom, opened from the bar's start. *@
 <header class="top-bar">
     <BitButton IconOnly
+               Size="BitSize.Large"
                Class="menu-button"
                Variant="BitVariant.Text"
                Color="BitColor.SecondaryBackground"
@@ -18,16 +38,7 @@
     </BitLink>
 
     @*#if (multitenant == true)*@
-    @if (CurrentTenant is not null)
-    {
-        <BitActionButton Class="tenant"
-                         IconName="@BitIconName.Org"
-                         Href="@PageUrls.ManageMyTenants"
-                         Title="@Localizer[nameof(AppStrings.CurrentTenant)]"
-                         NoWrap>
-            @TenantName
-        </BitActionButton>
-    }
+    @tenantButton("tenant")
     @*#endif*@
 
     <div class="diagnostic-space">
@@ -35,7 +46,7 @@
         @* The page's title once its own large title has scrolled away under the bar; the page's heading is the one read aloud. *@
         @if (string.IsNullOrWhiteSpace(pageTitle) is false)
         {
-            <BitText Typography="BitTypography.Subtitle1" Element="span" Class="app-bar-title" aria-hidden="true">@pageTitle</BitText>
+            <BitText Typography="BitTypography.Subtitle1" Element="span" Class="app-bar-title" Dir="BitDir.Auto" aria-hidden="true">@pageTitle</BitText>
         }
     </div>
 
@@ -55,7 +66,9 @@
                 else
                 {
                     var key = section.Key;
+                    @* A prerendered page has every menu's links, for a search engine; the running app builds a menu as it opens. *@
                     <BitDropMenu Text="@section.Entry.Text"
+                                 LazyRender="InPrerenderSession is false"
                                  Width="@(section.IsWide ? "40rem" : "22rem")"
                                  MaxWidth="calc(100vw - 2rem)"
                                  IsOpen="openSection == key"
@@ -72,8 +85,6 @@
             }
         </BitParams>
     </nav>
-
-    <BitSpacer />
 
     <AppMenu />
 </header>
@@ -109,16 +120,7 @@
         </AuthorizeView>
         <div class="sheet-footer">
             @*#if (multitenant == true)*@
-            @if (CurrentTenant is not null)
-            {
-                <BitActionButton Class="sheet-tenant"
-                                 IconName="@BitIconName.Org"
-                                 Href="@PageUrls.ManageMyTenants"
-                                 Title="@Localizer[nameof(AppStrings.CurrentTenant)]"
-                                 NoWrap>
-                    <BitText Typography="BitTypography.Caption1">@TenantName</BitText>
-                </BitActionButton>
-            }
+            @tenantButton("sheet-tenant")
             @*#endif*@
             <BitActionButton Class="sheet-version" OnClick="WrapHandled(UpdateApp)">
                 <BitText Class="app-latin-digits" Typography="BitTypography.Caption1">@TelemetryContext.AppVersion</BitText>
