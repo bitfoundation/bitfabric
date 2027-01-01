@@ -1725,10 +1725,20 @@ public class ProjectStepTests
 
     private static string WebWorkloadCheck(ProjectContext project) => string.Join(' ', Workloads.Arguments(project.WebProjects.Single(), "Configuration=Release"));
 
+    [TestMethod]
+    public void RecommendedExtensions_Should_BeStoreIds()
+    {
+        using var host = new TestHost();
+        var project = CreateFakeProject(host, "Contoso");
+        WriteRecommendations(project, "ms-dotnettools.csharp", "tools/extra.vsix", "./extra.vsix", "extra.vsix", "Extra.VSIX", "C:\\extra.vsix", "publisher.name@1.2.3", "a.b\" & c", "publisher", "Bitfoundation.bit-2");
+
+        CollectionAssert.AreEqual(new[] { "ms-dotnettools.csharp", "Bitfoundation.bit-2" }, ProjectSteps.ReadRecommendedExtensions(project.Directory).ToArray());
+    }
+
     private static void WriteRecommendations(ProjectContext project, params string[] extensions)
     {
         var folder = Directory.CreateDirectory(Path.Combine(project.Directory, ".vscode")).FullName;
-        var list = string.Join(", ", extensions.Select(e => $"\"{e}\""));
+        var list = string.Join(", ", extensions.Select(e => System.Text.Json.JsonSerializer.Serialize(e)));
         File.WriteAllText(Path.Combine(folder, "extensions.json"), "{\n    // the project's picks\n    \"recommendations\": [ " + list + ", ],\n}\n");
     }
 

@@ -240,7 +240,7 @@ public sealed partial class NewWorkflow(CliServices cli)
             // terminal the IDE would cover
             if (ide is not IdeLocator.None)
             {
-                await RunProjectStepAsync(steps, context, "open", "Opening the IDE", (progress, ct) => projectSteps.OpenIdeAsync(ide, progress, ct, isTrusted: request.NoTrust is false), cancellationToken);
+                await RunProjectStepAsync(steps, context, "open", "Opening the IDE", (progress, ct) => projectSteps.OpenIdeAsync(ide, progress, ct), cancellationToken);
             }
 
             if (ready && runMode is not ProjectRunMode.None)

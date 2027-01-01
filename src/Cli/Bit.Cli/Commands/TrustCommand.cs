@@ -9,7 +9,7 @@ public static class TrustCommand
 {
     public static Command Create(Func<CliServices> services)
     {
-        var pathArgument = new Argument<string?>("path") { Description = "The folder to trust. Default: the git repository around the current folder, or the folder itself.", Arity = ArgumentArity.ZeroOrOne };
+        var pathArgument = new Argument<string?>("path") { Description = "The folder to trust. Default: the git repository around the current folder.", Arity = ArgumentArity.ZeroOrOne };
 
         var command = new Command("trust", "Mark a project folder as trusted for VS Code, Claude Code, Copilot CLI, Codex and Gemini CLI, so its tasks and MCP servers run without prompts.")
         {
@@ -30,16 +30,17 @@ public static class TrustCommand
             {
                 var gitRoot = await cli.Runner.RunAsync(new ProcessSpec { FileName = "git", Arguments = ["rev-parse", "--show-toplevel"], WorkingDirectory = folder }, cancellationToken);
 
-                if (gitRoot.Succeeded && Directory.Exists(gitRoot.Output.Trim()))
-                {
-                    folder = Path.GetFullPath(gitRoot.Output.Trim());
-                }
+                if (gitRoot.Succeeded is false || Directory.Exists(gitRoot.Output.Trim()) is false)
+                    return cli.UsageError("folder-needed", $"{folder} isn't in a git repository. Name the folder to trust, such as bit trust . for this one.");
+
+                folder = Path.GetFullPath(gitRoot.Output.Trim());
             }
 
             cli.Console.Out.MarkupLine($"Trusting [bold]{Markup.Escape(folder)}[/]");
 
             var context = new TrustContext(cli.Environment, cli.Runner);
             var failed = false;
+            var skippedVsCode = false;
 
             foreach (var writer in TrustWriters.All)
             {
@@ -56,10 +57,15 @@ public static class TrustCommand
                 };
 
                 failed |= outcome.Kind is TrustResultKind.Failed;
+                skippedVsCode |= writer is VsCodeTrust && outcome.Kind is TrustResultKind.Skipped;
                 cli.Console.Step(status, text, outcome.Kind is TrustResultKind.Trusted ? null : outcome.Detail);
             }
 
-            cli.Console.Out.MarkupLine("[grey]VS Code keeps its own trust store while it runs; if it was skipped, close VS Code and run bit trust again, or click Trust once.[/]");
+            if (skippedVsCode)
+            {
+                cli.Console.Dim("VS Code keeps its own trust store while it runs: close VS Code and run bit trust again, or click Trust once.");
+            }
+
             return failed ? CliApp.ExitFailed : CliApp.ExitOk;
         });
 

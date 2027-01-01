@@ -2,6 +2,7 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Bit.Cli.Infrastructure;
+using Bit.Cli.Projects;
 using Bit.Cli.Tools;
 using Microsoft.Data.Sqlite;
 using Tomlyn;
@@ -113,7 +114,7 @@ public sealed class ClaudeCodeTrust : TrustWriter
             root["projects"] = projects = [];
         }
 
-        var keys = ProjectKeys(folder, context.Environment);
+        var keys = ProjectKeys(RepositoryRoot(folder, context.Environment), context.Environment);
 
         if (keys.All(k => projects[k] is JsonObject existing && existing["hasTrustDialogAccepted"]?.GetValueKind() is JsonValueKind.True))
             return new TrustOutcome(Name, TrustResultKind.AlreadyTrusted);
@@ -139,6 +140,10 @@ public sealed class ClaudeCodeTrust : TrustWriter
         WriteJson(path, root);
         return new TrustOutcome(Name, TrustResultKind.Trusted, path);
     }
+
+    /// <summary>Claude Code looks a folder up by the root of its repository, and in a worktree by the main checkout's.</summary>
+    private static string RepositoryRoot(string folder, CliEnvironment environment)
+        => ProjectKey.GitCommonDirectory(folder) is { } common && Path.GetFileName(common) is ".git" ? NormalizeFolder(Path.GetDirectoryName(common)!, environment) : folder;
 
     public static IReadOnlyList<string> ProjectKeys(string folder, CliEnvironment environment)
     {
@@ -234,8 +239,10 @@ public sealed class GeminiTrust : TrustWriter
         var path = ConfigPath(context);
         var root = ReadJsonObject(path);
 
-        if (root.Any(p => string.Equals(p.Key, folder, PathComparison(context)) && p.Value?.GetValueKind() is JsonValueKind.String && p.Value.GetValue<string>() is "TRUST_FOLDER"))
-            return new TrustOutcome(Name, TrustResultKind.AlreadyTrusted);
+        if (root.FirstOrDefault(p => string.Equals(p.Key, folder, PathComparison(context))).Value is { } answer)
+            return answer.ToString() is "TRUST_FOLDER" or "TRUST_PARENT"
+                ? new TrustOutcome(Name, TrustResultKind.AlreadyTrusted)
+                : new TrustOutcome(Name, TrustResultKind.Skipped, "Gemini CLI already has a trust setting of yours for this folder");
 
         root[folder] = "TRUST_FOLDER";
         WriteJson(path, root);
@@ -337,33 +344,21 @@ public sealed class VsCodeTrust : TrustWriter
         }
     }
 
-    public static bool TrustSiteInStore(string store)
+    private static void TrustSiteInStore(string store)
     {
-        using var connection = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = store, Mode = SqliteOpenMode.ReadWrite, Pooling = false }.ToString());
-        connection.Open();
+        using var connection = Open(store, SqliteOpenMode.ReadWrite);
 
-        string? existing;
-        using (var read = connection.CreateCommand())
-        {
-            read.CommandText = "SELECT value FROM ItemTable WHERE key = $key";
-            read.Parameters.AddWithValue("$key", TrustedDomainsKey);
-            existing = read.ExecuteScalar() switch
-            {
-                string s => s,
-                byte[] bytes => System.Text.Encoding.UTF8.GetString(bytes),
-                _ => null
-            };
-        }
+        var existing = Read(connection, TrustedDomainsKey);
 
         var domains = string.IsNullOrWhiteSpace(existing) ? new JsonArray() : JsonNode.Parse(existing) as JsonArray;
 
         if (domains is null || domains.Any(d => d?.GetValueKind() is not JsonValueKind.String))
-            return false;
+            return;
 
         var missing = TrustedSites.Where(site => domains.Any(d => string.Equals(d!.GetValue<string>(), site, StringComparison.OrdinalIgnoreCase)) is false).ToArray();
 
         if (missing.Length == 0)
-            return true;
+            return;
 
         foreach (var site in missing)
         {
@@ -376,15 +371,33 @@ public sealed class VsCodeTrust : TrustWriter
         write.Parameters.AddWithValue("$value", domains.ToJsonString());
         write.Parameters.AddWithValue("$text", TrustedDomainsTextKey);
         write.ExecuteNonQuery();
+    }
 
-        return true;
+    private static SqliteConnection Open(string store, SqliteOpenMode mode)
+    {
+        var connection = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = store, Mode = mode, Pooling = false }.ToString());
+        connection.Open();
+        return connection;
+    }
+
+    private static string? Read(SqliteConnection connection, string key)
+    {
+        using var read = connection.CreateCommand();
+        read.CommandText = "SELECT value FROM ItemTable WHERE key = $key";
+        read.Parameters.AddWithValue("$key", key);
+
+        return read.ExecuteScalar() switch
+        {
+            string s => s,
+            byte[] bytes => System.Text.Encoding.UTF8.GetString(bytes),
+            _ => null
+        };
     }
 
     private static void CreateStore(string store)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(store)!);
-        using var connection = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = store, Mode = SqliteOpenMode.ReadWriteCreate, Pooling = false }.ToString());
-        connection.Open();
+        using var connection = Open(store, SqliteOpenMode.ReadWriteCreate);
         using var create = connection.CreateCommand();
         create.CommandText = "CREATE TABLE IF NOT EXISTS ItemTable (key TEXT UNIQUE ON CONFLICT REPLACE, value BLOB)";
         create.ExecuteNonQuery();
@@ -392,8 +405,7 @@ public sealed class VsCodeTrust : TrustWriter
 
     public TrustOutcome TrustInStore(string store, string folder, CliEnvironment environment, bool createKey)
     {
-        using var connection = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = store, Mode = SqliteOpenMode.ReadWrite, Pooling = false }.ToString());
-        connection.Open();
+        using var connection = Open(store, SqliteOpenMode.ReadWrite);
 
         using (var schema = connection.CreateCommand())
         {
@@ -403,18 +415,7 @@ public sealed class VsCodeTrust : TrustWriter
                 return new TrustOutcome(Name, TrustResultKind.Skipped, "the trust store's format isn't one bit knows");
         }
 
-        string? existing;
-        using (var read = connection.CreateCommand())
-        {
-            read.CommandText = "SELECT value FROM ItemTable WHERE key = $key";
-            read.Parameters.AddWithValue("$key", TrustKey);
-            existing = read.ExecuteScalar() switch
-            {
-                string s => s,
-                byte[] bytes => System.Text.Encoding.UTF8.GetString(bytes),
-                _ => null
-            };
-        }
+        var existing = Read(connection, TrustKey);
 
         if (existing is null && createKey is false)
             return new TrustOutcome(Name, TrustResultKind.Skipped, "the trust store's format isn't one bit knows");
