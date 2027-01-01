@@ -10,7 +10,7 @@ The app runs in the browser and as native apps on Android, iOS, macOS and Window
 - **Online or offline.** The user's picture in the header shows whether the app reaches its server, as its own requests find out; back online, what couldn't load, such as the user's profile, loads without a reload.
 - **Networks that let no WebSocket through.** A page on Blazor Server turns interactive there too, over SignalR's long polling.
 <!--#if (signalR == true)-->
-- **The app's own SignalR connection falls back to long polling as well**, on the web and in the native apps, so messages from the server and the AI chat reach the user on such a network. When its first try fails, it is started again once the app is back online.
+- **The app's own SignalR connection falls back to long polling as well**, on the web and in the native apps, so messages from the server and the AI chat reach the user on such a network. When its first try fails, such as in an app opened without a connection, it is tried again until it opens, with the waits it has after an outage: 1, 2, 4 seconds and so on, up to 30.
   - Acceptance: with every WebSocket refused, the connection opens, follows a sign-in and a sign-out, and comes back after an outage.
 <!--#endif-->
 - **A page says while its app is still starting.** A pre-rendered page looks ready before the app behind it runs. After a second a small card at the bottom corner says the page is being made ready, and it goes away once the page answers. When a file the app needs doesn't arrive, it offers a reload instead.
