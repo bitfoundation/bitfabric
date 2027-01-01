@@ -604,7 +604,7 @@
         <value>På skrivbordet och i fickan</value>
     </data>
     <data name="AppsLede" xml:space="preserve">
-        <value>Ett konto och samma pipeline i webbläsaren, på Windows och Mac, och på iPhone, iPad och Android.</value>
+        <value>Ett konto och samma pipeline i webbläsaren, på Windows, Mac och Linux, och på iPhone, iPad och Android.</value>
     </data>
     <data name="AppsWebDetail" xml:space="preserve">
         <value>Valfri aktuell webbläsare. Inget att installera.</value>
@@ -1426,7 +1426,7 @@
         <value>B2B-programvara</value>
     </data>
     <data name="CardSummary" xml:space="preserve">
-        <value>Ett CRM för små säljteam, live på webben, Windows, Mac, iPhone och Android: en pipeline du kan flytta affärer i, planer i tre valutor och en ärlig jämförelse med kalkylark.</value>
+        <value>Ett CRM för små säljteam, live på webben, Windows, Mac, Linux, iPhone och Android: en pipeline du kan flytta affärer i, planer i tre valutor och en ärlig jämförelse med kalkylark.</value>
     </data>
     <data name="CardTag1" xml:space="preserve">
         <value>Pipeline i hero-ytan</value>

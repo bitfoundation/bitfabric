@@ -145,7 +145,7 @@
         <value>Thème et composants</value>
     </data>
     <data name="ThemeSubtitle" xml:space="preserve">
-        <value>Tout ici provient du thème de l’application. Essayez les réglages de thème de l’établi pour le voir changer.</value>
+        <value>Tout ici provient du thème de l’application. Essayez les réglages de thème du Workbench pour le voir changer.</value>
     </data>
     <data name="ThemePrimary" xml:space="preserve">
         <value>Primaire</value>

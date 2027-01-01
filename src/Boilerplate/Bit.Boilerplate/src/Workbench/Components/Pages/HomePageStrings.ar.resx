@@ -169,25 +169,25 @@
         <value>أعد بناء التصميم المعتمد في تطبيقك بالطريقة التي بُني بها باقي التطبيق، واربطه ببيانات حقيقية. ويتبع وكيل الذكاء الاصطناعي الخاص بك الخطوات نفسها.</value>
     </data>
     <data name="HomePagesTitle" xml:space="preserve">
-        <value>الصفحات في منضدة العمل هذه</value>
+        <value>الصفحات في Workbench هذه</value>
     </data>
     <data name="HomePagesSubtitle" xml:space="preserve">
         <value>ابدأ بهذه الصفحات، ثم أضف صفحاتك بجانبها.</value>
     </data>
     <data name="HomeFooter" xml:space="preserve">
-        <value>منضدة العمل جزء من كل مشروع يُنشأ من قالب مشاريع bit. وهي لا تعمل إلا على جهازك ما لم تختر نشرها.</value>
+        <value>Workbench جزء من كل مشروع يُنشأ من قالب مشاريع bit. وهي لا تعمل إلا على جهازك ما لم تختر نشرها.</value>
     </data>
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>صفحتك التالية تبدأ من هنا</value>
     </data>
     <data name="HomeCtaText" xml:space="preserve">
-        <value>اطلب من وكيل الذكاء الاصطناعي الخاص بك أن يصممها في منضدة العمل. سيبني الصفحة ببيانات نموذجية، ويتحقق من كل حالة في متصفح حقيقي، ويعرض عليك لقطات الشاشة قبل كتابة أي كود للواجهة الخلفية.</value>
+        <value>اطلب من وكيل الذكاء الاصطناعي الخاص بك أن يصممها في Workbench. سيبني الصفحة ببيانات نموذجية، ويتحقق من كل حالة في متصفح حقيقي، ويعرض عليك لقطات الشاشة قبل كتابة أي كود للواجهة الخلفية.</value>
     </data>
     <data name="HomeCtaOpen" xml:space="preserve">
-        <value>فتح منضدة العمل</value>
+        <value>فتح Workbench</value>
     </data>
     <data name="HomeCtaPrompt" xml:space="preserve">
-        <value>صمّم صفحة لسجل الطلبات في منضدة العمل، مع حالات التحميل والفراغ والخطأ، وأرني لقطات شاشة للهاتف والحاسوب المكتبي.</value>
+        <value>صمّم صفحة لسجل الطلبات في Workbench، مع حالات التحميل والفراغ والخطأ، وأرني لقطات شاشة للهاتف والحاسوب المكتبي.</value>
     </data>
     <data name="HomeCtaCopy" xml:space="preserve">
         <value>نسخ</value>
@@ -262,7 +262,7 @@
         <value>افتح اللوحات</value>
     </data>
     <data name="HomeAgentPageTitle" xml:space="preserve">
-        <value>منضدة العمل · حيث يعمل وكيل الذكاء الاصطناعي الخاص بك على التطبيق وأنت توجّهه</value>
+        <value>Workbench · حيث يعمل وكيل الذكاء الاصطناعي الخاص بك على التطبيق وأنت توجّهه</value>
     </data>
     <data name="HomeAgentHeadline" xml:space="preserve">
         <value>حيث يعمل وكيل الذكاء الاصطناعي الخاص بك على التطبيق، وأنت توجّهه.</value>
@@ -271,7 +271,7 @@
         <value>يبني وكيل الذكاء الاصطناعي الخاص بك هنا كل صفحة على بيانات تجريبية، في كل سيناريو وكل حالة، ثم يعيد فحصها بعد التغييرات اللاحقة. يشرح لك الأمور في لوحات تفاعلية، وأنت تشير إلى ما يجب تغييره، ولو بصوتك، وتتابع مهامه الطويلة، وتقرّر وتجيب. كل ذلك داخل مشروعك، بمكوّنات تطبيقك وسمته.</value>
     </data>
     <data name="HomeForWhoTitle" xml:space="preserve">
-        <value>لمن صُمّمت منضدة العمل</value>
+        <value>لمن صُمّمت Workbench</value>
     </data>
     <data name="HomeForWhoSubtitle" xml:space="preserve">
         <value>لوكيل الذكاء الاصطناعي الخاص بك في الغالب. وأنت تأتي لتشير وتقرّر وتجيب وترى ما يشرحه.</value>
@@ -352,7 +352,7 @@
         <value>Claude Code أو Codex أو Copilot أو Gemini أو Junie أو Cursor. لا حاجة إلى Claude Design أو Figma.</value>
     </data>
     <data name="HomeCardCustomizeTitle" xml:space="preserve">
-        <value>غيّر منضدة العمل نفسها</value>
+        <value>غيّر Workbench نفسها</value>
     </data>
     <data name="HomeCardCustomizeText" xml:space="preserve">
         <value>اطلب من وكيلك إضافة الأدوات والأجهزة والحالات التي يحتاجها فريقك.</value>

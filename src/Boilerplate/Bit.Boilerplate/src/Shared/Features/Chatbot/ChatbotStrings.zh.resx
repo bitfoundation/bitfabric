@@ -161,7 +161,7 @@
     <value>当前登录身份</value>
   </data>
   <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>已发送。你的代码是 {0}。请妥善保存：在此聊天中输入该代码即可查看我们团队的答复。如果我们有你的邮箱，答复准备好后会写信通知你。</value>
+    <value>已发送。您的代码是 {0}。请妥善保存：在此聊天中输入该代码即可查看我们团队的答复。如果我们有您的邮箱，答复准备好后会写信通知您。</value>
   </data>
   <data name="SupportRequestsTitle" xml:space="preserve">
     <value>支持请求</value>
@@ -218,10 +218,10 @@
     <value>将会发生什么</value>
   </data>
   <data name="AiChatApprovalWaiting" xml:space="preserve">
-    <value>正在等待你的答复</value>
+    <value>正在等待您的答复</value>
   </data>
   <data name="AiChatApprovalClearAppFilesSignOut" xml:space="preserve">
-    <value>你将退出登录</value>
+    <value>您将退出登录</value>
   </data>
   <data name="AiChatApprovalClearAppFilesDeleteConversation" xml:space="preserve">
     <value>此对话将被删除</value>
@@ -254,7 +254,7 @@
     <value>跟我多说说 {0}</value>
   </data>
   <data name="AiChatPanelDictate" xml:space="preserve">
-    <value>语音输入你的消息</value>
+    <value>语音输入您的消息</value>
   </data>
   <data name="AiChatPanelStopDictation" xml:space="preserve">
     <value>停止语音输入</value>
@@ -272,7 +272,7 @@
     <value>停止朗读</value>
   </data>
   <data name="AiChatPanelTranscribing" xml:space="preserve">
-    <value>正在把你说的话转成文字</value>
+    <value>正在把您说的话转成文字</value>
   </data>
   <data name="AiChatPanelSpeechSignInTitle" xml:space="preserve">
     <value>语音功能需要账户</value>
@@ -302,7 +302,7 @@
     <value>AI 助手</value>
   </data>
   <data name="AiChatAnswerCutOff" xml:space="preserve">
-    <value>回答过长，到此为止。你可以让它继续。</value>
+    <value>回答过长，到此为止。您可以让它继续。</value>
   </data>
   <data name="AiChatPanelInitialResponse" xml:space="preserve">
     <value>您好{0}！我是 {1}。有什么可以帮您？</value>
@@ -431,7 +431,7 @@
     <value>向 {0} 咨询这件商品</value>
   </data>
   <data name="StorePromiseAssistantText" xml:space="preserve">
-    <value>我们的 AI 助手 {0} 全天候解答你的问题。</value>
+    <value>我们的 AI 助手 {0} 全天候解答您的问题。</value>
   </data>
   <data name="AssistantCouldNotAnswer" xml:space="preserve">
     <value>{0} 未能回答。请重试。</value>

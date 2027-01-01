@@ -118,7 +118,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
     <data name="WorkbenchTitle" xml:space="preserve">
-        <value>वर्कबेंच</value>
+        <value>Workbench</value>
     </data>
     <data name="DemoUserYas" xml:space="preserve">
         <value>यास</value>
@@ -358,7 +358,7 @@
         <value>कोई टिप्पणी नहीं।</value>
     </data>
     <data name="ReviewSheetMade" xml:space="preserve">
-        <value>वर्कबेंच में बनाई गई, {0}</value>
+        <value>Workbench में बनाई गई, {0}</value>
     </data>
     <data name="ThemePageTitle" xml:space="preserve">
         <value>थीम और कंपोनेंट</value>
@@ -655,7 +655,7 @@
         <value>अभी कोई काम नहीं है। जब कोई एजेंट किसी लंबे काम पर लगता है, जैसे डिप्लॉयमेंट या कोई नया फ़ीचर, तो उसके कदम और आपसे उसके सवाल यहाँ दिखते हैं।</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>एजेंटों के काम सिर्फ़ उसी कंप्यूटर पर दिखते हैं जिस पर यह वर्कबेंच चल रहा है, और उन रिव्यूअर को जिन्हें यह आमंत्रित करता है।</value>
+        <value>एजेंटों के काम सिर्फ़ उसी कंप्यूटर पर दिखते हैं जिस पर यह Workbench चल रहा है, और उन रिव्यूअर को जिन्हें यह आमंत्रित करता है।</value>
     </data>
     <data name="Boards" xml:space="preserve">
         <value>बोर्ड</value>
@@ -697,7 +697,7 @@
         <value>हम क्या डिप्लॉय करते हैं, और कैसे</value>
     </data>
     <data name="DeploymentsBoardSummary" xml:space="preserve">
-        <value>bitfabric और bitplatform जो भी डेमो, साइट, वर्कबेंच और ऐप डिप्लॉय करते हैं, और हर एक किस पर चलता है; फ़ैक्टर चुनें, और जिनमें वे सब हों वे हाइलाइट हो जाएँगे</value>
+        <value>bitfabric और bitplatform जो भी डेमो, साइट, Workbench और ऐप डिप्लॉय करते हैं, और हर एक किस पर चलता है; फ़ैक्टर चुनें, और जिनमें वे सब हों वे हाइलाइट हो जाएँगे</value>
     </data>
     <data name="DeploymentsBoardVersion1" xml:space="preserve">
         <value>पहला संस्करण: bitfabric और bitplatform जो कुछ भी डिप्लॉय करते हैं, और हर एक किस पर चलता है।</value>

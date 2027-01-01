@@ -122,7 +122,7 @@
     <value>Custom color</value>
   </data>
   <data name="CategoryCouldNotBeFound" xml:space="preserve">
-    <value>Category entity could not be found</value>
+    <value>Category could not be found</value>
   </data>
   <data name="EditCategory" xml:space="preserve">
     <value>Edit category</value>

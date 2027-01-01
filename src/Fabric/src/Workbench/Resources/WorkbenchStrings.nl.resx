@@ -118,7 +118,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
     <data name="WorkbenchTitle" xml:space="preserve">
-        <value>Werkbank</value>
+        <value>Workbench</value>
     </data>
     <data name="DemoUserYas" xml:space="preserve">
         <value>Yas</value>
@@ -358,7 +358,7 @@
         <value>Geen opmerkingen.</value>
     </data>
     <data name="ReviewSheetMade" xml:space="preserve">
-        <value>Gemaakt op de werkbank, {0}</value>
+        <value>Gemaakt op de Workbench, {0}</value>
     </data>
     <data name="ThemePageTitle" xml:space="preserve">
         <value>Thema en componenten</value>
@@ -655,7 +655,7 @@
         <value>Nog geen taken. Werkt een agent aan iets langs, zoals een deployment of een nieuwe functie, dan verschijnen zijn stappen en zijn vragen aan jou hier.</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>De taken van de agents zie je alleen op de computer waarop deze werkbank draait, en als beoordelaar die hij uitnodigt.</value>
+        <value>De taken van de agents zie je alleen op de computer waarop deze Workbench draait, en als beoordelaar die hij uitnodigt.</value>
     </data>
     <data name="Boards" xml:space="preserve">
         <value>Borden</value>
@@ -697,7 +697,7 @@
         <value>Wat we deployen, en hoe</value>
     </data>
     <data name="DeploymentsBoardSummary" xml:space="preserve">
-        <value>Elke demo, site, werkbank en app die bitfabric en bitplatform deployen, met waar elk op draait; kies kenmerken om de items op te laten lichten die ze allemaal hebben</value>
+        <value>Elke demo, site, Workbench en app die bitfabric en bitplatform deployen, met waar elk op draait; kies kenmerken om de items op te laten lichten die ze allemaal hebben</value>
     </data>
     <data name="DeploymentsBoardVersion1" xml:space="preserve">
         <value>Eerste versie: alles wat bitfabric en bitplatform deployen, met waar elk op draait.</value>

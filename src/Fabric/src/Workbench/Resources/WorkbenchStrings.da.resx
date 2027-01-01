@@ -118,7 +118,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
     <data name="WorkbenchTitle" xml:space="preserve">
-        <value>Arbejdsbænk</value>
+        <value>Workbench</value>
     </data>
     <data name="DemoUserYas" xml:space="preserve">
         <value>Yas</value>
@@ -358,7 +358,7 @@
         <value>Ingen kommentarer.</value>
     </data>
     <data name="ReviewSheetMade" xml:space="preserve">
-        <value>Lavet i arbejdsbænken, {0}</value>
+        <value>Lavet i Workbench, {0}</value>
     </data>
     <data name="ThemePageTitle" xml:space="preserve">
         <value>Tema og komponenter</value>
@@ -655,7 +655,7 @@
         <value>Ingen opgaver endnu. Når en agent arbejder på noget langt, som en udrulning eller en ny funktion, dukker dens trin og dens spørgsmål til dig op her.</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>Agenternes opgaver vises kun på den computer, denne arbejdsbænk kører på, og for de anmeldere, den inviterer.</value>
+        <value>Agenternes opgaver vises kun på den computer, denne Workbench kører på, og for de anmeldere, den inviterer.</value>
     </data>
     <data name="Boards" xml:space="preserve">
         <value>Tavler</value>
@@ -697,7 +697,7 @@
         <value>Hvad vi udruller, og hvordan</value>
     </data>
     <data name="DeploymentsBoardSummary" xml:space="preserve">
-        <value>Hver demo, hvert site, hver arbejdsbænk og hver app, som bitfabric og bitplatform udruller, og hvad hver af dem kører på; vælg faktorer for at fremhæve dem, der har dem alle</value>
+        <value>Hver demo, hvert site, hver Workbench og hver app, som bitfabric og bitplatform udruller, og hvad hver af dem kører på; vælg faktorer for at fremhæve dem, der har dem alle</value>
     </data>
     <data name="DeploymentsBoardVersion1" xml:space="preserve">
         <value>Første version: alt, hvad bitfabric og bitplatform udruller, og hvad hver af dem kører på.</value>

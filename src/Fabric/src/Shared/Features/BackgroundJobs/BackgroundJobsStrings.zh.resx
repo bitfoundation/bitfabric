@@ -305,7 +305,7 @@
     <value>已完成。Hangfire 会保留一段时间，然后删除。</value>
   </data>
   <data name="BackgroundJobsStateFailedDescription" xml:space="preserve">
-    <value>已用完重试次数。它们会留在这里，直到你重试或删除。</value>
+    <value>已用完重试次数。它们会留在这里，直到您重试或删除。</value>
   </data>
   <data name="BackgroundJobsStateDeletedDescription" xml:space="preserve">
     <value>由某人或 Hangfire 删除。会保留一段时间，然后消失。</value>

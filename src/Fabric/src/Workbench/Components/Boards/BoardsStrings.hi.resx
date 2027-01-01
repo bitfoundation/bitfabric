@@ -121,7 +121,7 @@
         <value>बोर्ड खोजें</value>
     </data>
     <data name="OpenInWorkbench" xml:space="preserve">
-        <value>वर्कबेंच में खोलें</value>
+        <value>Workbench में खोलें</value>
     </data>
     <data name="PreviousScreen" xml:space="preserve">
         <value>पिछली स्क्रीन</value>

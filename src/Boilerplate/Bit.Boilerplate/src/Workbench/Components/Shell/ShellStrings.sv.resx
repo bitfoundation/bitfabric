@@ -193,10 +193,10 @@
         <value>Inget matchar din sökning.</value>
     </data>
     <data name="ToggleWorkbenchTheme" xml:space="preserve">
-        <value>Växla arbetsbänken mellan ljust och mörkt</value>
+        <value>Växla Workbench mellan ljust och mörkt</value>
     </data>
     <data name="WorkbenchLanguage" xml:space="preserve">
-        <value>Arbetsbänkens språk</value>
+        <value>Workbenchs språk</value>
     </data>
     <data name="Backdrop" xml:space="preserve">
         <value>Bakgrund</value>
@@ -319,7 +319,7 @@
         <value>Granskningsstatus</value>
     </data>
     <data name="NoAgentListening" xml:space="preserve">
-        <value>Ingen agent lyssnar. Be din agent att gå igenom granskningskommentarerna på arbetsbänken, så svarar den på var och en här.</value>
+        <value>Ingen agent lyssnar. Be din agent att gå igenom granskningskommentarerna på Workbench, så svarar den på var och en här.</value>
     </data>
     <data name="CommentWaitsForAgent" xml:space="preserve">
         <value>Uppfattat. Så snart en AI-agent ansluter tar den hand om det här åt dig. För att ansluta en ber du bara den AI du använder att köra projektet Workbench.</value>
@@ -553,7 +553,7 @@
         <value>Behåll platshållarna inom klammerparenteser som i originaltexten, annars kan sidan inte visa den här texten.</value>
     </data>
     <data name="MuteReplySound" xml:space="preserve">
-        <value>Stäng av arbetsbänkens ljud</value>
+        <value>Stäng av Workbenchs ljud</value>
     </data>
     <data name="ComponentPanelNote" xml:space="preserve">
         <value>Bara för snabba/enkla ändringar. Skriv allt annat i fliken Granskning så tar agenten hand om det.</value>
@@ -679,10 +679,10 @@
         <value>Dikteringen startade inte. Försök igen eller skriv i stället.</value>
     </data>
     <data name="WorkbenchSections" xml:space="preserve">
-        <value>Arbetsbänkens delar</value>
+        <value>Workbenchs delar</value>
     </data>
     <data name="ShareTitle" xml:space="preserve">
-        <value>Dela arbetsbänken</value>
+        <value>Dela Workbench</value>
     </data>
     <data name="ShareSharedWith" xml:space="preserve">
         <value>Delad med {0}</value>
@@ -697,7 +697,7 @@
         <value>Bara {0} kan öppna den.</value>
     </data>
     <data name="ShareNotTaken" xml:space="preserve">
-        <value>Ingen agent har tagit den än. Om din inte gör det, be den i chatten att dela arbetsbänken med bit share.</value>
+        <value>Ingen agent har tagit den än. Om din inte gör det, be den i chatten att dela Workbench med bit share.</value>
     </data>
     <data name="ShareNotMade" xml:space="preserve">
         <value>Din agent har tagit den men inte skickat länken än. Fråga den i chatten, eller avbryt och be om den igen.</value>
@@ -718,7 +718,7 @@
         <value>Öppna</value>
     </data>
     <data name="ShareReadyNote" xml:space="preserve">
-        <value>Bara {0} kan öppna den, var och en efter en kod som Cloudflare mejlar. Den fungerar så länge den här datorn, arbetsbänken och agentens bit share är igång.</value>
+        <value>Bara {0} kan öppna den, var och en efter en kod som Cloudflare mejlar. Den fungerar så länge den här datorn, Workbench och agentens bit share är igång.</value>
     </data>
     <data name="ShareCanDo" xml:space="preserve">
         <value>Med den här länken kan de</value>
@@ -751,7 +751,7 @@
         <value>Agenten kunde inte skapa länken</value>
     </data>
     <data name="ShareLead" xml:space="preserve">
-        <value>Din agent skapar en offentlig länk till den här arbetsbänken med bit share. Bara e-postadresserna nedan kan öppna den: Cloudflare mejlar först en kod till var och en.</value>
+        <value>Din agent skapar en offentlig länk till den här Workbench med bit share. Bara e-postadresserna nedan kan öppna den: Cloudflare mejlar först en kod till var och en.</value>
     </data>
     <data name="ShareWho" xml:space="preserve">
         <value>Vem som kan öppna den</value>
@@ -763,7 +763,7 @@
         <value>Skriv e-postadresser, som you@example.com, eller *@ och en domän.</value>
     </data>
     <data name="ShareNoAgent" xml:space="preserve">
-        <value>Ingen AI-agent är ansluten till arbetsbänken. Be din att köra den.</value>
+        <value>Ingen AI-agent är ansluten till Workbench. Be din att köra den.</value>
     </data>
     <data name="ShareMayHaveStopped" xml:space="preserve">
         <value>Ingen AI-agent är ansluten, så den här länken kan ha slutat fungera. Öppna den och kontrollera innan du skickar den.</value>
@@ -775,7 +775,7 @@
         <value>Skapa länken</value>
     </data>
     <data name="ShareReady" xml:space="preserve">
-        <value>Din länk till arbetsbänken är klar</value>
+        <value>Din länk till Workbench är klar</value>
     </data>
     <data name="SectionShowAll" xml:space="preserve">
         <value>Visa alla {0}</value>

@@ -118,7 +118,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
     <data name="WorkbenchTitle" xml:space="preserve">
-        <value>Werkbank</value>
+        <value>Workbench</value>
     </data>
     <data name="DemoUserYas" xml:space="preserve">
         <value>Yas</value>
@@ -536,7 +536,7 @@
         <value>Keine Kommentare.</value>
     </data>
     <data name="ReviewSheetMade" xml:space="preserve">
-        <value>Erstellt auf der Werkbank, {0}</value>
+        <value>Erstellt auf der Workbench, {0}</value>
     </data>
     <data name="ThemePageTitle" xml:space="preserve">
         <value>Design und Komponenten</value>
@@ -829,7 +829,7 @@
         <value>Noch keine Aufgabe. Wenn ein Agent an etwas Längerem arbeitet, etwa einer Bereitstellung oder einer neuen Funktion, erscheinen hier seine Schritte und seine Fragen an Sie.</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>Die Aufgaben der Agenten erscheinen nur auf dem Computer, auf dem diese Werkbank läuft, und bei den Reviewern, die sie einlädt.</value>
+        <value>Die Aufgaben der Agenten erscheinen nur auf dem Computer, auf dem diese Workbench läuft, und bei den Reviewern, die sie einlädt.</value>
     </data>
     <data name="ProgressNeedsYouCount" xml:space="preserve">
         <value>{0} warten auf Sie</value>

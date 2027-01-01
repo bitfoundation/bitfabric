@@ -242,7 +242,7 @@
     <value>Passer la commande</value>
   </data>
     <data name="AppHomePlan" xml:space="preserve">
-    <value>Forfait</value>
+    <value>Plan</value>
   </data>
     <data name="AppHomePointTheCameraAtACode" xml:space="preserve">
     <value>Pointez l'appareil photo vers un code...</value>
@@ -377,7 +377,7 @@
     <value>Notre équipe apporte en moyenne plus de 500 améliorations par mois. Votre IA les intègre à votre projet tout en préservant vos propres modifications.</value>
   </data>
     <data name="AppHomePort" xml:space="preserve">
-    <value>Port</value>
+    <value>Migrer</value>
   </data>
     <data name="AppHomeRebrand" xml:space="preserve">
     <value>Changement de marque</value>

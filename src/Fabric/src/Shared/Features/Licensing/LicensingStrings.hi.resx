@@ -152,7 +152,7 @@
     <value>छोटा नाम</value>
   </data>
   <data name="LicenseTeamShortNameHelp" xml:space="preserve">
-    <value>छोटे अक्षर (lowercase), अंक और डैश।</value>
+    <value>अंग्रेज़ी के छोटे अक्षर, अंक और डैश।</value>
   </data>
   <data name="LicenseCreateTeamAndGetLicense" xml:space="preserve">
     <value>टीम बनाएँ और लाइसेंस लें</value>

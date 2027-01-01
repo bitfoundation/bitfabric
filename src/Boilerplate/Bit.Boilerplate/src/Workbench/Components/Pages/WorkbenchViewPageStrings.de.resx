@@ -121,10 +121,10 @@
         <value>Screenshots aller Ansichten (ZIP)</value>
     </data>
     <data name="PageNotFound" xml:space="preserve">
-        <value>Diese Seite ist nicht auf der Werkbank.</value>
+        <value>Diese Seite ist nicht auf der Workbench.</value>
     </data>
     <data name="BackToHome" xml:space="preserve">
-        <value>Zurück zur Startseite der Werkbank</value>
+        <value>Zurück zur Startseite der Workbench</value>
     </data>
     <data name="Tools" xml:space="preserve">
         <value>Werkzeuge</value>
@@ -193,7 +193,7 @@
         <value>Ein Vorsprung von bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>Die Werkbank startet mit fertigen Seiten, etwa dem Design und den Komponenten Ihrer App und ihrer eigenen Einstellungsseite. Übernehmen Sie, was passt, lernen Sie vom Rest und fügen Sie dann Ihre eigenen Seiten daneben hinzu.</value>
+        <value>Die Workbench startet mit fertigen Seiten, etwa dem Design und den Komponenten Ihrer App und ihrer eigenen Einstellungsseite. Übernehmen Sie, was passt, lernen Sie vom Rest und fügen Sie dann Ihre eigenen Seiten daneben hinzu.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>Gefahrlos experimentieren</value>
@@ -202,10 +202,10 @@
         <value>Nichts hier spricht mit Ihrer API oder Datenbank, daher kann eine neue Idee nie Ihre App oder Ihre Daten beschädigen.</value>
     </data>
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
-        <value>Die Werkbank selbst mit KI anpassen</value>
+        <value>Die Workbench selbst mit KI anpassen</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
-        <value>Sie können das Werkzeug selbst ändern, nicht nur die Seiten darin. Bitten Sie Ihren KI-Agenten, die Funktionen der Werkbank zu ändern oder die Werkzeuge, Geräte und Zustände hinzuzufügen, die Ihr Team braucht.</value>
+        <value>Sie können das Werkzeug selbst ändern, nicht nur die Seiten darin. Bitten Sie Ihren KI-Agenten, die Funktionen der Workbench zu ändern oder die Werkzeuge, Geräte und Zustände hinzuzufügen, die Ihr Team braucht.</value>
     </data>
     <data name="CompareVariants" xml:space="preserve">
         <value>Designvarianten</value>

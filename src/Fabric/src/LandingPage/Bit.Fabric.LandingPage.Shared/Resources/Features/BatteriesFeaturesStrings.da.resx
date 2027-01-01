@@ -242,7 +242,7 @@
     <value>Afgiv ordre</value>
   </data>
     <data name="AppHomePlan" xml:space="preserve">
-    <value>Abonnement</value>
+    <value>Plan</value>
   </data>
     <data name="AppHomePointTheCameraAtACode" xml:space="preserve">
     <value>Peg kameraet mod en kode...</value>

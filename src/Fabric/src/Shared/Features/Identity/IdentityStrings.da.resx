@@ -459,7 +459,7 @@ Enheder ud over det logger ind med færre funktioner.</value>
     <value>Kom i gang i dag</value>
   </data>
   <data name="SignUpPanelSubtitle" xml:space="preserve">
-    <value>Opret en ny konto med</value>
+    <value>Opret en ny konto</value>
   </data>
   <data name="Submit" xml:space="preserve">
     <value>Send</value>
@@ -1011,7 +1011,7 @@ Enheder ud over det logger ind med færre funktioner.</value>
     <value>Arbejdsområde</value>
   </data>
   <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
-    <value>Du er ikke medlem af det arbejdsområde, som denne applikation beder om.</value>
+    <value>Du er ikke medlem af det team, som denne applikation beder om.</value>
   </data>
   <data name="OAuthScopeChatDescription" xml:space="preserve">
     <value>Bruge denne apps assistent på dine vegne - stille den spørgsmål og søge i det, den kan søge i. Den kan ikke handle på din enhed.</value>

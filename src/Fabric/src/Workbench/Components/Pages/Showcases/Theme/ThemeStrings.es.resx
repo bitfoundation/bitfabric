@@ -121,7 +121,7 @@
         <value>Tema y componentes</value>
     </data>
     <data name="ThemeSubtitle" xml:space="preserve">
-        <value>Todo lo que ves aquí viene del propio tema de la app. Prueba las opciones de tema del banco de trabajo para ver cómo cambia.</value>
+        <value>Todo lo que ves aquí viene del propio tema de la app. Prueba las opciones de tema del Workbench para ver cómo cambia.</value>
     </data>
     <data name="ThemePrimary" xml:space="preserve">
         <value>Primario</value>

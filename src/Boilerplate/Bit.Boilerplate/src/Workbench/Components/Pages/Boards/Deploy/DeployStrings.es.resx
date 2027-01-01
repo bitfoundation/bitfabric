@@ -247,7 +247,7 @@
         <value>Aplicación web</value>
     </data>
     <data name="DeployBoxLandingPage" xml:space="preserve">
-        <value>Página de inicio</value>
+        <value>Página de destino</value>
     </data>
     <data name="DeployBoxCache" xml:space="preserve">
         <value>Caché (Redis)</value>

@@ -166,7 +166,7 @@
         <value>Un exemple est considéré comme lancé dès que l’une de ses applications est en ligne, et il renvoie alors vers les boutiques. D’ici là, il constitue une liste d’attente.</value>
     </data>
     <data name="ShopOfferTitle" xml:space="preserve">
-        <value>{0}, une boutique en ligne</value>
+        <value>{0}, une boutique déjà lancée</value>
     </data>
     <data name="ShopOfferBody" xml:space="preserve">
         <value>Elle s’ouvre sur une barre d’annonce pour son code promo dans l’application. Fermez-la, et elle reste fermée.</value>

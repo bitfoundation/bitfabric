@@ -176,7 +176,7 @@
     <value>Viktigt</value>
   </data>
     <data name="AppHomeNotAnsweringSince1002" xml:space="preserve">
-    <value>Svara inte sedan 10:02</value>
+    <value>Har inte svarat sedan 10:02</value>
   </data>
   <data name="AppHomeNeverYourDataOrYourUsers" xml:space="preserve">
     <value>Aldrig dina data eller dina användare</value>
@@ -218,7 +218,7 @@
     <value>Brådskande</value>
   </data>
     <data name="AppHomeWorking" xml:space="preserve">
-    <value>Arbetar</value>
+    <value>Fungerar</value>
   </data>
     <data name="AppHomeYourAppSStatus" xml:space="preserve">
     <value>Din apps status</value>

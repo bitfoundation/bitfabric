@@ -193,10 +193,10 @@
         <value>چیزی با جست‌وجوی شما جور نیست.</value>
     </data>
     <data name="ToggleWorkbenchTheme" xml:space="preserve">
-        <value>جابه‌جایی میز کار بین روشن و تیره</value>
+        <value>جابه‌جایی Workbench بین روشن و تیره</value>
     </data>
     <data name="WorkbenchLanguage" xml:space="preserve">
-        <value>زبان میز کار</value>
+        <value>زبان Workbench</value>
     </data>
     <data name="Backdrop" xml:space="preserve">
         <value>پس‌زمینه</value>
@@ -319,7 +319,7 @@
         <value>وضعیت بازبینی</value>
     </data>
     <data name="NoAgentListening" xml:space="preserve">
-        <value>هیچ عاملی گوش‌به‌زنگ نیست. از عاملتان بخواهید نظرهای بازبینی را در میز کار مرور کند تا به تک‌تکشان همین‌جا جواب بدهد.</value>
+        <value>هیچ عاملی گوش‌به‌زنگ نیست. از عاملتان بخواهید نظرهای بازبینی را در Workbench مرور کند تا به تک‌تکشان همین‌جا جواب بدهد.</value>
     </data>
     <data name="CommentWaitsForAgent" xml:space="preserve">
         <value>دریافت شد. به محض این‌که یک عامل هوش مصنوعی وصل شود، این کار برایتان انجام می‌شود. برای وصل شدنش کافی است به هوش مصنوعی‌ای که استفاده می‌کنید بگویید پروژه Workbench را اجرا کند.</value>
@@ -553,7 +553,7 @@
         <value>جای‌نگهدارهای داخل آکولاد را همان‌طور که در متن اصلی آمده‌اند نگه دارید، وگرنه صفحه نمی‌تواند این متن را نشان دهد.</value>
     </data>
     <data name="MuteReplySound" xml:space="preserve">
-        <value>بی‌صدا کردن صداهای میز کار</value>
+        <value>بی‌صدا کردن صداهای Workbench</value>
     </data>
     <data name="ComponentPanelNote" xml:space="preserve">
         <value>فقط برای تغییرهای سریع/ساده. هر چیز دیگری را در زبانه بازبینی بنویسید تا عامل انجامش دهد.</value>
@@ -679,10 +679,10 @@
         <value>تایپ با صدا شروع نشد. دوباره امتحان کنید یا تایپ کنید.</value>
     </data>
     <data name="WorkbenchSections" xml:space="preserve">
-        <value>بخش‌های میز کار</value>
+        <value>بخش‌های Workbench</value>
     </data>
     <data name="ShareTitle" xml:space="preserve">
-        <value>اشتراک‌گذاری میز کار</value>
+        <value>اشتراک‌گذاری Workbench</value>
     </data>
     <data name="ShareSharedWith" xml:space="preserve">
         <value>به اشتراک گذاشته شده با {0}</value>
@@ -697,7 +697,7 @@
         <value>فقط {0} می‌تواند آن را باز کند.</value>
     </data>
     <data name="ShareNotTaken" xml:space="preserve">
-        <value>هنوز هیچ عاملی آن را برنداشته. اگر عامل‌تان برنداشت، در چت از آن بخواهید میز کار را با bit share به اشتراک بگذارد.</value>
+        <value>هنوز هیچ عاملی آن را برنداشته. اگر عامل‌تان برنداشت، در چت از آن بخواهید Workbench را با bit share به اشتراک بگذارد.</value>
     </data>
     <data name="ShareNotMade" xml:space="preserve">
         <value>عامل‌تان این را برداشته ولی هنوز لینک را نفرستاده. در چت از آن بپرسید، یا لغو کنید و دوباره بخواهید.</value>
@@ -718,7 +718,7 @@
         <value>باز کردن</value>
     </data>
     <data name="ShareReadyNote" xml:space="preserve">
-        <value>فقط {0} می‌تواند آن را باز کند، هر کدام پس از کدی که Cloudflare برایش ایمیل می‌کند. تا وقتی این کامپیوتر، میز کار و bit share عامل روشن بمانند کار می‌کند.</value>
+        <value>فقط {0} می‌تواند آن را باز کند، هر کدام پس از کدی که Cloudflare برایش ایمیل می‌کند. تا وقتی این کامپیوتر، Workbench و bit share عامل روشن بمانند کار می‌کند.</value>
     </data>
     <data name="ShareCanDo" xml:space="preserve">
         <value>با این لینک می‌توانند</value>
@@ -751,7 +751,7 @@
         <value>عامل نتوانست لینک را بسازد</value>
     </data>
     <data name="ShareLead" xml:space="preserve">
-        <value>عامل‌تان با bit share یک لینک عمومی به این میز کار می‌سازد. فقط ایمیل‌های زیر می‌توانند آن را باز کنند: Cloudflare اول برای هر کدام یک کد ایمیل می‌کند.</value>
+        <value>عامل‌تان با bit share یک لینک عمومی به این Workbench می‌سازد. فقط ایمیل‌های زیر می‌توانند آن را باز کنند: Cloudflare اول برای هر کدام یک کد ایمیل می‌کند.</value>
     </data>
     <data name="ShareWho" xml:space="preserve">
         <value>چه کسانی می‌توانند بازش کنند</value>
@@ -763,7 +763,7 @@
         <value>آدرس ایمیل بنویسید، مثل you@example.com، یا ⁨*@⁩ و یک دامنه.</value>
     </data>
     <data name="ShareNoAgent" xml:space="preserve">
-        <value>هیچ عاملی به میز کار وصل نیست. از عامل‌تان بخواهید آن را اجرا کند.</value>
+        <value>هیچ عاملی به Workbench وصل نیست. از عامل‌تان بخواهید آن را اجرا کند.</value>
     </data>
     <data name="ShareMayHaveStopped" xml:space="preserve">
         <value>هیچ عاملی وصل نیست، پس شاید این لینک دیگر کار نکند. پیش از فرستادن، یک بار بازش کنید.</value>
@@ -775,7 +775,7 @@
         <value>ساختن لینک</value>
     </data>
     <data name="ShareReady" xml:space="preserve">
-        <value>لینک میز کارتان آماده است</value>
+        <value>لینک Workbench شما آماده است</value>
     </data>
     <data name="SectionShowAll" xml:space="preserve">
         <value>نمایش هر {0} مورد</value>

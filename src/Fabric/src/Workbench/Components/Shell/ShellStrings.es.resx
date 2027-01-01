@@ -199,7 +199,7 @@
         <value>Nada coincide con tu búsqueda.</value>
     </data>
     <data name="ToggleWorkbenchTheme" xml:space="preserve">
-        <value>Cambiar el banco de trabajo entre claro y oscuro</value>
+        <value>Cambiar el Workbench entre claro y oscuro</value>
     </data>
     <data name="Backdrop" xml:space="preserve">
         <value>Fondo</value>
@@ -310,7 +310,7 @@
         <value>Estado de la revisión</value>
     </data>
     <data name="NoAgentListening" xml:space="preserve">
-        <value>Ningún agente está escuchando. Pide a tu agente que repase los comentarios de la revisión en el banco de trabajo y los irá respondiendo aquí uno por uno.</value>
+        <value>Ningún agente está escuchando. Pide a tu agente que repase los comentarios de la revisión en el Workbench y los irá respondiendo aquí uno por uno.</value>
     </data>
     <data name="CommentWaitsForAgent" xml:space="preserve">
         <value>Recibido. En cuanto se conecte un agente de IA, se encargará de esto por ti. Para conectarlo, solo pide a la IA que usas que ejecute el proyecto Workbench.</value>
@@ -490,7 +490,7 @@
         <value>Mantén los marcadores entre llaves tal como están en el texto original; de lo contrario, la página no podrá mostrar este texto.</value>
     </data>
     <data name="MuteReplySound" xml:space="preserve">
-        <value>Silenciar los sonidos del banco de trabajo</value>
+        <value>Silenciar los sonidos del Workbench</value>
     </data>
     <data name="ComponentPanelNote" xml:space="preserve">
         <value>Solo para cambios rápidos/sencillos. Escribe cualquier otra cosa en la pestaña Revisión y el agente se encarga.</value>
@@ -571,7 +571,7 @@
         <value>Puedes explorar, cambiar de vista, hacer capturas y escribir comentarios. Para cambiar cualquier otra cosa hace falta un agente de IA que ejecute el Workbench.</value>
     </data>
     <data name="WorkbenchLanguage" xml:space="preserve">
-        <value>Idioma del banco de trabajo</value>
+        <value>Idioma del Workbench</value>
     </data>
     <data name="ChecksExportAll" xml:space="preserve">
         <value>Exportar todo</value>
@@ -658,10 +658,10 @@
         <value>El dictado no empezó. Vuelve a intentarlo o escribe.</value>
     </data>
     <data name="WorkbenchSections" xml:space="preserve">
-        <value>Secciones del banco de trabajo</value>
+        <value>Secciones del Workbench</value>
     </data>
     <data name="ShareTitle" xml:space="preserve">
-        <value>Compartir el banco de trabajo</value>
+        <value>Compartir el Workbench</value>
     </data>
     <data name="ShareSharedWith" xml:space="preserve">
         <value>Compartido con {0}</value>
@@ -676,7 +676,7 @@
         <value>Solo {0} puede abrirlo.</value>
     </data>
     <data name="ShareNotTaken" xml:space="preserve">
-        <value>Ningún agente la ha tomado todavía. Si el tuyo no lo hace, pídele en el chat que comparta el banco de trabajo con bit share.</value>
+        <value>Ningún agente la ha tomado todavía. Si el tuyo no lo hace, pídele en el chat que comparta el Workbench con bit share.</value>
     </data>
     <data name="ShareNotMade" xml:space="preserve">
         <value>Tu agente la ha tomado, pero aún no ha enviado el enlace. Pregúntale en el chat, o cancela y pídelo de nuevo.</value>
@@ -697,7 +697,7 @@
         <value>Abrir</value>
     </data>
     <data name="ShareReadyNote" xml:space="preserve">
-        <value>Solo {0} puede abrirlo, cada uno tras un código que Cloudflare le envía por correo. Funciona mientras este ordenador, el banco de trabajo y el bit share del agente sigan en marcha.</value>
+        <value>Solo {0} puede abrirlo, cada uno tras un código que Cloudflare le envía por correo. Funciona mientras este ordenador, el Workbench y el bit share del agente sigan en marcha.</value>
     </data>
     <data name="ShareCanDo" xml:space="preserve">
         <value>Con este enlace pueden</value>
@@ -730,7 +730,7 @@
         <value>El agente no pudo crear el enlace</value>
     </data>
     <data name="ShareLead" xml:space="preserve">
-        <value>Tu agente crea un enlace público a este banco de trabajo con bit share. Solo las direcciones de correo de abajo pueden abrirlo: Cloudflare envía primero un código a cada una.</value>
+        <value>Tu agente crea un enlace público a este Workbench con bit share. Solo las direcciones de correo de abajo pueden abrirlo: Cloudflare envía primero un código a cada una.</value>
     </data>
     <data name="ShareWho" xml:space="preserve">
         <value>Quién puede abrirlo</value>
@@ -742,7 +742,7 @@
         <value>Escribe direcciones de correo, como you@example.com, o *@ y un dominio.</value>
     </data>
     <data name="ShareNoAgent" xml:space="preserve">
-        <value>No hay ningún agente de IA conectado al banco de trabajo. Pide al tuyo que lo ejecute.</value>
+        <value>No hay ningún agente de IA conectado al Workbench. Pide al tuyo que lo ejecute.</value>
     </data>
     <data name="ShareMayHaveStopped" xml:space="preserve">
         <value>No hay ningún agente de IA conectado, así que puede que este enlace ya no funcione. Ábrelo para comprobarlo antes de enviarlo.</value>
@@ -754,7 +754,7 @@
         <value>Crear el enlace</value>
     </data>
     <data name="ShareReady" xml:space="preserve">
-        <value>Tu enlace al banco de trabajo está listo</value>
+        <value>Tu enlace al Workbench está listo</value>
     </data>
     <data name="SectionShowAll" xml:space="preserve">
         <value>Mostrar los {0}</value>

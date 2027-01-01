@@ -119,7 +119,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ProductCouldNotBeFound" xml:space="preserve">
-    <value>Entité produit introuvable</value>
+    <value>Produit introuvable</value>
   </data>
   <data name="AltText" xml:space="preserve">
     <value>Texte alternatif</value>

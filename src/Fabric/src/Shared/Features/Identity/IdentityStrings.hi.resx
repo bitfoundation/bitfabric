@@ -167,11 +167,11 @@
     <comment>Error when passwords do not have a lowercase letter</comment>
   </data>
   <data name="PasswordRequiresNonAlphanumeric" xml:space="preserve">
-    <value>पासवर्ड में कम से कम एक गैर-अक्षर-संख्या चरित्र होना चाहिए।</value>
+    <value>पासवर्ड में कम से कम एक चिह्न होना चाहिए, जैसे ! या @।</value>
     <comment>Error when password does not have enough non alphanumeric characters</comment>
   </data>
   <data name="PasswordRequiresUpper" xml:space="preserve">
-    <value>पासवर्ड में कम से कम एक महत्तम अक्षर ('A'-'Z') होना चाहिए।</value>
+    <value>पासवर्ड में कम से कम एक बड़ा अंग्रेज़ी अक्षर ('A'-'Z') होना चाहिए।</value>
     <comment>Error when passwords do not have an uppercase letter</comment>
   </data>
   <data name="PasswordTooShort" xml:space="preserve">
@@ -221,14 +221,14 @@
     <value>सत्र</value>
   </data>
   <data name="SessionsSubtitle" xml:space="preserve">
-    <value>एकाधिक उपकरणों पर आपके सक्रिय सत्र</value>
+    <value>एकाधिक डिवाइसों पर आपके सक्रिय सत्र</value>
   </data>
   <data name="CurrentSession" xml:space="preserve">
     <value>वर्तमान सत्र</value>
   </data>
   <data name="PrivilegedDeviceLimitMessage" xml:space="preserve">
-    <value>पूर्ण पहुँच वाले उपकरण: {0} में से {1}, आपके पूरे खाते में।
-इससे ज़्यादा उपकरण कम सुविधाओं के साथ साइन इन होते हैं।</value>
+    <value>पूर्ण पहुँच वाले डिवाइस: {0} में से {1}, आपके पूरे खाते में।
+इससे ज़्यादा डिवाइस कम सुविधाओं के साथ साइन इन होते हैं।</value>
   </data>
   <data name="OtherSessions" xml:space="preserve">
     <value>अन्य सत्र</value>
@@ -480,7 +480,7 @@
     <value>आज ही शुरू करें</value>
   </data>
   <data name="SignUpPanelSubtitle" xml:space="preserve">
-    <value>के साथ नया खाता बनाएँ</value>
+    <value>नया खाता बनाएँ</value>
   </data>
   <data name="Submit" xml:space="preserve">
     <value>जमा करें</value>
@@ -537,13 +537,13 @@
     <value>ऑथेंटिकेटर ऐप उपयोग करने के लिए निम्नलिखित चरणों का पालन करें:</value>
   </data>
   <data name="TfaConfigureAutAppStep1" xml:space="preserve">
-    <value>{0} और {1} के लिए Google Authenticator जैसा दो-कारक ऑथेंटिकेटर ऐप डाउनलोड करें।</value>
+    <value>{0} और {1} के लिए Google Authenticator जैसा ऑथेंटिकेटर ऐप डाउनलोड करें।</value>
   </data>
   <data name="TfaConfigureAutAppStep2" xml:space="preserve">
-    <value>QR कोड स्कैन/क्लिक करें या दो-कारक ऑथेंटिकेटर ऐप में निम्न कुंजी दर्ज करें (स्पेस और केसिंग मायने नहीं रखते):</value>
+    <value>QR कोड स्कैन/क्लिक करें या ऑथेंटिकेटर ऐप में निम्न कुंजी दर्ज करें (स्पेस और केसिंग मायने नहीं रखते):</value>
   </data>
   <data name="TfaConfigureAutAppStep3" xml:space="preserve">
-    <value>एक बार QR कोड स्कैन या ऊपर कुंजी इनपुट करने के बाद, आपका दो-कारक प्रमाणीकरण ऐप आपको अद्वितीय कोड प्रदान करेगा। नीचे पुष्टि बॉक्स में कोड दर्ज करें।</value>
+    <value>एक बार QR कोड स्कैन या ऊपर कुंजी इनपुट करने के बाद, आपका ऑथेंटिकेटर ऐप आपको अद्वितीय कोड प्रदान करेगा। नीचे पुष्टि बॉक्स में कोड दर्ज करें।</value>
   </data>
   <data name="SignOutOfAllDevicesWarningMessage" xml:space="preserve">
     <value>आपकी सुरक्षा के लिए, कुछ ही मिनटों में इस डिवाइस सहित आपके सभी डिवाइसों से आपको साइन आउट कर दिया जाएगा। कृपया फिर से साइन इन करें।</value>
@@ -834,13 +834,13 @@
     <value>आपकी खोज से कोई सत्र मेल नहीं खाता।</value>
   </data>
   <data name="TfaVerificationCodeRequiredMessage" xml:space="preserve">
-    <value>अपने प्रमाणक ऐप से 6 अंकों का कोड दर्ज करें।</value>
+    <value>अपने ऑथेंटिकेटर ऐप से 6 अंकों का कोड दर्ज करें।</value>
   </data>
   <data name="TfaOpenInAuthenticatorAppTitle" xml:space="preserve">
-    <value>इस खाते को अपने प्रमाणक ऐप में खोलें</value>
+    <value>इस खाते को अपने ऑथेंटिकेटर ऐप में खोलें</value>
   </data>
   <data name="TfaQrCodeAlt" xml:space="preserve">
-    <value>आपके प्रमाणक ऐप को सेट करने के लिए QR कोड</value>
+    <value>आपके ऑथेंटिकेटर ऐप को सेट करने के लिए QR कोड</value>
   </data>
   <data name="SessionNoLongerValidMessage" xml:space="preserve">
     <value>यह सत्र अब मान्य नहीं है। कृपया फिर से साइन इन करें।</value>
@@ -1032,13 +1032,13 @@
     <value>कार्यक्षेत्र</value>
   </data>
   <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
-    <value>यह एप्लिकेशन जिस कार्यक्षेत्र की माँग कर रहा है, आप उसके सदस्य नहीं हैं।</value>
+    <value>यह एप्लिकेशन जिस टीम की माँग कर रहा है, आप उसके सदस्य नहीं हैं।</value>
   </data>
   <data name="OAuthScopeChatDescription" xml:space="preserve">
     <value>आपकी ओर से इस ऐप के सहायक का उपयोग करना - उससे सवाल पूछना और जो वह खोज सकता है उसे खोजना। यह आपके डिवाइस पर कुछ नहीं कर सकता।</value>
   </data>
   <data name="ResetPasswordTwoFactorCodeRequired" xml:space="preserve">
-    <value>इस खाते के लिए दो-चरणीय प्रमाणीकरण चालू है। अपने ऑथेंटिकेटर ऐप से कोई कोड या अपने रिकवरी कोड में से कोई एक दर्ज करें।</value>
+    <value>इस खाते के लिए दो-कारक प्रमाणीकरण चालू है। अपने ऑथेंटिकेटर ऐप से कोई कोड या अपने रिकवरी कोड में से कोई एक दर्ज करें।</value>
   </data>
   <data name="AccountAlreadyExistsShortText" xml:space="preserve">
     <value>इस फ़ोन नंबर से आपका पहले से एक bit Fabric खाता है। अगर आपने अभी साइन अप करने की कोशिश की थी, तो इसके बजाय साइन इन करें।</value>
@@ -1047,7 +1047,7 @@
     <value>अधिकृत एप्लिकेशन</value>
   </data>
   <data name="OAuthSessionsHint" xml:space="preserve">
-    <value>ये उपकरण नहीं हैं, इसलिए पूर्ण सुविधाओं के लिए अनुमत उपकरणों में नहीं गिने जाते। हर एक को अलग से रद्द किया जाता है।</value>
+    <value>ये डिवाइस नहीं हैं, इसलिए पूर्ण सुविधाओं के लिए अनुमत डिवाइसों में नहीं गिने जाते। हर एक को अलग से रद्द किया जाता है।</value>
   </data>
   <data name="OAuthSessionRevokeConfirmMessage" xml:space="preserve">
     <value>{0} की पहुँच रद्द करें? दोबारा अनुमति मिलने तक यह काम नहीं करेगा।</value>
@@ -1104,10 +1104,10 @@
     <value>सूचना भेजें</value>
   </data>
   <data name="PickAUserGroup" xml:space="preserve">
-    <value>सदस्य, विशेषताएं और कोटा देखने के लिए कोई उपयोगकर्ता समूह चुनें</value>
+    <value>सदस्य, सुविधाएँ और कोटा देखने के लिए कोई उपयोगकर्ता समूह चुनें</value>
   </data>
   <data name="PickAUser" xml:space="preserve">
-    <value>प्रोफ़ाइल, सत्र, विशेषताएं और कोटा देखने के लिए कोई उपयोगकर्ता चुनें</value>
+    <value>प्रोफ़ाइल, सत्र, सुविधाएँ और कोटा देखने के लिए कोई उपयोगकर्ता चुनें</value>
   </data>
   <data name="Rename" xml:space="preserve">
     <value>नाम बदलें</value>
@@ -1137,13 +1137,13 @@
     <value>1 उपयोगकर्ता समूह</value>
   </data>
   <data name="SearchFeaturesPlaceholder" xml:space="preserve">
-    <value>विशेषताएं खोजें</value>
+    <value>सुविधाएँ खोजें</value>
   </data>
   <data name="FeaturesGrantedCount" xml:space="preserve">
     <value>{1} में से {0} दी गईं</value>
   </data>
   <data name="FeatureGroupCheckboxHint" xml:space="preserve">
-    <value>नीचे दिखाई गई इस समूह की हर विशेषता देता है या वापस लेता है।</value>
+    <value>नीचे दिखाई गई इस समूह की हर सुविधा देता है या वापस लेता है।</value>
   </data>
   <data name="FromUserGroup" xml:space="preserve">
     <value>{0} से</value>

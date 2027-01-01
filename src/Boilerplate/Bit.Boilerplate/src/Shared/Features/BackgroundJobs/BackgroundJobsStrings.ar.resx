@@ -206,7 +206,7 @@
     <value>حذف المهمة #{0}؟ لن تُشغَّل.</value>
   </data>
   <data name="BackgroundJobsDeleteMany" xml:space="preserve">
-    <value>حذف {0} مهمة؟ لن تُشغَّل.</value>
+    <value>حذف المهام؟ عددها {0}، ولن تُشغَّل.</value>
   </data>
   <data name="BackgroundJobsRuns" xml:space="preserve">
     <value>موعد التشغيل</value>
@@ -224,13 +224,13 @@
     <value>عادت المهمة #{0} إلى قائمة انتظارها.</value>
   </data>
   <data name="BackgroundJobsRequeuedMany" xml:space="preserve">
-    <value>عادت {0} مهمة إلى قوائم انتظارها.</value>
+    <value>عادت المهام إلى قوائم انتظارها. عددها: {0}.</value>
   </data>
   <data name="BackgroundJobsDeletedOne" xml:space="preserve">
     <value>حُذفت المهمة #{0}.</value>
   </data>
   <data name="BackgroundJobsDeletedMany" xml:space="preserve">
-    <value>حُذفت {0} مهمة.</value>
+    <value>حُذفت المهام. عددها: {0}.</value>
   </data>
   <data name="BackgroundJobsRecurringStarted" xml:space="preserve">
     <value>بدأ {0}.</value>
@@ -320,13 +320,13 @@
     <value>{0} ث</value>
   </data>
   <data name="BackgroundJobsMinutes" xml:space="preserve">
-    <value>{0} دقيقة</value>
+    <value>{0} د</value>
   </data>
   <data name="BackgroundJobsHours" xml:space="preserve">
-    <value>{0} ساعة</value>
+    <value>{0} س</value>
   </data>
   <data name="BackgroundJobsDays" xml:space="preserve">
-    <value>{0} يوم</value>
+    <value>{0} ي</value>
   </data>
   <data name="BackgroundJobsInFuture" xml:space="preserve">
     <value>بعد {0}</value>
@@ -338,22 +338,22 @@
     <value>{0} مللي ثانية</value>
   </data>
   <data name="BackgroundJobsMinutesSeconds" xml:space="preserve">
-    <value>{0} دقيقة و{1} ث</value>
+    <value>{0} د و{1} ث</value>
   </data>
   <data name="BackgroundJobsHoursMinutes" xml:space="preserve">
-    <value>{0} ساعة و{1} دقيقة</value>
+    <value>{0} س و{1} د</value>
   </data>
   <data name="BackgroundJobsEveryMinute" xml:space="preserve">
     <value>كل دقيقة</value>
   </data>
   <data name="BackgroundJobsEveryMinutes" xml:space="preserve">
-    <value>كل {0} دقيقة</value>
+    <value>كل {0} د</value>
   </data>
   <data name="BackgroundJobsEveryHourAtMinute" xml:space="preserve">
     <value>كل ساعة، عند الدقيقة {0}</value>
   </data>
   <data name="BackgroundJobsEveryHoursAtMinute" xml:space="preserve">
-    <value>كل {0} ساعة، عند الدقيقة {1}</value>
+    <value>كل {0} س، عند الدقيقة {1}</value>
   </data>
   <data name="BackgroundJobsEveryDayAt" xml:space="preserve">
     <value>يوميًا الساعة {0}</value>

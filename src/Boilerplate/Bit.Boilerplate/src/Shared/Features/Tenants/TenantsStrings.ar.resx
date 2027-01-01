@@ -311,13 +311,13 @@
     <value>1 مجموعة مستخدمين في {0}</value>
   </data>
   <data name="UserGroupsCountInTenant" xml:space="preserve">
-    <value>{0} مجموعة مستخدمين في {1}</value>
+    <value>عدد مجموعات المستخدمين في {1}: {0}</value>
   </data>
   <data name="OneUserInTenant" xml:space="preserve">
     <value>1 مستخدم في {0}</value>
   </data>
   <data name="UsersCountInTenant" xml:space="preserve">
-    <value>{0} مستخدم في {1}</value>
+    <value>عدد المستخدمين في {1}: {0}</value>
   </data>
   <data name="OneUserInAllTenants" xml:space="preserve">
     <value>1 مستخدم في كل المستأجرين</value>

@@ -121,10 +121,10 @@
         <value>所有视图的截图（ZIP）</value>
     </data>
     <data name="PageNotFound" xml:space="preserve">
-        <value>工作台中没有这个页面。</value>
+        <value>Workbench 中没有这个页面。</value>
     </data>
     <data name="BackToHome" xml:space="preserve">
-        <value>返回工作台首页</value>
+        <value>返回 Workbench 首页</value>
     </data>
     <data name="Tools" xml:space="preserve">
         <value>工具</value>
@@ -193,7 +193,7 @@
         <value>bitplatform 助您快人一步</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>工作台自带现成的页面，例如您应用的主题与组件以及它自己的设置页面。合适的直接复用，其余的用来借鉴，然后在旁边添加您自己的页面。</value>
+        <value>Workbench 自带现成的页面，例如您应用的主题与组件以及它自己的设置页面。合适的直接复用，其余的用来借鉴，然后在旁边添加您自己的页面。</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>放心尝试</value>
@@ -202,10 +202,10 @@
         <value>这里的一切都不会连接您的 API 或数据库，因此尝试新想法永远不会破坏您的应用或数据。</value>
     </data>
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
-        <value>用 AI 定制工作台本身</value>
+        <value>用 AI 定制 Workbench 本身</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
-        <value>可以修改的不只是其中的页面，还有这个工具本身。让你的 AI 智能体修改工作台的功能，或者添加团队需要的工具、设备和状态。</value>
+        <value>可以修改的不只是其中的页面，还有这个工具本身。让你的 AI 智能体修改 Workbench 的功能，或者添加团队需要的工具、设备和状态。</value>
     </data>
     <data name="CompareVariants" xml:space="preserve">
         <value>设计方案</value>

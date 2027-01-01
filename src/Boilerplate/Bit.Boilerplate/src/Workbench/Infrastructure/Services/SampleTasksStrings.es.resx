@@ -208,7 +208,7 @@
         <value>Planificar el trabajo en 6 tareas</value>
     </data>
     <data name="SampleFeatureStepDesign" xml:space="preserve">
-        <value>Aprobar el diseño en el banco de trabajo</value>
+        <value>Aprobar el diseño en el Workbench</value>
     </data>
     <data name="SampleFeatureStepLedger" xml:space="preserve">
         <value>Construir el registro de puntos y su API</value>

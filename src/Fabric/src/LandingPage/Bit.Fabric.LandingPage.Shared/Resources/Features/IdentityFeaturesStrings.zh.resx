@@ -239,13 +239,13 @@
     <value>通过电子邮件给我发送链接</value>
   </data>
     <data name="AppHomeEnterTheCodeFromYourApp" xml:space="preserve">
-    <value>输入应用中的代码</value>
+    <value>输入应用中的验证码</value>
   </data>
     <data name="AppHomeEnterTheCodeWeSent" xml:space="preserve">
-    <value>输入我们发送的代码</value>
+    <value>输入我们发送的验证码</value>
   </data>
     <data name="AppHomeEnterTheCodeWeSentBeforeYouDelete" xml:space="preserve">
-    <value>删除 Lucas 前，请输入我们发送的代码。</value>
+    <value>删除 Lucas 前，请输入我们发送的验证码。</value>
   </data>
     <data name="AppHomeExports" xml:space="preserve">
     <value>导出</value>
@@ -281,7 +281,7 @@
     <value>笔记本电脑</value>
   </data>
     <data name="AppHomeLetTheAppReadThisOneCode" xml:space="preserve">
-    <value>允许应用读取这一个代码吗？</value>
+    <value>允许应用读取这一个验证码吗？</value>
   </data>
     <data name="AppHomeMember" xml:space="preserve">
     <value>成员</value>
@@ -299,7 +299,7 @@
     <value>再证明一次是你</value>
   </data>
     <data name="AppHomeOneTapAndTheCodeIsInNothingToCopy" xml:space="preserve">
-    <value>轻点一下，代码就会自动输入。无需复制。</value>
+    <value>轻点一下，验证码就会自动输入。无需复制。</value>
   </data>
     <data name="AppHomeOrderMeTwoBlueMugsOnYourappCom" xml:space="preserve">
     <value>在 yourapp.com 上给我订两个蓝色马克杯</value>
@@ -323,10 +323,10 @@
     <value>假设 Sara 的方案允许同时使用两台设备。她在手机上登录……</value>
   </data>
     <data name="AppHomeSendCode" xml:space="preserve">
-    <value>发送代码</value>
+    <value>发送验证码</value>
   </data>
     <data name="AppHomeServed" xml:space="preserve">
-    <value>已提供</value>
+    <value>已放行</value>
   </data>
     <data name="AppHomeShipTheSpringMenu" xml:space="preserve">
     <value>发布春季菜单</value>
@@ -428,7 +428,7 @@
     <value>你已登录</value>
   </data>
     <data name="AppHomeYourCodeIs" xml:space="preserve">
-    <value>你的代码是 {0}</value>
+    <value>你的验证码是 {0}</value>
   </data>
     <data name="AppHomeYourPlanAllowsAtOnce" xml:space="preserve">
     <value>你的套餐允许同时使用 {0}。</value>
@@ -479,7 +479,7 @@
     <value>像流媒体服务一样，限制一个账户可同时使用的设备数量。</value>
   </data>
     <data name="AppHomeNoIdentityProviderToPayAndYourUsers" xml:space="preserve">
-    <value>没有随你成长按用户收费的身份提供商，用户账户也保留在你自己的数据库中。注册和新用户引导都是你自己的代码，你的 AI 可以随你心意调整，这对每家初创公司都很重要。</value>
+    <value>没有随你成长按用户收费的身份提供商，用户账户也保留在你自己的数据库中。注册和新用户引导都是你自己的验证码，你的 AI 可以随你心意调整，这对每家初创公司都很重要。</value>
   </data>
     <data name="AppHomeOneTapWithGoogleAppleMicrosoftAndThe" xml:space="preserve">
     <value>只需轻点一下 Google、Apple、Microsoft 等服务，用户即可登录，无需其他服务增加的额外步骤。</value>

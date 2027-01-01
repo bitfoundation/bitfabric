@@ -208,7 +208,7 @@
         <value>Die Arbeit in 6 Aufgaben planen</value>
     </data>
     <data name="SampleFeatureStepDesign" xml:space="preserve">
-        <value>Das Design in der Werkbank freigeben</value>
+        <value>Das Design in der Workbench freigeben</value>
     </data>
     <data name="SampleFeatureStepLedger" xml:space="preserve">
         <value>Das Punktekonto und seine API bauen</value>

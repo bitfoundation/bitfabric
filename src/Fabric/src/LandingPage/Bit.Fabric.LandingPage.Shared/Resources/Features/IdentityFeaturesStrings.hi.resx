@@ -326,10 +326,10 @@
     <value>कोड भेजें</value>
   </data>
     <data name="AppHomeServed" xml:space="preserve">
-    <value>सर्व किया गया</value>
+    <value>जाने दिए गए</value>
   </data>
     <data name="AppHomeShipTheSpringMenu" xml:space="preserve">
-    <value>स्प्रिंग मेन्यू भेजें</value>
+    <value>स्प्रिंग मेन्यू प्रकाशित करें</value>
   </data>
     <data name="AppHomeSignInWithFaceID" xml:space="preserve">
     <value>Face ID से साइन इन करें</value>
@@ -347,7 +347,7 @@
     <value>2 घंटे पहले साइन इन किया गया</value>
   </data>
     <data name="AppHomeSignedInOn" xml:space="preserve">
-    <value>साइन इन किया गया</value>
+    <value>साइन इन किए गए डिवाइस</value>
   </data>
     <data name="AppHomeSignedInWithTwoDifferentProofs" xml:space="preserve">
     <value>दो अलग-अलग प्रमाणों के साथ साइन इन किया गया।</value>
@@ -440,7 +440,7 @@
     <value>या अपने ईमेल से</value>
   </data>
     <data name="AppHomeOfDevices" xml:space="preserve">
-    <value>{0} में से {1} डिवाइस</value>
+    <value>{1} में से {0} डिवाइस</value>
   </data>
     <data name="AppHomeFilledInByItself" xml:space="preserve">
     <value>✓ अपने-आप भर गया</value>

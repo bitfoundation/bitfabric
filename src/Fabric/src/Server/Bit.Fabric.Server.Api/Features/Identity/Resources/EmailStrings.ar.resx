@@ -143,10 +143,10 @@
     <value>يعمل الرمز لمدة دقيقة واحدة.</value>
   </data>
   <data name="EmailCodeValidMinutes" xml:space="preserve">
-    <value>يعمل الرمز لمدة {0} دقيقة.</value>
+    <value>مدة صلاحية الرمز بالدقائق: {0}.</value>
   </data>
   <data name="EmailCodeValidHours" xml:space="preserve">
-    <value>يعمل الرمز لمدة {0} ساعة.</value>
+    <value>مدة صلاحية الرمز بالساعات: {0}.</value>
   </data>
   <data name="SignInButton" xml:space="preserve">
     <value>تسجيل الدخول</value>
@@ -212,7 +212,7 @@
     <value>طلب شخص ما تسجيل الدخول إلى bit Fabric بعنوان البريد الإلكتروني هذا. إذا لم تكن أنت، يمكنك تجاهل هذه الرسالة.</value>
   </data>
   <data name="TwoFactorCodeSubject" xml:space="preserve">
-    <value>{0} هو رمز التحقق بخطوتين الخاص بك في bit Fabric</value>
+    <value>{0} هو رمز المصادقة الثنائية الخاص بك في bit Fabric</value>
   </data>
   <data name="TwoFactorHeading" xml:space="preserve">
     <value>أكمل تسجيل الدخول</value>

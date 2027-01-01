@@ -342,7 +342,7 @@
     <value>Modifier</value>
   </data>
   <data name="FileUploadFailed" xml:space="preserve">
-    <value>Une erreur s’est produite lors du téléchargement du fichier</value>
+    <value>Une erreur s’est produite lors de l'envoi du fichier</value>
   </data>
   <data name="HomeMessage" xml:space="preserve">
     <value>Tout ce que vous voyez fonctionne déjà, sur le web, Android, iOS, Windows et macOS. Appropriez-vous-le et publiez.</value>
@@ -1479,7 +1479,7 @@
     <value>Supprimé</value>
   </data>
   <data name="AuditActionSignedIn" xml:space="preserve">
-    <value>Connecté</value>
+    <value>Connexion</value>
   </data>
   <data name="AuditActionSignInFailed" xml:space="preserve">
     <value>Échec de connexion</value>

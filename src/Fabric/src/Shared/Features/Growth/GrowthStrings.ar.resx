@@ -257,7 +257,7 @@
     <value>الأيام حتى الترخيص</value>
   </data>
   <data name="GrowthDays" xml:space="preserve">
-    <value>{0} يوم</value>
+    <value>{0} ي</value>
   </data>
   <data name="GrowthOneDay" xml:space="preserve">
     <value>يوم واحد</value>

@@ -277,7 +277,7 @@
         <value>حُفظ. يتابع {0} دون أن يراه أبدًا.</value>
     </data>
     <data name="ProgressSecretOnlyHere" xml:space="preserve">
-        <value>لا يقبل الأسرار إلا الحاسوب الذي تعمل عليه منضدة العمل هذه.</value>
+        <value>لا يقبل الأسرار إلا الحاسوب الذي تعمل عليه Workbench هذه.</value>
     </data>
     <data name="ProgressSecretAnswered" xml:space="preserve">
         <value>حُفظ ولن يُعرض</value>
@@ -316,10 +316,10 @@
         <value>يناديك عندما يحتاجك</value>
     </data>
     <data name="ProgressGuideSoundText" xml:space="preserve">
-        <value>يُسمع صوت عندما يسألك وكيل عن شيء، ما لم تكن منضدة العمل صامتة، ويعدّ عنوان التبويب ما ينتظرك. فعّل الإشعارات في نشاط أي مهمة أو في تبويب المراجعة لأي صفحة لتصلك حتى وأنت في تطبيق آخر.</value>
+        <value>يُسمع صوت عندما يسألك وكيل عن شيء، ما لم تكن Workbench صامتة، ويعدّ عنوان التبويب ما ينتظرك. فعّل الإشعارات في نشاط أي مهمة أو في تبويب المراجعة لأي صفحة لتصلك حتى وأنت في تطبيق آخر.</value>
     </data>
     <data name="ProgressRunningFrom" xml:space="preserve">
-        <value>تعرض منضدة العمل هذه شيفرة {0}</value>
+        <value>تعرض Workbench هذه شيفرة {0}</value>
     </data>
     <data name="ProgressReport" xml:space="preserve">
         <value>التقرير</value>

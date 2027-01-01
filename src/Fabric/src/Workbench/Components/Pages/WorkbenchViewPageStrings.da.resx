@@ -121,10 +121,10 @@
         <value>Skærmbilleder af alle visninger (ZIP)</value>
     </data>
     <data name="PageNotFound" xml:space="preserve">
-        <value>Denne side findes ikke i arbejdsbænken.</value>
+        <value>Denne side findes ikke i Workbench.</value>
     </data>
     <data name="BackToHome" xml:space="preserve">
-        <value>Tilbage til arbejdsbænkens forside</value>
+        <value>Tilbage til Workbenchs forside</value>
     </data>
     <data name="Tools" xml:space="preserve">
         <value>Værktøjer</value>
@@ -190,7 +190,7 @@
         <value>Et forspring fra bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>Arbejdsbænken starter med færdige sider, f.eks. en AI-assistent og din apps egen indstillingsside. Genbrug det, der passer, lær af resten, og tilføj så dine egne sider ved siden af dem.</value>
+        <value>Workbench starter med færdige sider, f.eks. en AI-assistent og din apps egen indstillingsside. Genbrug det, der passer, lær af resten, og tilføj så dine egne sider ved siden af dem.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>Trygt at eksperimentere</value>
@@ -199,10 +199,10 @@
         <value>Intet her taler med dit API eller din database, så når du prøver en ny idé, ødelægger det aldrig din app eller dine data.</value>
     </data>
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
-        <value>Tilpas selve arbejdsbænken med AI</value>
+        <value>Tilpas selve Workbench med AI</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
-        <value>Du kan ændre selve værktøjet, ikke kun siderne i det. Bed din AI-agent om at ændre arbejdsbænkens funktioner eller om at tilføje de værktøjer, enheder og tilstande, dit team har brug for.</value>
+        <value>Du kan ændre selve værktøjet, ikke kun siderne i det. Bed din AI-agent om at ændre Workbenchs funktioner eller om at tilføje de værktøjer, enheder og tilstande, dit team har brug for.</value>
     </data>
     <data name="CompareVariants" xml:space="preserve">
         <value>Designmuligheder</value>
@@ -259,7 +259,7 @@
         <value>Et designværktøj til flere apps</value>
     </data>
     <data name="HomeWhyManyAppsText" xml:space="preserve">
-        <value>Tilføj dine forskellige apps her, hver med sit eget tema, sådan som denne arbejdsbænk har en landingsside med sit eget udseende ved siden af appens sider.</value>
+        <value>Tilføj dine forskellige apps her, hver med sit eget tema, sådan som denne Workbench har en landingsside med sit eget udseende ved siden af appens sider.</value>
     </data>
     <data name="HomeWhyProgressTitle" xml:space="preserve">
         <value>Følg lange opgaver, svar med et klik</value>

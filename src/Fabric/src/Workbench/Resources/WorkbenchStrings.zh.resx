@@ -118,7 +118,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
     <data name="WorkbenchTitle" xml:space="preserve">
-        <value>工作台</value>
+        <value>Workbench</value>
     </data>
     <data name="DemoUserYas" xml:space="preserve">
         <value>亚斯</value>
@@ -358,7 +358,7 @@
         <value>没有评论。</value>
     </data>
     <data name="ReviewSheetMade" xml:space="preserve">
-        <value>由工作台生成，{0}</value>
+        <value>由 Workbench 生成，{0}</value>
     </data>
     <data name="ThemePageTitle" xml:space="preserve">
         <value>主题与组件</value>
@@ -655,7 +655,7 @@
         <value>还没有任务。当智能体处理部署或新功能这类长任务时，它的步骤和要问您的问题会显示在这里。</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>智能体的任务只在运行此工作台的电脑上显示，并向它邀请的评审人显示。</value>
+        <value>智能体的任务只在运行此 Workbench 的电脑上显示，并向它邀请的评审人显示。</value>
     </data>
     <data name="Boards" xml:space="preserve">
         <value>展板</value>
@@ -697,7 +697,7 @@
         <value>我们部署什么，以及如何部署</value>
     </data>
     <data name="DeploymentsBoardSummary" xml:space="preserve">
-        <value>bitfabric 和 bitplatform 部署的每个演示、网站、工作台和应用，以及各自运行在什么之上；选择几个因素，即可高亮同时具备这些因素的项目</value>
+        <value>bitfabric 和 bitplatform 部署的每个演示、网站、Workbench 和应用，以及各自运行在什么之上；选择几个因素，即可高亮同时具备这些因素的项目</value>
     </data>
     <data name="DeploymentsBoardVersion1" xml:space="preserve">
         <value>第一版：bitfabric 和 bitplatform 部署的所有内容，以及各自运行在什么之上。</value>

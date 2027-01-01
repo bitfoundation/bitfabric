@@ -124,7 +124,7 @@
         <value>Begin hier</value>
     </data>
     <data name="HomeWhyButton" xml:space="preserve">
-        <value>Waarom een werkbank?</value>
+        <value>Waarom een Workbench?</value>
     </data>
     <data name="HomeFactNoServer" xml:space="preserve">
         <value>Geen API, database of aanmelding nodig</value>
@@ -169,25 +169,25 @@
         <value>Bouw het goedgekeurde ontwerp na in je app, op dezelfde manier als de rest van de app, en koppel het aan echte gegevens. Je AI-agent volgt dezelfde stappen.</value>
     </data>
     <data name="HomePagesTitle" xml:space="preserve">
-        <value>Pagina's op deze werkbank</value>
+        <value>Pagina's op deze Workbench</value>
     </data>
     <data name="HomePagesSubtitle" xml:space="preserve">
         <value>Begin hiermee en zet je eigen pagina's ernaast.</value>
     </data>
     <data name="HomeFooter" xml:space="preserve">
-        <value>De werkbank hoort bij elk project dat met de bit-projectsjabloon is gemaakt. Hij draait alleen op je eigen computer, tenzij je hem publiceert.</value>
+        <value>De Workbench hoort bij elk project dat met de bit-projectsjabloon is gemaakt. Hij draait alleen op je eigen computer, tenzij je hem publiceert.</value>
     </data>
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>Je volgende pagina begint hier</value>
     </data>
     <data name="HomeCtaText" xml:space="preserve">
-        <value>Vraag je AI-agent om de pagina op de werkbank te ontwerpen. De agent bouwt de pagina met voorbeeldgegevens, controleert elke toestand in een echte browser en laat je schermafbeeldingen zien voordat er backendcode wordt geschreven.</value>
+        <value>Vraag je AI-agent om de pagina op de Workbench te ontwerpen. De agent bouwt de pagina met voorbeeldgegevens, controleert elke toestand in een echte browser en laat je schermafbeeldingen zien voordat er backendcode wordt geschreven.</value>
     </data>
     <data name="HomeCtaOpen" xml:space="preserve">
-        <value>Open de werkbank</value>
+        <value>Open de Workbench</value>
     </data>
     <data name="HomeCtaPrompt" xml:space="preserve">
-        <value>Ontwerp op de werkbank een pagina voor de bestelgeschiedenis, met toestanden voor laden, leeg en fout, en laat me schermafbeeldingen voor telefoon en desktop zien.</value>
+        <value>Ontwerp op de Workbench een pagina voor de bestelgeschiedenis, met toestanden voor laden, leeg en fout, en laat me schermafbeeldingen voor telefoon en desktop zien.</value>
     </data>
     <data name="HomeCtaCopy" xml:space="preserve">
         <value>Kopiëren</value>
@@ -244,7 +244,7 @@
         <value>Voortgang openen</value>
     </data>
     <data name="HomeAgentPageTitle" xml:space="preserve">
-        <value>Werkbank · Waar je AI-agent aan de app werkt en jij hem stuurt</value>
+        <value>Workbench · Waar je AI-agent aan de app werkt en jij hem stuurt</value>
     </data>
     <data name="HomeAgentHeadline" xml:space="preserve">
         <value>Waar je AI-agent aan de app werkt en jij hem stuurt.</value>
@@ -253,7 +253,7 @@
         <value>Je AI-agent bouwt hier elke pagina op voorbeelddata, in elk scenario en elke toestand, en controleert hem opnieuw na latere wijzigingen. Hij legt je dingen uit met interactieve borden, en jij wijst aan wat er moet veranderen, ook met je stem, volgt zijn lange taken, beslist en antwoordt. Allemaal in je eigen project, met de eigen componenten en het thema van je app.</value>
     </data>
     <data name="HomeForWhoTitle" xml:space="preserve">
-        <value>Voor wie de werkbank is</value>
+        <value>Voor wie de Workbench is</value>
     </data>
     <data name="HomeForWhoSubtitle" xml:space="preserve">
         <value>Vooral voor je AI-agent. Jij komt erbij om aan te wijzen, te beslissen, te antwoorden en te zien wat hij uitlegt.</value>
@@ -334,7 +334,7 @@
         <value>Claude Code, Codex, Copilot, Gemini, Junie of Cursor. Claude Design of Figma is niet nodig.</value>
     </data>
     <data name="HomeCardCustomizeTitle" xml:space="preserve">
-        <value>Verander de werkbank zelf</value>
+        <value>Verander de Workbench zelf</value>
     </data>
     <data name="HomeCardCustomizeText" xml:space="preserve">
         <value>Vraag je agent de tools, apparaten en toestanden toe te voegen die je team nodig heeft.</value>

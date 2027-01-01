@@ -118,7 +118,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
     <data name="WorkbenchTitle" xml:space="preserve">
-        <value>Arbejdsbænk</value>
+        <value>Workbench</value>
     </data>
     <data name="DemoUserYas" xml:space="preserve">
         <value>Yas</value>
@@ -536,7 +536,7 @@
         <value>Ingen kommentarer.</value>
     </data>
     <data name="ReviewSheetMade" xml:space="preserve">
-        <value>Lavet i arbejdsbænken, {0}</value>
+        <value>Lavet i Workbench, {0}</value>
     </data>
     <data name="ThemePageTitle" xml:space="preserve">
         <value>Tema og komponenter</value>
@@ -757,7 +757,7 @@
         <value>Én linje om dagen</value>
     </data>
     <data name="LandingMissingPage" xml:space="preserve">
-        <value>Denne side er ikke i arbejdsbænken. Bed din agent om at bringe den hertil.</value>
+        <value>Denne side er ikke i Workbench. Bed din agent om at bringe den hertil.</value>
     </data>
     <data name="LandingChatSampleAnswer" xml:space="preserve">
         <value>Dette er et eksempel på et svar. På landingssiden kommer svaret fra din servers AI-model, som kender fakta om dette produkt.</value>
@@ -829,7 +829,7 @@
         <value>Ingen opgaver endnu. Når en agent arbejder på noget langvarigt, f.eks. en udrulning eller en ny funktion, vises dens trin og dens spørgsmål til dig her.</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>Agenternes opgaver vises kun på den computer, denne arbejdsbænk kører på, og for de anmeldere, den inviterer.</value>
+        <value>Agenternes opgaver vises kun på den computer, denne Workbench kører på, og for de anmeldere, den inviterer.</value>
     </data>
     <data name="ProgressNeedsYouCount" xml:space="preserve">
         <value>{0} venter på dig</value>

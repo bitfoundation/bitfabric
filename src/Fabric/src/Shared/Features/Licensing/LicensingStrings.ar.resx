@@ -152,7 +152,7 @@
     <value>الاسم المختصر</value>
   </data>
   <data name="LicenseTeamShortNameHelp" xml:space="preserve">
-    <value>أحرف صغيرة وأرقام وشرطات.</value>
+    <value>أحرف إنجليزية صغيرة وأرقام وشرطات.</value>
   </data>
   <data name="LicenseCreateTeamAndGetLicense" xml:space="preserve">
     <value>أنشئ الفريق واحصل على الترخيص</value>

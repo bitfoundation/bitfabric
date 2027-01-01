@@ -121,7 +121,7 @@
         <value>Rechercher des tableaux</value>
     </data>
     <data name="OpenInWorkbench" xml:space="preserve">
-        <value>Ouvrir dans l’établi</value>
+        <value>Ouvrir dans le Workbench</value>
     </data>
     <data name="PreviousScreen" xml:space="preserve">
         <value>Écran précédent</value>

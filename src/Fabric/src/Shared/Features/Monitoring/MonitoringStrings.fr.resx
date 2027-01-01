@@ -2684,7 +2684,7 @@
     <value>Sites web</value>
   </data>
   <data name="MonitoringGroupWebsitesAbout" xml:space="preserve">
-    <value>Les autres sites du projet, comme sa page d’accueil, un blog ou la documentation.</value>
+    <value>Les autres sites du projet, comme sa landing page, un blog ou la documentation.</value>
   </data>
   <data name="MonitoringScansRunningNow" xml:space="preserve">
     <value>Des scans sont en cours. Vous pourrez les relancer une fois qu’ils seront terminés.</value>

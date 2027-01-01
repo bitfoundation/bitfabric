@@ -248,7 +248,7 @@
     <value>Arrastre para reordenar, o enfoque y use las teclas de flecha para mover esta fila</value>
   </data>
   <data name="DataGridReorderRowLabel" xml:space="preserve">
-    <value>Reordenar fila. Pulse Flecha arriba o Flecha abajo para mover esta fila.</value>
+    <value>Reordenar fila. Pulsa Flecha arriba o Flecha abajo para mover esta fila.</value>
   </data>
   <data name="DataGridInvalidValueError" xml:space="preserve">
     <value>Valor no válido para {0}.</value>

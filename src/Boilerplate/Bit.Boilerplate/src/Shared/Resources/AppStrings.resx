@@ -120,16 +120,16 @@
     </resheader>
     <!-- Exceptions -->
     <data name="BadRequestException" xml:space="preserve">
-    <value>Invalid request</value>
+    <value>Something in this request isn't right. Check it and try again.</value>
   </data>
     <data name="ConflictException" xml:space="preserve">
-    <value>Request could not be processed because of conflict in the request</value>
+    <value>This clashes with something that is already there. Reload the page and try again.</value>
   </data>
     <data name="NotAuthorizedPageTitle" xml:space="preserve">
     <value>Not authorized</value>
   </data>
     <data name="ForbiddenException" xml:space="preserve">
-    <value>Access to the requested resource is forbidden</value>
+    <value>You don't have access to this.</value>
   </data>
     <data name="ResourceValidationException" xml:space="preserve">
     <value>Request data is not valid</value>
@@ -138,7 +138,7 @@
     <value>An error occurred while communicating with server</value>
   </data>
     <data name="UnauthorizedException" xml:space="preserve">
-    <value>Your request lacks valid authentication credentials</value>
+    <value>Please sign in and try again.</value>
   </data>
     <data name="UnknownException" xml:space="preserve">
     <value>Unknown error has occurred</value>
@@ -150,7 +150,7 @@
     <value>This was changed somewhere else after you opened it, so your change wasn't saved.</value>
   </data>
     <data name="ResourceNotFoundException" xml:space="preserve">
-    <value>Resource not found</value>
+    <value>We couldn't find this. It may have been deleted.</value>
   </data>
     <data name="TooManyRequestsException" xml:space="preserve">
     <value>Too many requests. Please wait a minute and try again.</value>
@@ -1227,7 +1227,7 @@
     <value>Open {0}</value>
   </data>
   <data name="AuditRowsAreKept" xml:space="preserve">
-    <value>Rows can't be changed or deleted. They're removed after a year.</value>
+    <value>Nobody can change or delete a row. Old rows are removed automatically.</value>
   </data>
   <data name="AuditSomeoneFailedToSignIn" xml:space="preserve">
     <value>Someone tried to sign into {0} and failed.</value>
@@ -1789,7 +1789,7 @@
     <value>Who may do what in the app</value>
   </data>
     <data name="NavMenuUsersLine" xml:space="preserve">
-    <value>Everyone with an account</value>
+    <value>The people who can sign in here</value>
   </data>
     <data name="NavMenuAppSettingsLine" xml:space="preserve">
     <value>Settings and switches, changed without a release</value>

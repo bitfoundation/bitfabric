@@ -269,7 +269,7 @@
     <value>Goedkeuren in je app</value>
   </data>
   <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>Je app vraagt je om je aan te melden met tweestapsverificatie en goed te keuren wat bit Fabric leest; dat staat hieronder.</value>
+    <value>Je app vraagt je om je aan te melden met tweefactorauthenticatie en goed te keuren wat bit Fabric leest; dat staat hieronder.</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>Daar antwoordde geen bit Fabric-app</value>
@@ -2231,10 +2231,10 @@
     <value>Waarschuwingen op dit apparaat</value>
   </data>
   <data name="MonitoringNextAlertsText" xml:space="preserve">
-    <value>Binnen een minuut een pushmelding wanneer een onderdeel van je app kapotgaat. Wie het verder hoort, en hoe, staat op het tabblad Waarschuwingen.</value>
+    <value>Binnen een minuut een pushmelding wanneer een onderdeel van je app kapotgaat. Wie het verder hoort, en hoe, staat op het tabblad Meldingen.</value>
   </data>
   <data name="MonitoringPushBlockedOnThisDevice" xml:space="preserve">
-    <value>Dit apparaat staat de meldingen van bit Fabric niet toe. Sta ze toe in de instellingen ervan, of ontvang de waarschuwingen per e-mail via het tabblad Waarschuwingen.</value>
+    <value>Dit apparaat staat de meldingen van bit Fabric niet toe. Sta ze toe in de instellingen ervan, of ontvang de waarschuwingen per e-mail via het tabblad Meldingen.</value>
   </data>
   <data name="MonitoringAlertsAreOn" xml:space="preserve">
     <value>Aan</value>
@@ -2963,7 +2963,7 @@
     <value>Beleid voor rate limits</value>
   </data>
   <data name="MonitoringSettingTwoFactorRequired" xml:space="preserve">
-    <value>Tweestapsaanmelding voor iedereen</value>
+    <value>Tweefactorauthenticatie voor iedereen</value>
   </data>
   <data name="MonitoringSettingPasskeys" xml:space="preserve">
     <value>Passkeys</value>

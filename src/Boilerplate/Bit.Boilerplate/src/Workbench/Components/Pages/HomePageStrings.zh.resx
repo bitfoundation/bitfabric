@@ -124,7 +124,7 @@
         <value>从这里开始</value>
     </data>
     <data name="HomeWhyButton" xml:space="preserve">
-        <value>为什么需要工作台？</value>
+        <value>为什么需要 Workbench？</value>
     </data>
     <data name="HomeFactNoServer" xml:space="preserve">
         <value>无需 API、数据库或登录</value>
@@ -169,25 +169,25 @@
         <value>按照应用其余部分的构建方式，在应用中重建已确认的设计，并接入真实数据。您的 AI 智能体也会遵循同样的步骤。</value>
     </data>
     <data name="HomePagesTitle" xml:space="preserve">
-        <value>此工作台中的页面</value>
+        <value>此 Workbench 中的页面</value>
     </data>
     <data name="HomePagesSubtitle" xml:space="preserve">
         <value>从这些页面开始，然后在旁边添加您自己的页面。</value>
     </data>
     <data name="HomeFooter" xml:space="preserve">
-        <value>工作台是每个用 bit 项目模板创建的项目的一部分。除非您选择发布，否则它只会在您的电脑上运行。</value>
+        <value>Workbench 是每个用 bit 项目模板创建的项目的一部分。除非您选择发布，否则它只会在您的电脑上运行。</value>
     </data>
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>您的下一个页面，从这里开始</value>
     </data>
     <data name="HomeCtaText" xml:space="preserve">
-        <value>让您的 AI 智能体在工作台中设计它。它会用示例数据构建页面，在真实浏览器中检查每种状态，并在编写任何后端代码之前向您展示截图。</value>
+        <value>让您的 AI 智能体在 Workbench 中设计它。它会用示例数据构建页面，在真实浏览器中检查每种状态，并在编写任何后端代码之前向您展示截图。</value>
     </data>
     <data name="HomeCtaOpen" xml:space="preserve">
-        <value>打开工作台</value>
+        <value>打开 Workbench</value>
     </data>
     <data name="HomeCtaPrompt" xml:space="preserve">
-        <value>在工作台中设计一个订单历史页面，包含加载中、无数据和出错状态，并给我看手机和台式机上的截图。</value>
+        <value>在 Workbench 中设计一个订单历史页面，包含加载中、无数据和出错状态，并给我看手机和台式机上的截图。</value>
     </data>
     <data name="HomeCtaCopy" xml:space="preserve">
         <value>复制</value>
@@ -262,7 +262,7 @@
         <value>打开展板</value>
     </data>
     <data name="HomeAgentPageTitle" xml:space="preserve">
-        <value>工作台 · 您的 AI 智能体在这里开发应用，由您来掌舵</value>
+        <value>Workbench · 您的 AI 智能体在这里开发应用，由您来掌舵</value>
     </data>
     <data name="HomeAgentHeadline" xml:space="preserve">
         <value>您的 AI 智能体在这里开发应用，由您来掌舵。</value>
@@ -271,7 +271,7 @@
         <value>您的 AI 智能体在这里基于示例数据构建每个页面，覆盖每种场景和状态，并在之后每次修改后重新检查。它用可交互的展板向您讲解，您指出哪里要改，甚至可以用语音，跟进它的长任务，做出决定并回答问题。一切都在您的项目里，使用您应用自己的组件和主题。</value>
     </data>
     <data name="HomeForWhoTitle" xml:space="preserve">
-        <value>工作台为谁而设</value>
+        <value>Workbench 为谁而设</value>
     </data>
     <data name="HomeForWhoSubtitle" xml:space="preserve">
         <value>主要是您的 AI 智能体。您来这里指出问题、做决定、回答问题，并查看它的讲解。</value>
@@ -352,7 +352,7 @@
         <value>Claude Code、Codex、Copilot、Gemini、Junie 或 Cursor。无需 Claude Design 或 Figma。</value>
     </data>
     <data name="HomeCardCustomizeTitle" xml:space="preserve">
-        <value>修改工作台本身</value>
+        <value>修改 Workbench 本身</value>
     </data>
     <data name="HomeCardCustomizeText" xml:space="preserve">
         <value>让您的智能体添加团队需要的工具、设备和状态。</value>

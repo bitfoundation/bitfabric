@@ -145,7 +145,7 @@
         <value>Tema och komponenter</value>
     </data>
     <data name="ThemeSubtitle" xml:space="preserve">
-        <value>Allt här kommer från appens eget tema. Prova arbetsbänkens temaalternativ och se hur det ändras.</value>
+        <value>Allt här kommer från appens eget tema. Prova Workbenchs temaalternativ och se hur det ändras.</value>
     </data>
     <data name="ThemePrimary" xml:space="preserve">
         <value>Primär</value>

@@ -208,7 +208,7 @@
         <value>تخطيط العمل في 6 مهام</value>
     </data>
     <data name="SampleFeatureStepDesign" xml:space="preserve">
-        <value>الموافقة على التصميم في منضدة العمل</value>
+        <value>الموافقة على التصميم في Workbench</value>
     </data>
     <data name="SampleFeatureStepLedger" xml:space="preserve">
         <value>بناء سجل النقاط وواجهته البرمجية</value>

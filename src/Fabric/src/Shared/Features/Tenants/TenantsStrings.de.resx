@@ -179,7 +179,7 @@
     <value>Gib die vollständige Adresse ein, beginnend mit https://</value>
   </data>
   <data name="TeamAccentColorError" xml:space="preserve">
-    <value>Wähle eine Farbe, etwa #2563eb</value>
+    <value>Wählen Sie eine Farbe, etwa #2563eb</value>
   </data>
   <data name="TeamAccentColorReset" xml:space="preserve">
     <value>Standardfarbe verwenden</value>

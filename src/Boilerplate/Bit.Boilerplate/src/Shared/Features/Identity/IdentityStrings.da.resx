@@ -495,7 +495,7 @@ Enheder ud over det logger ind med færre funktioner.</value>
     <value>Kom i gang i dag</value>
   </data>
   <data name="SignUpPanelSubtitle" xml:space="preserve">
-    <value>Opret en ny konto med</value>
+    <value>Opret en ny konto</value>
   </data>
   <data name="Submit" xml:space="preserve">
     <value>Send</value>
@@ -1095,7 +1095,7 @@ Enheder ud over det logger ind med færre funktioner.</value>
     <value>Arbejdsområde</value>
   </data>
   <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
-    <value>Du er ikke medlem af det arbejdsområde, som denne applikation beder om.</value>
+    <value>Du er ikke medlem af den virksomhed, som denne applikation beder om.</value>
   </data>
   <data name="OAuthScopeChatDescription" xml:space="preserve">
     <value>Brug denne apps assistent på dine vegne - stil den spørgsmål, og søg i det, den kan søge i. Den kan ikke handle på din enhed.</value>
@@ -1227,7 +1227,7 @@ Enheder ud over det logger ind med færre funktioner.</value>
     <value>Dine ændringer, log-ind og sikkerhedshændelser</value>
   </data>
   <data name="AuditMineSubtitle" xml:space="preserve">
-    <value>Hvad du har gjort, og hvad der er gjort ved din konto. Gemmes i et år.</value>
+    <value>Hvad du har gjort, og hvad der er gjort ved din konto.</value>
   </data>
   <data name="AuditShow" xml:space="preserve">
     <value>Vis</value>
@@ -1248,7 +1248,7 @@ Enheder ud over det logger ind med færre funktioner.</value>
     <value>Vis ældre</value>
   </data>
   <data name="AuditMineEnd" xml:space="preserve">
-    <value>Det er alt fra det seneste år.</value>
+    <value>Det er det hele.</value>
   </data>
   <data name="SignUpClosed" xml:space="preserve">
     <value>Denne app tager ikke imod nye konti lige nu.</value>

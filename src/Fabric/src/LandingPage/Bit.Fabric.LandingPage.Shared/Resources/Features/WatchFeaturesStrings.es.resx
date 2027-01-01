@@ -365,10 +365,10 @@
     <value>Todo lo que ejecutas, incluso un blog de WordPress</value>
   </data>
   <data name="AppHomeListYourLandingPageBlogAndDocsIn" xml:space="preserve">
-    <value>Añade a tu aplicación tu página de inicio, tu blog y tu documentación, y bit Fabric los vigila junto con ella, estén hechos con lo que estén hechos.</value>
+    <value>Añade a tu aplicación tu página de destino, tu blog y tu documentación, y bit Fabric los vigila junto con ella, estén hechos con lo que estén hechos.</value>
   </data>
   <data name="AppHomeYourLandingPageBlogAndDocsWatchedWith" xml:space="preserve">
-    <value>Tu página de inicio, tu blog y tu documentación, vigilados junto con tu aplicación</value>
+    <value>Tu página de destino, tu blog y tu documentación, vigilados junto con tu aplicación</value>
   </data>
   <data name="AppHomeYourBlogStopsAnswering" xml:space="preserve">
     <value>Tu blog deja de responder</value>
@@ -383,7 +383,7 @@
     <value>blog.yourapp.com responde 503 Service Unavailable</value>
   </data>
   <data name="AppHomeLandingPage" xml:space="preserve">
-    <value>Página de inicio</value>
+    <value>Página de destino</value>
   </data>
   <data name="AppHomeDocs" xml:space="preserve">
     <value>Documentación</value>

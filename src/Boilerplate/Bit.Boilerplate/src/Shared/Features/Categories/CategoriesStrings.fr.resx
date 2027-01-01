@@ -122,7 +122,7 @@
     <value>Couleur personnalisée</value>
   </data>
   <data name="CategoryCouldNotBeFound" xml:space="preserve">
-    <value>Entité catégorie introuvable</value>
+    <value>Catégorie introuvable</value>
   </data>
   <data name="EditCategory" xml:space="preserve">
     <value>Modifier la catégorie</value>

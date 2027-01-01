@@ -29,7 +29,7 @@ public static class ErrorHandlingTourFacts
         [
             new("down", "The server is down", false, "A server the app can't reach comes back as a TransientException, \"Unable to connect to server.\", in a snack bar."),
             new("bug", "The code hit an exception nobody threw on purpose: its details are in the logs, as Critical", true, "Outside Development only an exception that isn't a KnownException shows that line; the logs have the rest."),
-            new("empty", "A KnownException was thrown without a message", false, "A known exception's message always shows as written; one made without a message uses its type's own, like \"Resource not found\".")
+            new("empty", "A KnownException was thrown without a message", false, "A known exception's message always shows as written; one made without a message uses its type's own, like \"We couldn't find this. It may have been deleted.\".")
         ]));
 
     public static readonly GuideStop Throw = new("throw", "Throwing one", BitIconName.Error, "Pick the exception that says what happened",
@@ -44,7 +44,7 @@ public static class ErrorHandlingTourFacts
             new GuideList(
                 "`nameof(AppStrings.ExpiredToken)` makes the message and `Key` the same key; the api's handler sees they match and translates it into the user's language as it answers.",
                 "`Localizer[nameof(AppStrings.UserLockedOut), tryAgainIn.Humanize(...)]` is already translated, with its values filled in; `Key` is still `UserLockedOut`.",
-                "`new ResourceNotFoundException()`, with no message, uses its type's own key, `ResourceNotFoundException`, which reads \"Resource not found\"."),
+                "`new ResourceNotFoundException()`, with no message, uses its type's own key, `ResourceNotFoundException`, which reads \"We couldn't find this. It may have been deleted.\"."),
             //#if (module == "Admin")
             new GuideText("A business rule the api checks is a `BadRequestException` too, like deleting a category that still has products:"),
             new GuideCode(ErrorHandlingFacts.BusinessRule),

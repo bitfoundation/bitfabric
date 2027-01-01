@@ -130,7 +130,7 @@
         <value>Les tâches de vos agents s’affichent ici dès que l’une commence. D’ici là, essayez celles-ci : répondez à une question, cochez une étape ou écrivez à l’agent.</value>
     </data>
     <data name="ProgressSamplesVisitorText" xml:space="preserve">
-        <value>Les tâches des agents de cet établi ne s’affichent que sur l’ordinateur où il tourne. Ces exemples montrent ce que vous y verriez.</value>
+        <value>Les tâches des agents de ce Workbench ne s’affichent que sur l’ordinateur où il tourne. Ces exemples montrent ce que vous y verriez.</value>
     </data>
     <data name="ProgressAllTasks" xml:space="preserve">
         <value>Toutes les tâches</value>
@@ -295,7 +295,7 @@
         <value>Enregistré. {0} continue sans jamais le voir.</value>
     </data>
     <data name="ProgressSecretOnlyHere" xml:space="preserve">
-        <value>Seul l’ordinateur sur lequel tourne cet établi peut recevoir un secret.</value>
+        <value>Seul l’ordinateur sur lequel tourne ce Workbench peut recevoir un secret.</value>
     </data>
     <data name="ProgressSecretAnswered" xml:space="preserve">
         <value>Enregistré, jamais affiché</value>
@@ -334,10 +334,10 @@
         <value>Il vous appelle quand il a besoin de vous</value>
     </data>
     <data name="ProgressGuideSoundText" xml:space="preserve">
-        <value>Un son retentit quand un agent vous pose une question, sauf si l’établi est en sourdine, et le titre de l’onglet compte ce qui vous attend. Activez les notifications dans l’activité d’une tâche ou dans l’onglet Révision d’une page pour être prévenu même dans une autre application.</value>
+        <value>Un son retentit quand un agent vous pose une question, sauf si le Workbench est en sourdine, et le titre de l’onglet compte ce qui vous attend. Activez les notifications dans l’activité d’une tâche ou dans l’onglet Révision d’une page pour être prévenu même dans une autre application.</value>
     </data>
     <data name="ProgressRunningFrom" xml:space="preserve">
-        <value>Cet établi montre le code de {0}</value>
+        <value>Ce Workbench montre le code de {0}</value>
     </data>
     <data name="ProgressReport" xml:space="preserve">
         <value>Rapport</value>

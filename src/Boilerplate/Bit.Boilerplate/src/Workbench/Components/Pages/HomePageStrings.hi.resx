@@ -124,7 +124,7 @@
         <value>यहाँ से शुरू करें</value>
     </data>
     <data name="HomeWhyButton" xml:space="preserve">
-        <value>वर्कबेंच क्यों?</value>
+        <value>Workbench क्यों?</value>
     </data>
     <data name="HomeFactNoServer" xml:space="preserve">
         <value>API, डेटाबेस या साइन इन की ज़रूरत नहीं</value>
@@ -169,25 +169,25 @@
         <value>मंज़ूर हुए डिज़ाइन को अपने ऐप में उसी तरह दोबारा बनाएँ जैसे बाकी ऐप बना है, और उसे असली डेटा से जोड़ें। आपका AI एजेंट भी यही कदम अपनाता है।</value>
     </data>
     <data name="HomePagesTitle" xml:space="preserve">
-        <value>इस वर्कबेंच के पेज</value>
+        <value>इस Workbench के पेज</value>
     </data>
     <data name="HomePagesSubtitle" xml:space="preserve">
         <value>इन्हीं से शुरू करें, फिर इनके साथ अपने पेज जोड़ें।</value>
     </data>
     <data name="HomeFooter" xml:space="preserve">
-        <value>वर्कबेंच bit प्रोजेक्ट टेम्पलेट से बने हर प्रोजेक्ट का हिस्सा है। यह सिर्फ़ आपकी मशीन पर चलती है, जब तक आप इसे पब्लिश करने का फ़ैसला न करें।</value>
+        <value>Workbench bit प्रोजेक्ट टेम्पलेट से बने हर प्रोजेक्ट का हिस्सा है। यह सिर्फ़ आपकी मशीन पर चलती है, जब तक आप इसे पब्लिश करने का फ़ैसला न करें।</value>
     </data>
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>आपका अगला पेज यहीं से शुरू होता है</value>
     </data>
     <data name="HomeCtaText" xml:space="preserve">
-        <value>अपने AI एजेंट से कहें कि वह इसे वर्कबेंच में डिज़ाइन करे। वह सैंपल डेटा पर पेज बनाता है, हर स्थिति को असली ब्राउज़र में जाँचता है और कोई भी बैकएंड कोड लिखे जाने से पहले आपको स्क्रीनशॉट दिखाता है।</value>
+        <value>अपने AI एजेंट से कहें कि वह इसे Workbench में डिज़ाइन करे। वह सैंपल डेटा पर पेज बनाता है, हर स्थिति को असली ब्राउज़र में जाँचता है और कोई भी बैकएंड कोड लिखे जाने से पहले आपको स्क्रीनशॉट दिखाता है।</value>
     </data>
     <data name="HomeCtaOpen" xml:space="preserve">
-        <value>वर्कबेंच खोलें</value>
+        <value>Workbench खोलें</value>
     </data>
     <data name="HomeCtaPrompt" xml:space="preserve">
-        <value>वर्कबेंच में एक ऑर्डर हिस्ट्री पेज डिज़ाइन करें, जिसमें लोडिंग, खाली और त्रुटि स्थितियाँ हों, और मुझे फ़ोन और डेस्कटॉप के स्क्रीनशॉट दिखाएँ।</value>
+        <value>Workbench में एक ऑर्डर हिस्ट्री पेज डिज़ाइन करें, जिसमें लोडिंग, खाली और त्रुटि स्थितियाँ हों, और मुझे फ़ोन और डेस्कटॉप के स्क्रीनशॉट दिखाएँ।</value>
     </data>
     <data name="HomeCtaCopy" xml:space="preserve">
         <value>कॉपी करें</value>
@@ -262,7 +262,7 @@
         <value>बोर्ड खोलें</value>
     </data>
     <data name="HomeAgentPageTitle" xml:space="preserve">
-        <value>वर्कबेंच · जहाँ आपका AI एजेंट ऐप पर काम करता है और आप उसे दिशा देते हैं</value>
+        <value>Workbench · जहाँ आपका AI एजेंट ऐप पर काम करता है और आप उसे दिशा देते हैं</value>
     </data>
     <data name="HomeAgentHeadline" xml:space="preserve">
         <value>जहाँ आपका AI एजेंट ऐप पर काम करता है और आप उसे दिशा देते हैं।</value>
@@ -271,7 +271,7 @@
         <value>आपका AI एजेंट यहाँ हर पेज को सैंपल डेटा पर, हर परिदृश्य और हर स्थिति में बनाता है, और बाद के बदलावों के बाद उसे फिर से जाँचता है। वह चीज़ें आपको इंटरैक्टिव बोर्ड के ज़रिए समझाता है, और आप बताते हैं कि क्या बदलना चाहिए, अपनी आवाज़ से भी, उसके लंबे कामों पर नज़र रखते हैं, फ़ैसले लेते हैं और जवाब देते हैं। सब कुछ आपके प्रोजेक्ट के अंदर, आपके ऐप के अपने कंपोनेंट और थीम के साथ।</value>
     </data>
     <data name="HomeForWhoTitle" xml:space="preserve">
-        <value>वर्कबेंच किसके लिए है</value>
+        <value>Workbench किसके लिए है</value>
     </data>
     <data name="HomeForWhoSubtitle" xml:space="preserve">
         <value>ज़्यादातर आपके AI एजेंट के लिए। आप यहाँ बताने, फ़ैसला करने, जवाब देने और यह देखने आते हैं कि वह क्या समझा रहा है।</value>
@@ -352,7 +352,7 @@
         <value>Claude Code, Codex, Copilot, Gemini, Junie या Cursor। Claude Design या Figma की ज़रूरत नहीं।</value>
     </data>
     <data name="HomeCardCustomizeTitle" xml:space="preserve">
-        <value>वर्कबेंच को ही बदलें</value>
+        <value>Workbench को ही बदलें</value>
     </data>
     <data name="HomeCardCustomizeText" xml:space="preserve">
         <value>अपने एजेंट से वे टूल, डिवाइस और स्थितियाँ जोड़ने को कहें जिनकी आपकी टीम को ज़रूरत है।</value>

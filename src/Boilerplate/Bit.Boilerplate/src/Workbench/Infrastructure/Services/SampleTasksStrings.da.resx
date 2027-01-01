@@ -208,7 +208,7 @@
         <value>Planlæg arbejdet i 6 opgaver</value>
     </data>
     <data name="SampleFeatureStepDesign" xml:space="preserve">
-        <value>Godkend designet i arbejdsbænken</value>
+        <value>Godkend designet i Workbench</value>
     </data>
     <data name="SampleFeatureStepLedger" xml:space="preserve">
         <value>Byg pointregnskabet og dets API</value>

@@ -584,7 +584,7 @@
     <value>你的数据应该存放在哪里？</value>
   </data>
     <data name="NewProjectDatabaseTryNote" xml:space="preserve">
-    <value>快速试用会将数据保存在一个文件（SQLite）中，因此无需设置数据库。选择“我的真实产品”即可选择数据库。</value>
+    <value>快速试用会将数据保存在一个文件（SQLite）中，因此无需设置数据库。选择“我的正式产品”即可选择数据库。</value>
   </data>
     <data name="NewProjectSqlServerWarning" xml:space="preserve">
     <value>在 Linux 服务器上，只有 SQL Server Express 免费：每个数据库最多 50 GB，并且没有计划备份。</value>

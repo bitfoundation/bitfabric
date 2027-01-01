@@ -604,7 +604,7 @@
         <value>Sur le bureau et dans la poche</value>
     </data>
     <data name="AppsLede" xml:space="preserve">
-        <value>Un seul compte et le même pipeline dans le navigateur, sur Windows et Mac, et sur iPhone, iPad et Android.</value>
+        <value>Un seul compte et le même pipeline dans le navigateur, sur Windows, Mac et Linux, et sur iPhone, iPad et Android.</value>
     </data>
     <data name="AppsWebDetail" xml:space="preserve">
         <value>N’importe quel navigateur récent. Rien à installer.</value>
@@ -1426,7 +1426,7 @@
         <value>Logiciel B2B</value>
     </data>
     <data name="CardSummary" xml:space="preserve">
-        <value>Un CRM pour les petites équipes commerciales, disponible sur le web, Windows, Mac, iPhone et Android : un pipeline à manipuler, des forfaits dans trois devises et une comparaison honnête avec les tableurs.</value>
+        <value>Un CRM pour les petites équipes commerciales, disponible sur le web, Windows, Mac, Linux, iPhone et Android : un pipeline à manipuler, des forfaits dans trois devises et une comparaison honnête avec les tableurs.</value>
     </data>
     <data name="CardTag1" xml:space="preserve">
         <value>Pipeline dans la bannière</value>

@@ -191,7 +191,7 @@
     <comment>Error when a user is already in a role</comment>
   </data>
   <data name="UserLockoutNotEnabled" xml:space="preserve">
-    <value>الحظر غير مفعل لهذا المستخدم.</value>
+    <value>القفل المؤقت غير مفعّل لهذا المستخدم.</value>
     <comment>Error when lockout is not enabled</comment>
   </data>
   <data name="UserNotInRole" xml:space="preserve">
@@ -369,7 +369,7 @@
     <value>الحساب</value>
   </data>
   <data name="AccountSubtitle" xml:space="preserve">
-    <value>تغيير بريد الحساب الإلكتروني أو رقم الهاتف أو إعدادات كلمة المرور الخالية</value>
+    <value>تغيير بريد الحساب الإلكتروني أو رقم الهاتف أو إعدادات تسجيل الدخول بدون كلمة مرور</value>
   </data>
   <data name="DeleteAccountPrompt" xml:space="preserve">
     <value>هل أنت متأكد من رغبتك في حذف حسابك؟</value>
@@ -480,7 +480,7 @@
     <value>ابدأ اليوم</value>
   </data>
   <data name="SignUpPanelSubtitle" xml:space="preserve">
-    <value>إنشاء حساب جديد باستخدام</value>
+    <value>إنشاء حساب جديد</value>
   </data>
   <data name="Submit" xml:space="preserve">
     <value>إرسال</value>
@@ -501,7 +501,7 @@
     <value>تذكرني؟</value>
   </data>
   <data name="TfaTitle" xml:space="preserve">
-    <value>مصادقة عاملين</value>
+    <value>المصادقة الثنائية</value>
   </data>
   <data name="TfaSubtitle" xml:space="preserve">
     <value>إدارة مصادقة الحساب متعددة العوامل</value>
@@ -537,13 +537,13 @@
     <value>لاستخدام تطبيق مصادقة، اتبع الخطوات التالية:</value>
   </data>
   <data name="TfaConfigureAutAppStep1" xml:space="preserve">
-    <value>قم بتنزيل تطبيق مصادقة عاملين مثل Google Authenticator لـ {0} و {1}</value>
+    <value>قم بتنزيل تطبيق مصادقة مثل Google Authenticator لـ {0} و {1}</value>
   </data>
   <data name="TfaConfigureAutAppStep2" xml:space="preserve">
-    <value>امسح/انقر على رمز QR أو أدخل المفتاح التالي في تطبيق المصادقة عاملين (المسافات وحساسية الأحرف غير مهمة):</value>
+    <value>امسح/انقر على رمز QR أو أدخل المفتاح التالي في تطبيق المصادقة (المسافات وحساسية الأحرف غير مهمة):</value>
   </data>
   <data name="TfaConfigureAutAppStep3" xml:space="preserve">
-    <value>بعد مسح رمز QR أو إدخال المفتاح أعلاه، سيوفر تطبيق المصادقة عاملين كودًا فريدًا. أدخل الكود في مربع التأكيد أدناه</value>
+    <value>بعد مسح رمز QR أو إدخال المفتاح أعلاه، سيوفر تطبيق المصادقة كودًا فريدًا. أدخل الكود في مربع التأكيد أدناه</value>
   </data>
   <data name="SignOutOfAllDevicesWarningMessage" xml:space="preserve">
     <value>لأسباب أمنية، سيتم تسجيل خروجك من جميع أجهزتك، بما في ذلك هذا الجهاز، خلال بضع دقائق. يُرجى تسجيل الدخول مرة أخرى.</value>
@@ -555,10 +555,10 @@
     <value>تم تغيير كلمة المرور الخاصة بك بنجاح.</value>
   </data>
   <data name="TwoFactorAuthenticationEnabled" xml:space="preserve">
-    <value>تم تفعيل المصادقة عاملين</value>
+    <value>تم تفعيل المصادقة الثنائية</value>
   </data>
   <data name="TwoFactorAuthenticationDisabled" xml:space="preserve">
-    <value>تم تعطيل المصادقة عاملين</value>
+    <value>تم تعطيل المصادقة الثنائية</value>
   </data>
   <data name="TfaConfigureAutAppVerificationCodeLabel" xml:space="preserve">
     <value>كود التحقق:</value>
@@ -585,7 +585,7 @@
     <value>يمكنك إنشاء مجموعة جديدة من أكواد الاسترداد</value>
   </data>
   <data name="TfaRecoveryCodesThreeLeftTitle" xml:space="preserve">
-    <value>تبقى {0} أكواد استرداد</value>
+    <value>أكواد الاسترداد المتبقية: {0}</value>
   </data>
   <data name="TfaRecoveryCodesThreeLeftSubtitle" xml:space="preserve">
     <value>يجب عليك إنشاء مجموعة جديدة من أكواد الاسترداد</value>
@@ -1005,7 +1005,7 @@
     <value>يملك {0} حاليًا {1} تصريح. الإلغاء يسجّل خروجه لكل من صرّح له؛ ويمكنهم التصريح له من جديد.</value>
   </data>
   <data name="OAuthClientRevokedMessage" xml:space="preserve">
-    <value>تم إلغاء {0} تصريح.</value>
+    <value>عدد التصاريح الملغاة: {0}.</value>
   </data>
   <data name="OAuthClientKindConfigured" xml:space="preserve">
     <value>مُهيّأ مسبقًا</value>
@@ -1032,7 +1032,7 @@
     <value>مساحة العمل</value>
   </data>
   <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
-    <value>أنت لست عضوًا في مساحة العمل التي يطلبها هذا التطبيق.</value>
+    <value>أنت لست عضوًا في الفريق الذي يطلبه هذا التطبيق.</value>
   </data>
   <data name="OAuthScopeChatDescription" xml:space="preserve">
     <value>استخدام مساعد هذا التطبيق نيابةً عنك - طرح الأسئلة عليه والبحث فيما يمكنه البحث فيه. لا يمكنه التصرف على جهازك.</value>
@@ -1116,16 +1116,16 @@
     <value>يرسل إشعارًا إلى كل عضو في مجموعة المستخدمين هذه.</value>
   </data>
   <data name="MembersCount" xml:space="preserve">
-    <value>{0} عضو</value>
+    <value>عدد الأعضاء: {0}</value>
   </data>
   <data name="OnlineCount" xml:space="preserve">
     <value>{0} متصل</value>
   </data>
   <data name="UserGroupsCount" xml:space="preserve">
-    <value>{0} مجموعة مستخدمين</value>
+    <value>عدد مجموعات المستخدمين: {0}</value>
   </data>
   <data name="UsersCount" xml:space="preserve">
-    <value>{0} مستخدم</value>
+    <value>عدد المستخدمين: {0}</value>
   </data>
   <data name="OneUser" xml:space="preserve">
     <value>1 مستخدم</value>

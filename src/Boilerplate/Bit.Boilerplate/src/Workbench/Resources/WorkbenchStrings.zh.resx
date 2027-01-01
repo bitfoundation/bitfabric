@@ -118,7 +118,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
     <data name="WorkbenchTitle" xml:space="preserve">
-        <value>工作台</value>
+        <value>Workbench</value>
     </data>
     <data name="DemoUserYas" xml:space="preserve">
         <value>亚斯</value>
@@ -316,7 +316,7 @@
         <value>仪表板</value>
     </data>
     <data name="AppDashboardDescription" xml:space="preserve">
-        <value>应用自带的管理仪表板，配上演示数据引入工作台，一键即可查看其各种状态并截图。</value>
+        <value>应用自带的管理仪表板，配上演示数据引入 Workbench，一键即可查看其各种状态并截图。</value>
     </data>
     <data name="AppDashboardCaption" xml:space="preserve">
         <value>数据一目了然</value>
@@ -536,7 +536,7 @@
         <value>没有评论。</value>
     </data>
     <data name="ReviewSheetMade" xml:space="preserve">
-        <value>由工作台生成，{0}</value>
+        <value>由 Workbench 生成，{0}</value>
     </data>
     <data name="ThemePageTitle" xml:space="preserve">
         <value>主题与组件</value>
@@ -829,7 +829,7 @@
         <value>还没有任务。当智能体处理较长的工作（例如部署或新功能）时，它的步骤和需要您回答的问题会显示在这里。</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>智能体的任务只在运行此工作台的电脑上显示，并向它邀请的评审人显示。</value>
+        <value>智能体的任务只在运行此 Workbench 的电脑上显示，并向它邀请的评审人显示。</value>
     </data>
     <data name="ProgressNeedsYouCount" xml:space="preserve">
         <value>{0} 项等您处理</value>

@@ -119,7 +119,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="BackgroundJobsSubtitle" xml:space="preserve">
-    <value>E-post, sms, aviseringar och återkommande arbete som appen kör i bakgrunden.</value>
+    <value>E-post, sms, notiser och återkommande arbete som appen kör i bakgrunden.</value>
   </data>
   <data name="BackgroundJobsLoading" xml:space="preserve">
     <value>Laddar…</value>

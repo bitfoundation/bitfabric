@@ -269,7 +269,7 @@
     <value>Aprobar en tu aplicación</value>
   </data>
   <data name="MonitoringApprovalHelp" xml:space="preserve">
-    <value>Tu aplicación te pide iniciar sesión con verificación en dos pasos y aprobar lo que lee bit Fabric, que está más abajo.</value>
+    <value>Tu aplicación te pide iniciar sesión con autenticación en dos pasos y aprobar lo que lee bit Fabric, que está más abajo.</value>
   </data>
   <data name="MonitoringNoAppAnswered" xml:space="preserve">
     <value>Ninguna aplicación de bit Fabric respondió ahí</value>
@@ -2684,7 +2684,7 @@
     <value>Sitios web</value>
   </data>
   <data name="MonitoringGroupWebsitesAbout" xml:space="preserve">
-    <value>Los otros sitios del proyecto, como su página de inicio, un blog o la documentación.</value>
+    <value>Los otros sitios del proyecto, como su página de destino, un blog o la documentación.</value>
   </data>
   <data name="MonitoringScansRunningNow" xml:space="preserve">
     <value>Los escaneos se están ejecutando. Podrás volver a ejecutarlos cuando terminen.</value>
@@ -2810,13 +2810,13 @@
     <value>bit Fabric no puede ver tus despliegues ahora mismo</value>
   </data>
   <data name="MonitoringDeploymentsNeedConnectionHelp" xml:space="preserve">
-    <value>Lee cada despliegue, y los ajustes de tu aplicación después de él, con la aprobación que le dio tu aplicación. Vuelve a conectarlo en la pestaña Ajustes, y tu próximo despliegue aparecerá aquí.</value>
+    <value>Lee cada despliegue, y los ajustes de tu aplicación después de él, con la aprobación que le dio tu aplicación. Vuelve a conectarlo en la pestaña Configuración, y tu próximo despliegue aparecerá aquí.</value>
   </data>
   <data name="MonitoringDeploymentsPaused" xml:space="preserve">
-    <value>bit Fabric no puede leer tu aplicación ahora mismo, así que un nuevo despliegue no aparecerá aquí hasta que se vuelva a conectar en la pestaña Ajustes.</value>
+    <value>bit Fabric no puede leer tu aplicación ahora mismo, así que un nuevo despliegue no aparecerá aquí hasta que se vuelva a conectar en la pestaña Configuración.</value>
   </data>
   <data name="MonitoringGoToSettings" xml:space="preserve">
-    <value>Ir a Ajustes</value>
+    <value>Ir a Configuración</value>
   </data>
   <data name="MonitoringRunningNow" xml:space="preserve">
     <value>En ejecución ahora</value>

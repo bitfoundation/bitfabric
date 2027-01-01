@@ -140,10 +140,10 @@
     <value>الرمز صالح لمدة دقيقة واحدة.</value>
   </data>
   <data name="EmailCodeValidMinutes" xml:space="preserve">
-    <value>الرمز صالح لمدة {0} دقيقة.</value>
+    <value>مدة صلاحية الرمز بالدقائق: {0}.</value>
   </data>
   <data name="EmailCodeValidHours" xml:space="preserve">
-    <value>الرمز صالح لمدة {0} ساعة.</value>
+    <value>مدة صلاحية الرمز بالساعات: {0}.</value>
   </data>
   <data name="SignInButton" xml:space="preserve">
     <value>تسجيل الدخول</value>

@@ -329,10 +329,10 @@
     <value>متبقٍ {0}</value>
   </data>
   <data name="AiChatDurationMinutes" xml:space="preserve">
-    <value>{0} دقيقة</value>
+    <value>{0} د</value>
   </data>
   <data name="AiChatDurationSeconds" xml:space="preserve">
-    <value>{0} ثانية</value>
+    <value>{0} ث</value>
   </data>
   <data name="AiChatRecordingStarted" xml:space="preserve">
     <value>جارٍ التسجيل، متبقٍ {0}</value>

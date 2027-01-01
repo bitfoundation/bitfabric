@@ -173,7 +173,7 @@
     <value>添加一个类别及其产品即可在此看到。</value>
   </data>
   <data name="DashboardFromDatabase" xml:space="preserve">
-    <value>各类别产品数、最受喜爱的产品和评价都来自你的数据库。</value>
+    <value>各类别产品数、最受喜爱的产品和评价都来自您的数据库。</value>
   </data>
   <data name="DashboardUpdatesLive" xml:space="preserve">
     <value>修改产品或类别，或处理评价时，它们会实时更新。</value>
@@ -191,7 +191,7 @@
     <value>顾客评过分的产品会显示在这里。</value>
   </data>
   <data name="DashboardReviewsSubtitle" xml:space="preserve">
-    <value>等待你处理的排在最前</value>
+    <value>等待您处理的排在最前</value>
   </data>
   <data name="DashboardRatings" xml:space="preserve">
     <value>评分</value>

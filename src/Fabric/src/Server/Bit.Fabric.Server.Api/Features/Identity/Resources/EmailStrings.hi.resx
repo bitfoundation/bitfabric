@@ -305,7 +305,7 @@
     <value>bit Fabric में खोलें</value>
   </data>
   <data name="AlertEmailWhy" xml:space="preserve">
-    <value>आपको यह इसलिए मिलता है क्योंकि {0} के अलर्ट आपको ईमेल करने के लिए सेट हैं। इसे बदलने के लिए, उसका Alerts टैब खोलें।</value>
+    <value>आपको यह इसलिए मिलता है क्योंकि {0} के अलर्ट आपको ईमेल करने के लिए सेट हैं। इसे बदलने के लिए, उसका अलर्ट टैब खोलें।</value>
   </data>
   <data name="NewSignInSubject" xml:space="preserve">
     <value>आपके खाते में नया साइन-इन</value>

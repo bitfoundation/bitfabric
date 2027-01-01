@@ -158,7 +158,7 @@
     <value>Aangemeld als</value>
   </data>
   <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>Verzonden. Uw code is {0}. Ons team antwoordt binnen twee werkdagen: geef de code hier in de chat om het antwoord te lezen. Als we uw e-mailadres hebben, schrijven we u zodra het klaar is.</value>
+    <value>Verzonden. Je code is {0}. Ons team antwoordt binnen twee werkdagen: geef de code hier in de chat om het antwoord te lezen. Als we je e-mailadres hebben, schrijven we je zodra het klaar is.</value>
   </data>
   <data name="SupportRequestsTitle" xml:space="preserve">
     <value>Supportverzoeken</value>
@@ -212,10 +212,10 @@
     <value>Wat er gebeurt</value>
   </data>
   <data name="AiChatApprovalWaiting" xml:space="preserve">
-    <value>Wachten op uw antwoord</value>
+    <value>Wachten op je antwoord</value>
   </data>
   <data name="AiChatApprovalClearAppFilesSignOut" xml:space="preserve">
-    <value>U wordt afgemeld</value>
+    <value>Je wordt afgemeld</value>
   </data>
   <data name="AiChatApprovalClearAppFilesDeleteConversation" xml:space="preserve">
     <value>Dit gesprek wordt verwijderd</value>
@@ -236,7 +236,7 @@
     <value>Weigeren</value>
   </data>
   <data name="AiChatPanelDictate" xml:space="preserve">
-    <value>Uw bericht dicteren</value>
+    <value>Je bericht dicteren</value>
   </data>
   <data name="AiChatPanelStopDictation" xml:space="preserve">
     <value>Dicteren stoppen</value>
@@ -254,7 +254,7 @@
     <value>Voorlezen stoppen</value>
   </data>
   <data name="AiChatPanelTranscribing" xml:space="preserve">
-    <value>Bezig met uitschrijven wat u zei</value>
+    <value>Bezig met uitschrijven wat je zei</value>
   </data>
   <data name="AiChatPanelSpeechSignInTitle" xml:space="preserve">
     <value>Spraak vereist een account</value>
@@ -278,7 +278,7 @@
     <value>Afbeeldingen vereisen een account</value>
   </data>
   <data name="AiChatPanelImageSignInMessage" xml:space="preserve">
-    <value>Meld u aan om een afbeelding met uw bericht mee te sturen.</value>
+    <value>Meld je aan om een afbeelding met je bericht mee te sturen.</value>
   </data>
   <data name="AiChatAnswerCutOff" xml:space="preserve">
     <value>Het antwoord werd te lang en stopt hier. Vraag om de rest.</value>

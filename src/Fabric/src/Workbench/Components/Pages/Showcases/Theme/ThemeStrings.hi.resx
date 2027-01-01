@@ -121,7 +121,7 @@
         <value>थीम और कंपोनेंट</value>
     </data>
     <data name="ThemeSubtitle" xml:space="preserve">
-        <value>यहाँ सब कुछ ऐप की अपनी थीम से आता है। इसे बदलते देखने के लिए वर्कबेंच के थीम विकल्प आज़माएँ।</value>
+        <value>यहाँ सब कुछ ऐप की अपनी थीम से आता है। इसे बदलते देखने के लिए Workbench के थीम विकल्प आज़माएँ।</value>
     </data>
     <data name="ThemePrimary" xml:space="preserve">
         <value>प्राथमिक</value>

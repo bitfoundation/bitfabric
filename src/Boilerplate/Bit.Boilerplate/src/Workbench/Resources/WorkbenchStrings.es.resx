@@ -118,7 +118,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
     <data name="WorkbenchTitle" xml:space="preserve">
-        <value>Banco de trabajo</value>
+        <value>Workbench</value>
     </data>
     <data name="DemoUserYas" xml:space="preserve">
         <value>Yas</value>
@@ -536,7 +536,7 @@
         <value>No hay comentarios.</value>
     </data>
     <data name="ReviewSheetMade" xml:space="preserve">
-        <value>Creada en el banco de trabajo, {0}</value>
+        <value>Creada en el Workbench, {0}</value>
     </data>
     <data name="ThemePageTitle" xml:space="preserve">
         <value>Tema y componentes</value>
@@ -829,7 +829,7 @@
         <value>Aún no hay tareas. Cuando un agente trabaje en algo largo, como un despliegue o una nueva función, sus pasos y sus preguntas para ti aparecerán aquí.</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>Las tareas de los agentes solo se ven en el ordenador donde se ejecuta este banco de trabajo y para los revisores que invita.</value>
+        <value>Las tareas de los agentes solo se ven en el ordenador donde se ejecuta este Workbench y para los revisores que invita.</value>
     </data>
     <data name="ProgressNeedsYouCount" xml:space="preserve">
         <value>{0} esperan por ti</value>

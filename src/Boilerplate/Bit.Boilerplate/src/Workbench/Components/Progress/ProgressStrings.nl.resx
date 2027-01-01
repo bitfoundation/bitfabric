@@ -130,7 +130,7 @@
         <value>De taken van je agents verschijnen hier zodra er een begint. Probeer tot die tijd deze: beantwoord een vraag, vink een stap af of schrijf de agent.</value>
     </data>
     <data name="ProgressSamplesVisitorText" xml:space="preserve">
-        <value>De taken van de agents op deze werkbank zie je alleen op de computer waarop hij draait. Deze voorbeelden laten zien wat je daar zou zien.</value>
+        <value>De taken van de agents op deze Workbench zie je alleen op de computer waarop hij draait. Deze voorbeelden laten zien wat je daar zou zien.</value>
     </data>
     <data name="ProgressAllTasks" xml:space="preserve">
         <value>Alle taken</value>
@@ -295,7 +295,7 @@
         <value>Opgeslagen. {0} gaat verder zonder het ooit te zien.</value>
     </data>
     <data name="ProgressSecretOnlyHere" xml:space="preserve">
-        <value>Alleen de computer waarop deze werkbank draait kan een geheim aannemen.</value>
+        <value>Alleen de computer waarop deze Workbench draait kan een geheim aannemen.</value>
     </data>
     <data name="ProgressSecretAnswered" xml:space="preserve">
         <value>Opgeslagen, nooit getoond</value>
@@ -334,10 +334,10 @@
         <value>Hij roept je als hij je nodig heeft</value>
     </data>
     <data name="ProgressGuideSoundText" xml:space="preserve">
-        <value>Er klinkt een geluid als een agent je iets vraagt, tenzij de werkbank gedempt is, en de titel van het tabblad telt wat op je wacht. Zet meldingen aan bij de activiteit van een taak of op het beoordelingstabblad van een pagina om er ook in een andere app een te krijgen.</value>
+        <value>Er klinkt een geluid als een agent je iets vraagt, tenzij de Workbench gedempt is, en de titel van het tabblad telt wat op je wacht. Zet meldingen aan bij de activiteit van een taak of op het beoordelingstabblad van een pagina om er ook in een andere app een te krijgen.</value>
     </data>
     <data name="ProgressRunningFrom" xml:space="preserve">
-        <value>Deze werkbank toont de code van {0}</value>
+        <value>Deze Workbench toont de code van {0}</value>
     </data>
     <data name="ProgressReport" xml:space="preserve">
         <value>Verslag</value>

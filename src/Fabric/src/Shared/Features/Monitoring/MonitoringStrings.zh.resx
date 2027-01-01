@@ -1115,7 +1115,7 @@
     <value>为 {0} 添加一条指向 {1} 的 CNAME 记录。Cloudflare 会进行检查并签发证书，这需要几分钟。</value>
   </data>
   <data name="MonitoringAddATxtRecord" xml:space="preserve">
-    <value>要证明 {0} 属于你，请在管理该域名 DNS 的地方添加此 TXT 记录，然后再次检查。找到后，你需要再添加一条 CNAME 记录。</value>
+    <value>要证明 {0} 属于您，请在管理该域名 DNS 的地方添加此 TXT 记录，然后再次检查。找到后，您需要再添加一条 CNAME 记录。</value>
   </data>
   <data name="MonitoringTxtRecordName" xml:space="preserve">
     <value>记录名称</value>
@@ -2231,10 +2231,10 @@
     <value>此设备上的提醒</value>
   </data>
   <data name="MonitoringNextAlertsText" xml:space="preserve">
-    <value>应用的某个部分出现故障时，一分钟内推送通知。还有谁会收到提醒、以什么方式收到，请在“提醒”选项卡中设置。</value>
+    <value>应用的某个部分出现故障时，一分钟内推送通知。还有谁会收到提醒、以什么方式收到，请在“警报”选项卡中设置。</value>
   </data>
   <data name="MonitoringPushBlockedOnThisDevice" xml:space="preserve">
-    <value>此设备不允许 bit Fabric 的通知。请在设备设置中允许，或在“提醒”选项卡中改为通过电子邮件接收提醒。</value>
+    <value>此设备不允许 bit Fabric 的通知。请在设备设置中允许，或在“警报”选项卡中改为通过电子邮件接收提醒。</value>
   </data>
   <data name="MonitoringAlertsAreOn" xml:space="preserve">
     <value>已开启</value>

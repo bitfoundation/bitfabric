@@ -440,7 +440,7 @@
     <value>Un générateur hébergé n’est-il pas moins cher ?</value>
   </data>
   <data name="CompareAnswerCheaper" xml:space="preserve">
-    <value>Pour une page d’accueil ou une petite application simple, oui : un seul forfait suffit. Pour un produit sérieux, dont l’avenir compte pour vous, bit Fabric coûte bien moins cher. Votre abonnement IA vient directement de son éditeur, et un abonnement va bien plus loin que la même somme dépensée en crédits. Votre serveur vient directement d’un hébergeur, environ {0} par mois, sans commission de qui que ce soit. Vos tests tournent sur l’ordinateur que vous avez déjà, ils ne coûtent donc rien de plus, et chaque facture vient de celui qui fait le travail.</value>
+    <value>Pour une landing page ou une petite application simple, oui : un seul forfait suffit. Pour un produit sérieux, dont l’avenir compte pour vous, bit Fabric coûte bien moins cher. Votre abonnement IA vient directement de son éditeur, et un abonnement va bien plus loin que la même somme dépensée en crédits. Votre serveur vient directement d’un hébergeur, environ {0} par mois, sans commission de qui que ce soit. Vos tests tournent sur l’ordinateur que vous avez déjà, ils ne coûtent donc rien de plus, et chaque facture vient de celui qui fait le travail.</value>
   </data>
   <data name="ForSeeEveryAgent" xml:space="preserve">
     <value>Comment cela fonctionne avec votre agent IA</value>

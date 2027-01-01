@@ -285,7 +285,7 @@
     <value>العودة إلى الرئيسية</value>
   </data>
   <data name="UserLockedOut" xml:space="preserve">
-    <value>المستخدم محظور. جرب مرة أخرى بعد {0}</value>
+    <value>المستخدم مقفل مؤقتًا. جرب مرة أخرى بعد {0}</value>
   </data>
   <data name="UserIsNotConfirmed" xml:space="preserve">
     <value>المستخدم غير مؤكد</value>
@@ -420,7 +420,7 @@
     <value>كود الاسترداد</value>
   </data>
   <data name="TfaPanelTitle" xml:space="preserve">
-    <value>مصادقة عاملين</value>
+    <value>المصادقة الثنائية</value>
   </data>
   <data name="Code" xml:space="preserve">
     <value>الرمز</value>
@@ -957,10 +957,10 @@
     <value>الآن</value>
   </data>
     <data name="StatusNoticeMinutesAgo" xml:space="preserve">
-    <value>منذ {0} دقيقة</value>
+    <value>منذ {0} د</value>
   </data>
     <data name="StatusNoticeHoursAgo" xml:space="preserve">
-    <value>منذ {0} ساعة</value>
+    <value>منذ {0} س</value>
   </data>
     <data name="StatusNoticeMaintenanceUntil" xml:space="preserve">
     <value>جارية حتى {0}</value>
@@ -1191,7 +1191,7 @@
     <value>استخدام أدوات المطوّر</value>
   </data>
   <data name="FeatureDevToolsUseDescription" xml:space="preserve">
-    <value>السماح لوكيل الذكاء الاصطناعي بقراءة سجلات التطبيق قيد التشغيل وتتبّعاته وقاعدة بياناته وإعداداته عبر /dev-mcp، دون تغيير أي شيء، من جلسة تم تسجيل الدخول إليها بمصادقة عاملين، وفتح أدوات المطوّر المدمجة في التطبيق، BevTools، على Blazor Server.</value>
+    <value>السماح لوكيل الذكاء الاصطناعي بقراءة سجلات التطبيق قيد التشغيل وتتبّعاته وقاعدة بياناته وإعداداته عبر /dev-mcp، دون تغيير أي شيء، من جلسة تم تسجيل الدخول إليها بالمصادقة الثنائية، وفتح أدوات المطوّر المدمجة في التطبيق، BevTools، على Blazor Server.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
     <value>إدارة التطبيقات المتصلة</value>
@@ -1284,7 +1284,7 @@
     <value>مدة صلاحية رمز إعادة تعيين كلمة المرور</value>
   </data>
   <data name="AppSettingTwoFactorTokenLifetime" xml:space="preserve">
-    <value>مدة صلاحية رمز تسجيل الدخول بخطوتين</value>
+    <value>مدة صلاحية رمز المصادقة الثنائية</value>
   </data>
   <data name="AppSettingOtpTokenLifetime" xml:space="preserve">
     <value>مدة صلاحية رمز تسجيل الدخول</value>
@@ -1479,22 +1479,22 @@
     <value>حُذف</value>
   </data>
   <data name="AuditActionSignedIn" xml:space="preserve">
-    <value>سجّل الدخول</value>
+    <value>تسجيل دخول</value>
   </data>
   <data name="AuditActionSignInFailed" xml:space="preserve">
     <value>فشل تسجيل الدخول</value>
   </data>
   <data name="AuditActionPasswordChanged" xml:space="preserve">
-    <value>غيّر كلمة المرور</value>
+    <value>تغيير كلمة المرور</value>
   </data>
   <data name="AuditActionTwoFactorEnabled" xml:space="preserve">
-    <value>فعّل المصادقة الثنائية</value>
+    <value>تفعيل المصادقة الثنائية</value>
   </data>
   <data name="AuditActionTwoFactorDisabled" xml:space="preserve">
-    <value>أوقف المصادقة الثنائية</value>
+    <value>إيقاف المصادقة الثنائية</value>
   </data>
   <data name="AuditActionSessionRevoked" xml:space="preserve">
-    <value>أنهى جلسة</value>
+    <value>إنهاء جلسة</value>
   </data>
   <data name="AuditActionFeatureGranted" xml:space="preserve">
     <value>منح ميزة</value>
@@ -1512,7 +1512,7 @@
     <value>أزال عضوًا</value>
   </data>
   <data name="AuditActionPersonalDataExported" xml:space="preserve">
-    <value>صدّر البيانات الشخصية</value>
+    <value>تصدير البيانات الشخصية</value>
   </data>
   <data name="AuditVerbFeatureGranted" xml:space="preserve">
     <value>منح ميزة إلى</value>

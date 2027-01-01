@@ -124,7 +124,7 @@
         <value>Empieza aquí</value>
     </data>
     <data name="HomeWhyButton" xml:space="preserve">
-        <value>¿Por qué un banco de trabajo?</value>
+        <value>¿Por qué un Workbench?</value>
     </data>
     <data name="HomeFactNoServer" xml:space="preserve">
         <value>Sin necesidad de API, base de datos ni inicio de sesión</value>
@@ -169,25 +169,25 @@
         <value>Reconstruye el diseño aprobado en tu app de la misma forma en que está hecho el resto de la app y conéctalo a datos reales. Tu agente de IA sigue los mismos pasos.</value>
     </data>
     <data name="HomePagesTitle" xml:space="preserve">
-        <value>Páginas de este banco de trabajo</value>
+        <value>Páginas de este Workbench</value>
     </data>
     <data name="HomePagesSubtitle" xml:space="preserve">
         <value>Empieza con estas y luego agrega tus propias páginas junto a ellas.</value>
     </data>
     <data name="HomeFooter" xml:space="preserve">
-        <value>El banco de trabajo forma parte de todo proyecto creado con la plantilla de proyectos de bit. Solo se ejecuta en tu equipo, a menos que decidas publicarlo.</value>
+        <value>El Workbench forma parte de todo proyecto creado con la plantilla de proyectos de bit. Solo se ejecuta en tu equipo, a menos que decidas publicarlo.</value>
     </data>
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>Tu próxima página empieza aquí</value>
     </data>
     <data name="HomeCtaText" xml:space="preserve">
-        <value>Pide a tu agente de IA que la diseñe en el banco de trabajo. Crea la página con datos de ejemplo, revisa cada estado en un navegador real y te muestra capturas antes de que se escriba una sola línea de código de backend.</value>
+        <value>Pide a tu agente de IA que la diseñe en el Workbench. Crea la página con datos de ejemplo, revisa cada estado en un navegador real y te muestra capturas antes de que se escriba una sola línea de código de backend.</value>
     </data>
     <data name="HomeCtaOpen" xml:space="preserve">
-        <value>Abrir el banco de trabajo</value>
+        <value>Abrir el Workbench</value>
     </data>
     <data name="HomeCtaPrompt" xml:space="preserve">
-        <value>Diseña una página de historial de pedidos en el banco de trabajo, con estados de carga, vacío y error, y muéstrame capturas en teléfono y en escritorio.</value>
+        <value>Diseña una página de historial de pedidos en el Workbench, con estados de carga, vacío y error, y muéstrame capturas en teléfono y en escritorio.</value>
     </data>
     <data name="HomeCtaCopy" xml:space="preserve">
         <value>Copiar</value>
@@ -262,7 +262,7 @@
         <value>Abrir los tableros</value>
     </data>
     <data name="HomeAgentPageTitle" xml:space="preserve">
-        <value>Banco de trabajo · Donde tu agente de IA trabaja en la aplicación y tú lo guías</value>
+        <value>Workbench · Donde tu agente de IA trabaja en la aplicación y tú lo guías</value>
     </data>
     <data name="HomeAgentHeadline" xml:space="preserve">
         <value>Donde tu agente de IA trabaja en la aplicación y tú lo guías.</value>
@@ -271,7 +271,7 @@
         <value>Tu agente de IA construye aquí cada página con datos de ejemplo, en cada escenario y estado, y la vuelve a revisar tras cambios posteriores. Te explica las cosas con tableros interactivos, y tú señalas lo que debe cambiar, incluso con la voz, sigues sus tareas largas, decides y respondes. Todo dentro de tu proyecto, con los componentes y el tema de tu aplicación.</value>
     </data>
     <data name="HomeForWhoTitle" xml:space="preserve">
-        <value>Para quién es el banco de trabajo</value>
+        <value>Para quién es el Workbench</value>
     </data>
     <data name="HomeForWhoSubtitle" xml:space="preserve">
         <value>Sobre todo, para tu agente de IA. Tú entras para señalar, decidir, responder y ver lo que te explica.</value>
@@ -352,7 +352,7 @@
         <value>Claude Code, Codex, Copilot, Gemini, Junie o Cursor. Sin necesidad de Claude Design ni Figma.</value>
     </data>
     <data name="HomeCardCustomizeTitle" xml:space="preserve">
-        <value>Cambia el propio banco de trabajo</value>
+        <value>Cambia el propio Workbench</value>
     </data>
     <data name="HomeCardCustomizeText" xml:space="preserve">
         <value>Pide a tu agente que añada las herramientas, los dispositivos y los estados que tu equipo necesita.</value>

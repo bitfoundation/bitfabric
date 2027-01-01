@@ -420,7 +420,7 @@
     <value>کد بازیابی</value>
   </data>
     <data name="TfaPanelTitle" xml:space="preserve">
-    <value>احراز هویت 2-عاملی</value>
+    <value>ورود دو مرحله‌ای</value>
   </data>
     <data name="Code" xml:space="preserve">
     <value>کد</value>
@@ -540,7 +540,7 @@
     <value>دسترسی ممتاز</value>
   </data>
     <data name="RenewedOn" xml:space="preserve">
-    <value>بازسازی در</value>
+    <value>آخرین تمدید</value>
   </data>
     <data name="OnlineUsers" xml:space="preserve">
     <value>کاربران آنلاین: {0}</value>
@@ -1192,7 +1192,7 @@
     <value>استفاده از ابزارهای توسعه‌دهنده</value>
   </data>
   <data name="FeatureDevToolsUseDescription" xml:space="preserve">
-    <value>اجازه به یک AI Agent برای خواندن لاگ‌ها، Trace‌ها، دیتابیس و تنظیمات برنامه در حال اجرا از طریق /dev-mcp، بدون تغییر چیزی، از نشستی که با احراز هویت دو عاملی وارد شده است، و باز کردن ابزارهای توسعه‌دهنده‌ی داخل برنامه، BevTools، در Blazor Server.</value>
+    <value>اجازه به یک AI Agent برای خواندن لاگ‌ها، Trace‌ها، دیتابیس و تنظیمات برنامه در حال اجرا از طریق /dev-mcp، بدون تغییر چیزی، از نشستی که با ورود دو مرحله‌ای وارد شده است، و باز کردن ابزارهای توسعه‌دهنده‌ی داخل برنامه، BevTools، در Blazor Server.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
     <value>مدیریت برنامه‌های متصل</value>
@@ -1384,7 +1384,7 @@
     <value>تماس صوتی با AI</value>
   </data>
   <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
-    <value>چه کسانی با AI صوتی صحبت کنند، به اندازه‌ای که سهمیه‌ی گروه کاربری‌شان اجازه می‌دهد. تماس از چت گران‌تر است، پس خاموش کردنش این هزینه را همان لحظه کم می‌کند. هر وقت چت AI خاموش باشد، تماس هم خاموش است.</value>
+    <value>چه کسانی با AI صوتی صحبت کنند، به اندازه‌ای که ظرفیت گروه کاربری‌شان اجازه می‌دهد. تماس از چت گران‌تر است، پس خاموش کردنش این هزینه را همان لحظه کم می‌کند. هر وقت چت AI خاموش باشد، تماس هم خاموش است.</value>
   </data>
   <data name="AppSettingSignUp" xml:space="preserve">
     <value>ثبت نام باز</value>
@@ -1480,22 +1480,22 @@
     <value>حذف شد</value>
   </data>
   <data name="AuditActionSignedIn" xml:space="preserve">
-    <value>وارد شد</value>
+    <value>ورود</value>
   </data>
   <data name="AuditActionSignInFailed" xml:space="preserve">
     <value>ورود ناموفق</value>
   </data>
   <data name="AuditActionPasswordChanged" xml:space="preserve">
-    <value>رمز عبور را تغییر داد</value>
+    <value>تغییر رمز عبور</value>
   </data>
   <data name="AuditActionTwoFactorEnabled" xml:space="preserve">
-    <value>ورود دومرحله‌ای را روشن کرد</value>
+    <value>روشن شدن ورود دو مرحله‌ای</value>
   </data>
   <data name="AuditActionTwoFactorDisabled" xml:space="preserve">
-    <value>ورود دومرحله‌ای را خاموش کرد</value>
+    <value>خاموش شدن ورود دو مرحله‌ای</value>
   </data>
   <data name="AuditActionSessionRevoked" xml:space="preserve">
-    <value>یک نشست را پایان داد</value>
+    <value>پایان یک نشست</value>
   </data>
   <data name="AuditActionFeatureGranted" xml:space="preserve">
     <value>یک قابلیت داد</value>
@@ -1504,7 +1504,7 @@
     <value>یک قابلیت را گرفت</value>
   </data>
   <data name="AuditActionQuotaChanged" xml:space="preserve">
-    <value>سهمیه را تغییر داد</value>
+    <value>ظرفیت را تغییر داد</value>
   </data>
   <data name="AuditActionMemberAdded" xml:space="preserve">
     <value>عضو اضافه کرد</value>
@@ -1513,7 +1513,7 @@
     <value>عضو را حذف کرد</value>
   </data>
   <data name="AuditActionPersonalDataExported" xml:space="preserve">
-    <value>از داده‌های شخصی خروجی گرفت</value>
+    <value>خروجی گرفتن از داده‌های شخصی</value>
   </data>
   <data name="AuditVerbFeatureGranted" xml:space="preserve">
     <value>یک قابلیت داد به</value>
@@ -1522,7 +1522,7 @@
     <value>یک قابلیت را گرفت از</value>
   </data>
   <data name="AuditVerbQuotaChanged" xml:space="preserve">
-    <value>سهمیه را تغییر داد برای</value>
+    <value>ظرفیت را تغییر داد برای</value>
   </data>
   <data name="AuditVerbMemberAdded" xml:space="preserve">
     <value>عضو اضافه کرد به</value>
@@ -1555,7 +1555,7 @@
     <value>یک قابلیت را از شما گرفت</value>
   </data>
   <data name="AuditDoneToYouQuotaChanged" xml:space="preserve">
-    <value>سهمیه‌ی شما را تغییر داد</value>
+    <value>ظرفیت شما را تغییر داد</value>
   </data>
   <data name="AuditYouCreated" xml:space="preserve">
     <value>{0} را اضافه کردید</value>
@@ -1624,7 +1624,7 @@
     <value>اعلان</value>
   </data>
   <data name="AuditMethodExternal" xml:space="preserve">
-    <value>ورود با حساب دیگر</value>
+    <value>ورود با سرویس بیرونی</value>
   </data>
   <data name="AuditMethodWebAuthn" xml:space="preserve">
     <value>Passkey</value>
@@ -1642,7 +1642,7 @@
     <value>کد اشتباه</value>
   </data>
   <data name="AuditReasonWrongTwoFactorCode" xml:space="preserve">
-    <value>کد ورود دومرحله‌ای اشتباه</value>
+    <value>کد ورود دو مرحله‌ای اشتباه</value>
   </data>
   <data name="AuditValueUnlimited" xml:space="preserve">
     <value>نامحدود</value>

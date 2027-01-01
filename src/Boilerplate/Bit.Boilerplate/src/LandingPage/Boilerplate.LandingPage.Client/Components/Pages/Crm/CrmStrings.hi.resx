@@ -604,7 +604,7 @@
         <value>डेस्क पर भी, जेब में भी</value>
     </data>
     <data name="AppsLede" xml:space="preserve">
-        <value>एक खाता और वही पाइपलाइन, ब्राउज़र में, Windows और Mac पर, और iPhone, iPad और Android पर।</value>
+        <value>एक खाता और वही पाइपलाइन, ब्राउज़र में, Windows, Mac और Linux पर, और iPhone, iPad और Android पर।</value>
     </data>
     <data name="AppsWebDetail" xml:space="preserve">
         <value>कोई भी मौजूदा ब्राउज़र। कुछ भी इंस्टॉल नहीं करना।</value>
@@ -1426,7 +1426,7 @@
         <value>B2B सॉफ़्टवेयर</value>
     </data>
     <data name="CardSummary" xml:space="preserve">
-        <value>छोटी सेल्स टीमों के लिए एक CRM, जो वेब, Windows, Mac, iPhone और Android पर लाइव है: एक पाइपलाइन जिसमें डील आगे-पीछे की जा सकती हैं, तीन मुद्राओं में प्लान, और स्प्रेडशीट से एक ईमानदार तुलना।</value>
+        <value>छोटी सेल्स टीमों के लिए एक CRM, जो वेब, Windows, Mac, Linux, iPhone और Android पर लाइव है: एक पाइपलाइन जिसमें डील आगे-पीछे की जा सकती हैं, तीन मुद्राओं में प्लान, और स्प्रेडशीट से एक ईमानदार तुलना।</value>
     </data>
     <data name="CardTag1" xml:space="preserve">
         <value>हीरो में पाइपलाइन</value>

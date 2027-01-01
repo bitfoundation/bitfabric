@@ -953,7 +953,7 @@
     <value>Det gick inte att skicka.</value>
   </data>
   <data name="MonitoringAlertProblemNoDevice" xml:space="preserve">
-    <value>Ingen av deras enheter tillåter aviseringar från bit Fabric.</value>
+    <value>Ingen av deras enheter tillåter notiser från bit Fabric.</value>
   </data>
   <data name="MonitoringAlertProblemInvalidWebhook" xml:space="preserve">
     <value>Webhookens adress är ogiltig.</value>
@@ -1163,13 +1163,13 @@
     <value>Följer</value>
   </data>
   <data name="MonitoringBrowserDidNotAllowNotifications" xml:space="preserve">
-    <value>Din webbläsare tillät inte aviseringar.</value>
+    <value>Din webbläsare tillät inte notiser.</value>
   </data>
   <data name="MonitoringAddToHomeScreenFirst" xml:space="preserve">
     <value>På en iPhone eller iPad lägger du först till sidan på hemskärmen och öppnar den sedan därifrån.</value>
   </data>
   <data name="MonitoringGetNotified" xml:space="preserve">
-    <value>Få aviseringar</value>
+    <value>Få notiser</value>
   </data>
   <data name="MonitoringGoTo" xml:space="preserve">
     <value>Gå till {0}</value>
@@ -1274,7 +1274,7 @@
     <value>Inloggning</value>
   </data>
   <data name="MonitoringComponentEmailSmsAndNotifications" xml:space="preserve">
-    <value>E-post, sms och aviseringar</value>
+    <value>E-post, sms och notiser</value>
   </data>
   <data name="MonitoringComponentAIAssistant" xml:space="preserve">
     <value>AI-assistent</value>
@@ -2234,7 +2234,7 @@
     <value>En push inom en minut när en del av din app går sönder. Vem mer som får veta det, och hur, ställer du in på fliken Larm.</value>
   </data>
   <data name="MonitoringPushBlockedOnThisDevice" xml:space="preserve">
-    <value>Den här enheten tillåter inte bit Fabrics aviseringar. Tillåt dem i enhetens inställningar, eller få larmen via e-post på fliken Larm.</value>
+    <value>Den här enheten tillåter inte bit Fabrics notiser. Tillåt dem i enhetens inställningar, eller få larmen via e-post på fliken Larm.</value>
   </data>
   <data name="MonitoringAlertsAreOn" xml:space="preserve">
     <value>På</value>
@@ -2627,7 +2627,7 @@
     <value>Sluta följa</value>
   </data>
   <data name="MonitoringUnfollowed" xml:space="preserve">
-    <value>Du får inte längre den här sidans aviseringar.</value>
+    <value>Du får inte längre den här sidans notiser.</value>
   </data>
   <data name="MonitoringProjectDidNotLoad" xml:space="preserve">
     <value>Projektet lästes inte in</value>

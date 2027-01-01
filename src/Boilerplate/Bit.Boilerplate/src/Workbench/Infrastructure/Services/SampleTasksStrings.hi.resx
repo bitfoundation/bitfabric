@@ -208,7 +208,7 @@
         <value>काम को 6 हिस्सों में बाँटना</value>
     </data>
     <data name="SampleFeatureStepDesign" xml:space="preserve">
-        <value>वर्कबेंच में डिज़ाइन मंज़ूर करना</value>
+        <value>Workbench में डिज़ाइन मंज़ूर करना</value>
     </data>
     <data name="SampleFeatureStepLedger" xml:space="preserve">
         <value>पॉइंट लेजर और उसकी API बनाना</value>

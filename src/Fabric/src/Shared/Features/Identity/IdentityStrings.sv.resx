@@ -480,7 +480,7 @@ Enheter utöver det loggar in med färre funktioner.</value>
     <value>Kom igång idag</value>
   </data>
   <data name="SignUpPanelSubtitle" xml:space="preserve">
-    <value>Skapa nytt konto med</value>
+    <value>Skapa ett nytt konto</value>
   </data>
   <data name="Submit" xml:space="preserve">
     <value>Skicka</value>
@@ -489,7 +489,7 @@ Enheter utöver det loggar in med färre funktioner.</value>
     <value>Välj ditt födelsedatum</value>
   </data>
   <data name="CheckSpamMailMessage" xml:space="preserve">
-    <value>Kontrollera din Spam/Skrot om du inte hittar den i Inkorgen.</value>
+    <value>Titta i skräpposten om du inte hittar det i inkorgen.</value>
   </data>
   <data name="ForgotPasswordLink" xml:space="preserve">
     <value>Glömt lösenord?</value>
@@ -510,7 +510,7 @@ Enheter utöver det loggar in med färre funktioner.</value>
     <value>2FA-kod</value>
   </data>
   <data name="TfaPanelSubtitle" xml:space="preserve">
-    <value>Hämta en ny kod från din autentiseringsapp eller använd din återställningkod.</value>
+    <value>Hämta en ny kod från din autentiseringsapp eller använd din återställningskod.</value>
   </data>
   <data name="TfaPanelAnotherWayTitle" xml:space="preserve">
     <value>Försök ett annat sätt</value>
@@ -573,28 +573,28 @@ Enheter utöver det loggar in med färre funktioner.</value>
     <value>Återställning</value>
   </data>
   <data name="TfaRecoveryCodesZeroLeftTitle" xml:space="preserve">
-    <value>Du har inga återställningkoder kvar.</value>
+    <value>Du har inga återställningskoder kvar.</value>
   </data>
   <data name="TfaRecoveryCodesZeroLeftSubtitle" xml:space="preserve">
-    <value>Du måste generera ett nytt set återställningkoder innan du kan logga in med en återställningkod.</value>
+    <value>Du måste generera ett nytt set återställningskoder innan du kan logga in med en återställningskod.</value>
   </data>
   <data name="TfaRecoveryCodesOneLeftTitle" xml:space="preserve">
     <value>Du har 1 återställningskod kvar.</value>
   </data>
   <data name="TfaRecoveryCodesOneLeftSubtitle" xml:space="preserve">
-    <value>Du kan generera ett nytt set återställningkoder.</value>
+    <value>Du kan generera ett nytt set återställningskoder.</value>
   </data>
   <data name="TfaRecoveryCodesThreeLeftTitle" xml:space="preserve">
-    <value>Du har {0} återställningkoder kvar.</value>
+    <value>Du har {0} återställningskoder kvar.</value>
   </data>
   <data name="TfaRecoveryCodesThreeLeftSubtitle" xml:space="preserve">
-    <value>Du bör generera ett nytt set återställningkoder.</value>
+    <value>Du bör generera ett nytt set återställningskoder.</value>
   </data>
   <data name="TfaRecoveryCodesGenerateWraning" xml:space="preserve">
-    <value>Generering av nya återställningkoder ändrar inte nycklarna som används i autentiseringsappar. Om du vill ändra nyckeln i en autentiseringsapp ska du återställa dina autentiseringsnycklar i nästa flik.</value>
+    <value>Generering av nya återställningskoder ändrar inte nycklarna som används i autentiseringsappar. Om du vill ändra nyckeln i en autentiseringsapp ska du återställa dina autentiseringsnycklar i nästa flik.</value>
   </data>
   <data name="TfaRecoveryCodesGenerateButtonText" xml:space="preserve">
-    <value>Generera återställningkoder</value>
+    <value>Generera återställningskoder</value>
   </data>
   <data name="TfaRecoveryCodesWarningTitle" xml:space="preserve">
     <value>Lägg dessa koder på en säker plats.</value>
@@ -603,7 +603,7 @@ Enheter utöver det loggar in med färre funktioner.</value>
     <value>Om du förlorar din autentiseringsenhet och inte har återställningskoderna förlorar du åtkomst till ditt konto.</value>
   </data>
   <data name="TfaRecoveryCodesTitle" xml:space="preserve">
-    <value>Återställningkoder:</value>
+    <value>Återställningskoder:</value>
   </data>
   <data name="TfaAuthAppHeader" xml:space="preserve">
     <value>Autentisator</value>
@@ -1032,7 +1032,7 @@ Enheter utöver det loggar in med färre funktioner.</value>
     <value>Arbetsyta</value>
   </data>
   <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
-    <value>Du är inte medlem i arbetsytan som den här applikationen frågar efter.</value>
+    <value>Du är inte medlem i teamet som den här applikationen frågar efter.</value>
   </data>
   <data name="OAuthScopeChatDescription" xml:space="preserve">
     <value>Använda appens assistent å dina vägnar - ställa frågor till den och söka i det den kan söka i. Den kan inte agera på din enhet.</value>

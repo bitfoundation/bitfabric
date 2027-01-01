@@ -119,7 +119,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ProductCouldNotBeFound" xml:space="preserve">
-    <value>उत्पाद इकाई नहीं मिली</value>
+    <value>उत्पाद नहीं मिला</value>
   </data>
   <data name="AltText" xml:space="preserve">
     <value>वैकल्पिक पाठ</value>
@@ -494,7 +494,7 @@
     <value>तथ्य, जैसे सामग्री, आकार और वज़न।</value>
   </data>
   <data name="ProductSpecification" xml:space="preserve">
-    <value>विशेषता</value>
+    <value>सुविधा</value>
   </data>
   <data name="ProductSpecificationPlaceholder" xml:space="preserve">
     <value>सामग्री</value>

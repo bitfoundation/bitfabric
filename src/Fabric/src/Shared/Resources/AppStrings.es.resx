@@ -420,7 +420,7 @@
     <value>Código de recuperación</value>
   </data>
   <data name="TfaPanelTitle" xml:space="preserve">
-    <value>Autenticación de dos factores</value>
+    <value>Autenticación en dos pasos</value>
   </data>
   <data name="Code" xml:space="preserve">
     <value>Código</value>
@@ -498,7 +498,7 @@
     <value>Usuarios</value>
   </data>
   <data name="Features" xml:space="preserve">
-    <value>Características</value>
+    <value>Funciones</value>
   </data>
   <data name="MaxPrevilegedSessions" xml:space="preserve">
     <value>Máximo de sesiones privilegiadas</value>
@@ -630,7 +630,7 @@
     <value>Su privacidad</value>
   </data>
     <data name="ConsentBannerMessage" xml:space="preserve">
-    <value>Nos gustaría almacenar en su dispositivo cierta información que esta aplicación no necesita para funcionar. Iniciar su sesión, recordar su idioma e informar de errores ocurren de todos modos.</value>
+    <value>Nos gustaría almacenar en tu dispositivo cierta información que esta aplicación no necesita para funcionar. Iniciar tu sesión, recordar tu idioma e informar de errores ocurren de todos modos.</value>
   </data>
     <data name="Accept" xml:space="preserve">
     <value>Aceptar</value>
@@ -642,7 +642,7 @@
     <value>Configuración de privacidad</value>
   </data>
     <data name="AdsConsentMessage" xml:space="preserve">
-    <value>Ver un anuncio carga el script de publicidad de Google, que establece identificadores propios en su dispositivo. No se carga nada hasta que acepte.</value>
+    <value>Ver un anuncio carga el script de publicidad de Google, que establece identificadores propios en tu dispositivo. No se carga nada hasta que aceptes.</value>
   </data>
     <data name="AdsConsentAgree" xml:space="preserve">
     <value>Aceptar y continuar</value>
@@ -678,7 +678,7 @@
     <value>Ese código no funcionó. Compruébalo e inténtalo de nuevo.</value>
   </data>
     <data name="ElevatedAccessUseAuthenticatorApp" xml:space="preserve">
-    <value>Abre tu aplicación de autenticación e introduce el código que muestra para esta cuenta.</value>
+    <value>Abre tu app autenticadora e introduce el código que muestra para esta cuenta.</value>
   </data>
     <data name="ElevatedAccessUsePasskeyOrAskForCode" xml:space="preserve">
     <value>Verifica arriba, o pide un código en su lugar.</value>
@@ -1131,7 +1131,7 @@
     <value>Administrar grupos de usuarios</value>
   </data>
   <data name="FeatureRolesManageDescription" xml:space="preserve">
-    <value>Crear, renombrar y eliminar grupos de usuarios, añadir y quitar a sus miembros, y dar características y cuotas a grupos y usuarios.</value>
+    <value>Crear, renombrar y eliminar grupos de usuarios, añadir y quitar a sus miembros, y dar funciones y cuotas a grupos y usuarios.</value>
   </data>
   <data name="FeatureUsersManage" xml:space="preserve">
     <value>Administrar usuarios</value>
@@ -1191,7 +1191,7 @@
     <value>Usar las herramientas de desarrollo</value>
   </data>
   <data name="FeatureDevToolsUseDescription" xml:space="preserve">
-    <value>Permitir que un agente de IA lea los registros, las trazas, la base de datos y la configuración de la app en ejecución a través de /dev-mcp, sin cambiar nada, desde una sesión iniciada con autenticación de dos factores, y abrir las herramientas de desarrollo integradas en la app, BevTools, en Blazor Server.</value>
+    <value>Permitir que un agente de IA lea los registros, las trazas, la base de datos y la configuración de la app en ejecución a través de /dev-mcp, sin cambiar nada, desde una sesión iniciada con autenticación en dos pasos, y abrir las herramientas de desarrollo integradas en la app, BevTools, en Blazor Server.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
     <value>Administrar aplicaciones conectadas</value>
@@ -1479,22 +1479,22 @@
     <value>Eliminado</value>
   </data>
   <data name="AuditActionSignedIn" xml:space="preserve">
-    <value>Inició sesión</value>
+    <value>Inicio de sesión</value>
   </data>
   <data name="AuditActionSignInFailed" xml:space="preserve">
     <value>Inicio de sesión fallido</value>
   </data>
   <data name="AuditActionPasswordChanged" xml:space="preserve">
-    <value>Cambió la contraseña</value>
+    <value>Cambio de contraseña</value>
   </data>
   <data name="AuditActionTwoFactorEnabled" xml:space="preserve">
-    <value>Activó la verificación en dos pasos</value>
+    <value>Activación de la autenticación en dos pasos</value>
   </data>
   <data name="AuditActionTwoFactorDisabled" xml:space="preserve">
-    <value>Desactivó la verificación en dos pasos</value>
+    <value>Desactivación de la autenticación en dos pasos</value>
   </data>
   <data name="AuditActionSessionRevoked" xml:space="preserve">
-    <value>Cerró una sesión</value>
+    <value>Cierre de una sesión</value>
   </data>
   <data name="AuditActionFeatureGranted" xml:space="preserve">
     <value>Concedió una función</value>
@@ -1512,7 +1512,7 @@
     <value>Quitó un miembro</value>
   </data>
   <data name="AuditActionPersonalDataExported" xml:space="preserve">
-    <value>Exportó los datos personales</value>
+    <value>Exportación de los datos personales</value>
   </data>
   <data name="AuditVerbFeatureGranted" xml:space="preserve">
     <value>Concedió una función a</value>
@@ -1641,7 +1641,7 @@
     <value>Código incorrecto</value>
   </data>
   <data name="AuditReasonWrongTwoFactorCode" xml:space="preserve">
-    <value>Código de verificación en dos pasos incorrecto</value>
+    <value>Código de autenticación en dos pasos incorrecto</value>
   </data>
   <data name="AuditValueUnlimited" xml:space="preserve">
     <value>Ilimitado</value>

@@ -151,7 +151,7 @@
     <comment>User names can only contain letters or digits</comment>
   </data>
   <data name="LoginAlreadyAssociated" xml:space="preserve">
-    <value>Er bestaat al een gebruiker met deze inlognaam.</value>
+    <value>Er bestaat al een gebruiker met deze aanmeldnaam.</value>
     <comment>Error when a login already linked</comment>
   </data>
   <data name="PasswordMismatch" xml:space="preserve">
@@ -206,7 +206,7 @@
     <value>Instellingen</value>
   </data>
   <data name="ProfileSubtitle" xml:space="preserve">
-    <value>Bewerk uw profielgegevens</value>
+    <value>Bewerk je profielgegevens</value>
   </data>
   <data name="SuccessfulSendChangeEmailTokenMessage" xml:space="preserve">
     <value>Token voor e-mailwijziging is naar u verzonden</value>
@@ -221,13 +221,13 @@
     <value>Sessies</value>
   </data>
   <data name="SessionsSubtitle" xml:space="preserve">
-    <value>Uw actieve sessies op meerdere apparaten</value>
+    <value>Je actieve sessies op meerdere apparaten</value>
   </data>
   <data name="CurrentSession" xml:space="preserve">
     <value>Huidige sessie</value>
   </data>
   <data name="PrivilegedDeviceLimitMessage" xml:space="preserve">
-    <value>Apparaten met volledige toegang: {1} van {0}, voor uw hele account.
+    <value>Apparaten met volledige toegang: {1} van {0}, voor je hele account.
 Elk extra apparaat meldt zich aan met minder functies.</value>
   </data>
   <data name="OtherSessions" xml:space="preserve">
@@ -243,7 +243,7 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Sessie succesvol verwijderd</value>
   </data>
   <data name="SignInWithPasskeyButtonText" xml:space="preserve">
-    <value>Inloggen met een passkey</value>
+    <value>Aanmelden met een passkey</value>
   </data>
   <data name="OpenGmail" xml:space="preserve">
     <value>Gmail openen</value>
@@ -252,7 +252,7 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Outlook openen</value>
   </data>
   <data name="AgreeToTermsMessage" xml:space="preserve">
-    <value>Door u te registreren, gaat u akkoord met onze</value>
+    <value>Door je te registreren, ga je akkoord met onze</value>
   </data>
   <data name="ProfileUpdatedSuccessfullyMessage" xml:space="preserve">
     <value>Profiel succesvol bijgewerkt.</value>
@@ -306,7 +306,7 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Vervallen token.</value>
   </data>
   <data name="SignInMessageInSignUp" xml:space="preserve">
-    <value>Hebt u al een account?</value>
+    <value>Heb je al een account?</value>
   </data>
   <data name="ConfirmMessageInProfile" xml:space="preserve">
     <value>Hebt u al een token?</value>
@@ -321,7 +321,7 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Bevestigen</value>
   </data>
   <data name="ConfirmTitle" xml:space="preserve">
-    <value>Bevestig uw account</value>
+    <value>Bevestig je account</value>
   </data>
   <data name="ConfirmEmailMessage" xml:space="preserve">
     <value>Bevestig uw e-mail door de token hier in te typen.</value>
@@ -333,10 +333,10 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Bevestig e-mailadres</value>
   </data>
   <data name="EmailConfirmationSuccessTitle" xml:space="preserve">
-    <value>Uw e-mailadres ({0}) is bevestigd.</value>
+    <value>Je e-mailadres ({0}) is bevestigd.</value>
   </data>
   <data name="EmailConfirmationSuccessMessage" xml:space="preserve">
-    <value>U kunt nu aanmelden met uw account.</value>
+    <value>Je kunt nu aanmelden met je account.</value>
   </data>
   <data name="ConfirmPhoneHeaderText" xml:space="preserve">
     <value>Telefoonnummer</value>
@@ -360,19 +360,19 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Code opnieuw verzenden</value>
   </data>
   <data name="PhoneConfirmationSuccessTitle" xml:space="preserve">
-    <value>Uw telefoonnummer ({0}) is bevestigd.</value>
+    <value>Je telefoonnummer ({0}) is bevestigd.</value>
   </data>
   <data name="PhoneConfirmationSuccessMessage" xml:space="preserve">
-    <value>U kunt nu aanmelden met uw account.</value>
+    <value>Je kunt nu aanmelden met je account.</value>
   </data>
   <data name="AccountTitle" xml:space="preserve">
     <value>Account</value>
   </data>
   <data name="AccountSubtitle" xml:space="preserve">
-    <value>Wijzig het e-mailadres, telefoonnummer of wachtwoordloze instellingen van uw account</value>
+    <value>Wijzig het e-mailadres, telefoonnummer of wachtwoordloze instellingen van je account</value>
   </data>
   <data name="DeleteAccountPrompt" xml:space="preserve">
-    <value>Weet u zeker dat u uw account wilt verwijderen?</value>
+    <value>Weet je zeker dat je je account wilt verwijderen?</value>
   </data>
   <data name="ForgotPasswordPageTitle" xml:space="preserve">
     <value>Wachtwoord vergeten</value>
@@ -399,7 +399,7 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Oud wachtwoord</value>
   </data>
   <data name="NotReceivedEmailMessage" xml:space="preserve">
-    <value>Hebt u de e-mail niet ontvangen?</value>
+    <value>Heb je de e-mail niet ontvangen?</value>
   </data>
   <data name="ResendEmailTokenButtonText" xml:space="preserve">
     <value>Code opnieuw verzenden</value>
@@ -423,10 +423,10 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Wachtwoord instellen</value>
   </data>
   <data name="ResetPasswordSuccessTitle" xml:space="preserve">
-    <value>Uw wachtwoord is gereset.</value>
+    <value>Je wachtwoord is gereset.</value>
   </data>
   <data name="ResetPasswordSuccessBody" xml:space="preserve">
-    <value>U kunt nu aanmelden met uw wachtwoord.</value>
+    <value>Je kunt nu aanmelden met je wachtwoord.</value>
   </data>
   <data name="ResetPasswordMessageInForgot" xml:space="preserve">
     <value>Hebt u al een reset-wachtwoordtoken?</value>
@@ -438,16 +438,16 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Welkom</value>
   </data>
   <data name="SignInPanelSubtitle" xml:space="preserve">
-    <value>Meld u aan om verder te gaan</value>
+    <value>Meld je aan om verder te gaan</value>
   </data>
   <data name="SignInOrCreateAccount" xml:space="preserve">
-    <value>Meld u aan of maak een account aan</value>
+    <value>Meld je aan of maak een account aan</value>
   </data>
   <data name="SignInCreatesAccountHint" xml:space="preserve">
-    <value>Nieuw hier? Vul uw e-mailadres of telefoonnummer in en de code die we sturen maakt uw account aan.</value>
+    <value>Nieuw hier? Vul je e-mailadres of telefoonnummer in en de code die we sturen maakt je account aan.</value>
   </data>
   <data name="HowToCreateAccount" xml:space="preserve">
-    <value>Zo maakt u een account aan</value>
+    <value>Zo maak je een account aan</value>
   </data>
   <data name="GoogleSignInButtonText" xml:space="preserve">
     <value>Aanmelden met Google</value>
@@ -480,16 +480,16 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Begin vandaag</value>
   </data>
   <data name="SignUpPanelSubtitle" xml:space="preserve">
-    <value>Maak nieuw account met</value>
+    <value>Maak een nieuw account aan</value>
   </data>
   <data name="Submit" xml:space="preserve">
     <value>Verzenden</value>
   </data>
   <data name="SelectBirthDate" xml:space="preserve">
-    <value>Selecteer uw geboortedatum</value>
+    <value>Selecteer je geboortedatum</value>
   </data>
   <data name="CheckSpamMailMessage" xml:space="preserve">
-    <value>Controleer uw Spam/Ongewenst, als u het niet in de Inbox kunt vinden.</value>
+    <value>Controleer je Spam/Ongewenst, als je het niet in de Inbox kunt vinden.</value>
   </data>
   <data name="ForgotPasswordLink" xml:space="preserve">
     <value>Wachtwoord vergeten?</value>
@@ -501,22 +501,22 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Onthoud mij?</value>
   </data>
   <data name="TfaTitle" xml:space="preserve">
-    <value>Twee-factor-authenticatie</value>
+    <value>Tweefactorauthenticatie</value>
   </data>
   <data name="TfaSubtitle" xml:space="preserve">
-    <value>Beheer de multi-factor-authenticatie van uw account</value>
+    <value>Beheer de multi-factor-authenticatie van je account</value>
   </data>
   <data name="TwoFactorCode" xml:space="preserve">
     <value>2FA-code</value>
   </data>
   <data name="TfaPanelSubtitle" xml:space="preserve">
-    <value>Haal een nieuwe code op uit uw authenticator-app of gebruik uw herstelcode.</value>
+    <value>Haal een nieuwe code op uit je authenticator-app of gebruik je herstelcode.</value>
   </data>
   <data name="TfaPanelAnotherWayTitle" xml:space="preserve">
     <value>Probeer een andere manier</value>
   </data>
   <data name="TfaPanelAnotherWaySubtitle" xml:space="preserve">
-    <value>U kunt een nieuwe code krijgen via uw e-mail of telefoon.</value>
+    <value>Je kunt een nieuwe code krijgen via je e-mail of telefoon.</value>
   </data>
   <data name="TfaPanelAnotherWayGetCode" xml:space="preserve">
     <value>Code ophalen</value>
@@ -534,31 +534,31 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Authenticator-app configureren</value>
   </data>
   <data name="TfaConfigureAutAppSubtitle" xml:space="preserve">
-    <value>Om een authenticator-app te gebruiken, doorloopt u de volgende stappen:</value>
+    <value>Om een authenticator-app te gebruiken, doorloop je de volgende stappen:</value>
   </data>
   <data name="TfaConfigureAutAppStep1" xml:space="preserve">
-    <value>Download een twee-factor-authenticator-app zoals Google Authenticator voor {0} en {1}.</value>
+    <value>Download een authenticator-app zoals Google Authenticator voor {0} en {1}.</value>
   </data>
   <data name="TfaConfigureAutAppStep2" xml:space="preserve">
-    <value>Scan/klik op de QR-code of voer de volgende sleutel in in uw twee-factor-authenticator-app (spaties en hoofdletters doen er niet toe):</value>
+    <value>Scan/klik op de QR-code of voer de volgende sleutel in in je authenticator-app (spaties en hoofdletters doen er niet toe):</value>
   </data>
   <data name="TfaConfigureAutAppStep3" xml:space="preserve">
-    <value>Zodra u de QR-code hebt gescand of de sleutel hierboven hebt ingevoerd, zal uw twee-factor-authenticatie-app u een unieke code geven. Voer de code in het bevestigingsvak hieronder in.</value>
+    <value>Zodra je de QR-code hebt gescand of de sleutel hierboven hebt ingevoerd, zal je authenticator-app je een unieke code geven. Voer de code in het bevestigingsvak hieronder in.</value>
   </data>
   <data name="SignOutOfAllDevicesWarningMessage" xml:space="preserve">
-    <value>Om veiligheidsredenen wordt u binnen enkele minuten op al uw apparaten, inclusief dit apparaat, afgemeld. Meld u opnieuw aan.</value>
+    <value>Om veiligheidsredenen word je binnen enkele minuten op al je apparaten, inclusief dit apparaat, afgemeld. Meld je opnieuw aan.</value>
   </data>
   <data name="ChangePasswordButtonText" xml:space="preserve">
     <value>Wachtwoord wijzigen</value>
   </data>
   <data name="PasswordChangedSuccessfullyMessage" xml:space="preserve">
-    <value>Uw wachtwoord is succesvol gewijzigd.</value>
+    <value>Je wachtwoord is succesvol gewijzigd.</value>
   </data>
   <data name="TwoFactorAuthenticationEnabled" xml:space="preserve">
-    <value>Twee-factor-authenticatie is ingeschakeld.</value>
+    <value>Tweefactorauthenticatie is ingeschakeld.</value>
   </data>
   <data name="TwoFactorAuthenticationDisabled" xml:space="preserve">
-    <value>Twee-factor-authenticatie is uitgeschakeld.</value>
+    <value>Tweefactorauthenticatie is uitgeschakeld.</value>
   </data>
   <data name="TfaConfigureAutAppVerificationCodeLabel" xml:space="preserve">
     <value>Verificatiecode:</value>
@@ -573,25 +573,25 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Herstel</value>
   </data>
   <data name="TfaRecoveryCodesZeroLeftTitle" xml:space="preserve">
-    <value>U hebt geen herstelcodes meer.</value>
+    <value>Je hebt geen herstelcodes meer.</value>
   </data>
   <data name="TfaRecoveryCodesZeroLeftSubtitle" xml:space="preserve">
-    <value>U moet een nieuwe set herstelcodes genereren voordat u kunt aanmelden met een herstelcode.</value>
+    <value>Je moet een nieuwe set herstelcodes genereren voordat je kunt aanmelden met een herstelcode.</value>
   </data>
   <data name="TfaRecoveryCodesOneLeftTitle" xml:space="preserve">
-    <value>U hebt nog 1 herstelcode.</value>
+    <value>Je hebt nog 1 herstelcode.</value>
   </data>
   <data name="TfaRecoveryCodesOneLeftSubtitle" xml:space="preserve">
-    <value>U kunt een nieuwe set herstelcodes genereren.</value>
+    <value>Je kunt een nieuwe set herstelcodes genereren.</value>
   </data>
   <data name="TfaRecoveryCodesThreeLeftTitle" xml:space="preserve">
-    <value>U hebt nog {0} herstelcodes.</value>
+    <value>Je hebt nog {0} herstelcodes.</value>
   </data>
   <data name="TfaRecoveryCodesThreeLeftSubtitle" xml:space="preserve">
-    <value>U moet een nieuwe set herstelcodes genereren.</value>
+    <value>Maak nieuwe herstelcodes aan.</value>
   </data>
   <data name="TfaRecoveryCodesGenerateWraning" xml:space="preserve">
-    <value>Het genereren van nieuwe herstelcodes verandert niet de sleutels die worden gebruikt in authenticator-apps. Als u de sleutel in een authenticator-app wilt wijzigen, moet u uw authenticator-sleutels resetten in het volgende tabblad.</value>
+    <value>Het genereren van nieuwe herstelcodes verandert niet de sleutels die worden gebruikt in authenticator-apps. Als je de sleutel in een authenticator-app wilt wijzigen, moet je je authenticator-sleutels resetten in het volgende tabblad.</value>
   </data>
   <data name="TfaRecoveryCodesGenerateButtonText" xml:space="preserve">
     <value>Genereer herstelcodes</value>
@@ -600,7 +600,7 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Bewaar deze codes op een veilige plaats.</value>
   </data>
   <data name="TfaRecoveryCodesWarning" xml:space="preserve">
-    <value>Als u uw authenticator-apparaat verliest en geen herstelcodes hebt, verliest u de toegang tot uw account.</value>
+    <value>Als je je authenticator-apparaat verliest en geen herstelcodes hebt, verlies je de toegang tot je account.</value>
   </data>
   <data name="TfaRecoveryCodesTitle" xml:space="preserve">
     <value>Herstelcodes:</value>
@@ -609,10 +609,10 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Authenticator</value>
   </data>
   <data name="TfaAuthAppWarningTitle" xml:space="preserve">
-    <value>Als u uw authenticator-sleutel reset, werkt uw authenticator-app niet meer totdat u deze opnieuw configureert.</value>
+    <value>Als je je authenticator-sleutel reset, werkt je authenticator-app niet meer totdat je deze opnieuw configureert.</value>
   </data>
   <data name="TfaAuthAppWarning" xml:space="preserve">
-    <value>Dit proces schakelt 2FA uit totdat u uw authenticator-app verifieert. Als u de configuratie van uw authenticator-app niet voltooit, kunt u de toegang tot uw account verliezen.</value>
+    <value>Dit proces schakelt 2FA uit totdat je je authenticator-app verifieert. Als je de configuratie van je authenticator-app niet voltooit, kun je de toegang tot je account verliezen.</value>
   </data>
   <data name="TfaAuthAppResetKeyButtonText" xml:space="preserve">
     <value>Authenticator-sleutel resetten</value>
@@ -624,7 +624,7 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Deze actie schakelt alleen 2FA uit.</value>
   </data>
   <data name="TfaDisable2faWarning" xml:space="preserve">
-    <value>Het uitschakelen van 2FA verandert niet de sleutels die worden gebruikt in authenticator-apps. Als u de sleutel in een authenticator-app wilt wijzigen, moet u uw authenticator-sleutels resetten in het vorige tabblad.</value>
+    <value>Het uitschakelen van 2FA verandert niet de sleutels die worden gebruikt in authenticator-apps. Als je de sleutel in een authenticator-app wilt wijzigen, moet je je authenticator-sleutels resetten in het vorige tabblad.</value>
   </data>
   <data name="TfaDisable2faButtonText" xml:space="preserve">
     <value>Schakel 2FA uit</value>
@@ -636,10 +636,10 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>{0} is uw code in bit Fabric.</value>
   </data>
   <data name="WaitForEmailTokenRequestResendDelay" xml:space="preserve">
-    <value>U hebt al een bevestigings-e-mail aangevraagd. Probeer het opnieuw over {0}</value>
+    <value>Je hebt al een bevestigings-e-mail aangevraagd. Probeer het opnieuw over {0}</value>
   </data>
   <data name="WaitForPhoneNumberTokenRequestResendDelay" xml:space="preserve">
-    <value>U hebt al een bevestigings-sms aangevraagd. Probeer het opnieuw over {0}</value>
+    <value>Je hebt al een bevestigings-sms aangevraagd. Probeer het opnieuw over {0}</value>
   </data>
   <data name="WaitForResetPasswordTokenRequestResendDelay" xml:space="preserve">
     <value>U hebt al een reset-wachtwoordtoken aangevraagd. Probeer het opnieuw over {0}</value>
@@ -666,7 +666,7 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Een ander e-mailadres of telefoonnummer gebruiken</value>
   </data>
   <data name="SignInTookTooLong" xml:space="preserve">
-    <value>Inloggen duurde te lang. Begin opnieuw.</value>
+    <value>Aanmelden duurde te lang. Begin opnieuw.</value>
   </data>
   <data name="Resend" xml:space="preserve">
     <value>Opnieuw verzenden</value>
@@ -789,7 +789,7 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Je kunt deze globale beheerder niet verwijderen</value>
   </data>
   <data name="UserCantRevokeGlobalAdminSessionsErrorMessage" xml:space="preserve">
-    <value>U kunt de sessies van deze globale beheerder niet intrekken</value>
+    <value>Je kunt de sessies van deze globale beheerder niet intrekken</value>
   </data>
   <data name="UserCantRemoveItsCurrentSessionsErrorMessage" xml:space="preserve">
     <value>Je kunt je huidige sessie niet verwijderen</value>
@@ -831,28 +831,28 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Geselecteerde gebruiker vernieuwen</value>
   </data>
   <data name="NoMatchingUserSessionMessage" xml:space="preserve">
-    <value>Geen sessie komt overeen met uw zoekopdracht.</value>
+    <value>Geen sessie komt overeen met je zoekopdracht.</value>
   </data>
   <data name="TfaVerificationCodeRequiredMessage" xml:space="preserve">
-    <value>Voer de 6-cijferige code uit uw authenticator-app in.</value>
+    <value>Voer de 6-cijferige code uit je authenticator-app in.</value>
   </data>
   <data name="TfaOpenInAuthenticatorAppTitle" xml:space="preserve">
-    <value>Dit account openen in uw authenticator-app</value>
+    <value>Dit account openen in je authenticator-app</value>
   </data>
   <data name="TfaQrCodeAlt" xml:space="preserve">
-    <value>QR-code voor het instellen van uw authenticator-app</value>
+    <value>QR-code voor het instellen van je authenticator-app</value>
   </data>
   <data name="SessionNoLongerValidMessage" xml:space="preserve">
-    <value>Deze sessie is niet langer geldig. Meld u opnieuw aan.</value>
+    <value>Deze sessie is niet langer geldig. Meld je opnieuw aan.</value>
   </data>
   <data name="RevokeSessionTitle" xml:space="preserve">
     <value>Deze sessie intrekken</value>
   </data>
   <data name="SamePhoneNumberErrorMessage" xml:space="preserve">
-    <value>Dat is al uw telefoonnummer. Voer een ander nummer in.</value>
+    <value>Dat is al je telefoonnummer. Voer een ander nummer in.</value>
   </data>
   <data name="SameEmailErrorMessage" xml:space="preserve">
-    <value>Dat is al uw e-mailadres. Voer een ander adres in.</value>
+    <value>Dat is al je e-mailadres. Voer een ander adres in.</value>
   </data>
   <data name="MoreTabsTitle" xml:space="preserve">
     <value>Meer tabbladen</value>
@@ -861,43 +861,43 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Privacy</value>
   </data>
   <data name="PrivacySubtitle" xml:space="preserve">
-    <value>Download een kopie van uw gegevens</value>
+    <value>Download een kopie van je gegevens</value>
   </data>
   <data name="PrivacyChoicesTitle" xml:space="preserve">
-    <value>Uw privacykeuzes</value>
+    <value>Je privacykeuzes</value>
   </data>
   <data name="PrivacyChoicesNote" xml:space="preserve">
-    <value>Uw aanmelding, het onthouden van uw taal en het melden van fouten staan niet op deze lijst: zonder de eerste twee kan de app niet werken, en foutrapporten bevatten geen enkele identificatie van uw apparaat.</value>
+    <value>Je aanmelding, het onthouden van je taal en het melden van fouten staan niet op deze lijst: zonder de eerste twee kan de app niet werken, en foutrapporten bevatten geen enkele identificatie van je apparaat.</value>
   </data>
   <data name="ConsentAnalytics" xml:space="preserve">
     <value>Gebruiksanalyse</value>
   </data>
   <data name="ConsentAnalyticsDescription" xml:space="preserve">
-    <value>Hiermee kunnen we uw apparaat tussen bezoeken herkennen om te zien welke pagina's worden gebruikt en hoe lang ze duren. Dit uitschakelen stopt geen foutrapporten.</value>
+    <value>Hiermee kunnen we je apparaat tussen bezoeken herkennen om te zien welke pagina's worden gebruikt en hoe lang ze duren. Dit uitschakelen stopt geen foutrapporten.</value>
   </data>
   <data name="ConsentAdvertising" xml:space="preserve">
     <value>Advertenties</value>
   </data>
   <data name="ConsentAdvertisingDescription" xml:space="preserve">
-    <value>Laadt het advertentiescript, dat eigen identificatoren instelt. Er wordt niets geladen totdat u dit inschakelt.</value>
+    <value>Laadt het advertentiescript, dat eigen identificatoren instelt. Er wordt niets geladen totdat je dit inschakelt.</value>
   </data>
   <data name="AccountSettingsLink" xml:space="preserve">
     <value>Accountinstellingen</value>
   </data>
   <data name="ExportPersonalDataTitle" xml:space="preserve">
-    <value>Download uw gegevens</value>
+    <value>Download je gegevens</value>
   </data>
   <data name="ExportPersonalDataMessage" xml:space="preserve">
-    <value>Ontvang een kopie van alles wat deze app over u bewaart: uw account, de apparaten waarop u bent aangemeld, uw profielfoto en de inhoud die u hebt gemaakt. U krijgt een zip-bestand met data.json en uw bestanden.</value>
+    <value>Ontvang een kopie van alles wat deze app over je bewaart: je account, de apparaten waarop je bent aangemeld, je profielfoto en de inhoud die je hebt gemaakt. Je krijgt een zip-bestand met data.json en je bestanden.</value>
   </data>
   <data name="ExportPersonalDataMetadataNote" xml:space="preserve">
-    <value>Elk deel van het bestand vermeldt ook waarom het wordt bewaard, hoe lang, wie het verder ontvangt en of het verwijderen van uw account het wist.</value>
+    <value>Elk deel van het bestand vermeldt ook waarom het wordt bewaard, hoe lang, wie het verder ontvangt en of het verwijderen van je account het wist.</value>
   </data>
   <data name="ExportPersonalDataButton" xml:space="preserve">
     <value>Mijn gegevens downloaden</value>
   </data>
   <data name="ExportPersonalDataDeleteHint" xml:space="preserve">
-    <value>Wilt u uw gegevens juist laten verwijderen, verwijder dan uw account via</value>
+    <value>Wil je je gegevens juist laten verwijderen, verwijder dan je account via</value>
   </data>
   <data name="ExportUserData" xml:space="preserve">
     <value>Gegevens exporteren</value>
@@ -915,13 +915,13 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Dit verzoek kan niet worden geautoriseerd</value>
   </data>
   <data name="OAuthConsentNothingShared" xml:space="preserve">
-    <value>Er is niets gedeeld. U kunt deze pagina sluiten en het opnieuw proberen vanuit de applicatie.</value>
+    <value>Er is niets gedeeld. Je kunt deze pagina sluiten en het opnieuw proberen vanuit de applicatie.</value>
   </data>
   <data name="GoToHomePage" xml:space="preserve">
     <value>Naar de startpagina</value>
   </data>
   <data name="OAuthConsentLeftForApp" xml:space="preserve">
-    <value>U kunt terug naar de applicatie</value>
+    <value>Je kunt terug naar de applicatie</value>
   </data>
   <data name="OAuthConsentLeftForAppMessage" xml:space="preserve">
     <value>Het resultaat is doorgegeven aan {0}. Als die niet vanzelf naar voren komt, schakel er dan naartoe.</value>
@@ -930,7 +930,7 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>{0} autoriseren?</value>
   </data>
   <data name="OAuthConsentActOnYourBehalfMessage" xml:space="preserve">
-    <value>Ze vraagt om namens u te handelen. Ga alleen verder als u dit zelf hebt gestart vanuit een applicatie die u vertrouwt.</value>
+    <value>Ze vraagt om namens jou te handelen. Ga alleen verder als je dit zelf hebt gestart vanuit een applicatie die je vertrouwt.</value>
   </data>
   <data name="OAuthConsentApplication" xml:space="preserve">
     <value>Applicatie</value>
@@ -939,13 +939,13 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Heeft toegang tot</value>
   </data>
   <data name="OAuthConsentSendsYouBackTo" xml:space="preserve">
-    <value>Stuurt u terug naar</value>
+    <value>Stuurt je terug naar</value>
   </data>
   <data name="OAuthConsentItWillBeAbleTo" xml:space="preserve">
     <value>Ze kan straks:</value>
   </data>
   <data name="OAuthConsentDeniedScopesMessage" xml:space="preserve">
-    <value>Uw account kan niet alles verlenen wat deze applicatie heeft gevraagd; het volgende blijft daarom buiten beschouwing: {0}</value>
+    <value>Je account kan niet alles verlenen wat deze applicatie heeft gevraagd; het volgende blijft daarom buiten beschouwing: {0}</value>
   </data>
   <data name="OAuthConsentSelfDescribedMessage" xml:space="preserve">
     <value>Deze applicatie heeft zichzelf beschreven; niemand bij {0} staat ervoor in.</value>
@@ -981,7 +981,7 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Geautoriseerde applicaties</value>
   </data>
   <data name="OAuthClientsSubtitle" xml:space="preserve">
-    <value>Externe applicaties die uw gebruikers via OAuth hebben geautoriseerd.</value>
+    <value>Externe applicaties die je gebruikers via OAuth hebben geautoriseerd.</value>
   </data>
   <data name="OAuthClientsEmptyTitle" xml:space="preserve">
     <value>Er is nog geen applicatie geautoriseerd</value>
@@ -1020,28 +1020,28 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Dit autorisatieverzoek is niet geldig ({0}).</value>
   </data>
   <data name="OAuthErrorInsufficientPermissions" xml:space="preserve">
-    <value>Uw account heeft niet de rechten waar deze applicatie om vraagt.</value>
+    <value>Je account heeft niet de rechten waar deze applicatie om vraagt.</value>
   </data>
   <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
-    <value>Deze applicatie vereist tweefactorauthenticatie. Zet die aan in uw accountinstellingen, meld u opnieuw aan en begin daarna opnieuw vanuit de applicatie.</value>
+    <value>Deze applicatie vereist tweefactorauthenticatie. Zet die aan in je accountinstellingen, meld je opnieuw aan en begin daarna opnieuw vanuit de applicatie.</value>
   </data>
   <data name="OAuthErrorAccountChanged" xml:space="preserve">
-    <value>U bent van account gewisseld nadat dit verzoek werd getoond. Bekijk het opnieuw voordat u het autoriseert.</value>
+    <value>Je bent van account gewisseld nadat dit verzoek werd getoond. Bekijk het opnieuw voordat je het autoriseert.</value>
   </data>
   <data name="OAuthConsentWorkspace" xml:space="preserve">
     <value>Werkruimte</value>
   </data>
   <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
-    <value>U bent geen lid van de werkruimte waar deze applicatie om vraagt.</value>
+    <value>Je bent geen lid van het team waar deze applicatie om vraagt.</value>
   </data>
   <data name="OAuthScopeChatDescription" xml:space="preserve">
-    <value>De assistent van deze app namens u gebruiken - hem vragen stellen en laten zoeken in wat hij kan doorzoeken. Hij kan niets doen op uw apparaat.</value>
+    <value>De assistent van deze app namens jou gebruiken - hem vragen stellen en laten zoeken in wat hij kan doorzoeken. Hij kan niets doen op je apparaat.</value>
   </data>
   <data name="ResetPasswordTwoFactorCodeRequired" xml:space="preserve">
-    <value>Tweestapsverificatie staat aan voor dit account. Voer een code uit uw authenticator-app of een van uw herstelcodes in.</value>
+    <value>Tweefactorauthenticatie staat aan voor dit account. Voer een code uit je authenticator-app of een van je herstelcodes in.</value>
   </data>
   <data name="AccountAlreadyExistsShortText" xml:space="preserve">
-    <value>Je hebt al een bit Fabric-account met dit telefoonnummer. Probeerde je je net te registreren? Log dan in.</value>
+    <value>Je hebt al een bit Fabric-account met dit telefoonnummer. Probeerde je je net te registreren? Meld je dan aan.</value>
   </data>
   <data name="OAuthSessionsTitle" xml:space="preserve">
     <value>Geautoriseerde applicaties</value>
@@ -1056,19 +1056,19 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Tweefactorauthenticatie is nodig</value>
   </data>
   <data name="OAuthConsentTwoFactorRequiredMessage" xml:space="preserve">
-    <value>Alleen een account dat zich aanmeldt met tweefactorauthenticatie kan deze applicatie autoriseren. Zet die aan en meld u er opnieuw mee aan, dan komt u hier terug om af te ronden.</value>
+    <value>Alleen een account dat zich aanmeldt met tweefactorauthenticatie kan deze applicatie autoriseren. Zet die aan en meld je er opnieuw mee aan, dan kom je hier terug om af te ronden.</value>
   </data>
   <data name="OAuthConsentTurnOnTwoFactor" xml:space="preserve">
     <value>Tweefactorauthenticatie aanzetten</value>
   </data>
   <data name="TfaReturnSignInAgainMessage" xml:space="preserve">
-    <value>Tweefactorauthenticatie staat aan. Bewaar uw herstelcodes en meld u er daarna opnieuw mee aan om terug te gaan naar waar u was.</value>
+    <value>Tweefactorauthenticatie staat aan. Bewaar je herstelcodes en meld je er daarna opnieuw mee aan om terug te gaan naar waar je was.</value>
   </data>
   <data name="TfaReturnSignInAgain" xml:space="preserve">
     <value>Opnieuw aanmelden</value>
   </data>
   <data name="TfaReturnContinueMessage" xml:space="preserve">
-    <value>Tweefactorauthenticatie staat aan en u bent ermee aangemeld. U kunt teruggaan naar waar u was.</value>
+    <value>Tweefactorauthenticatie staat aan en je bent ermee aangemeld. Je kunt teruggaan naar waar je was.</value>
   </data>
   <data name="AddMembers" xml:space="preserve">
     <value>Leden toevoegen</value>
@@ -1173,10 +1173,10 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Ben je uitgenodigd? Log dan in met het e-mailadres of telefoonnummer waar de uitnodiging naartoe is gestuurd.</value>
   </data>
   <data name="AuditActivityTitle" xml:space="preserve">
-    <value>Uw activiteit</value>
+    <value>Je activiteit</value>
   </data>
   <data name="AuditActivitySubtitle" xml:space="preserve">
-    <value>Uw wijzigingen, aanmeldingen en beveiligingsgebeurtenissen</value>
+    <value>Je wijzigingen, aanmeldingen en beveiligingsgebeurtenissen</value>
   </data>
   <data name="AuditMineSubtitle" xml:space="preserve">
     <value>Wat u hebt gedaan en wat er met uw account is gedaan. Een jaar bewaard.</value>
@@ -1191,7 +1191,7 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Nog niets hier</value>
   </data>
   <data name="AuditMineEmptyDescription" xml:space="preserve">
-    <value>Wat u toevoegt, wijzigt of verwijdert, verschijnt hier, net als uw aanmeldingen en beveiligingswijzigingen.</value>
+    <value>Wat je toevoegt, wijzigt of verwijdert, verschijnt hier, net als je aanmeldingen en beveiligingswijzigingen.</value>
   </data>
   <data name="AuditNewIpAlerted" xml:space="preserve">
     <value>Nieuw IP: we hebben u een e-mail en een sms gestuurd</value>
@@ -1215,7 +1215,7 @@ Elk extra apparaat meldt zich aan met minder functies.</value>
     <value>Gebruiker uitschakelen</value>
   </data>
   <data name="DisableUserConfirmMessage" xml:space="preserve">
-    <value>Weet je zeker dat je {0} wilt uitschakelen? Deze gebruiker wordt nu overal uitgelogd en kan pas weer inloggen na opnieuw inschakelen.</value>
+    <value>Weet je zeker dat je {0} wilt uitschakelen? Deze gebruiker wordt nu overal afgemeld en kan zich pas weer aanmelden na opnieuw inschakelen.</value>
   </data>
   <data name="Enable" xml:space="preserve">
     <value>Inschakelen</value>
