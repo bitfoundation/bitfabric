@@ -87,7 +87,7 @@ public static partial class HookRules
 
     /// <summary>
     /// The paths of the repository's .gitleaks.toml allowlist, which gitleaks reads too and .github/secret_scanning.yml
-    /// repeats: the files the secrets checks leave alone, such as appsettings.Development.json. Empty without the file.
+    /// repeats: the files the secrets checks leave alone, such as the development AppCertificate.key. Empty without the file.
     /// </summary>
     public static IReadOnlyList<Regex> Allowlist(string repositoryRoot, Action<string>? onError = null)
     {

@@ -149,7 +149,7 @@ public static class ProjectFilesTourFacts
                 ["`aspire-output/`, `.playwright-mcp/`", "what `aspire publish` and the agents' browser write"]
             ]),
             new GuideCode(ProjectFilesFacts.GitIgnore),
-            new GuideText("`appsettings.Development.json` and the development `AppCertificate.key` are tracked on purpose: their values only work on a developer's machine, and the app refuses them anywhere else. `.gitleaks.toml` and `.github/secret_scanning.yml` tell secret scanners, such as gitleaks or GitHub's, that those files are expected."),
+            new GuideText("`appsettings.Development.json` and the development `AppCertificate.key` are tracked on purpose: their values only work on a developer's machine, and the app refuses them anywhere else. `.gitleaks.toml` tells gitleaks which of their values are expected, and `.github/secret_scanning.yml` tells GitHub's scanner about the key. Any other key in them is reported."),
             new GuideText("`.gitattributes` keeps line endings LF in git (stop 1).")
         ],
         new("css", "Your pull request changed a page's .razor.scss, but its .razor.css isn't in the diff. What's wrong?",
