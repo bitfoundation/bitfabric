@@ -16,9 +16,8 @@ public static class TelemetryNotice
 
     public static void Show(IAnsiConsole console, CliSettings settings)
     {
-        console.MarkupLine("[bold]Telemetry[/]  [grey]bit sends the bit platform team which step failed and why, so failed runs get fixed,[/]");
-        console.MarkupLine("           [grey]and the template options and tools you pick; never paths or file contents.[/]");
-        console.MarkupLine($"           [grey]Turn off all but the error reports:[/] bit telemetry off [grey]· {Markup.Escape(DocsUrl)}[/]");
+        console.WriteLine("Telemetry: bit sends the bit platform team which step failed and why, so failed runs get fixed, and the template options and tools you pick, with a random id for this computer and your project's id; never paths or file contents.");
+        console.WriteLine($"Turn off all but the error reports: bit telemetry off. Details: {DocsUrl}");
         console.WriteLine();
 
         settings.TelemetryNoticeVersion = Version;

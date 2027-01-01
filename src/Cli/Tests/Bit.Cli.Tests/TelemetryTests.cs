@@ -29,6 +29,8 @@ public class TelemetryTests
     [DataRow("BIT_CLI_TELEMETRY", "off", TelemetryLevel.Errors)]
     [DataRow("BIT_CLI_TELEMETRY", "all", TelemetryLevel.All)]
     [DataRow("BIT_CLI_TELEMETRY", "errors", TelemetryLevel.Errors)]
+    [DataRow("BIT_CLI_TELEMETRY", "disabled", TelemetryLevel.Errors)]
+    [DataRow("BIT_CLI_TELEMETRY_MAX", "disabled", TelemetryLevel.Errors)]
     public void Variables_Should_SetTheLevel(string name, string value, TelemetryLevel expected)
     {
         using var host = new TestHost(variables: new Dictionary<string, string> { [name] = value });
@@ -59,6 +61,55 @@ public class TelemetryTests
         SetForProject(host, project, "all");
 
         Assert.AreEqual(TelemetryLevel.Errors, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, project).Level);
+    }
+
+    [TestMethod]
+    public void SettingsThatCantBeRead_Should_StayAsTheyAreAndKeepTheUsageHome()
+    {
+        using var host = new TestHost();
+        var file = CliSettings.PathOf(host.Environment);
+        Directory.CreateDirectory(host.Environment.BitDirectory);
+        File.WriteAllText(file, "{ \"telemetry\": \"off\", oops");
+
+        var settings = CliSettings.Load(host.Environment);
+
+        Assert.AreEqual(TelemetryLevel.Errors, TelemetryDecision.Resolve(host.Environment, settings, canSend: true, host.WorkingDirectory).Level, "The off may be in the file that can't be read.");
+
+        settings.Telemetry = "all";
+
+        Assert.IsFalse(settings.Save());
+        Assert.AreEqual("{ \"telemetry\": \"off\", oops", File.ReadAllText(file));
+    }
+
+    [TestMethod]
+    public async Task AProjectsSettingsThatCantBeRead_Should_StayAsTheyAre()
+    {
+        using var host = new TestHost();
+        var file = ProjectSettings.PathOf(host.Environment);
+        Directory.CreateDirectory(host.Environment.BitDirectory);
+        File.WriteAllText(file, "{ \"projects\": { \"another\": { \"telemetry\": \"off\" }");
+        File.WriteAllText(Path.Combine(host.WorkingDirectory, "bit.json"), "{ \"template\": \"bit-bp\", \"name\": \"Shop\", \"projectId\": \"4b0f5c9e-2f7a-4c1e-9a6d-1f2e3d4c5b6a\" }");
+
+        Assert.AreEqual(TelemetryLevel.Errors, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, host.WorkingDirectory).Level);
+        Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("telemetry", "off", "--project"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "Couldn't read");
+        Assert.AreEqual("{ \"projects\": { \"another\": { \"telemetry\": \"off\" }", File.ReadAllText(file));
+    }
+
+    [TestMethod]
+    public void SettingsWithACommentInThem_Should_BeRead()
+    {
+        using var host = new TestHost();
+        Directory.CreateDirectory(host.Environment.BitDirectory);
+        File.WriteAllText(CliSettings.PathOf(host.Environment), """
+            {
+                // not on this computer
+                "telemetry": "off",
+            }
+            """);
+
+        Assert.AreEqual("off", CliSettings.Load(host.Environment).Telemetry);
     }
 
     [TestMethod]
@@ -526,6 +577,31 @@ public class TelemetryTests
         CollectionAssert.DoesNotContain(tags, "file.path");
         CollectionAssert.DoesNotContain(tags, TelemetryFields.Platforms);
         CollectionAssert.DoesNotContain(tags, TelemetryFields.TemplatePrefix + "database");
+    }
+
+    [TestMethod]
+    [DataRow("1.6.2", "1.6.2")]
+    [DataRow("canary", null)]
+    public async Task TheBitARunCameFrom_Should_LeaveTheMachineOnlyAsAVersion(string variable, string? sent)
+    {
+        using var host = new TestHost(variables: new Dictionary<string, string> { [SelfUpdate.HandedOffVariable] = variable });
+        using var trace = Trace(sampled: true);
+        var (exported, telemetry) = Start(host, TelemetryLevel.All);
+
+        await telemetry.CompleteAsync(0);
+
+        Assert.AreEqual(sent, RootOf(exported, trace).Attributes.GetString(TelemetryFields.UpdatedFrom));
+    }
+
+    [TestMethod]
+    public void TheNotice_Should_NameTheIds()
+    {
+        using var host = new TestHost();
+
+        TelemetryNotice.Show(host.Error, host.Services.Settings);
+
+        StringAssert.Contains(host.FlatOutput, "a random id for this computer and your project's id");
+        StringAssert.Contains(host.FlatOutput, "bit telemetry off");
     }
 
     [TestMethod]

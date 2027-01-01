@@ -58,6 +58,8 @@ public class OutdatedTests
         var project = CreateProject(host);
         host.BitFabric.Online = true;
         host.BitFabric.Versions = ["11.0.0-pre-15", "11.0.0-pre-16"];
+        host.Runner.Executables["gh"] = "gh";
+        host.Runner.On("gh", "auth token", 0, "gho_abc");
         host.Services.Http = new Registries(new Dictionary<string, string>
         {
             ["https://api.nuget.org/v3-flatcontainer/bit.blazorui/index.json"] = """{"versions":["10.4.0","11.0.0-pre-3","11.0.0-pre-15","11.0.0-pre-16","11.0.0-pre-17"]}""",
@@ -79,6 +81,7 @@ public class OutdatedTests
         StringAssert.Contains(output, "dotnet-sdk 10.0.100 10.0.203", "The SDK stays on its own .NET version.");
         Assert.IsFalse(output.Contains("Humanizer", StringComparison.Ordinal), "A stable pin doesn't compare with prereleases.");
         Assert.IsFalse(output.Contains("dotnet-ef", StringComparison.Ordinal));
+        Assert.IsTrue(host.Runner.Calls.Single(c => c.FileName is "gh").Quiet, "The token stays out of bit's log.");
     }
 
     [TestMethod]

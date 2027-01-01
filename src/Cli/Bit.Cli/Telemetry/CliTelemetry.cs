@@ -157,7 +157,7 @@ public sealed class CliTelemetry
         telemetry.Root?
             .SetTag(TelemetryFields.Command, command)
             .SetTag(TelemetryFields.CliVersion, BuildInfo.Version)
-            .SetTag(TelemetryFields.UpdatedFrom, environment.GetVariable(SelfUpdate.HandedOffVariable))
+            .SetTag(TelemetryFields.UpdatedFrom, environment.GetVariable(SelfUpdate.HandedOffVariable) is { } from && SelfUpdate.IsValidVersion(from) ? from : null)
             .SetTag(TelemetryFields.FirstRun, settings.IsFirstRun)
             .SetTag(TelemetryFields.UserId, installId)
             .SetTag(TelemetryFields.SessionId, Guid.NewGuid().ToString("N"))

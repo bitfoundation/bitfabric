@@ -1048,7 +1048,8 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
     private ProcessSpec AspireSpec(string[] arguments, Action<string> progress, TimeSpan timeout, IReadOnlyDictionary<string, string?>? environment = null)
     {
-        return new ProcessSpec { FileName = "aspire", Arguments = arguments, WorkingDirectory = project.Directory, Environment = environment, OnOutputLine = progress, Timeout = timeout };
+        // aspire describe writes the value of every environment variable of the app.
+        return new ProcessSpec { FileName = "aspire", Arguments = arguments, WorkingDirectory = project.Directory, Environment = environment, OnOutputLine = progress, Timeout = timeout, Quiet = arguments is ["describe", ..] };
     }
 
     public Task<StepResult> TrustAsync(Action<string> progress, CancellationToken cancellationToken)

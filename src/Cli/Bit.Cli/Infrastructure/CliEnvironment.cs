@@ -136,7 +136,7 @@ public sealed class CliEnvironment
 
         var home = variables.TryGetValue("BIT_CLI_HOME", out var overriddenHome) && string.IsNullOrWhiteSpace(overriddenHome) is false
             ? overriddenHome
-            : Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            : Environment.GetFolderPath(Environment.SpecialFolder.UserProfile, Environment.SpecialFolderOption.DoNotVerify);
 
         return new CliEnvironment
         {

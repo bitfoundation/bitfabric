@@ -566,6 +566,19 @@ public class LicenseTests
         Assert.DoesNotContain("Renew", project.Host.Output, "A trial isn't renewed: the link gets the project its license.");
     }
 
+    /// <summary>A merge that took both sides leaves a name twice, or its marks.</summary>
+    [TestMethod]
+    [DataRow("""{ "name": "Contoso", "name": "Contoso", "version": "12.0.0" }""")]
+    [DataRow("<<<<<<< HEAD\n{ \"name\": \"Contoso\" }")]
+    public async Task ABitJsonThatCannotBeRead_Should_BeSaid_AndTheCommandGoOn(string bitJson)
+    {
+        using var host = new TestHost(checksLicenses: true);
+        File.WriteAllText(Path.Combine(host.WorkingDirectory, "bit.json"), bitJson);
+
+        Assert.AreEqual(CommandRan, await host.RunAsync(aCommand), host.Output);
+        StringAssert.Contains(host.FlatOutput, "so it didn't check this project's license.");
+    }
+
     /// <summary>At a terminal, bit waits for the license the link's page issues, saves it, and the command goes on.</summary>
     [TestMethod]
     public async Task AWaitingBit_Should_SaveTheLicenseIssuedForItsCode_AndGoOn()

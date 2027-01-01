@@ -63,7 +63,7 @@ public static class TelemetryCommand
 
                     if (projects.Save() is false)
                     {
-                        cli.Console.Fail($"Couldn't write {ProjectSettings.PathOf(cli.Environment)}.");
+                        cli.Console.Fail(NotSaved(ProjectSettings.PathOf(cli.Environment), projects.IsUnread));
                         return CliApp.ExitFailed;
                     }
                 }
@@ -73,14 +73,14 @@ public static class TelemetryCommand
 
                     if (cli.Settings.Save() is false)
                     {
-                        cli.Console.Fail($"Couldn't write {Path.Combine(cli.Environment.BitDirectory, "settings.json")}.");
+                        cli.Console.Fail(NotSaved(CliSettings.PathOf(cli.Environment), cli.Settings.IsUnread));
                         return CliApp.ExitFailed;
                     }
                 }
             }
 
             var decision = TelemetryDecision.Resolve(cli.Environment, cli.Settings, BuildInfo.CanSendTelemetry, folder);
-            var name = TelemetryDecision.Name(decision.Level);
+            var name = decision.Level is TelemetryLevel.Errors ? "off, apart from error reports" : "on";
 
             if (level is not null && decision.Level is TelemetryLevel.Errors)
             {
@@ -90,8 +90,8 @@ public static class TelemetryCommand
             cli.Console.Out.MarkupLine($"Telemetry is [bold]{name}[/] [grey](set by {Markup.Escape(decision.Reason)})[/]");
             cli.Console.Out.MarkupLine(decision.Level switch
             {
-                TelemetryLevel.Errors => "[grey]Sent: only a failed run's error report: which step failed, error codes, crash types and stack traces, OS and versions. Never names, paths or file contents.[/]",
-                _ => "[grey]Sent: the error reports, how often each step runs and how long it takes, and the template options, platforms and tools you pick, and translation volumes.[/]"
+                TelemetryLevel.Errors => "[grey]Sent: only a failed run's error report: which step failed, error codes, crash types and stack traces, OS and versions, with a random id for this computer and the project's id. Never names, paths or file contents.[/]",
+                _ => "[grey]Sent: the error reports, how often each step runs and how long it takes, and the template options, platforms and tools you pick, and translation volumes, with a random id for this computer and the project's id.[/]"
             });
 
             if (decision.Reason is TelemetryDecision.ProjectReason && project is not null)
@@ -109,10 +109,14 @@ public static class TelemetryCommand
                 cli.Console.Warn($"{decision.Reason} overrides the setting you just saved.");
             }
 
-            cli.Console.Out.MarkupLine($"[grey]Change it with[/] bit telemetry off|errors|all[grey], add[/] --project [grey]for this project only, or set BIT_CLI_TELEMETRY. DO_NOT_TRACK=1 turns it off too. Details: {Markup.Escape(TelemetryNotice.DocsUrl)}[/]");
+            cli.Console.Out.MarkupLine($"[grey]Change it with[/] bit telemetry off|errors|all[grey], add[/] --project [grey]for this project only, or set BIT_CLI_TELEMETRY. DO_NOT_TRACK=1 leaves only the error reports too. Details: {Markup.Escape(TelemetryNotice.DocsUrl)}[/]");
             return CliApp.ExitOk;
         });
 
         return command;
     }
+
+    private static string NotSaved(string file, bool unread) => unread
+        ? $"Couldn't read {file}, so it stays as it is. Correct it or delete it, then run this again."
+        : $"Couldn't write {file}.";
 }
