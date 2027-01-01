@@ -15,25 +15,22 @@
 
     // A line to paste, with its copy button. It wraps between its words, and inside one only when it is an address too long
     // for a phone's line
-    RenderFragment<string> paste = text => @<div class="fa-paste">
+    RenderFragment<(string Name, string Text)> paste = line => @<div class="fa-paste">
         <code class="fa-paste-text" dir="ltr">
-            @foreach (var (word, i) in text.Split(' ').Select((word, i) => (word, i)))
+            @foreach (var (word, i) in line.Text.Split(' ').Select((word, i) => (word, i)))
             {
                 @(i > 0 ? " " : null)<span class="@(word.Length > 32 ? "fa-word-long" : "fa-word")">@word</span>
             }
         </code>
-        <BitButton Size="BitSize.Small" Variant="BitVariant.Outline"
-                   IconName="@(copied == text ? BitIconName.CheckMark : BitIconName.Copy)"
-                   OnClick="WrapHandled(() => Copy(text))" Class="fa-paste-copy">
-            @(copied == text ? Localizer[nameof(LandingStrings.NewProjectCopied)] : Localizer[nameof(LandingStrings.NewProjectCopy)])
-        </BitButton>
+        <BitCopyButton Value="@line.Text" Text="@Localizer[nameof(LandingStrings.NewProjectCopy)]" CopiedText="@Localizer[nameof(LandingStrings.NewProjectCopied)]"
+                       Size="BitSize.Small" Variant="BitVariant.Outline" Class="fa-paste-copy" AriaLabel="@($"{Localizer[nameof(LandingStrings.NewProjectCopy)]}: {line.Name}")" />
     </div>;
 
-    RenderFragment<string> lines = folder => @<div class="fa-lines">
+    RenderFragment<(string Name, string Folder)> lines = agent => @<div class="fa-lines">
         <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="fa-os">@Localizer[nameof(LandingStrings.CliInstallUnix)]</BitText>
-        @paste(AppFeatureAuditGuide.ShellLine(folder))
+        @paste(($"{agent.Name}, {Localizer[nameof(LandingStrings.CliInstallUnix)]}", AppFeatureAuditGuide.ShellLine(agent.Folder)))
         <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="fa-os">@Localizer[nameof(LandingStrings.FeatureAuditWindowsPowerShell)]</BitText>
-        @paste(AppFeatureAuditGuide.PowerShellLine(folder))
+        @paste(($"{agent.Name}, {Localizer[nameof(LandingStrings.FeatureAuditWindowsPowerShell)]}", AppFeatureAuditGuide.PowerShellLine(agent.Folder)))
     </div>;
 }
 
@@ -209,7 +206,7 @@
                         <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(LandingStrings.FeatureAuditAskAgentText)]</BitText>
                     </div>
                 </header>
-                @paste(AppFeatureAuditGuide.AskLine)
+                @paste((Localizer[nameof(LandingStrings.FeatureAuditAskAgent)], AppFeatureAuditGuide.AskLine))
             </article>
 
             <article class="fa-card">
@@ -222,10 +219,10 @@
                 </header>
                 <BitPivot Class="fa-pivot">
                     <BitPivotItem HeaderText="Claude Code" Key="claude-code">
-                        @lines(AppFeatureAuditGuide.ClaudeCodeFolder)
+                        @lines(("Claude Code", AppFeatureAuditGuide.ClaudeCodeFolder))
                     </BitPivotItem>
                     <BitPivotItem HeaderText="@Localizer[nameof(LandingStrings.FeatureAuditOtherAgents)]" Key="agents">
-                        @lines(AppFeatureAuditGuide.AgentsFolder)
+                        @lines((Localizer[nameof(LandingStrings.FeatureAuditOtherAgents)], AppFeatureAuditGuide.AgentsFolder))
                     </BitPivotItem>
                 </BitPivot>
                 @* Outside the tabs, so the page names both folders whichever tab is open, and a crawler reads them too *@

@@ -18,7 +18,8 @@
             <span>@Localizer[nameof(LandingStrings.NewProjectOnPhoneText)]</span>
             <div class="np-phone-actions">
                 <BitButton Size="BitSize.Small" IconName="@BitIconName.Mail" Href="@MailLink">@Localizer[nameof(LandingStrings.NewProjectEmailIt)]</BitButton>
-                <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" IconName="@BitIconName.Link" OnClick="CopyLink">@(isLinkCopied ? Localizer[nameof(LandingStrings.NewProjectLinkCopied)] : Localizer[nameof(LandingStrings.NewProjectCopyLink)])</BitButton>
+                <BitCopyButton Value="@answers.ShareLink" Text="@Localizer[nameof(LandingStrings.NewProjectCopyLink)]" CopiedText="@Localizer[nameof(LandingStrings.NewProjectLinkCopied)]"
+                               IconName="@BitIconName.Link" Size="BitSize.Small" Variant="BitVariant.Outline" />
             </div>
         </div>
     </div>

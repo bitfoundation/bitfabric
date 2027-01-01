@@ -15,6 +15,18 @@ for (const name of ['localStorage', 'sessionStorage']) {
     });
 }
 
+// A language picked in the top bar opens the page as it stands, with the answers a wizard keeps in the address and the
+// section, and is kept for the next visit. Ahead of Blazor, which takes the link's address as it finds it (See LanguageSwitch)
+document.addEventListener('click', event => {
+    const link = event.target.closest?.('a');
+    const culture = link?.querySelector('[data-culture]')?.dataset.culture;
+    if (!culture) return;
+
+    link.search = location.search;
+    link.hash = location.hash;
+    document.cookie = `.AspNetCore.Culture=${encodeURIComponent(`c=${culture}|uic=${culture}`)}; path=/; max-age=2592000; secure; samesite=lax`;
+}, true);
+
 window.landing = {
     // Each asset's download, so a caller asking while it's under way waits for the same one
     assets: new Map(),

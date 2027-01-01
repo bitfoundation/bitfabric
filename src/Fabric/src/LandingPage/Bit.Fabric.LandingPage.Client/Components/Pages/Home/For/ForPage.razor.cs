@@ -101,7 +101,7 @@ public partial class ForPage
 
         agents = ForHub.Agents(Localizer);
         models = ForHub.Models(Localizer);
-        current = agents.Concat(models).FirstOrDefault(page => page.Url == path) ?? ForHub.Build(Localizer);
+        current = agents.Concat(models).FirstOrDefault(page => string.Equals(page.Url, path, StringComparison.OrdinalIgnoreCase)) ?? ForHub.Build(Localizer);
         builtFor = key;
     }
 

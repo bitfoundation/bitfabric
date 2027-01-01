@@ -26,7 +26,9 @@ public partial class LanguageSwitch : IDisposable
         base.OnParametersSet();
     }
 
-    // Each language links to the page the visitor is on, so the links follow every move within the site
+    // Each language links to the page the visitor is on, so the links follow every move within the site. What the address asks
+    // for joins the link as it's pressed (See landing.js): a kept page is everyone's, and a wizard writes its answers there
+    // without telling the router
     private void OnLocationChanged(object? sender, LocationChangedEventArgs args)
     {
         Build();
@@ -38,13 +40,10 @@ public partial class LanguageSwitch : IDisposable
         var uri = NavigationManager.ToAbsoluteUri(NavigationManager.Uri);
         var (_, path) = LandingCultures.Split(uri.AbsolutePath);
 
-        // A kept page is everyone's, so what a visitor's own address asks for joins the links only in the browser
-        var query = InPrerenderSession ? null : uri.Query;
-
         currentName = LandingCultures.Supported.FirstOrDefault(s => s.Culture.Name == CurrentCulture.Name).DisplayName ?? LandingCultures.Supported[0].DisplayName;
         items = [.. LandingCultures.Supported
             .Where(s => s.Culture.Name != CurrentCulture.Name)
-            .Select(s => new BitMenuButtonItem { Key = s.Culture.Name, Text = s.DisplayName, Href = $"{LandingCultures.Localize(path, s.Culture)}{query}" })];
+            .Select(s => new BitMenuButtonItem { Key = s.Culture.Name, Text = s.DisplayName, Href = LandingCultures.Localize(path, s.Culture) })];
     }
 
     public void Dispose()

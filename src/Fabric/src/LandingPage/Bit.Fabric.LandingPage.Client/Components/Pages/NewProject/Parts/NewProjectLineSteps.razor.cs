@@ -11,15 +11,12 @@ namespace Bit.Fabric.LandingPage.Client.Components.Pages.NewProject.Parts;
 /// </summary>
 public partial class NewProjectLineSteps
 {
-    [AutoInject] private Clipboard clipboard = default!;
-
     [AutoInject] private IBitCliInstallVersion bitCliInstallVersion = default!;
 
     private NewProjectRelease? release;
     /// <summary>The version the manual lines install bit CLI at (See IBitCliInstallVersion).</summary>
     private string? installVersion;
     private NewProjectLoadStatus status = NewProjectLoadStatus.Loading;
-    private string? copiedText;
     private bool isSafeOpen;
 
     /// <summary>What the line hands bit once the installer is done, such as "new Bluebird --yes" or "setup https://github.com/acme/Bluebird --yes".</summary>
@@ -65,16 +62,7 @@ public partial class NewProjectLineSteps
         installVersion = await bitCliInstallVersion.Get(CurrentCancellationToken);
     }
 
-    private async Task Copy(string text)
-    {
-        // What the line was made of when it was copied, before an option picked while the write is pending changes it
-        var (arguments, computer, isInstaller) = (Arguments, Answers.Computer.ToString(), text == InstallLine);
-
-        await clipboard.WriteText(text);
-        copiedText = text;
-
-        LandingMetrics.LineCopied(arguments, computer, isInstaller);
-    }
+    private void CountCopy(string text) => LandingMetrics.LineCopied(Arguments, Answers.Computer.ToString(), text == InstallLine);
 
     /// <summary>The line's words, each kept on one piece, so a line wraps between words and never inside an option like --database.</summary>
     // Literal sequence numbers, one per place in the code, as Blazor's diffing expects; the loop repeats them

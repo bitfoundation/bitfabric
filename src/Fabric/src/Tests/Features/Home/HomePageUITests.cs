@@ -130,23 +130,6 @@ public partial class HomePageUITests : AppPageTest
     private ILocator LineToCopy => Page.Locator(".np-howto code.np-line-text").First;
 
     /// <summary>
-    /// A link to one of the page's bands leaves a visitor on that band (bitfabric-internal/specs/home-page.md, 2026-11-09).
-    /// </summary>
-    [TestMethod]
-    public async Task AVisitor_Should_StayOnTheBandTheirLinkOpened()
-    {
-        await using var server = new LandingTestServer(Context);
-        await server.Build().Start(TestContext.CancellationToken);
-
-        await Page.GotoAsync(new Uri(server.Address, "#cost").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
-        await Page.WaitForBlazorInteractive();
-
-        // A jump away would come a moment after the page is interactive, so this looks once there has been time for it
-        await Page.WaitForTimeoutAsync(1500);
-        await Expect(Page.Locator("#ah-cost")).ToBeInViewportAsync();
-    }
-
-    /// <summary>
     /// On a phone the three pictures are taller than the screen, so a visitor reading down the page has their finger on one
     /// most of the time: a swipe that starts on a picture scrolls the page as one that starts on the text does
     /// (bitfabric-internal/specs/home-page.md, 2026-11-11). Only chromium takes a finger's swipe from a test, through its

@@ -40,9 +40,8 @@
             <div class="afc-prompt">
                 @* The prompt's own llms-full.txt address opens, in a new tab, the page that shows what the visitor's AI reads there *@
                 <pre class="afc-prompt-text" dir="auto">@if (FileAt(Prompt) is (var before, var file, var after)){<text>@before</text><BitLink Href="@LandingCultures.GetCurrentCultureUrl(LandingRoutes.LlmsFull)" Target="_blank" Underlined Class="afc-file">@file</BitLink><text>@after</text>}else{<text>@Prompt</text>}</pre>
-                <BitButton Size="BitSize.Small" IconName="@(isCopied ? BitIconName.CheckMark : BitIconName.Copy)" OnClick="WrapHandled(Copy)" Class="afc-copy">
-                    @(isCopied ? Localizer[nameof(LandingStrings.Copied)] : Localizer[nameof(LandingStrings.Copy)])
-                </BitButton>
+                <BitCopyButton Value="@Prompt" Text="@Localizer[nameof(LandingStrings.Copy)]" CopiedText="@Localizer[nameof(LandingStrings.Copied)]"
+                               Size="BitSize.Small" Class="afc-copy" />
             </div>
         </div>
 

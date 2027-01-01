@@ -10,12 +10,7 @@ namespace Bit.Fabric.LandingPage.Client.Components.Pages.Home;
 /// </summary>
 public partial class CliPage
 {
-    [AutoInject] private Clipboard clipboard = default!;
-
     [AutoInject] private IBitCliInstallVersion bitCliInstallVersion = default!;
-
-    /// <summary>The line copied last, which its button says was copied.</summary>
-    private string? copied;
 
     /// <summary>The version the line that installs bit CLI from nuget.org names, the prerendered page's kept for the browser's.</summary>
     [PersistentState] public string? InstallVersion { get; set; }
@@ -70,12 +65,6 @@ public partial class CliPage
 
     [GeneratedRegex(@"\{(\d)\}")]
     private static partial Regex Placeholder();
-
-    private async Task Copy(string text)
-    {
-        await clipboard.WriteText(text);
-        copied = text;
-    }
 
     /// <summary>
     /// The page as JSON-LD: bit CLI as a SoftwareApplication made by the company, the page about it, and the way back to the

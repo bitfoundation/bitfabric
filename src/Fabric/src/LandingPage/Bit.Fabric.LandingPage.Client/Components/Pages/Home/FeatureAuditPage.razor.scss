@@ -468,7 +468,7 @@
 
 
 ::deep .fa-paste-copy {
-    min-width: 5.5rem;
+    --bit-Button-min-width: 5.5rem;
 
     @include lt-sm {
         justify-self: end;

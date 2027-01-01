@@ -237,9 +237,41 @@ public partial class HomePageSeoTests
         {
             using var response = await client.GetAsync(path, TestContext.CancellationToken);
             Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode, $"{path} ends at {response.RequestMessage!.RequestUri} with {(int)response.StatusCode}.");
+            Assert.StartsWith(path.StartsWith("/fa-IR", StringComparison.Ordinal) ? "/fa-IR/" : "/en-US/", response.RequestMessage.RequestUri!.AbsolutePath, $"{path} ends in its own language.");
             var notFoundTitle = LandingStrings.ResourceManager.GetString(nameof(LandingStrings.NotFoundTitle), LandingCultures.Split(response.RequestMessage!.RequestUri!.AbsolutePath).Culture);
             Assert.Contains(notFoundTitle!, WebUtility.HtmlDecode(await response.Content.ReadAsStringAsync(TestContext.CancellationToken)), $"{path} shows the not-found page.");
         }
+    }
+
+    /// <summary>A link typed with a capital letter opens the page it names, not the overview of all of them.</summary>
+    [TestMethod]
+    [DataRow("/en-US/compare/Lovable", "/en-US/compare/lovable")]
+    [DataRow("/en-US/for/Cursor", "/en-US/for/cursor")]
+    public async Task AnAddressWithACapitalLetter_Should_OpenThePageItNames(string typed, string address)
+    {
+        await using var server = await StartPrerenderingServer();
+
+        Assert.AreEqual(Title(await GetPage(server, Googlebot, address)), Title(await GetPage(server, Googlebot, typed)));
+
+        static string Title(string html) => Regex.Match(html, "<title>.*?</title>").Value;
+    }
+
+    /// <summary>
+    /// The font a page's text is written in is named in its head, at the address the styles take it from, so it comes with
+    /// them and the text is painted once.
+    /// </summary>
+    [TestMethod]
+    [DataRow("/en-US/", "fonts/inter/inter-latin.woff2")]
+    [DataRow("/fa-IR/", "fonts/vazirmatn/vazirmatn-arabic.woff2")]
+    public async Task APagesHead_Should_NameTheFontOfItsText(string path, string font)
+    {
+        await using var server = await StartPrerenderingServer();
+        using var client = new HttpClient { BaseAddress = server.Address };
+
+        Assert.MatchesRegex($"<link rel=\"preload\" as=\"font\"[^>]*href=\"{Regex.Escape(font)}\"", Head(await GetPage(server, Googlebot, path)));
+        Assert.Contains($"../{font}", await client.GetStringAsync("styles/landing.css", TestContext.CancellationToken));
+        using var file = await client.GetAsync(font, TestContext.CancellationToken);
+        Assert.AreEqual(HttpStatusCode.OK, file.StatusCode);
     }
 
     private static HttpClient NoRedirectClient(LandingTestServer server) =>

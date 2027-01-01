@@ -110,7 +110,7 @@ public partial class HomePageUITests
         await Context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"]);
         var windows = Page.Locator(".cli-install").Filter(new() { HasText = LandingStrings.NewProjectWindows });
         await windows.GetByRole(AriaRole.Button, new() { Name = LandingStrings.NewProjectCopy }).ClickAsync();
-        await Expect(windows.GetByRole(AriaRole.Button, new() { Name = LandingStrings.NewProjectCopied })).ToBeVisibleAsync();
+        await Expect(windows.GetByRole(AriaRole.Status)).ToHaveTextAsync(LandingStrings.NewProjectCopied);
         Assert.AreEqual(AppCliGuide.WindowsInstallLine, await Page.EvaluateAsync<string>("() => navigator.clipboard.readText()"));
     }
 
@@ -147,7 +147,7 @@ public partial class HomePageUITests
 
         await Context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"]);
         await paste.GetByRole(AriaRole.Button, new() { Name = LandingStrings.NewProjectCopy }).ClickAsync();
-        await Expect(paste.GetByRole(AriaRole.Button, new() { Name = LandingStrings.NewProjectCopied })).ToBeVisibleAsync();
+        await Expect(paste.GetByRole(AriaRole.Status)).ToHaveTextAsync(LandingStrings.NewProjectCopied);
         Assert.AreEqual(line, await Page.EvaluateAsync<string>("() => navigator.clipboard.readText()"));
     }
 }

@@ -103,11 +103,11 @@ public partial class FeaturesPage
     /// <summary>
     /// The bands the page draws now. All of them make a render of hundreds of components, which a phone running WebAssembly
     /// takes seconds over with the screen frozen, so the first render in the browser draws the first bands, more than a phone's
-    /// screen holds, and the rest come right after the browser has painted them (See <see cref="ShowAllBands"/>). The
-    /// prerendered page, which search engines read, has them all, and so does a page opened at a band's address, which has to
-    /// be there to be scrolled to.
+    /// screen holds, and the rest come right after the browser has painted them (See <see cref="ShowAllBands"/>). A page the
+    /// server draws, prerendered for search engines or live on a first visit, has them all, and so does a page opened at a
+    /// band's address, which has to be there to be scrolled to.
     /// </summary>
-    private IEnumerable<AppHomeSection> ShownSections => areAllBandsShown || InPrerenderSession ? Sections : Sections.Take(FirstBands);
+    private IEnumerable<AppHomeSection> ShownSections => areAllBandsShown || OperatingSystem.IsBrowser() is false ? Sections : Sections.Take(FirstBands);
 
     protected override async Task OnInitAsync()
     {

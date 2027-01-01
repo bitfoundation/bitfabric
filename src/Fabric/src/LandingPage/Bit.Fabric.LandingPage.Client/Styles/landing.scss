@@ -32,6 +32,12 @@ html, body, #app-container {
     }
 }
 
+// The page glides only once something in it has the focus. Until then the browser is still on its way to the section a link
+// names as the page comes alive, which would end a glide where it is.
+#BitAppShell-container:not(:focus-within) {
+    scroll-behavior: auto;
+}
+
 // The phone's bottom bar slides away over this range of the page's scroll, or over the whole of a shorter one's, so it is
 // never left half away at the end of a short page. What floats just above it - the AI chat's button - sits
 // --app-bottom-bar-lift above its own corner, and goes down to the corner with the bar rather than floating over the room it

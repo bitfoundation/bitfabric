@@ -1,7 +1,8 @@
 @import '_app-home-page.scss';
 
 // When a version came out, with its prerelease tag beside it
-.rl-when {
+.rl-when,
+.rl-failed {
     display: flex;
     flex-wrap: wrap;
     align-items: center;

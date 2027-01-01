@@ -179,8 +179,20 @@ public class NewProjectState
     });
 
     /// <summary>
-    /// The answers a link carries, the keys <see cref="NewProjectAnswers.ShareLink"/> writes, and the step. A value the page
-    /// doesn't know is left at its default, so a mistyped link still opens the page.
+    /// The query of the page's own address: the one of the link to share, the computer picked, which a shared link leaves out
+    /// as it is for another one, and the step.
+    /// </summary>
+    public string QueryOf(string shareLink, string? step = null)
+    {
+        var computer = Computer is { } picked ? $"computer={picked}".ToLowerInvariant() : null;
+        var query = string.Join('&', new[] { new Uri(shareLink).Query.TrimStart('?'), computer, step }.Where(part => string.IsNullOrEmpty(part) is false));
+
+        return query.Length is 0 ? "" : $"?{query}";
+    }
+
+    /// <summary>
+    /// The answers a link carries, the keys <see cref="NewProjectAnswers.ShareLink"/> writes, the computer picked and the
+    /// step. A value the page doesn't know is left at its default, so a mistyped link still opens the page.
     /// </summary>
     public void Restore(Func<string, string?> query)
     {
@@ -208,6 +220,7 @@ public class NewProjectState
             .Where(pair => pair.Value is not null && pair.Value != pair.option.DefaultFor(Goal ?? NewProjectGoal.Real))
             .ToDictionary(pair => pair.option.Name, pair => pair.Value!);
 
+        Computer = Named<NewProjectComputer>(query("computer"));
         Step = int.TryParse(query("step"), out var step) ? Math.Max(0, step) : 0;
     }
 

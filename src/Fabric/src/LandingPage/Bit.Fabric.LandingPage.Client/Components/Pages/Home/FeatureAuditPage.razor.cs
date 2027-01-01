@@ -11,11 +11,6 @@ namespace Bit.Fabric.LandingPage.Client.Components.Pages.Home;
 /// </summary>
 public partial class FeatureAuditPage
 {
-    [AutoInject] private Clipboard clipboard = default!;
-
-    /// <summary>The line copied last, which its button says was copied.</summary>
-    private string? copied;
-
     /// <summary>Whether the QR code fills the screen, for phones a few metres away.</summary>
     private bool isQrLarge;
 
@@ -26,12 +21,6 @@ public partial class FeatureAuditPage
 
     /// <summary>What the skill is, around {0}, where its name goes, wherever a language puts it.</summary>
     private string[] IntroParts => Localizer[nameof(LandingStrings.FeatureAuditIntro)].Value.Split("{0}");
-
-    private async Task Copy(string text)
-    {
-        await clipboard.WriteText(text);
-        copied = text;
-    }
 
     /// <summary>Why the bar moved: building got fast, so users expect more, and checking all of it got within reach.</summary>
     private AppHomeTile[] Why =>
