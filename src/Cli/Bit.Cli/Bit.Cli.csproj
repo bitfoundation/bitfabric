@@ -80,6 +80,13 @@
         <Exec Command="npm run package" WorkingDirectory="$(VsCodeExtensionDirectory)" />
     </Target>
 
+    <!-- SQLite also brings its library for phones and the browser. -->
+    <Target Name="LeaveOutOtherRuntimes" AfterTargets="ComputeResolvedFilesToPublishList">
+        <ItemGroup>
+            <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(RelativePath)', '^runtimes[\\/](ios|iossimulator|maccatalyst|android|browser)\b'))" />
+        </ItemGroup>
+    </Target>
+
     <Target Name="EmbedTemplateTypeNames" BeforeTargets="AssignTargetPaths">
         <PropertyGroup>
             <_TemplateSource>$([MSBuild]::NormalizeDirectory($(MSBuildThisFileDirectory), '..', '..', 'Boilerplate', 'Bit.Boilerplate', 'src'))</_TemplateSource>
