@@ -199,6 +199,29 @@ public class NewWorkflowTests
     }
 
     [TestMethod]
+    [DataRow(true)]
+    [DataRow(false)]
+    public async Task TheSudoPassword_Should_BeAskedOnceBeforeTheFirstStep(bool given)
+    {
+        using var host = new TestHost(HostOs.Linux, prompter: new ScriptedPrompter());
+        host.AllToolsInstalled();
+        GeneratesProjects(host);
+        host.Runner.NotFound("git");
+        host.Runner.Executables["apt-get"] = "/usr/bin/apt-get";
+        host.AsksForASudoPassword(given);
+
+        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-package", FakeTemplatePackage(host), "--no-git", "--no-trust", "--no-run", "--no-open"), host.Output);
+
+        var calls = host.Runner.Calls.Select(c => c.CommandLine).ToList();
+        Assert.HasCount(1, calls.Where(call => call is "sudo -v"), Calls(host));
+        Assert.IsLessThan(calls.FindIndex(call => call.Contains("new bit-bp", StringComparison.Ordinal)), calls.IndexOf("sudo -v"), Calls(host));
+        Assert.AreEqual(given, calls.Any(call => call.Contains("apt-get install -y git", StringComparison.Ordinal)), Calls(host));
+        StringAssert.Contains(host.FlatOutput, "for: Git, Chromium's system libraries.");
+        StringAssert.Contains(host.FlatOutput, "sudo playwright install-deps chromium");
+        Assert.IsNull(host.Services.Sudo, "Nothing renews sudo once the steps that need it are over.");
+    }
+
+    [TestMethod]
     public async Task AFolderBitCantWriteTo_Should_GiveWayToSourceReposInTheHomeFolder()
     {
         if (Environment.UserName is "root")

@@ -260,11 +260,10 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             if (cli.AdministratorDeclined)
                 return StepResult.Warning($"{support} wasn't installed", "administrator permission was declined", followUp);
 
-            if (cli.HasTerminal)
-            {
-                AdministratorNeeds.WriteNote(cli, [support]);
-            }
+            if (cli.HasTerminal is false)
+                return StepResult.Warning($"{support} needs administrator rights", "run it in PowerShell as administrator", followUp);
 
+            AdministratorNeeds.WriteNote(cli, [new(support)]);
             await SystemPrompts.GiveNoticeAsync(cli, AdministratorNeeds.Notice, progress, cancellationToken);
         }
 
@@ -273,9 +272,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
         if (result.Succeeded is false && cli.Environment.IsWindows is false && NeedsElevation(result.Output) && cli.Environment.IsElevated is false && cli.Runner.FindExecutable("sudo") is not null)
         {
-            var sudoReady = (await Runner.RunAsync(new ProcessSpec { FileName = "sudo", Arguments = ["-n", "true"] }, cancellationToken)).Succeeded;
-
-            if (sudoReady)
+            if (await AdministratorNeeds.SudoWorksAsync(cli, cancellationToken))
             {
                 result = await OutsideTheProjectAsync(folder => Runner.RunAsync(new ProcessSpec
                 {
@@ -355,7 +352,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
                 Commands = []
             };
 
-            AdministratorNeeds.WriteNote(cli, ["the Android SDK and Java"]);
+            AdministratorNeeds.WriteNote(cli, [new("the Android SDK and Java")]);
 
             var elevated = await WithAndroidInstallerAsync(directories, installer => ToolInstaller.RunAsAdministratorAsync(cli, [install with { Commands = [installer] }], progress, cancellationToken));
 
@@ -1140,6 +1137,10 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         if (Runner.FindExecutable("apt-get") is null)
             return StepResult.Succeeded(title, detail, "Playwright installs the browsers' system libraries only with apt-get; if the UI tests can't start a browser, install them with your package manager.");
 
+        // CI always runs it, for the fonts it brings too
+        if (cli.Environment.IsCI is false && await AdministratorNeeds.HasBrowserLibrariesAsync(cli, cancellationToken))
+            return StepResult.Succeeded(title, detail);
+
         var dependencies = install with { Arguments = [driver.Cli, "install-deps", "chromium"] };
         var followUp = "sudo " + dependencies.CommandLine;
 
@@ -1151,7 +1152,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
         if (cli.Environment.IsElevated is false)
         {
-            if (Runner.FindExecutable("sudo") is null || (await Runner.RunAsync(new ProcessSpec { FileName = "sudo", Arguments = ["-n", "true"], Timeout = TimeSpan.FromSeconds(10) }, cancellationToken)).Succeeded is false)
+            if (await AdministratorNeeds.SudoWorksAsync(cli, cancellationToken) is false)
                 return StepResult.Warning(title, "its system libraries need sudo", followUp);
 
             dependencies = dependencies.WithSudo(Runner);

@@ -74,51 +74,41 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
         else
         {
             var ordered = withActions.OrderByDescending(c => c.Tool.Id is "homebrew").ToList();
-            var anySudo = ordered.Any(c => c.Action?.Elevation is Elevation.Sudo);
-            var sudoReady = anySudo is false || await PrepareSudoAsync(ordered.Select(c => c.Action).OfType<ToolAction>().Where(a => a.Elevation is Elevation.Sudo).ToList(), cancellationToken);
-            using var sudoDone = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-            var sudoKeptAlive = anySudo && sudoReady && cli.Environment.IsElevated is false ? KeepSudoAliveAsync(sudoDone.Token) : Task.CompletedTask;
+            var needingSudo = ordered.Select(c => c.Action).OfType<ToolAction>().Where(AdministratorNeeds.NeedsIt).ToList();
+            var sudoReady = needingSudo.Count == 0 || await AdministratorNeeds.AskForSudoAsync(cli, [.. needingSudo.SelectMany(action => AdministratorNeeds.CommandsOf(cli, action))], cancellationToken);
 
-            try
+            foreach (var check in ordered)
             {
-                foreach (var check in ordered)
+                var action = check.Action;
+
+                if (check.Tool.Id is not "homebrew" && context.Environment.IsMacOS && context.PackageManagers.Brew is null)
                 {
-                    var action = check.Action;
-
-                    if (check.Tool.Id is not "homebrew" && context.Environment.IsMacOS && context.PackageManagers.Brew is null)
-                    {
-                        RefreshPath();
-                        var replanned = check.Tool.PlanInstall(new ToolContext(context.Environment, context.Runner, context.Needs, PackageManagers.Detect(context.Environment, context.Runner)), check.Status);
-                        action = replanned ?? action;
-                    }
-
-                    if (action is null)
-                    {
-                        InstallYourself(check);
-                        continue;
-                    }
-
-                    if (action.Elevation is Elevation.Sudo && sudoReady is false)
-                    {
-                        var commands = string.Join('\n', action.Commands.Select(c => "sudo " + c.ShellCommandLine(cli.Environment.Os)));
-                        steps.Add(action.ToolId, StepResult.Warning($"{action.Title} needs sudo", "run it yourself", commands, commands));
-                        continue;
-                    }
-
-                    await RunActionAsync(action, useSudo: action.Elevation is Elevation.Sudo && cli.Environment.IsElevated is false, cancellationToken, Detect(check));
-
-                    if (action.ToolId is "homebrew")
-                    {
-                        RefreshPath();
-                    }
-
-                    await TurnOffTelemetryAsync(check, context, cancellationToken);
+                    RefreshPath();
+                    var replanned = check.Tool.PlanInstall(new ToolContext(context.Environment, context.Runner, context.Needs, PackageManagers.Detect(context.Environment, context.Runner)), check.Status);
+                    action = replanned ?? action;
                 }
-            }
-            finally
-            {
-                await sudoDone.CancelAsync();
-                await sudoKeptAlive;
+
+                if (action is null)
+                {
+                    InstallYourself(check);
+                    continue;
+                }
+
+                if (action.Elevation is Elevation.Sudo && sudoReady is false)
+                {
+                    var commands = string.Join('\n', action.Commands.Select(c => "sudo " + c.ShellCommandLine(cli.Environment.Os)));
+                    steps.Add(action.ToolId, StepResult.Warning($"{action.Title} needs sudo", "run it yourself", commands, commands));
+                    continue;
+                }
+
+                await RunActionAsync(action, useSudo: action.Elevation is Elevation.Sudo && cli.Environment.IsElevated is false, cancellationToken, Detect(check));
+
+                if (action.ToolId is "homebrew")
+                {
+                    RefreshPath();
+                }
+
+                await TurnOffTelemetryAsync(check, context, cancellationToken);
             }
         }
 
@@ -298,50 +288,6 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
         }, cancellationToken);
     }
 
-    private async Task<bool> PrepareSudoAsync(IReadOnlyList<ToolAction> actions, CancellationToken cancellationToken)
-    {
-        if (cli.Environment.IsElevated)
-            return true;
-
-        if (cli.Runner.FindExecutable("sudo") is null)
-            return false;
-
-        var passwordless = await cli.Runner.RunAsync(new ProcessSpec { FileName = "sudo", Arguments = ["-n", "true"], Timeout = TimeSpan.FromSeconds(10) }, cancellationToken);
-
-        if (passwordless.Succeeded)
-            return true;
-
-        if (cli.HasTerminal is false)
-            return false;
-
-        cli.Console.Out.WriteLine();
-        cli.Console.Out.MarkupLine("[bold]These run with sudo; your password is asked once:[/]");
-
-        foreach (var command in actions.SelectMany(a => a.Commands))
-        {
-            cli.Console.Out.MarkupLine($"  [grey]sudo {Markup.Escape(command.ShellCommandLine(cli.Environment.Os))}[/]");
-        }
-
-        var authenticated = await cli.Runner.RunAsync(new ProcessSpec { FileName = "sudo", Arguments = ["-v"], Interactive = true }, cancellationToken);
-        cli.Console.Out.WriteLine();
-        return authenticated.Succeeded;
-    }
-
-    private async Task KeepSudoAliveAsync(CancellationToken cancellationToken)
-    {
-        try
-        {
-            while (true)
-            {
-                await Task.Delay(TimeSpan.FromMinutes(1), cancellationToken);
-                await cli.Runner.RunAsync(new ProcessSpec { FileName = "sudo", Arguments = ["-n", "-v"], Timeout = TimeSpan.FromSeconds(10) }, cancellationToken);
-            }
-        }
-        catch (OperationCanceledException)
-        {
-        }
-    }
-
     private async Task RunWindowsAdministratorBatchAsync(IReadOnlyList<ToolAction> actions, CancellationToken cancellationToken)
     {
         if (CanRunAsAdministrator(cli) is false)
@@ -357,7 +303,7 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
 
         if (cli.Environment.IsElevated is false)
         {
-            AdministratorNeeds.WriteNote(cli, [.. actions.Select(a => ToolCatalog.Find(a.ToolId)?.Name ?? a.Title)]);
+            AdministratorNeeds.WriteNote(cli, [.. actions.Select(a => new AdministratorNeed(ToolCatalog.Find(a.ToolId)?.Name ?? a.Title))]);
         }
 
         var (declined, exitCodes, log) = await RunAsAdministratorAsync(cli, actions, null, cancellationToken);
@@ -389,7 +335,7 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
         }
     }
 
-    public static bool CanRunAsAdministrator(CliServices cli) => cli.Environment.IsElevated || cli.HasTerminal || cli.Environment.IsCI;
+    public static bool CanRunAsAdministrator(CliServices cli) => cli.Environment.IsElevated || cli.HasTerminal;
 
     public static async Task<AdministratorRun> RunAsAdministratorAsync(CliServices cli, IReadOnlyList<ToolAction> actions, Action<string>? progress, CancellationToken cancellationToken)
     {
@@ -461,8 +407,9 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
                     }
                 }
             }
-            catch (Win32Exception exp) when (exp.NativeErrorCode == 1223)
+            catch (Win32Exception exp)
             {
+                cli.Log.Write($"Administrator script: {exp.Message}");
                 declined = true;
             }
             finally

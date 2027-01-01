@@ -125,6 +125,7 @@ public static class DoctorCommand
                 if (selected.Count > 0)
                 {
                     var steps = new StepRunner(cli);
+                    await AdministratorNeeds.AskForToolsAsync(cli, selected, needs, cancellationToken);
                     await new ToolInstaller(cli, steps).InstallAsync(selected, context, cancellationToken);
                     return steps.AnyFailed ? CliApp.ExitFailed : CliApp.ExitOk;
                 }

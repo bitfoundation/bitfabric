@@ -32,7 +32,7 @@ public class AdministratorTests
         var (session, serving) = await ConnectAsync(host);
         var lines = new List<string>();
 
-        var result = await session.RunAsync(new ProcessSpec { FileName = "dotnet", Arguments = ["workload", "install", "wasm-tools"], WorkingDirectory = host.WorkingDirectory, OnOutputLine = lines.Add }, CancellationToken.None);
+        var result = await session.RunAsync(new ProcessSpec { FileName = "dotnet", Arguments = ["workload", "install", "wasm-tools"], WorkingDirectory = host.WorkingDirectory, StandardInput = "y\n", OnOutputLine = lines.Add }, CancellationToken.None);
 
         Assert.AreEqual(3, result.ExitCode);
         CollectionAssert.AreEqual(new[] { "Installing wasm-tools" }, lines);
@@ -40,6 +40,7 @@ public class AdministratorTests
         Assert.AreEqual(@"C:\Program Files\dotnet\dotnet.exe", call.FileName);
         Assert.AreEqual(host.WorkingDirectory, call.WorkingDirectory);
         Assert.IsTrue(call.Environment!.ContainsKey("PATH"));
+        Assert.AreEqual("y\n", call.StandardInput, "The Android SDK's licenses are accepted this way.");
 
         await session.DisposeAsync();
         Assert.AreEqual(CliApp.ExitOk, await serving.WaitAsync(TimeSpan.FromSeconds(10)));
@@ -154,19 +155,106 @@ public class AdministratorTests
     }
 
     [TestMethod]
-    public async Task TheUpfrontPrompt_Should_ListTheAdministratorTools_OnlyOnWindowsWithATerminal()
+    public async Task TheUpfrontPrompt_Should_ListTheAdministratorTools_OnlyWithATerminal()
     {
         var git = new ToolCheck(ToolCatalog.Find("git")!, ToolStatus.Missing(), true, "", new ToolAction { ToolId = "git", Title = "Install Git", Elevation = Elevation.Admin, Commands = [new ProcessSpec { FileName = "winget" }] }, null);
-        var needs = new ToolNeeds { Platforms = new HashSet<Platform> { Platform.Web } };
 
         using var windows = new TestHost(HostOs.Windows, prompter: new ScriptedPrompter());
-        CollectionAssert.AreEqual(new[] { git.Tool.Name }, (await AdministratorNeeds.FindAsync(windows.Services, [git], needs, setup: false, CancellationToken.None)).ToArray());
+        CollectionAssert.AreEqual(new[] { git.Tool.Name }, await NeedsAsync(windows, [git], workloads: false, browser: true));
 
         using var noTerminal = new TestHost(HostOs.Windows);
-        Assert.IsEmpty(await AdministratorNeeds.FindAsync(noTerminal.Services, [git], needs, setup: false, CancellationToken.None));
+        Assert.IsEmpty(await NeedsAsync(noTerminal, [git], workloads: false, browser: true));
+
+        windows.Services.DisablePrompts(systemToo: true);
+        Assert.IsEmpty(await NeedsAsync(windows, [git], workloads: false, browser: true), "--non-interactive is for a run nobody watches.");
+    }
+
+    [TestMethod]
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+    public async Task DoctorFix_Should_AskOnceAndCheckWhatItInstalled()
+    {
+        if (OperatingSystem.IsWindows() is false)
+            return;
+
+        using var host = new TestHost(HostOs.Windows, prompter: new ScriptedPrompter());
+        host.AllToolsInstalled();
+        host.Runner.Executables["winget"] = @"C:\winget.exe";
+        host.Runner.On("git", "--version", 1);
+        host.Runner.On("winget", "install --id Git.Git", _ =>
+        {
+            host.Runner.On("git", "--version", 0, "git version 2.53.0");
+            return new ProcessResult { ExitCode = 1 };
+        });
+        var asked = 0;
+        host.Services.StartAdministrator = async _ =>
+        {
+            asked++;
+            return ((await ConnectAsync(host)).Session, false);
+        };
+
+        await host.RunAsync("doctor", "--fix", "--yes");
+
+        Assert.AreEqual(1, asked);
+        StringAssert.Contains(host.Output, "Installed Git", "winget can end with an error though the tool is there.");
+    }
+
+    [TestMethod]
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+    public async Task TheBuildSupport_Should_BeLeftToTheUser_WhenNobodyCanGiveThePermission()
+    {
+        if (OperatingSystem.IsWindows() is false)
+            return;
+
+        using var host = new TestHost(HostOs.Windows);
+        var dotnet = Directory.CreateDirectory(Path.Combine(host.Root, "dotnet"));
+        Directory.CreateDirectory(Path.Combine(dotnet.FullName, "host", "fxr"));
+        host.Runner.Executables["dotnet"] = Path.Combine(dotnet.FullName, "dotnet.exe");
+        var security = dotnet.GetAccessControl();
+        var denied = new FileSystemAccessRule(WindowsIdentity.GetCurrent().User!, FileSystemRights.CreateFiles, AccessControlType.Deny);
+        security.AddAccessRule(denied);
+        dotnet.SetAccessControl(security);
+
+        try
+        {
+            var project = new ProjectContext { Name = "Contoso", Directory = host.WorkingDirectory, Platforms = new HashSet<Platform> { Platform.Web } };
+
+            var result = await new ProjectSteps(host.Services, project).WorkloadsAsync(_ => { }, CancellationToken.None);
+
+            Assert.AreEqual(StepStatus.Warning, result.Status, result.Detail);
+            StringAssert.Contains(result.FollowUp, "dotnet workload install");
+            Assert.IsFalse(host.Runner.Calls.Any(call => call.Arguments.Contains("install")), "dotnet would ask Windows itself, and wait for the answer.");
+        }
+        finally
+        {
+            security.RemoveAccessRule(denied);
+            dotnet.SetAccessControl(security);
+        }
+    }
+
+    [TestMethod]
+    public async Task TheSudoPassword_Should_CoverTheToolsTheBuildSupportAndTheBrowsersLibraries()
+    {
+        var sdk = new ToolCheck(ToolCatalog.Find("dotnet-sdk")!, ToolStatus.Missing(), true, "", new ToolAction { ToolId = "dotnet-sdk", Title = "Install the .NET SDK", Elevation = Elevation.Sudo, Commands = [new ProcessSpec { FileName = "sh" }] }, null);
 
         using var linux = new TestHost(HostOs.Linux, prompter: new ScriptedPrompter());
-        Assert.IsEmpty(await AdministratorNeeds.FindAsync(linux.Services, [git], needs, setup: false, CancellationToken.None));
+        linux.Runner.Executables["apt-get"] = "/usr/bin/apt-get";
+        Assert.IsEmpty(await NeedsAsync(linux, [sdk], workloads: true, browser: true), "There is no sudo to ask.");
+
+        linux.Runner.Executables["sudo"] = "/usr/bin/sudo";
+        CollectionAssert.AreEqual(new[] { sdk.Tool.Name, Platforms.BuildSupport([Platform.Web]), "Chromium's system libraries" }, await NeedsAsync(linux, [sdk], workloads: true, browser: true));
+
+        linux.HasBrowserLibraries();
+        CollectionAssert.AreEqual(new[] { sdk.Tool.Name }, await NeedsAsync(linux, [sdk], workloads: false, browser: true));
+
+        using var noTerminal = new TestHost(HostOs.Linux);
+        noTerminal.Runner.Executables["sudo"] = "/usr/bin/sudo";
+        Assert.IsEmpty(await NeedsAsync(noTerminal, [sdk], workloads: true, browser: true));
+    }
+
+    private static async Task<string[]> NeedsAsync(TestHost host, IReadOnlyList<ToolCheck> tools, bool workloads, bool browser)
+    {
+        var needs = new ToolNeeds { Platforms = new HashSet<Platform> { Platform.Web } };
+        return [.. (await AdministratorNeeds.FindAsync(host.Services, tools, needs, workloads, browser, CancellationToken.None)).Select(need => need.Name)];
     }
 
     [TestMethod]

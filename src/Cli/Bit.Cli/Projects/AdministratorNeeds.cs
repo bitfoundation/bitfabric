@@ -6,46 +6,82 @@ using Spectre.Console;
 
 namespace Bit.Cli.Projects;
 
+/// <summary>Something administrator rights are needed for, and the commands <c>sudo</c> runs for it.</summary>
+public sealed record AdministratorNeed(string Name, params IReadOnlyList<string> Commands);
+
+/// <summary>The steps that need administrator rights: bit names them, asks for the rights once before the first one, and gives them back after the last.</summary>
 public static class AdministratorNeeds
 {
     public const string Notice = "Windows will ask for administrator permission";
 
-    public static async Task<IReadOnlyList<string>> FindAsync(CliServices cli, IReadOnlyList<ToolCheck> tools, ToolNeeds needs, bool setup, CancellationToken cancellationToken)
+    /// <summary>The libraries of the system Playwright's Chromium starts with, by the names the dynamic linker knows them by.</summary>
+    public static readonly IReadOnlyList<string> BrowserLibraries = ["libasound.so.2", "libatk-1.0.so.0", "libatk-bridge-2.0.so.0", "libatspi.so.0", "libcairo.so.2", "libcups.so.2", "libgbm.so.1", "libnspr4.so", "libnss3.so", "libpango-1.0.so.0", "libXcomposite.so.1", "libXdamage.so.1", "libXfixes.so.3", "libxkbcommon.so.0", "libXrandr.so.2"];
+
+    public static async Task<IReadOnlyList<AdministratorNeed>> FindAsync(CliServices cli, IReadOnlyList<ToolCheck> tools, ToolNeeds needs, bool workloads, bool browser, CancellationToken cancellationToken)
     {
-        if (cli.Environment.IsWindows is false || cli.Environment.IsElevated || cli.HasTerminal is false)
+        if (cli.Environment.IsElevated || cli.HasTerminal is false || cli.Administrator is not null || cli.AdministratorDeclined || (cli.Environment.IsWindows is false && cli.Runner.FindExecutable("sudo") is null))
             return [];
 
-        var reasons = tools.Where(t => t.Action?.Elevation is Elevation.Admin).Select(t => t.Tool.Name).ToList();
+        var found = tools.Where(t => NeedsIt(t.Action)).Select(t => new AdministratorNeed(t.Tool.Name, CommandsOf(cli, t.Action!))).ToList();
 
-        if (setup && await BuildSupportNeedsItAsync(cli, tools, needs, cancellationToken))
+        if (workloads && await cli.Console.RunWithStatusAsync("Checking what needs administrator rights", _ => BuildSupportNeedsItAsync(cli, tools, needs, cancellationToken)))
         {
-            reasons.Add(Platforms.BuildSupport(needs.Platforms));
+            found.Add(new(Platforms.BuildSupport(needs.Platforms), "dotnet workload install"));
         }
 
-        if (setup && Platforms.BuildsSolution(needs.Platforms) && AndroidSdkNeedsIt(cli.Environment))
+        if (workloads && cli.Environment.IsWindows && Platforms.BuildsSolution(needs.Platforms) && AndroidSdkNeedsIt(cli.Environment))
         {
-            reasons.Add("the Android SDK");
+            found.Add(new("the Android SDK"));
         }
 
-        return reasons;
+        if (browser && cli.Environment.IsLinux && cli.Runner.FindExecutable("apt-get") is not null && await HasBrowserLibrariesAsync(cli, cancellationToken) is false)
+        {
+            found.Add(new("Chromium's system libraries", "playwright install-deps chromium"));
+        }
+
+        return found;
     }
 
-    public static async Task StartAsync(CliServices cli, IReadOnlyList<string> reasons, CancellationToken cancellationToken)
+    public static async Task StartAsync(CliServices cli, IReadOnlyList<AdministratorNeed> needs, CancellationToken cancellationToken)
     {
-        if (reasons.Count == 0)
+        if (needs.Count == 0)
             return;
 
-        await AskAsync(cli, cancellationToken);
+        if (cli.Environment.IsWindows)
+        {
+            await AskAsync(cli, cancellationToken);
+        }
+        else
+        {
+            await AskForSudoAsync(cli, [.. needs.SelectMany(need => need.Commands)], cancellationToken);
+        }
 
         if (cli.AdministratorDeclined)
         {
-            cli.Console.Out.MarkupLine($"  [yellow]{cli.Console.WarnSymbol}[/] Administrator permission was declined, so these steps run without it: {Markup.Escape(string.Join(", ", reasons))}.");
+            var outcome = cli.Environment.IsWindows ? "Administrator permission was declined, so these steps run without it" : "sudo didn't accept the password, so these steps run without it";
+            cli.Console.Out.MarkupLine($"  [yellow]{cli.Console.WarnSymbol}[/] {outcome}: {Names(needs)}.");
         }
     }
 
-    public static void WriteNote(CliServices cli, IReadOnlyList<string> reasons)
+    public static void WriteNote(CliServices cli, IReadOnlyList<AdministratorNeed> needs)
     {
-        cli.Console.Out.MarkupLine($"[yellow]{cli.Console.WarnSymbol}[/] Windows will ask once for administrator permission (UAC), for: {Markup.Escape(string.Join(", ", reasons))}.");
+        if (needs.Count == 0)
+            return;
+
+        var asks = cli.Environment.IsWindows ? "Windows will ask once for administrator permission (UAC)" : "sudo may ask once for your password";
+        cli.Console.Out.MarkupLine($"[yellow]{cli.Console.WarnSymbol}[/] {asks}, for: {Names(needs)}.");
+    }
+
+    public static bool NeedsIt(ToolAction? action) => action?.Elevation is Elevation.Admin or Elevation.Sudo;
+
+    public static IReadOnlyList<string> CommandsOf(CliServices cli, ToolAction action) => [.. action.Commands.Select(command => command.ShellCommandLine(cli.Environment.Os))];
+
+    /// <summary>Asks for the rights some tools need before they are installed.</summary>
+    public static async Task AskForToolsAsync(CliServices cli, IReadOnlyList<ToolCheck> tools, ToolNeeds needs, CancellationToken cancellationToken)
+    {
+        var found = await FindAsync(cli, tools, needs, workloads: false, browser: false, cancellationToken);
+        WriteNote(cli, found);
+        await StartAsync(cli, found, cancellationToken);
     }
 
     public static async Task AskAsync(CliServices cli, CancellationToken cancellationToken)
@@ -55,8 +91,63 @@ public static class AdministratorNeeds
         (cli.Administrator, cli.AdministratorDeclined) = await cli.Console.RunWithStatusAsync("Waiting for administrator permission (Windows asks once)", _ => cli.StartAdministrator(cancellationToken));
     }
 
+    /// <summary>
+    /// Whether commands can run with sudo: bit asks for its password once, at a terminal, after listing the commands, and renews it until <see cref="EndAsync"/>.
+    /// </summary>
+    public static async Task<bool> AskForSudoAsync(CliServices cli, IReadOnlyList<string> commands, CancellationToken cancellationToken)
+    {
+        if (cli.Environment.IsElevated || cli.Sudo is not null)
+            return true;
+
+        if (cli.AdministratorDeclined)
+            return false;
+
+        if (await SudoWorksAsync(cli, cancellationToken) is false)
+        {
+            if (cli.HasTerminal is false || cli.Runner.FindExecutable("sudo") is null)
+                return false;
+
+            cli.Console.Out.WriteLine();
+            cli.Console.Out.MarkupLine("[bold]These run with sudo; your password is asked once:[/]");
+
+            foreach (var command in commands)
+            {
+                cli.Console.Out.MarkupLine($"  [grey]sudo {Markup.Escape(command)}[/]");
+            }
+
+            var allowed = await cli.Runner.RunAsync(new ProcessSpec { FileName = "sudo", Arguments = ["-v"], Interactive = true }, cancellationToken);
+            cli.Console.Out.WriteLine();
+
+            if (allowed.Succeeded is false)
+            {
+                cli.AdministratorDeclined = true;
+                return false;
+            }
+        }
+
+        cli.Sudo = new SudoSession(cli.Runner);
+        return true;
+    }
+
+    /// <summary>Whether sudo runs a command without asking for a password.</summary>
+    public static async Task<bool> SudoWorksAsync(CliServices cli, CancellationToken cancellationToken) =>
+        cli.Runner.FindExecutable("sudo") is not null
+        && (await cli.Runner.RunAsync(new ProcessSpec { FileName = "sudo", Arguments = ["-n", "true"], Timeout = TimeSpan.FromSeconds(10) }, cancellationToken)).Succeeded;
+
+    public static async Task<bool> HasBrowserLibrariesAsync(CliServices cli, CancellationToken cancellationToken)
+    {
+        var known = await cli.Runner.RunAsync(new ProcessSpec { FileName = "/sbin/ldconfig", Arguments = ["-p"], Timeout = TimeSpan.FromSeconds(10) }, cancellationToken);
+        return BrowserLibraries.All(library => known.Output.Contains($"{library} ", StringComparison.Ordinal));
+    }
+
     public static async Task EndAsync(CliServices cli)
     {
+        if (cli.Sudo is { } sudo)
+        {
+            cli.Sudo = null;
+            await sudo.DisposeAsync();
+        }
+
         if (cli.Administrator is { } session)
         {
             cli.Administrator = null;
@@ -133,9 +224,11 @@ public static class AdministratorNeeds
         yield return maui;
     }
 
+    private static string Names(IReadOnlyList<AdministratorNeed> needs) => Markup.Escape(string.Join(", ", needs.Select(need => need.Name)));
+
     private static async Task<bool> BuildSupportNeedsItAsync(CliServices cli, IReadOnlyList<ToolCheck> tools, ToolNeeds needs, CancellationToken cancellationToken)
     {
-        if (tools.Any(t => t.Tool.Id is "dotnet-sdk" && t.Action?.Elevation is Elevation.Admin))
+        if (tools.Any(t => t.Tool.Id is "dotnet-sdk" && NeedsIt(t.Action)))
             return true;
 
         if (needs.Sdk is null || DotnetNeedsIt(cli) is false)

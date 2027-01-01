@@ -84,13 +84,9 @@ public sealed class NativeRun(CliServices cli, ProjectContext project)
 
         if (File.Exists(EmulatorPath) is false || (virtualDevice is null && InstalledSystemImage() is null))
         {
-            string[] administrator = NeedsAdministrator && ToolInstaller.CanRunAsAdministrator(cli) ? ["the Android emulator"] : [];
+            AdministratorNeed[] administrator = NeedsAdministrator && ToolInstaller.CanRunAsAdministrator(cli) ? [new("the Android emulator")] : [];
 
-            if (administrator.Length > 0)
-            {
-                AdministratorNeeds.WriteNote(cli, administrator);
-            }
-
+            AdministratorNeeds.WriteNote(cli, administrator);
             await AdministratorNeeds.StartAsync(cli, administrator, cancellationToken);
 
             try
@@ -139,6 +135,12 @@ public sealed class NativeRun(CliServices cli, ProjectContext project)
         sdk = ExistingDirectory(properties.GetValueOrDefault("AndroidSdkDirectory")) ?? AdministratorNeeds.AndroidSdkDirectory(cli.Environment);
         javaHome = ExistingDirectory(properties.GetValueOrDefault("JavaSdkDirectory"));
         targetPlatformVersion = properties.GetValueOrDefault("TargetPlatformVersion");
+
+        // The Java the SDK's tools start may run as administrator, so it never comes from the repository
+        if (javaHome is not null && ProjectProcesses.IsUnder(javaHome, project.Directory))
+        {
+            javaHome = null;
+        }
 
         if (sdk is null || File.Exists(AdbPath) is false)
             return StepResult.Failed(missing, "the Android SDK isn't installed", followUp, resultCode: "android-sdk.missing");
