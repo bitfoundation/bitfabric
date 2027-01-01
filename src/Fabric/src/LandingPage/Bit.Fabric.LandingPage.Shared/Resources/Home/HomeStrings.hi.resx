@@ -158,7 +158,7 @@
     <value>अभी कुछ नहीं: आपका AI हर ऐप की ज़रूरत की चीज़ें बनाने और परखने में टोकन खर्च करता है</value>
   </data>
   <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
-    <value>वेब, Android, iOS, Windows और macOS पर पूरी सुविधाओं वाला ऐप</value>
+    <value>वेब, Android, iOS, Windows, macOS और Linux पर पूरी सुविधाओं वाला ऐप</value>
   </data>
   <data name="AppHomeCompareSecurity" xml:space="preserve">
     <value>सुरक्षा</value>
@@ -227,7 +227,7 @@
     <value>* आपका AI आपके कंप्यूटर पर बनाता है, और वह क्या देखता है यह आपके और आपके चुने हुए AI के बीच की बात है: कुछ व्यक्तिगत प्लान आपके सेशन पर ट्रेनिंग करते हैं जब तक आप इसे बंद न करें, बिज़नेस प्लान नहीं करते, और आपके अपने कंप्यूटर पर चलने वाला मॉडल सब कुछ वहीं रखता है।</value>
   </data>
     <data name="AppHomeHeroLead" xml:space="preserve">
-    <value>आपका AI आपका ऐप आपके अपने कंप्यूटर पर बनाता है, शुरू से ही वेब, Android, iOS, Windows और macOS पर पूरी सुविधाओं के साथ। कोड, डेटाबेस और सर्वर पहले दिन से आपके हैं, इसलिए न कुछ एक्सपोर्ट करना है और न हमारे रुकने पर कुछ खोना है।</value>
+    <value>आपका AI आपका ऐप आपके अपने कंप्यूटर पर बनाता है, शुरू से ही वेब, Android, iOS, Windows, macOS और Linux पर पूरी सुविधाओं के साथ। कोड, डेटाबेस और सर्वर पहले दिन से आपके हैं, इसलिए न कुछ एक्सपोर्ट करना है और न हमारे रुकने पर कुछ खोना है।</value>
   </data>
     <data name="AppHomeSeeDayOne" xml:space="preserve">
     <value>देखें पहला दिन कितना पूरा है</value>

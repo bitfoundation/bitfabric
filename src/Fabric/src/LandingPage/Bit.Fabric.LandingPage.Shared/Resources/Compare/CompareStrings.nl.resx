@@ -194,7 +194,7 @@
     <value>Updates</value>
   </data>
   <data name="CompareOursDoesWell" xml:space="preserve">
-    <value>Begint met alle functies op vijf platformen, met elk onderdeel in je eigen accounts</value>
+    <value>Begint met alle functies op zes platformen, met elk onderdeel in je eigen accounts</value>
   </data>
   <data name="CompareOursDayOne" xml:space="preserve">
     <value>Een complete identiteitsoplossing, meerdere bedrijven in één app, een beheerpaneel, een AI-assistent, veel talen en offline synchronisatie, gebouwd en getest</value>
@@ -206,7 +206,7 @@
     <value>Je app blijft draaien op je server en in de stores, zonder credits van ons die opraken. Monitoring stopt, en een nieuwe functie of oplossing wacht tot je verlengt.</value>
   </data>
   <data name="CompareOursPlatforms" xml:space="preserve">
-    <value>Web, Android, iOS, Windows en macOS, vanuit één codebase</value>
+    <value>Web, Android, iOS, Windows, macOS en Linux, vanuit één codebase</value>
   </data>
   <data name="CompareOursCost" xml:space="preserve">
     <value>Je eerste project gratis; €10 per maand voor maximaal 3 projecten, €80 voor elk project. Je server ongeveer {0} per maand, en je AI-abonnement vanaf $10 per maand; geen credits van ons</value>
@@ -251,7 +251,7 @@
     <value>Eén stack, voor je gekozen en getest</value>
   </data>
   <data name="CompareGapStackText" xml:space="preserve">
-    <value>Elk onderdeel is gekozen om samen te werken op vijf platformen en getest vóór je eerste prompt, zodat je AI zijn tijd besteedt aan je product, niet aan de fundering.</value>
+    <value>Elk onderdeel is gekozen om samen te werken op zes platformen en getest vóór je eerste prompt, zodat je AI zijn tijd besteedt aan je product, niet aan de fundering.</value>
   </data>
   <data name="CompareGapMoreInstallTitle" xml:space="preserve">
     <value>Klaar om te bouwen na één regel</value>
@@ -305,7 +305,7 @@
     <value>Welke moet ik kiezen?</value>
   </data>
   <data name="CompareAnswerWhichOne" xml:space="preserve">
-    <value>Als je je app en de gegevens voor je wilt laten draaien, een gehoste builder. Als je elk onderdeel wilt kiezen en de fundering zelf wilt bouwen, je AI op een leeg project. Als je code wilt om op voort te bouwen, een starterkit. Als je alles in je eigen accounts wilt en vanaf dag één alle functies op vijf platformen, bit Fabric.</value>
+    <value>Als je je app en de gegevens voor je wilt laten draaien, een gehoste builder. Als je elk onderdeel wilt kiezen en de fundering zelf wilt bouwen, je AI op een leeg project. Als je code wilt om op voort te bouwen, een starterkit. Als je alles in je eigen accounts wilt en vanaf dag één alle functies op zes platformen, bit Fabric.</value>
   </data>
   <data name="CompareLovablePageTitle" xml:space="preserve">
     <value>bit Fabric en Lovable vergeleken: waar je app, de gegevens en je gebruikers staan</value>
@@ -368,7 +368,7 @@
     <value>bit Fabric en Bolt, naast elkaar</value>
   </data>
   <data name="CompareBoltAnswer" xml:space="preserve">
-    <value>Bolt is de betere keuze als je hosting en een database voor je wilt laten draaien, met mobiele apps in de App Store en Google Play via Expo. bit Fabric is de betere keuze als je je app in je eigen accounts wilt, ook met apps voor Windows en macOS en zonder tokens te kopen.</value>
+    <value>Bolt is de betere keuze als je hosting en een database voor je wilt laten draaien, met mobiele apps in de App Store en Google Play via Expo. bit Fabric is de betere keuze als je je app in je eigen accounts wilt, ook met apps voor Windows, macOS en Linux en zonder tokens te kopen.</value>
   </data>
   <data name="CompareBoltCard" xml:space="preserve">
     <value>Hosting, Bolt Database en tokens, naast je eigen server en je eigen AI-abonnement</value>
@@ -470,7 +470,7 @@
     <value>bit Fabric en Replit, naast elkaar</value>
   </data>
   <data name="CompareReplitAnswer" xml:space="preserve">
-    <value>Replit is de betere keuze als je op één plek wilt bouwen en hosten, met aparte ontwikkel- en productiedatabases die voor je worden opgezet. bit Fabric is de betere keuze als je je app vanaf dag één op je eigen server wilt, ook met apps voor Windows en macOS.</value>
+    <value>Replit is de betere keuze als je op één plek wilt bouwen en hosten, met aparte ontwikkel- en productiedatabases die voor je worden opgezet. bit Fabric is de betere keuze als je je app vanaf dag één op je eigen server wilt, ook met apps voor Windows, macOS en Linux.</value>
   </data>
   <data name="CompareReplitCard" xml:space="preserve">
     <value>Hosting en databases op Replit, naast hetzelfde op je eigen server</value>
@@ -524,7 +524,7 @@
     <value>v0 is de betere keuze als je webapps bouwt en tweerichtingssynchronisatie met GitHub, de hosting van Vercel en de vrijheid om de code elders te implementeren wilt. bit Fabric is de betere keuze als je apps voor telefoon en computer uit dezelfde code wilt, met je gegevens op je eigen server.</value>
   </data>
   <data name="CompareV0Card" xml:space="preserve">
-    <value>Webapps op Vercel, naast vijf platformen op je eigen server</value>
+    <value>Webapps op Vercel, naast zes platformen op je eigen server</value>
   </data>
   <data name="CompareV0DoesWell" xml:space="preserve">
     <value>De code synchroniseert in beide richtingen met GitHub, en je "kunt nog steeds code exporteren en elders implementeren"; databases van Neon, Supabase of Upstash</value>
@@ -572,7 +572,7 @@
     <value>bit Fabric en een leeg project, naast elkaar</value>
   </data>
   <data name="CompareEmptyAnswer" xml:space="preserve">
-    <value>Een leeg project is de betere keuze als je elk onderdeel wilt kiezen en de fundering met je AI wilt bouwen. bit Fabric is de betere keuze als je wilt dat dezelfde AI begint met een app die al gebouwd en getest is op vijf platformen.</value>
+    <value>Een leeg project is de betere keuze als je elk onderdeel wilt kiezen en de fundering met je AI wilt bouwen. bit Fabric is de betere keuze als je wilt dat dezelfde AI begint met een app die al gebouwd en getest is op zes platformen.</value>
   </data>
   <data name="CompareEmptyCard" xml:space="preserve">
     <value>Dezelfde AI, beginnend bij niets of bij een app die gebouwd en getest is</value>
@@ -704,7 +704,7 @@
     <value>Hoe bit Fabric zich verhoudt</value>
   </data>
   <data name="CompareHubAnswer" xml:space="preserve">
-    <value>Een gehoste builder past bij je als je je app en de gegevens voor je wilt laten draaien, je AI op een leeg project als je elk onderdeel zelf wilt kiezen, en een starterkit als je één keer code wilt kopen. bit Fabric past bij je als je wilt dat je eigen AI begint met een complete app op vijf platformen, met alles in je eigen accounts.</value>
+    <value>Een gehoste builder past bij je als je je app en de gegevens voor je wilt laten draaien, je AI op een leeg project als je elk onderdeel zelf wilt kiezen, en een starterkit als je één keer code wilt kopen. bit Fabric past bij je als je wilt dat je eigen AI begint met een complete app op zes platformen, met alles in je eigen accounts.</value>
   </data>
   <data name="CompareHubTableTitle" xml:space="preserve">
     <value>Drie manieren, en bit Fabric</value>

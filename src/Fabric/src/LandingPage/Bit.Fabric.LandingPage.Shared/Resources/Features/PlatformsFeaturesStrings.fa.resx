@@ -275,7 +275,7 @@
     <value>پنل مدیریت</value>
   </data>
     <data name="AppHomeAndroidIOSWindowsAndMacOS" xml:space="preserve">
-    <value>Android، iOS، Windows و macOS</value>
+    <value>Android، iOS، Windows، macOS و Linux</value>
   </data>
     <data name="AppHomeEveryPlatformFromOneProject" xml:space="preserve">
     <value>همهٔ پلتفرم‌ها، از یک پروژه</value>

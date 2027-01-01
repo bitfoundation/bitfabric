@@ -134,7 +134,7 @@
     <value>{0}, op een app die al gebouwd is</value>
   </data>
   <data name="ForLeadStart" xml:space="preserve">
-    <value>{0} opent een project dat al een complete identiteitsoplossing, een beheerpaneel en apps voor web, Android, iOS, Windows en macOS heeft, gebouwd en getest.</value>
+    <value>{0} opent een project dat al een complete identiteitsoplossing, een beheerpaneel en apps voor web, Android, iOS, Windows, macOS en Linux heeft, gebouwd en getest.</value>
   </data>
   <data name="ForReadsTitle" xml:space="preserve">
     <value>Wat {0} in je project vindt</value>
@@ -635,7 +635,7 @@
     <value>Draai een model op je eigen computer via Ollama of LM Studio, in GitHub Copilot, Claude Code of Codex, op een bit Fabric-project dat al gebouwd is.</value>
   </data>
   <data name="ForLocalLead" xml:space="preserve">
-    <value>Je prompts gaan naar een model op je eigen computer, en Copilot, Claude Code en Codex bouwen ermee op een project dat al een complete identiteitsoplossing, een beheerpaneel en apps voor vijf platformen heeft.</value>
+    <value>Je prompts gaan naar een model op je eigen computer, en Copilot, Claude Code en Codex bouwen ermee op een project dat al een complete identiteitsoplossing, een beheerpaneel en apps voor zes platformen heeft.</value>
   </data>
   <data name="ForLocalCard" xml:space="preserve">
     <value>Via Ollama of LM Studio, in Copilot, Claude Code of Codex.</value>
@@ -701,7 +701,7 @@
     <value>Gebruik DeepSeek, Qwen, Kimi, GLM of MiniMax met je eigen sleutel in GitHub Copilot of Claude Code, op een bit Fabric-project: waar de sleutel komt, hoe elk wordt verkocht, en wie je code ziet.</value>
   </data>
   <data name="ForChineseLead" xml:space="preserve">
-    <value>Jouw sleutel, de acties en voorwaarden van je maker: zet de sleutel in GitHub Copilot of Claude Code, en bouw op een project dat al een complete identiteitsoplossing, een beheerpaneel en apps voor vijf platformen heeft.</value>
+    <value>Jouw sleutel, de acties en voorwaarden van je maker: zet de sleutel in GitHub Copilot of Claude Code, en bouw op een project dat al een complete identiteitsoplossing, een beheerpaneel en apps voor zes platformen heeft.</value>
   </data>
   <data name="ForChineseCard" xml:space="preserve">
     <value>Met je eigen sleutel, in Copilot of Claude Code.</value>

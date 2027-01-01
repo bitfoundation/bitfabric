@@ -341,7 +341,7 @@
     <value>Dónde lo pruebas hoy</value>
   </data>
     <data name="NewProjectHelpDevicesLead" xml:space="preserve">
-    <value>Cada proyecto tiene las cinco aplicaciones: web, Android, iPhone y iPad, Windows y Mac. Esto solo decide cuáles se configurarán ahora en este ordenador. Cada aplicación nativa añade unos GB de herramientas y unos minutos a la configuración.</value>
+    <value>Cada proyecto tiene las seis aplicaciones: web, Android, iPhone y iPad, Windows, Mac y Linux. Esto solo decide cuáles se configurarán ahora en este ordenador. Cada aplicación nativa añade unos GB de herramientas y unos minutos a la configuración.</value>
   </data>
     <data name="NewProjectHelpDevicesAdvice" xml:space="preserve">
     <value>¿Tienes prisa? Mantén solo la web. Aun así podrás abrir tu aplicación en el teléfono, en su navegador, mediante un enlace que proporciona tu proyecto.</value>
@@ -359,7 +359,7 @@
     <value>¿Pierdo las aplicaciones móviles si elijo solo la web?</value>
   </data>
     <data name="NewProjectFaqLoseAppsAnswer" xml:space="preserve">
-    <value>No. El código de las cinco aplicaciones siempre está en tu proyecto. Esto solo configura las herramientas para crearlas en este ordenador.</value>
+    <value>No. El código de las seis aplicaciones siempre está en tu proyecto. Esto solo configura las herramientas para crearlas en este ordenador.</value>
   </data>
     <data name="NewProjectFaqIphoneOnWindows" xml:space="preserve">
     <value>¿Puedo crear la aplicación para iPhone en Windows?</value>

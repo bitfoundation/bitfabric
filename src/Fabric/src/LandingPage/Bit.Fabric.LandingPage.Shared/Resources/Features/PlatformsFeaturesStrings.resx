@@ -275,7 +275,7 @@
     <value>An admin panel</value>
   </data>
     <data name="AppHomeAndroidIOSWindowsAndMacOS" xml:space="preserve">
-    <value>Android, iOS, Windows and macOS</value>
+    <value>Android, iOS, Windows, macOS and Linux</value>
   </data>
     <data name="AppHomeEveryPlatformFromOneProject" xml:space="preserve">
     <value>Every platform, from one project</value>

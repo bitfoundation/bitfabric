@@ -158,7 +158,7 @@
     <value>Ingenting än: din AI lägger tokens på att bygga och testa det varje app behöver</value>
   </data>
   <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
-    <value>En fullt utrustad app för webben, Android, iOS, Windows och macOS</value>
+    <value>En fullt utrustad app för webben, Android, iOS, Windows, macOS och Linux</value>
   </data>
   <data name="AppHomeCompareSecurity" xml:space="preserve">
     <value>Säkerhet</value>
@@ -227,7 +227,7 @@
     <value>* Din AI bygger på din dator, och vad den ser är en sak mellan dig och den AI du valt: vissa personliga abonnemang tränar på dina sessioner om du inte stänger av det, företagsabonnemang gör det inte, och en modell som körs på din egen dator behåller allt där.</value>
   </data>
     <data name="AppHomeHeroLead" xml:space="preserve">
-    <value>Din AI bygger din app på din dator, komplett från början på webben, Android, iOS, Windows och macOS. Koden, databasen och servern är dina från första dagen, så det finns inget att exportera och inget att förlora om vi slutar.</value>
+    <value>Din AI bygger din app på din dator, komplett från början på webben, Android, iOS, Windows, macOS och Linux. Koden, databasen och servern är dina från första dagen, så det finns inget att exportera och inget att förlora om vi slutar.</value>
   </data>
     <data name="AppHomeSeeDayOne" xml:space="preserve">
     <value>Se hur komplett dag ett är</value>

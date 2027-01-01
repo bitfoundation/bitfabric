@@ -194,7 +194,7 @@
     <value>更新</value>
   </data>
   <data name="CompareOursDoesWell" xml:space="preserve">
-    <value>一开始就在五个平台上功能齐全，每一部分都在你自己的账户中</value>
+    <value>一开始就在六个平台上功能齐全，每一部分都在你自己的账户中</value>
   </data>
   <data name="CompareOursDayOne" xml:space="preserve">
     <value>完整的身份认证解决方案、一个应用服务多家公司、管理面板、AI 助手、多种语言和离线同步，均已构建并测试</value>
@@ -206,7 +206,7 @@
     <value>你的应用会继续在你的服务器和应用商店中运行，不存在我们的点数用完的问题。监控会停止，新功能或修复会等到你续订后再提供。</value>
   </data>
   <data name="CompareOursPlatforms" xml:space="preserve">
-    <value>Web、Android、iOS、Windows 和 macOS，来自同一个代码库</value>
+    <value>Web、Android、iOS、Windows、macOS 和 Linux，来自同一个代码库</value>
   </data>
   <data name="CompareOursCost" xml:space="preserve">
     <value>第一个项目免费；每月 €10 最多 3 个项目，每月 €80 适用于所有项目。服务器每月约 {0}，AI 套餐每月 $10 起；我们不收取点数</value>
@@ -251,7 +251,7 @@
     <value>一套为你选好并测试过的技术栈</value>
   </data>
   <data name="CompareGapStackText" xml:space="preserve">
-    <value>每一部分都经过挑选，能在五个平台上协同工作，并在你的第一条提示词之前测试好，让你的 AI 把时间花在你的产品上，而不是基础设施上。</value>
+    <value>每一部分都经过挑选，能在六个平台上协同工作，并在你的第一条提示词之前测试好，让你的 AI 把时间花在你的产品上，而不是基础设施上。</value>
   </data>
   <data name="CompareGapMoreInstallTitle" xml:space="preserve">
     <value>一行命令后即可开始构建</value>
@@ -305,7 +305,7 @@
     <value>我应该选择哪一个？</value>
   </data>
   <data name="CompareAnswerWhichOne" xml:space="preserve">
-    <value>如果你希望别人替你运行应用及其数据，选择托管式构建平台。如果你想自己选择每个部分并亲自构建基础，就让你的 AI 从空项目开始。如果你想要一份代码作为基础，选择入门套件。如果你希望一切都在你自己的账户中，并从第一天起就在五个平台上功能齐全，选择 bit Fabric。</value>
+    <value>如果你希望别人替你运行应用及其数据，选择托管式构建平台。如果你想自己选择每个部分并亲自构建基础，就让你的 AI 从空项目开始。如果你想要一份代码作为基础，选择入门套件。如果你希望一切都在你自己的账户中，并从第一天起就在六个平台上功能齐全，选择 bit Fabric。</value>
   </data>
   <data name="CompareLovablePageTitle" xml:space="preserve">
     <value>bit Fabric 与 Lovable 对比：你的应用、数据和用户存放在哪里</value>
@@ -368,7 +368,7 @@
     <value>bit Fabric 与 Bolt 并排比较</value>
   </data>
   <data name="CompareBoltAnswer" xml:space="preserve">
-    <value>如果你希望别人替你运行托管和数据库，并通过 Expo 将移动应用发布到 App Store 和 Google Play，Bolt 是更好的选择。如果你希望应用放在你自己的账户中，同时还有 Windows 和 macOS 应用，并且无需购买 token，bit Fabric 是更好的选择。</value>
+    <value>如果你希望别人替你运行托管和数据库，并通过 Expo 将移动应用发布到 App Store 和 Google Play，Bolt 是更好的选择。如果你希望应用放在你自己的账户中，同时还有 Windows、macOS 和 Linux 应用，并且无需购买 token，bit Fabric 是更好的选择。</value>
   </data>
   <data name="CompareBoltCard" xml:space="preserve">
     <value>托管、Bolt Database 和 token，对比你自己的服务器和你自己的 AI 套餐</value>
@@ -470,7 +470,7 @@
     <value>bit Fabric 与 Replit 并排比较</value>
   </data>
   <data name="CompareReplitAnswer" xml:space="preserve">
-    <value>如果你想在同一个地方构建和托管，并由平台为你设置好独立的开发和生产数据库，Replit 是更好的选择。如果你希望应用从第一天起就运行在你自己的服务器上，同时还有 Windows 和 macOS 应用，bit Fabric 是更好的选择。</value>
+    <value>如果你想在同一个地方构建和托管，并由平台为你设置好独立的开发和生产数据库，Replit 是更好的选择。如果你希望应用从第一天起就运行在你自己的服务器上，同时还有 Windows、macOS 和 Linux 应用，bit Fabric 是更好的选择。</value>
   </data>
   <data name="CompareReplitCard" xml:space="preserve">
     <value>在 Replit 上托管和运行数据库，对比在你自己的服务器上做同样的事</value>
@@ -524,7 +524,7 @@
     <value>如果你构建的是 Web 应用，并且想要双向 GitHub 同步、Vercel 的托管以及将代码部署到别处的自由，v0 是更好的选择。如果你希望用同一份代码得到手机和电脑应用，并把数据放在你自己的服务器上，bit Fabric 是更好的选择。</value>
   </data>
   <data name="CompareV0Card" xml:space="preserve">
-    <value>Vercel 上的 Web 应用，对比你自己服务器上的五个平台</value>
+    <value>Vercel 上的 Web 应用，对比你自己服务器上的六个平台</value>
   </data>
   <data name="CompareV0DoesWell" xml:space="preserve">
     <value>代码与 GitHub 双向同步，你“仍然可以导出代码并部署到别处”；数据库来自 Neon、Supabase 或 Upstash</value>
@@ -572,7 +572,7 @@
     <value>bit Fabric 与空项目并排比较</value>
   </data>
   <data name="CompareEmptyAnswer" xml:space="preserve">
-    <value>如果你想自己挑选每个部分，并与你的 AI 一起构建基础，空项目是更好的选择。如果你希望同一个 AI 从一个已在五个平台上构建并测试好的应用开始，bit Fabric 是更好的选择。</value>
+    <value>如果你想自己挑选每个部分，并与你的 AI 一起构建基础，空项目是更好的选择。如果你希望同一个 AI 从一个已在六个平台上构建并测试好的应用开始，bit Fabric 是更好的选择。</value>
   </data>
   <data name="CompareEmptyCard" xml:space="preserve">
     <value>同一个 AI，从零开始，或从一个已构建并测试好的应用开始</value>
@@ -704,7 +704,7 @@
     <value>bit Fabric 的对比</value>
   </data>
   <data name="CompareHubAnswer" xml:space="preserve">
-    <value>如果你希望别人替你运行应用及其数据，适合选择托管式构建平台；如果你想自己挑选每个部分，适合让你的 AI 从空项目开始；如果你想一次性购买代码，适合选择入门套件。如果你希望你自己的 AI 从一个覆盖五个平台的完整应用开始，并且一切都在你自己的账户中，适合选择 bit Fabric。</value>
+    <value>如果你希望别人替你运行应用及其数据，适合选择托管式构建平台；如果你想自己挑选每个部分，适合让你的 AI 从空项目开始；如果你想一次性购买代码，适合选择入门套件。如果你希望你自己的 AI 从一个覆盖六个平台的完整应用开始，并且一切都在你自己的账户中，适合选择 bit Fabric。</value>
   </data>
   <data name="CompareHubTableTitle" xml:space="preserve">
     <value>三种方式，以及 bit Fabric</value>

@@ -302,7 +302,7 @@
     <value>المنصات والأجهزة</value>
   </data>
   <data name="FeatureAuditGroupPlatformsExamples" xml:space="preserve">
-    <value>تطبيقات الويب وAndroid وiOS وWindows وmacOS، والروابط العميقة، وتطبيق ويب قابل للتثبيت</value>
+    <value>تطبيقات الويب وAndroid وiOS وWindows وmacOS وLinux، والروابط العميقة، وتطبيق ويب قابل للتثبيت</value>
   </data>
   <data name="FeatureAuditGroupIdentityExamples" xml:space="preserve">
     <value>إعادة تعيين كلمة المرور، وتسجيل الدخول بخطوتين، ومفاتيح المرور، وتسجيل الدخول عبر الشبكات الاجتماعية، وحذف حسابي</value>

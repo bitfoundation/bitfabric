@@ -158,7 +158,7 @@
     <value>هنوز هیچ: AI شما توکن‌ها را صرف ساختن و تست کردن چیزهایی می‌کند که هر اپ لازم دارد</value>
   </data>
   <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
-    <value>یک اپ کامل روی وب، Android، iOS، Windows و macOS</value>
+    <value>یک اپ کامل روی وب، Android، iOS، Windows، macOS و Linux</value>
   </data>
   <data name="AppHomeCompareSecurity" xml:space="preserve">
     <value>امنیت</value>
@@ -227,7 +227,7 @@
     <value>* AI شما روی کامپیوتر خودتان می‌سازد، و آنچه می‌بیند بین شما و AI‌ای است که انتخاب کرده‌اید: بعضی پلن‌های شخصی روی sessionهای شما Train می‌کنند مگر اینکه خاموشش کنید، پلن‌های Business نه، و مدلی که روی کامپیوتر خودتان اجرا می‌شود همه چیز را همان‌جا نگه می‌دارد.</value>
   </data>
     <data name="AppHomeHeroLead" xml:space="preserve">
-    <value>AI شما اپ‌تان را روی کامپیوتر خودتان می‌سازد و از همان اول با همهٔ امکانات روی وب، Android، iOS، Windows و macOS شروع می‌کند. کد، پایگاه داده و سرور از روز اول مال شماست؛ پس چیزی برای خروجی گرفتن نیست و اگر ما نباشیم چیزی از دست نمی‌دهید.</value>
+    <value>AI شما اپ‌تان را روی کامپیوتر خودتان می‌سازد و از همان اول با همهٔ امکانات روی وب، Android، iOS، Windows، macOS و Linux شروع می‌کند. کد، پایگاه داده و سرور از روز اول مال شماست؛ پس چیزی برای خروجی گرفتن نیست و اگر ما نباشیم چیزی از دست نمی‌دهید.</value>
   </data>
     <data name="AppHomeSeeDayOne" xml:space="preserve">
     <value>ببینید روز اول چقدر کامل است</value>

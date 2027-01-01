@@ -302,7 +302,7 @@
     <value>Plateformes &amp; appareils</value>
   </data>
   <data name="FeatureAuditGroupPlatformsExamples" xml:space="preserve">
-    <value>Applications web, Android, iOS, Windows et macOS, liens profonds, application web installable</value>
+    <value>Applications web, Android, iOS, Windows, macOS et Linux, liens profonds, application web installable</value>
   </data>
   <data name="FeatureAuditGroupIdentityExamples" xml:space="preserve">
     <value>Réinitialisation du mot de passe, connexion en deux étapes, clés d’accès, connexion via les réseaux sociaux, supprimer mon compte</value>

@@ -134,7 +134,7 @@
     <value>{0}, sobre una aplicación ya construida</value>
   </data>
   <data name="ForLeadStart" xml:space="preserve">
-    <value>{0} abre un proyecto que ya tiene una solución de identidad completa, un panel de administración y aplicaciones para web, Android, iOS, Windows y macOS, construidas y probadas.</value>
+    <value>{0} abre un proyecto que ya tiene una solución de identidad completa, un panel de administración y aplicaciones para web, Android, iOS, Windows, macOS y Linux, construidas y probadas.</value>
   </data>
   <data name="ForReadsTitle" xml:space="preserve">
     <value>Lo que {0} encuentra en tu proyecto</value>
@@ -635,7 +635,7 @@
     <value>Ejecuta un modelo en tu propio ordenador con Ollama o LM Studio, en GitHub Copilot, Claude Code o Codex, sobre un proyecto de bit Fabric ya construido.</value>
   </data>
   <data name="ForLocalLead" xml:space="preserve">
-    <value>Tus prompts van a un modelo en tu propio ordenador, y Copilot, Claude Code y Codex construyen con él sobre un proyecto que ya tiene una solución de identidad completa, un panel de administración y aplicaciones para cinco plataformas.</value>
+    <value>Tus prompts van a un modelo en tu propio ordenador, y Copilot, Claude Code y Codex construyen con él sobre un proyecto que ya tiene una solución de identidad completa, un panel de administración y aplicaciones para seis plataformas.</value>
   </data>
   <data name="ForLocalCard" xml:space="preserve">
     <value>Con Ollama o LM Studio, en Copilot, Claude Code o Codex.</value>
@@ -701,7 +701,7 @@
     <value>Usa DeepSeek, Qwen, Kimi, GLM o MiniMax con tu propia clave en GitHub Copilot o Claude Code, sobre un proyecto de bit Fabric: dónde va la clave, cómo se vende cada uno y quién ve tu código.</value>
   </data>
   <data name="ForChineseLead" xml:space="preserve">
-    <value>Tu clave, las promociones de su fabricante y sus condiciones: pon la clave en GitHub Copilot o Claude Code, y construye sobre un proyecto que ya tiene una solución de identidad completa, un panel de administración y aplicaciones para cinco plataformas.</value>
+    <value>Tu clave, las promociones de su fabricante y sus condiciones: pon la clave en GitHub Copilot o Claude Code, y construye sobre un proyecto que ya tiene una solución de identidad completa, un panel de administración y aplicaciones para seis plataformas.</value>
   </data>
   <data name="ForChineseCard" xml:space="preserve">
     <value>Con tu propia clave, en Copilot o Claude Code.</value>

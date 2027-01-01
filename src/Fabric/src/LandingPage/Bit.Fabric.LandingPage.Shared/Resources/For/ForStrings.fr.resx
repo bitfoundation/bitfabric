@@ -134,7 +134,7 @@
     <value>{0}, sur une application déjà construite</value>
   </data>
   <data name="ForLeadStart" xml:space="preserve">
-    <value>{0} ouvre un projet qui dispose déjà d’une solution d’identité complète, d’un panneau d’administration et d’applications pour le web, Android, iOS, Windows et macOS, construits et testés.</value>
+    <value>{0} ouvre un projet qui dispose déjà d’une solution d’identité complète, d’un panneau d’administration et d’applications pour le web, Android, iOS, Windows, macOS et Linux, construits et testés.</value>
   </data>
   <data name="ForReadsTitle" xml:space="preserve">
     <value>Ce que {0} trouve dans votre projet</value>
@@ -635,7 +635,7 @@
     <value>Exécutez un modèle sur votre propre ordinateur via Ollama ou LM Studio, dans GitHub Copilot, Claude Code ou Codex, sur un projet bit Fabric déjà construit.</value>
   </data>
   <data name="ForLocalLead" xml:space="preserve">
-    <value>Vos prompts vont à un modèle sur votre propre ordinateur, et Copilot, Claude Code et Codex construisent avec lui sur un projet qui dispose déjà d’une solution d’identité complète, d’un panneau d’administration et d’applications pour cinq plateformes.</value>
+    <value>Vos prompts vont à un modèle sur votre propre ordinateur, et Copilot, Claude Code et Codex construisent avec lui sur un projet qui dispose déjà d’une solution d’identité complète, d’un panneau d’administration et d’applications pour six plateformes.</value>
   </data>
   <data name="ForLocalCard" xml:space="preserve">
     <value>Via Ollama ou LM Studio, dans Copilot, Claude Code ou Codex.</value>
@@ -701,7 +701,7 @@
     <value>Utilisez DeepSeek, Qwen, Kimi, GLM ou MiniMax avec votre propre clé dans GitHub Copilot ou Claude Code, sur un projet bit Fabric : où va la clé, comment chacun est vendu, et qui voit votre code.</value>
   </data>
   <data name="ForChineseLead" xml:space="preserve">
-    <value>Votre clé, les promotions de l’éditeur et ses conditions : mettez la clé dans GitHub Copilot ou Claude Code, et construisez sur un projet qui dispose déjà d’une solution d’identité complète, d’un panneau d’administration et d’applications pour cinq plateformes.</value>
+    <value>Votre clé, les promotions de l’éditeur et ses conditions : mettez la clé dans GitHub Copilot ou Claude Code, et construisez sur un projet qui dispose déjà d’une solution d’identité complète, d’un panneau d’administration et d’applications pour six plateformes.</value>
   </data>
   <data name="ForChineseCard" xml:space="preserve">
     <value>Avec votre propre clé, dans Copilot ou Claude Code.</value>

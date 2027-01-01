@@ -194,7 +194,7 @@
     <value>Updates</value>
   </data>
   <data name="CompareOursDoesWell" xml:space="preserve">
-    <value>Starts full featured on five platforms, with every piece of it in your own accounts</value>
+    <value>Starts full featured on six platforms, with every piece of it in your own accounts</value>
   </data>
   <data name="CompareOursDayOne" xml:space="preserve">
     <value>A complete identity solution, many companies in one app, an admin panel, an AI assistant, many languages and offline sync, built and tested</value>
@@ -206,7 +206,7 @@
     <value>Your app keeps running on your server and in the stores, with no credits from us to run out of. Monitoring stops, and a new feature or fix waits until you renew.</value>
   </data>
   <data name="CompareOursPlatforms" xml:space="preserve">
-    <value>Web, Android, iOS, Windows and macOS, from one codebase</value>
+    <value>Web, Android, iOS, Windows, macOS and Linux, from one codebase</value>
   </data>
   <data name="CompareOursCost" xml:space="preserve">
     <value>Your first project free; €10 a month for up to 3 projects, €80 for every project. Your server about {0} a month, and your AI plan from $10 a month; no credits from us</value>
@@ -251,7 +251,7 @@
     <value>One stack, chosen and tested for you</value>
   </data>
   <data name="CompareGapStackText" xml:space="preserve">
-    <value>Every part is picked to work together on five platforms and tested before your first prompt, so your AI spends its time on your product, not on the foundations.</value>
+    <value>Every part is picked to work together on six platforms and tested before your first prompt, so your AI spends its time on your product, not on the foundations.</value>
   </data>
   <data name="CompareGapMoreInstallTitle" xml:space="preserve">
     <value>Ready to build after one line</value>
@@ -305,7 +305,7 @@
     <value>Which one should I choose?</value>
   </data>
   <data name="CompareAnswerWhichOne" xml:space="preserve">
-    <value>If you want your app and its data run for you, a hosted builder. If you want to choose every part and build the foundations yourself, your AI on an empty project. If you want code to build on, a starter kit. If you want all of it in your own accounts and full featured on five platforms from day one, bit Fabric.</value>
+    <value>If you want your app and its data run for you, a hosted builder. If you want to choose every part and build the foundations yourself, your AI on an empty project. If you want code to build on, a starter kit. If you want all of it in your own accounts and full featured on six platforms from day one, bit Fabric.</value>
   </data>
   <data name="CompareLovablePageTitle" xml:space="preserve">
     <value>bit Fabric and Lovable compared: where your app, its data and your users live</value>
@@ -368,7 +368,7 @@
     <value>bit Fabric and Bolt, side by side</value>
   </data>
   <data name="CompareBoltAnswer" xml:space="preserve">
-    <value>Bolt is the better choice if you want hosting and a database run for you, with mobile apps in the App Store and Google Play through Expo. bit Fabric is the better choice if you want your app in your own accounts, with Windows and macOS apps too and no tokens to buy.</value>
+    <value>Bolt is the better choice if you want hosting and a database run for you, with mobile apps in the App Store and Google Play through Expo. bit Fabric is the better choice if you want your app in your own accounts, with Windows, macOS and Linux apps too and no tokens to buy.</value>
   </data>
   <data name="CompareBoltCard" xml:space="preserve">
     <value>Hosting, Bolt Database and tokens, next to your own server and your own AI plan</value>
@@ -470,7 +470,7 @@
     <value>bit Fabric and Replit, side by side</value>
   </data>
   <data name="CompareReplitAnswer" xml:space="preserve">
-    <value>Replit is the better choice if you want to build and host in one place, with separate development and production databases set up for you. bit Fabric is the better choice if you want your app on your own server from day one, with Windows and macOS apps too.</value>
+    <value>Replit is the better choice if you want to build and host in one place, with separate development and production databases set up for you. bit Fabric is the better choice if you want your app on your own server from day one, with Windows, macOS and Linux apps too.</value>
   </data>
   <data name="CompareReplitCard" xml:space="preserve">
     <value>Hosting and databases on Replit, next to the same on your own server</value>
@@ -524,7 +524,7 @@
     <value>v0 is the better choice if you build web apps and want two-way GitHub sync, Vercel's hosting and the freedom to deploy the code elsewhere. bit Fabric is the better choice if you want phone and computer apps from the same code, with your data on your own server.</value>
   </data>
   <data name="CompareV0Card" xml:space="preserve">
-    <value>Web apps on Vercel, next to five platforms on your own server</value>
+    <value>Web apps on Vercel, next to six platforms on your own server</value>
   </data>
   <data name="CompareV0DoesWell" xml:space="preserve">
     <value>The code syncs both ways with GitHub, and you "can still export code and deploy elsewhere"; databases from Neon, Supabase or Upstash</value>
@@ -572,7 +572,7 @@
     <value>bit Fabric and an empty project, side by side</value>
   </data>
   <data name="CompareEmptyAnswer" xml:space="preserve">
-    <value>An empty project is the better choice if you want to pick every part and build the foundations with your AI. bit Fabric is the better choice if you want the same AI to start from an app already built and tested on five platforms.</value>
+    <value>An empty project is the better choice if you want to pick every part and build the foundations with your AI. bit Fabric is the better choice if you want the same AI to start from an app already built and tested on six platforms.</value>
   </data>
   <data name="CompareEmptyCard" xml:space="preserve">
     <value>The same AI, starting from nothing or from an app that's built and tested</value>
@@ -704,7 +704,7 @@
     <value>How bit Fabric compares</value>
   </data>
   <data name="CompareHubAnswer" xml:space="preserve">
-    <value>A hosted builder suits you if you want your app and its data run for you, your AI on an empty project if you want to pick every part yourself, and a starter kit if you want to buy code once. bit Fabric suits you if you want your own AI to start from a full app on five platforms, with everything in your own accounts.</value>
+    <value>A hosted builder suits you if you want your app and its data run for you, your AI on an empty project if you want to pick every part yourself, and a starter kit if you want to buy code once. bit Fabric suits you if you want your own AI to start from a full app on six platforms, with everything in your own accounts.</value>
   </data>
   <data name="CompareHubTableTitle" xml:space="preserve">
     <value>Three ways, and bit Fabric</value>

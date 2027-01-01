@@ -188,7 +188,7 @@
     <value>启动你的应用</value>
   </data>
   <data name="CliRunText" xml:space="preserve">
-    <value>启动网站及其服务器，或 Android、iOS、macOS 或 Windows 应用；未连接手机时会准备好 Android 模拟器。</value>
+    <value>启动网站及其服务器，或 Android、iOS、macOS、Windows 或 Linux 应用；未连接手机时会准备好 Android 模拟器。</value>
   </data>
   <data name="CliKeysTitle" xml:space="preserve">
     <value>生成你的密钥</value>
@@ -269,7 +269,7 @@
     <value>在这台电脑上准备好一个已存在的项目，给出其代码仓库地址时会先克隆。它还可以在之后添加应用，例如 Android。</value>
   </data>
   <data name="CliRefRun" xml:space="preserve">
-    <value>构建并启动项目：网站及其服务器，或 Android、iOS、macOS 或 Windows 应用。</value>
+    <value>构建并启动项目：网站及其服务器，或 Android、iOS、macOS、Windows 或 Linux 应用。</value>
   </data>
   <data name="CliRefShare" xml:space="preserve">
     <value>为这台电脑上的地址生成一个链接，可在你的手机或队友的电脑上打开，可以对所有人开放，也可以只对你选择的电子邮件地址开放，直到你停止它。</value>
@@ -407,7 +407,7 @@
     <value>它可以在哪些电脑上运行？</value>
   </data>
   <data name="CliAnswerComputers" xml:space="preserve">
-    <value>Windows、macOS 和 Linux。构建期间你能运行什么取决于电脑：Windows 可运行 Web、Android 和 Windows 应用，macOS 可运行 Web、Android、iOS 和 macOS 应用，Linux 可运行 Web 和 Android 应用。无论你使用哪种，项目的流水线都会构建所有应用的发布版本。</value>
+    <value>Windows、macOS 和 Linux。构建期间你能运行什么取决于电脑：Windows 可运行 Web、Android 和 Windows 应用，macOS 可运行 Web、Android、iOS 和 macOS 应用，Linux 可运行 Web、Android 和 Linux 应用。无论你使用哪种，项目的流水线都会构建所有应用的发布版本。</value>
   </data>
   <data name="CliQuestionChanges" xml:space="preserve">
     <value>它会在我的电脑上更改什么？</value>

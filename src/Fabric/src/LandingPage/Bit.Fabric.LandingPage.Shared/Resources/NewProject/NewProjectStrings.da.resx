@@ -206,7 +206,7 @@
     <value>Hvilke apps vil du have på din egen computer?</value>
   </data>
     <data name="NewProjectDevicesLead" xml:space="preserve">
-    <value>Dit projekt har alle fem apps: web, Android, iPhone og iPad, Windows og Mac. Dets pipeline bygger dem alle, også i et privat GitHub-repository, på GitHubs gratis minutter, som er begrænsede hver måned. Hvis du vil, kan du også sætte nogle af dem op på din computer, så det ikke bruger af de minutter, når du prøver dem undervejs. Du kan tilføje de andre når som helst.</value>
+    <value>Dit projekt har alle seks apps: web, Android, iPhone og iPad, Windows, Mac og Linux. Dets pipeline bygger dem alle, også i et privat GitHub-repository, på GitHubs gratis minutter, som er begrænsede hver måned. Hvis du vil, kan du også sætte nogle af dem op på din computer, så det ikke bruger af de minutter, når du prøver dem undervejs. Du kan tilføje de andre når som helst.</value>
   </data>
     <data name="NewProjectYourComputer" xml:space="preserve">
     <value>Din computer</value>
@@ -557,10 +557,10 @@
     <value>{0}-udseendet, i lys og mørk tilstand</value>
   </data>
     <data name="NewProjectSummaryWebOnly" xml:space="preserve">
-    <value>Webappen sat op på denne computer og alle fem apps i koden</value>
+    <value>Webappen sat op på denne computer og alle seks apps i koden</value>
   </data>
     <data name="NewProjectSummaryWebAndDevices" xml:space="preserve">
-    <value>Webappen og {0} sat op på denne computer og alle fem apps i koden</value>
+    <value>Webappen og {0} sat op på denne computer og alle seks apps i koden</value>
   </data>
     <data name="NewProjectSummaryLanding" xml:space="preserve">
     <value>Din egen landingsside og Workbench til at designe sider</value>

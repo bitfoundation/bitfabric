@@ -341,7 +341,7 @@
     <value>Where you try it today</value>
   </data>
     <data name="NewProjectHelpDevicesLead" xml:space="preserve">
-    <value>Every project has all five apps: web, Android, iPhone and iPad, Windows and Mac. This only decides which ones get set up on this computer now. Each native app adds a few GB of tools and some minutes to the setup.</value>
+    <value>Every project has all six apps: web, Android, iPhone and iPad, Windows, Mac and Linux. This only decides which ones get set up on this computer now. Each native app adds a few GB of tools and some minutes to the setup.</value>
   </data>
     <data name="NewProjectHelpDevicesAdvice" xml:space="preserve">
     <value>In a hurry? Keep only the web. You can still open your app on your phone, in its browser, through a link your project gives you.</value>
@@ -359,7 +359,7 @@
     <value>Do I lose the mobile apps if I pick only the web?</value>
   </data>
     <data name="NewProjectFaqLoseAppsAnswer" xml:space="preserve">
-    <value>No. The code of all five apps is always in your project. This only sets up the tools to build them on this computer.</value>
+    <value>No. The code of all six apps is always in your project. This only sets up the tools to build them on this computer.</value>
   </data>
     <data name="NewProjectFaqIphoneOnWindows" xml:space="preserve">
     <value>Can I build the iPhone app on Windows?</value>

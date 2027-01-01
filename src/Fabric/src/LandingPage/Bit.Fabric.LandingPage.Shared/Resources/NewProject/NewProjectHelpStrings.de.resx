@@ -341,7 +341,7 @@
     <value>Wo du es heute ausprobierst</value>
   </data>
     <data name="NewProjectHelpDevicesLead" xml:space="preserve">
-    <value>Jedes Projekt enthält alle fünf Apps: Web, Android, iPhone und iPad, Windows und Mac. Hier wird nur festgelegt, welche davon jetzt auf diesem Computer eingerichtet werden. Jede native App fügt der Einrichtung einige GB an Tools und einige Minuten hinzu.</value>
+    <value>Jedes Projekt enthält alle sechs Apps: Web, Android, iPhone und iPad, Windows, Mac und Linux. Hier wird nur festgelegt, welche davon jetzt auf diesem Computer eingerichtet werden. Jede native App fügt der Einrichtung einige GB an Tools und einige Minuten hinzu.</value>
   </data>
     <data name="NewProjectHelpDevicesAdvice" xml:space="preserve">
     <value>In Eile? Behalte nur das Web. Du kannst deine App trotzdem auf deinem Telefon im Browser über einen Link öffnen, den dein Projekt bereitstellt.</value>
@@ -359,7 +359,7 @@
     <value>Verliere ich die mobilen Apps, wenn ich nur das Web wähle?</value>
   </data>
     <data name="NewProjectFaqLoseAppsAnswer" xml:space="preserve">
-    <value>Nein. Der Code aller fünf Apps ist immer in deinem Projekt enthalten. Hier werden nur die Tools eingerichtet, um sie auf diesem Computer zu erstellen.</value>
+    <value>Nein. Der Code aller sechs Apps ist immer in deinem Projekt enthalten. Hier werden nur die Tools eingerichtet, um sie auf diesem Computer zu erstellen.</value>
   </data>
     <data name="NewProjectFaqIphoneOnWindows" xml:space="preserve">
     <value>Kann ich die iPhone-App unter Windows erstellen?</value>

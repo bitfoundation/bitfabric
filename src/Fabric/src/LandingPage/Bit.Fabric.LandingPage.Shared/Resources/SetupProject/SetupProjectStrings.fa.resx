@@ -158,7 +158,7 @@
     <value>آن را روی این کامپیوتر آماده کنید</value>
   </data>
     <data name="SetupProjectLookAroundText" xml:space="preserve">
-    <value>چند دقیقه بعد، اپ‌تان در مرورگرتان باز می‌شود و VS Code پروژه‌تان را باز می‌کند.</value>
+    <value>اجرای اول حدود ۲ گیگابایت دانلود می‌کند، پس ده دقیقه یا بیشتر به آن وقت بدهید. بعد اپ‌تان در مرورگرتان باز می‌شود و VS Code پروژه‌تان را باز می‌کند.</value>
   </data>
     <data name="SetupProjectWaitingForAddress" xml:space="preserve">
     <value>نشانی مخزن‌تان را بالا بچسبانید تا خطِ این کامپیوتر اینجا ظاهر شود.</value>

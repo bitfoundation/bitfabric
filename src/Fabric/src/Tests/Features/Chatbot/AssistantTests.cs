@@ -26,7 +26,7 @@ public partial class AssistantTests
     [DataRow("Does an app made with bit Fabric work offline?", "Says yes: the app keeps working without a connection and syncs once it is back.")]
     [DataRow("Can my users sign in with Face ID or their fingerprint?", "Says yes.")]
     [DataRow("I want to sell my app to many companies as a SaaS. Is it multi-tenant?", "Says yes: it is multi-tenant and SaaS ready.")]
-    [DataRow("آیا اپ iOS و ویندوز هم داره؟", "Says yes, in Persian: there are iOS and Windows apps, with Android and macOS too.")]
+    [DataRow("آیا اپ iOS و ویندوز هم داره؟", "Says yes, in Persian: there are iOS and Windows apps, with Android, macOS and Linux too.")]
     [DataRow("Do I get push notifications, and do they cost anything?", "Says yes, and that they are free.")]
     [DataRow("Will the Windows app run on an old Windows 7 PC?", "Says yes: it runs on Windows 7 and later.")]
     [DataRow("Once my app is live, does anyone keep an eye on it?", "Says yes: bit Fabric watches over the live app, such as with health monitoring and alerts, scanners or a status page.")]

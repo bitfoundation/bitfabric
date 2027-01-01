@@ -134,7 +134,7 @@
     <value>{0}, on an app that's already built</value>
   </data>
   <data name="ForLeadStart" xml:space="preserve">
-    <value>{0} opens a project that already has a complete identity solution, an admin panel and apps for web, Android, iOS, Windows and macOS, built and tested.</value>
+    <value>{0} opens a project that already has a complete identity solution, an admin panel and apps for web, Android, iOS, Windows, macOS and Linux, built and tested.</value>
   </data>
   <data name="ForReadsTitle" xml:space="preserve">
     <value>What {0} finds in your project</value>
@@ -635,7 +635,7 @@
     <value>Run a model on your own computer through Ollama or LM Studio, in GitHub Copilot, Claude Code or Codex, on a bit Fabric project that's already built.</value>
   </data>
   <data name="ForLocalLead" xml:space="preserve">
-    <value>Your prompts go to a model on your own computer, and Copilot, Claude Code and Codex build with it on a project that already has a complete identity solution, an admin panel and apps for five platforms.</value>
+    <value>Your prompts go to a model on your own computer, and Copilot, Claude Code and Codex build with it on a project that already has a complete identity solution, an admin panel and apps for six platforms.</value>
   </data>
   <data name="ForLocalCard" xml:space="preserve">
     <value>Through Ollama or LM Studio, in Copilot, Claude Code or Codex.</value>
@@ -701,7 +701,7 @@
     <value>Use DeepSeek, Qwen, Kimi, GLM or MiniMax with your own key in GitHub Copilot or Claude Code, on a bit Fabric project: where the key goes, how each is sold, and who sees your code.</value>
   </data>
   <data name="ForChineseLead" xml:space="preserve">
-    <value>Your key, your maker's promotions and its terms: put the key into GitHub Copilot or Claude Code, and build on a project that already has a complete identity solution, an admin panel and apps for five platforms.</value>
+    <value>Your key, your maker's promotions and its terms: put the key into GitHub Copilot or Claude Code, and build on a project that already has a complete identity solution, an admin panel and apps for six platforms.</value>
   </data>
   <data name="ForChineseCard" xml:space="preserve">
     <value>With your own key, in Copilot or Claude Code.</value>

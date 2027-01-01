@@ -188,7 +188,7 @@
     <value>Startet Ihre App</value>
   </data>
   <data name="CliRunText" xml:space="preserve">
-    <value>Startet die Website und ihren Server oder die Android-, iOS-, macOS- oder Windows-App, mit einem startklaren Android-Emulator, wenn kein Telefon angeschlossen ist.</value>
+    <value>Startet die Website und ihren Server oder die Android-, iOS-, macOS-, Windows- oder Linux-App, mit einem startklaren Android-Emulator, wenn kein Telefon angeschlossen ist.</value>
   </data>
   <data name="CliKeysTitle" xml:space="preserve">
     <value>Erzeugt Ihre Schlüssel</value>
@@ -269,7 +269,7 @@
     <value>Macht ein bestehendes Projekt auf diesem Computer startklar und klont es zuerst, wenn die Adresse seines Repositorys angegeben ist. Es fügt auch später eine App hinzu, etwa Android.</value>
   </data>
   <data name="CliRefRun" xml:space="preserve">
-    <value>Baut und startet das Projekt: die Website und ihren Server oder die Android-, iOS-, macOS- oder Windows-App.</value>
+    <value>Baut und startet das Projekt: die Website und ihren Server oder die Android-, iOS-, macOS-, Windows- oder Linux-App.</value>
   </data>
   <data name="CliRefShare" xml:space="preserve">
     <value>Gibt einer Adresse auf diesem Computer einen Link, der sich auf Ihrem Telefon oder dem Computer eines Teammitglieds öffnet, für alle offen oder nur für die E-Mail-Adressen, die Sie auswählen, bis Sie ihn stoppen.</value>
@@ -407,7 +407,7 @@
     <value>Auf welchen Computern läuft es?</value>
   </data>
   <data name="CliAnswerComputers" xml:space="preserve">
-    <value>Windows, macOS und Linux. Was Sie beim Bauen ausführen können, hängt vom Computer ab: Windows führt die Web-, Android- und Windows-Apps aus, macOS die Web-, Android-, iOS- und macOS-Apps und Linux die Web- und Android-Apps. Die Pipeline Ihres Projekts baut jede App für das Release, egal was Sie nutzen.</value>
+    <value>Windows, macOS und Linux. Was Sie beim Bauen ausführen können, hängt vom Computer ab: Windows führt die Web-, Android- und Windows-Apps aus, macOS die Web-, Android-, iOS- und macOS-Apps und Linux die Web-, Android- und Linux-Apps. Die Pipeline Ihres Projekts baut jede App für das Release, egal was Sie nutzen.</value>
   </data>
   <data name="CliQuestionChanges" xml:space="preserve">
     <value>Was ändert es auf meinem Computer?</value>

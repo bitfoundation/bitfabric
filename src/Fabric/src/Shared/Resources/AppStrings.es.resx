@@ -354,7 +354,7 @@
     <value>y es tuya desde el primer día</value>
   </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>Construye tu aplicación con tu propia IA, empezando con todas las funciones en web, Android, iOS, Windows y macOS. El código, los datos y el servidor siguen siendo tuyos.</value>
+    <value>Construye tu aplicación con tu propia IA, empezando con todas las funciones en web, Android, iOS, Windows, macOS y Linux. El código, los datos y el servidor siguen siendo tuyos.</value>
   </data>
   <data name="Or" xml:space="preserve">
     <value>o</value>

@@ -341,7 +341,7 @@
     <value>Var du provar den idag</value>
   </data>
     <data name="NewProjectHelpDevicesLead" xml:space="preserve">
-    <value>Varje projekt har alla fem appar: webb, Android, iPhone och iPad, Windows och Mac. Detta avgör bara vilka som konfigureras på den här datorn nu. Varje inbyggd app lägger till några GB verktyg och några minuter till installationen.</value>
+    <value>Varje projekt har alla sex appar: webb, Android, iPhone och iPad, Windows, Mac och Linux. Detta avgör bara vilka som konfigureras på den här datorn nu. Varje inbyggd app lägger till några GB verktyg och några minuter till installationen.</value>
   </data>
     <data name="NewProjectHelpDevicesAdvice" xml:space="preserve">
     <value>Har du bråttom? Behåll bara webben. Du kan fortfarande öppna appen på telefonen, i dess webbläsare, via en länk som projektet ger dig.</value>
@@ -359,7 +359,7 @@
     <value>Förlorar jag mobilapparna om jag bara väljer webben?</value>
   </data>
     <data name="NewProjectFaqLoseAppsAnswer" xml:space="preserve">
-    <value>Nej. Koden för alla fem appar finns alltid i projektet. Detta konfigurerar bara verktygen som behövs för att bygga dem på den här datorn.</value>
+    <value>Nej. Koden för alla sex appar finns alltid i projektet. Detta konfigurerar bara verktygen som behövs för att bygga dem på den här datorn.</value>
   </data>
     <data name="NewProjectFaqIphoneOnWindows" xml:space="preserve">
     <value>Kan jag bygga iPhone-appen på Windows?</value>

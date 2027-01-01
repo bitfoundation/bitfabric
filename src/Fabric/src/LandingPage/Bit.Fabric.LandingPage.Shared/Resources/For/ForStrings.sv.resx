@@ -134,7 +134,7 @@
     <value>{0}, med en app som redan är byggd</value>
   </data>
   <data name="ForLeadStart" xml:space="preserve">
-    <value>{0} öppnar ett projekt som redan har en komplett identitetslösning, en adminpanel och appar för webb, Android, iOS, Windows och macOS, byggda och testade.</value>
+    <value>{0} öppnar ett projekt som redan har en komplett identitetslösning, en adminpanel och appar för webb, Android, iOS, Windows, macOS och Linux, byggda och testade.</value>
   </data>
   <data name="ForReadsTitle" xml:space="preserve">
     <value>Vad {0} hittar i ditt projekt</value>
@@ -635,7 +635,7 @@
     <value>Kör en modell på din egen dator via Ollama eller LM Studio, i GitHub Copilot, Claude Code eller Codex, på ett bit Fabric-projekt som redan är byggt.</value>
   </data>
   <data name="ForLocalLead" xml:space="preserve">
-    <value>Dina prompter går till en modell på din egen dator, och Copilot, Claude Code och Codex bygger med den på ett projekt som redan har en komplett identitetslösning, en adminpanel och appar för fem plattformar.</value>
+    <value>Dina prompter går till en modell på din egen dator, och Copilot, Claude Code och Codex bygger med den på ett projekt som redan har en komplett identitetslösning, en adminpanel och appar för sex plattformar.</value>
   </data>
   <data name="ForLocalCard" xml:space="preserve">
     <value>Via Ollama eller LM Studio, i Copilot, Claude Code eller Codex.</value>
@@ -701,7 +701,7 @@
     <value>Använd DeepSeek, Qwen, Kimi, GLM eller MiniMax med din egen nyckel i GitHub Copilot eller Claude Code, på ett bit Fabric-projekt: var nyckeln ska in, hur var och en säljs och vem som ser din kod.</value>
   </data>
   <data name="ForChineseLead" xml:space="preserve">
-    <value>Din nyckel, tillverkarens kampanjer och dess villkor: lägg in nyckeln i GitHub Copilot eller Claude Code och bygg på ett projekt som redan har en komplett identitetslösning, en adminpanel och appar för fem plattformar.</value>
+    <value>Din nyckel, tillverkarens kampanjer och dess villkor: lägg in nyckeln i GitHub Copilot eller Claude Code och bygg på ett projekt som redan har en komplett identitetslösning, en adminpanel och appar för sex plattformar.</value>
   </data>
   <data name="ForChineseCard" xml:space="preserve">
     <value>Med din egen nyckel, i Copilot eller Claude Code.</value>

@@ -275,7 +275,7 @@
     <value>Un panel de administración</value>
   </data>
     <data name="AppHomeAndroidIOSWindowsAndMacOS" xml:space="preserve">
-    <value>Android, iOS, Windows y macOS</value>
+    <value>Android, iOS, Windows, macOS y Linux</value>
   </data>
     <data name="AppHomeEveryPlatformFromOneProject" xml:space="preserve">
     <value>Todas las plataformas desde un único proyecto</value>

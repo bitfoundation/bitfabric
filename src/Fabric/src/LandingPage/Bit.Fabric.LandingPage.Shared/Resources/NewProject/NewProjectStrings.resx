@@ -206,7 +206,7 @@
     <value>Which apps do you want on your own computer?</value>
   </data>
     <data name="NewProjectDevicesLead" xml:space="preserve">
-    <value>Your project has all five apps: web, Android, iPhone and iPad, Windows and Mac. Its pipeline builds every one of them, even in a private GitHub repository, on GitHub's free minutes, which are limited each month. If you like, set some up on your computer too, so trying them as you build uses none of those minutes. You can add the others any time.</value>
+    <value>Your project has all six apps: web, Android, iPhone and iPad, Windows, Mac and Linux. Its pipeline builds every one of them, even in a private GitHub repository, on GitHub's free minutes, which are limited each month. If you like, set some up on your computer too, so trying them as you build uses none of those minutes. You can add the others any time.</value>
   </data>
     <data name="NewProjectYourComputer" xml:space="preserve">
     <value>Your computer</value>
@@ -557,10 +557,10 @@
     <value>The {0} look, in light and dark mode</value>
   </data>
     <data name="NewProjectSummaryWebOnly" xml:space="preserve">
-    <value>The web app set up on this computer, and all five apps in the code</value>
+    <value>The web app set up on this computer, and all six apps in the code</value>
   </data>
     <data name="NewProjectSummaryWebAndDevices" xml:space="preserve">
-    <value>The web app and the {0} set up on this computer, and all five apps in the code</value>
+    <value>The web app and the {0} set up on this computer, and all six apps in the code</value>
   </data>
     <data name="NewProjectSummaryLanding" xml:space="preserve">
     <value>Your own landing page, and the Workbench to design pages</value>

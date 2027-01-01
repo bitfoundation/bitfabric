@@ -134,10 +134,10 @@
     <value>Gebaut und getestet vor Ihrem ersten Prompt. Ihre Tokens fließen stattdessen in Ihre Idee, und ihre Sicherheit hängt nicht allein von Ihrer KI ab.</value>
   </data>
   <data name="CostBuiltPlatforms" xml:space="preserve">
-    <value>Fünf Plattformen, eine Codebasis</value>
+    <value>Sechs Plattformen, eine Codebasis</value>
   </data>
   <data name="CostBuiltPlatformsText" xml:space="preserve">
-    <value>Web, Android, iOS, Windows und macOS, alle aus demselben Code.</value>
+    <value>Web, Android, iOS, Windows, macOS und Linux, alle aus demselben Code.</value>
   </data>
   <data name="CostBuiltTests" xml:space="preserve">
     <value>Tests und eine Pipeline</value>

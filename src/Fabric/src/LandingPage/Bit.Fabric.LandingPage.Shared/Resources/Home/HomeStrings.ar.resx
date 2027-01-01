@@ -158,7 +158,7 @@
     <value>لا شيء بعد: ينفق الذكاء الاصطناعي لديك الرموز في بناء واختبار ما يحتاجه كل تطبيق</value>
   </data>
   <data name="AppHomeCompareFabricOnDayOne" xml:space="preserve">
-    <value>تطبيق كامل الميزات على الويب وAndroid وiOS وWindows وmacOS</value>
+    <value>تطبيق كامل الميزات على الويب وAndroid وiOS وWindows وmacOS وLinux</value>
   </data>
   <data name="AppHomeCompareSecurity" xml:space="preserve">
     <value>الأمان</value>
@@ -227,7 +227,7 @@
     <value>* يبني الذكاء الاصطناعي لديك على حاسوبك، وما يراه أمر بينك وبين الذكاء الاصطناعي الذي اخترته: بعض الخطط الفردية تتدرب على جلساتك ما لم توقف ذلك، وخطط الأعمال لا تفعل، والنموذج الذي يعمل على حاسوبك يُبقي كل شيء عليه.</value>
   </data>
     <data name="AppHomeHeroLead" xml:space="preserve">
-    <value>يبني الذكاء الاصطناعي الخاص بك تطبيقك على حاسوبك، ويبدأ متكاملًا على الويب وAndroid وiOS وWindows وmacOS. الشفرة وقاعدة البيانات والخادم ملكك من البداية، فلا شيء تحتاج إلى تصديره ولا شيء تخسره إن توقفنا.</value>
+    <value>يبني الذكاء الاصطناعي الخاص بك تطبيقك على حاسوبك، ويبدأ متكاملًا على الويب وAndroid وiOS وWindows وmacOS وLinux. الشفرة وقاعدة البيانات والخادم ملكك من البداية، فلا شيء تحتاج إلى تصديره ولا شيء تخسره إن توقفنا.</value>
   </data>
     <data name="AppHomeSeeDayOne" xml:space="preserve">
     <value>شاهد مدى اكتمال اليوم الأول</value>

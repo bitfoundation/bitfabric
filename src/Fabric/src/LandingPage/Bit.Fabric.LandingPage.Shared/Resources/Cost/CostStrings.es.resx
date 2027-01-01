@@ -134,10 +134,10 @@
     <value>Construido y probado antes de tu primer prompt. Sus tokens se dedican a tu idea, y su seguridad no depende solo de tu IA.</value>
   </data>
   <data name="CostBuiltPlatforms" xml:space="preserve">
-    <value>Cinco plataformas, un único código base</value>
+    <value>Seis plataformas, un único código base</value>
   </data>
   <data name="CostBuiltPlatformsText" xml:space="preserve">
-    <value>Web, Android, iOS, Windows y macOS, todo desde el mismo código.</value>
+    <value>Web, Android, iOS, Windows, macOS y Linux, todo desde el mismo código.</value>
   </data>
   <data name="CostBuiltTests" xml:space="preserve">
     <value>Pruebas y un pipeline</value>

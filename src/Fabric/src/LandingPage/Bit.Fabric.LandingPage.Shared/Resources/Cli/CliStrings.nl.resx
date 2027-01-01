@@ -188,7 +188,7 @@
     <value>Start je app</value>
   </data>
   <data name="CliRunText" xml:space="preserve">
-    <value>Start de website en de server, of de app voor Android, iOS, macOS of Windows, met een Android-emulator die klaar wordt gezet als er geen telefoon is aangesloten.</value>
+    <value>Start de website en de server, of de app voor Android, iOS, macOS, Windows of Linux, met een Android-emulator die klaar wordt gezet als er geen telefoon is aangesloten.</value>
   </data>
   <data name="CliKeysTitle" xml:space="preserve">
     <value>Maakt je sleutels</value>
@@ -269,7 +269,7 @@
     <value>Maakt een bestaand project klaar op deze computer, en kloont het eerst als het adres van de repository wordt opgegeven. Het voegt later ook een app toe, zoals Android.</value>
   </data>
   <data name="CliRefRun" xml:space="preserve">
-    <value>Bouwt en start het project: de website en de server, of de app voor Android, iOS, macOS of Windows.</value>
+    <value>Bouwt en start het project: de website en de server, of de app voor Android, iOS, macOS, Windows of Linux.</value>
   </data>
   <data name="CliRefShare" xml:space="preserve">
     <value>Geeft een adres op deze computer een link die opent op je telefoon of op de computer van een teamgenoot, open voor iedereen of alleen voor de e-mailadressen die je kiest, totdat je hem stopt.</value>
@@ -407,7 +407,7 @@
     <value>Op welke computers draait het?</value>
   </data>
   <data name="CliAnswerComputers" xml:space="preserve">
-    <value>Windows, macOS en Linux. Wat je kunt draaien terwijl je bouwt, hangt af van de computer: Windows draait de web-, Android- en Windows-apps, macOS de web-, Android-, iOS- en macOS-apps, en Linux de web- en Android-apps. De pipeline van je project bouwt elke app voor release, welke je ook gebruikt.</value>
+    <value>Windows, macOS en Linux. Wat je kunt draaien terwijl je bouwt, hangt af van de computer: Windows draait de web-, Android- en Windows-apps, macOS de web-, Android-, iOS- en macOS-apps, en Linux de web-, Android- en Linux-apps. De pipeline van je project bouwt elke app voor release, welke je ook gebruikt.</value>
   </data>
   <data name="CliQuestionChanges" xml:space="preserve">
     <value>Wat wijzigt het op mijn computer?</value>

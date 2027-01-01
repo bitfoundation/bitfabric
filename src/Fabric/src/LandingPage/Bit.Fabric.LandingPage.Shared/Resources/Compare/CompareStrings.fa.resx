@@ -194,7 +194,7 @@
     <value>به‌روزرسانی‌ها</value>
   </data>
   <data name="CompareOursDoesWell" xml:space="preserve">
-    <value>از همان اول روی پنج پلتفرم کامل است، و همهٔ بخش‌هایش در حساب‌های خودتان است</value>
+    <value>از همان اول روی شش پلتفرم کامل است، و همهٔ بخش‌هایش در حساب‌های خودتان است</value>
   </data>
   <data name="CompareOursDayOne" xml:space="preserve">
     <value>یک Identity solution کامل، چند شرکت در یک اپ، یک پنل مدیریت، یک دستیار AI، زبان‌های متعدد و همگام‌سازی آفلاین، همه ساخته و تست‌شده</value>
@@ -206,7 +206,7 @@
     <value>اپ شما روی سرور خودتان و در Storeها به کارش ادامه می‌دهد و Creditی از ما در کار نیست که تمام شود. Monitoring متوقف می‌شود، و feature یا fix تازه تا تمدید منتظر می‌ماند.</value>
   </data>
   <data name="CompareOursPlatforms" xml:space="preserve">
-    <value>وب، Android، iOS، Windows و macOS، از یک codebase</value>
+    <value>وب، Android، iOS، Windows، macOS و Linux، از یک codebase</value>
   </data>
   <data name="CompareOursCost" xml:space="preserve">
     <value>پروژه اولتان رایگان؛ ماهی ⁦€10⁩ تا سه پروژه، و ماهی ⁦€80⁩ برای همه پروژه‌ها. سرور شما حدود ماهی {0}، و پلن AI شما از ماهی ⁦$10⁩؛ بدون Credit از ما</value>
@@ -251,7 +251,7 @@
     <value>یک stack، انتخاب و تست‌شده برای شما</value>
   </data>
   <data name="CompareGapStackText" xml:space="preserve">
-    <value>همهٔ بخش‌ها طوری انتخاب شده‌اند که روی پنج پلتفرم با هم کار کنند و پیش از اولین prompt شما تست شده‌اند، تا AI شما وقتش را صرف محصولتان کند، نه پایه‌ها.</value>
+    <value>همهٔ بخش‌ها طوری انتخاب شده‌اند که روی شش پلتفرم با هم کار کنند و پیش از اولین prompt شما تست شده‌اند، تا AI شما وقتش را صرف محصولتان کند، نه پایه‌ها.</value>
   </data>
   <data name="CompareGapMoreInstallTitle" xml:space="preserve">
     <value>بعد از یک خط، آمادهٔ ساختن</value>
@@ -305,7 +305,7 @@
     <value>کدام را انتخاب کنم؟</value>
   </data>
   <data name="CompareAnswerWhichOne" xml:space="preserve">
-    <value>اگر می‌خواهید اپ و داده‌هایش برایتان اجرا شود، یک AI builder میزبانی‌شده. اگر می‌خواهید همهٔ بخش‌ها را خودتان انتخاب کنید و پایه‌ها را خودتان بسازید، AI شما روی یک پروژهٔ خالی. اگر کدی برای ساختن روی آن می‌خواهید، یک starter kit. اگر همهٔ این‌ها را در حساب‌های خودتان و از روز اول کامل روی پنج پلتفرم می‌خواهید، bit Fabric.</value>
+    <value>اگر می‌خواهید اپ و داده‌هایش برایتان اجرا شود، یک AI builder میزبانی‌شده. اگر می‌خواهید همهٔ بخش‌ها را خودتان انتخاب کنید و پایه‌ها را خودتان بسازید، AI شما روی یک پروژهٔ خالی. اگر کدی برای ساختن روی آن می‌خواهید، یک starter kit. اگر همهٔ این‌ها را در حساب‌های خودتان و از روز اول کامل روی شش پلتفرم می‌خواهید، bit Fabric.</value>
   </data>
   <data name="CompareLovablePageTitle" xml:space="preserve">
     <value>مقایسهٔ bit Fabric و Lovable: اپ شما، داده‌هایش و کاربرانتان کجا هستند</value>
@@ -368,7 +368,7 @@
     <value>کنار هم: bit Fabric و Bolt</value>
   </data>
   <data name="CompareBoltAnswer" xml:space="preserve">
-    <value>اگر می‌خواهید میزبانی و پایگاه داده برایتان اجرا شود، با اپ‌های موبایل در App Store و Google Play از راه Expo، Bolt انتخاب بهتری است. اگر اپتان را در حساب‌های خودتان می‌خواهید، با اپ‌های Windows و macOS هم و بدون توکنی برای خریدن، bit Fabric انتخاب بهتری است.</value>
+    <value>اگر می‌خواهید میزبانی و پایگاه داده برایتان اجرا شود، با اپ‌های موبایل در App Store و Google Play از راه Expo، Bolt انتخاب بهتری است. اگر اپتان را در حساب‌های خودتان می‌خواهید، با اپ‌های Windows، macOS و Linux هم و بدون توکنی برای خریدن، bit Fabric انتخاب بهتری است.</value>
   </data>
   <data name="CompareBoltCard" xml:space="preserve">
     <value>میزبانی، Bolt Database و توکن‌ها، کنار سرور خودتان و پلن AI خودتان</value>
@@ -470,7 +470,7 @@
     <value>کنار هم: bit Fabric و Replit</value>
   </data>
   <data name="CompareReplitAnswer" xml:space="preserve">
-    <value>اگر می‌خواهید ساختن و میزبانی در یک جا باشد، با پایگاه‌های دادهٔ جدا برای توسعه و production که برایتان آماده می‌شوند، Replit انتخاب بهتری است. اگر اپتان را از روز اول روی سرور خودتان می‌خواهید، با اپ‌های Windows و macOS هم، bit Fabric انتخاب بهتری است.</value>
+    <value>اگر می‌خواهید ساختن و میزبانی در یک جا باشد، با پایگاه‌های دادهٔ جدا برای توسعه و production که برایتان آماده می‌شوند، Replit انتخاب بهتری است. اگر اپتان را از روز اول روی سرور خودتان می‌خواهید، با اپ‌های Windows، macOS و Linux هم، bit Fabric انتخاب بهتری است.</value>
   </data>
   <data name="CompareReplitCard" xml:space="preserve">
     <value>میزبانی و پایگاه‌های داده روی Replit، کنار همین‌ها روی سرور خودتان</value>
@@ -524,7 +524,7 @@
     <value>اگر اپ وب می‌سازید و همگام‌سازی دوطرفه با GitHub، میزبانی Vercel و آزادی استقرار کد در جای دیگر را می‌خواهید، v0 انتخاب بهتری است. اگر اپ گوشی و کامپیوتر را از همان کد می‌خواهید، با داده‌هایتان روی سرور خودتان، bit Fabric انتخاب بهتری است.</value>
   </data>
   <data name="CompareV0Card" xml:space="preserve">
-    <value>اپ‌های وب روی Vercel، کنار پنج پلتفرم روی سرور خودتان</value>
+    <value>اپ‌های وب روی Vercel، کنار شش پلتفرم روی سرور خودتان</value>
   </data>
   <data name="CompareV0DoesWell" xml:space="preserve">
     <value>کد دوطرفه با GitHub همگام می‌شود، و شما «همچنان می‌توانید کد را export کنید و جای دیگری deploy کنید»؛ پایگاه داده از Neon، Supabase یا Upstash</value>
@@ -572,7 +572,7 @@
     <value>کنار هم: bit Fabric و یک پروژهٔ خالی</value>
   </data>
   <data name="CompareEmptyAnswer" xml:space="preserve">
-    <value>اگر می‌خواهید همهٔ بخش‌ها را خودتان انتخاب کنید و پایه‌ها را با AI خودتان بسازید، یک پروژهٔ خالی انتخاب بهتری است. اگر می‌خواهید همان AI از اپی شروع کند که از قبل روی پنج پلتفرم ساخته و تست شده، bit Fabric انتخاب بهتری است.</value>
+    <value>اگر می‌خواهید همهٔ بخش‌ها را خودتان انتخاب کنید و پایه‌ها را با AI خودتان بسازید، یک پروژهٔ خالی انتخاب بهتری است. اگر می‌خواهید همان AI از اپی شروع کند که از قبل روی شش پلتفرم ساخته و تست شده، bit Fabric انتخاب بهتری است.</value>
   </data>
   <data name="CompareEmptyCard" xml:space="preserve">
     <value>همان AI، از هیچ یا از اپی که ساخته و تست شده شروع می‌کند</value>
@@ -704,7 +704,7 @@
     <value>مقایسهٔ bit Fabric با راه‌های دیگر</value>
   </data>
   <data name="CompareHubAnswer" xml:space="preserve">
-    <value>اگر می‌خواهید اپ و داده‌هایش برایتان اجرا شود، یک AI builder میزبانی‌شده به کارتان می‌آید؛ اگر می‌خواهید همهٔ بخش‌ها را خودتان انتخاب کنید، AI شما روی یک پروژهٔ خالی؛ و اگر می‌خواهید یک بار کد بخرید، یک starter kit. اگر می‌خواهید AI خودتان از یک اپ کامل روی پنج پلتفرم شروع کند، با همه چیز در حساب‌های خودتان، bit Fabric به کارتان می‌آید.</value>
+    <value>اگر می‌خواهید اپ و داده‌هایش برایتان اجرا شود، یک AI builder میزبانی‌شده به کارتان می‌آید؛ اگر می‌خواهید همهٔ بخش‌ها را خودتان انتخاب کنید، AI شما روی یک پروژهٔ خالی؛ و اگر می‌خواهید یک بار کد بخرید، یک starter kit. اگر می‌خواهید AI خودتان از یک اپ کامل روی شش پلتفرم شروع کند، با همه چیز در حساب‌های خودتان، bit Fabric به کارتان می‌آید.</value>
   </data>
   <data name="CompareHubTableTitle" xml:space="preserve">
     <value>سه راه، و bit Fabric</value>

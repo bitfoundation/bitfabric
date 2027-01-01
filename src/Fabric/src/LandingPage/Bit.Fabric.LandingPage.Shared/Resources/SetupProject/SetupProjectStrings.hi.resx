@@ -158,7 +158,7 @@
     <value>इसे इस कंप्यूटर पर तैयार करें</value>
   </data>
     <data name="SetupProjectLookAroundText" xml:space="preserve">
-    <value>कुछ ही मिनटों में आपका ऐप आपके ब्राउज़र में खुलेगा, और VS Code में आपका प्रोजेक्ट खुलेगा।</value>
+    <value>पहली बार शुरू होने पर लगभग 2 GB डाउनलोड होता है, इसलिए इसे दस मिनट या उससे ज़्यादा दें। फिर आपका ऐप आपके ब्राउज़र में खुलेगा, और VS Code में आपका प्रोजेक्ट खुलेगा।</value>
   </data>
     <data name="SetupProjectWaitingForAddress" xml:space="preserve">
     <value>ऊपर अपनी रिपॉज़िटरी का पता पेस्ट करें, और इस कंप्यूटर के लिए लाइन यहाँ दिखेगी।</value>

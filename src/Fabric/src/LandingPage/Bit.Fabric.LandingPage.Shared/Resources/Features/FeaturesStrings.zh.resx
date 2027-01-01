@@ -545,7 +545,7 @@
     <value>bit Fabric：每个项目都自带什么</value>
   </data>
     <data name="FeaturesPageDescription" xml:space="preserve">
-    <value>身份认证、多租户、管理后台、AI 助手，以及 Web、Android、iOS、Windows 和 macOS 应用，都在你的第一个提示词之前构建并测试好。每项都配有一段短片。</value>
+    <value>身份认证、多租户、管理后台、AI 助手，以及 Web、Android、iOS、Windows、macOS 和 Linux 应用，都在你的第一个提示词之前构建并测试好。每项都配有一段短片。</value>
   </data>
     <data name="FeaturesLead" xml:space="preserve">
     <value>这一切都在你的第一个提示词之前构建并测试好，就在你自己的代码仓库里，你的 AI 可以阅读和修改每一行。点卡片上的 ⓘ，看一段短片。</value>

@@ -158,7 +158,7 @@
     <value>Gør det klar på denne computer</value>
   </data>
     <data name="SetupProjectLookAroundText" xml:space="preserve">
-    <value>Om få minutter åbner din app i din browser, og VS Code åbner med dit projekt.</value>
+    <value>Første start henter omkring 2 GB, så giv den ti minutter eller mere. Derefter åbner din app i din browser, og VS Code åbner med dit projekt.</value>
   </data>
     <data name="SetupProjectWaitingForAddress" xml:space="preserve">
     <value>Indsæt adressen på dit repository ovenfor, så vises linjen til denne computer her.</value>

@@ -354,7 +354,7 @@
     <value>并且从第一天起就属于您</value>
   </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>用你自己的 AI 构建应用，从第一天起就在 Web、Android、iOS、Windows 和 macOS 上功能齐全。代码、数据和服务器始终属于你。</value>
+    <value>用你自己的 AI 构建应用，从第一天起就在 Web、Android、iOS、Windows、macOS 和 Linux 上功能齐全。代码、数据和服务器始终属于你。</value>
   </data>
   <data name="Or" xml:space="preserve">
     <value>或</value>

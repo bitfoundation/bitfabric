@@ -134,7 +134,7 @@
     <value>{0}，基于一个已经构建好的应用</value>
   </data>
   <data name="ForLeadStart" xml:space="preserve">
-    <value>{0} 打开的项目已经具备完整的身份认证解决方案、管理面板，以及 Web、Android、iOS、Windows 和 macOS 应用，均已构建并测试。</value>
+    <value>{0} 打开的项目已经具备完整的身份认证解决方案、管理面板，以及 Web、Android、iOS、Windows、macOS 和 Linux 应用，均已构建并测试。</value>
   </data>
   <data name="ForReadsTitle" xml:space="preserve">
     <value>{0} 在你的项目中会发现什么</value>
@@ -635,7 +635,7 @@
     <value>通过 Ollama 或 LM Studio 在你自己的电脑上运行模型，在 GitHub Copilot、Claude Code 或 Codex 中使用，基于一个已经构建好的 bit Fabric 项目。</value>
   </data>
   <data name="ForLocalLead" xml:space="preserve">
-    <value>你的提示词发送给你自己电脑上的模型，Copilot、Claude Code 和 Codex 用它在一个已经具备完整身份认证解决方案、管理面板和五个平台应用的项目上进行构建。</value>
+    <value>你的提示词发送给你自己电脑上的模型，Copilot、Claude Code 和 Codex 用它在一个已经具备完整身份认证解决方案、管理面板和六个平台应用的项目上进行构建。</value>
   </data>
   <data name="ForLocalCard" xml:space="preserve">
     <value>通过 Ollama 或 LM Studio，在 Copilot、Claude Code 或 Codex 中使用。</value>
@@ -701,7 +701,7 @@
     <value>在 bit Fabric 项目上，用你自己的密钥在 GitHub Copilot 或 Claude Code 中使用 DeepSeek、Qwen、Kimi、GLM 或 MiniMax：密钥填在哪里、各自如何销售，以及谁能看到你的代码。</value>
   </data>
   <data name="ForChineseLead" xml:space="preserve">
-    <value>你的密钥、开发商的优惠和它的条款：把密钥填入 GitHub Copilot 或 Claude Code，在一个已经具备完整身份认证解决方案、管理面板和五个平台应用的项目上进行构建。</value>
+    <value>你的密钥、开发商的优惠和它的条款：把密钥填入 GitHub Copilot 或 Claude Code，在一个已经具备完整身份认证解决方案、管理面板和六个平台应用的项目上进行构建。</value>
   </data>
   <data name="ForChineseCard" xml:space="preserve">
     <value>使用你自己的密钥，在 Copilot 或 Claude Code 中。</value>

@@ -341,7 +341,7 @@
     <value>Hvor du prøver det i dag</value>
   </data>
     <data name="NewProjectHelpDevicesLead" xml:space="preserve">
-    <value>Hvert projekt har alle fem apps: web, Android, iPhone og iPad, Windows og Mac. Dette afgør kun, hvilke der sættes op på denne computer nu. Hver native app tilføjer et par GB værktøjer og nogle minutter til opsætningen.</value>
+    <value>Hvert projekt har alle seks apps: web, Android, iPhone og iPad, Windows, Mac og Linux. Dette afgør kun, hvilke der sættes op på denne computer nu. Hver native app tilføjer et par GB værktøjer og nogle minutter til opsætningen.</value>
   </data>
     <data name="NewProjectHelpDevicesAdvice" xml:space="preserve">
     <value>Har du travlt? Behold kun web. Du kan stadig åbne din app på din telefon, i dens browser, via et link, dit projekt giver dig.</value>
@@ -359,7 +359,7 @@
     <value>Mister jeg mobilapps, hvis jeg kun vælger web?</value>
   </data>
     <data name="NewProjectFaqLoseAppsAnswer" xml:space="preserve">
-    <value>Nej. Koden til alle fem apps er altid i dit projekt. Dette sætter kun værktøjerne op til at bygge dem på denne computer.</value>
+    <value>Nej. Koden til alle seks apps er altid i dit projekt. Dette sætter kun værktøjerne op til at bygge dem på denne computer.</value>
   </data>
     <data name="NewProjectFaqIphoneOnWindows" xml:space="preserve">
     <value>Kan jeg bygge iPhone-appen på Windows?</value>

@@ -134,10 +134,10 @@
     <value>आपके पहले प्रॉम्प्ट से पहले बने और टेस्ट किए हुए। उनके tokens इसके बजाय आपके विचार पर जाते हैं, और उनकी सुरक्षा सिर्फ़ आपके AI पर निर्भर नहीं रहती।</value>
   </data>
   <data name="CostBuiltPlatforms" xml:space="preserve">
-    <value>पाँच प्लेटफ़ॉर्म, एक codebase</value>
+    <value>छह प्लेटफ़ॉर्म, एक codebase</value>
   </data>
   <data name="CostBuiltPlatformsText" xml:space="preserve">
-    <value>वेब, Android, iOS, Windows और macOS, सब एक ही कोड से।</value>
+    <value>वेब, Android, iOS, Windows, macOS और Linux, सब एक ही कोड से।</value>
   </data>
   <data name="CostBuiltTests" xml:space="preserve">
     <value>टेस्ट और एक pipeline</value>

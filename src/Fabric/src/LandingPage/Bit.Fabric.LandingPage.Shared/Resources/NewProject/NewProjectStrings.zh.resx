@@ -206,7 +206,7 @@
     <value>您想在自己的电脑上运行哪些应用？</value>
   </data>
     <data name="NewProjectDevicesLead" xml:space="preserve">
-    <value>您的项目包含全部五个应用：Web、Android、iPhone 和 iPad、Windows 以及 Mac。即使是 GitHub 私有仓库，项目的 pipeline 也会用 GitHub 的免费分钟数构建所有应用，而这些分钟数每月有限。如果愿意，也可以在您自己的电脑上设置其中一些，这样在构建过程中试用它们就不会消耗这些分钟数。其他应用随时都可以添加。</value>
+    <value>您的项目包含全部六个应用：Web、Android、iPhone 和 iPad、Windows、Mac 以及 Linux。即使是 GitHub 私有仓库，项目的 pipeline 也会用 GitHub 的免费分钟数构建所有应用，而这些分钟数每月有限。如果愿意，也可以在您自己的电脑上设置其中一些，这样在构建过程中试用它们就不会消耗这些分钟数。其他应用随时都可以添加。</value>
   </data>
     <data name="NewProjectYourComputer" xml:space="preserve">
     <value>您的电脑</value>
@@ -557,10 +557,10 @@
     <value>{0} 风格，支持浅色和深色模式</value>
   </data>
     <data name="NewProjectSummaryWebOnly" xml:space="preserve">
-    <value>Web 应用已在这台电脑上设置完成，代码中包含全部五个应用</value>
+    <value>Web 应用已在这台电脑上设置完成，代码中包含全部六个应用</value>
   </data>
     <data name="NewProjectSummaryWebAndDevices" xml:space="preserve">
-    <value>Web 应用和 {0} 已在这台电脑上设置完成，代码中包含全部五个应用</value>
+    <value>Web 应用和 {0} 已在这台电脑上设置完成，代码中包含全部六个应用</value>
   </data>
     <data name="NewProjectSummaryLanding" xml:space="preserve">
     <value>你自己的落地页，以及用于设计页面的 Workbench</value>

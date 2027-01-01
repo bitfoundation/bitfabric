@@ -188,7 +188,7 @@
     <value>اپ شما را اجرا می‌کند</value>
   </data>
   <data name="CliRunText" xml:space="preserve">
-    <value>وب‌سایت و سرورش، یا اپ Android، iOS، macOS یا Windows را اجرا می‌کند، و وقتی گوشی‌ای وصل نیست، یک Android emulator آماده می‌کند.</value>
+    <value>وب‌سایت و سرورش، یا اپ Android، iOS، macOS، Windows یا Linux را اجرا می‌کند، و وقتی گوشی‌ای وصل نیست، یک Android emulator آماده می‌کند.</value>
   </data>
   <data name="CliKeysTitle" xml:space="preserve">
     <value>کلیدهای شما را می‌سازد</value>
@@ -269,7 +269,7 @@
     <value>پروژه‌ای موجود را روی این کامپیوتر آماده می‌کند و اگر نشانی مخزنش را بدهید، اول آن را clone می‌کند. بعدها اپی را هم اضافه می‌کند، مثلاً Android.</value>
   </data>
   <data name="CliRefRun" xml:space="preserve">
-    <value>پروژه را build و اجرا می‌کند: وب‌سایت و سرورش، یا اپ Android، iOS، macOS یا Windows.</value>
+    <value>پروژه را build و اجرا می‌کند: وب‌سایت و سرورش، یا اپ Android، iOS، macOS، Windows یا Linux.</value>
   </data>
   <data name="CliRefShare" xml:space="preserve">
     <value>به نشانی‌ای روی همین کامپیوتر یک link می‌دهد که روی گوشی شما یا کامپیوتر هم‌تیمی‌تان باز می‌شود، برای همه یا فقط برای email‌هایی که انتخاب می‌کنید، تا وقتی آن را ببندید.</value>
@@ -407,7 +407,7 @@
     <value>روی کدام کامپیوترها اجرا می‌شود؟</value>
   </data>
   <data name="CliAnswerComputers" xml:space="preserve">
-    <value>Windows، macOS و Linux. اینکه در حین ساختن چه چیزی را می‌توانید اجرا کنید به کامپیوتر بستگی دارد: Windows اپ‌های وب، Android و Windows را اجرا می‌کند، macOS اپ‌های وب، Android، iOS و macOS را، و Linux اپ‌های وب و Android را. pipeline پروژه‌تان، هر کدام را که به کار ببرید، همهٔ اپ‌ها را برای انتشار build می‌کند.</value>
+    <value>Windows، macOS و Linux. اینکه در حین ساختن چه چیزی را می‌توانید اجرا کنید به کامپیوتر بستگی دارد: Windows اپ‌های وب، Android و Windows را اجرا می‌کند، macOS اپ‌های وب، Android، iOS و macOS را، و Linux اپ‌های وب، Android و Linux را. pipeline پروژه‌تان، هر کدام را که به کار ببرید، همهٔ اپ‌ها را برای انتشار build می‌کند.</value>
   </data>
   <data name="CliQuestionChanges" xml:space="preserve">
     <value>روی کامپیوتر من چه چیزی را تغییر می‌دهد؟</value>

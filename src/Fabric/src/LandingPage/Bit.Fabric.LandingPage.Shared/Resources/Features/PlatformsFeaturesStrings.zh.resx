@@ -275,7 +275,7 @@
     <value>管理面板</value>
   </data>
     <data name="AppHomeAndroidIOSWindowsAndMacOS" xml:space="preserve">
-    <value>Android、iOS、Windows 和 macOS</value>
+    <value>Android、iOS、Windows、macOS 和 Linux</value>
   </data>
     <data name="AppHomeEveryPlatformFromOneProject" xml:space="preserve">
     <value>一个项目覆盖所有平台</value>

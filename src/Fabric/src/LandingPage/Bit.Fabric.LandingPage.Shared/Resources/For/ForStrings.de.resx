@@ -134,7 +134,7 @@
     <value>{0}, mit einer App, die bereits gebaut ist</value>
   </data>
   <data name="ForLeadStart" xml:space="preserve">
-    <value>{0} öffnet ein Projekt, das bereits eine vollständige Identitätslösung, einen Adminbereich und Apps für Web, Android, iOS, Windows und macOS hat, gebaut und getestet.</value>
+    <value>{0} öffnet ein Projekt, das bereits eine vollständige Identitätslösung, einen Adminbereich und Apps für Web, Android, iOS, Windows, macOS und Linux hat, gebaut und getestet.</value>
   </data>
   <data name="ForReadsTitle" xml:space="preserve">
     <value>Was {0} in Ihrem Projekt vorfindet</value>
@@ -635,7 +635,7 @@
     <value>Betreiben Sie ein Modell auf Ihrem eigenen Computer über Ollama oder LM Studio, in GitHub Copilot, Claude Code oder Codex, mit einem bit Fabric-Projekt, das bereits gebaut ist.</value>
   </data>
   <data name="ForLocalLead" xml:space="preserve">
-    <value>Ihre Prompts gehen an ein Modell auf Ihrem eigenen Computer, und Copilot, Claude Code und Codex bauen damit an einem Projekt, das bereits eine vollständige Identitätslösung, einen Adminbereich und Apps für fünf Plattformen hat.</value>
+    <value>Ihre Prompts gehen an ein Modell auf Ihrem eigenen Computer, und Copilot, Claude Code und Codex bauen damit an einem Projekt, das bereits eine vollständige Identitätslösung, einen Adminbereich und Apps für sechs Plattformen hat.</value>
   </data>
   <data name="ForLocalCard" xml:space="preserve">
     <value>Über Ollama oder LM Studio, in Copilot, Claude Code oder Codex.</value>
@@ -701,7 +701,7 @@
     <value>Nutzen Sie DeepSeek, Qwen, Kimi, GLM oder MiniMax mit Ihrem eigenen Schlüssel in GitHub Copilot oder Claude Code, mit einem bit Fabric-Projekt: wohin der Schlüssel kommt, wie jedes verkauft wird und wer Ihren Code sieht.</value>
   </data>
   <data name="ForChineseLead" xml:space="preserve">
-    <value>Ihr Schlüssel, die Aktionen und Bedingungen Ihres Herstellers: Tragen Sie den Schlüssel in GitHub Copilot oder Claude Code ein und bauen Sie an einem Projekt, das bereits eine vollständige Identitätslösung, einen Adminbereich und Apps für fünf Plattformen hat.</value>
+    <value>Ihr Schlüssel, die Aktionen und Bedingungen Ihres Herstellers: Tragen Sie den Schlüssel in GitHub Copilot oder Claude Code ein und bauen Sie an einem Projekt, das bereits eine vollständige Identitätslösung, einen Adminbereich und Apps für sechs Plattformen hat.</value>
   </data>
   <data name="ForChineseCard" xml:space="preserve">
     <value>Mit Ihrem eigenen Schlüssel, in Copilot oder Claude Code.</value>

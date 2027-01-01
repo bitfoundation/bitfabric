@@ -134,10 +134,10 @@
     <value>在你的第一条提示词之前就已构建并测试好。这些 token 转而用在你的想法上，而它们的安全性也不只依赖于你的 AI。</value>
   </data>
   <data name="CostBuiltPlatforms" xml:space="preserve">
-    <value>五个平台，一个代码库</value>
+    <value>六个平台，一个代码库</value>
   </data>
   <data name="CostBuiltPlatformsText" xml:space="preserve">
-    <value>Web、Android、iOS、Windows 和 macOS，全部来自同一份代码。</value>
+    <value>Web、Android、iOS、Windows、macOS 和 Linux，全部来自同一份代码。</value>
   </data>
   <data name="CostBuiltTests" xml:space="preserve">
     <value>测试和流水线</value>

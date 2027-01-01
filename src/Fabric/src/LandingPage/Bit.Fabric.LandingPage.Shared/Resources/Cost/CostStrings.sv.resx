@@ -134,10 +134,10 @@
     <value>Byggt och testat före din första prompt. Deras tokens går till din idé i stället, och deras säkerhet vilar inte enbart på din AI.</value>
   </data>
   <data name="CostBuiltPlatforms" xml:space="preserve">
-    <value>Fem plattformar, en kodbas</value>
+    <value>Sex plattformar, en kodbas</value>
   </data>
   <data name="CostBuiltPlatformsText" xml:space="preserve">
-    <value>Webb, Android, iOS, Windows och macOS, allt från samma kod.</value>
+    <value>Webb, Android, iOS, Windows, macOS och Linux, allt från samma kod.</value>
   </data>
   <data name="CostBuiltTests" xml:space="preserve">
     <value>Tester och en pipeline</value>
