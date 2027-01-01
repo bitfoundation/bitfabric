@@ -638,7 +638,7 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
     {
         if (Runner.FindExecutable("gh") is null)
         {
-            cli.Console.Fail("bit pipeline stores the secrets with the GitHub CLI, which isn't installed. Install it from https://cli.github.com, or with bit doctor --fix in a project created with --github-repo.");
+            cli.Console.Fail("bit pipeline stores the secrets with the GitHub CLI, which isn't installed. Install it from https://cli.github.com.");
             return false;
         }
 

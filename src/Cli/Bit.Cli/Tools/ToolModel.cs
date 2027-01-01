@@ -198,6 +198,9 @@ public abstract class Tool
 
     public virtual bool IsNeeded(ToolContext context) => false;
 
+    /// <summary>Whether the project can't be built and run without it, rather than bit installing it for something that is done later.</summary>
+    public virtual bool IsRequired(ToolContext context) => IsNeeded(context);
+
     public abstract Task<ToolStatus> DetectAsync(ToolContext context, CancellationToken cancellationToken);
 
     public abstract ToolAction? PlanInstall(ToolContext context, ToolStatus status);
@@ -219,4 +222,6 @@ public abstract class Tool
 public sealed record ToolCheck(Tool Tool, ToolStatus Status, bool Needed, string Why, ToolAction? Action, string? Manual)
 {
     public bool CanInstall => Action is not null;
+
+    public bool Required { get; init; } = Needed;
 }

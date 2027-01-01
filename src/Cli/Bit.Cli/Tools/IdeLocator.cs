@@ -20,13 +20,6 @@ public static class IdeLocator
         _ => id
     };
 
-    public static IReadOnlyList<Ide> FindAll(CliEnvironment environment, IProcessRunner runner)
-    {
-        return new[] { FindVsCode(environment, runner), FindVisualStudio(environment, runner), FindRider(environment, runner) }
-            .OfType<Ide>()
-            .ToArray();
-    }
-
     public static Ide? Find(string id, CliEnvironment environment, IProcessRunner runner) => id switch
     {
         VsCode => FindVsCode(environment, runner),
