@@ -83,7 +83,8 @@ public sealed record ProjectBit(string FilePath, string? MinVersion, string? Max
             .Order(VersionOrder.Comparer)
             .FirstOrDefault();
 
-        var locked = Version(record.CliVersion);
+        // As it's written: a lock that isn't a version is refused, never passed over
+        var locked = record.CliVersion?.Trim() is { Length: > 0 } written ? written : null;
 
         if (min is null && max is null && tooOldFor is null && locked is null)
             return null;

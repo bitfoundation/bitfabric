@@ -282,6 +282,18 @@ public sealed class CliTelemetry
     }
 
     /// <summary>
+    /// Leaves the report to the bit that ran the command instead, which names this one. Kept is what only this one knows:
+    /// a step it ran, what went wrong in it, and this computer's first run.
+    /// </summary>
+    public void HandedOver()
+    {
+        lock (endedSteps)
+        {
+            completed = endedSteps.Count is 0 && Root?.Status is not ActivityStatusCode.Error && Root?.GetTagItem(TelemetryFields.FirstRun) is not true;
+        }
+    }
+
+    /// <summary>
     /// Ends the run: decides whether its trace is kept (See <see cref="RunSampler"/>), ends its spans, and waits for what
     /// it reports to leave, for <see cref="FlushCap"/> at most, or <see cref="LongFlushCap"/> for a long-running command,
     /// a run in CI and a run that failed. What hasn't left by then is dropped: nothing is kept on disk for later.

@@ -692,6 +692,42 @@ public class ProjectBitTests
     }
 
     [TestMethod]
+    [DataRow(HostOs.Windows, "bit.exe")]
+    [DataRow(HostOs.Linux, "bit")]
+    public async Task TheInstalledBitsUpdate_Should_TakeThePackageACopyAlreadyHas(HostOs os, string executable)
+    {
+        using var host = new TestHost(os);
+        WriteBitJson(host.WorkingDirectory, "1.7.0", null);
+        Offers(host, "1.7.0");
+        var copy = WriteCopy(host, "1.7.0", executable);
+        var package = Directory.CreateDirectory(Path.Combine(copy, ".store", "bit.cli", "1.7.0", "bit.cli", "1.7.0")).FullName;
+        File.WriteAllText(Path.Combine(package, "bit.cli.1.7.0.nupkg"), "");
+        RunsCopy(host, 0);
+
+        Assert.AreEqual(0, await host.RunAsync("clean"), host.Output);
+
+        StringAssert.Contains(host.Runner.Detached.Single().Arguments[^1], $"tool update --global Bit.Cli --version 1.7.0 --source '{package}'");
+    }
+
+    [TestMethod]
+    [DataRow(1)]
+    [DataRow(2)]
+    [DataRow(3)]
+    [DataRow(130)]
+    public async Task ACopyThatEndsWithACodeOfBitsOwn_Should_NotBeStartedAgain(int exitCode)
+    {
+        using var host = new TestHost(HostOs.Linux);
+        Official(host);
+        WriteBitJson(host.WorkingDirectory, "1.7.0", null);
+        WriteCopy(host, "1.7.0", "bit");
+        host.Runner.On("bit", "", exitCode);
+
+        Assert.AreEqual(exitCode, await host.RunAsync("clean"), host.Output);
+
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments is ["--version"]));
+    }
+
+    [TestMethod]
     public async Task ACommandStoppedBeforeTheOtherBitStarts_Should_NotStartIt()
     {
         using var host = new TestHost(HostOs.Linux);
@@ -836,12 +872,14 @@ public class ProjectBitTests
     }
 
     [TestMethod]
-    public async Task BitNew_Should_KeepTheCopiesProjectsUsedLately()
+    public async Task GettingAnotherCopy_Should_ClearTheOldOnesNoProjectUsedLately()
     {
         using var host = new TestHost(HostOs.Linux);
-        host.AllToolsInstalled();
         var copies = Official(host).CopiesDirectory;
-        Offers(host, "1.6.2");
+        Offers(host, "1.8.0");
+        InstallsCopy(host, "1.8.0", "bit");
+        RunsCopy(host, 0);
+        WriteBitJson(host.WorkingDirectory, "1.6.0", null);
         var used = WriteCopy(host, "1.5.0", "bit");
         var forgotten = WriteCopy(host, "1.4.0", "bit");
         var unused = WriteCopy(host, "1.3.0", "bit");
@@ -850,20 +888,13 @@ public class ProjectBitTests
         File.WriteAllText(Path.Combine(forgotten, SelfUpdate.ProjectMarker), "");
         File.SetLastWriteTimeUtc(Path.Combine(forgotten, SelfUpdate.ProjectMarker), DateTime.UtcNow - SelfUpdate.ProjectCopyLifetime - TimeSpan.FromHours(1));
 
-        using (var busy = await SelfUpdate.LockAsync(Path.Combine(copies, ".lock"), TimeSpan.Zero, CancellationToken.None))
-        {
-            Assert.IsNotNull(busy);
-            Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--dry-run", "--yes"), host.Output);
-            Assert.HasCount(4, Directory.GetDirectories(copies), "While another bit gets a copy, nothing is cleared.");
-        }
-
-        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--dry-run", "--yes"), host.Output);
+        Assert.AreEqual(0, await host.RunAsync("clean"), host.Output);
 
         Assert.IsTrue(Directory.Exists(used));
         Assert.IsTrue(Directory.Exists(newer));
         Assert.IsFalse(Directory.Exists(forgotten));
         Assert.IsFalse(Directory.Exists(unused));
-        CollectionAssert.AreEquivalent(new[] { "1.5.0", "1.7.0" }, Directory.GetDirectories(copies).Select(Path.GetFileName).ToArray());
+        CollectionAssert.AreEquivalent(new[] { "1.5.0", "1.7.0", "1.8.0" }, Directory.GetDirectories(copies).Select(Path.GetFileName).ToArray());
     }
 
     [TestMethod]
@@ -966,6 +997,40 @@ public class ProjectBitTests
         host.Runner.On("dotnet", "tool install Bit.Cli --version 1.6.4 ", 1);
 
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("clean"), host.Output);
+        StringAssert.Contains(host.FlatOutput, "bit update --unlock");
+    }
+
+    [TestMethod]
+    public async Task ALockThatIsntAVersion_Should_StopTheCommand()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        Official(host);
+        WriteLockedBitJson(host.WorkingDirectory, "1.6.0", "v1.6.4");
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("clean"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "v1.6.4 isn't a bit version");
+        Assert.IsEmpty(host.Runner.Calls);
+
+        Assert.AreEqual(0, await host.RunAsync("update", "--unlock"), host.Output);
+        Assert.IsNull(ProjectBit.Find(host.WorkingDirectory, [])!.Locked);
+    }
+
+    [TestMethod]
+    [OSCondition(OperatingSystems.Windows)]
+    public async Task ABitJsonThatCantBeWritten_Should_BeNamed()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        Official(host);
+        WriteBitJson(host.WorkingDirectory, "1.6.0", null);
+        var file = Path.Combine(host.WorkingDirectory, "bit.json");
+
+        File.SetAttributes(file, FileAttributes.ReadOnly);
+
+        Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("update", "--lock", "1.6.4"), host.Output);
+        StringAssert.Contains(host.FlatOutput, "Couldn't write");
+
+        File.SetAttributes(file, FileAttributes.Normal);
     }
 
     [TestMethod]
@@ -1002,6 +1067,21 @@ public class ProjectBitTests
         Assert.AreEqual(0, await host.RunAsync("update", "--unlock"), host.Output);
         Assert.IsNull(ProjectBit.Find(host.WorkingDirectory, [])!.Locked);
         StringAssert.Contains(File.ReadAllText(file), "\"maxVersion\": \"1.6.9\"");
+    }
+
+    [TestMethod]
+    [DataRow("--check", "--lock", "1.6.4")]
+    [DataRow("--check", "--unlock")]
+    [DataRow("--unlock", "--lock")]
+    public async Task OptionsThatDoDifferentThings_Should_BeRefusedTogether(params string[] options)
+    {
+        using var host = new TestHost(HostOs.Linux);
+        Official(host);
+        WriteLockedBitJson(host.WorkingDirectory, "1.6.0", "1.6.3");
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync(["update", .. options]), host.Output);
+
+        Assert.AreEqual("1.6.3", ProjectBit.Find(host.WorkingDirectory, [])!.Locked);
     }
 
     [TestMethod]

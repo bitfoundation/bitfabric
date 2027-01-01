@@ -21,10 +21,17 @@ public static class UpdateCommand
         {
             var cli = services();
 
-            if (parseResult.GetResult(lockOption) is not null || parseResult.GetValue(unlockOption))
-                return await cli.SelfUpdate.LockAsync(cli.Environment.CurrentDirectory, parseResult.GetValue(lockOption), parseResult.GetValue(unlockOption), cancellationToken);
+            var check = parseResult.GetValue(checkOption);
+            var locks = parseResult.GetResult(lockOption) is not null;
+            var unlocks = parseResult.GetValue(unlockOption);
 
-            return await cli.SelfUpdate.UpdateAsync(parseResult.GetValue(checkOption), cancellationToken);
+            if ((check && (locks || unlocks)) || (locks && unlocks))
+                return cli.UsageError("options-conflict", "--check, --lock and --unlock each do something else: pass one of them.");
+
+            if (locks || unlocks)
+                return await cli.SelfUpdate.LockAsync(cli.Environment.CurrentDirectory, parseResult.GetValue(lockOption), unlocks, cancellationToken);
+
+            return await cli.SelfUpdate.UpdateAsync(check, cancellationToken);
         });
 
         return command;

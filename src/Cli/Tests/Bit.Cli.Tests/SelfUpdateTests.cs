@@ -30,12 +30,12 @@ public class SelfUpdateTests
         Lists(host, "1.6.2", "1.6.3", "1.7.0", "1.8.0-pre-01");
         host.Runner.On("dotnet", "package search", 0, Search(("nuget.org", new[] { "1.6.2", "1.7.0", "1.8.0-pre-01" }), ("mirror", new[] { "1.6.3" })));
 
-        Assert.AreEqual("1.8.0-pre-01", await Official(host).LatestVersionAsync(CancellationToken.None), "A stable bit takes a prerelease bit Fabric lists, too.");
+        Assert.AreEqual("1.8.0-pre-01", (await Official(host).LatestAsync(CancellationToken.None)).Latest, "A stable bit takes a prerelease bit Fabric lists, too.");
         CollectionAssert.AreEqual(new[] { "package", "search", "Bit.Cli", "--exact-match", "--format", "json", "--prerelease" }, host.Runner.Calls.Single().Arguments.ToArray());
 
         Lists(host, "1.6.2", "1.6.3", "1.7.0");
 
-        Assert.AreEqual("1.7.0", await Official(host, "1.7.0-pre-01").LatestVersionAsync(CancellationToken.None), "A prerelease bit takes the release bit Fabric lists.");
+        Assert.AreEqual("1.7.0", (await Official(host, "1.7.0-pre-01").LatestAsync(CancellationToken.None)).Latest, "A prerelease bit takes the release bit Fabric lists.");
     }
 
     [TestMethod]
@@ -82,7 +82,6 @@ public class SelfUpdateTests
         host.Services.SelfUpdate = Official(host);
         var pinned = Directory.CreateDirectory(Path.Combine(host.Environment.BitDirectory, "cli", "1.5.0")).FullName;
         File.WriteAllText(Path.Combine(pinned, "bit"), "");
-        var stale = Directory.CreateDirectory(Path.Combine(host.Environment.BitDirectory, "cli", "1.6.2")).FullName;
         host.Runner.On("bit", "", 0);
 
         Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-version", "1.5.0", "--yes"), host.Output);
@@ -90,7 +89,6 @@ public class SelfUpdateTests
         Assert.IsTrue(host.Runner.Calls.Any(c => c.FileName == Path.Combine(pinned, "bit")), host.Output);
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments is ["package", "search", ..] or ["tool", "install", ..]));
         Assert.IsEmpty(host.Runner.Detached);
-        Assert.IsFalse(Directory.Exists(stale));
     }
 
     [TestMethod]
@@ -161,6 +159,36 @@ public class SelfUpdateTests
     }
 
     [TestMethod]
+    public async Task AnUpdateThatDidntGoThrough_Should_BeSaidByTheNextOne()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        host.Services.SelfUpdate = Official(host);
+        Lists(host, "1.7.0");
+        host.Runner.On("dotnet", "package search", 0, Search(("nuget.org", new[] { "1.7.0" })));
+        Directory.CreateDirectory(host.Environment.LogsDirectory);
+        File.WriteAllText(Path.Combine(host.Environment.LogsDirectory, "update-1.7.0.log"), "Access to the path is denied.");
+
+        Assert.AreEqual(0, await host.RunAsync("update"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "The last update to bit 1.7.0 didn't go through.");
+        Assert.HasCount(1, host.Runner.Detached);
+    }
+
+    [TestMethod]
+    public async Task OnWindows_TheUpdate_Should_WaitForEveryBitThatRuns()
+    {
+        using var host = new TestHost();
+        host.Services.SelfUpdate = Official(host);
+        Lists(host, "1.7.0");
+        host.Runner.On("dotnet", "package search", 0, Search(("nuget.org", new[] { "1.7.0" })));
+
+        Assert.AreEqual(0, await host.RunAsync("update"), host.Output);
+
+        var script = host.Runner.Detached.Single().Arguments[^1];
+        StringAssert.Matches(script, new("Get-Process bit .+ Wait-Process -Timeout 3300 .+ tool update --global Bit\\.Cli --version 1\\.7\\.0"));
+    }
+
+    [TestMethod]
     public async Task BitUpdate_Should_SayHowToUpdateAToolPathInstall()
     {
         using var host = new TestHost(HostOs.Linux);
@@ -182,9 +210,9 @@ public class SelfUpdateTests
         // 1.7.1 and 1.8.0-pre-02 are on NuGet, but bit Fabric left them out; it lists 1.9.0, which NuGet doesn't have yet.
         Lists(host, "1.6.2", "1.7.0", "1.8.0-pre-01", "1.9.0");
 
-        Assert.AreEqual("1.8.0-pre-01", await Official(host).LatestVersionAsync(CancellationToken.None), "1.7.1, 1.8.0-pre-02 and 1.9.0-pre-01 are on NuGet, but bit Fabric doesn't list them, and NuGet doesn't have 1.9.0 yet.");
-        Assert.AreEqual("1.8.0-pre-01", await Official(host, "1.7.0-pre-01").LatestVersionAsync(CancellationToken.None));
-        Assert.AreEqual("1.8.0-pre-01", await Official(host, "1.8.0-pre-01").LatestVersionAsync(CancellationToken.None));
+        Assert.AreEqual("1.8.0-pre-01", (await Official(host).LatestAsync(CancellationToken.None)).Latest, "1.7.1, 1.8.0-pre-02 and 1.9.0-pre-01 are on NuGet, but bit Fabric doesn't list them, and NuGet doesn't have 1.9.0 yet.");
+        Assert.AreEqual("1.8.0-pre-01", (await Official(host, "1.7.0-pre-01").LatestAsync(CancellationToken.None)).Latest);
+        Assert.AreEqual("1.8.0-pre-01", (await Official(host, "1.8.0-pre-01").LatestAsync(CancellationToken.None)).Latest);
     }
 
     [TestMethod]
@@ -270,7 +298,9 @@ public class SelfUpdateTests
         var copy = InstallsCopy(host, "1.7.0");
         host.Runner.On("bit", "", 134);
 
-        Assert.AreEqual(134, await host.RunAsync("new", "Contoso", "--yes"), host.Output);
+        Assert.AreEqual(134, await host.RunAsync("new", "Contoso", "--output=-y", "--yes"), host.Output);
+
+        CollectionAssert.AreEqual(new[] { "new", "Contoso", "--output=-y", "--yes" }, host.Runner.Calls.First(c => c.FileName == Path.Combine(copy, "bit")).Arguments.ToArray(), "As it was typed.");
 
         Assert.IsFalse(Directory.Exists(copy), "The next bit new gets it again.");
     }
@@ -303,6 +333,10 @@ public class SelfUpdateTests
         StringAssert.Contains(host.FlatOutput, "dotnet tool update Bit.Cli --global --version 1.6.1 --allow-downgrade");
         Assert.IsFalse(host.Output.Contains("is the newest.", StringComparison.Ordinal), host.Output);
         Assert.IsEmpty(host.Runner.Detached);
+
+        host.AllToolsInstalled();
+        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--dry-run", "--yes"), host.Output);
+        Assert.HasCount(3, host.FlatOutput.Split("--allow-downgrade"), "bit new says it too.");
     }
 
     private static string InstallsCopy(TestHost host, string version)

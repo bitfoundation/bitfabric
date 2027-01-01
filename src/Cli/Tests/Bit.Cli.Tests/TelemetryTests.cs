@@ -324,6 +324,33 @@ public class TelemetryTests
     }
 
     [TestMethod]
+    [DataRow(false, 0)]
+    [DataRow(true, 1)]
+    public async Task ACommandAnotherBitRan_Should_BeReportedByThatOne(bool firstRun, int reports)
+    {
+        using var host = new TestHost(HostOs.Linux);
+        host.Services.SelfUpdate = new SelfUpdate(host.Services) { CurrentVersion = "1.6.2", IsOfficialBuild = true, InstallMethod = "tool" };
+        File.WriteAllText(Path.Combine(host.WorkingDirectory, "bit.json"), """{ "version": "1.7.0", "name": "Contoso" }""");
+        File.WriteAllText(Path.Combine(Directory.CreateDirectory(Path.Combine(host.Environment.BitDirectory, "cli", "1.7.0")).FullName, "bit"), "");
+        host.Runner.On("bit", "", 0);
+
+        if (firstRun is false)
+        {
+            _ = host.Services.Settings.InstallId;
+            host.Services.Settings.Save();
+        }
+
+        var command = $"handed-over-{firstRun}";
+        var exported = new BelemetryInMemoryExporter();
+        host.Services.Telemetry = CliTelemetry.Start(new TelemetryDecision(TelemetryLevel.All, false, "test", true), host.Environment, CliSettings.Load(host.Environment), command, longRunning: false, TextWriter.Null, options => options.AddExporter(exported));
+
+        Assert.AreEqual(0, await host.RunAsync("clean"), host.Output);
+        await host.Services.Telemetry.CompleteAsync(0);
+
+        Assert.AreEqual(reports, PointsOf(exported, "bit.cli.command.duration").Count(p => Equals(p.Tags[TelemetryFields.Command], command)));
+    }
+
+    [TestMethod]
     public async Task ARunThatWentFine_Should_StandForTheRunsLeftOut_WhenItIsKept()
     {
         using var host = new TestHost();

@@ -65,12 +65,16 @@ public sealed partial class SelfUpdate(CliServices cli)
         if (CanHandOff(request) is false)
             return null;
 
-        await DeleteOldCopiesAsync(request.TemplateVersion);
-
         if (request.TemplateVersion is { } pinned)
             return IsValidVersion(pinned) && VersionOrder.Compare(pinned, CurrentVersion) != 0 ? pinned : null;
 
-        var latest = await cli.Console.RunWithStatusAsync("Looking for a newer bit", _ => LatestVersionAsync(cancellationToken));
+        var (listed, latest) = await cli.Console.RunWithStatusAsync("Looking for a newer bit", _ => LatestAsync(cancellationToken));
+
+        if (latest is not null && IsNotListed(listed!, latest))
+        {
+            cli.Console.Warn(NotListed(latest));
+        }
+
         return latest is not null && VersionOrder.Compare(latest, CurrentVersion) > 0 ? latest : null;
     }
 
@@ -86,7 +90,7 @@ public sealed partial class SelfUpdate(CliServices cli)
 
         if (executable is null)
         {
-            cli.Console.Warn($"Couldn't get bit {target}, so bit {CurrentVersion} goes on.");
+            cli.Console.Warn($"Couldn't get bit {target}, so bit {CurrentVersion} goes on.{LogSaysWhy}");
             return null;
         }
 
@@ -95,7 +99,7 @@ public sealed partial class SelfUpdate(CliServices cli)
             ScheduleInstalledUpdate(target);
         }
 
-        var result = await RunCopyAsync(executable, target, request.Arguments);
+        var result = await RunCopyAsync(executable, target, cli.Arguments);
 
         return result.NotFound ? null : result.ExitCode;
     }
@@ -169,7 +173,7 @@ public sealed partial class SelfUpdate(CliServices cli)
         {
             Touch(Note("missed", project));
             Forget(Note("newest", project));
-            cli.Console.Warn($"Couldn't get bit {target}, so bit {CurrentVersion} goes on.");
+            cli.Console.Warn($"Couldn't get bit {target}, so bit {CurrentVersion} goes on.{LogSaysWhy}");
             return null;
         }
 
@@ -200,16 +204,10 @@ public sealed partial class SelfUpdate(CliServices cli)
     private async Task<int?> RunLockedAsync(string version, string why, ProjectBit? project, IReadOnlyList<string> arguments, CancellationToken cancellationToken)
     {
         if (IsValidVersion(version) is false)
-        {
-            cli.Console.Fail($"{version} isn't a bit version, and {why}.");
-            return CliApp.ExitUsage;
-        }
+            return cli.UsageError("bit-version", $"{version} isn't a bit version, and {why}. Run bit update --lock with one, or bit update --unlock.");
 
         if (project is not null && project.Fits(version) is false)
-        {
-            cli.Console.Fail($"bit {version} doesn't work with this project, which {Needs(project, version)}, and {why}. Run bit update --lock with a version that does, or bit update --unlock.");
-            return CliApp.ExitUsage;
-        }
+            return cli.UsageError("bit-doesnt-fit", $"bit {version} doesn't work with this project, which {Needs(project, version)}, and {why}. Run bit update --lock with a version that does, or bit update --unlock.");
 
         if (VersionOrder.Compare(version, CurrentVersion) == 0)
             return null;
@@ -218,7 +216,7 @@ public sealed partial class SelfUpdate(CliServices cli)
 
         if (executable is null)
         {
-            cli.Console.Fail($"Couldn't get bit {version}, and {why}, so no other bit runs this.");
+            cli.Console.Fail($"Couldn't get bit {version}, and {why}, so no other bit runs this.{LogSaysWhy}{(project?.Locked == version ? " bit update --unlock lets another bit run it." : "")}");
             return CliApp.ExitFailed;
         }
 
@@ -236,6 +234,8 @@ public sealed partial class SelfUpdate(CliServices cli)
         return result.ExitCode;
     }
 
+    private string LogSaysWhy => cli.Log.FilePath is { } log ? $" {log} says why." : "";
+
     private static string Needs(ProjectBit project, string version) => project.NeedsNewerThan(version) ? $"needs bit {project.MinVersion} or newer"
         : project.IsTooOldFor(version) ? $"is on bit Boilerplate {project.TemplateVersion}, too old for bit {project.TooOldFor} and newer"
         : $"works with bit up to {project.MaxVersion}";
@@ -247,26 +247,17 @@ public sealed partial class SelfUpdate(CliServices cli)
     public async Task<int> LockAsync(string directory, string? version, bool unlock, CancellationToken cancellationToken)
     {
         if (ProjectBit.FindFile(directory) is not { } file)
-        {
-            cli.Console.Fail($"No {ProjectBit.FileName} at or above {directory}: run it in the project's folder.");
-            return CliApp.ExitUsage;
-        }
+            return cli.UsageError("no-bit-json", $"No {ProjectBit.FileName} at or above {directory}: run it in the project's folder.");
 
         version = (version ?? CurrentVersion).Trim();
 
         if (unlock is false && IsValidVersion(version) is false)
-        {
-            cli.Console.Fail($"{version} isn't a bit version.");
-            return CliApp.ExitUsage;
-        }
+            return cli.UsageError("bit-version", $"{version} isn't a bit version.");
 
         var project = ProjectBit.Find(directory, OldestProjects) is { } found ? found with { Locked = null } : null;
 
         if (unlock is false && project is not null && project.Fits(version) is false)
-        {
-            cli.Console.Fail($"bit {version} doesn't work with this project, which {Needs(project, version)}.");
-            return CliApp.ExitUsage;
-        }
+            return cli.UsageError("bit-doesnt-fit", $"bit {version} doesn't work with this project, which {Needs(project, version)}.");
 
         if (unlock is false && version != CurrentVersion && await ReleaseCatalog.VersionsAsync(cli, cancellationToken) is { } listed && ReleaseCatalog.Allows(listed, version) is false)
         {
@@ -279,7 +270,15 @@ public sealed partial class SelfUpdate(CliServices cli)
             return CliApp.ExitFailed;
         }
 
-        bitJson.SetLockedBit(unlock ? null : version);
+        try
+        {
+            bitJson.SetLockedBit(unlock ? null : version);
+        }
+        catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
+        {
+            cli.Console.Fail($"Couldn't write {file}: {exp.Message}");
+            return CliApp.ExitFailed;
+        }
 
         cli.Console.Text(unlock
             ? "bit runs this project's commands with the newest bit that works with it again."
@@ -404,10 +403,15 @@ public sealed partial class SelfUpdate(CliServices cli)
             TakesOver = true
         }, CancellationToken.None);
 
-        if (result.Succeeded is false && result.NotFound is false && await IsBrokenAsync(executable))
+        // The codes bit ends with itself come from a copy that works
+        if (result.NotFound is false && result.ExitCode is not (CliApp.ExitOk or CliApp.ExitFailed or CliApp.ExitUsage or CliApp.ExitCheckFailed or 130) && await IsBrokenAsync(executable))
         {
             DeleteCopy(Path.Combine(CopiesDirectory, version));
             cli.Console.Warn($"The copy of bit {version} that ran this is broken, so bit removed it. Run the command again.");
+        }
+        else if (result.NotFound is false)
+        {
+            cli.Telemetry.HandedOver();
         }
 
         return result;
@@ -459,9 +463,9 @@ public sealed partial class SelfUpdate(CliServices cli)
             return CliApp.ExitFailed;
         }
 
-        if (VersionOrder.Compare(latest, CurrentVersion) < 0 && ReleaseCatalog.Allows(listed, CurrentVersion) is false)
+        if (IsNotListed(listed, latest))
         {
-            cli.Console.Text($"bit Fabric doesn't list bit {CurrentVersion}, and the newest it lists is {latest}. Move to it with: dotnet tool update {BuildInfo.PackageId} --global --version {latest} --allow-downgrade");
+            cli.Console.Text(NotListed(latest));
             return CliApp.ExitOk;
         }
 
@@ -480,15 +484,24 @@ public sealed partial class SelfUpdate(CliServices cli)
 
         if (InstallMethod is not "tool")
         {
-            cli.Console.Text($"bit {latest} is out. Run it with: dnx {BuildInfo.PackageId}@{latest}");
+            cli.Console.Text($"bit {latest} is out. Run it with: dnx {BuildInfo.PackageId}@{latest}, or where a tool manifest has bit, update it with: dotnet tool update {BuildInfo.PackageId} --version {latest}");
             return CliApp.ExitOk;
         }
 
+        if (File.Exists(UpdateLog(latest)))
+        {
+            cli.Console.Warn($"The last update to bit {latest} didn't go through. {UpdateLog(latest)} says why, until this one replaces it.");
+        }
+
         ScheduleInstalledUpdate(latest);
-        cli.Console.Text($"bit {latest} replaces {CurrentVersion} as soon as this command ends.");
+        cli.Console.Text($"bit {latest} replaces {CurrentVersion} as soon as this command{(cli.Environment.IsWindows ? ", and any other bit that runs, such as VS Code's," : "")} ends.");
         cli.Console.Dim($"Its log: {UpdateLog(latest)}");
         return CliApp.ExitOk;
     }
+
+    private bool IsNotListed(IReadOnlyList<string> listed, string latest) => VersionOrder.Compare(latest, CurrentVersion) < 0 && ReleaseCatalog.Allows(listed, CurrentVersion) is false;
+
+    private string NotListed(string latest) => $"bit Fabric doesn't list bit {CurrentVersion}, and the newest it lists is {latest}. Move to it with: dotnet tool update {BuildInfo.PackageId} --global --version {latest} --allow-downgrade";
 
     private async Task<int> CheckAsync(CancellationToken cancellationToken)
     {
@@ -515,9 +528,7 @@ public sealed partial class SelfUpdate(CliServices cli)
     /// NuGet sources have, a prerelease as well as a release, whatever this bit is on. bit Boilerplate and the <c>Bit.*</c>
     /// packages ship under the same version, so it is theirs too. Null when bit Fabric can't be reached, so nothing moves.
     /// </summary>
-    public async Task<string?> LatestVersionAsync(CancellationToken cancellationToken) => (await LatestAsync(cancellationToken)).Latest;
-
-    private async Task<(IReadOnlyList<string>? Listed, string? Latest)> LatestAsync(CancellationToken cancellationToken)
+    public async Task<(IReadOnlyList<string>? Listed, string? Latest)> LatestAsync(CancellationToken cancellationToken)
     {
         var (catalog, found) = await LookUpAsync(newerOnly: IsOfficialBuild, cancellationToken);
 
@@ -663,7 +674,10 @@ public sealed partial class SelfUpdate(CliServices cli)
             }, cancellationToken);
 
             if (result.Succeeded && File.Exists(executable))
+            {
+                DeleteOldCopies(keep: version);
                 return true;
+            }
 
             DeleteCopy(directory);
             return false;
@@ -728,6 +742,8 @@ public sealed partial class SelfUpdate(CliServices cli)
         var dotnet = cli.Runner.FindExecutable("dotnet") ?? "dotnet";
         var log = UpdateLog(version);
         var processId = Environment.ProcessId;
+        var quote = cli.Environment.IsWindows ? (Func<string, string>)PowerShellQuote : ShellQuote;
+        var update = $"{quote(dotnet)} tool update --global {BuildInfo.PackageId} --version {version}{(PackageOfCopy(version) is { } package ? $" --source {quote(package)}" : "")}";
 
         Directory.CreateDirectory(cli.Environment.LogsDirectory);
 
@@ -736,29 +752,31 @@ public sealed partial class SelfUpdate(CliServices cli)
             {
                 FileName = "powershell.exe",
                 Arguments = ["-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-Command",
-                    $"Wait-Process -Id {processId} -ErrorAction SilentlyContinue; & {PowerShellQuote(dotnet)} tool update --global {BuildInfo.PackageId} --version {version} *>&1 | Out-File -LiteralPath {PowerShellQuote(log)} -Encoding utf8"],
+                    // Windows replaces no program that runs, and VS Code keeps a bit running: waited for, a little less than the time to the next try
+                    $"Wait-Process -Id {processId} -ErrorAction SilentlyContinue; Get-Process bit -ErrorAction SilentlyContinue | Where-Object Path -eq {PowerShellQuote(Environment.ProcessPath ?? "")} | Wait-Process -Timeout {(int)UpdatePause.TotalSeconds - 300} -ErrorAction SilentlyContinue; & {update} *>&1 | Out-File -LiteralPath {PowerShellQuote(log)} -Encoding utf8"],
                 WorkingDirectory = CopiesDirectory
             }
             : new ProcessSpec
             {
                 FileName = "/bin/sh",
-                Arguments = ["-c", $"trap '' HUP INT; while kill -0 {processId} 2>/dev/null; do sleep 1; done; {ShellQuote(dotnet)} tool update --global {BuildInfo.PackageId} --version {version} > {ShellQuote(log)} 2>&1"],
+                Arguments = ["-c", $"trap '' HUP INT; while kill -0 {processId} 2>/dev/null; do sleep 1; done; {update} > {ShellQuote(log)} 2>&1"],
                 WorkingDirectory = CopiesDirectory
             });
     }
 
+    /// <summary>The folder a copy keeps its package in, so the installed bit's update doesn't download it again.</summary>
+    private string? PackageOfCopy(string version)
+    {
+        var id = BuildInfo.PackageId.ToLowerInvariant();
+        var folder = Path.Combine(CopiesDirectory, version, ".store", id, version, id, version);
+
+        return Directory.Exists(folder) && Directory.EnumerateFiles(folder, "*.nupkg").Any() ? folder : null;
+    }
+
     private string UpdateLog(string version) => Path.Combine(cli.Environment.LogsDirectory, $"update-{version}.log");
 
-    private async Task DeleteOldCopiesAsync(string? keep)
+    private void DeleteOldCopies(string keep)
     {
-        if (Directory.Exists(CopiesDirectory) is false)
-            return;
-
-        using var cleaning = await LockCopiesAsync(TimeSpan.Zero, CancellationToken.None);
-
-        if (cleaning is null)
-            return;
-
         foreach (var directory in Directory.EnumerateDirectories(CopiesDirectory).ToList())
         {
             var version = Path.GetFileName(directory);

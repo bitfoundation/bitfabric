@@ -671,7 +671,7 @@ BIT_CLI_VERSION=11.3.0 bit run
 - `bit update --lock <version>` writes it into the nearest `bit.json`, as `"cli": { "version": "11.3.0" }`; without a version, it locks the bit that runs it. A version bit Fabric's list doesn't have is locked with a warning. Commit `bit.json`, so the whole team and CI run it too. `bit update --unlock` takes it out.
 - In that project every command runs with that bit, from `~/.bitplatform/cli` or NuGet as above, in CI and under `BIT_CLI_NO_UPDATE` too. No newer bit is looked for, and the installed one isn't updated by it. When it can't be downloaded, the command stops rather than run with another bit.
 - `BIT_CLI_VERSION=<version>` runs one command with that bit, in any folder, before a project's lock: `$env:BIT_CLI_VERSION = '11.3.0'` in PowerShell.
-- A version the project's bit Boilerplate doesn't work with, one older than it or past its `maxVersion`, is refused, both when it is locked and when a command would run with it, with what the project needs.
+- A version the project's bit Boilerplate doesn't work with, one older than it or past its `maxVersion`, is refused, both when it is locked and when a command would run with it, with what the project needs. So is a lock in `bit.json` that isn't a version.
 - `bit diff` runs with the locked bit too: unlock, or lock a newer one, to move the project to a newer bit Boilerplate.
 
 - `bit diff` always runs with the newest bit of all, and looks for it every time. It upgrades the project to the version of the bit that runs it, so an older one would stop at its own version.
@@ -680,10 +680,10 @@ BIT_CLI_VERSION=11.3.0 bit run
 - `bit setup`, `bit clean`, `bit rename` and a command with `--project` go by the folder they're given, not the one they run in. `bit setup` with a repository's address checks right after cloning it.
 - bit looks the other bit up, and downloads it, from its own folder, so the project's `global.json` and `NuGet.config` have no say in it: it works before the project's .NET SDK is installed.
 - A stable bit moves to a prerelease as well: bit Fabric's release notes list only the prereleases a project may move to, so the newest one they list that NuGet has is the newest bit, whatever bit you have.
-- When a bit the project needs can't be found or downloaded, such as without a connection, bit says so and goes on with the one you have. It doesn't try again for 15 minutes, so the commands in between don't wait for it. The same goes for a newer bit that was found and couldn't be downloaded, while a look that finds nothing newer isn't repeated until the next day. An update of the installed bit that didn't get through is tried again an hour later.
+- When a bit the project needs can't be found or downloaded, such as without a connection, bit says so and goes on with the one you have. It doesn't try again for 15 minutes, so the commands in between don't wait for it. The same goes for a newer bit that was found and couldn't be downloaded, while a look that finds nothing newer isn't repeated until the next day. An update of the installed bit that didn't get through is tried again an hour later, and `bit update` names its log. On Windows it waits until no other bit runs, such as the one behind VS Code's extension.
 - Ctrl+C is the other bit's to handle, as if you had run it yourself, and a SIGTERM sent to bit is passed on to it.
 - In CI, under `dnx`, in a `--tool-path` install and with `BIT_CLI_NO_UPDATE=1`, bit runs the version you gave it: it never looks for a newer one, and only says so when the project needs another one. A build from source doesn't check.
-- A copy a project used stays in `~/.bitplatform/cli` for 30 days after its last use. `bit new` deletes the others once the installed bit is at least as new. A copy that turns out to be broken is removed, and the next command gets it again.
+- A copy a project used stays in `~/.bitplatform/cli` for 30 days after its last use. When bit gets another copy, it deletes the others the installed bit has caught up with. A copy that turns out to be broken is removed, and the next command gets it again.
 
 ## What it changes on your machine
 
