@@ -72,7 +72,13 @@ public sealed class AdministratorSession : IAsyncDisposable
 
             using var connecting = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             connecting.CancelAfter(TimeSpan.FromMinutes(2));
-            await pipe.WaitForConnectionAsync(connecting.Token);
+            var connected = pipe.WaitForConnectionAsync(connecting.Token);
+            await Task.WhenAny(connected, helper.WaitForExitAsync(connecting.Token));
+
+            if (helper.HasExited && connected.IsCompleted is false)
+                throw new IOException($"The administrator helper ended with exit code {helper.ExitCode} before it answered.");
+
+            await connected;
 
             if (GetNamedPipeClientProcessId(pipe.SafePipeHandle, out var clientId) is false || clientId != helper.Id)
             {
@@ -82,8 +88,9 @@ public sealed class AdministratorSession : IAsyncDisposable
 
             return (await AttachAsync(cli, pipe, helper, cancellationToken), false);
         }
-        catch (Win32Exception exp) when (exp.NativeErrorCode == 1223)
+        catch (Win32Exception exp)
         {
+            cli.Log.Write($"admin-helper: {exp.Message}");
             await pipe.DisposeAsync();
             return (null, true);
         }
@@ -108,7 +115,7 @@ public sealed class AdministratorSession : IAsyncDisposable
             var environment = new Dictionary<string, string?>(spec.Environment ?? new Dictionary<string, string?>()) { ["PATH"] = cli.Environment.GetVariable("PATH") };
             var fileName = cli.Runner.FindExecutable(spec.FileName) ?? spec.FileName;
 
-            await SendAsync(new AdministratorRequest { Run = new AdministratorCommand(fileName, [.. spec.Arguments], spec.WorkingDirectory, environment, (int?)spec.Timeout?.TotalSeconds) });
+            await SendAsync(new AdministratorRequest { Run = new AdministratorCommand(fileName, [.. spec.Arguments], spec.WorkingDirectory, environment, (int?)spec.Timeout?.TotalSeconds, spec.StandardInput) });
 
             using var cancelling = cancellationToken.Register(() => _ = SendAsync(new AdministratorRequest { Cancel = true }));
 
@@ -278,6 +285,7 @@ public sealed class AdministratorSession : IAsyncDisposable
                                 Arguments = command.Arguments,
                                 WorkingDirectory = command.WorkingDirectory,
                                 Environment = command.Environment,
+                                StandardInput = command.StandardInput,
                                 Timeout = command.TimeoutSeconds is { } seconds ? TimeSpan.FromSeconds(seconds) : null,
                                 OnOutputLine = text => Send(new AdministratorResponse { Line = text })
                             }, token);
@@ -371,7 +379,7 @@ public sealed class AdministratorSession : IAsyncDisposable
     private static extern bool GetNamedPipeServerProcessId(Microsoft.Win32.SafeHandles.SafePipeHandle pipe, out int serverProcessId);
 }
 
-public sealed record AdministratorCommand(string FileName, IReadOnlyList<string> Arguments, string? WorkingDirectory, IReadOnlyDictionary<string, string?>? Environment, int? TimeoutSeconds);
+public sealed record AdministratorCommand(string FileName, IReadOnlyList<string> Arguments, string? WorkingDirectory, IReadOnlyDictionary<string, string?>? Environment, int? TimeoutSeconds, string? StandardInput = null);
 
 public sealed record AdministratorFolder(string Folder, TimeSpan Limit);
 

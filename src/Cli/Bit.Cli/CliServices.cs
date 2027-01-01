@@ -7,6 +7,8 @@ public sealed class CliServices : IDisposable
 {
     private readonly IPrompter? customPrompter;
 
+    private bool systemAsksNothing;
+
     public CliServices(CliEnvironment environment, CliConsole console, IPrompter? prompter = null, IProcessRunner? runner = null, CliLog? log = null)
     {
         Environment = environment;
@@ -65,6 +67,9 @@ public sealed class CliServices : IDisposable
 
     public Tools.AdministratorSession? Administrator { get; set; }
 
+    /// <summary>What keeps sudo from asking for the password again, once it was given.</summary>
+    public Tools.SudoSession? Sudo { get; set; }
+
     public bool AdministratorDeclined { get; set; }
 
     /// <summary>Asks Windows for administrator permission and starts bit's helper with it. The tests set it.</summary>
@@ -80,12 +85,15 @@ public sealed class CliServices : IDisposable
 
     public bool IsInteractive => NonInteractive is false && HasTerminal;
 
-    public bool HasTerminal => customPrompter?.CanPrompt
-        ?? Environment.IsCI is false && Environment.IsInputRedirected is false && Console.IsInteractive;
+    /// <summary>Whether somebody is there to answer what the system asks, such as sudo's password.</summary>
+    public bool HasTerminal => systemAsksNothing is false
+        && (customPrompter?.CanPrompt ?? Environment.IsCI is false && Environment.IsInputRedirected is false && Console.IsInteractive);
 
-    public void DisablePrompts()
+    /// <param name="systemToo">Whether what needs a password or administrator permission is left out too, rather than asked for.</param>
+    public void DisablePrompts(bool systemToo = false)
     {
         NonInteractive = true;
+        systemAsksNothing = systemToo;
         Prompter = new NonInteractivePrompter();
     }
 

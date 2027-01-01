@@ -216,6 +216,7 @@ public static class CliApp
         }
         finally
         {
+            await Projects.AdministratorNeeds.EndAsync(services);
             await services.Telemetry.CompleteAsync(exitCode);
         }
     }

@@ -137,6 +137,7 @@ public class CommandTests
         host.AllToolsInstalled();
         host.Runner.NotFound("docker");
         host.Runner.Executables["apt-get"] = "/usr/bin/apt-get";
+        host.Runner.Executables["sudo"] = "/usr/bin/sudo";
 
         var exitCode = await host.RunAsync("new", "Contoso", "--dry-run", "--yes");
 

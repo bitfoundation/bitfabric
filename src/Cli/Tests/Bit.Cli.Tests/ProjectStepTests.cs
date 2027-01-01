@@ -1242,6 +1242,25 @@ public class ProjectStepTests
         Assert.IsGreaterThan(TimeSpan.FromMinutes(5), host.Runner.Calls.Single(c => c.FileName == node).Timeout!.Value, "Longer than CI gives it.");
     }
 
+    [TestMethod]
+    public async Task Playwright_Should_AskForNothingWhenTheBrowsersLibrariesAreThere()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        var (project, _, _) = ProjectWithPlaywrightOnLinux(host);
+        host.Runner.Executables["apt-get"] = "/usr/bin/apt-get";
+        host.AsksForASudoPassword();
+
+        var missing = await new ProjectSteps(host.Services, project).PlaywrightAsync(_ => { }, CancellationToken.None);
+        Assert.AreEqual(StepStatus.Warning, missing.Status);
+        StringAssert.Contains(missing.FollowUp, "install-deps chromium");
+
+        host.HasBrowserLibraries();
+
+        var there = await new ProjectSteps(host.Services, project).PlaywrightAsync(_ => { }, CancellationToken.None);
+        Assert.AreEqual(StepStatus.Succeeded, there.Status, there.Detail);
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.Contains("-v") || c.Arguments.Contains("install-deps")));
+    }
+
     private static TestHost LinuxCi()
     {
         var ci = new TestHost(HostOs.Linux, new Dictionary<string, string> { ["GITHUB_ACTIONS"] = "true" });

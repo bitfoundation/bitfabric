@@ -18,7 +18,7 @@ public sealed partial class NewWorkflow(CliServices cli)
     {
         if (request.Yes || request.NonInteractive)
         {
-            cli.DisablePrompts();
+            cli.DisablePrompts(systemToo: request.NonInteractive);
         }
 
         var interactive = cli.IsInteractive && cli.Prompter.CanPrompt;
@@ -132,7 +132,7 @@ public sealed partial class NewWorkflow(CliServices cli)
         ide ??= DefaultIde(cli, selectedTools);
 
         var context = new ProjectContext { Name = name, Directory = directory, Platforms = platforms, Template = selection, BuildProperties = request.Properties };
-        var administrator = await AdministratorNeeds.FindAsync(cli, selectedTools, needs, request.NoSetup is false && request.NoWorkloads is false, cancellationToken);
+        var administrator = await AdministratorNeeds.FindAsync(cli, selectedTools, needs, workloads: request.NoSetup is false && request.NoWorkloads is false, browser: request.NoBuild is false && request.NoBrowsers is false, cancellationToken);
         var runMode = ProjectRun.Mode(cli, selection.Aspire, request.NoBuild, request.NoRun);
 
         TagTelemetry(selection, platforms, selectedTools, ide, request);
@@ -196,6 +196,11 @@ public sealed partial class NewWorkflow(CliServices cli)
             }
 
             var ready = await RunSetupStepsAsync(cli, steps, context, projectSteps, request.NoWorkloads, request.NoRestore, request.NoBuild, request.NoBrowsers, cancellationToken);
+
+            if (context.BuildsSolution is false)
+            {
+                await AdministratorNeeds.EndAsync(cli);
+            }
 
             if (ready is false)
             {
@@ -625,7 +630,7 @@ public sealed partial class NewWorkflow(CliServices cli)
         cli.Telemetry.SetTag(TelemetryFields.TemplateVersion, request.TemplatePackage is null ? request.TemplateVersion ?? BuildInfo.Version : "local");
     }
 
-    private void WritePlan(ProjectContext context, TemplateSelection selection, IReadOnlyList<ToolCheck> tools, string ide, NewRequest request, Guid? projectId, IReadOnlyList<string> administrator, ProjectRunMode runMode)
+    private void WritePlan(ProjectContext context, TemplateSelection selection, IReadOnlyList<ToolCheck> tools, string ide, NewRequest request, Guid? projectId, IReadOnlyList<AdministratorNeed> administrator, ProjectRunMode runMode)
     {
         var grid = new Grid().AddColumn(new GridColumn().NoWrap().PadRight(2)).AddColumn();
 
@@ -683,28 +688,8 @@ public sealed partial class NewWorkflow(CliServices cli)
         cli.Console.Out.WriteLine();
         cli.Console.Out.Write(new Panel(grid).Header("[bold]bit new[/]").Border(BoxBorder.Rounded).BorderStyle(new Style(Color.Grey)).Padding(1, 0, 1, 0));
 
-        WriteAdministratorNote(cli, tools, administrator);
+        AdministratorNeeds.WriteNote(cli, administrator);
         cli.Console.Out.WriteLine();
-    }
-
-    public static void WriteAdministratorNote(CliServices cli, IReadOnlyList<ToolCheck> tools, IReadOnlyList<string> administrator)
-    {
-        if (cli.HasTerminal is false)
-            return;
-
-        IReadOnlyList<string> needing = administrator.Count > 0 || cli.Environment.IsElevated
-            ? administrator
-            : [.. tools.Where(t => t.Action?.Elevation is Elevation.Admin).Select(t => t.Tool.Name)];
-
-        if (needing.Count > 0)
-        {
-            AdministratorNeeds.WriteNote(cli, needing);
-        }
-
-        if (tools.Any(t => t.Action?.Elevation is Elevation.Sudo) && cli.Environment.IsElevated is false)
-        {
-            cli.Console.Out.MarkupLine($"[yellow]{cli.Console.WarnSymbol}[/] Some installs run with sudo; you'll be asked for your password once.");
-        }
     }
 
     private void WriteTryAgain(string headline, string directory, NewRequest request)

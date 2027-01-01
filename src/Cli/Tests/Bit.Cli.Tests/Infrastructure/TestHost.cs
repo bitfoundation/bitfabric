@@ -7,6 +7,9 @@ namespace Bit.Cli.Tests.Infrastructure;
 
 public sealed class TestHost : IDisposable
 {
+    // An install changes the PATH of the whole process
+    private readonly string? path = System.Environment.GetEnvironmentVariable("PATH");
+
     /// <param name="realProcesses">Runs the commands bit starts for real, instead of answering them from <see cref="Runner"/>.</param>
     /// <param name="checksLicenses">
     /// Checks the project's license before a command, as bit does. Off for the tests of everything else, whose projects
@@ -104,6 +107,26 @@ public sealed class TestHost : IDisposable
         GiveCloudflared();
     }
 
+    /// <summary>Has the dynamic linker know the libraries Playwright's Chromium needs, as on a desktop Linux.</summary>
+    public void HasBrowserLibraries() =>
+        Runner.On("ldconfig", "-p", 0, string.Join('\n', Projects.AdministratorNeeds.BrowserLibraries.Select(library => $"\t{library} (libc6,x86-64) => /lib/x86_64-linux-gnu/{library}")));
+
+    /// <summary>Has sudo ask for its password, which the user gives or doesn't.</summary>
+    public void AsksForASudoPassword(bool given = true)
+    {
+        Runner.Executables["sudo"] = "/usr/bin/sudo";
+        Runner.On("sudo", "-n true", 1, "sudo: a password is required");
+        Runner.On("sudo", "-v", _ =>
+        {
+            if (given)
+            {
+                Runner.On("sudo", "-n true", 0);
+            }
+
+            return new ProcessResult { ExitCode = given ? 0 : 1 };
+        });
+    }
+
     /// <summary>Puts a stand-in for bit's own cloudflared, and its settings, in bit's tools folder, where bit share runs it from.</summary>
     public void GiveCloudflared()
     {
@@ -121,6 +144,8 @@ public sealed class TestHost : IDisposable
 
     public void Dispose()
     {
+        System.Environment.SetEnvironmentVariable("PATH", path);
+
         try
         {
             foreach (var file in Directory.EnumerateFiles(Root, "*", SearchOption.AllDirectories))

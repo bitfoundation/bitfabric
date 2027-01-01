@@ -38,7 +38,7 @@ public static class SetupCommand
 
             if (parseResult.GetValue(shared.Yes) || parseResult.GetValue(shared.NonInteractive))
             {
-                cli.DisablePrompts();
+                cli.DisablePrompts(systemToo: parseResult.GetValue(shared.NonInteractive));
             }
 
             var interactive = cli.IsInteractive && cli.Prompter.CanPrompt;
@@ -198,8 +198,8 @@ public static class SetupCommand
             cli.Telemetry.SetTag(Telemetry.TelemetryFields.Platforms, string.Join(',', platforms.Order().Select(Platforms.Name)));
             cli.Telemetry.SetTag(Telemetry.TelemetryFields.Ide, ide);
 
-            var administrator = await AdministratorNeeds.FindAsync(cli, tools, needs, parseResult.GetValue(shared.NoWorkloads) is false, cancellationToken);
-            NewWorkflow.WriteAdministratorNote(cli, tools, administrator);
+            var administrator = await AdministratorNeeds.FindAsync(cli, tools, needs, workloads: parseResult.GetValue(shared.NoWorkloads) is false, browser: parseResult.GetValue(shared.NoBuild) is false && parseResult.GetValue(shared.NoBrowsers) is false, cancellationToken);
+            AdministratorNeeds.WriteNote(cli, administrator);
             cli.Console.Out.WriteLine();
             NewWorkflow.ShowAgentIdeas(cli);
 
@@ -218,6 +218,11 @@ public static class SetupCommand
                 await NewWorkflow.RunProjectStepAsync(steps, context, "git-hooks", "Setting up the git hooks", projectSteps.GitHooksAsync, cancellationToken);
 
                 var ready = await NewWorkflow.RunSetupStepsAsync(cli, steps, context, projectSteps, parseResult.GetValue(shared.NoWorkloads), parseResult.GetValue(shared.NoRestore), parseResult.GetValue(shared.NoBuild), parseResult.GetValue(shared.NoBrowsers), cancellationToken);
+
+                if (context.BuildsSolution is false)
+                {
+                    await AdministratorNeeds.EndAsync(cli);
+                }
 
                 if (ready && parseResult.GetValue(shared.NoRestore) is false && projectSteps.LacksInitialMigration)
                 {
@@ -310,6 +315,7 @@ public static class SetupCommand
 
         if (missing.Any(c => c.Tool.Id is not "homebrew"))
         {
+            await AdministratorNeeds.AskForToolsAsync(cli, missing, needs, cancellationToken);
             await new ToolInstaller(cli, steps).InstallAsync(missing, context, cancellationToken);
         }
     }
