@@ -1,6 +1,6 @@
 namespace Bit.Fabric.WorkbenchTests.Features.Chrome;
 
-/// <summary>The app's bottom bar in a view: what it lists, and moving between pages from it with the shell following.</summary>
+/// <summary>The bottom bar in a view, the app's and the site's: what it lists, and moving between pages from it with the shell following.</summary>
 [TestClass, TestCategory("UITest")]
 public class BottomBarUITests : AppViewPageTest
 {
