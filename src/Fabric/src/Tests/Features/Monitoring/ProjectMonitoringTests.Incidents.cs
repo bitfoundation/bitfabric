@@ -206,6 +206,43 @@ public partial class ProjectMonitoringTests
         await Assert.ThrowsExactlyAsync<BadRequestException>(() => incidents.SaveAlertSettings(settings, TestContext.CancellationToken));
     }
 
+    /// <summary>A webhook that doesn't answer in time is an alert that failed, like one that refuses.</summary>
+    [TestMethod]
+    public async Task ALateWebhook_Should_BeListedAsFailed_AndLeaveTheOthersTold()
+    {
+        var customerApp = new FakeCustomerApp();
+        await using var server = await StartServer(customerApp);
+        await using var client = await SignInWithATeamOfTheirOwn(server);
+        var incidents = client.GetController<IProjectIncidentsController>();
+        var project = await Connect(client.GetController<IMonitoringsController>(), customerApp, "customer.example");
+
+        var settings = await incidents.GetAlertSettings(project.Id, TestContext.CancellationToken);
+        ProjectAlertRouteDto Webhook(int step, string path) => new() { Step = step, Channel = ProjectAlertChannel.Webhook, WebhookFormat = ProjectWebhookFormat.Slack, Address = $"{FakeCustomerApp.WebhookOrigin}{path}" };
+        settings.Routes = [Webhook(0, FakeCustomerApp.LateWebhookPath), Webhook(0, "/first"), Webhook(1, FakeCustomerApp.LateWebhookPath), Webhook(1, "/second")];
+        await incidents.SaveAlertSettings(settings, TestContext.CancellationToken);
+
+        customerApp.Fail("AppDbContext", "The database didn't answer.");
+        await Probe(server, project.Id);
+        await Probe(server, project.Id);
+
+        var opened = (await incidents.GetIncidents(project.Id, TestContext.CancellationToken)).Single();
+        AssertOneFailedAndOneTold(ProjectAlertKind.Opened, opened);
+
+        await Escalate(server, project.Id);
+
+        AssertOneFailedAndOneTold(ProjectAlertKind.Escalated, (await incidents.GetIncidents(project.Id, TestContext.CancellationToken)).Single());
+        Assert.HasCount(2, customerApp.WebhookBodies);
+
+        static void AssertOneFailedAndOneTold(ProjectAlertKind kind, ProjectIncidentDto incident)
+        {
+            var alerts = incident.Alerts.Where(alert => alert.Kind == kind).ToArray();
+
+            Assert.HasCount(2, alerts);
+            Assert.AreEqual(ProjectAlertProblem.Failed, alerts.Single(alert => alert.Succeeded is false).Problem);
+            Assert.ContainsSingle(alert => alert.Succeeded, alerts);
+        }
+    }
+
     [TestMethod]
     public async Task AFailureDuringMaintenance_Should_AlertNobody_AndShowInHistory()
     {

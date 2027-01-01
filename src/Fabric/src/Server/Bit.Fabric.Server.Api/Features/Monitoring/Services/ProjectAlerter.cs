@@ -130,7 +130,7 @@ public partial class ProjectAlerter
                     _ => await Webhook(project, incident, kind, route, message, cancellationToken)
                 };
             }
-            catch (Exception exp) when (exp is not OperationCanceledException)
+            catch (Exception exp) when (cancellationToken.IsCancellationRequested is false)
             {
                 logger.LogWarning(exp, "Alerting route {RouteId} of project {MonitoringId} failed.", route.Id, project.Id);
                 (alert.Succeeded, alert.Problem, alert.ProblemStatusCode) = (false, ProjectAlertProblem.Failed, null);

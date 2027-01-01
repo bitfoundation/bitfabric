@@ -46,7 +46,7 @@ public partial class ProjectEscalationJobRunner
                 incident.EscalationStep = next.Step;
                 await alerter.Notify(incident.Monitoring!, incident, ProjectAlertKind.Escalated, cancellationToken);
             }
-            catch (Exception exp) when (exp is not OperationCanceledException)
+            catch (Exception exp) when (cancellationToken.IsCancellationRequested is false)
             {
                 logger.LogError(exp, "Escalating incident {IncidentId} failed.", incident.Id);
             }
