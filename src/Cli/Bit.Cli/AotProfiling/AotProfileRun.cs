@@ -94,7 +94,7 @@ public sealed class AotProfileRun(CliServices cli)
 
             if (published.Succeeded is false)
             {
-                cli.Console.Step(StepStatus.Failed, "Publish with the AOT profiler", Path.GetFileName(project), published.Duration);
+                cli.Console.Step(StepStatus.Failed, "Couldn't publish with the AOT profiler", Path.GetFileName(project), published.Duration);
                 foreach (var line in published.OutputLines.Where(l => l.Contains(": error ", StringComparison.Ordinal)).Distinct().Take(10))
                 {
                     cli.Console.StepHint(line.Trim());

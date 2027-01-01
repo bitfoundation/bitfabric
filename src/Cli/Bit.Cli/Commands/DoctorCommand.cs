@@ -106,7 +106,7 @@ public static class DoctorCommand
                     ToolState.NotRunning => check.Status.Detail ?? "not running",
                     ToolState.Outdated => $"{check.Status.Version} (too old)",
                     ToolState.NeedsRepair => check.Status.Detail ?? "needs a repair",
-                    _ => check.Status.Detail is { } detail ? $"no, {detail}" : "no"
+                    _ => check.Status.Detail is { } detail ? $"no, {detail}" : check.Needed ? "no" : "no, optional"
                 };
 
                 table.AddRow(symbol, Markup.Escape(check.Tool.Name), Markup.Escape(found), $"[grey]{Markup.Escape(check.Why)}[/]");

@@ -596,7 +596,7 @@ bit license --new-app       # ... or a new app, which gets an id of its own
 - `bit new` gives the project its id before the first commit, and right after it asks bit Fabric for a 30-day trial, which it commits in `bit.json`. Nobody signs in for it. The request names the project's id, name and first commit, the bit and bit Boilerplate versions, while telemetry isn't off the options the project was made with (see [Telemetry](#telemetry)), and in CI which CI it runs in, which bit Fabric only uses to count those trials apart: the trial, and the check, are the same in CI as anywhere else. Without a connection, `bit new` finishes anyway and says so in one line, and the project has no license yet. `bit license` then asks for the trial again. When bit Fabric refuses one, such as a second trial for the same repository, bit prints its reason.
 - `bit new --project-id <id>` gives the project that id instead of a new one, for a project made again on every run that keeps one identity. The id alone gives nothing: when bit Fabric already has a trial for it, that trial names the first commit of the project it was made for, so bit doesn't keep it, and the project needs a license of its own. The template's demos, which CI makes with `bit new` on every deploy, start their history with an empty commit that is the same in every run, and save the demo's license with `bit license`.
 - A trial is silent for its first 14 days. Then each command says when it ends, with the link, and once it has ended, the commands that need a license stop with the link.
-- The link, `https://app.bitfabric.co/license?...`, opens a page where you sign in and get the project its license, free for your first project. When someone is at the terminal (not in CI, input not redirected), the link of a command that stops also carries a one-time code: bit waits there for up to 10 minutes, saves the license in `bit.json` as soon as it's issued for that code and goes on with the command. Otherwise it only prints the link, and the page shows the `bit license <license>` line to run. Commit `bit.json` then, so your team and CI have the license too.
+- The link, `https://app.bitfabric.co/license?...`, opens a page where you sign in and get the project its license, free for your first project. When someone is at the terminal (not in CI, not an AI agent, input not redirected), the link of a command that stops also carries a one-time code: bit waits there for up to 10 minutes, saves the license in `bit.json` as soon as it's issued for that code and goes on with the command. Otherwise it only prints the link, and the page shows the `bit license <license>` line to run. Commit `bit.json` then, so your team and CI have the license too.
 - A license says when it is 30 days from its end, with the link to renew it, and once it has ended bit keeps working for 14 more days, saying so with each command.
 - A license that was changed, belongs to another project, or is of a kind only a newer bit knows counts as none, and the commands stop with the link that gets this project its own.
 - A license whose first commit isn't in this repository's history stops them too, and `bit license` asks which it is. The same project in a new repository keeps its id and gets a new license. A new app, made from a copy, gets an id of its own in `bit.json` and the AI tools' MCP settings, and a trial; one made with [bit copy](#bit-copy) has them from the start. Where nobody can answer, `--same-project` or `--new-app` does. `git replace` and the old grafts file don't count when bit looks for the commit.
@@ -769,7 +769,7 @@ bit about
 shows the version, the commit and the GitHub Actions run that built it. Release packages are built from this repository by GitHub Actions, which signs the bit assemblies inside them, `bit.dll` included, and attests the provenance and the SBOM of every package and of those assemblies. On Windows, `bit about` says who signed the `bit.dll` it runs once Windows has checked the signature. For a release, it also asks GitHub whether it holds a build attestation for that exact `bit.dll`, and prints the command that verifies it fully:
 
 ```bash
-gh attestation verify ~/.dotnet/tools/.store/bit.cli/<version>/bit.cli/<version>/tools/net10.0/any/bit.dll --repo bitfoundation/bitfabric
+gh attestation verify ~/.dotnet/tools/.store/bit.cli/<version>/bit.cli/<version>/tools/net10.0/any/bit.dll --repo bitfoundation/bitfabric --signer-workflow bitfoundation/bitfabric/.github/workflows/cd-release.yml
 ```
 
 ## Exit codes
@@ -783,6 +783,8 @@ When a step fails, bit says right under it what it was doing: the exact command 
 | 2 | Wrong usage, or a value is missing |
 | 3 | A check failed: `bit check`, `bit translate --check`, `bit doctor`, `bit pipeline --check`, `bit api`, `bit outdated --check` |
 | 130 | Canceled |
+
+In a terminal, bit shows its progress with a spinner and in the window's title. With `TERM=dumb` it writes plain lines instead and asks nothing, as it does without a terminal, such as for a screen reader.
 
 ## Coming from the old tools
 

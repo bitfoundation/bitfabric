@@ -1,5 +1,6 @@
 ﻿using System.CommandLine;
 using System.CommandLine.Invocation;
+using System.Runtime.InteropServices;
 using System.Text;
 using Bit.Cli.Commands;
 using Bit.Cli.Infrastructure;
@@ -21,7 +22,7 @@ public static class CliApp
 
     public static RootCommand BuildRootCommand(Func<CliServices> services)
     {
-        var root = new RootCommand("bit CLI: create bit platform projects that are ready to run, translate .resx files and decode minified stack traces.")
+        var root = new RootCommand("bit CLI: create bit Fabric projects that are ready to run, translate .resx files and decode minified stack traces.")
         {
             NewCommand.Create(services),
             SetupCommand.Create(services),
@@ -72,19 +73,19 @@ public static class CliApp
     /// <summary>Reads the command line: none asks for the help, and an argument may start with an @, such as bit share's @contoso.com.</summary>
     public static ParseResult Parse(RootCommand root, string[] args) => root.Parse(args.Length is 0 ? ["--help"] : args, new ParserConfiguration { ResponseFileTokenReplacer = null });
 
-    public static async Task<int> InvokeAsync(RootCommand root, ParseResult parseResult, CliServices services, string[] args, InvocationConfiguration configuration)
+    public static async Task<int> InvokeAsync(RootCommand root, ParseResult parseResult, CliServices services, string[] args, InvocationConfiguration configuration, CancellationToken cancellationToken = default)
     {
         services.Arguments = args;
 
         if (ProjectFolder(root, parseResult, services, args) is { } folder
-            && await services.SelfUpdate.HandOffToProjectBitAsync(folder, args, CancellationToken.None, CommandPath(parseResult.CommandResult, root).FirstOrDefault()) is { } exitCode)
+            && await services.SelfUpdate.HandOffToProjectBitAsync(folder, args, cancellationToken, CommandPath(parseResult.CommandResult, root).FirstOrDefault()) is { } exitCode)
             return exitCode;
 
         if (parseResult.Errors is [var error, ..] && AsksAboutBit(parseResult, args) is false && parseResult.CommandResult.Command.Subcommands.Count == 0)
             return services.UsageError("command-line", error.Message);
 
         if (LicensedFolder(root, parseResult, services, args) is { } licensed
-            && await new Licensing.LicenseCheck(services).BeforeCommandAsync(licensed, CancellationToken.None) is false)
+            && await new Licensing.LicenseCheck(services).BeforeCommandAsync(licensed, cancellationToken) is false)
         {
             services.Telemetry.SetTag(TelemetryFields.UsageError, "no-license");
             services.Console.Fail("The command didn't run, as the project needs its license first.");
@@ -190,7 +191,18 @@ public static class CliApp
         {
         }
 
-        var environment = CliEnvironment.FromProcess();
+        CliEnvironment environment;
+
+        try
+        {
+            environment = CliEnvironment.FromProcess();
+        }
+        catch (IOException)
+        {
+            Console.Error.WriteLine("The folder this terminal is in isn't there anymore. Go to another one, then run bit again.");
+            return ExitFailed;
+        }
+
         Environment.SetEnvironmentVariable(SelfUpdate.HandedOffVariable, null);
         var console = CliConsole.Create();
         CliServices? services = null;
@@ -242,11 +254,23 @@ public static class CliApp
         using var title = new ConsoleTitle(isMeta is false && console.IsInteractive && Console.IsOutputRedirected is false && environment.IsCI is false, console.Unicode, $"bit {string.Join(' ', commandPath)}");
         console.Title = title;
 
+        // The command has its own; this is for what comes before it: getting another bit, and the wait for a license
+        using var stopping = new CancellationTokenSource();
+        using var ctrlC = PosixSignalRegistration.Create(PosixSignal.SIGINT, signal =>
+        {
+            // Pressed again, it ends bit at once, unless the command sees to it itself
+            if (stopping.IsCancellationRequested is false)
+            {
+                signal.Cancel = true;
+                stopping.Cancel();
+            }
+        });
+
         var exitCode = ExitFailed;
 
         try
         {
-            exitCode = await InvokeAsync(root, parseResult, services, args, new InvocationConfiguration { EnableDefaultExceptionHandler = false, ProcessTerminationTimeout = TimeSpan.FromSeconds(10) });
+            exitCode = await InvokeAsync(root, parseResult, services, args, new InvocationConfiguration { EnableDefaultExceptionHandler = false, ProcessTerminationTimeout = TimeSpan.FromSeconds(10) }, stopping.Token);
             return exitCode;
         }
         catch (OperationCanceledException)

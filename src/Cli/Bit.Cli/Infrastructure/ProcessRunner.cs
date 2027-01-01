@@ -98,6 +98,7 @@ public sealed record ProcessResult
 {
     public required int ExitCode { get; init; }
 
+    /// <summary>What it wrote, its errors included; only its answer after a git command that succeeded, as git writes its warnings beside it.</summary>
     public string Output { get; init; } = "";
 
     public TimeSpan Duration { get; init; }
@@ -203,6 +204,7 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
         using var process = new Process { StartInfo = startInfo };
         var output = new StringBuilder();
         var outputEnd = new StringBuilder();
+        var gitErrors = spec.FileName is "git" ? new StringBuilder() : null;
         var outputLock = new object();
 
         void OnData(string? line, bool isError)
@@ -212,7 +214,7 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
 
             lock (outputLock)
             {
-                (output.Length < MaxCapturedCharacters ? output : outputEnd).AppendLine(line);
+                (isError && gitErrors is not null ? gitErrors : output.Length < MaxCapturedCharacters ? output : outputEnd).AppendLine(line);
 
                 if (outputEnd.Length > 2 * MaxCapturedCharacters)
                 {
@@ -292,7 +294,7 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
 
         lock (outputLock)
         {
-            return new ProcessResult { ExitCode = process.ExitCode, Output = $"{output}{outputEnd}", Duration = stopwatch.Elapsed };
+            return new ProcessResult { ExitCode = process.ExitCode, Output = $"{output}{outputEnd}{(process.ExitCode is 0 ? null : gitErrors)}", Duration = stopwatch.Elapsed };
         }
     }
 

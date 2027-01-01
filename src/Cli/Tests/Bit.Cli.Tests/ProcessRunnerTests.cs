@@ -51,6 +51,19 @@ public class ProcessRunnerTests
     }
 
     [TestMethod]
+    [DataRow(0, "answer")]
+    [DataRow(3, "answer\nwarning: look")]
+    public async Task AWarningOfGit_Should_NotBeReadAsItsAnswer(int exitCode, string output)
+    {
+        var runner = new ProcessRunner(CliEnvironment.FromProcess(), CliLog.None);
+
+        var result = await runner.RunAsync(new ProcessSpec { FileName = "git", Arguments = ["-c", $"alias.say=!echo 'warning: look' >&2; echo answer; exit {exitCode}", "say"] });
+
+        Assert.AreEqual(exitCode, result.ExitCode, result.Output);
+        Assert.AreEqual(output, string.Join('\n', result.OutputLines));
+    }
+
+    [TestMethod]
     public async Task ALongOutput_Should_KeepItsStartAndItsEnd()
     {
         // dotnet ef --verbose writes more than bit keeps, and its errors and warnings come last

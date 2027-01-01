@@ -20,7 +20,7 @@ public sealed partial class ProjectSteps
         var roots = await Git(["rev-list", "--max-parents=0", "HEAD"], cancellationToken);
 
         if ((roots.Succeeded ? roots.OutputLines.Select(line => line.Trim()).LastOrDefault(ProjectLicense.IsCommit) : null) is not { } commit)
-            return StepResult.Skipped(title, "commit it, then run bit license");
+            return StepResult.Warning(title, "commit it first", InProject("bit license"));
 
         var telemetry = TelemetryDecision.Resolve(cli.Environment, cli.Settings, BuildInfo.CanSendTelemetry, project.Directory);
         var sharing = telemetry.Level is TelemetryLevel.All;
@@ -29,13 +29,13 @@ public sealed partial class ProjectSteps
         var (document, refusal) = await new LicenseServer(cli.License, cli.Log).TrialAsync(id, bitJson.Name, commit, cli.Environment.CiName, bitJson.TemplateVersion, options, cancellationToken);
 
         if (refusal is not null)
-            return StepResult.Skipped("No trial license", "run bit license to get its license") with { Hint = refusal };
+            return StepResult.Warning("No trial license", followUp: InProject("bit license"), hint: refusal);
 
         if (document is null)
-            return StepResult.Skipped(title, "run bit license to get it");
+            return StepResult.Warning(title, "bit Fabric didn't give one", InProject("bit license"));
 
         if (ProjectLicense.Verify(document, cli.License.PublicKeys) is not { } license || license.Project != id || license.Commit != commit)
-            return StepResult.Skipped(title, "bit Fabric's answer didn't check out");
+            return StepResult.Warning(title, "bit Fabric's answer didn't check out", InProject("bit license"));
 
         bitJson.SetLicense(document);
 

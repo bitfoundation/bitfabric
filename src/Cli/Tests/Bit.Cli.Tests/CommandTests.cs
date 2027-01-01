@@ -128,6 +128,45 @@ public class CommandTests
     }
 
     [TestMethod]
+    public async Task About_Should_WriteEachRowOnOneLine()
+    {
+        using var host = new TestHost();
+        host.Out.Profile.Width = 60;
+
+        Assert.AreEqual(0, await host.RunAsync("about"));
+
+        var logs = host.Out.Output.Split('\n').Single(line => line.StartsWith("Logs", StringComparison.Ordinal));
+        Assert.EndsWith(host.Environment.LogsDirectory, logs.TrimEnd());
+    }
+
+    [TestMethod]
+    [DataRow(StepStatus.Succeeded)]
+    [DataRow(StepStatus.Warning)]
+    public void AStepsDetail_Should_BeWholeInANarrowTerminal(StepStatus status)
+    {
+        using var host = new TestHost();
+        host.Out.Profile.Width = 80;
+        var password = $"password {new string('x', 31)}y";
+
+        host.Console.Step(status, "Created AppCertificate.pfx", password, TimeSpan.FromSeconds(1));
+        host.Console.Step(status, "Created AppCertificate.crt and .key", "CN=Contoso");
+
+        StringAssert.Contains(host.Out.Output, password);
+        StringAssert.Contains(host.Out.Output, "Created AppCertificate.crt and .key: CN=Contoso", "A long title is told from its detail without a color, too.");
+    }
+
+    [TestMethod]
+    public void ATerminalWithoutEscapeSequences_Should_BeWrittenToLineByLine()
+    {
+        using var host = new TestHost();
+        host.Out.Profile.Capabilities.Interactive = true;
+        Assert.IsTrue(host.Console.IsInteractive);
+
+        host.Out.Profile.Capabilities.Ansi = false;
+        Assert.IsFalse(host.Console.IsInteractive);
+    }
+
+    [TestMethod]
     public async Task Telemetry_Should_SaveTheLevel()
     {
         using var host = new TestHost();

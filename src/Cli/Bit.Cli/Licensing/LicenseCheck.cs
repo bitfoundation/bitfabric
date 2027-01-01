@@ -50,8 +50,8 @@ public sealed class LicenseCheck(CliServices cli)
 
     private DateTimeOffset Now => Options.Clock.GetUtcNow();
 
-    /// <summary>Whether bit can wait for the license here: someone is at the terminal, and it isn't CI.</summary>
-    public bool CanWait => cli.IsInteractive && cli.Environment.IsCI is false;
+    /// <summary>Whether bit can wait for the license here: someone is at the terminal, and it's neither CI nor an AI agent.</summary>
+    public bool CanWait => cli.IsInteractive && cli.Environment.IsCI is false && cli.Environment.CodingAgent is null;
 
     /// <summary>The first bit Boilerplate whose projects <c>bit new</c> gives an id and a license.</summary>
     public const string FirstLicensedTemplate = "11.0.0-pre-24";
@@ -249,26 +249,33 @@ public sealed class LicenseCheck(CliServices cli)
     /// </summary>
     private async Task<bool> WaitAsync(BitJsonFile bitJson, CancellationToken cancellationToken)
     {
-        cli.Console.Error.MarkupLine("[grey]Sign in or create an account there. bit waits here for the license, and goes on once it's issued. Ctrl+C stops it.[/]");
+        cli.Console.Error.WriteLine("Sign in or create an account there. bit waits here for the license, and goes on once it's issued. Ctrl+C stops it.");
 
-        var waited = Stopwatch.StartNew();
-
-        while (waited.Elapsed < Options.WaitLimit)
+        var issued = await cli.Console.RunWithStatusAsync<(BitJsonFile BitJson, LicenseStatus Status)?>("Waiting for the license", async _ =>
         {
-            await Task.Delay(Options.PollInterval, cancellationToken);
+            var waited = Stopwatch.StartNew();
 
-            // Read again, as something else may have changed it while bit waits.
-            if (BitJsonFile.Read(bitJson.FilePath) is not { } current || await ClaimAsync(current, cancellationToken) is not { } status)
-                continue;
-
-            if (status.Stops)
+            while (waited.Elapsed < Options.WaitLimit)
             {
-                await SayAsync(current, status, cancellationToken);
-                return false;
+                await Task.Delay(Options.PollInterval, cancellationToken);
+
+                // Read again, as something else may have changed it while bit waits.
+                if (BitJsonFile.Read(bitJson.FilePath) is { } current && await ClaimAsync(current, cancellationToken) is { } status)
+                    return (current, status);
             }
 
-            SaySaved(cli.Console.Error, status.License!);
+            return null;
+        });
 
+        if (issued is { Status.Stops: true })
+        {
+            await SayAsync(issued.Value.BitJson, issued.Value.Status, cancellationToken);
+            return false;
+        }
+
+        if (issued is not null)
+        {
+            SaySaved(cli.Console.Error, issued.Value.Status.License!);
             return true;
         }
 

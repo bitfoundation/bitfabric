@@ -853,7 +853,17 @@ public class LicenseTests
         var bitJson = JsonNode.Parse(File.ReadAllText(Path.Combine(host.WorkingDirectory, "Contoso", "bit.json")))!.AsObject();
         Assert.IsTrue(Guid.TryParse(bitJson["projectId"]?.GetValue<string>(), out _));
         Assert.IsNull(bitJson["license"]);
-        StringAssert.Contains(host.Out.Output, "run bit license ", "An 80-column terminal has room for the command.");
+        StringAssert.Matches(host.Out.Output, new("To finish.+No trial license yet.+\n +bit license", System.Text.RegularExpressions.RegexOptions.Singleline));
+    }
+
+    [TestMethod]
+    public void AnAIAgentAtATerminal_Should_NeverBeHeldUntilTheLicenseComes()
+    {
+        using var person = new TestHost(HostOs.Linux, prompter: new ScriptedPrompter());
+        using var agent = new TestHost(HostOs.Linux, new Dictionary<string, string> { ["CLAUDECODE"] = "1" }, new ScriptedPrompter());
+
+        Assert.IsTrue(new LicenseCheck(person.Services).CanWait);
+        Assert.IsFalse(new LicenseCheck(agent.Services).CanWait);
     }
 
     /// <summary>A second app in a repository whose first commit has had its trial, for example.</summary>

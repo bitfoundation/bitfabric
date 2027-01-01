@@ -124,6 +124,20 @@ public class SelfUpdateTests
     }
 
     [TestMethod]
+    [DataRow("new")]
+    [DataRow("new", "Contoso", "--github-repo", "--no-git")]
+    public async Task ACommandNoBitCouldRun_Should_BeRefusedBeforeANewerOneIsLookedFor(params string[] command)
+    {
+        using var host = new TestHost(HostOs.Linux);
+        host.Services.SelfUpdate = Official(host);
+        Lists(host, "1.7.0");
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync(command), host.Output);
+
+        Assert.IsEmpty(host.Runner.Calls);
+    }
+
+    [TestMethod]
     public async Task ADryRun_Should_OnlySayANewerBitWouldCreateIt()
     {
         using var host = new TestHost(HostOs.Linux);
