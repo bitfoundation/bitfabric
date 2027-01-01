@@ -56,9 +56,9 @@ public partial class IdentityController
         try
         {
             info = await signInManager.GetExternalLoginInfoAsync() ?? throw new BadRequestException().WithData("Reason", "External login info is missing.");
-            var user = await FindOrCreateExternalUser(info, cancellationToken);
+            var (user, authenticationMethod) = await FindOrCreateExternalUser(info, cancellationToken);
 
-            (_, signInPageUri) = await GenerateAutomaticSignInLink(user, returnUrl, originalAuthenticationMethod: "External"); // Sign in with a magic link, and 2FA will be prompted if already enabled.
+            (_, signInPageUri) = await GenerateAutomaticSignInLink(user, returnUrl, authenticationMethod); // Sign in with a magic link, and 2FA will be prompted if already enabled.
         }
         catch (Exception exp)
         {
@@ -87,9 +87,9 @@ public partial class IdentityController
     {
         var info = await externalIdTokenValidator.Validate(request.Provider!, request.IdToken!, request.FullName, cancellationToken);
 
-        var user = await FindOrCreateExternalUser(info, cancellationToken);
+        var (user, authenticationMethod) = await FindOrCreateExternalUser(info, cancellationToken);
 
-        var (_, signInPageUri) = await GenerateAutomaticSignInLink(user, request.ReturnUrl, originalAuthenticationMethod: "External");
+        var (_, signInPageUri) = await GenerateAutomaticSignInLink(user, request.ReturnUrl, authenticationMethod);
 
         return signInPageUri;
     }
@@ -98,7 +98,7 @@ public partial class IdentityController
     /// The account an outside provider's sign-in names: the one it signed in before, else the one with its verified email or
     /// phone number, else a new one when sign-up is open. It links the provider to the account and confirms what the provider verified.
     /// </summary>
-    private async Task<User> FindOrCreateExternalUser(ExternalLoginInfo info, CancellationToken cancellationToken)
+    private async Task<(User user, string authenticationMethod)> FindOrCreateExternalUser(ExternalLoginInfo info, CancellationToken cancellationToken)
     {
         var email = info.Principal.GetEmail();
         var phoneNumber = phoneService.NormalizePhoneNumber(info.Principal.Claims.FirstOrDefault(c => c.Type is ClaimTypes.HomePhone or ClaimTypes.MobilePhone or ClaimTypes.OtherPhone)?.Value);
@@ -209,7 +209,12 @@ public partial class IdentityController
             await userManager.SetAuthenticationTokenAsync(user, info.LoginProvider, "expires_at", expiresAt);
         }
 
-        return user;
+        // The second step's code doesn't go to a mailbox or a phone that just passed the first one.
+        var authenticationMethod = "External";
+        if (string.IsNullOrWhiteSpace(email) is false && userManager.NormalizeEmail(email) == user.NormalizedEmail) authenticationMethod += "+Email";
+        if (string.IsNullOrWhiteSpace(phoneNumber) is false && phoneNumber == user.PhoneNumber) authenticationMethod += "+Sms";
+
+        return (user, authenticationMethod);
     }
 
     [HttpGet]
