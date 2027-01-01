@@ -177,7 +177,7 @@ public class SelfUpdateTests
     [TestMethod]
     public async Task OnWindows_TheUpdate_Should_WaitForEveryBitThatRuns()
     {
-        using var host = new TestHost();
+        using var host = new TestHost(HostOs.Windows);
         host.Services.SelfUpdate = Official(host);
         Lists(host, "1.7.0");
         host.Runner.On("dotnet", "package search", 0, Search(("nuget.org", new[] { "1.7.0" })));
