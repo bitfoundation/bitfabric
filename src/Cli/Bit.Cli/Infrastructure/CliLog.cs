@@ -28,12 +28,14 @@ public sealed partial class CliLog : IDisposable
         if (directory is null)
             return;
 
+        line = WithoutSecrets(line);
+
         lock (gate)
         {
             try
             {
                 writer ??= Open();
-                writer.WriteLine($"{DateTime.Now:HH:mm:ss.fff} {WithoutSecrets(line)}");
+                writer.WriteLine($"{DateTime.Now:HH:mm:ss.fff} {line}");
             }
             catch (IOException)
             {
