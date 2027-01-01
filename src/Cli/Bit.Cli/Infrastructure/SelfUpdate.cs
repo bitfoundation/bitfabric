@@ -1,6 +1,7 @@
 ﻿using System.Text.Json;
 using System.Text.RegularExpressions;
 using Bit.Cli.Commands;
+using Bit.Cli.Licensing;
 using Bit.Cli.Projects;
 using Bit.Cli.Telemetry;
 
@@ -272,39 +273,13 @@ public sealed partial class SelfUpdate(CliServices cli)
             cli.Console.Warn($"bit Fabric doesn't list bit {version}, so it may not exist, or have a problem.");
         }
 
-        System.Text.Json.Nodes.JsonObject root;
-
-        try
-        {
-            root = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(file), documentOptions: new() { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true }) as System.Text.Json.Nodes.JsonObject
-                ?? throw new JsonException();
-        }
-        catch (JsonException)
+        if (BitJsonFile.Read(file) is not { } bitJson)
         {
             cli.Console.Fail($"Couldn't read {file}.");
             return CliApp.ExitFailed;
         }
 
-        if (root["cli"] is not System.Text.Json.Nodes.JsonObject section)
-        {
-            root["cli"] = section = [];
-        }
-
-        if (unlock)
-        {
-            section.Remove("version");
-
-            if (section.Count is 0)
-            {
-                root.Remove("cli");
-            }
-        }
-        else
-        {
-            section["version"] = version;
-        }
-
-        AtomicFile.WriteAllText(file, root.ToJsonString(new JsonSerializerOptions { WriteIndented = true, IndentSize = 4, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }) + Environment.NewLine);
+        bitJson.SetLockedBit(unlock ? null : version);
 
         cli.Console.Text(unlock
             ? "bit runs this project's commands with the newest bit that works with it again."

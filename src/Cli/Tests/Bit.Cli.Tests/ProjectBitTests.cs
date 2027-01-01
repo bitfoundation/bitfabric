@@ -1005,6 +1005,21 @@ public class ProjectBitTests
     }
 
     [TestMethod]
+    public async Task ALock_Should_KeepHowBitJsonIsWritten()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        Official(host);
+        var file = Path.Combine(host.WorkingDirectory, "bit.json");
+        File.WriteAllText(file, "{\n  \"name\": \"Contoso\",\n  \"version\": \"1.6.0\"\n}");
+
+        Assert.AreEqual(0, await host.RunAsync("update", "--lock", "1.6.4"), host.Output);
+        Assert.AreEqual("{\n  \"name\": \"Contoso\",\n  \"version\": \"1.6.0\",\n  \"cli\": {\n    \"version\": \"1.6.4\"\n  }\n}", File.ReadAllText(file));
+
+        Assert.AreEqual(0, await host.RunAsync("update", "--unlock"), host.Output);
+        Assert.AreEqual("{\n  \"name\": \"Contoso\",\n  \"version\": \"1.6.0\"\n}", File.ReadAllText(file));
+    }
+
+    [TestMethod]
     public async Task ACopyOfABitThatIsntOnTheList_Should_OnlyRunTheProjectLockedToIt()
     {
         using var host = new TestHost(HostOs.Linux);
