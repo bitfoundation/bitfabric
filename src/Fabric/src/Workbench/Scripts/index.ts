@@ -850,6 +850,15 @@ host.workbench = {
         forceStates();
     },
 
+    /** Shows one of the cards App.razor renders for a page that lost its server, as Blazor does (See AppReconnectIndicator). */
+    showConnectionCard(state: 'reconnecting' | 'unreachable' | 'circuit-error') {
+        if (state === 'circuit-error') {
+            document.getElementById('blazor-error-ui')!.style.display = 'block';
+        } else {
+            document.getElementById('components-reconnect-modal')!.classList.add(`components-reconnect-${state === 'unreachable' ? 'failed' : 'show'}`);
+        }
+    },
+
     /** The resource entries whose text matches, for Edit text mode. */
     findTexts(text: string) {
         return callPreview<unknown[]>([], 'FindTexts', text);

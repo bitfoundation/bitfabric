@@ -1041,20 +1041,8 @@
     <data name="ReconnectFailed" xml:space="preserve">
         <value>سرور در دسترس نیست</value>
     </data>
-    <data name="ReconnectRejected" xml:space="preserve">
-        <value>سرور نشست این صفحه را بست</value>
-    </data>
-    <data name="ReconnectPaused" xml:space="preserve">
-        <value>اتصال متوقف شده است</value>
-    </data>
-    <data name="ReconnectResumeFailed" xml:space="preserve">
-        <value>ادامهٔ اتصال ممکن نشد</value>
-    </data>
     <data name="ReconnectReload" xml:space="preserve">
         <value>بارگذاری دوباره</value>
-    </data>
-    <data name="ReconnectResume" xml:space="preserve">
-        <value>ادامه</value>
     </data>
     <data name="AppMenuProduct" xml:space="preserve">
         <value>محصول</value>

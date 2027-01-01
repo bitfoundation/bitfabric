@@ -618,6 +618,15 @@
     <data name="ThemeOverlayUpdate" xml:space="preserve">
         <value>Update nodig</value>
     </data>
+    <data name="ThemeOverlayReconnecting" xml:space="preserve">
+        <value>Verbinding verbroken</value>
+    </data>
+    <data name="ThemeOverlayUnreachable" xml:space="preserve">
+        <value>Kan de server niet bereiken</value>
+    </data>
+    <data name="ThemeOverlayCircuitError" xml:space="preserve">
+        <value>Oeps, er is iets misgegaan...</value>
+    </data>
     <data name="ThemeOverlayOutage" xml:space="preserve">
         <value>Storingsmelding</value>
     </data>

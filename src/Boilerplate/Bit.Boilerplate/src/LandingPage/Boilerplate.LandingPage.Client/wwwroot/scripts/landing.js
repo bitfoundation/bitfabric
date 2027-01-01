@@ -128,13 +128,13 @@ document.addEventListener('click', event => {
 // - src/Client/Boilerplate.Client.Core/Scripts/reconnect.ts
 // What CSS can't do for LandingReconnect.razor, the reconnect state of a Blazor Server circuit: Blazor sets the state's
 // class on it, and this answers the components-reconnect-state-changed events Blazor raises there with the attempt number
-// in the page's own digits, the buttons, and another try once the tab is in sight again. It listens on the document, so a
+// in the page's own digits, the button, and further tries after Blazor's last one. It listens on the document, so a
 // card that an enhanced navigation brings in is followed too.
 (() => {
     const stateClasses = ['show', 'hide', 'retrying', 'failed', 'rejected', 'paused', 'resume-failed'].map(state => `components-reconnect-${state}`);
     // The text each attempt line had when the page was rendered, to go back to once the attempts start over
     const reconnectingTexts = new WeakMap();
-    // The card that failed, tried again once the tab is in sight
+    // The card that says the server can't be reached, which still tries while the tab is in sight (See tryQuietly)
     let failedIndicator = null;
 
     const indicatorOf = target => {
@@ -161,45 +161,45 @@ document.addEventListener('click', event => {
         indicator.classList.add(`components-reconnect-${state}`);
     };
 
-    const retryWhenVisible = () => {
-        if (document.visibilityState === 'visible' && failedIndicator?.isConnected) retry(failedIndicator);
-    };
-
-    const retryOnceVisible = indicator => {
-        document.removeEventListener('visibilitychange', retryWhenVisible);
-        failedIndicator = indicator;
-        if (indicator) document.addEventListener('visibilitychange', retryWhenVisible);
+    // Connects again, and throws while no server answers
+    const connect = async indicator => {
+        // A server that no longer has this circuit resumes it from what the page kept, or the page starts over
+        if (await Blazor.reconnect() || await Blazor.resumeCircuit()) {
+            setState(indicator, 'hide');
+        } else {
+            location.reload();
+        }
     };
 
     const retry = async indicator => {
-        retryOnceVisible(null);
+        failedIndicator = null;
         showAttempt(indicator);
         setState(indicator, 'show');
 
         try {
-            // Connected again, Blazor hides the card itself
-            if (await Blazor.reconnect()) return;
-
-            // The server answered but no longer has this circuit: it is resumed from what the page kept, or the page starts over
-            if (await Blazor.resumeCircuit()) {
-                setState(indicator, 'hide');
-            } else {
-                location.reload();
-            }
+            await connect(indicator);
         } catch {
-            // The server is still out of reach
             setState(indicator, 'failed');
-            retryOnceVisible(indicator);
+            failedIndicator = indicator;
         }
     };
 
-    const resume = async indicator => {
+    // The server can be away for longer than the tries the card counts, so these go on behind "Can't reach the server"
+    const tryQuietly = async () => {
+        const indicator = failedIndicator;
+        if (document.visibilityState === 'hidden' || indicator?.isConnected !== true) return;
+
+        failedIndicator = null;
         try {
-            if (await Blazor.resumeCircuit() === false) location.reload();
+            await connect(indicator);
         } catch {
-            setState(indicator, 'resume-failed');
+            failedIndicator ??= indicator;
         }
     };
+
+    setInterval(tryQuietly, 30 * 1000);
+    window.addEventListener('online', tryQuietly);
+    document.addEventListener('visibilitychange', tryQuietly);
 
     // Blazor raises the event on the card without bubbling, so the document hears it while it is captured
     document.addEventListener('components-reconnect-state-changed', event => {
@@ -215,9 +215,9 @@ document.addEventListener('click', event => {
         }
 
         if (state === 'failed') {
-            retryOnceVisible(indicator);
+            failedIndicator = indicator;
         } else if (state === 'hide') {
-            retryOnceVisible(null);
+            failedIndicator = null;
         } else if (state === 'rejected') {
             // The server answered but has neither the circuit nor its state, as after a restart: Blazor's own modal reloads here
             location.reload();
@@ -263,11 +263,7 @@ document.addEventListener('click', event => {
         const indicator = indicatorOf(action);
         if (!action || !indicator) return;
 
-        switch (action.dataset.reconnectAction) {
-            case 'retry': retry(indicator); break;
-            case 'resume': resume(indicator); break;
-            case 'reload': location.reload(); break;
-        }
+        retry(indicator);
     });
 })();
 

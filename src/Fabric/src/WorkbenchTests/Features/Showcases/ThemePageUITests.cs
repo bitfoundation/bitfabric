@@ -1,3 +1,5 @@
+using Bit.Fabric.Workbench.Components.Pages.Showcases.Theme;
+
 
 namespace Bit.Fabric.WorkbenchTests.Features.Showcases;
 
@@ -250,6 +252,19 @@ public class ThemePageUITests : ShowcaseUITest
         foreach (var kind in new[] { WorkbenchStrings.ThemeSuccess, WorkbenchStrings.ThemeWarning, WorkbenchStrings.ThemeError })
         {
             await Expect(View().GetByRole(AriaRole.Status, new() { Name = kind, Exact = true })).ToBeInViewportAsync();
+        }
+
+        // The app's cards for a page that lost its server stand in the view's corner.
+        foreach (var (overlay, text) in new[]
+        {
+            (ThemePage.ReconnectingOverlay, AppStrings.ReconnectConnectionLost),
+            (ThemePage.UnreachableOverlay, AppStrings.ReconnectFailed),
+            (ThemePage.CircuitErrorOverlay, AppStrings.SomethingWentWrong)
+        })
+        {
+            await OpenWorkbench(PageKey, $"?sw-overlay={overlay}");
+
+            await Expect(View().GetByText(text, new() { Exact = true }).Locator("visible=true")).ToBeInViewportAsync();
         }
     }
 

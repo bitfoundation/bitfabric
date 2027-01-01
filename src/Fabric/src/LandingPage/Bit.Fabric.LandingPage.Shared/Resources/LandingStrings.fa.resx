@@ -517,15 +517,6 @@
     <data name="ReconnectFailed" xml:space="preserve">
         <value>سرور در دسترس نیست</value>
     </data>
-    <data name="ReconnectRejected" xml:space="preserve">
-        <value>سرور نشست این صفحه را بست</value>
-    </data>
-    <data name="ReconnectPaused" xml:space="preserve">
-        <value>اتصال متوقف شده است</value>
-    </data>
-    <data name="ReconnectResumeFailed" xml:space="preserve">
-        <value>ادامه‌ی اتصال ممکن نشد</value>
-    </data>
     <data name="ReconnectTryAgain" xml:space="preserve">
         <value>تلاش دوباره</value>
     </data>
@@ -535,9 +526,6 @@
   <data name="MainPages" xml:space="preserve">
     <value>صفحه‌های اصلی</value>
   </data>
-    <data name="ReconnectResume" xml:space="preserve">
-        <value>ادامه</value>
-    </data>
     <data name="AppSharePreviewImageAlt" xml:space="preserve">
     <value>bit Fabric: با AI بسازید. صاحب همه‌چیز باشید. اول حریم خصوصی، کامل، کاملاً مال شما، هزینهٔ بهینه و Cross platform: Android، iOS، Windows، macOS و وب.</value>
   </data>

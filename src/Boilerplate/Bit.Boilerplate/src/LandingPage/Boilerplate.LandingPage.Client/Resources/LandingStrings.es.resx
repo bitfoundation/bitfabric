@@ -336,22 +336,10 @@
     <data name="ReconnectFailed" xml:space="preserve">
         <value>No se puede conectar con el servidor</value>
     </data>
-    <data name="ReconnectRejected" xml:space="preserve">
-        <value>El servidor ha cerrado la sesión de esta página</value>
-    </data>
-    <data name="ReconnectPaused" xml:space="preserve">
-        <value>La conexión está en pausa</value>
-    </data>
-    <data name="ReconnectResumeFailed" xml:space="preserve">
-        <value>No se pudo reanudar la conexión</value>
-    </data>
     <data name="ReconnectTryAgain" xml:space="preserve">
         <value>Intentar de nuevo</value>
     </data>
     <data name="ReconnectReload" xml:space="preserve">
         <value>Recargar</value>
-    </data>
-    <data name="ReconnectResume" xml:space="preserve">
-        <value>Reanudar</value>
     </data>
 </root>

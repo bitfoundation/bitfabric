@@ -517,15 +517,6 @@
     <data name="ReconnectFailed" xml:space="preserve">
         <value>सर्वर तक नहीं पहुँच पा रहे</value>
     </data>
-    <data name="ReconnectRejected" xml:space="preserve">
-        <value>सर्वर ने इस पेज का सेशन ख़त्म कर दिया</value>
-    </data>
-    <data name="ReconnectPaused" xml:space="preserve">
-        <value>कनेक्शन रुका हुआ है</value>
-    </data>
-    <data name="ReconnectResumeFailed" xml:space="preserve">
-        <value>कनेक्शन फिर से शुरू नहीं हो सका</value>
-    </data>
     <data name="ReconnectTryAgain" xml:space="preserve">
         <value>फिर से कोशिश करें</value>
     </data>
@@ -535,9 +526,6 @@
   <data name="MainPages" xml:space="preserve">
     <value>मुख्य पेज</value>
   </data>
-    <data name="ReconnectResume" xml:space="preserve">
-        <value>फिर से शुरू करें</value>
-    </data>
     <data name="AppSharePreviewImageAlt" xml:space="preserve">
     <value>bit Fabric: AI के साथ बनाएँ। हर चीज़ का स्वामित्व आपका हो। प्राइवेसी फ़र्स्ट, पूरी सुविधाओं वाला, पूरी तरह आपका, लागत में किफ़ायती और क्रॉस-प्लैटफ़ॉर्म: Android, iOS, Windows, macOS और वेब।</value>
   </data>

@@ -15,17 +15,12 @@
 
     <span class="texts">
         <BitText Typography="BitTypography.Subtitle2" Element="span" Class="when-reconnecting">@localizer[nameof(AppStrings.ReconnectConnectionLost)]</BitText>
-        <BitText Typography="BitTypography.Caption1" Element="span" Color="BitColor.SecondaryForeground" Class="when-reconnecting"
+        <BitText Typography="BitTypography.Caption1" Element="span" Color="BitColor.SecondaryForeground" Class="when-reconnecting" aria-hidden="true"
                  data-reconnect-attempt="@localizer[nameof(AppStrings.ReconnectReconnectingAttempt)]">@localizer[nameof(AppStrings.ReconnectReconnecting)]</BitText>
         <BitText Typography="BitTypography.Subtitle2" Element="span" Class="when-failed">@localizer[nameof(AppStrings.ReconnectFailed)]</BitText>
-        <BitText Typography="BitTypography.Subtitle2" Element="span" Class="when-rejected">@localizer[nameof(AppStrings.ReconnectRejected)]</BitText>
-        <BitText Typography="BitTypography.Subtitle2" Element="span" Class="when-paused">@localizer[nameof(AppStrings.ReconnectPaused)]</BitText>
-        <BitText Typography="BitTypography.Subtitle2" Element="span" Class="when-resume-failed">@localizer[nameof(AppStrings.ReconnectResumeFailed)]</BitText>
     </span>
 
     <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" Class="when-failed" data-reconnect-action="retry">@localizer[nameof(AppStrings.TryAgain)]</BitButton>
-    <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" Class="when-rejected" data-reconnect-action="reload">@localizer[nameof(AppStrings.ReconnectReload)]</BitButton>
-    <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" Class="when-paused-or-resume-failed" data-reconnect-action="resume">@localizer[nameof(AppStrings.ReconnectResume)]</BitButton>
 </div>
 
 @* What Blazor shows instead of the card above when the circuit can't start, or ends on an error no error boundary catches:

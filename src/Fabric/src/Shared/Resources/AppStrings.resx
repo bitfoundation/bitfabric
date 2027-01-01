@@ -1041,20 +1041,8 @@
     <data name="ReconnectFailed" xml:space="preserve">
         <value>Can't reach the server</value>
     </data>
-    <data name="ReconnectRejected" xml:space="preserve">
-        <value>The server ended this page's session</value>
-    </data>
-    <data name="ReconnectPaused" xml:space="preserve">
-        <value>The connection is paused</value>
-    </data>
-    <data name="ReconnectResumeFailed" xml:space="preserve">
-        <value>The connection couldn't resume</value>
-    </data>
     <data name="ReconnectReload" xml:space="preserve">
         <value>Reload</value>
-    </data>
-    <data name="ReconnectResume" xml:space="preserve">
-        <value>Resume</value>
     </data>
     <data name="AppMenuProduct" xml:space="preserve">
         <value>Product</value>

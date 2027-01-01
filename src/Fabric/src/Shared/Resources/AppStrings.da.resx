@@ -1040,20 +1040,8 @@
   <data name="ReconnectFailed" xml:space="preserve">
     <value>Kan ikke nå serveren</value>
   </data>
-  <data name="ReconnectRejected" xml:space="preserve">
-    <value>Serveren afsluttede denne sides session</value>
-  </data>
-  <data name="ReconnectPaused" xml:space="preserve">
-    <value>Forbindelsen er sat på pause</value>
-  </data>
-  <data name="ReconnectResumeFailed" xml:space="preserve">
-    <value>Forbindelsen kunne ikke genoptages</value>
-  </data>
   <data name="ReconnectReload" xml:space="preserve">
     <value>Genindlæs</value>
-  </data>
-  <data name="ReconnectResume" xml:space="preserve">
-    <value>Genoptag</value>
   </data>
   <data name="AppMenuProduct" xml:space="preserve">
     <value>Produkt</value>

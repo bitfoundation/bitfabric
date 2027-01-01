@@ -31,6 +31,9 @@ public partial class ThemePage
     /// <summary>The app's message to someone on a version it no longer supports.</summary>
     public const string UpdateOverlay = "update";
 
+    /// <summary>The app's card while a Blazor Server page connects again, once the counted tries are over, and after an error ended its circuit.</summary>
+    public const string ReconnectingOverlay = "reconnecting", UnreachableOverlay = "unreachable", CircuitErrorOverlay = "circuit-error";
+
     // Each token's value in the view, read in the browser after the first render and when the view's theme or accent changes.
     private Dictionary<string, string> values = [];
     private BitTheme? densityTheme;
@@ -122,6 +125,9 @@ public partial class ThemePage
                 case "message-box":
                     // The app's own for an error a page doesn't handle (See ClientExceptionHandlerBase).
                     _ = messageBoxService.Show(AppLocalizer[nameof(AppStrings.Error)], AppLocalizer[nameof(AppStrings.UnknownException)]);
+                    break;
+                case ReconnectingOverlay or UnreachableOverlay or CircuitErrorOverlay:
+                    await JSRuntime.InvokeVoidAsync("workbench.showConnectionCard", Overlay);
                     break;
                 case UpdateOverlay:
                     pubSubService.Publish(ClientAppMessages.FORCE_UPDATE, persistent: true);

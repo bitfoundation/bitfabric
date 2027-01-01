@@ -426,6 +426,15 @@
     <data name="ThemeOverlayUpdate" xml:space="preserve">
         <value>به‌روزرسانی لازم است</value>
     </data>
+    <data name="ThemeOverlayReconnecting" xml:space="preserve">
+        <value>اتصال قطع شد</value>
+    </data>
+    <data name="ThemeOverlayUnreachable" xml:space="preserve">
+        <value>سرور در دسترس نیست</value>
+    </data>
+    <data name="ThemeOverlayCircuitError" xml:space="preserve">
+        <value>اوه! به نظر مشکلی پیش اومده...</value>
+    </data>
     <data name="ThemeOverlayOutage" xml:space="preserve">
         <value>اعلان اختلال</value>
     </data>

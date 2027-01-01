@@ -517,15 +517,6 @@
     <data name="ReconnectFailed" xml:space="preserve">
         <value>Impossible de joindre le serveur</value>
     </data>
-    <data name="ReconnectRejected" xml:space="preserve">
-        <value>Le serveur a mis fin à la session de cette page</value>
-    </data>
-    <data name="ReconnectPaused" xml:space="preserve">
-        <value>La connexion est en pause</value>
-    </data>
-    <data name="ReconnectResumeFailed" xml:space="preserve">
-        <value>La connexion n’a pas pu reprendre</value>
-    </data>
     <data name="ReconnectTryAgain" xml:space="preserve">
         <value>Réessayer</value>
     </data>
@@ -535,9 +526,6 @@
   <data name="MainPages" xml:space="preserve">
     <value>Pages principales</value>
   </data>
-    <data name="ReconnectResume" xml:space="preserve">
-        <value>Reprendre</value>
-    </data>
     <data name="AppSharePreviewImageAlt" xml:space="preserve">
     <value>bit Fabric : Créez avec l'IA. Possédez tout. La confidentialité d'abord, complet, entièrement à vous, coûts optimisés et multiplateforme : Android, iOS, Windows, macOS et web.</value>
   </data>

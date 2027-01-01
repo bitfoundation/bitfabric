@@ -336,22 +336,10 @@
     <data name="ReconnectFailed" xml:space="preserve">
         <value>无法连接到服务器</value>
     </data>
-    <data name="ReconnectRejected" xml:space="preserve">
-        <value>服务器已结束此页面的会话</value>
-    </data>
-    <data name="ReconnectPaused" xml:space="preserve">
-        <value>连接已暂停</value>
-    </data>
-    <data name="ReconnectResumeFailed" xml:space="preserve">
-        <value>无法恢复连接</value>
-    </data>
     <data name="ReconnectTryAgain" xml:space="preserve">
         <value>重试</value>
     </data>
     <data name="ReconnectReload" xml:space="preserve">
         <value>重新加载</value>
-    </data>
-    <data name="ReconnectResume" xml:space="preserve">
-        <value>恢复</value>
     </data>
 </root>

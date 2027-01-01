@@ -517,15 +517,6 @@
     <data name="ReconnectFailed" xml:space="preserve">
         <value>无法连接到服务器</value>
     </data>
-    <data name="ReconnectRejected" xml:space="preserve">
-        <value>服务器已结束此页面的会话</value>
-    </data>
-    <data name="ReconnectPaused" xml:space="preserve">
-        <value>连接已暂停</value>
-    </data>
-    <data name="ReconnectResumeFailed" xml:space="preserve">
-        <value>无法恢复连接</value>
-    </data>
     <data name="ReconnectTryAgain" xml:space="preserve">
         <value>重试</value>
     </data>
@@ -535,9 +526,6 @@
   <data name="MainPages" xml:space="preserve">
     <value>主要页面</value>
   </data>
-    <data name="ReconnectResume" xml:space="preserve">
-        <value>恢复</value>
-    </data>
     <data name="AppSharePreviewImageAlt" xml:space="preserve">
     <value>bit Fabric：用 AI 构建。完全拥有一切。隐私优先、功能齐全、完全归你所有、成本优化、跨平台：Android、iOS、Windows、macOS 和 Web。</value>
   </data>

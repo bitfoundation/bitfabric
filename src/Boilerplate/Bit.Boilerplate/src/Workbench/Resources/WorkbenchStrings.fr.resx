@@ -618,6 +618,15 @@
     <data name="ThemeOverlayUpdate" xml:space="preserve">
         <value>Mise à jour requise</value>
     </data>
+    <data name="ThemeOverlayReconnecting" xml:space="preserve">
+        <value>Connexion perdue</value>
+    </data>
+    <data name="ThemeOverlayUnreachable" xml:space="preserve">
+        <value>Impossible de joindre le serveur</value>
+    </data>
+    <data name="ThemeOverlayCircuitError" xml:space="preserve">
+        <value>Oups, une erreur s’est produite…</value>
+    </data>
     <data name="ThemeOverlayOutage" xml:space="preserve">
         <value>Avis de panne</value>
     </data>
