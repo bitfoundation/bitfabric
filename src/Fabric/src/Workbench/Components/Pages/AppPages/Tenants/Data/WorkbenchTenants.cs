@@ -8,11 +8,15 @@ public sealed class WorkbenchTenants(WorkbenchDeviceStore deviceStore, IStringLo
 {
     private const string TenantItem = "tenant";
 
+    public const int ClosingDays = 30;
+
     private readonly HashSet<Guid> left = [];
 
     private List<TenantDto> All => field ??= TenantSamples.All(key => localizer[key]);
 
-    public TenantDto Current => All.Find(tenant => tenant.Id.ToString() == deviceStore.Items.GetValueOrDefault(TenantItem)) ?? All[0];
+    public TenantDto Current => All.Find(tenant => tenant.DeletionOn is null && tenant.Id.ToString() == deviceStore.Items.GetValueOrDefault(TenantItem))
+        ?? All.Find(tenant => tenant.DeletionOn is null)
+        ?? All[0];
 
     /// <summary>
     /// As the server lists them for the view's user: one they left is an invitation again, and a global admin, who gets every
@@ -33,6 +37,14 @@ public sealed class WorkbenchTenants(WorkbenchDeviceStore deviceStore, IStringLo
             tenant.CurrentUserMembershipStatus = TenantMembershipStatus.None;
         }
 
+        var known = All.Find(t => t.Id == tenant.Id)!;
+        (tenant.IsActive, tenant.DeletionOn) = (known.IsActive, known.DeletionOn);
+
+        if (user.Role is AppRoles.GlobalAdmin or AppRoles.TenantAdmin && tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Member)
+        {
+            tenant.ClosingDays = ClosingDays;
+        }
+
         return tenant;
     });
 
@@ -41,6 +53,20 @@ public sealed class WorkbenchTenants(WorkbenchDeviceStore deviceStore, IStringLo
     {
         left.Remove(tenantId);
         deviceStore.SetItem(TenantItem, tenantId.ToString());
+    }
+
+    public TenantDto Close(Guid tenantId)
+    {
+        var tenant = All.Single(tenant => tenant.Id == tenantId);
+        (tenant.IsActive, tenant.DeletionOn) = (false, DateTimeOffset.UtcNow.AddDays(ClosingDays));
+        return tenant;
+    }
+
+    public TenantDto OpenAgain(Guid tenantId)
+    {
+        var tenant = All.Single(tenant => tenant.Id == tenantId);
+        (tenant.IsActive, tenant.DeletionOn) = (true, null);
+        return tenant;
     }
 
     public void Leave(Guid tenantId) => left.Add(tenantId);

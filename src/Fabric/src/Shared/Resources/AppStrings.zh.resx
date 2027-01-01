@@ -1718,6 +1718,15 @@
   <data name="AuditFieldPlan" xml:space="preserve">
     <value>套餐</value>
   </data>
+  <data name="AppSettingTenantClosingPeriod" xml:space="preserve">
+    <value>已关闭团队的保留时间</value>
+  </data>
+  <data name="AppSettingTenantClosingPeriodDescription" xml:space="preserve">
+    <value>在此之前，其管理员可以重新打开它。之后，它会连同其中的所有内容一起被删除。</value>
+  </data>
+  <data name="AuditFieldDeletionOn" xml:space="preserve">
+    <value>删除日期</value>
+  </data>
   <data name="BackgroundJobsTitle" xml:space="preserve">
     <value>后台作业</value>
   </data>

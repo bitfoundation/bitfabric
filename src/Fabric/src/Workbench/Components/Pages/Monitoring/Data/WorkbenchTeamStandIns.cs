@@ -33,7 +33,11 @@ public sealed class WorkbenchTenantController(IMonitoringSampleScenario scenario
     }
 
     public Task<TenantDto?> GetCurrentTenant(CancellationToken cancellationToken)
-        => Task.FromResult<TenantDto?>(Copy(tenants.Current));
+    {
+        var current = Copy(tenants.Current);
+        current.ClosingDays = WorkbenchTenants.ClosingDays;
+        return Task.FromResult<TenantDto?>(current);
+    }
 
     /// <summary>The sample teams narrow no feature.</summary>
     public Task<TenantProfileDto> GetProfile(CancellationToken cancellationToken)
@@ -49,6 +53,10 @@ public sealed class WorkbenchTenantController(IMonitoringSampleScenario scenario
 
         return Copy(updated);
     }
+
+    public Task<TenantDto> Close(CloseTenantRequestDto request, CancellationToken cancellationToken) => Save(() => Copy(tenants.Close(request.Id)), cancellationToken);
+
+    public Task<TenantDto> OpenAgain(Guid id, CancellationToken cancellationToken) => Save(() => Copy(tenants.OpenAgain(id)), cancellationToken);
 
     public Task InviteUser(InviteUserToTenantRequestDto request, CancellationToken cancellationToken)
         => Save(() =>

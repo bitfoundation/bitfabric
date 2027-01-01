@@ -31,6 +31,19 @@ public interface ITenantController : IAppController
     Task<TenantDto> Update(TenantDto request, CancellationToken cancellationToken);
 
     /// <summary>
+    /// Closes a tenant the user is an admin of, or any for a global admin: nobody enters it from then on, and it is deleted with
+    /// everything in it at <see cref="TenantDto.DeletionOn"/> unless it is opened again.
+    /// </summary>
+    [HttpPost]
+    Task<TenantDto> Close(CloseTenantRequestDto request, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Opens a closed tenant again, for whoever may close it.
+    /// </summary>
+    [HttpPost("{id}")]
+    Task<TenantDto> OpenAgain(Guid id, CancellationToken cancellationToken);
+
+    /// <summary>
     /// Finds or creates the user by email/phone number, invites it to the current tenant and sends an invitation email/sms to her,
     /// again when she is invited already or has left the tenant.
     /// </summary>

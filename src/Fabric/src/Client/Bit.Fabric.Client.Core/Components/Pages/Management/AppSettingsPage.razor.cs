@@ -155,6 +155,7 @@ public partial class AppSettingsPage
 
     private void OnTenantChanged(TenantDto updated)
     {
+        updated.ClosingDays = tenant?.ClosingDays; // A change's answer doesn't carry it.
         tenant = updated;
 
         PubSubService.Publish(ClientAppMessages.TENANT_UPDATED);

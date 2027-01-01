@@ -151,9 +151,9 @@ public partial class ProjectScansEmailJobRunner
 
     /// <summary>The projects the email reports: in it, still watched, and scanned lately.</summary>
     private IQueryable<Models.ProjectMonitoring> Reported(IQueryable<Models.ProjectMonitoring> projects, DateTimeOffset since)
-        => projects.Where(project => project.ConnectionStatus != ProjectConnectionStatus.Disconnected
-                                     && dbContext.ProjectScanSettings.IgnoreQueryFilters().Any(row => row.MonitoringId == project.Id && row.WeeklyEmail == false) == false
-                                     && dbContext.ProjectScans.IgnoreQueryFilters().Any(scan => scan.MonitoringId == project.Id && scan.FinishedAt >= since));
+        => projects.Watched()
+            .Where(project => dbContext.ProjectScanSettings.IgnoreQueryFilters().Any(row => row.MonitoringId == project.Id && row.WeeklyEmail == false) == false
+                              && dbContext.ProjectScans.IgnoreQueryFilters().Any(scan => scan.MonitoringId == project.Id && scan.FinishedAt >= since));
 
     /// <summary>A scan's line: its name, and its grade, score or days left with its verdict, in words.</summary>
     private ProjectScansEmailScan Scan(ProjectScanSummaryDto scan, DateTimeOffset now)

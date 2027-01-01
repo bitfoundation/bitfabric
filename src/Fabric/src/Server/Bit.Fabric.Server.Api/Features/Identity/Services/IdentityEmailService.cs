@@ -227,6 +227,11 @@ public partial class IdentityEmailService
         return InRecipientCulture(user, () => SendTenantInvitationCore(user, inviterDisplayName, tenantTitle, link), cancellationToken);
     }
 
+    public virtual Task SendTenantClosed(User user, string tenantTitle, DateTimeOffset deletionOn, bool isReminder, Uri webAppUrl, CancellationToken cancellationToken)
+    {
+        return InRecipientCulture(user, () => SendTenantClosedCore(user, tenantTitle, deletionOn, isReminder, webAppUrl), cancellationToken);
+    }
+
     private async Task SendTenantInvitationCore(User user, string inviterDisplayName, string tenantTitle, Uri link)
     {
         var subject = emailLocalizer[nameof(ApiStrings.TeamInvitationSubject), inviterDisplayName, tenantTitle];
@@ -246,6 +251,35 @@ public partial class IdentityEmailService
                 Link = link
             },
             [nameof(TenantInvitationTemplate.HttpContext)] = httpContextAccessor.HttpContext
+        });
+
+        await SendEmail(body, user.Email!, user.DisplayName!, subject);
+    }
+
+    private async Task SendTenantClosedCore(User user, string tenantTitle, DateTimeOffset deletionOn, bool isReminder, Uri webAppUrl)
+    {
+        var deletionDate = deletionOn.UtcDateTime.ToString("D", CultureInfo.CurrentUICulture);
+        var subject = isReminder
+            ? emailLocalizer[nameof(ApiStrings.TenantDeletionReminderSubject), tenantTitle, deletionDate]
+            : emailLocalizer[nameof(ApiStrings.TenantClosedSubject), tenantTitle];
+        var link = new Uri(webAppUrl, PageUrls.ManageMyTenants);
+
+        if (hostEnvironment.IsDevelopment())
+        {
+            LogSendEmail(logger, subject, user.Email!, "TenantClosed", link.ToString());
+        }
+
+        var body = await BuildBody<TenantClosedTemplate>(new Dictionary<string, object?>()
+        {
+            [nameof(TenantClosedTemplate.Model)] = new TenantClosedTemplateModel
+            {
+                DisplayName = user.DisplayName!,
+                Subject = subject,
+                TenantTitle = tenantTitle,
+                DeletionOn = deletionDate,
+                WebAppUrl = webAppUrl,
+                Link = link
+            }
         });
 
         await SendEmail(body, user.Email!, user.DisplayName!, subject);

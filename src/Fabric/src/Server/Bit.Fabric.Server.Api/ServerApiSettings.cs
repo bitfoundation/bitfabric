@@ -257,6 +257,11 @@ public partial class AppIdentityOptions : IdentityOptions
     [Range(AppQuotas.UNLIMITED, int.MaxValue)]
     [EditableSetting(nameof(AppStrings.MaxInvitationsPerDay), AppSettingGroup.Security, Description = nameof(AppStrings.AppSettingMaxInvitationsPerDayDescription))]
     public int MaxInvitationsPerDay { get; set; } = 50;
+
+    /// <summary>How long a closed tenant can be opened again before it is deleted (See <see cref="Features.Tenants.TenantClosing"/>).</summary>
+    [Range(typeof(TimeSpan), "1.00:00:00", "365.00:00:00")]
+    [EditableSetting(nameof(AppStrings.AppSettingTenantClosingPeriod), AppSettingGroup.Security, Description = nameof(AppStrings.AppSettingTenantClosingPeriodDescription))]
+    public TimeSpan TenantClosingPeriod { get; set; } = TimeSpan.FromDays(30);
 }
 
 /// <summary>

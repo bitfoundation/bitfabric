@@ -295,6 +295,27 @@
   <data name="TeamInvitationButton" xml:space="preserve">
     <value>打开邀请</value>
   </data>
+  <data name="TenantClosedSubject" xml:space="preserve">
+    <value>{0} 已关闭</value>
+  </data>
+  <data name="TenantDeletionReminderSubject" xml:space="preserve">
+    <value>{0} 将于 {1} 被删除</value>
+  </data>
+  <data name="TenantClosedPreheader" xml:space="preserve">
+    <value>其管理员可以在 {0} 之前重新打开它。</value>
+  </data>
+  <data name="TenantClosedBody" xml:space="preserve">
+    <value>管理员关闭了 {0}，任何人都无法再打开它。它的项目不再受监控，其状态页已下线。它将于 {1} 连同其中的所有内容一起被删除。每个人都会保留自己的账户，其项目的许可证仍然有效。</value>
+  </data>
+  <data name="TenantClosedHow" xml:space="preserve">
+    <value>如需保留，请在此之前登录并在 {0} 上选择“重新打开”。</value>
+  </data>
+  <data name="TenantClosedButton" xml:space="preserve">
+    <value>查看您的团队</value>
+  </data>
+  <data name="TenantClosedWhy" xml:space="preserve">
+    <value>您收到此邮件是因为您是 {0} 的管理员。</value>
+  </data>
   <data name="TeamInvitationWhy" xml:space="preserve">
     <value>您收到此邮件，是因为 {0} 输入了您的电子邮件地址。如果您不认识对方，可以忽略此邮件。</value>
   </data>

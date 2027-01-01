@@ -156,8 +156,8 @@ public partial class ProjectScanWeeklyJobRunner
         }
 
         // A project without settings scans weekly: that's the default.
-        var projects = await dbContext.Monitorings.IgnoreQueryFilters()
-            .Where(project => project.ConnectionStatus != ProjectConnectionStatus.ReconnectNeeded && project.ConnectionStatus != ProjectConnectionStatus.Disconnected
+        var projects = await dbContext.Monitorings.IgnoreQueryFilters().Watched()
+            .Where(project => project.ConnectionStatus != ProjectConnectionStatus.ReconnectNeeded
                               && dbContext.ProjectScanSettings.IgnoreQueryFilters().Any(row => row.MonitoringId == project.Id && row.WeeklyScans == false) == false)
             .ToListAsync(cancellationToken);
 

@@ -295,6 +295,27 @@
   <data name="TeamInvitationButton" xml:space="preserve">
     <value>افتح الدعوة</value>
   </data>
+  <data name="TenantClosedSubject" xml:space="preserve">
+    <value>تم إغلاق {0}</value>
+  </data>
+  <data name="TenantDeletionReminderSubject" xml:space="preserve">
+    <value>سيُحذف {0} في {1}</value>
+  </data>
+  <data name="TenantClosedPreheader" xml:space="preserve">
+    <value>يمكن لمسؤوليه إعادة فتحه حتى {0}.</value>
+  </data>
+  <data name="TenantClosedBody" xml:space="preserve">
+    <value>أغلق أحد المسؤولين {0}، ولم يعد بإمكان أحد فتحه. توقفت مراقبة مشاريعه، ولم تعد صفحات حالتها متاحة. سيُحذف مع كل ما فيه في {1}. ويحتفظ كل شخص بحسابه الخاص، وتبقى تراخيص مشاريعه سارية.</value>
+  </data>
+  <data name="TenantClosedHow" xml:space="preserve">
+    <value>للاحتفاظ به، سجّل الدخول واختر «إعادة الفتح» على {0} قبل ذلك.</value>
+  </data>
+  <data name="TenantClosedButton" xml:space="preserve">
+    <value>عرض فرقك</value>
+  </data>
+  <data name="TenantClosedWhy" xml:space="preserve">
+    <value>وصلتك هذه الرسالة لأنك مسؤول في {0}.</value>
+  </data>
   <data name="TeamInvitationWhy" xml:space="preserve">
     <value>وصلتك هذه الرسالة لأن {0} أدخل عنوان بريدك الإلكتروني. إذا كنت لا تعرفه، يمكنك تجاهل هذه الرسالة.</value>
   </data>

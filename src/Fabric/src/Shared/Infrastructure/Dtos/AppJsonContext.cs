@@ -129,6 +129,7 @@ namespace Bit.Fabric.Shared.Infrastructure.Dtos;
 [JsonSerializable(typeof(List<TenantDto>))]
 [JsonSerializable(typeof(PagedResponse<TenantDto>))]
 [JsonSerializable(typeof(InviteUserToTenantRequestDto))]
+[JsonSerializable(typeof(CloseTenantRequestDto))]
 [JsonSerializable(typeof(List<TenantInvitationDto>))]
 [JsonSerializable(typeof(DiagnosticLogDto[]))]
 [JsonSerializable(typeof(AiChatMessage))]

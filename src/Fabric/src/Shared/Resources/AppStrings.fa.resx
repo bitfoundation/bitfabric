@@ -1719,6 +1719,15 @@
   <data name="AuditFieldPlan" xml:space="preserve">
     <value>پلن</value>
   </data>
+  <data name="AppSettingTenantClosingPeriod" xml:space="preserve">
+    <value>نگه‌داشتن تیم بسته‌شده به مدت</value>
+  </data>
+  <data name="AppSettingTenantClosingPeriodDescription" xml:space="preserve">
+    <value>تا آن موقع مدیرانش می‌توانند دوباره بازش کنند. بعد از آن با هر چه در آن است حذف می‌شود.</value>
+  </data>
+  <data name="AuditFieldDeletionOn" xml:space="preserve">
+    <value>تاریخ حذف</value>
+  </data>
   <data name="BackgroundJobsTitle" xml:space="preserve">
     <value>کارهای پس‌زمینه</value>
   </data>

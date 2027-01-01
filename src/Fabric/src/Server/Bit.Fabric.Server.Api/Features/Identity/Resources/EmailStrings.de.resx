@@ -295,6 +295,27 @@
   <data name="TeamInvitationButton" xml:space="preserve">
     <value>Einladung öffnen</value>
   </data>
+  <data name="TenantClosedSubject" xml:space="preserve">
+    <value>{0} ist geschlossen</value>
+  </data>
+  <data name="TenantDeletionReminderSubject" xml:space="preserve">
+    <value>{0} wird am {1} gelöscht</value>
+  </data>
+  <data name="TenantClosedPreheader" xml:space="preserve">
+    <value>Die Admins können es bis {0} wieder öffnen.</value>
+  </data>
+  <data name="TenantClosedBody" xml:space="preserve">
+    <value>Ein Admin hat {0} geschlossen, und niemand kann es mehr öffnen. Die Projekte werden nicht mehr überwacht, und ihre Statusseiten sind offline. Am {1} wird es mit allem darin gelöscht. Alle behalten ihr eigenes Konto, und die Lizenzen der Projekte bleiben gültig.</value>
+  </data>
+  <data name="TenantClosedHow" xml:space="preserve">
+    <value>Um es zu behalten, melden Sie sich an und wählen Sie vorher bei {0} „Wieder öffnen“.</value>
+  </data>
+  <data name="TenantClosedButton" xml:space="preserve">
+    <value>Ihre Teams ansehen</value>
+  </data>
+  <data name="TenantClosedWhy" xml:space="preserve">
+    <value>Sie erhalten diese E-Mail, weil Sie Administrator von {0} sind.</value>
+  </data>
   <data name="TeamInvitationWhy" xml:space="preserve">
     <value>Sie erhalten diese E-Mail, weil {0} Ihre E-Mail-Adresse eingegeben hat. Falls Sie diese Person nicht kennen, können Sie diese E-Mail ignorieren.</value>
   </data>

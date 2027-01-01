@@ -1718,6 +1718,15 @@
   <data name="AuditFieldPlan" xml:space="preserve">
     <value>Plan</value>
   </data>
+  <data name="AppSettingTenantClosingPeriod" xml:space="preserve">
+    <value>Behåll ett stängt team i</value>
+  </data>
+  <data name="AppSettingTenantClosingPeriodDescription" xml:space="preserve">
+    <value>Fram till dess kan administratörerna öppna det igen. Därefter raderas det med allt som finns i det.</value>
+  </data>
+  <data name="AuditFieldDeletionOn" xml:space="preserve">
+    <value>Raderas den</value>
+  </data>
   <data name="BackgroundJobsTitle" xml:space="preserve">
     <value>Bakgrundsjobb</value>
   </data>

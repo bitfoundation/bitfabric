@@ -200,6 +200,14 @@
                 </BitStack>
             }
         }
+
+        @if (ShowsTenant && tenant!.ClosingDays is not null)
+        {
+            <BitStack Gap="0.75rem" AutoHeight FillContent Class="group">
+                <BitText Typography="BitTypography.H6" Element="h2">@Localizer[nameof(AppStrings.CloseTenant)]</BitText>
+                <TenantClosingSettings @key="tenant.Id" Tenant="tenant" />
+            </BitStack>
+        }
     }
 
     <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" Class="technical-hint">

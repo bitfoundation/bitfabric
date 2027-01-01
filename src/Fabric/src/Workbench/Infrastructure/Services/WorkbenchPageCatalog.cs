@@ -325,6 +325,7 @@ public static class WorkbenchPageCatalog
                     new(NotAuthorizedHost.ManyTenantsCase, nameof(WorkbenchStrings.NotAuthorizedCaseManyTenants)),
                     new(NotAuthorizedHost.NoTenantsCase, nameof(WorkbenchStrings.NotAuthorizedCaseNoTenants)),
                     new(NotAuthorizedHost.DisabledCase, nameof(WorkbenchStrings.NotAuthorizedCaseDisabled)),
+                    new(NotAuthorizedHost.ClosedCase, nameof(WorkbenchStrings.NotAuthorizedCaseClosed)),
                     new(NotAuthorizedHost.OtherTenantCase, nameof(WorkbenchStrings.NotAuthorizedCaseOtherTenant)),
                     new(NotAuthorizedHost.PrivilegeCase, nameof(WorkbenchStrings.NotAuthorizedCasePrivilege)),
                     new(NotAuthorizedHost.PrivilegeTwoCase, nameof(WorkbenchStrings.NotAuthorizedCasePrivilegeTwo)),

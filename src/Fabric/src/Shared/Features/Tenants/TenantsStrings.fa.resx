@@ -136,6 +136,33 @@
   <data name="LeaveTenant" xml:space="preserve">
     <value>ترک تیم</value>
   </data>
+  <data name="CloseTenant" xml:space="preserve">
+    <value>بستن تیم</value>
+  </data>
+  <data name="CloseTenantMessage" xml:space="preserve">
+    <value>همهٔ اعضای {0} همین حالا خارج می‌شوند و دیگر کسی نمی‌تواند بازش کند. پروژه‌هایش دیگر پایش نمی‌شوند و صفحه‌های وضعیتشان از دسترس خارج می‌شود. {1} روز دیگر با هر چه در آن است حذف می‌شود. تا آن روز مدیرانش می‌توانند دوباره بازش کنند. حساب هر کس برای خودش می‌ماند و License پروژه‌هایش معتبر می‌ماند.</value>
+  </data>
+  <data name="CloseTenantHint" xml:space="preserve">
+    <value>پس از بستن کسی نمی‌تواند بازش کند و {0} روز بعد با هر چه در آن است حذف می‌شود. تا آن روز یکی از مدیران می‌تواند دوباره بازش کند.</value>
+  </data>
+  <data name="TypeTenantNameToClose" xml:space="preserve">
+    <value>برای بستنش {0} را بنویسید.</value>
+  </data>
+  <data name="TenantIsClosed" xml:space="preserve">
+    <value>بسته شده</value>
+  </data>
+  <data name="YourTenantIsClosed" xml:space="preserve">
+    <value>تیم شما بسته شده است</value>
+  </data>
+  <data name="TenantIsClosedMessage" xml:space="preserve">
+    <value>{0} بسته شده است و {1} با هر چه در آن است حذف می‌شود.</value>
+  </data>
+  <data name="OpenTenantAgain" xml:space="preserve">
+    <value>باز کردن دوباره</value>
+  </data>
+  <data name="TenantIsOpenAgain" xml:space="preserve">
+    <value>{0} دوباره باز شد. همهٔ اعضایش باید دوباره وارد شوند.</value>
+  </data>
   <data name="LeaveTenantConfirmMessage" xml:space="preserve">
     <value>آیا مطمئن هستید که می‌خواهید تیم {0} را ترک کنید؟ دسترسی و گروه‌های شما در آن همین حالا تمام می‌شود. دعوت باز می‌ماند و می‌توانید به‌عنوان عضو برگردید.</value>
   </data>

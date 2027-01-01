@@ -1718,6 +1718,15 @@
   <data name="AuditFieldPlan" xml:space="preserve">
     <value>प्लान</value>
   </data>
+  <data name="AppSettingTenantClosingPeriod" xml:space="preserve">
+    <value>बंद टीम को इतने समय तक रखें</value>
+  </data>
+  <data name="AppSettingTenantClosingPeriodDescription" xml:space="preserve">
+    <value>तब तक इसके एडमिन इसे फिर से खोल सकते हैं। उसके बाद इसे इसकी हर चीज़ के साथ हटा दिया जाता है।</value>
+  </data>
+  <data name="AuditFieldDeletionOn" xml:space="preserve">
+    <value>हटाए जाने की तिथि</value>
+  </data>
   <data name="BackgroundJobsTitle" xml:space="preserve">
     <value>बैकग्राउंड जॉब</value>
   </data>

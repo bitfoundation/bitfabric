@@ -1,0 +1,16 @@
+@using Bit.Fabric.Shared.Features.Tenants.Dtos
+@inherits AppComponentBase
+
+<BitCard Element="section" FullWidth Class="setting">
+    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.CloseTenantHint), Tenant.ClosingDays!]</BitText>
+    <BitStack Horizontal FitHeight>
+        <BitButton Class="close-tenant"
+                   Color="BitColor.Error"
+                   Variant="BitVariant.Outline"
+                   OnClick="() => modalRef.Show(Tenant)">
+            @Localizer[nameof(AppStrings.CloseTenant)]
+        </BitButton>
+    </BitStack>
+</BitCard>
+
+<CloseTenantModal @ref="modalRef" OnClosed="WrapHandled<TenantDto>(OnClosed)" />

@@ -16,6 +16,9 @@ public sealed class FakeCloudflare
     /// <summary>The host names bit Fabric handed Cloudflare, in order.</summary>
     public ConcurrentQueue<string> Created { get; } = new();
 
+    /// <summary>The ids of the host names bit Fabric took back from Cloudflare, in order.</summary>
+    public ConcurrentQueue<string> Deleted { get; } = new();
+
     public void Publish(string recordName, string value) => txtRecords.GetOrAdd(recordName, _ => []).Add(value);
 
     public sealed class Dns(FakeCloudflare cloudflare) : DomainVerification
@@ -33,7 +36,10 @@ public sealed class FakeCloudflare
                 return await base.SendAsync(request, cancellationToken);
 
             if (request.Method == HttpMethod.Delete)
+            {
+                cloudflare.Deleted.Enqueue(uri.Segments[^1]);
                 return new HttpResponseMessage(HttpStatusCode.OK) { Content = Json("""{"success":true,"result":{"id":"gone"}}""") };
+            }
 
             if (request.Method == HttpMethod.Post)
             {

@@ -24,7 +24,7 @@ public partial class ProjectEscalationJobRunner
 
         var due = await dbContext.ProjectIncidents.IgnoreQueryFilters()
             .Include(incident => incident.Monitoring)
-            .Where(incident => incident.EndedAt == null && incident.AcknowledgedAt == null && incident.DuringMaintenance == false
+            .Where(incident => incident.Tenant!.IsActive && incident.EndedAt == null && incident.AcknowledgedAt == null && incident.DuringMaintenance == false
                                && incident.NextEscalationAt != null && incident.NextEscalationAt <= now)
             .ToListAsync(cancellationToken);
 

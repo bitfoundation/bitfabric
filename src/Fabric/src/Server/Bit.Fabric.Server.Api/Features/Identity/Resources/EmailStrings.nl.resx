@@ -295,6 +295,27 @@
   <data name="TeamInvitationButton" xml:space="preserve">
     <value>Uitnodiging openen</value>
   </data>
+  <data name="TenantClosedSubject" xml:space="preserve">
+    <value>{0} is gesloten</value>
+  </data>
+  <data name="TenantDeletionReminderSubject" xml:space="preserve">
+    <value>{0} wordt op {1} verwijderd</value>
+  </data>
+  <data name="TenantClosedPreheader" xml:space="preserve">
+    <value>De beheerders kunnen het tot {0} weer openen.</value>
+  </data>
+  <data name="TenantClosedBody" xml:space="preserve">
+    <value>Een beheerder heeft {0} gesloten en niemand kan het nog openen. De projecten worden niet meer bewaakt en hun statuspagina’s zijn offline. Het wordt op {1} verwijderd met alles wat erin staat. Iedereen houdt zijn eigen account en de licenties van de projecten blijven geldig.</value>
+  </data>
+  <data name="TenantClosedHow" xml:space="preserve">
+    <value>Wil je het houden, log dan voor die tijd in en kies Weer openen bij {0}.</value>
+  </data>
+  <data name="TenantClosedButton" xml:space="preserve">
+    <value>Je teams bekijken</value>
+  </data>
+  <data name="TenantClosedWhy" xml:space="preserve">
+    <value>Je krijgt deze e-mail omdat je beheerder van {0} bent.</value>
+  </data>
   <data name="TeamInvitationWhy" xml:space="preserve">
     <value>Je krijgt dit omdat {0} je e-mailadres heeft ingevoerd. Als je die persoon niet kent, kun je deze e-mail negeren.</value>
   </data>
