@@ -16,7 +16,7 @@ public partial class MauiExternalNavigationService : IExternalNavigationService
             return;
         }
 
-        var isDark = Application.Current!.UserAppTheme == AppTheme.Dark;
+        var isDark = Application.Current!.RequestedTheme is AppTheme.Dark;
 
         await Browser.OpenAsync(url, options: new()
         {

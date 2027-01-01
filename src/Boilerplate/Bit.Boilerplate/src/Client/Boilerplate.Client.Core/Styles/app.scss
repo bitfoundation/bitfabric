@@ -51,6 +51,7 @@
     // keeps it for what it holds.
     font-family: inherit;
     -webkit-text-size-adjust: none;
+    touch-action: manipulation; // Two fingers enlarge the page. A quick second tap on a button doesn't.
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
 }

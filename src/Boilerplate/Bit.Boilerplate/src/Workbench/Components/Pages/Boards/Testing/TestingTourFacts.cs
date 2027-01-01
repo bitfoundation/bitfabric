@@ -259,7 +259,7 @@ public static class TestingTourFacts
                 "Each assertion names its input, so a red run says which address got through.",
                 "It checks both sides: the addresses the app builds itself still pass, and the ones that lead to another site are refused."),
             new GuideText("Nothing in the app builds `//evil.example` as a return-url, which is exactly why it gets a unit test: the inputs that break a check are the ones the app never produces for itself, so running the app never finds them."),
-            new GuideText($"A rule is a unit test over the project's files. `{TestingFacts.RuleExampleFile}` reads the cultures the app supports, Android's `MainActivity`, `Bit.ResxTranslator.json` and Client.Web's `index.html`, and turns red when a culture is missing from one of them, which nothing else notices until a link opens in the phone's browser instead of the app.")
+            new GuideText($"A rule is a unit test over the project's files. `{TestingFacts.RuleExampleFile}` reads the cultures the app supports, Android's `MainActivity`, the Apple apps' `InfoPlist` files, `Bit.ResxTranslator.json` and Client.Web's `index.html`, and turns red when a culture is missing from one of them, which nothing else notices until a link opens in the phone's browser instead of the app.")
         ],
         new("why", "The app never builds a return-url like //evil.example. Why test that it's refused?",
         [

@@ -1,0 +1,2 @@
+"NSCameraUsageDescription" = "当你拍照并添加照片（例如头像）时，此应用会使用相机";
+"NSMicrophoneUsageDescription" = "此应用使用麦克风来口述你发给 AI 聊天的消息，并在语音通话中与其交谈";

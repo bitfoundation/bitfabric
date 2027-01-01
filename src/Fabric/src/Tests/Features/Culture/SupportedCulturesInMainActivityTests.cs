@@ -3,7 +3,7 @@ using System.Reflection;
 namespace Bit.Fabric.Tests.Features.Culture;
 
 /// <summary>
-/// Adding (or removing) a culture touches four lists in four subsystems that cannot share code - an attribute
+/// Adding (or removing) a culture touches five lists in five subsystems that cannot share code - an attribute
 /// argument must be a constant, the translator's configuration is JSON and a static page has no server to render it -
 /// so they are bound together here instead:
 /// <list type="number">
@@ -12,6 +12,8 @@ namespace Bit.Fabric.Tests.Features.Culture;
 /// canonical and the lowercased casing. Miss one and every <c>https://your-app/xx-XX/...</c> link - the only form the
 /// server mints for that culture (See <c>UseCultureUrlRedirection</c>) - silently opens in the phone's browser
 /// instead of the installed app. No error anywhere; it just looks like a marketing problem.</item>
+/// <item>The Apple apps' <c>Platforms/Apple/InfoPlist</c> - without a file there, the camera's and the microphone's questions
+/// and the system's own words in the app, such as Paste, are in English for that culture.</item>
 /// <item><c>Bit.ResxTranslator.json</c>'s <c>SupportedLanguages</c> - without the language there, the CD pipelines
 /// deploy that culture with untranslated resources.</item>
 /// <item>Client.Web's <c>index.html</c> - the cultures the standalone app can start in, each with only its own ICU data
@@ -61,6 +63,19 @@ public partial class SupportedCulturesInMainActivityTests
         Assert.IsEmpty(missingPrefixes,
             $"{Path.GetFileName(mainActivityFile)}'s DataPathPrefixes is missing: {string.Join(", ", missingPrefixes)}. " +
             "Without them, culture-prefixed app links of those cultures open in the browser instead of the installed Android app.");
+
+        // ---- The Apple apps' InfoPlist ----
+
+        var infoPlistFolder = Path.Combine(Path.GetDirectoryName(mainActivityFile)!, "..", "Apple", "InfoPlist");
+
+        // zh-Hans for zh-CN and fa for fa-IR, the names Apple's folders have.
+        var missingInfoPlists = CultureInfoManager.SupportedCultures
+            .Select(sc => $"{sc.Culture.Parent.Name}.strings")
+            .Distinct()
+            .Where(name => File.Exists(Path.Combine(infoPlistFolder, name)) is false)
+            .ToArray();
+
+        Assert.IsEmpty(missingInfoPlists, $"Platforms/Apple/InfoPlist is missing: {string.Join(", ", missingInfoPlists)}.");
 
         // ---- Bit.ResxTranslator.json's SupportedLanguages ----
 

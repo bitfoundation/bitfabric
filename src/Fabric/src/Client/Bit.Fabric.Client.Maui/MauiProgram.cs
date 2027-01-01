@@ -114,12 +114,16 @@ public static partial class MauiProgram
         return mauiApp;
     }
 
-    /// <summary>The theme to launch with: the user's own pick, which ThemeService mirrors into Preferences.</summary>
+    /// <summary>The user's own pick, which ThemeService stores in Preferences, or Unspecified while the app follows the device.</summary>
+    internal static AppTheme GetPickedTheme()
+    {
+        return Enum.TryParse<AppTheme>(Preferences.Get(ThemeService.THEME_STORAGE_KEY, null), out var theme) ? theme : AppTheme.Unspecified;
+    }
+
     internal static bool IsDarkTheme()
     {
-        return Preferences.Get(ThemeService.THEME_STORAGE_KEY, null) is { } theme
-            ? theme == nameof(AppThemeType.Dark) // 1- User settings
-            : AppInfo.Current.RequestedTheme is AppTheme.Dark; // 2- OS settings
+        var theme = GetPickedTheme(); // 1- User settings
+        return (theme is AppTheme.Unspecified ? AppInfo.Current.RequestedTheme /* 2- OS settings */ : theme) is AppTheme.Dark;
     }
 
     private static void SetupBlazorWebView()
@@ -159,6 +163,8 @@ public static partial class MauiProgram
             webView.NavigationDelegate = new CustomWKNavigationDelegate();
             webView.UIDelegate = new CustomWKUIDelegate((NSObject)webView.UIDelegate!);
             webView.AllowsBackForwardNavigationGestures = true; // Swiping from the edge is these devices' way back.
+            webView.AllowsLinkPreview = false; // Holding a link to another site would show Safari's preview of it.
+            webView.ScrollView.ContentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentBehavior.Never; // The page keeps clear of the safe areas itself.
             webView.Opaque = false;
 #elif Android
             webView.OverScrollMode = Android.Views.OverScrollMode.Never;
@@ -171,6 +177,10 @@ public static partial class MauiProgram
 
             settings.DatabaseEnabled =
                 settings.DomStorageEnabled = true;
+
+            // Zooming with two fingers, without the buttons Android shows for it.
+            settings.BuiltInZoomControls = true;
+            settings.DisplayZoomControls = false;
 
             Android.Webkit.WebView.SetWebContentsDebuggingEnabled(true);
 

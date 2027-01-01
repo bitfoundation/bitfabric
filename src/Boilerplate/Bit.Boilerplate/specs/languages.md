@@ -26,8 +26,8 @@ The app speaks to each user in their own language, in its direction, with dates 
   - A tenant invitation is written in the invitee's language, the one their latest session reported, else the inviter's (`tenants.md`).
 <!--#endif-->
 - **Search engines** index each language's own pages: each page names its address in every language (`hreflang`), with the address without a language as the default, and the sitemap lists the language-prefixed addresses. Each language also gets an entry of its own, so a reader of it in another region, Spanish in Mexico say, gets their language rather than the default.
-- **Adding a language** takes four lists that can't share code: `CultureInfoManager.SupportedCultures`, the language paths of the Android app's links (`MainActivity`'s `DataPathPrefixes`, in both casings), the cultures in the web app's `index.html`, and `SupportedLanguages` in `Bit.ResxTranslator.json`.
-  - Acceptance: a language in `SupportedCultures` but missing from any of the other three fails a test.
+- **Adding a language** takes five lists that can't share code: `CultureInfoManager.SupportedCultures`, the language paths of the Android app's links (`MainActivity`'s `DataPathPrefixes`, in both casings), the iPhone's and the Mac's questions about the camera and the microphone (`Platforms/Apple/InfoPlist`, which also brings the system's own words in the app, such as Paste, into the language), the cultures in the web app's `index.html`, and `SupportedLanguages` in `Bit.ResxTranslator.json`.
+  - Acceptance: a language in `SupportedCultures` but missing from any of the other four fails a test.
 - **Translations.** `bit translate` asks an AI model for every key a language lacks and keeps every translation already there, so a person's wording stays. The deploy runs it before it publishes.
 - **One language only.** `InvariantGlobalization` set to true in `src/Directory.Build.props` builds the app in English only: no language picker, no redirect, and a language in an address is the not found page.
 

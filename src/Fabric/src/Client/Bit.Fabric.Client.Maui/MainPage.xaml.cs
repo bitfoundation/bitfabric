@@ -15,5 +15,10 @@ public partial class MainPage
         var dark = Color.FromArgb(AppThemePresets.DarkBackground);
         this.SetAppThemeColor(BackgroundColorProperty, light, dark);
         AppWebView.SetAppThemeColor(BackgroundColorProperty, light, dark);
+#if iOS || Mac
+
+        // The page's maximum scale only stops WebKit from zooming in on a focused field, as in Safari. People still zoom with two fingers.
+        AppWebView.BlazorWebViewInitializing += static (_, args) => args.Configuration.IgnoresViewportScaleLimits = true;
+#endif
     }
 }

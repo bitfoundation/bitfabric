@@ -107,8 +107,7 @@ public static class BlazorHybridTourFacts
             new GuideText("So the Android app checks it when it starts, in `App.OnStart`, and in the Android build only:"),
             new GuideCode(BlazorHybridFacts.WebViewCheck),
             new GuideList(
-                "Below version 85, the app logs a warning, asks the user to update the WebView through Google Play, and opens its page there. The app goes on: the user isn't blocked.",
-                "A comment beside the constant, cut here, links to version 85 of Chrome and of Android System WebView, to install on an emulator and try it.",
+                "Below version 111, the app logs a warning, says that parts of it may look wrong, and offers to open the WebView's page in Google Play. The app goes on: the user isn't blocked.",
                 "Raise `minimumSupportedWebViewVersion` when the pages start to rely on a newer web feature."),
             new GuideCallout(false, "Users keep it up to date", "A current web view matters for security as much as for features: tell users to keep Android System WebView, Microsoft Edge's WebView2 or their distribution's WebKitGTK updated.")
         ],
@@ -265,7 +264,7 @@ public static class BlazorHybridTourFacts
         new(BitIconName.Play, "bit run android, ios, macos, windows or linux starts each app; bit setup --platforms gets a machine ready; Visual Studio runs the iOS app from Windows through a Mac on the network."),
         new(BitIconName.Code, "MauiProgram reuses Client.Core's services; a service for one platform goes into its Platforms extension."),
         new(BitIconName.Website, "BlazorWebView loads index.html and renders Routes; each platform's web view is set up in SetupBlazorWebView."),
-        new(BitIconName.Globe, "The web view's version decides the web features; the Android app asks for WebView 85 or later."),
+        new(BitIconName.Globe, "The web view's version decides the web features; the Android app asks for WebView 111 or later."),
         new(BitIconName.Puzzle, "Each app implements Client.Core's interfaces: tokens in SecureStorage, links in the in-app browser."),
         new(BitIconName.OpenInNewWindow, "App links: each new page into DataPathPrefixes for Android; your apps in the .well-known files; published apps."),
         new(BitIconName.NumberSymbol, "ApplicationVersion = major x 1,000,000 + minor x 1,000 + patch, from Version."),

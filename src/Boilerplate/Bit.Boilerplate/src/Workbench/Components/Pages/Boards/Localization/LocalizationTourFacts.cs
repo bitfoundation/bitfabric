@@ -241,11 +241,12 @@ public static class LocalizationTourFacts
             new GuideText("The URL stays truthful: a URL that carries a culture gets the new one (`UriExtensions.GetUrlWithCulture`), and a culture-less URL is left alone, for the next full load to localize, through the redirect on Server.Web, or the stored choice and the system's language elsewhere."),
             new GuideText("Blazor WebAssembly standalone, MAUI, Windows and Linux have no server to redirect them, so they pick their culture as they start: from the URL first, then the stored choice, then the browser's or the system's language (`AppClientCoordinator.ConfigureUISetup` for the in-app part)."),
             new GuideCode(LocalizationFacts.StartupCulture),
-            new GuideText("A new language goes in four places, which can't share code:"),
+            new GuideText("A new language goes in five places, which can't share code:"),
             new GuideCode(LocalizationFacts.SupportedCultures),
             new GuideList(
                 "`CultureInfoManager.SupportedCultures`, what the app offers. `CreateCultureInfo` is where a culture can be adjusted: `fa-IR` gets the Persian calendar and its own day and month names.",
                 "`DataPathPrefixes` in Android's `MainActivity`, in its exact and lowercase forms (`/fa-IR` and `/fa-ir`), so `https://your-app/fa-IR/...` links open in the installed app instead of the browser.",
+                "A file in `Platforms/Apple/InfoPlist`, such as `it.strings`, with the iPhone's and the Mac's questions about the camera and the microphone. Without it they and the system's own words in the app, such as Paste, stay in English.",
                 "The `cultures` list in Client.Web's `index.html`, which picks the ICU data the browser downloads at start; `SupportedCulturesInMainActivityTests` checks it.",
                 "`SupportedLanguages` in `Bit.ResxTranslator.json`, so `bit translate` fills in its files, here and in the CD.")
         ],
@@ -269,6 +270,6 @@ public static class LocalizationTourFacts
         new(BitIconName.Edit, "Forms use AppDataAnnotationsValidator, and DisplayErrors puts the server's errors on their fields."),
         new(BitIconName.Translate, "bit translate fills in missing keys with an LLM and keeps the rest; the CD runs it with OPENAI_APIKEY."),
         new(BitIconName.Link, "Pages live at /{culture}/...: query, route, cookie, then browser decide, and a bare URL is redirected."),
-        new(BitIconName.LocaleLanguage, "A new language goes in SupportedCultures, MainActivity's DataPathPrefixes, index.html's cultures and SupportedLanguages.")
+        new(BitIconName.LocaleLanguage, "A new language goes in SupportedCultures, MainActivity's DataPathPrefixes, Platforms/Apple/InfoPlist, index.html's cultures and SupportedLanguages.")
     ];
 }

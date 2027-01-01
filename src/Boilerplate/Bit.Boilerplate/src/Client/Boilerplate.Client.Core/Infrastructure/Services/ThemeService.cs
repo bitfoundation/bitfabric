@@ -10,7 +10,8 @@ public partial class ThemeService
     private AppThemeType? appliedTheme;
 
     /// <summary>
-    /// Read by the native heads at launch, before their WebView exists (See MauiProgram and Windows' Program).
+    /// The theme the user picked. Without one the app follows the device. Read by the native heads at launch, before
+    /// their WebView exists (See MauiProgram and Windows' Program).
     /// </summary>
     public const string THEME_STORAGE_KEY = "Theme";
 
@@ -21,6 +22,14 @@ public partial class ThemeService
 
     public async Task<AppThemeType> ToggleTheme()
     {
+        if (AppPlatform.IsBlazorHybrid)
+        {
+            // bit BlazorUI's own copy lives in the WebView, which isn't up yet when the native chrome is painted. Stored
+            // before the toggle, whose change the native chrome reads it for.
+            var pick = await GetCurrentTheme() is AppThemeType.Dark ? AppThemeType.Light : AppThemeType.Dark;
+            await storageService.SetItem(THEME_STORAGE_KEY, pick.ToString(), persistent: true);
+        }
+
         return await ApplyTheme(await bitThemeManager.ToggleDarkLightAsync());
     }
 
@@ -31,12 +40,6 @@ public partial class ThemeService
         if (appliedTheme == theme) return theme;
 
         appliedTheme = theme;
-
-        if (AppPlatform.IsBlazorHybrid)
-        {
-            // bit BlazorUI's own copy lives in the WebView, which isn't up yet when the native chrome is painted.
-            await storageService.SetItem(THEME_STORAGE_KEY, theme.ToString(), persistent: true);
-        }
 
         await bitDeviceCoordinator.ApplyTheme(theme is AppThemeType.Dark);
 

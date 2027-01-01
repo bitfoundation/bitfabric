@@ -1,0 +1,2 @@
+"NSCameraUsageDescription" = "Cette application utilise l’appareil photo quand vous prenez une photo pour l’ajouter, comme votre photo de profil";
+"NSMicrophoneUsageDescription" = "Cette application utilise le micro pour dicter vos messages au chat IA et lui parler lors d’un appel vocal";

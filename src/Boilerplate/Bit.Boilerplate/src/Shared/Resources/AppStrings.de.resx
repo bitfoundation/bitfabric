@@ -191,7 +191,7 @@
     <value>Hier ist nichts.</value>
   </data>
   <data name="UpdateWebViewThroughGooglePlay" xml:space="preserve">
-    <value>Bitte aktualisieren Sie die Webansicht über den Google Play Store.</value>
+    <value>Teile der App sehen möglicherweise falsch aus oder funktionieren nicht, bis Sie Android System WebView in Google Play aktualisieren.</value>
   </data>
   <data name="Ok" xml:space="preserve">
     <value>OK</value>
