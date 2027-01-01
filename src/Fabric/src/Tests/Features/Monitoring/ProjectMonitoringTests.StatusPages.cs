@@ -307,7 +307,14 @@ public partial class ProjectMonitoringTests
         customerApp.Fail("smtp", "The mail server didn't answer.");
         await Purged("An incident the rounds open", async () => { await Probe(server, project.Id); await Probe(server, project.Id); return true; });
         var opened = (await incidents.GetIncidents(project.Id, TestContext.CancellationToken)).Single(candidate => candidate.IsAutomatic && candidate.EndedAt is null);
-        await Purged("Someone on it", () => incidents.Acknowledge(opened.Id, TestContext.CancellationToken));
+        var taken = await Purged("Someone on it", () => incidents.Acknowledge(opened.Id, TestContext.CancellationToken));
+
+        // The team sees who took it, and the page's visitors only that the team is on it.
+        Assert.AreEqual(taken.AcknowledgedBy, taken.Updates[0].Author);
+        foreach (var path in new[] { $"Get/{page.Slug}", $"Get/{page.Slug}?language=fa-IR", $"Rss/{page.Slug}", $"Atom/{page.Slug}", $"Summary/{page.Slug}" })
+        {
+            Assert.DoesNotContain(taken.AcknowledgedBy!, await http.GetStringAsync($"api/v1/PublicStatus/{path}", TestContext.CancellationToken), $"{path} names who took the incident.");
+        }
 
         var now = DateTimeOffset.UtcNow;
         var window = await Purged("A maintenance scheduled", () => incidents.AddMaintenanceWindow(new() { MonitoringId = project.Id, Title = "Moving the database", StartsAt = now.AddDays(1), EndsAt = now.AddDays(1).AddHours(1) }, TestContext.CancellationToken));

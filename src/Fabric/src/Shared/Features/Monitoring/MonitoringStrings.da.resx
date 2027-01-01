@@ -881,7 +881,7 @@
     <value>Hver {0}, {1} – {2}</value>
   </data>
   <data name="MonitoringIsOnItUpdate" xml:space="preserve">
-    <value>{0} tager sig af det.</value>
+    <value>Teamet tager sig af det.</value>
   </data>
   <data name="MonitoringAutomaticIncidentClosesByItself" xml:space="preserve">
     <value>En hændelse, som bit Fabric åbnede, lukker af sig selv, når dens dele består to tjek i træk.</value>

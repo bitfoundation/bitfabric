@@ -881,7 +881,7 @@
     <value>हर {0}, {1} – {2}</value>
   </data>
   <data name="MonitoringIsOnItUpdate" xml:space="preserve">
-    <value>{0} इसे देख रहे हैं।</value>
+    <value>टीम इसे देख रही है।</value>
   </data>
   <data name="MonitoringAutomaticIncidentClosesByItself" xml:space="preserve">
     <value>bit Fabric द्वारा खोला गया इंसिडेंट अपने आप बंद हो जाता है, जैसे ही उसके हिस्से लगातार दो जाँचें पास कर लेते हैं।</value>

@@ -881,7 +881,7 @@
     <value>Every {0}, {1} – {2}</value>
   </data>
   <data name="MonitoringIsOnItUpdate" xml:space="preserve">
-    <value>{0} is on it.</value>
+    <value>The team is on it.</value>
   </data>
   <data name="MonitoringAutomaticIncidentClosesByItself" xml:space="preserve">
     <value>An incident bit Fabric opened closes by itself once its parts pass two checks in a row.</value>

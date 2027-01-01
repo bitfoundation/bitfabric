@@ -881,7 +881,7 @@
     <value>Elke {0}, {1} – {2}</value>
   </data>
   <data name="MonitoringIsOnItUpdate" xml:space="preserve">
-    <value>{0} pakt het op.</value>
+    <value>Het team pakt het op.</value>
   </data>
   <data name="MonitoringAutomaticIncidentClosesByItself" xml:space="preserve">
     <value>Een incident dat bit Fabric opende, sluit vanzelf zodra de onderdelen ervan twee controles achter elkaar doorstaan.</value>

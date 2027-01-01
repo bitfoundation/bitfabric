@@ -881,7 +881,7 @@
     <value>كل يوم {0}، {1} – {2}</value>
   </data>
   <data name="MonitoringIsOnItUpdate" xml:space="preserve">
-    <value>{0} يتولى الأمر.</value>
+    <value>الفريق يتولى الأمر.</value>
   </data>
   <data name="MonitoringAutomaticIncidentClosesByItself" xml:space="preserve">
     <value>الحادثة التي فتحها bit Fabric تُغلق من تلقاء نفسها بمجرد أن تجتاز أجزاؤها فحصين متتاليين.</value>
