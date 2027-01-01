@@ -70,8 +70,9 @@ $mark-size: 2rem;
     -webkit-box-orient: vertical;
 }
 
+// The cards of a row are equally high, so their lines are shown whole
 ::deep .card .tile-line {
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: none;
 }
 
 .mark {

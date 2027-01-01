@@ -92,3 +92,11 @@ Code that works around a defect in a library, a tool or the platform this app bu
 - **Workaround:** the project trims only in the Native AOT build, whose compiler doesn't have the defect: the Windows 7 build (`-p:PublishAot=false`) isn't trimmed, so it is bigger, and .NET's own assemblies keep their precompiled code and Microsoft's signatures.
 - **Upstream:** https://github.com/dotnet/runtime/issues/136766, with the fix in https://github.com/dotnet/runtime/pull/136767.
 - **Remove when:** an ILLink release has the fix; the Windows 7 build may then trim again (`PublishTrimmed` with `TrimMode` `partial`). To check, publish it with `-p:PublishTrimmed=true -p:TrimMode=partial`: the trimmer must finish in a few minutes.
+
+## Chrome moves the page when a menu of the header closes
+
+- **Symptom:** far down a page, closing the phone's menu, or a menu of the bar, moves the page up by about half a screen in Chrome and Edge.
+- **Cause:** bit BlazorUI gives the focus back to the button without `preventScroll`. The button stands in the room `BitAppShell`'s `ScrollPadding` keeps at the top, so the browser takes it for hidden and scrolls to it.
+- **Workaround:** `Header.razor.scss`, and `AppTopBar.razor.scss` with the Sales module, give the header's buttons `scroll-margin-top: -5rem`, which takes that room back for them.
+- **Upstream:** https://github.com/bitfoundation/bitplatform/issues/16255.
+- **Remove when:** the project's bit packages have that fix. To check, remove the rules and run `ClosingTheMenu_Should_LeaveThePageWhereItIs`: the page must stay where it is.

@@ -43,7 +43,7 @@
                                      MaxWidth="calc(100vw - 2rem)"
                                      IsOpen="openSection == key"
                                      IsOpenChanged="WrapHandled((bool open) => OnSectionToggled(key, open))"
-                                     Classes="@(new() { Button = IsCurrent(section) ? "section current" : "section", Callout = "section-callout" })">
+                                     Classes="@(new() { Root = IsCurrent(section) ? "section-menu current" : "section-menu", Button = IsCurrent(section) ? "section current" : "section", Callout = "section-callout" })">
                             @if (section.Note is not null)
                             {
                                 <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary" Class="section-note">@section.Note</BitText>

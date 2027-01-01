@@ -96,7 +96,8 @@ $sections-min: 60rem;
     white-space: nowrap;
 }
 
-::deep .section.current {
+::deep .section.current,
+::deep .section-menu.current {
     --bit-Button-text-background: #{$bit-color-background-secondary};
     --bit-DropMenu-text-background: #{$bit-color-background-secondary};
 }
@@ -139,6 +140,11 @@ $sections-min: 60rem;
     @media (max-width: 19.99rem) {
         display: none;
     }
+}
+
+// Without this Chrome scrolls the page as a closing menu gives its button the focus back (See bitfabric-internal/specs/workarounds.md).
+.top-bar ::deep button {
+    scroll-margin-top: -5rem;
 }
 
 ::deep .menu-button {

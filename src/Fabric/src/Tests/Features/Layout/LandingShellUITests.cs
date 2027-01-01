@@ -120,6 +120,49 @@ public partial class LandingShellUITests : AppPageTest
         await Expect(Page).ToHaveURLAsync(new Regex($"{LandingRoutes.About}$"));
     }
 
+    /// <summary>A section that opens a menu has the same mark as one that is a page, while a page of its menu is open.</summary>
+    [TestMethod]
+    public async Task ASection_Should_BeMarked_WhileAPageOfItsMenuIsOpen()
+    {
+        await using var server = new LandingTestServer(Context);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await Page.SetViewportSizeAsync(1366, 800);
+        await Page.GotoAsync(new Uri(server.Address, LandingRoutes.Features).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+
+        var open = await Background(LandingShellPage.Section(Page, LandingStrings.AppMenuProduct));
+        Assert.AreNotEqual(await Background(LandingShellPage.Section(Page, "Workbench")), open);
+
+        static Task<string> Background(ILocator section) => section.EvaluateAsync<string>("section => getComputedStyle(section.parentElement).backgroundColor");
+    }
+
+    [TestMethod]
+    public async Task ClosingTheMenu_Should_LeaveThePageWhereItIs()
+    {
+        await using var server = new LandingTestServer(Context);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await Page.SetViewportSizeAsync(320, 844);
+        await Page.GotoAsync(new Uri(server.Address, LandingRoutes.Features).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+
+        // A page long enough to scroll, whatever it holds
+        await Page.EvaluateAsync("() => document.querySelector('main').style.minHeight = '6000px'");
+        await Page.EvaluateAsync("() => document.querySelector('.bit-ash-main').scrollTo({ top: 3000, behavior: 'instant' })");
+        Assert.AreEqual(3000, await ScrollTop(), 10);
+
+        await LandingShellPage.OpenSheet(Page);
+        Assert.AreEqual("", await LandingShellPage.Sheet(Page).EvaluateAsync<string>("sheet => [...sheet.querySelectorAll('.tile-line')].filter(line => line.scrollHeight > line.clientHeight + 1).map(line => line.textContent.trim()).join(', ')"), "These lines end early.");
+
+        await Page.Keyboard.PressAsync("Escape");
+        await Expect(LandingShellPage.Sheet(Page)).ToHaveCountAsync(0);
+        await Page.WaitForTimeoutAsync(500);
+        Assert.AreEqual(3000, await ScrollTop(), 10);
+
+        Task<double> ScrollTop() => Page.EvaluateAsync<double>("() => document.querySelector('.bit-ash-main').scrollTop");
+    }
+
     /// <summary>
     /// The site counts the pages read, each by its route and once: not the page the server draws first, nor an opened sheet,
     /// which leaves entries of the same page in the history (bitfabric-internal/specs/growth.md, Business metrics).
