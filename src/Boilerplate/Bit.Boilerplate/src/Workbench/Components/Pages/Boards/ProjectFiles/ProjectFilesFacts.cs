@@ -248,7 +248,7 @@ public static class ProjectFilesFacts
             },
             "dev-mcp-test": {
                 "type": "http",
-                "url": "https://use-your-test-api-server-url-here.com/dev-mcp"
+                "url": "https://use-your-test-api-server-url-here.com.invalid/dev-mcp"
             },
             "dev-mcp-production": {
                 // the same, with your Production api's address

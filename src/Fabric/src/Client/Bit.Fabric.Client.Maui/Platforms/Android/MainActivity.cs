@@ -11,7 +11,7 @@ namespace Bit.Fabric.Client.Maui.Platforms.Android;
 
 [IntentFilter([Intent.ActionView],
                         DataSchemes = ["https", "http"],
-                        DataHosts = ["use-your-web-app-url-here.com"],
+                        DataHosts = ["use-your-web-app-url-here.com.invalid"],
                         // the following app links will be opened in app instead of browser if the app is installed on Android device.
                         DataPaths = [PageUrls.Home],
                         DataPathPrefixes = [

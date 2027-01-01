@@ -154,9 +154,9 @@ public static class IDistributedApplicationBuilderExtensions
             // are only recorded: a connector makes no Cloudflare API call.
             var tunnel = builder.AddCloudflareTunnelConnector("cloudflare-tunnel")
                 .PublishAsDockerComposeService((_, service) => service.Restart = "unless-stopped");
-            serverWebProject.WithCloudflareTunnel(tunnel, hostname: "use-your-web-app-url-here.com", endpointName: "http", routeName: "serverweb-route");
+            serverWebProject.WithCloudflareTunnel(tunnel, hostname: "use-your-web-app-url-here.com.invalid", endpointName: "http", routeName: "serverweb-route");
             landingPageProject.WithCloudflareTunnel(tunnel, hostname: "bitfabric.co", endpointName: "http", routeName: "landingpage-route");
-            serverApiProject.WithCloudflareTunnel(tunnel, hostname: "use-your-api-server-url-here.com", endpointName: "http", routeName: "serverapi-route");
+            serverApiProject.WithCloudflareTunnel(tunnel, hostname: "use-your-api-server-url-here.com.invalid", endpointName: "http", routeName: "serverapi-route");
         }
 
         /// <summary>

@@ -31,7 +31,7 @@ public class SourceNameLeakTests
     /// Hosts the generated app legitimately owns, where a rewritten <c>Boilerplate</c> is either correct or harmless:
     /// the placeholder web-app url the template tells the user to replace, and localhost.
     /// </summary>
-    private static readonly string[] OwnHosts = ["use-your-web-app-url-here.com", "localhost", "0.0.0.1", "127.0.0.1"];
+    private static readonly string[] OwnHosts = ["use-your-web-app-url-here.com.invalid", "localhost", "0.0.0.1", "127.0.0.1"];
 
     private const string LowercaseSourceName = "boilerplate";
 
