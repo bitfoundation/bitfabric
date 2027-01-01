@@ -28,6 +28,8 @@ public sealed class SignInGate : IAsyncDisposable
 
     public const string StateCookiePrefix = "__Secure-bit-share-state-";
 
+    private const string NotCached = "private, no-store";
+
     private const int MaxCallbackBytes = 4 * 1024;
     private const int MaxStateCookieBytes = 4 * 1024;
     private const int NonceSize = 16;
@@ -179,7 +181,7 @@ public sealed class SignInGate : IAsyncDisposable
             || string.Equals(type.MediaType, "application/x-www-form-urlencoded", StringComparison.OrdinalIgnoreCase) is false
             || request.ContentLength > MaxCallbackBytes)
         {
-            Refuse(context, StatusCodes.Status400BadRequest, "the callback isn't a form posted to the link");
+            await RefuseAsync(context, StatusCodes.Status400BadRequest, "the callback isn't a form posted to the link");
             return;
         }
 
@@ -196,7 +198,7 @@ public sealed class SignInGate : IAsyncDisposable
         if (form is not { Count: 2 } || form.TryGetValue("state", out var states) is false || form.TryGetValue("assertion", out var assertions) is false
             || states is not [{ Length: > 0 } state] || assertions is not [{ Length: > 0 } assertion] || CloudflareSignIn.IsState(state) is false)
         {
-            Refuse(context, StatusCodes.Status400BadRequest, "the callback's form is malformed");
+            await RefuseAsync(context, StatusCodes.Status400BadRequest, "the callback's form is malformed");
             return;
         }
 
@@ -205,7 +207,7 @@ public sealed class SignInGate : IAsyncDisposable
 
         if (started is null || started.Length <= 8 + state.Length || Encoding.ASCII.GetString(started, 8, state.Length) != state || time.GetUtcNow() >= Expiry(started))
         {
-            Refuse(context, StatusCodes.Status400BadRequest, "the browser didn't start this sign-in, or started it over 10 minutes ago");
+            await RefuseAsync(context, StatusCodes.Status400BadRequest, "the browser didn't start this sign-in, or started it over 10 minutes ago");
             return;
         }
 
@@ -221,7 +223,7 @@ public sealed class SignInGate : IAsyncDisposable
         }
         catch (SignInRefusedException exp)
         {
-            Refuse(context, StatusCodes.Status403Forbidden, $"Cloudflare's sign-in wasn't let in: {exp.Message}");
+            await RefuseAsync(context, StatusCodes.Status403Forbidden, $"Cloudflare's sign-in wasn't let in: {exp.Message}");
             return;
         }
 
@@ -231,23 +233,32 @@ public sealed class SignInGate : IAsyncDisposable
         context.Response.Headers.Location = returnPath;
     }
 
-    private void Refuse(HttpContext context, int status, string why)
+    private Task RefuseAsync(HttpContext context, int status, string why)
     {
         log($"bit share: refused a sign-in: {why}");
         context.Response.StatusCode = status;
+
+        return context.Response.WriteAsync(status is StatusCodes.Status403Forbidden
+            ? "This link isn't open to that email address. Open the link again and sign in with the address it was sent to, or ask whoever sent it."
+            : "This sign-in took too long or didn't start here. Open the link again to sign in.");
     }
 
     private async Task ForwardAsync(HttpContext context)
     {
-        // The shared address can't set the gate's cookies, nor have a response cached past it
+        // The shared address can't set the gate's cookies, nor have a response cached past it, other than in the visitor's own browser
         context.Response.OnStarting(() =>
         {
             context.Response.Headers.SetCookie = context.Response.Headers.SetCookie.Where(c => IsGateCookie(CookieName(c)) is false).ToArray();
-            Isolate(context.Response.Headers);
+            context.Response.Headers.CacheControl = InTheBrowserAlone(context.Response.Headers.CacheControl.ToString());
             return Task.CompletedTask;
         });
 
-        await forwarder.SendAsync(context, destination, origin, Forwarding, GateTransformer.Instance);
+        var error = await forwarder.SendAsync(context, destination, origin, Forwarding, GateTransformer.Instance);
+
+        if (error is not ForwarderError.None && context.Response.HasStarted is false)
+        {
+            await context.Response.WriteAsync("The app behind this link isn't answering. Try again once it runs, or ask whoever sent you the link.");
+        }
     }
 
     private bool HasSession(HttpRequest request)
@@ -271,9 +282,22 @@ public sealed class SignInGate : IAsyncDisposable
         return path.StartsWith("//", StringComparison.Ordinal) || path.Contains('\\') || path == CallbackPath ? null : raw;
     }
 
+    private static string InTheBrowserAlone(string cacheControl)
+    {
+        if (Microsoft.Net.Http.Headers.CacheControlHeaderValue.TryParse(cacheControl, out var allowed) is false)
+            return NotCached;
+
+        allowed.Public = false;
+        allowed.Private = true;
+        allowed.PrivateHeaders.Clear();
+        allowed.SharedMaxAge = null;
+
+        return allowed.ToString();
+    }
+
     private static void Isolate(IHeaderDictionary headers)
     {
-        headers.CacheControl = "private, no-store";
+        headers.CacheControl = NotCached;
         headers["Referrer-Policy"] = "no-referrer";
     }
 

@@ -213,6 +213,12 @@ public static partial class Cloudflared
     /// <summary>Whether the line says Cloudflare's edge reached cloudflared, from which on the link opens.</summary>
     public static bool IsConnected(string line) => line.Contains("Registered tunnel connection", StringComparison.Ordinal);
 
+    /// <summary>
+    /// Whether the line says Cloudflare refused the tunnel, such as one it no longer has after the computer slept. cloudflared
+    /// goes on asking and doesn't end.
+    /// </summary>
+    public static bool IsRegistrationRefused(string line) => line.Contains("Register tunnel error", StringComparison.Ordinal);
+
     /// <summary>The message of a line cloudflared logs as an error.</summary>
     public static string? ErrorIn(string line) => ErrorRegex().Match(line) is { Success: true } match ? match.Groups["message"].Value.Trim() : null;
 

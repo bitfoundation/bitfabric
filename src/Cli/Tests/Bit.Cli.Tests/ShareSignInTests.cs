@@ -153,6 +153,7 @@ public class ShareSignInTests
         });
 
         Assert.AreEqual(HttpStatusCode.Forbidden, refused.StatusCode, signIn);
+        StringAssert.Contains(await refused.Content.ReadAsStringAsync(TestContext.CancellationToken), "Open the link again", signIn);
         Assert.IsFalse(refused.Headers.TryGetValues("Set-Cookie", out var cookies) && cookies.Any(c => c.StartsWith(SignInGate.SessionCookie, StringComparison.Ordinal)), signIn);
         Assert.IsEmpty(test.Origin.Requests, signIn);
     }
@@ -177,6 +178,7 @@ public class ShareSignInTests
 
         using var late = await test.CallbackAsync(startedState, test.Broker.Assertion(test.Clock.Now, startedState), stateCookie);
         Assert.AreEqual(HttpStatusCode.BadRequest, late.StatusCode, "A sign-in started over 10 minutes ago isn't let in.");
+        StringAssert.Contains(await late.Content.ReadAsStringAsync(TestContext.CancellationToken), "Open the link again");
     }
 
     [TestMethod]
@@ -196,7 +198,7 @@ public class ShareSignInTests
     }
 
     [TestMethod]
-    public async Task TheSharedAddress_Should_NeitherSetTheGatesCookiesNorHaveItsAnswersCached()
+    public async Task TheSharedAddress_Should_NeitherSetTheGatesCookiesNorHaveItsAnswersCachedOutsideTheVisitorsBrowser()
     {
         await using var test = await GateTest.StartAsync(["alice@example.com"]);
         using var signedIn = await test.SignInAsync("/");
@@ -205,8 +207,24 @@ public class ShareSignInTests
 
         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         CollectionAssert.AreEqual(new[] { "kept=1; path=/" }, response.Headers.GetValues("Set-Cookie").ToArray());
-        Assert.IsTrue(response.Headers.CacheControl is { Private: true, NoStore: true, Public: false, MaxAge: null }, response.Headers.CacheControl?.ToString());
-        Assert.AreEqual("no-referrer", response.Headers.GetValues("Referrer-Policy").Single());
+        Assert.IsTrue(response.Headers.CacheControl is { Private: true, NoStore: false, Public: false, SharedMaxAge: null, MaxAge: { Days: 365 } }, $"Only the visitor's own browser keeps what the shared address lets it keep: {response.Headers.CacheControl}");
+
+        using var silent = await test.SendAsync(HttpMethod.Get, "/", cookies: test.SessionCookie(signedIn));
+        Assert.IsTrue(silent.Headers.CacheControl is { Private: true, NoStore: true }, silent.Headers.CacheControl?.ToString());
+        Assert.AreEqual("same-origin", response.Headers.GetValues("Referrer-Policy").Single(), "The shared address's own policy stays.");
+    }
+
+    [TestMethod]
+    public async Task ASharedAddressThatIsDown_Should_GiveTheVisitorASentence()
+    {
+        await using var test = await GateTest.StartAsync(["alice@example.com"]);
+        using var signedIn = await test.SignInAsync("/");
+        await test.Origin.DisposeAsync();
+
+        using var response = await test.SendAsync(HttpMethod.Get, "/boards", cookies: test.SessionCookie(signedIn));
+
+        Assert.AreEqual(HttpStatusCode.BadGateway, response.StatusCode);
+        StringAssert.Contains(await response.Content.ReadAsStringAsync(TestContext.CancellationToken), "isn't answering");
     }
 
     [TestMethod]
@@ -357,7 +375,8 @@ public class ShareSignInTests
                 {
                     context.Response.Headers.Append("Set-Cookie", $"{SignInGate.SessionCookie}=planted; path=/");
                     context.Response.Headers.Append("Set-Cookie", "kept=1; path=/");
-                    context.Response.Headers.CacheControl = "public, max-age=31536000";
+                    context.Response.Headers.CacheControl = "public, max-age=31536000, s-maxage=600, immutable";
+                    context.Response.Headers["Referrer-Policy"] = "same-origin";
                 }
 
                 await context.Response.WriteAsync("origin");
