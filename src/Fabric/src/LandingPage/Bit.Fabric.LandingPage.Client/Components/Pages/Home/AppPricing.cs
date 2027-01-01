@@ -65,14 +65,19 @@ public static class AppPricing
     public static string Server => Euros(ServerMonthly);
 
     /// <summary>
-    /// An amount the way the page writes it in every language: €10, €2,000, €4.40. Isolated left to right where the language
-    /// is right to left, as its texts write theirs, or the € lands on the number's other side.
+    /// An amount the way the visitor's language writes one, as the page's texts do: €2,000, or 2.000 € in German. Isolated left
+    /// to right where the language is right to left, or the € lands on the number's other side.
     /// </summary>
     public static string Euros(decimal euros)
     {
-        var amount = "€" + euros.ToString(euros == decimal.Truncate(euros) ? "N0" : "N2", CultureInfo.InvariantCulture);
+        var culture = CultureInfo.CurrentUICulture;
+        var format = euros == decimal.Truncate(euros) ? "N0" : "N2";
 
-        return CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? $"\u2066{amount}\u2069" : amount;
+        if (culture.TextInfo.IsRightToLeft)
+            return $"\u2066€{euros.ToString(format, CultureInfo.InvariantCulture)}\u2069";
+
+        // 3 is .NET's pattern for the sign after the number, with a space between them
+        return culture.NumberFormat.CurrencyPositivePattern is 3 ? $"{euros.ToString(format, culture)}\u00A0€" : $"€{euros.ToString(format, culture)}";
     }
 
     public static AppPricingPlan[] Plans(IStringLocalizer<LandingStrings> l) =>
@@ -236,7 +241,7 @@ public static class AppPricing
         var perMonth = localizer[nameof(LandingStrings.AppHomeCostPerMonth)].Value;
         md.Append("### ").AppendLine(localizer[nameof(LandingStrings.AppHomeCostTitle)]).AppendLine();
         md.AppendLine(localizer[nameof(LandingStrings.AppHomeCostIntro)]).AppendLine();
-        md.Append("**€").Append(bill.Where(item => item.StartsOn).Sum(item => item.Euros)).Append(' ').Append(perMonth).AppendLine("**").AppendLine();
+        md.Append("**").Append(Euros(bill.Where(item => item.StartsOn).Sum(item => item.Euros))).Append(' ').Append(perMonth).AppendLine("**").AppendLine();
         foreach (var item in bill)
         {
             md.Append("- **").Append(item.Title).Append("**");
@@ -244,7 +249,7 @@ public static class AppPricing
             {
                 md.Append(" (").Append(localizer[nameof(LandingStrings.AppHomeCostOptional)]).Append(')');
             }
-            md.Append(": €").Append(item.Euros).Append(' ').Append(perMonth);
+            md.Append(": ").Append(Euros(item.Euros)).Append(' ').Append(perMonth);
             if (item.StartsOn is false)
             {
                 md.Append(", ").Append(localizer[nameof(LandingStrings.PricingNotInTotal)]);

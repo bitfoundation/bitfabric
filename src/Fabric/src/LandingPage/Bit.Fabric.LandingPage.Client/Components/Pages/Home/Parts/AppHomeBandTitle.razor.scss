@@ -11,6 +11,8 @@
 
 // Always a little visible, as a finger has no hover to find it with
 .ahb-link ::deep .ahb-icon {
+    // A letter of the last word's line, so it never stands on a line of its own
+    display: inline;
     opacity: .4;
     font-size: .75em;
     // Takes no room of the line, so a title that just fits doesn't leave its icon alone on the next one

@@ -26,7 +26,7 @@
 
     // On a phone, one under the other, with the icon beside the words so the tiles take less of the screen
     @include lt-sm {
-        flex-direction: row;
+        flex-flow: row wrap;
         gap: 1rem;
         padding: 1.25rem;
     }
@@ -43,8 +43,11 @@
     flex-direction: column;
     gap: .5rem;
     min-width: 0;
+    overflow-wrap: anywhere;
 
+    // With large letters there is no room beside the icon, and the words go under it
     @include lt-sm {
+        flex: 1 1 12rem;
         gap: .25rem;
     }
 }

@@ -3,6 +3,9 @@ article {
        rhythm lives here rather than in <br /> tags, which cannot be adjusted and double up around headings. */
     // A line the eye can follow back on a wide screen.
     max-width: 48rem;
+    margin-inline: auto;
+    // An address or a setting's name longer than a phone's line, with large letters.
+    overflow-wrap: anywhere;
 
     ul {
         margin: 0.25rem 0 1rem;

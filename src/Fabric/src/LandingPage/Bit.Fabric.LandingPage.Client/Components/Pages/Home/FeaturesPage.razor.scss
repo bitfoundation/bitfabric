@@ -24,7 +24,7 @@
 .ah-values {
     display: grid;
     // Six values: three by two at the page's widest, two by three, then one under the other, never one left alone
-    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
     gap: 1rem;
 }
 
@@ -47,7 +47,7 @@
 // bit Fabric itself and the two demos, side by side on a wide screen
 .ah-tries {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
     gap: 1rem;
 }
 
@@ -141,7 +141,7 @@
 
 .ah-steps {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
     gap: .75rem;
     margin: 0;
     padding: 0;
@@ -174,16 +174,16 @@
 
 .ah-numbers {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1rem;
     margin: 0;
 
     @include lt-md {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     @include lt-sm {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -194,6 +194,7 @@
     padding: 1.5rem;
     border-radius: $bit-shape-radius-surface;
     background: $bit-color-background-secondary;
+    overflow-wrap: anywhere;
 
     dt {
         color: $bit-color-foreground-secondary;

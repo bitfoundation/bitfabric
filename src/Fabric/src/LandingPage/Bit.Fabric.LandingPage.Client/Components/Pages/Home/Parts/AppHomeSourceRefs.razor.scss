@@ -5,7 +5,10 @@
     margin-inline-start: .125rem;
     // Apart from the words before it, or in Persian the number of a Latin word's source lands on the word's other side
     unicode-bidi: isolate;
-    white-space: nowrap;
+
+    @media (min-width: 20rem) {
+        white-space: nowrap;
+    }
 }
 
 ::deep .cmp-ref {

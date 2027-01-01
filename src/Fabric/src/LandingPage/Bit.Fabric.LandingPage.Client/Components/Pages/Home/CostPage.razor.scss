@@ -5,7 +5,10 @@
 .cs-refs {
     margin-inline-start: .125rem;
     unicode-bidi: isolate;
-    white-space: nowrap;
+
+    @media (min-width: 20rem) {
+        white-space: nowrap;
+    }
 }
 
 ::deep .cs-ref {
@@ -118,7 +121,7 @@
 
     @include lt-lg {
         @include no-lone-card(5, 3, 12rem);
-        grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr));
     }
 }
 
@@ -174,6 +177,7 @@
     color: $bit-color-foreground-secondary;
     font-size: $bit-typography-fs-sm;
     font-weight: $bit-typography-fw-medium;
+    overflow-wrap: anywhere;
 }
 
 .cs-bars {

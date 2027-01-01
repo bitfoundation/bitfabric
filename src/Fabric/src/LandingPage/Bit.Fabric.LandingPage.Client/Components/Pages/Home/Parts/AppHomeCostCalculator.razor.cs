@@ -29,7 +29,7 @@ public partial class AppHomeCostCalculator
         new("messages", localizer[nameof(LandingStrings.AppHomeCostMessages)], localizer[nameof(LandingStrings.AppHomeCostMessagesText)], 1, 45) { IsOptional = true },
         new("ai", "OpenAI", localizer[nameof(LandingStrings.AppHomeCostAiText)], 3, 80) { IsOptional = true },
         new("storage", localizer[nameof(LandingStrings.AppHomeCostStorage)], localizer[nameof(LandingStrings.AppHomeCostStorageText)], 1, 35) { IsOptional = true },
-        new("domain", localizer[nameof(LandingStrings.AppHomeCostDomain)], localizer[nameof(LandingStrings.AppHomeCostDomainText)], 2, 60),
+        new("domain", localizer[nameof(LandingStrings.AppHomeCostDomain)], localizer[nameof(LandingStrings.AppHomeCostDomainText)], 2, 60) { IsRequired = true },
         new("stores", localizer[nameof(LandingStrings.AppHomeCostStores)], localizer[nameof(LandingStrings.AppHomeCostStoresText)], 8, 25, StartsOn: false)
     ];
 

@@ -19,7 +19,7 @@
         <code class="fa-paste-text" dir="ltr">
             @foreach (var (word, i) in line.Text.Split(' ').Select((word, i) => (word, i)))
             {
-                @(i > 0 ? " " : null)<span class="@(word.Length > 32 ? "fa-word-long" : "fa-word")">@word</span>
+                @(i > 0 ? " " : null)<span class="fa-word">@word</span>
             }
         </code>
         <BitCopyButton Value="@line.Text" Text="@Localizer[nameof(LandingStrings.NewProjectCopy)]" CopiedText="@Localizer[nameof(LandingStrings.NewProjectCopied)]"
@@ -217,7 +217,7 @@
                         <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(LandingStrings.FeatureAuditCopyYourselfText)]</BitText>
                     </div>
                 </header>
-                <BitPivot Class="fa-pivot">
+                <BitPivot Class="fa-pivot" OverflowBehavior="BitPivotOverflowBehavior.Wrap">
                     <BitPivotItem HeaderText="Claude Code" Key="claude-code">
                         @lines(("Claude Code", AppFeatureAuditGuide.ClaudeCodeFolder))
                     </BitPivotItem>

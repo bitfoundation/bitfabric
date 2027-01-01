@@ -6,7 +6,7 @@
     <BitToggleButton Id="@ToggleId" Variant="BitVariant.Text" Size="BitSize.Small" Text="@Localizer[nameof(LandingStrings.AppHomeHow)]"
                      IconName="@BitIconName.Info" AriaMode="BitToggleButtonAriaMode.Expanded" AriaControls="@($"{Id}-content")"
                      @bind-Checked:get="isOpen" @bind-Checked:set="WrapHandled<bool>(Toggle)" />
-    <BitCollapse Id="@Id" @bind-Expanded:get="isOpen" @bind-Expanded:set="WrapHandled<bool>(Toggle)" HiddenUntilFound NoPadding LabelledBy="@ToggleId">
+    <BitCollapse Id="@Id" @bind-Expanded:get="isOpen" @bind-Expanded:set="WrapHandled<bool>(Toggle)" HiddenUntilFound NoPadding Class="ahh-open" LabelledBy="@ToggleId">
         <BitText Typography="BitTypography.Body2" Class="ahh-text">@Text</BitText>
     </BitCollapse>
 </div>

@@ -36,7 +36,8 @@
     // The numbers of a fact's sources, in the order the page lists them, each leading to its entry in the list
     RenderFragment<string[]> refs = sources => @<AppHomeSourceRefs PageIds="ids" Ids="sources" />;
 
-    RenderFragment<CompareSubject> cardLink = page => @<BitLink Href="@LandingCultures.GetCurrentCultureUrl(page.Url)" Class="cmp-card-link">
+    RenderFragment<CompareSubject> cardLink = page => @<BitLink Href="@LandingCultures.GetCurrentCultureUrl(page.Url)" Class="cmp-card-link"
+                                                            AriaLabel="@($"{Localizer[nameof(LandingStrings.CompareSeeComparison)]}: {page.Name}")">
         @Localizer[nameof(LandingStrings.CompareSeeComparison)]
         <BitIcon IconName="@BitIconName.Forward" FlipRtl Class="cmp-forward-icon" />
     </BitLink>;
@@ -73,6 +74,7 @@
         </BitText>
         <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary" Class="ah-hero-lead">@subject.Answer</BitText>
         <div class="ah-actions">
+            <BitButton Href="@GetStartedUrl" IconName="@BitIconName.Rocket">@Localizer[nameof(LandingStrings.AppHomeGetStarted)]</BitButton>
             <BitButton Variant="BitVariant.Text" Href="@InPage("sources")" IconName="@BitIconName.ReportDocument">@Localizer[nameof(LandingStrings.CompareWhereFrom)]</BitButton>
             @if (subject.LeadsToAgents)
             {
@@ -112,8 +114,9 @@
                         @for (var i = 0; i < row.Cells.Length; i++)
                         {
                             var fact = row.Cells[i];
-                            @* The label shows only on a phone, where the column headers are gone *@
-                            <td role="cell" data-label="@columns[i].Name" class="@(i == row.Cells.Length - 1 ? "is-ours" : null)">
+                            @* The label shows only on a phone, where the column headers are gone; the first row's says what the header does *@
+                            var label = row.Topic is CompareTopic.DoesWell && columns[i].Note is { } note ? $"{columns[i].Name} ({note})" : columns[i].Name;
+                            <td role="cell" data-label="@label" class="@(i == row.Cells.Length - 1 ? "is-ours" : null)">
                                 <div class="ah-compare-cell">
                                     @if (row.Topic is CompareTopic.DoesWell)
                                     {
