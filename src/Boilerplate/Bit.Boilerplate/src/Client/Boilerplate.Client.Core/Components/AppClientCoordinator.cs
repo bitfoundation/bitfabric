@@ -22,6 +22,7 @@ public partial class AppClientCoordinator : AppComponentBase
     [AutoInject] private Notification notification = default!;
     [AutoInject] private ThemeService themeService = default!;
     [AutoInject] private AppHubConnection hubConnection = default!;
+    [AutoInject] private IRetryPolicy signalRRetryPolicy = default!;
     [AutoInject] private SignInModalService signInModalService = default!;
     //#endif
     [AutoInject] private IBelemetry belemetry = default!;
@@ -309,7 +310,7 @@ public partial class AppClientCoordinator : AppComponentBase
             List<Task> propagations = [];
 
             //#if (signalR == true)
-            _ = WrapHandled(EnsureSignalRStarted)();
+            _ = WrapHandled(KeepStartingSignalR)();
             //#endif
 
             //#if (notification == true)
@@ -486,7 +487,7 @@ public partial class AppClientCoordinator : AppComponentBase
         hubConnection.Reconnected += HubConnectionConnected;
         hubConnection.Reconnecting += HubConnectionStateChange;
 
-        // WithAutomaticReconnect only brings back a connection that was open once.
+        // Sooner than KeepStartingSignalR's next try.
         unsubscribes.Add(PubSubService.Subscribe(ClientAppMessages.IS_ONLINE_CHANGED, async payload =>
         {
             var isBackOnline = isOnline is false && payload is true;
@@ -500,6 +501,30 @@ public partial class AppClientCoordinator : AppComponentBase
     }
 
     private bool? isOnline;
+
+    /// <summary>
+    /// WithAutomaticReconnect only brings back a connection that was open once, so the first start is tried again here, with
+    /// the same waits, until it opens or the user changes.
+    /// </summary>
+    private async Task KeepStartingSignalR()
+    {
+        var cancellationToken = CurrentCancellationToken;
+        var startedAt = Stopwatch.GetTimestamp();
+
+        await EnsureSignalRStarted();
+
+        for (var retries = 0; hubConnection.IsConnected is false; retries++)
+        {
+            var delay = signalRRetryPolicy.NextRetryDelay(new() { PreviousRetryCount = retries, ElapsedTime = Stopwatch.GetElapsedTime(startedAt) });
+
+            await Task.Delay(delay!.Value, cancellationToken);
+
+            if (hubConnection.IsConnected is false)
+            {
+                await EnsureSignalRStarted();
+            }
+        }
+    }
 
     private async Task EnsureSignalRStarted()
     {

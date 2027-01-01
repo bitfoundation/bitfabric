@@ -191,11 +191,13 @@ public class AppHubConnectionTests
     }
 
     /// <summary>
-    /// The app starts the connection once, a few seconds in. When that try meets an outage, the connection is started again
-    /// as soon as the app reaches its server.
+    /// The app starts the connection a few seconds in. When that try meets an outage, the connection is started again as soon
+    /// as the app reaches its server, and by itself while the user does nothing that calls it.
     /// </summary>
     [TestMethod]
-    public async Task AFirstStartThatFails_Should_BeTriedAgainOnceTheAppIsBackOnline()
+    [DataRow(true)]
+    [DataRow(false)]
+    public async Task AFirstStartThatFails_Should_BeTriedAgainOnceTheAppIsBackOnline(bool callsTheServer)
     {
         var cancellationToken = TestContext.CancellationToken;
         var outage = new HubOutage();
@@ -222,7 +224,10 @@ public class AppHubConnectionTests
         await failed.Task.WaitAsync(TimeSpan.FromSeconds(30), cancellationToken);
         outage.End();
 
-        await ctx.Services.GetRequiredService<SavedAppSettingsService>().Refresh(cancellationToken); // Any call to the server
+        if (callsTheServer)
+        {
+            await ctx.Services.GetRequiredService<SavedAppSettingsService>().Refresh(cancellationToken); // Any call to the server
+        }
 
         for (var start = Stopwatch.GetTimestamp(); hubConnection.IsConnected is false;)
         {
