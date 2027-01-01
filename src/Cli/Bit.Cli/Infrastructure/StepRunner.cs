@@ -127,6 +127,12 @@ public sealed class StepRunner(CliServices cli)
     {
         cli.Console.Step(result.Status, result.Title, result.Detail);
         WriteAttempt(result);
+
+        if (result.Hint is not null)
+        {
+            cli.Console.StepHint(result.Hint);
+        }
+
         cli.Log.Write($"== {id}: {result.Status} {result.Title} {result.Detail}");
         reports.Add(new StepReport(id, result, TimeSpan.Zero));
     }

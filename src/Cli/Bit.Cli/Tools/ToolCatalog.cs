@@ -53,7 +53,7 @@ public static partial class ToolCatalog
             }
         }));
 
-        var checks = applicable.Select((tool, i) => new ToolCheck(tool, statuses[i], tool.IsNeeded(context), tool.Why(context), statuses[i].IsSatisfied ? null : tool.PlanInstall(context, statuses[i]), tool.ManualInstructions(context, statuses[i]))).ToList();
+        var checks = applicable.Select((tool, i) => new ToolCheck(tool, statuses[i], tool.IsNeeded(context), tool.Why(context), statuses[i].IsSatisfied ? null : tool.PlanInstall(context, statuses[i]), tool.ManualInstructions(context, statuses[i])) { Required = tool.IsRequired(context) }).ToList();
 
         var dockerMissing = checks.Any(c => c.Tool is DockerTool && c.Status.State is ToolState.Missing);
         checks.RemoveAll(c => c.Tool is WslTool && dockerMissing is false);
@@ -370,7 +370,7 @@ public static partial class ToolCatalog
 
         public override string Name => "Git";
 
-        public override string Why(ToolContext context) => context.Needs.ClonesProject ? "clones the project" : "version control, and the main branch of the new project";
+        public override string Why(ToolContext context) => context.Needs.ClonesProject ? "clones the project" : "version control";
 
         public override bool IsNeeded(ToolContext context) => true;
 
@@ -649,6 +649,8 @@ public static partial class ToolCatalog
 
         public override bool IsNeeded(ToolContext context) => context.Needs.Aspire;
 
+        public override bool IsRequired(ToolContext context) => context.Needs.ContainersRequired;
+
         public override async Task<ToolStatus> DetectAsync(ToolContext context, CancellationToken cancellationToken)
         {
             var result = await context.RunAsync("wsl.exe", ["--status"], cancellationToken, environment: new Dictionary<string, string?> { ["WSL_UTF8"] = "1" });
@@ -704,12 +706,15 @@ public static partial class ToolCatalog
             { Aspire: false } => "runs containers; this project doesn't need it without Aspire",
             { ContainersRequired: true, Containers.Count: > 0 } needs => $"Aspire runs {Join(needs.Containers)} in containers",
             { Containers.Count: > 0 } needs => $"Aspire runs {Join(needs.Containers)} in containers; the app also runs without them",
-            _ => "Aspire runs the database, Keycloak, Mailpit and other resources in containers"
+            { ContainersRequired: true } => "Aspire runs the project's database or other resources in containers",
+            _ => "Aspire runs resources such as Mailpit in containers; the app also runs without them"
         };
 
         private static string Join(IReadOnlyList<string> items) => items.Count == 1 ? items[0] : $"{string.Join(", ", items.SkipLast(1))} and {items[^1]}";
 
         public override bool IsNeeded(ToolContext context) => context.Needs.Aspire;
+
+        public override bool IsRequired(ToolContext context) => context.Needs.ContainersRequired;
 
         public override async Task<ToolStatus> DetectAsync(ToolContext context, CancellationToken cancellationToken)
         {
@@ -934,11 +939,13 @@ public static partial class ToolCatalog
             {
                 ToolId = "docker",
                 Title = "Install Colima and Docker",
+                Partial = new PartialSuccess(DockerEngineDidntAnswer, $"it didn't answer within {DockerEngineWaitSeconds / 60} minutes", "Aspire needs it running; colima start starts it.", StepStatus.Warning),
                 Commands =
                 [
                     new ProcessSpec { FileName = brew, Arguments = ["install", "colima", "docker", "docker-buildx"], Timeout = TimeSpan.FromMinutes(30) },
                     new ProcessSpec { FileName = "/bin/sh", Arguments = ["-c", "mkdir -p \"$HOME/.docker/cli-plugins\" && ln -sfn \"$(\"$0\" --prefix)/opt/docker-buildx/bin/docker-buildx\" \"$HOME/.docker/cli-plugins/docker-buildx\"", brew] },
-                    new ProcessSpec { FileName = "/bin/sh", Arguments = ["-c", "colima=\"$(dirname \"$0\")/colima\" && \"$colima\" start --cpu 4 --memory 6 --mount \"$HOME:w\" --mount /var/folders:w && \"$colima\" stop && \"$0\" services start colima", brew], Timeout = TimeSpan.FromMinutes(30) }
+                    new ProcessSpec { FileName = "/bin/sh", Arguments = ["-c", "colima=\"$(dirname \"$0\")/colima\" && \"$colima\" start --cpu 4 --memory 6 --mount \"$HOME:w\" --mount /var/folders:w && \"$colima\" stop && \"$0\" services start colima", brew], Timeout = TimeSpan.FromMinutes(30) },
+                    WaitForDockerEngine(context.Environment)
                 ]
             };
         }
@@ -1372,9 +1379,11 @@ public static partial class ToolCatalog
 
         public override bool AppliesInCi(ToolContext context) => false;
 
-        public override string Why(ToolContext context) => "bit share runs it to give a local address a link that opens on a phone or another computer";
+        public override string Why(ToolContext context) => "bit share runs it to give a local address a link that opens on a phone or another computer, through Cloudflare and under its terms";
 
         public override bool IsNeeded(ToolContext context) => true;
+
+        public override bool IsRequired(ToolContext context) => false;
 
         public override Task<ToolStatus> DetectAsync(ToolContext context, CancellationToken cancellationToken)
         {

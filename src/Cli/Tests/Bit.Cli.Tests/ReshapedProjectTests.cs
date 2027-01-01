@@ -491,12 +491,13 @@ public class ReshapedProjectTests
         StringAssert.Contains(host.FlatOutput, "--client-core");
         StringAssert.Contains(host.FlatOutput, "--web");
 
-        var before = host.Output.Length;
+        var before = host.FlatOutput.Length;
 
         Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("doctor", "--project", directory, "--client-core", "src/Client/Shop.Client.Shared", "--web", web), host.Output);
 
-        var output = host.Output[before..];
-        Assert.IsFalse(output.Contains("--client-core", StringComparison.Ordinal) || output.Contains("--web", StringComparison.Ordinal), output);
+        string[] output = host.FlatOutput[before..].Split("Install what's missing with ");
+        Assert.IsFalse(output[0].Contains("--client-core", StringComparison.Ordinal) || output[0].Contains("--web", StringComparison.Ordinal), output[0]);
+        StringAssert.Contains(output[1], "--client-core src/Client/Shop.Client.Shared --web", "The command it offers is about the same project.");
     }
 
     [TestMethod]

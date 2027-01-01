@@ -1,5 +1,6 @@
 ﻿using System.CommandLine;
 using Bit.Cli.Templates;
+using Bit.Cli.Tools;
 
 namespace Bit.Cli.Commands;
 
@@ -14,7 +15,7 @@ public sealed class SharedOptions
 
     public Option<string[]> Tools { get; } = new("--tools")
     {
-        Description = "Tools to install when missing, e.g. node,docker,vscode. Default: the ones the project needs. none installs nothing.",
+        Description = $"Tools to install when missing: {string.Join(", ", ToolCatalog.All.Select(tool => tool.Id))}. Default: the ones the project needs. none installs nothing.",
         AllowMultipleArgumentsPerToken = true,
         HelpName = "node,docker,..."
     };

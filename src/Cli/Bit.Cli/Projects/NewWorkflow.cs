@@ -449,6 +449,7 @@ public sealed partial class NewWorkflow(CliServices cli)
 
     public static ToolContext CreateToolContext(CliServices cli, ToolNeeds needs)
     {
+        ToolInstaller.AddNewFolders(cli.Environment);
         return new ToolContext(cli.Environment, cli.Runner, needs, PackageManagers.Detect(cli.Environment, cli.Runner));
     }
 
@@ -511,7 +512,7 @@ public sealed partial class NewWorkflow(CliServices cli)
             return [.. missing.Where(c => c.Needed)];
 
         cli.Console.Out.WriteLine();
-        cli.Console.Out.MarkupLine("[bold]Missing on this machine[/] [grey](checked ones are needed by this project)[/]");
+        cli.Console.Out.MarkupLine("[bold]Missing on this machine[/] [grey](the checked ones are recommended for this project)[/]");
 
         return cli.Prompter.MultiSelect("Install these?", missing, missing.Where(c => c.Needed), c => DescribeTool(c));
     }
@@ -521,7 +522,7 @@ public sealed partial class NewWorkflow(CliServices cli)
         var state = check.Status.State switch
         {
             ToolState.Outdated => $" (found {check.Status.Version}, {check.Status.Detail})",
-            ToolState.NotRunning => " (installed, not running)",
+            ToolState.NotRunning => $" ({check.Status.Detail ?? "installed, not running"})",
             ToolState.NeedsRepair => $" ({check.Status.Detail})",
             _ => ""
         };
@@ -705,29 +706,8 @@ public sealed partial class NewWorkflow(CliServices cli)
 
     private static void WriteSummary(CliServices cli, StepRunner steps, ProjectContext context, TimeSpan elapsed, bool setupSkipped)
     {
-        var failed = steps.Reports.Count(r => r.Result.Status is StepStatus.Failed);
-        var warnings = steps.Reports.Count(r => r.Result.Status is StepStatus.Warning);
-        var attention = failed > 0 ? $", {failed} step{(failed == 1 ? "" : "s")} failed" : warnings > 0 ? $", {warnings} step{(warnings == 1 ? " needs" : "s need")} a look" : "";
-
-        cli.Console.Out.WriteLine();
-        cli.Console.Out.MarkupLine($"  {(failed > 0 ? $"[yellow bold]{Markup.Escape(context.Name)} isn't ready yet[/]" : $"[green bold]{Markup.Escape(context.Name)} is ready[/]")}[grey]{attention} in {CliConsole.FormatDuration(elapsed)}[/]");
-
-        var setup = SetupCommands(cli, context.Directory);
-        var toFinish = steps.Reports.Where(r => r.Result is { FollowUp: not null, Status: StepStatus.Failed or StepStatus.Warning })
-            .GroupBy(r => r.Result.Status is StepStatus.Failed && notInSetup.Contains(r.Id) is false ? setup : r.Result.FollowUp!).ToList();
-
-        if (toFinish.Count > 0)
-        {
-            cli.Console.Out.WriteLine();
-            cli.Console.Out.MarkupLine("  [bold]To finish[/]");
-
-            foreach (var group in toFinish)
-            {
-                cli.Console.Out.MarkupLine($"  [grey]{Markup.Escape(string.Join(", ", group.Select(r => r.Result.Title)))}:[/]");
-                cli.Console.Commands(group.Key);
-            }
-        }
-
+        WriteHeadline(cli, steps, context.Name, elapsed);
+        WriteToFinish(cli, steps, SetupCommands(cli, context.Directory));
         cli.Console.Out.WriteLine();
 
         var folder = Markup.Escape(ProcessSpec.ShellQuote(ProjectLocation.ForDisplay(cli.Environment.CurrentDirectory, context.Directory), cli.Environment.Os));
@@ -746,15 +726,50 @@ public sealed partial class NewWorkflow(CliServices cli)
 
         cli.Console.Out.MarkupLine("  [bold]Docs[/]       https://bitfabric.co");
 
-        if (failed > 0 || warnings > 0)
+        if (steps.Reports.Any(r => r.Result.Status is StepStatus.Failed or StepStatus.Warning))
         {
-            WriteLog(cli, failed > 0);
+            WriteLog(cli, steps.AnyFailed);
         }
 
         cli.Console.Out.WriteLine();
     }
 
-    private static void WriteLog(CliServices cli, bool failed)
+    public static void WriteHeadline(CliServices cli, StepRunner steps, string name, TimeSpan elapsed)
+    {
+        var failed = steps.Reports.Count(r => r.Result.Status is StepStatus.Failed);
+        var warnings = steps.Reports.Count(r => r.Result.Status is StepStatus.Warning);
+        var attention = failed > 0 ? $", {failed} step{(failed == 1 ? "" : "s")} failed" : warnings > 0 ? $", {warnings} step{(warnings == 1 ? " needs" : "s need")} a look" : "";
+
+        cli.Console.Out.WriteLine();
+        cli.Console.Out.MarkupLine($"  {(failed > 0 ? $"[yellow bold]{Markup.Escape(name)} isn't ready yet[/]" : $"[green bold]{Markup.Escape(name)} is ready[/]")}[grey]{attention} in {CliConsole.FormatDuration(elapsed)}[/]");
+    }
+
+    /// <summary>What the steps left to the user, each under its title.</summary>
+    /// <param name="setup">The bit setup command that does a failed step again, when the steps are bit new's.</param>
+    public static void WriteToFinish(CliServices cli, StepRunner steps, string? setup = null)
+    {
+        var toFinish = steps.Reports.Where(r => r.Result is { FollowUp: not null, Status: StepStatus.Failed or StepStatus.Warning })
+            .GroupBy(r => setup is not null && r.Result.Status is StepStatus.Failed && notInSetup.Contains(r.Id) is false ? setup : r.Result.FollowUp!).ToList();
+
+        if (toFinish.Count > 0 || cli.HasNewPath)
+        {
+            cli.Console.Out.WriteLine();
+            cli.Console.Out.MarkupLine("  [bold]To finish[/]");
+        }
+
+        foreach (var group in toFinish)
+        {
+            cli.Console.Out.MarkupLine($"  [grey]{Markup.Escape(string.Join(", ", group.Select(r => r.Result.Title)))}:[/]");
+            cli.Console.Commands(group.Key);
+        }
+
+        if (cli.HasNewPath)
+        {
+            cli.Console.Out.MarkupLine("  Open a new terminal, which finds the tools bit has just installed.");
+        }
+    }
+
+    public static void WriteLog(CliServices cli, bool failed)
     {
         cli.Console.Out.WriteLine();
 

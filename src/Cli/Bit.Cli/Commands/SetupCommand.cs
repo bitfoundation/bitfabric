@@ -284,14 +284,12 @@ public static class SetupCommand
 
     private static int WriteSummary(CliServices cli, StepRunner steps, string name, TimeSpan elapsed)
     {
-        cli.Console.Out.WriteLine();
-        cli.Console.Out.MarkupLine(steps.AnyFailed
-            ? $"  [yellow bold]{Markup.Escape(name)} needs a look[/] [grey]in {CliConsole.FormatDuration(elapsed)}[/]"
-            : $"  [green bold]{Markup.Escape(name)} is ready[/] [grey]in {CliConsole.FormatDuration(elapsed)}[/]");
+        NewWorkflow.WriteHeadline(cli, steps, name, elapsed);
+        NewWorkflow.WriteToFinish(cli, steps);
 
-        foreach (var followUp in steps.Reports.Select(r => r.Result).Where(r => r.FollowUp is not null && r.Status is StepStatus.Failed or StepStatus.Warning))
+        if (steps.Reports.Any(r => r.Result.Status is StepStatus.Failed or StepStatus.Warning))
         {
-            cli.Console.Commands(followUp.FollowUp!);
+            NewWorkflow.WriteLog(cli, steps.AnyFailed);
         }
 
         return steps.AnyFailed ? CliApp.ExitFailed : CliApp.ExitOk;

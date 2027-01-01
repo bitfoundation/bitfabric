@@ -35,7 +35,7 @@ It needs a .NET 10 SDK or later. `dnx` asks once before it downloads the package
 14. Starts the project once with Aspire, `aspire start`, so the container images are pulled and the containers and the database are made, and the next start, from your IDE or its AI agent, is fast. It waits until the servers are healthy and every container that starts with them has started, and while it waits, shows which resources are still starting or unhealthy, stops waiting as soon as one fails to start, and gives up after 30 minutes when none has failed and they still aren't healthy, keeping the images it pulled. Then it stops the project, unless another `aspire start` of it, such as your AI agent's, took over: Aspire stops the running one first, so bit leaves that one running. A project that runs already isn't started again. It asks `aspire doctor` first whether Aspire can use Docker or Podman. Without one, a project whose servers wait for a container (SQL Server, PostgreSQL, MySQL or Redis) isn't started, with why and how to fix it, and any other project has nothing to get ready, so it isn't started either. bit opens no browser: run the project from your IDE, or with `bit run`. Without Aspire, and in CI, nothing starts.
 15. Once any native app is picked, installs their build support (.NET's MAUI workload) and the Android SDK, checks on macOS that Xcode is the one the project's .NET for iOS asks for, restores the whole `.slnx`, and builds each project that `Web.slnf` leaves out: Client.Maui, with every app it targets on this OS, Client.Windows and Client.Linux. The IDE is open meanwhile, and the app may be running from it: a running app locks its build output on Windows, so bit builds only these projects rather than the whole solution again, and the running app's output is left alone.
 
-A step that fails stops only the steps that need it, and the summary lists the commands that finish the rest. The first run takes ten minutes or more, mostly downloads, build support and the first build.
+A step that fails stops only the steps that need it, and the summary lists the commands that finish the rest. The first run takes ten minutes or more, mostly downloads, build support, the first build and the first start.
 
 ```bash
 bit new Contoso.Shop
@@ -253,7 +253,7 @@ bit doctor
 bit doctor --fix
 ```
 
-Checks the tools a project needs, inside a project for that project's own needs, and offers to install what's missing with `--fix`. On Windows it also checks that Podman's machine gives containers memory limits, and `--fix` repairs a machine that doesn't, keeping its volumes. It exits with code 3 when something needed is missing.
+Checks the tools a project needs, inside a project for that project's own needs. With `--fix` it asks which of the missing ones to install, or, with `--yes` or without a terminal, installs the ones it recommends; then it checks again and lists what is left to you. On Windows it also checks that Podman's machine gives containers memory limits, and `--fix` repairs a machine that doesn't, keeping its volumes. It exits with code 3 when something the project can't be built and run without is missing. What's only recommended, such as cloudflared, or a container runtime for a project that runs without one, doesn't fail it.
 
 ## bit trust
 

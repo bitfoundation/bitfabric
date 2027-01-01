@@ -14,6 +14,7 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
 
     public async Task InstallAsync(IReadOnlyList<ToolCheck> selected, ToolContext context, CancellationToken cancellationToken)
     {
+        var before = PathFolders();
         var afterHomebrew = context.Environment.IsMacOS && context.PackageManagers.Brew is null && selected.Any(c => c.Tool.Id is "homebrew" && c.Action is not null);
         var withActions = selected.Where(c => c.Action is not null || afterHomebrew).ToList();
 
@@ -97,7 +98,7 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
                 if (action.Elevation is Elevation.Sudo && sudoReady is false)
                 {
                     var commands = string.Join('\n', action.Commands.Select(c => "sudo " + c.ShellCommandLine(cli.Environment.Os)));
-                    steps.Add(action.ToolId, StepResult.Warning($"{action.Title} needs sudo", "run it yourself", commands, commands));
+                    steps.Add(action.ToolId, StepResult.Warning($"{action.Title} needs sudo", "run it yourself", commands));
                     continue;
                 }
 
@@ -113,7 +114,10 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
         }
 
         RefreshPath();
+        cli.HasNewPath |= PathFolders().Except(before).Except(firstOnPath).Any();
     }
+
+    private string[] PathFolders() => (cli.Environment.GetVariable("PATH") ?? "").Split(Path.PathSeparator);
 
     private async Task RunActionAsync(ToolAction action, bool useSudo, CancellationToken cancellationToken, Func<CancellationToken, Task<ToolStatus>>? detect = null, AdministratorSession? administrator = null)
     {
@@ -216,10 +220,11 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
             if (after is { State: ToolState.NeedsRepair })
                 return StepResult.Warning(done, "it still needs a repair", hint: after.Detail);
 
+            if (after is { State: ToolState.NotRunning })
+                return StepResult.Warning(done, after.Detail ?? "it isn't running yet");
+
             if (succeeded)
-                return action.AfterInstall is null || action.Optional
-                    ? StepResult.Succeeded(done, action.AfterInstall ?? action.Note)
-                    : StepResult.Warning(done, action.AfterInstall, hint: action.AfterInstall);
+                return Done(action);
 
             if (action.Partial is { } partial && last is { NotFound: false, TimedOut: false } && last.ExitCode == partial.ExitCode)
                 return new StepResult { Status = partial.Status, Title = done, Detail = partial.Detail, Hint = partial.Hint };
@@ -295,7 +300,7 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
             foreach (var action in actions)
             {
                 var commands = string.Join('\n', action.Commands.Select(c => c.ShellCommandLine(cli.Environment.Os)));
-                steps.Add(action.ToolId, StepResult.Warning($"{action.Title} needs administrator rights", "run it in an elevated terminal", commands, commands));
+                steps.Add(action.ToolId, StepResult.Warning($"{action.Title} needs administrator rights", "run it in PowerShell as administrator", commands));
             }
 
             return;
@@ -319,9 +324,7 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
             }
             else if (exitCodes.TryGetValue(action.ToolId, out var exitCode) && action.SuccessExitCodes.Contains(exitCode))
             {
-                steps.Add(action.ToolId, action.AfterInstall is null || action.Optional
-                    ? StepResult.Succeeded(done, action.AfterInstall ?? action.Note)
-                    : StepResult.Warning(done, action.AfterInstall));
+                steps.Add(action.ToolId, Done(action));
             }
             else
             {
@@ -619,6 +622,13 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
 
     private void RefreshPath()
     {
+        AddNewFolders(cli.Environment);
+        cli.Environment.PrependToPath(firstOnPath, moveToFront: true);
+    }
+
+    /// <summary>Adds the folders installers put on PATH to this run's, since a terminal that was open before them doesn't know them.</summary>
+    public static void AddNewFolders(CliEnvironment environment)
+    {
         var directories = new List<string>();
 
         if (OperatingSystem.IsWindows())
@@ -635,15 +645,23 @@ public sealed class ToolInstaller(CliServices cli, StepRunner steps)
             directories.AddRange(["/opt/homebrew/bin", "/usr/local/bin"]);
         }
 
-        directories.Add(Path.Combine(cli.Environment.HomeDirectory, ".aspire", "bin"));
-        directories.Add(Path.Combine(cli.Environment.HomeDirectory, ".dotnet", "tools"));
-        cli.Environment.PrependToPath(directories);
-        cli.Environment.PrependToPath(firstOnPath, moveToFront: true);
+        directories.Add(Path.Combine(environment.HomeDirectory, ".aspire", "bin"));
+        directories.Add(Path.Combine(environment.HomeDirectory, ".dotnet", "tools"));
+        environment.PrependToPath(directories);
+    }
+
+    private static StepResult Done(ToolAction action)
+    {
+        var title = DoneTitle(action.Title);
+
+        return action.AfterInstall is null || action.Optional
+            ? StepResult.Succeeded(title, action.Note, hint: action.AfterInstall)
+            : StepResult.Warning(title, action.AfterInstall, followUp: action.AfterInstall);
     }
 
     private static string DoneTitle(string title)
     {
-        foreach (var (present, past) in new[] { ("Install ", "Installed "), ("Update ", "Updated "), ("Start ", "Started "), ("Enable ", "Enabled "), ("Trust ", "Trusted "), ("Turn on ", "Turned on "), ("Move ", "Moved ") })
+        foreach (var (present, past) in new[] { ("Install ", "Installed "), ("Add ", "Added "), ("Update ", "Updated "), ("Start ", "Started "), ("Enable ", "Enabled "), ("Trust ", "Trusted "), ("Turn on ", "Turned on "), ("Move ", "Moved ") })
         {
             if (title.StartsWith(present, StringComparison.Ordinal))
                 return past + title[present.Length..];

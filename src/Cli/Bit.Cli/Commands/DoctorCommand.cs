@@ -11,7 +11,7 @@ public static class DoctorCommand
 {
     public static Command Create(Func<CliServices> services)
     {
-        var fixOption = new Option<bool>("--fix") { Description = "Offer to install what's missing." };
+        var fixOption = new Option<bool>("--fix") { Description = "Install what's missing: bit asks which first, and without a terminal or with --yes installs what's needed." };
         var platformsOption = new Option<string[]>("--platforms") { Description = "Also check what these platforms need: android, ios, macos, windows, linux.", AllowMultipleArgumentsPerToken = true, HelpName = "android,..." };
         var yesOption = new Option<bool>("--yes", "-y") { Description = "With --fix, install what's needed without asking." };
 
@@ -56,15 +56,17 @@ public static class DoctorCommand
             }
 
             var project = projectName is null ? null : ProjectContext.At(directory, projectName, parts);
-            var aspire = project is null || Directory.Exists(project.AppHostDirectory);
-            var requirements = project is null ? TemplateRequirements.Embedded.For(new TemplateSelection(TemplateManifest.Embedded)) : TemplateRequirements.FromProject(project);
+            var newProject = new TemplateSelection(TemplateManifest.Embedded);
+            var aspire = project is null ? newProject.Aspire : Directory.Exists(project.AppHostDirectory);
+            var requirements = project is null ? TemplateRequirements.Embedded.For(newProject) : TemplateRequirements.FromProject(project);
             var needs = new ToolNeeds
             {
                 Aspire = aspire,
-                ContainersRequired = aspire && project is not null && ProjectContext.AppHostNeedsContainers(project.AppHostDirectory),
+                Containers = project is null ? newProject.AspireContainers() : [],
+                ContainersRequired = project is null ? newProject.NeedsContainers : aspire && ProjectContext.AppHostNeedsContainers(project.AppHostDirectory),
                 NativeWebAssembly = project is not null && project.UsesNativeWebAssembly,
                 Platforms = platforms,
-                Ide = IdeLocator.FindAll(cli.Environment, cli.Runner).FirstOrDefault()?.Id,
+                Ide = IdeLocator.FindVsCode(cli.Environment, cli.Runner)?.Id ?? IdeLocator.None,
                 Sdk = requirements.Sdk,
                 NodeMajor = requirements.NodeMajor,
                 AspireVersion = requirements.Aspire
@@ -91,14 +93,20 @@ public static class DoctorCommand
 
             foreach (var check in checks)
             {
-                var symbol = check.Status.IsSatisfied ? $"[green]{cli.Console.OkSymbol}[/]" : check.Needed ? $"[red]{cli.Console.FailSymbol}[/]" : $"[grey]{cli.Console.SkipSymbol}[/]";
+                var symbol = check switch
+                {
+                    { Status.IsSatisfied: true } => $"[green]{cli.Console.OkSymbol}[/]",
+                    { Required: true } => $"[red]{cli.Console.FailSymbol}[/]",
+                    { Needed: true } => $"[yellow]{cli.Console.WarnSymbol}[/]",
+                    _ => $"[grey]{cli.Console.SkipSymbol}[/]"
+                };
                 var found = check.Status.State switch
                 {
                     ToolState.Installed => check.Status.Version ?? "yes",
-                    ToolState.NotRunning => "not running",
+                    ToolState.NotRunning => check.Status.Detail ?? "not running",
                     ToolState.Outdated => $"{check.Status.Version} (too old)",
                     ToolState.NeedsRepair => check.Status.Detail ?? "needs a repair",
-                    _ => "no"
+                    _ => check.Status.Detail is { } detail ? $"no, {detail}" : "no"
                 };
 
                 table.AddRow(symbol, Markup.Escape(check.Tool.Name), Markup.Escape(found), $"[grey]{Markup.Escape(check.Why)}[/]");
@@ -112,33 +120,52 @@ public static class DoctorCommand
                 cli.Console.Out.WriteLine();
             }
 
-            var missingNeeded = checks.Where(c => c.Status.IsSatisfied is false && c.Needed).ToList();
+            var missing = checks.Where(c => c.Status.IsSatisfied is false).ToList();
+            StepRunner? steps = null;
 
-            if (parseResult.GetValue(fixOption) && checks.Any(c => c.Status.IsSatisfied is false))
+            if (parseResult.GetValue(fixOption) && missing.Count > 0)
             {
                 var interactive = cli.IsInteractive && cli.Prompter.CanPrompt;
-                var missing = checks.Where(c => c.Status.IsSatisfied is false).ToList();
                 var selected = interactive
                     ? cli.Prompter.MultiSelect("Install these?", missing, missing.Where(c => c.Needed), c => NewWorkflow.DescribeTool(c))
-                    : missingNeeded;
+                    : [.. missing.Where(c => c.Needed)];
 
                 if (selected.Count > 0)
                 {
-                    var steps = new StepRunner(cli);
+                    steps = new StepRunner(cli);
                     await AdministratorNeeds.AskForToolsAsync(cli, selected, needs, cancellationToken);
                     await new ToolInstaller(cli, steps).InstallAsync(selected, context, cancellationToken);
-                    return steps.AnyFailed ? CliApp.ExitFailed : CliApp.ExitOk;
+                    missing = [.. (await ToolCatalog.CheckAsync(NewWorkflow.CreateToolContext(cli, needs), cancellationToken)).Where(c => c.Status.IsSatisfied is false)];
+                    NewWorkflow.WriteToFinish(cli, steps);
+                    cli.Console.Out.WriteLine();
                 }
             }
 
-            if (missingNeeded.Count == 0)
+            var isReady = missing.Any(c => c.Required) is false;
+
+            if (isReady)
             {
-                cli.Console.Step(StepStatus.Succeeded, "Everything needed is here");
-                return CliApp.ExitOk;
+                cli.Console.Step(StepStatus.Succeeded, "Every tool needed is here", $"{(project is null ? "bit new" : "bit setup")} installs the build support");
             }
 
-            cli.Console.Out.MarkupLine($"[grey]Install what's missing with[/] bit doctor --fix");
-            return CliApp.ExitCheckFailed;
+            if (steps is not null)
+            {
+                if (isReady is false)
+                {
+                    cli.Console.Step(StepStatus.Failed, "Still missing", string.Join(", ", missing.Where(c => c.Required).Select(c => c.Tool.Name)));
+                }
+
+                if (steps.Reports.Any(r => r.Result.Status is StepStatus.Failed or StepStatus.Warning))
+                {
+                    NewWorkflow.WriteLog(cli, steps.AnyFailed);
+                }
+            }
+            else if (missing.Any(c => c.Needed))
+            {
+                cli.Console.Out.MarkupLine($"[grey]{(isReady ? "Install what's recommended with" : "Install what's missing with")}[/] {Markup.Escape($"bit {string.Join(' ', cli.Arguments.Where(argument => argument is not "--fix").Select(argument => ProcessSpec.ShellQuote(argument, cli.Environment.Os)))} --fix")}");
+            }
+
+            return steps is { AnyFailed: true } ? CliApp.ExitFailed : isReady ? CliApp.ExitOk : CliApp.ExitCheckFailed;
         });
 
         return command;

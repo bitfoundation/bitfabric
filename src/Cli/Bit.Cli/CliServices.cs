@@ -72,6 +72,9 @@ public sealed class CliServices : IDisposable
 
     public bool AdministratorDeclined { get; set; }
 
+    /// <summary>Whether a tool installed in this run is in a folder the terminal bit runs in doesn't look in yet.</summary>
+    public bool HasNewPath { get; set; }
+
     /// <summary>Asks Windows for administrator permission and starts bit's helper with it. The tests set it.</summary>
     public Func<CancellationToken, Task<(Tools.AdministratorSession? Session, bool Declined)>> StartAdministrator { get; set; }
 

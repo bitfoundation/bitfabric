@@ -527,7 +527,7 @@ public class ToolTests
 
         var install = (await CheckAsync(host, new ToolNeeds { Aspire = true })).Single(c => c.Tool.Id == "docker").Action!;
         CollectionAssert.AreEqual(new[] { "install", "colima", "docker", "docker-buildx" }, install.Commands[0].Arguments.ToArray());
-        StringAssert.Contains(install.Commands[^1].Arguments[1], "services start colima");
+        StringAssert.Contains(install.Commands[^2].Arguments[1], "services start colima");
 
         host.Runner.On("docker", "--version", 0, "Docker version 28.5.1");
         host.Runner.Executables["colima"] = "/opt/homebrew/bin/colima";
