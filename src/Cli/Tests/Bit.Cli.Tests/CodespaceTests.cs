@@ -1,3 +1,5 @@
+using System.Net;
+using System.Net.Sockets;
 using Bit.Cli.Infrastructure;
 using Bit.Cli.Projects;
 using Bit.Cli.Tests.Infrastructure;
@@ -32,8 +34,71 @@ public class CodespaceTests
         StringAssert.EndsWith(ssh.Arguments[^1], "; exec bit run");
 
         var forward = host.Runner.Calls.Single(c => IsGh(c, "codespace ports forward"));
-        CollectionAssert.AreEqual(new[] { "codespace", "ports", "forward", "5030:5030", "2030:2030", "--codespace", "main-codespace" }, forward.Arguments.ToArray(), "The app's and the dashboard's ports, to the same ones here.");
-        StringAssert.Contains(host.FlatOutput, "http://localhost:5030");
+        CollectionAssert.AreEqual(new[] { "codespace", "ports", "forward", "15030:15030", "12030:12030", "--codespace", "main-codespace" }, forward.Arguments.ToArray(), "The app's and the dashboard's ports, to the same ones here.");
+        Assert.IsTrue(forward.EndsWithBit, "Closing the terminal ends the forwarding too.");
+        StringAssert.Contains(host.FlatOutput, "http://localhost:15030");
+        StringAssert.Contains(host.FlatOutput, "GitHub deletes it after 30 days at most");
+        Assert.IsFalse(host.FlatOutput.Contains("GitHub charges", StringComparison.Ordinal), "It had its codespace already.");
+    }
+
+    [TestMethod]
+    public async Task Codespace_Should_ForwardTheFreePortsAndOpenNothing_WhenTheAppsPortIsTakenHere()
+    {
+        using var host = new TestHost(HostOs.Linux, prompter: new ScriptedPrompter());
+        var folder = CreateProject(host);
+        using var local = new TcpListener(IPAddress.Loopback, 0);
+        local.Start();
+        var port = ((IPEndPoint)local.LocalEndpoint).Port;
+        LaunchSettings(Path.Combine(folder, "src", "Server", "Contoso.Server.Web"), $"http://localhost:{port};http://*:{port}");
+        OnGitHub(host, folder, "main");
+        host.Runner.On("gh", "codespace list", 0, List(Space("main-codespace", "main", "Available", "2026-11-24T10:00:00Z")));
+        host.Runner.OnAsync("gh", "codespace ssh", async (_, token) =>
+        {
+            await Task.Delay(TimeSpan.FromSeconds(1), token);
+            return new ProcessResult { ExitCode = 130 };
+        });
+
+        Assert.AreEqual(0, await host.RunAsync("codespace", "--project", folder), host.Output);
+
+        CollectionAssert.AreEqual(new[] { "codespace", "ports", "forward", "12030:12030", "--codespace", "main-codespace" }, host.Runner.Calls.Single(c => IsGh(c, "codespace ports forward")).Arguments.ToArray());
+        StringAssert.Contains(host.FlatOutput, $"Taken on this machine: {port}");
+        Assert.IsFalse(local.Pending(), "bit neither asks nor opens the app that runs here.");
+        Assert.IsEmpty(host.Runner.Detached);
+    }
+
+    [TestMethod]
+    public async Task Codespace_Code_Should_CreateOneAndSayHowToStopIt()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        var folder = CreateProject(host);
+        OnGitHub(host, folder, "main");
+        host.Runner.On("gh", "codespace list", 0, "[]");
+        host.Runner.On("gh", "codespace create", 0, "new-space-1\n");
+
+        Assert.AreEqual(0, await host.RunAsync("codespace", "code", "--project", folder), host.Output);
+
+        CollectionAssert.AreEqual(new[] { "codespace", "code", "--codespace", "new-space-1" }, host.Runner.Calls.Single(c => IsGh(c, "codespace code")).Arguments.ToArray());
+        StringAssert.Contains(host.FlatOutput, "GitHub charges");
+        StringAssert.Contains(host.FlatOutput, "bit codespace stop");
+    }
+
+    [TestMethod]
+    [DataRow("https://jane:secret@github.com/contoso/Contoso.git")]
+    [DataRow("https://github.com/contoso/Contoso/")]
+    [DataRow("git@github.com:contoso/Contoso.git")]
+    [DataRow("ssh://git@github.com/contoso/Contoso.git")]
+    public async Task Codespace_Should_TakeEveryAddressOfARepositoryOnGitHub(string origin)
+    {
+        using var host = new TestHost(HostOs.Linux);
+        var folder = CreateProject(host);
+        OnGitHub(host, folder, "main");
+        host.Runner.On("git", "remote get-url origin", 0, $"{origin}\n");
+        host.Runner.On("gh", "codespace list", 0, List(Space("main-codespace", "main", "Available", "2026-11-24T10:00:00Z")));
+
+        Assert.AreEqual(0, await host.RunAsync("codespace", "--project", folder), host.Output);
+
+        Assert.AreEqual(Repository, host.Runner.Calls.Single(c => IsGh(c, "codespace list")).Arguments[3]);
+        Assert.IsFalse(host.Output.Contains("secret", StringComparison.Ordinal));
     }
 
     [TestMethod]
@@ -57,6 +122,8 @@ public class CodespaceTests
             new[] { "codespace", "create", "--repo", Repository, "--branch", "main", "--display-name", "Contoso main", "--default-permissions", "--machine", "standardLinux32gb" },
             host.Runner.Calls.Single(c => IsGh(c, "codespace create")).Arguments.ToArray(),
             "The smallest machine with a prebuild ready.");
+        StringAssert.Contains(host.FlatOutput, "paid for by contoso");
+        Assert.IsTrue(host.FlatOutput.IndexOf("GitHub charges", StringComparison.Ordinal) is var charges and >= 0 && charges < host.FlatOutput.IndexOf("fuzzy-space", StringComparison.Ordinal), $"It says so before there is one: {host.FlatOutput}");
         Assert.AreEqual("fuzzy-space-guacamole-x5", host.Runner.Calls.Single(c => IsGh(c, "codespace ssh")).Arguments[3]);
     }
 
@@ -133,7 +200,9 @@ public class CodespaceTests
         Assert.AreEqual(0, await host.RunAsync("codespace", "--project", folder, "--no-open"), host.Output);
 
         Assert.HasCount(1, prompter.Prompts);
-        CollectionAssert.AreEqual(new[] { "push" }, host.Runner.Calls.Single(c => c.FileName is "git" && c.Arguments[0] is "push").Arguments.ToArray());
+        var push = host.Runner.Calls.Single(c => c.FileName is "git" && c.Arguments[0] is "push");
+        CollectionAssert.AreEqual(new[] { "push" }, push.Arguments.ToArray());
+        Assert.IsTrue(push.Interactive, "git's questions, and what its hooks say, are in this terminal.");
     }
 
     [TestMethod]
@@ -175,7 +244,7 @@ public class CodespaceTests
     }
 
     [TestMethod]
-    [DataRow("https://gitlab.com/contoso/Contoso.git")]
+    [DataRow("https://jane:secret@gitlab.com/contoso/Contoso.git")]
     [DataRow("")]
     public async Task Codespace_Should_NeedARepositoryOnGitHub(string origin)
     {
@@ -187,6 +256,7 @@ public class CodespaceTests
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("codespace", "--project", folder));
 
         Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName is "gh"));
+        Assert.IsFalse(host.Output.Contains("secret", StringComparison.Ordinal), host.Output);
     }
 
     [TestMethod]
@@ -213,6 +283,7 @@ public class CodespaceTests
 
         CollectionAssert.AreEqual(new[] { "codespace", "stop", "--codespace", "main-codespace" }, host.Runner.Calls.Single(c => IsGh(c, "codespace stop")).Arguments.ToArray());
         Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName is "git" && c.Arguments[0] is "push"), "Stopping a codespace pushes nothing.");
+        StringAssert.Contains(host.FlatOutput, "GitHub deletes it after 30 days at most");
     }
 
     [TestMethod]
@@ -281,9 +352,9 @@ public class CodespaceTests
     {
         using var host = new TestHost(HostOs.Linux);
         var folder = CreateProject(host);
-        LaunchSettings(Path.Combine(folder, "src", "Server", "Contoso.Server.Api"), "http://localhost:5031;http://*:5031");
+        LaunchSettings(Path.Combine(folder, "src", "Server", "Contoso.Server.Api"), "http://localhost:15031;http://*:15031");
 
-        CollectionAssert.AreEqual(new[] { 5030, 5031, 2030 }, Codespaces.Ports(ProjectContext.At(folder, "Contoso")).ToArray());
+        CollectionAssert.AreEqual(new[] { 15030, 15031, 12030 }, Codespaces.Ports(ProjectContext.At(folder, "Contoso")).ToArray());
     }
 
     private static bool IsGh(ProcessSpec spec, string arguments) => spec.FileName is "gh" && string.Join(' ', spec.Arguments).StartsWith(arguments, StringComparison.Ordinal);
@@ -313,8 +384,8 @@ public class CodespaceTests
 
         File.WriteAllText(Path.Combine(folder, "Contoso.slnx"), "<Solution />");
         File.WriteAllText(Path.Combine(folder, "Contoso.Web.slnf"), "{}");
-        LaunchSettings(Path.Combine(folder, "src", "Server", "Contoso.Server.Web"), "http://localhost:5030;http://*:5030");
-        LaunchSettings(Path.Combine(folder, "src", "Server", "Contoso.Server.AppHost"), "https://localhost:2030");
+        LaunchSettings(Path.Combine(folder, "src", "Server", "Contoso.Server.Web"), "http://localhost:15030;http://*:15030");
+        LaunchSettings(Path.Combine(folder, "src", "Server", "Contoso.Server.AppHost"), "https://localhost:12030");
 
         return folder;
     }
