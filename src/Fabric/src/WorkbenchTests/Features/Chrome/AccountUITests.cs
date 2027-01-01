@@ -1,3 +1,5 @@
+using Bit.Fabric.Workbench.Components.Pages.AppPages.Tenants.Data;
+
 namespace Bit.Fabric.WorkbenchTests.Features.Chrome;
 
 /// <summary>The app's account menu in a view: the accounts, signing in and out, the tenant, time zone and notifications, which change the view instead of calling a server.</summary>
@@ -222,7 +224,7 @@ public class AccountUITests : AppViewPageTest
         var tenants = AccountMenu.GetByRole(AriaRole.Radiogroup, new() { Name = AppStrings.SwitchTenant, Exact = true });
         var headOffice = tenants.GetByRole(AriaRole.Radio, new() { Name = WorkbenchStrings.DemoTenantHeadOffice, Exact = true });
 
-        await Expect(tenants.GetByRole(AriaRole.Radio)).ToHaveCountAsync(WorkbenchDemoUsers.TenantKeys.Count);
+        await Expect(tenants.GetByRole(AriaRole.Radio)).ToHaveCountAsync(TenantSamples.All(_ => "").Count);
         await Expect(tenants.GetByRole(AriaRole.Radio, new() { Name = WorkbenchStrings.DemoTenantStore, Exact = true })).ToBeCheckedAsync();
         await Expect(MenuItem(AppStrings.SignOut)).ToHaveCountAsync(0);
 

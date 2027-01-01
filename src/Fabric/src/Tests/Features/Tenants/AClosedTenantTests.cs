@@ -98,7 +98,7 @@ public class AClosedTenantTests
     /// The daily job tells its admins once more, a few days before, and then deletes the tenant and every row that is its own.
     /// The people's accounts stay, with what the activity log says of them, and one row says the tenant was deleted.
     /// </summary>
-    [TestMethod]
+    [TestMethod, DoNotParallelize] // The job takes care of every closed tenant in the database, whichever test closed it.
     public async Task AClosedTenant_Should_BeDeletedWithEverythingInIt()
     {
         var cancellationToken = TestContext.CancellationToken;
@@ -143,7 +143,7 @@ public class AClosedTenantTests
     }
 
     /// <summary>A license's record outlives its team, with the project it is for and the team's name, and nobody can enter that team.</summary>
-    [TestMethod]
+    [TestMethod, DoNotParallelize]
     public async Task ADeletedTeamsLicense_Should_KeepItsRecord()
     {
         var cancellationToken = TestContext.CancellationToken;
