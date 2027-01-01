@@ -61,6 +61,7 @@ How people get an account and into it on every platform the app runs on: a passw
 <!--#endif-->
   - Acceptance: a reset asked for from another site's origin is refused and mails nothing.
 - **The sign-in page and the sign-in dialog.** Both are the same panel: it leads with the one-time code, Use Password switches it to the password with Forgot password, and it creates the account for a new address. Enter does what the main button does. Remember me and Use Password share one line above it. The device keeps the choice of Remember me, so the mailed link and the confirmation follow it too, opened in the same browser. While sign-up is open, the line about the terms stands under it, as on the sign-up page. The providers' icons sit in one row, which scrolls sideways when they don't fit. While sign-up is open, the subtitle says "Sign in or create an account", with a tooltip that says the code creates the account. The dialog (`SignInModalService`) signs in without leaving the page. Sign in, in the account menu and the app's menu, opens it, as do Add account and the not-authorized page; the arrow at its end opens the page.
+  - The mailed link signs in also when it opens in the running app, as on Android, iOS and macOS, while the page or the dialog waits for its code.
 <!--#if (module == "Sales")-->
   - So does Write a review on a product page. Acceptance: a shopper signs in from a product page by the mailed link or by the code in the dialog, is back on it, and writes the review.
 <!--#endif-->

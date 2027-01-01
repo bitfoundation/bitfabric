@@ -128,7 +128,20 @@ public partial class SignInPanel
         if (successfulSignIn)
             return;
 
+        // In the Android, iOS, macOS and Windows apps, the email's link arrives as a navigation of this same app (Routes.OpenUniversalLink).
+        var target = NavigationManager.ToAbsoluteUri(args.TargetLocation);
+        var query = AppQueryStringCollection.Parse(target.Query);
+
+        if (query.ContainsKey("emailToken"))
+            return; // A new user's link, to the page that confirms the email and signs in.
+
         args.PreventNavigation();
+
+        if (query.ContainsKey("otp")) // The very code this panel waits for.
+        {
+            await ApplySignInPage(target.PathAndQuery);
+            return;
+        }
 
         CloseTfaAndOtpPanels();
 

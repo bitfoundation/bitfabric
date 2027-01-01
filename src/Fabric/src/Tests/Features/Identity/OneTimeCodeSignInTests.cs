@@ -253,6 +253,45 @@ public class OneTimeCodeSignInTests
     }
 
     /// <summary>
+    /// The Android, iOS and macOS apps open the email's link as a navigation of the running app, whose panel may wait for the code.
+    /// </summary>
+    [TestMethod]
+    [DataRow(true)]
+    [DataRow(false)]
+    public async Task TheEmailsLink_Should_SignIn_WhileThePanelWaitsForTheCode(bool hasAccount)
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var email = hasAccount ? (await TestAccountUtils.CreateAndSignIn(client, cancellationToken)).email : MagicLinkSignInUtils.NewTestEmail();
+
+        await using var ctx = server.CreateBunitContext();
+        var navigationManager = ctx.Services.GetRequiredService<NavigationManager>();
+        navigationManager.NavigateTo($"{PageUrls.SignIn}?email={Uri.EscapeDataString(email)}");
+        var cut = RenderSignInPanel(ctx);
+
+        await cut.FindAll("button").Single(button => button.TextContent.Trim() == AppStrings.SendMagicLinkButtonText).ClickAsync(new());
+        cut.WaitForAssertion(() => cut.Find(".bit-otp-inp"), timeout: TimeSpan.FromSeconds(30));
+        var mailed = await server.WaitForCapturedEmail(email, e => e.Kind == (hasAccount ? CapturedEmailKind.Otp : CapturedEmailKind.EmailToken), cancellationToken);
+
+        navigationManager.NavigateTo(mailed.Link!.PathAndQuery);
+
+        if (hasAccount)
+        {
+            await AssertSignedIn(ctx, cut, email);
+            await cut.WaitForAssertionAsync(() => Assert.AreEqual(navigationManager.ToAbsoluteUri(PageUrls.Settings).ToString(), navigationManager.Uri), timeout: TimeSpan.FromSeconds(30));
+        }
+        else
+        {
+            // The page that confirms the address and signs in.
+            Assert.AreEqual(navigationManager.ToAbsoluteUri(mailed.Link.PathAndQuery).ToString(), navigationManager.Uri);
+        }
+    }
+
+    /// <summary>
     /// The email has six digits to type and a link with a token of its own. Whichever is used first uses up the other, and
     /// the link works in another browser than the one that asked for it.
     /// </summary>
