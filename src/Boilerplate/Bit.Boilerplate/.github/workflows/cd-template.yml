@@ -1042,7 +1042,7 @@ jobs:
           DOTNET_ROLL_FORWARD: Major
         run: |
           cd src/Client/Boilerplate.Client.Linux
-          dotnet publish Boilerplate.Client.Linux.csproj -c Release -o ./publish-result -r linux-x64 --self-contained -p:ApplicationId=${{ vars.APP_ID }} -p:Environment=${{ inputs.ENV_NAME }} -p:GITHUB_SHA=${{ inputs.CODE_SHA }}
+          dotnet publish Boilerplate.Client.Linux.csproj -c Release -o ./publish-result -r linux-x64 --self-contained -p:ApplicationId=${{ vars.APP_ID }} "-p:ApplicationTitle=$APP_TITLE" -p:Environment=${{ inputs.ENV_NAME }} -p:GITHUB_SHA=${{ inputs.CODE_SHA }}
           version=$(dotnet msbuild Boilerplate.Client.Linux.csproj -getProperty:Version)
           if [ -n "$BUILD_NUMBER" ]; then version="$version-build.$BUILD_NUMBER"; fi
           # Every environment's executable but Production's is named after it, such as Boilerplate.Client.Linux.Test.

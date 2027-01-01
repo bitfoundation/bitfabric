@@ -75,7 +75,10 @@ public static partial class MauiProgram
         //#endif
         //-:cnd:noEmit
 
-        SavedAppSettingsService.Load(builder.Configuration.AddSavedAppSettings<ClientMauiSettings>(), () => Preferences.Get(SavedAppSettingsService.StorageKey, null));
+        var savedAppSettings = builder.Configuration.AddSavedAppSettings<ClientMauiSettings>();
+#if !Linux
+        SavedAppSettingsService.Load(savedAppSettings, () => Preferences.Get(SavedAppSettingsService.StorageKey, null));
+#endif
 
         builder.ConfigureServices();
 
@@ -122,6 +125,7 @@ public static partial class MauiProgram
         var mauiApp = builder.Build();
 #if Linux
         // Essentials, Preferences included, answers on Linux only once the app is built.
+        SavedAppSettingsService.Load(savedAppSettings, () => Preferences.Get(SavedAppSettingsService.StorageKey, null));
         SetCurrentCulture();
 #endif
 
