@@ -3,7 +3,7 @@
 // - src/Client/Bit.Fabric.Client.Maui/Platforms/iOS/Extensions/IIosServiceCollectionExtensions.cs
 // - src/Client/Bit.Fabric.Client.Maui/Platforms/Windows/Extensions/IWindowsServiceCollectionExtensions.cs
 
-using Bit.Fabric.Client.Maui.Platforms.MacCatalyst.Services;
+using Bit.Fabric.Client.Maui.Platforms.Apple.Services;
 
 namespace Microsoft.Extensions.DependencyInjection;
 
@@ -15,7 +15,7 @@ public static partial class IMacServiceCollectionExtensions
         {
             // Services being registered here can get injected in Maui/macOS.
 
-            services.AddSingleton<IPushNotificationService, MacCatalystPushNotificationService>();
+            services.AddSingleton<IPushNotificationService, ApplePushNotificationService>();
 
             return services;
         }

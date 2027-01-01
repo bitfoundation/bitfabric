@@ -6,7 +6,7 @@
 // - src/Client/Boilerplate.Client.Linux/Infrastructure/Extensions/ILinuxServiceCollectionExtensions.cs
 
 //#if (notification == true)
-using Boilerplate.Client.Maui.Platforms.MacCatalyst.Services;
+using Boilerplate.Client.Maui.Platforms.Apple.Services;
 //#endif
 
 namespace Microsoft.Extensions.DependencyInjection;
@@ -20,7 +20,7 @@ public static partial class IMacServiceCollectionExtensions
             // Services being registered here can get injected in Maui/macOS.
 
             //#if (notification == true)
-            services.AddSingleton<IPushNotificationService, MacCatalystPushNotificationService>();
+            services.AddSingleton<IPushNotificationService, ApplePushNotificationService>();
             //#endif
 
             return services;

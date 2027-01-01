@@ -6,6 +6,9 @@
 // - src/Client/Boilerplate.Client.Linux/Infrastructure/Extensions/ILinuxServiceCollectionExtensions.cs
 
 using Boilerplate.Client.Maui.Platforms.iOS.Services;
+//#if (notification == true)
+using Boilerplate.Client.Maui.Platforms.Apple.Services;
+//#endif
 
 namespace Microsoft.Extensions.DependencyInjection;
 
@@ -20,7 +23,7 @@ public static partial class IIosServiceCollectionExtensions
             services.AddSingleton<IOneTapSignInService, iOSOneTapSignInService>();
 
             //#if (notification == true)
-            services.AddSingleton<IPushNotificationService, iOSPushNotificationService>();
+            services.AddSingleton<IPushNotificationService, ApplePushNotificationService>();
             //#endif
 
             return services;

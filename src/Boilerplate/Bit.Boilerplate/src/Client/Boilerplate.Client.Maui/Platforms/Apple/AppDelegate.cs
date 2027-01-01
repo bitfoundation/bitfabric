@@ -1,14 +1,11 @@
 //+:cnd:noEmit
-// [mirror] apple app delegate - keep in sync with:
-// - src/Client/Boilerplate.Client.Maui/Platforms/MacCatalyst/AppDelegate.cs
-
 using UIKit;
 using Foundation;
 //#if (notification == true)
-using Boilerplate.Client.Maui.Platforms.iOS.Services;
+using Boilerplate.Client.Maui.Platforms.Apple.Services;
 //#endif
 
-namespace Boilerplate.Client.Maui.Platforms.iOS;
+namespace Boilerplate.Client.Maui.Platforms.Apple;
 
 [Register(nameof(AppDelegate))]
 public partial class AppDelegate : MauiUIApplicationDelegate
@@ -34,18 +31,17 @@ public partial class AppDelegate : MauiUIApplicationDelegate
             if (task.Result is false)
                 return;
 
-            _ = iOSPushNotificationService.Configure().ContinueWith(configure =>
+            _ = ApplePushNotificationService.Configure().ContinueWith(configure =>
             {
                 if (configure.IsFaulted)
                 {
-                    MauiProgram.LogException(configure.Exception, reportedBy: nameof(iOSPushNotificationService.Configure));
+                    MauiProgram.LogException(configure.Exception, reportedBy: nameof(ApplePushNotificationService.Configure));
                 }
             }, TaskScheduler.Default);
         }, TaskScheduler.Default);
 
-        // Use the following code the get the action value from the push notification when the app is launched by tapping on the push notification.
+        // The push notification whose tap launched the app.
         using var userInfo = launchOptions?.ObjectForKey(UIApplication.LaunchOptionsRemoteNotificationKey) as NSDictionary;
-        // var actionValue = userInfo?.ObjectForKey(new NSString("action")) as NSString;
         var pageUrl = userInfo?.ObjectForKey(new NSString("pageUrl")) as NSString;
         if (pageUrl != null)
         {
@@ -62,7 +58,7 @@ public partial class AppDelegate : MauiUIApplicationDelegate
     {
         try
         {
-            NotificationService.Token = deviceToken.ToHexString()!;
+            NotificationService.Token = Convert.ToHexString(deviceToken.ToArray());
             await NotificationService.Subscribe(default);
         }
         catch (Exception exp)

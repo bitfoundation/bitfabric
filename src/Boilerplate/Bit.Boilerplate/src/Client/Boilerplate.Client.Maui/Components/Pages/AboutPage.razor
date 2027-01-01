@@ -17,7 +17,7 @@
                          Environment="@AppEnvironment.Current"
                          ProcessId="@processId"
                          Oem="@oem"
-                         WebView="@(AppPlatform.IsIos is false && AppPlatform.IsMacOS is false ? webView : null)" />
+                         WebView="@webView" />
 
             <BuiltWithCard />
 

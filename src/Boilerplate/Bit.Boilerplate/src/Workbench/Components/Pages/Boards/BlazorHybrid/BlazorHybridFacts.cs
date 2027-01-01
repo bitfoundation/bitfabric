@@ -82,7 +82,7 @@ public static class BlazorHybridFacts
         ["`App.xaml` / `App.xaml.cs`", "The application: its window, `OnStart` and the other lifecycle events"],
         ["`MainPage.xaml` / `MainPage.xaml.cs`", "The page that hosts the `BlazorWebView`"],
         ["`wwwroot/index.html`", "The host page the web view loads, the native apps' counterpart of the web app's `index.html`"],
-        ["`Platforms/`", "Code for one platform: `Android`, `iOS`, `MacCatalyst` (the macOS app), `Windows` (and `Tizen`); the Linux app leaves it out"],
+        ["`Platforms/`", "Code for one platform: `Android`, `iOS`, `MacCatalyst` (the macOS app), `Apple` (what those two share) and `Windows`; the Linux app leaves it out"],
         ["`Infrastructure/Services/`", "The MAUI implementations of Client.Core's interfaces, `MauiStorageService` and the rest"],
         ["`Resources/`", "The app icon, splash screen, images, fonts and raw assets"],
         ["`appsettings*.json`", "Settings, embedded in the app, read by `AddClientConfigurations`"]
@@ -196,8 +196,8 @@ public static class BlazorHybridFacts
     public static readonly string[][] WebViewSettings =
     [
         ["Windows", "WebView2", "Paints the theme's background before the page does (`DefaultBackgroundColor`), and once `CoreWebView2` is ready, answers its `PermissionRequested`: the microphone, reading the clipboard and notifications are allowed, every other kind is left to WebView2's own prompt"],
-        ["iOS, macOS", "WKWebView", "Opens a tapped link in the browser (`CustomWKNavigationDelegate`) and keeps reCAPTCHA and the like inside, plays media inline, turns off the scroll bounce, makes it transparent, and `Inspectable` from iOS 16.4"],
-        ["Android", "Android.Webkit.WebView", "No overscroll or haptic feedback; file access, DOM storage, databases and new windows from JavaScript on; mixed content allowed only in Development; and `AppWebChromeClient`, which grants the page the microphone and nothing else"],
+        ["iOS, macOS", "WKWebView", "Opens a tapped link in the browser (`CustomWKNavigationDelegate`) and keeps reCAPTCHA and the like inside and makes it transparent"],
+        ["Android", "Android.Webkit.WebView", "No overscroll or haptic feedback; DOM storage and databases on; mixed content allowed only in Development; and `AppWebChromeClient`, which grants the page the microphone and nothing else"],
         ["Linux", "WebKitGTK's `WebKit.WebView`", "Its developer tools on, the page's console written to the terminal in Development, new windows from JavaScript and media without a tap allowed, the theme's background painted before the page is; and its `OnPermissionRequest`: the microphone (sound only), the clipboard and notifications are allowed, every other kind is refused"]
     ];
 

@@ -80,15 +80,12 @@ public static partial class MauiProgram
                 ios.ContinueUserActivity((app, userActivity, handler)
                     => HandleAppLink(userActivity));
 
-                if (OperatingSystem.IsIOSVersionAtLeast(13) || OperatingSystem.IsMacCatalystVersionAtLeast(13))
-                {
-                    ios.SceneWillConnect((scene, sceneSession, sceneConnectionOptions)
-                        => HandleAppLink(sceneConnectionOptions.UserActivities.ToArray()
-                            .FirstOrDefault(a => a.ActivityType == NSUserActivityType.BrowsingWeb)));
+                ios.SceneWillConnect((scene, sceneSession, sceneConnectionOptions)
+                    => HandleAppLink(sceneConnectionOptions.UserActivities.ToArray()
+                        .FirstOrDefault(a => a.ActivityType == NSUserActivityType.BrowsingWeb)));
 
-                    ios.SceneContinueUserActivity((scene, userActivity)
-                        => HandleAppLink(userActivity));
-                }
+                ios.SceneContinueUserActivity((scene, userActivity)
+                    => HandleAppLink(userActivity));
             });
 #endif
         });
@@ -158,16 +155,7 @@ public static partial class MauiProgram
 
 #elif iOS || Mac
             webView.NavigationDelegate = new CustomWKNavigationDelegate();
-            webView.Configuration.AllowsInlineMediaPlayback = true;
-
-            webView.BackgroundColor = UIColor.Clear;
-            webView.ScrollView.Bounces = false;
             webView.Opaque = false;
-
-            if (DeviceInfo.Current.Version >= new Version(16, 4))
-            {
-                webView.Inspectable = true;
-            }
 #elif Android
             webView.OverScrollMode = Android.Views.OverScrollMode.Never;
 
@@ -177,12 +165,7 @@ public static partial class MauiProgram
 
             Android.Webkit.WebSettings settings = webView.Settings;
 
-            settings.AllowFileAccessFromFileURLs =
-                settings.AllowUniversalAccessFromFileURLs =
-                settings.AllowContentAccess =
-                settings.AllowFileAccess =
-                settings.DatabaseEnabled =
-                settings.JavaScriptCanOpenWindowsAutomatically =
+            settings.DatabaseEnabled =
                 settings.DomStorageEnabled = true;
 
             Android.Webkit.WebView.SetWebContentsDebuggingEnabled(true);

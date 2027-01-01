@@ -1,15 +1,14 @@
 // [mirror] IPushNotificationService - subscription and permission flow - keep in sync with:
 // - src/Client/Boilerplate.Client.Maui/Platforms/Android/Services/AndroidPushNotificationService.cs
-// - src/Client/Boilerplate.Client.Maui/Platforms/MacCatalyst/Services/MacCatalystPushNotificationService.cs
 
 using UIKit;
 using UserNotifications;
 
 using Boilerplate.Shared.Features.PushNotification;
 
-namespace Boilerplate.Client.Maui.Platforms.iOS.Services;
+namespace Boilerplate.Client.Maui.Platforms.Apple.Services;
 
-public partial class iOSPushNotificationService : PushNotificationServiceBase
+public partial class ApplePushNotificationService : PushNotificationServiceBase
 {
     public override async Task<bool> IsAvailable(CancellationToken cancellationToken)
     {
@@ -43,9 +42,7 @@ public partial class iOSPushNotificationService : PushNotificationServiceBase
         {
             while (string.IsNullOrWhiteSpace(Token))
             {
-                // After the NotificationsSupported Task completes with a result of true,
-                // we use UNUserNotificationCenter.Current.Delegate.
-                // This method is asynchronous and we need to wait for it to complete.
+                // Configure asks Apple for the token, which AppDelegate's RegisteredForRemoteNotifications receives.
                 await Task.Delay(TimeSpan.FromSeconds(1), linkedCts.Token);
             }
         }

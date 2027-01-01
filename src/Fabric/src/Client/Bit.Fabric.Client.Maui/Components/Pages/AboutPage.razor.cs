@@ -6,7 +6,7 @@ public partial class AboutPage
 
 
     private string oem = default!;
-    private string webView = default!;
+    private string? webView;
     private string platform = default!;
     private string processId = default!;
     private string appVersion = default!;
@@ -18,16 +18,13 @@ public partial class AboutPage
         // You have direct access to the Android, iOS, macOS, and Windows SDK features along with the ability to
         // call third-party Java, Kotlin, Swift, and Objective-C libraries.
         // https://stackoverflow.com/a/2941199/2720104
-        webView = telemetryContext.WebView!;
+        webView = telemetryContext.WebView;
         platform = telemetryContext.Platform!;
         oem = DeviceInfo.Current.Manufacturer;
         appVersion = telemetryContext.AppVersion!;
-        if (AppPlatform.IsAndroid)
-        {
 #if Android
-            appVersion += " / " + Platform.CurrentActivity!.PackageManager!.GetPackageInfo(AppInfo.PackageName, default(Android.Content.PM.PackageInfoFlags))!.VersionCode;
+        appVersion += " / " + Platform.CurrentActivity!.PackageManager!.GetPackageInfo(AppInfo.PackageName, default(Android.Content.PM.PackageInfoFlags))!.VersionCode;
 #endif
-        }
         processId = Environment.ProcessId.ToString();
     }
 }

@@ -3,6 +3,7 @@
 // - src/Client/Bit.Fabric.Client.Maui/Platforms/MacCatalyst/Extensions/IMacServiceCollectionExtensions.cs
 // - src/Client/Bit.Fabric.Client.Maui/Platforms/Windows/Extensions/IWindowsServiceCollectionExtensions.cs
 
+using Bit.Fabric.Client.Maui.Platforms.Apple.Services;
 using Bit.Fabric.Client.Maui.Platforms.iOS.Services;
 
 namespace Microsoft.Extensions.DependencyInjection;
@@ -16,7 +17,7 @@ public static partial class IIosServiceCollectionExtensions
             // Services registered in this class can be injected in iOS.
 
             services.AddSingleton<IOneTapSignInService, iOSOneTapSignInService>();
-            services.AddSingleton<IPushNotificationService, iOSPushNotificationService>();
+            services.AddSingleton<IPushNotificationService, ApplePushNotificationService>();
 
             return services;
         }

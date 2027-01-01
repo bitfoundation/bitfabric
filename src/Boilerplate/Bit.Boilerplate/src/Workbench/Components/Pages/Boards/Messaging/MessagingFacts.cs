@@ -482,8 +482,8 @@ public static class MessagingFacts
     public const string RoleManagementControllerFile = "src/Server/Boilerplate.Server.Api/Features/Identity/RoleManagementController.cs";
     public const string AndroidActivityFile = "src/Client/Boilerplate.Client.Maui/Platforms/Android/MainActivity.cs";
     public const string AndroidFirebaseFile = "src/Client/Boilerplate.Client.Maui/Platforms/Android/Services/PushNotificationFirebaseMessagingService.cs";
-    public const string IosDelegateFile = "src/Client/Boilerplate.Client.Maui/Platforms/iOS/Services/AppUNUserNotificationCenterDelegate.cs";
-    public const string IosAppDelegateFile = "src/Client/Boilerplate.Client.Maui/Platforms/iOS/AppDelegate.cs";
+    public const string IosDelegateFile = "src/Client/Boilerplate.Client.Maui/Platforms/Apple/Services/AppUNUserNotificationCenterDelegate.cs";
+    public const string IosAppDelegateFile = "src/Client/Boilerplate.Client.Maui/Platforms/Apple/AppDelegate.cs";
     public const string RoutesFile = "src/Client/Boilerplate.Client.Core/Components/Routes.razor.cs";
     public const string AppSettingsFile = "src/Server/Boilerplate.Server.Api/appsettings.json";
 
