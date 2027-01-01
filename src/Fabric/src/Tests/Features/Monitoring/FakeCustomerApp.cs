@@ -269,6 +269,9 @@ public sealed class FakeCustomerApp
     /// <summary>The bodies posted to <see cref="WebhookOrigin"/>.</summary>
     public List<string> WebhookBodies { get; } = [];
 
+    /// <summary>The webhook of this path answers later than bit Fabric waits for it.</summary>
+    public const string LateWebhookPath = "/late";
+
     public HealthReportDto Report { get; } = new()
     {
         // The not configured check is Healthy, so it leaves the report itself Healthy, as the template's does.
@@ -327,6 +330,10 @@ public sealed class FakeCustomerApp
 
         if (origin == WebhookOrigin && request.Method == HttpMethod.Post)
         {
+            // What its time limit throws, without the ten seconds
+            if (url.AbsolutePath == LateWebhookPath)
+                throw new TaskCanceledException();
+
             var body = await request.Content!.ReadAsStringAsync(cancellationToken);
             lock (WebhookBodies) WebhookBodies.Add(body);
             return new HttpResponseMessage(HttpStatusCode.OK);

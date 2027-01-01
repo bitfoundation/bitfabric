@@ -94,7 +94,7 @@ public partial class DomainAndCertificateScanner(ICertificateInspector certifica
                     result.Findings.Add(new(ScanFindings.DomainExpiresSoon, severity, [registration.Domain, $"{days}"], [registration.Domain]));
                 }
             }
-            catch (Exception exp) when (exp is not OperationCanceledException)
+            catch (Exception exp) when (cancellationToken.IsCancellationRequested is false)
             {
                 // A registry that can't be read is no finding, and the certificates still count.
                 logger.LogWarning(exp, "Reading the domain registration of {Host} failed.", host);
