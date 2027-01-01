@@ -1421,6 +1421,9 @@
   <data name="AuditFieldDomainVerifiedOn" xml:space="preserve">
     <value>Domän verifierad</value>
   </data>
+  <data name="AuditFieldDeletionOn" xml:space="preserve">
+    <value>Raderas den</value>
+  </data>
   <data name="AuditFieldFeature" xml:space="preserve">
     <value>Funktion</value>
   </data>
@@ -1574,6 +1577,12 @@
   </data>
   <data name="AppSettingMaxTenantsCountDescription" xml:space="preserve">
     <value>Hur många företag en användare kan vara administratör för. En användargrupps eller en användares kvot går före.</value>
+  </data>
+  <data name="AppSettingTenantClosingPeriod" xml:space="preserve">
+    <value>Behåll ett stängt företag i</value>
+  </data>
+  <data name="AppSettingTenantClosingPeriodDescription" xml:space="preserve">
+    <value>Fram till dess kan administratörerna öppna det igen. Därefter raderas det med allt som finns i det.</value>
   </data>
     <!--#endif -->
     <!--#if (signalR == true) -->

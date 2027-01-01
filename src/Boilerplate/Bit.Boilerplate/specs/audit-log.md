@@ -10,7 +10,7 @@ Who did what, and when. Every change to the app's data, and every sign-in and se
   - Acceptance: changing a product's price from $42,990 to $39,990 writes one row with `Price: $42,990 → $39,990`, the user, the time, the device and the IP.
 - **What is recorded:** adding, changing and deleting products, their pictures included, categories, user groups and users; approving and rejecting a product's review; disabling and enabling a user; granting and revoking features and quotas; adding and removing a group's members; what a deleted group gave and who was in it; saving and resetting a setting on the App settings page (`app-settings.md`), the whole app's value or a tenant's; sign-ins, failed sign-ins, password changes, two-factor turned on or off, ended sessions; and exporting personal data, by the user or by an admin.
 <!--#if (multitenant == true)-->
-  Also creating, editing and deleting a tenant, inviting someone into it, taking an invitation back, joining it, leaving it and taking a member out.
+  Also creating, editing, closing and deleting a tenant, inviting someone into it, taking an invitation back, joining it, leaving it and taking a member out.
   - An invitation is one row, by the email or phone number it was sent to. The account it makes and the user group it comes with write none, and the invitee's name is first in the log when they join, in a row of their own.
 <!--#endif-->
   - Acceptance: opening a page or a product writes no row, and neither does adding a to-do item.
@@ -31,7 +31,7 @@ Who did what, and when. Every change to the app's data, and every sign-in and se
   - Acceptance: signing in from an IP the user never used sends one email and one text; signing in again from it sends nothing.
 - **The activity log** (Management › Activity log, `/pages/activity-log`) needs `Audit_View` and elevated access (`sessions.md`): the rows in a data grid with When, Who, Action, Item, Changes and From, filtered by person, kind of item, action, period (the last 30 days unless changed) and a search, paged on the server and exported to CSV or Excel. A row opens a panel with all its changes and a link to its item.
 <!--#if (multitenant == true)-->
-  It shows the rows of the tenant the user is signed into, a global admin's included. The whole app's rows, which belong to no tenant (its settings, and the sign-ins of an account in no tenant), show only in a global admin's log.
+  It shows the rows of the tenant the user is signed into, a global admin's included. The whole app's rows, which belong to no tenant (its settings, a tenant's deletion, and the sign-ins of an account in no tenant), show only in a global admin's log.
 <!--#endif-->
   - Acceptance: a user without `Audit_View` is refused the page and its endpoint. `/pages/activity-log?data=empty` shows the empty state.
 <!--#if (multitenant == true)-->

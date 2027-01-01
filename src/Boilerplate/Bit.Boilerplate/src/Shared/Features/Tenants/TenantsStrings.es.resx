@@ -148,6 +148,33 @@
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
     <value>¿Seguro que quieres desactivar {0}? Se cerrará ahora la sesión de todas las personas que la usan y nadie podrá abrirla hasta que vuelva a estar activa.</value>
   </data>
+  <data name="CloseTenant" xml:space="preserve">
+    <value>Cerrar la empresa</value>
+  </data>
+  <data name="CloseTenantMessage" xml:space="preserve">
+    <value>Se cierra ahora la sesión de todas las personas de {0} y nadie podrá abrirla más. Dentro de {1} días se elimina con todo lo que contiene. Hasta entonces, sus administradores pueden volver a abrirla. Cada persona conserva su propia cuenta.</value>
+  </data>
+  <data name="CloseTenantHint" xml:space="preserve">
+    <value>Una vez cerrada, nadie puede abrirla y, {0} días después, se elimina con todo lo que contiene. Hasta entonces, un administrador puede volver a abrirla.</value>
+  </data>
+  <data name="YourTenantIsClosed" xml:space="preserve">
+    <value>Tu empresa está cerrada</value>
+  </data>
+  <data name="TypeTenantNameToClose" xml:space="preserve">
+    <value>Escribe {0} para cerrarla.</value>
+  </data>
+  <data name="TenantIsClosed" xml:space="preserve">
+    <value>Cerrada</value>
+  </data>
+  <data name="TenantIsClosedMessage" xml:space="preserve">
+    <value>{0} está cerrada. Se elimina con todo lo que contiene el {1}.</value>
+  </data>
+  <data name="OpenTenantAgain" xml:space="preserve">
+    <value>Volver a abrir</value>
+  </data>
+  <data name="TenantIsOpenAgain" xml:space="preserve">
+    <value>{0} está abierta de nuevo. Todas las personas que la usan deben volver a iniciar sesión.</value>
+  </data>
   <data name="InviteUserToTenant" xml:space="preserve">
     <value>Invitar usuario a {0}</value>
   </data>

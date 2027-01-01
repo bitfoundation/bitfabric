@@ -649,8 +649,10 @@ public partial class UserController : AppControllerBase, IUserController
         var isGlobalAdmin = User.HasFeature(AppFeatures.Management.Tenant_Manage_Global);
 
         var query = isGlobalAdmin
-            ? DbContext.Tenants.Where(t => t.IsActive)
-            : DbContext.Tenants.Where(t => t.IsActive && t.Memberships.Any(tm => tm.UserId == userId));
+            ? DbContext.Tenants.Where(t => t.IsActive || t.DeletionOn != null)
+            : DbContext.Tenants.Where(t => (t.IsActive && t.Memberships.Any(tm => tm.UserId == userId))
+                // Its members see that a closed one is closed, and until when an admin can open it again.
+                || (t.DeletionOn != null && t.Memberships.Any(tm => tm.UserId == userId && tm.AcceptedOn != null && tm.DisabledOn == null)));
 
         // The membership is carried over so the client can tell the four states apart: None = the caller has no
         // membership at all (only reachable for a global admin, who is listed every active tenant), Invited = invited but
@@ -665,6 +667,9 @@ public partial class UserController : AppControllerBase, IUserController
                 IsMember = t.Memberships.Any(tm => tm.UserId == userId),
                 IsDisabled = t.Memberships.Any(tm => tm.UserId == userId && tm.DisabledOn != null),
                 AcceptedOn = t.Memberships.Where(tm => tm.UserId == userId).Select(tm => tm.AcceptedOn).FirstOrDefault(),
+                IsAdmin = isGlobalAdmin
+                    || t.Memberships.Any(tm => tm.UserId == userId && tm.AcceptedOn != null && tm.DisabledOn == null)
+                        && DbContext.UserRoles.Any(ur => ur.UserId == userId && ur.TenantId == t.Id && ur.Role!.Name == AppRoles.TenantAdmin),
                 // The token holds the features of the tenant the caller is in, so those of the others come from the database.
                 CanEdit = isGlobalAdmin
                     || DbContext.UserRoles.Any(ur => ur.UserId == userId && (ur.TenantId == null || ur.TenantId == t.Id)
@@ -682,6 +687,7 @@ public partial class UserController : AppControllerBase, IUserController
                 : t.AcceptedOn is null ? TenantMembershipStatus.Invited
                 : TenantMembershipStatus.Member;
             dto.CanCurrentUserEdit = t.CanEdit;
+            dto.ClosingDays = t.IsAdmin && t.Tenant.Id != TenantConfiguration.FallbackTenantId ? (int)AppSettings.Identity.TenantClosingPeriod.TotalDays : null;
             return dto;
         })];
     }

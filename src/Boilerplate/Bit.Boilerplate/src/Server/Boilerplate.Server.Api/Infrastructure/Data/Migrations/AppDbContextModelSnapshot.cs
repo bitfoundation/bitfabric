@@ -9525,6 +9525,12 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(7)
                     .HasColumnType("TEXT");
 
+                b.Property<long?>("DeletionOn")
+                    .HasColumnType("INTEGER");
+
+                b.Property<long?>("DeletionReminderSentOn")
+                    .HasColumnType("INTEGER");
+
                 b.Property<string>("Domain")
                     .HasMaxLength(253)
                     .HasColumnType("TEXT");

@@ -319,6 +319,24 @@
   <data name="TenantDomainRecordMissingWhy" xml:space="preserve">
     <value>این ایمیل را دریافت کرده‌اید چون ادمین {0} هستید.</value>
   </data>
+  <data name="TenantClosedSubject" xml:space="preserve">
+    <value>{0} بسته شد</value>
+  </data>
+  <data name="TenantDeletionReminderSubject" xml:space="preserve">
+    <value>{0} در تاریخ {1} حذف می‌شود</value>
+  </data>
+  <data name="TenantClosedPreheader" xml:space="preserve">
+    <value>مدیرانش تا {0} می‌توانند دوباره بازش کنند.</value>
+  </data>
+  <data name="TenantClosedBody" xml:space="preserve">
+    <value>یکی از مدیران {0} را بست و دیگر کسی نمی‌تواند بازش کند. در تاریخ {1} با هر چه در آن است حذف می‌شود. حساب هر کس برای خودش می‌ماند.</value>
+  </data>
+  <data name="TenantClosedHow" xml:space="preserve">
+    <value>برای نگه داشتنش، پیش از آن تاریخ وارد شوید و روی {0} «باز کردن دوباره» را بزنید.</value>
+  </data>
+  <data name="TenantClosedButton" xml:space="preserve">
+    <value>دیدن شرکت‌هایتان</value>
+  </data>
   <!--#endif-->
   <data name="NewSignInSubject" xml:space="preserve">
     <value>ورود تازه به حساب شما</value>

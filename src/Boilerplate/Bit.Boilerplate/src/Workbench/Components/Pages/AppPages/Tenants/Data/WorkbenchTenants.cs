@@ -52,15 +52,17 @@ public sealed class WorkbenchTenants(WorkbenchScenarioState scenarioState,
             foreach (var tenant in all)
             {
                 tenant.LogoId = WorkbenchTenantLogos.IdOf(tenant.Id);
-                tenant.CanCurrentUserEdit = WorkbenchDemoUsers.Find(scenarioState.Scenario.User).Role is AppRoles.GlobalAdmin or AppRoles.TenantAdmin;
+                var isAdmin = WorkbenchDemoUsers.Find(scenarioState.Scenario.User).Role is AppRoles.GlobalAdmin or AppRoles.TenantAdmin;
+                tenant.CanCurrentUserEdit = isAdmin;
+                tenant.ClosingDays = isAdmin && tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Member ? 30 : null;
             }
 
             return all;
         }
     }
 
-    /// <summary>The active tenants the view's user belongs to, was invited to or is disabled in.</summary>
-    public IEnumerable<TenantDto> Mine => All.Where(tenant => tenant.IsActive && left.Contains(tenant.Id) is false);
+    /// <summary>The active and the closed tenants the view's user belongs to, was invited to or is disabled in.</summary>
+    public IEnumerable<TenantDto> Mine => All.Where(tenant => (tenant.IsActive || tenant.DeletionOn is not null) && left.Contains(tenant.Id) is false);
 
     /// <summary>As the server lists them for the view's user, by name: a global admin gets every tenant, with no membership in one they never joined.</summary>
     public List<TenantDto> Listed => [.. Mine.OrderBy(tenant => tenant.Name, StringComparer.Ordinal).Select(tenant =>
@@ -80,7 +82,7 @@ public sealed class WorkbenchTenants(WorkbenchScenarioState scenarioState,
         ? null
         : Members.FirstOrDefault(tenant => tenant.Id == (entered ?? SampleOf(TenantKey))) ?? Members.FirstOrDefault();
 
-    public IEnumerable<TenantDto> Members => Mine.Where(tenant => tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Member);
+    public IEnumerable<TenantDto> Members => Mine.Where(tenant => tenant.DeletionOn is null && tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Member);
 
     /// <summary>
     /// What the app shows of the current tenant, or a visitor of the one the view was last in, as if they opened its address
@@ -151,6 +153,33 @@ public sealed class WorkbenchTenants(WorkbenchScenarioState scenarioState,
         }
 
         Changed?.Invoke();
+    }
+
+    public TenantDto Close(Guid tenantId)
+    {
+        var tenant = All.Single(tenant => tenant.Id == tenantId);
+
+        tenant.IsActive = false;
+        tenant.DeletionOn = DateTimeOffset.UtcNow.AddDays(30);
+
+        if (entered == tenantId)
+        {
+            entered = null;
+        }
+
+        Changed?.Invoke();
+
+        return tenant;
+    }
+
+    public TenantDto OpenAgain(Guid tenantId)
+    {
+        var tenant = All.Single(tenant => tenant.Id == tenantId);
+
+        tenant.IsActive = true;
+        tenant.DeletionOn = null;
+
+        return tenant;
     }
 
     public TenantDto Add(TenantDto tenant)

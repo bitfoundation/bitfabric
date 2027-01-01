@@ -319,6 +319,24 @@
   <data name="TenantDomainRecordMissingWhy" xml:space="preserve">
     <value>您收到此邮件是因为您是 {0} 的管理员。</value>
   </data>
+  <data name="TenantClosedSubject" xml:space="preserve">
+    <value>{0} 已关闭</value>
+  </data>
+  <data name="TenantDeletionReminderSubject" xml:space="preserve">
+    <value>{0} 将于 {1} 被删除</value>
+  </data>
+  <data name="TenantClosedPreheader" xml:space="preserve">
+    <value>其管理员可以在 {0} 之前重新打开它。</value>
+  </data>
+  <data name="TenantClosedBody" xml:space="preserve">
+    <value>管理员关闭了 {0}，任何人都无法再打开它。它将于 {1} 连同其中的所有内容一起被删除。每个人都会保留自己的账户。</value>
+  </data>
+  <data name="TenantClosedHow" xml:space="preserve">
+    <value>如需保留，请在此之前登录并在 {0} 上选择“重新打开”。</value>
+  </data>
+  <data name="TenantClosedButton" xml:space="preserve">
+    <value>查看您的公司</value>
+  </data>
   <!--#endif-->
   <data name="NewSignInSubject" xml:space="preserve">
     <value>您的账户有新的登录</value>

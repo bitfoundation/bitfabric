@@ -53,6 +53,7 @@ public class EmailsTests
                 //#if (multitenant == true)
                 ("tenant-invitation", await Render<TenantInvitationTemplate>(renderer, new TenantInvitationTemplateModel { DisplayName = "Sara", InviterDisplayName = "Daan", TenantTitle = "Bluebird", Link = link }, httpContext), false, link),
                 ("tenant-domain-record-missing", await Render<TenantDomainRecordMissingTemplate>(renderer, new TenantDomainRecordMissingTemplateModel { DisplayName = "Sara", TenantTitle = "Bluebird", Domain = "bluebird.example.com", ServesUntil = new DateTime(2027, 1, 3).ToString("D", CultureInfo.CurrentUICulture), WebAppUrl = server.WebAppAddress, Link = link }, httpContext: null), false, link),
+                ("tenant-closed", await Render<TenantClosedTemplate>(renderer, new TenantClosedTemplateModel { DisplayName = "Sara", Subject = "Bluebird is closed", TenantTitle = "Bluebird", DeletionOn = new DateTime(2027, 1, 3).ToString("D", CultureInfo.CurrentUICulture), WebAppUrl = server.WebAppAddress, Link = link }, httpContext: null), false, link),
                 //#endif
             ];
 

@@ -148,6 +148,33 @@
   <data name="DeactivateTenantConfirmMessage" xml:space="preserve">
     <value>क्या आप वाकई {0} को निष्क्रिय करना चाहते हैं? इसमें मौजूद सभी लोग अभी साइन आउट हो जाएंगे, और इसके फिर से सक्रिय होने तक कोई इसे नहीं खोल पाएगा।</value>
   </data>
+  <data name="CloseTenant" xml:space="preserve">
+    <value>कंपनी बंद करें</value>
+  </data>
+  <data name="CloseTenantMessage" xml:space="preserve">
+    <value>{0} में मौजूद सभी लोग अभी साइन आउट हो जाएंगे, और इसे फिर कोई नहीं खोल पाएगा। {1} दिन बाद इसे इसकी हर चीज़ के साथ हटा दिया जाएगा। तब तक इसके एडमिन इसे फिर से खोल सकते हैं। हर किसी का अपना खाता बना रहता है।</value>
+  </data>
+  <data name="CloseTenantHint" xml:space="preserve">
+    <value>बंद होने के बाद इसे कोई नहीं खोल सकता, और {0} दिन बाद इसे इसकी हर चीज़ के साथ हटा दिया जाता है। तब तक कोई एडमिन इसे फिर से खोल सकता है।</value>
+  </data>
+  <data name="YourTenantIsClosed" xml:space="preserve">
+    <value>आपकी कंपनी बंद है</value>
+  </data>
+  <data name="TypeTenantNameToClose" xml:space="preserve">
+    <value>इसे बंद करने के लिए {0} लिखें।</value>
+  </data>
+  <data name="TenantIsClosed" xml:space="preserve">
+    <value>बंद</value>
+  </data>
+  <data name="TenantIsClosedMessage" xml:space="preserve">
+    <value>{0} बंद है। {1} को इसे इसकी हर चीज़ के साथ हटा दिया जाएगा।</value>
+  </data>
+  <data name="OpenTenantAgain" xml:space="preserve">
+    <value>फिर से खोलें</value>
+  </data>
+  <data name="TenantIsOpenAgain" xml:space="preserve">
+    <value>{0} फिर से खुल गई है। इसमें मौजूद सभी को फिर से साइन इन करना होगा।</value>
+  </data>
   <data name="InviteUserToTenant" xml:space="preserve">
     <value>{0} में उपयोगकर्ता को आमंत्रित करें</value>
   </data>

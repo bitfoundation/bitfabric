@@ -405,6 +405,9 @@
     <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
         <value>Deaktiveret i den eneste virksomhed</value>
     </data>
+    <data name="NotAuthorizedCaseClosed" xml:space="preserve">
+        <value>Den eneste virksomhed er lukket</value>
+    </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>Én enhed for meget</value>
     </data>

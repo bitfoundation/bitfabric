@@ -34,6 +34,19 @@ public interface ITenantController : IAppController
     Task<TenantDto> Update(TenantDto request, CancellationToken cancellationToken);
 
     /// <summary>
+    /// Closes a tenant the user is an admin of, or any for a global admin: nobody enters it from then on, and it is deleted with
+    /// everything in it at <see cref="TenantDto.DeletionOn"/> unless it is opened again.
+    /// </summary>
+    [HttpPost]
+    Task<TenantDto> Close(CloseTenantRequestDto request, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Opens a closed tenant again, for whoever may close it.
+    /// </summary>
+    [HttpPost("{id}")]
+    Task<TenantDto> OpenAgain(Guid id, CancellationToken cancellationToken);
+
+    /// <summary>
     /// Looks up the TXT record that proves the current tenant's domain is its own (See <see cref="TenantDto.GetDomainVerificationRecordName"/>),
     /// and once found, the domain serves the tenant.
     /// </summary>

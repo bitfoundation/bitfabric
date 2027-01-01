@@ -16,6 +16,7 @@ public partial class ManageMyTenantsPage
     private bool isGlobalAdmin;
     private Guid? editingTenantId;
     private Guid? leavingTenantId;
+    private Guid? openingTenantId;
     private Guid? switchingTenantId;
     private TenantDto? tenantToLeave;
     private bool isLeaveTenantDialogOpen;
@@ -74,6 +75,11 @@ public partial class ManageMyTenantsPage
     // The tenant disabled the user, who can neither switch into it nor leave it. A global admin enters any tenant all the same.
     private bool IsDisabledIn(TenantDto tenant) => tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Disabled && isGlobalAdmin is false;
 
+    private static bool IsClosed(TenantDto tenant) => tenant.DeletionOn is not null;
+
+    private string ClosedMessage(TenantDto tenant)
+        => Localizer[nameof(AppStrings.TenantIsClosedMessage), tenant.DisplayName!, TimeZoneService.ToLocalTime(tenant.DeletionOn!.Value).ToString("D", CultureInfo.CurrentCulture)];
+
     // Whether the current user has a membership row for this tenant that she can leave. None means she has none, which only
     // happens for a global admin (she is listed every active tenant) - and leaving a tenant she never joined can only 404.
     private bool IsMemberOf(TenantDto tenant) => tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Invited or TenantMembershipStatus.Member;
@@ -85,7 +91,7 @@ public partial class ManageMyTenantsPage
     private bool IsDecliningInvitation(TenantDto tenant) => tenant.CurrentUserMembershipStatus is TenantMembershipStatus.Invited;
 
     // One switches first: a tenant is changed only from inside (See TenantController.Update).
-    private bool CanEdit(TenantDto tenant) => tenant.CanCurrentUserEdit && IsPendingInvitation(tenant) is false && IsDisabledIn(tenant) is false;
+    private bool CanEdit(TenantDto tenant) => tenant.CanCurrentUserEdit && IsClosed(tenant) is false && IsPendingInvitation(tenant) is false && IsDisabledIn(tenant) is false;
 
     /// <summary>Reopening the form starts it fresh, without what an unsaved visit left in it.</summary>
     private void OnSectionExpand(BitAccordionListOption section)
@@ -132,6 +138,32 @@ public partial class ManageMyTenantsPage
         finally
         {
             editingTenantId = null;
+        }
+    }
+
+    private async Task OpenAgain(TenantDto tenant)
+    {
+        if (openingTenantId is not null) return;
+
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
+        openingTenantId = tenant.Id;
+
+        try
+        {
+            await tenantController.OpenAgain(tenant.Id, CurrentCancellationToken);
+
+            SnackBarService.Success(Localizer[nameof(AppStrings.TenantIsOpenAgain), tenant.DisplayName!]);
+
+            await LoadTenants();
+        }
+        catch (KnownException e)
+        {
+            SnackBarService.Error(e.Message);
+        }
+        finally
+        {
+            openingTenantId = null;
         }
     }
 

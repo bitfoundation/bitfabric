@@ -21,6 +21,14 @@ public static class TenantMembershipExtensions
 
     extension(AppDbContext dbContext)
     {
+        /// <summary>The tenant's admins who can act: joined and not disabled.</summary>
+        public IQueryable<User> AdminsOf(Guid tenantId)
+        {
+            return dbContext.Users.Where(user => user.DisabledOn == null
+                && user.Roles.Any(ur => ur.TenantId == tenantId && ur.Role!.Name == AppRoles.TenantAdmin)
+                && user.TenantMemberships.Any(tm => tm.TenantId == tenantId && tm.AcceptedOn != null && tm.DisabledOn == null));
+        }
+
         /// <summary>
         /// Refuses to take the tenant's last admin who can act (joined and not disabled) away, unless a global admin asks. Call it
         /// before the change, and save both together.
@@ -32,11 +40,7 @@ public static class TenantMembershipExtensions
 
             var adminRole = await dbContext.Roles.FirstAsync(role => role.TenantId == tenantId && role.Name == AppRoles.TenantAdmin, cancellationToken);
 
-            var adminIds = await dbContext.UserRoles
-                .Where(ur => ur.RoleId == adminRole.Id && ur.User!.DisabledOn == null
-                    && ur.User.TenantMemberships.Any(tm => tm.TenantId == tenantId && tm.AcceptedOn != null && tm.DisabledOn == null))
-                .Select(ur => ur.UserId)
-                .ToListAsync(cancellationToken);
+            var adminIds = await dbContext.AdminsOf(tenantId).Select(user => user.Id).ToListAsync(cancellationToken);
 
             if (adminIds.Contains(userId) is false)
                 return;

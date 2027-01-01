@@ -309,6 +309,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         //#if (multitenant == true)
         "LogoId" => localizer[nameof(AppStrings.TenantLogo)],
         "AccentColor" => localizer[nameof(AppStrings.TenantAccentColor)],
+        "DeletionOn" => localizer[nameof(AppStrings.AuditFieldDeletionOn)],
         //#endif
         "Feature" => localizer[nameof(AppStrings.AuditFieldFeature)],
         "Member" => localizer[nameof(AppStrings.AuditFieldMember)],

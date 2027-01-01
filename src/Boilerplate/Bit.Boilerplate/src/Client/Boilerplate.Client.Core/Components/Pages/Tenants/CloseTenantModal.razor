@@ -1,0 +1,37 @@
+@inherits AppComponentBase
+
+@* What closing a tenant does, and its name to type before it is done. *@
+<BitModal @bind-IsOpen="isOpen"
+          Width="min(32rem, 100% - 2rem)"
+          TitleAriaId="close-tenant-title"
+          CanClose="() => Task.FromResult(isClosing is false)"
+          Classes="@(new() { Root = "modal", Overlay = "modal-overlay" })">
+    @if (tenant is not null)
+    {
+        <EditForm Model="request" OnValidSubmit="WrapHandled(Close)" novalidate>
+            <AppDataAnnotationsValidator @ref="validatorRef" />
+            <BitStack Padding="1rem" Gap="1rem">
+                <BitText Id="close-tenant-title" Typography="BitTypography.H5" Element="h2">@Localizer[nameof(AppStrings.CloseTenant)]</BitText>
+
+                <BitText Typography="BitTypography.Body1" BreakWord>@Localizer[nameof(AppStrings.CloseTenantMessage), tenant.DisplayName!, tenant.ClosingDays!]</BitText>
+
+                <BitStack Gap="0.25rem">
+                    <BitTextField @bind-Value="request.Name" FullWidth Immediate
+                                  AutoComplete="off"
+                                  AutoCapitalize="none" AutoCorrect="false" SpellCheck="false"
+                                  Label="@Localizer[nameof(AppStrings.TypeTenantNameToClose), tenant.DisplayName!]" />
+                    <ValidationMessage For="() => request.Name" />
+                </BitStack>
+
+                <BitStack Horizontal Wrap FitHeight HorizontalAlign="BitAlignment.End">
+                    <BitButton Disabled="isClosing" ButtonType="BitButtonType.Button" OnClick="() => isOpen = false" Variant="BitVariant.Outline">
+                        @Localizer[nameof(AppStrings.Cancel)]
+                    </BitButton>
+                    <BitButton Color="BitColor.Error" Loading="isClosing" Disabled="IsNameTyped is false" ButtonType="BitButtonType.Submit">
+                        @Localizer[nameof(AppStrings.CloseTenant)]
+                    </BitButton>
+                </BitStack>
+            </BitStack>
+        </EditForm>
+    }
+</BitModal>

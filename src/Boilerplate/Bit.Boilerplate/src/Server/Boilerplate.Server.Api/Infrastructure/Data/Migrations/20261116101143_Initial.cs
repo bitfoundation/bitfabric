@@ -290,6 +290,8 @@ public partial class _20261116101143_Initial : Migration
                 LogoId = table.Column<Guid>(type: "TEXT", nullable: true),
                 AccentColor = table.Column<string>(type: "TEXT", maxLength: 7, nullable: true),
                 IsActive = table.Column<bool>(type: "INTEGER", nullable: false),
+                DeletionOn = table.Column<long>(type: "INTEGER", nullable: true),
+                DeletionReminderSentOn = table.Column<long>(type: "INTEGER", nullable: true),
                 Version = table.Column<long>(type: "INTEGER", nullable: false)
             },
             constraints: table =>
@@ -1065,11 +1067,11 @@ public partial class _20261116101143_Initial : Migration
 
         migrationBuilder.InsertData(
             table: "Tenants",
-            columns: new[] { "Id", "AccentColor", "Domain", "DomainRecordMissingSince", "DomainVerificationToken", "DomainVerifiedOn", "IsActive", "LogoId", "Name", "Title", "Version" },
+            columns: new[] { "Id", "AccentColor", "DeletionOn", "DeletionReminderSentOn", "Domain", "DomainRecordMissingSince", "DomainVerificationToken", "DomainVerifiedOn", "IsActive", "LogoId", "Name", "Title", "Version" },
             values: new object[,]
             {
-                { new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), null, null, null, null, null, true, null, "willow", "Willow Home", 1L },
-                { new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"), "#c2541d", null, null, null, null, true, null, "summit", "Summit Outdoor", 1L }
+                { new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), null, null, null, null, null, null, null, true, null, "willow", "Willow Home", 1L },
+                { new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e2"), "#c2541d", null, null, null, null, null, null, true, null, "summit", "Summit Outdoor", 1L }
             });
 
         migrationBuilder.InsertData(

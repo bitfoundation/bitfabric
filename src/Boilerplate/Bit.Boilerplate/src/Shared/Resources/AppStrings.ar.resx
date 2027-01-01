@@ -1421,6 +1421,9 @@
   <data name="AuditFieldDomainVerifiedOn" xml:space="preserve">
     <value>تاريخ التحقق من النطاق</value>
   </data>
+  <data name="AuditFieldDeletionOn" xml:space="preserve">
+    <value>تاريخ الحذف</value>
+  </data>
   <data name="AuditFieldFeature" xml:space="preserve">
     <value>الميزة</value>
   </data>
@@ -1574,6 +1577,12 @@
   </data>
   <data name="AppSettingMaxTenantsCountDescription" xml:space="preserve">
     <value>لكم شركة يمكن أن يكون المستخدم مسؤولًا. حصة مجموعة المستخدمين أو المستخدم لها الأولوية.</value>
+  </data>
+  <data name="AppSettingTenantClosingPeriod" xml:space="preserve">
+    <value>الاحتفاظ بالشركة المغلقة لمدة</value>
+  </data>
+  <data name="AppSettingTenantClosingPeriodDescription" xml:space="preserve">
+    <value>يمكن لمسؤوليها إعادة فتحها حتى ذلك الحين. وبعد ذلك تُحذف مع كل ما فيها.</value>
   </data>
     <!--#endif -->
     <!--#if (signalR == true) -->

@@ -20,6 +20,7 @@ public partial class TenantController : AppControllerBase, ITenantController
     [AutoInject] private PhoneService phoneService = default!;
     [AutoInject] private UserManager<User> userManager = default!;
     [AutoInject] private IdentityEmailService emailService = default!;
+    [AutoInject] private TenantClosing tenantClosing = default!;
     [AutoInject] private TenantDomains tenantDomains = default!;
     [AutoInject] private ResponseCacheService responseCacheService = default!;
 
@@ -31,7 +32,14 @@ public partial class TenantController : AppControllerBase, ITenantController
         if (tenantId is null)
             return null;
 
-        return await DbContext.Tenants.Where(t => t.Id == tenantId).Project().FirstOrDefaultAsync(cancellationToken);
+        var tenant = await DbContext.Tenants.Where(t => t.Id == tenantId).Project().FirstOrDefaultAsync(cancellationToken);
+
+        if (tenant is not null && tenant.Id != TenantConfiguration.FallbackTenantId && await MayClose(tenant.Id, cancellationToken))
+        {
+            tenant.ClosingDays = (int)AppSettings.Identity.TenantClosingPeriod.TotalDays;
+        }
+
+        return tenant;
     }
 
     /// <summary>
@@ -157,6 +165,64 @@ public partial class TenantController : AppControllerBase, ITenantController
         await responseCacheService.SaveAndPurgeTenant(entityToUpdate, previousName, previousDomain, cancellationToken);
 
         return entityToUpdate.Map();
+    }
+
+    /// <summary>
+    /// <inheritdoc cref="ITenantController.Close"/>
+    /// </summary>
+    [HttpPost, Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    public async Task<TenantDto> Close(CloseTenantRequestDto request, CancellationToken cancellationToken)
+    {
+        var tenant = await FindTenantTheUserMayClose(request.Id, cancellationToken);
+
+        if (tenant.IsActive is false)
+            throw new ResourceNotFoundException(Localizer[nameof(AppStrings.TenantCouldNotBeFound)]);
+
+        // Visitors of the app's own host are served by it (See TenantManagementController.Update).
+        if (tenant.Id == TenantConfiguration.FallbackTenantId)
+            throw new BadRequestException().WithData("Reason", "The fallback tenant can't be closed.");
+
+        if (string.Equals(request.Name?.Trim(), tenant.DisplayName, StringComparison.OrdinalIgnoreCase) is false)
+            throw new ResourceValidationException((nameof(CloseTenantRequestDto.Name), [Localizer[nameof(AppStrings.TypeTenantNameToClose), tenant.DisplayName!]]));
+
+        await tenantClosing.Close(tenant, (User.GetUserId(), User.GetSessionId()), AppSettings.Identity.TenantClosingPeriod, Request.GetWebAppUrl(), cancellationToken);
+
+        return tenant.Map();
+    }
+
+    /// <summary>
+    /// <inheritdoc cref="ITenantController.OpenAgain"/>
+    /// </summary>
+    [HttpPost("{id}"), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    public async Task<TenantDto> OpenAgain(Guid id, CancellationToken cancellationToken)
+    {
+        var tenant = await FindTenantTheUserMayClose(id, cancellationToken);
+
+        // One whose time is up may be half deleted already.
+        if (tenant.DeletionOn is null || tenant.DeletionOn <= TimeProvider.GetUtcNow())
+            throw new ResourceNotFoundException(Localizer[nameof(AppStrings.TenantCouldNotBeFound)]);
+
+        await tenantClosing.OpenAgain(tenant, cancellationToken);
+
+        return tenant.Map();
+    }
+
+    /// <summary>The user may be in another tenant, or in none once theirs is closed, so their claims don't say whether they are its admin.</summary>
+    private async Task<bool> MayClose(Guid id, CancellationToken cancellationToken)
+    {
+        var userId = User.GetUserId();
+
+        return User.HasFeature(AppFeatures.Management.Tenant_Manage_Global)
+            || await DbContext.AdminsOf(id).AnyAsync(user => user.Id == userId, cancellationToken);
+    }
+
+    private async Task<Tenant> FindTenantTheUserMayClose(Guid id, CancellationToken cancellationToken)
+    {
+        if (await MayClose(id, cancellationToken) is false)
+            throw new ResourceNotFoundException(Localizer[nameof(AppStrings.TenantCouldNotBeFound)]);
+
+        return await DbContext.Tenants.FindAsync([id], cancellationToken)
+            ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.TenantCouldNotBeFound)]);
     }
 
     /// <summary>

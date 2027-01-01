@@ -405,6 +405,9 @@
     <data name="NotAuthorizedCaseDisabled" xml:space="preserve">
         <value>Im einzigen Unternehmen deaktiviert</value>
     </data>
+    <data name="NotAuthorizedCaseClosed" xml:space="preserve">
+        <value>Das einzige Unternehmen ist geschlossen</value>
+    </data>
     <data name="NotAuthorizedCasePrivilege" xml:space="preserve">
         <value>Ein Gerät zu viel</value>
     </data>

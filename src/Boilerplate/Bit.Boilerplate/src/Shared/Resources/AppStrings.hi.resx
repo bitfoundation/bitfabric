@@ -1421,6 +1421,9 @@
   <data name="AuditFieldDomainVerifiedOn" xml:space="preserve">
     <value>डोमेन सत्यापन तिथि</value>
   </data>
+  <data name="AuditFieldDeletionOn" xml:space="preserve">
+    <value>हटाए जाने की तिथि</value>
+  </data>
   <data name="AuditFieldFeature" xml:space="preserve">
     <value>सुविधा</value>
   </data>
@@ -1574,6 +1577,12 @@
   </data>
   <data name="AppSettingMaxTenantsCountDescription" xml:space="preserve">
     <value>एक उपयोगकर्ता कितनी कंपनियों का एडमिन हो सकता है। उपयोगकर्ता समूह या उपयोगकर्ता का कोटा इस पर भारी पड़ता है।</value>
+  </data>
+  <data name="AppSettingTenantClosingPeriod" xml:space="preserve">
+    <value>बंद कंपनी को इतने समय तक रखें</value>
+  </data>
+  <data name="AppSettingTenantClosingPeriodDescription" xml:space="preserve">
+    <value>तब तक इसके एडमिन इसे फिर से खोल सकते हैं। उसके बाद इसे इसकी हर चीज़ के साथ हटा दिया जाता है।</value>
   </data>
     <!--#endif -->
     <!--#if (signalR == true) -->

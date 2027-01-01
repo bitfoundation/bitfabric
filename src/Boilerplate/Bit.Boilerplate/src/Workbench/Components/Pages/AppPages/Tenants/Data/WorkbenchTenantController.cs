@@ -29,6 +29,10 @@ public sealed class WorkbenchTenantController(WorkbenchScenarioState scenarioSta
 
     public Task<TenantDto> Update(TenantDto request, CancellationToken cancellationToken) => Save(() => tenants.Replace(Copy(request)), cancellationToken);
 
+    public Task<TenantDto> Close(CloseTenantRequestDto request, CancellationToken cancellationToken) => Save(() => tenants.Close(request.Id), cancellationToken);
+
+    public Task<TenantDto> OpenAgain(Guid id, CancellationToken cancellationToken) => Save(() => tenants.OpenAgain(id), cancellationToken);
+
     public Task<TenantDto> VerifyDomain(CancellationToken cancellationToken) => Save(() => tenants.VerifyDomain(tenants.Current!.Id), cancellationToken);
 
     public Task InviteUser(InviteUserToTenantRequestDto request, CancellationToken cancellationToken)

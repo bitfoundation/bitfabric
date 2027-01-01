@@ -4,8 +4,8 @@ namespace Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
 
 /// <summary>
 /// The sample tenants (See WorkbenchDemoUsers.TenantKeys): two shops the view's user belongs to, the first still in the
-/// app's own brand and the second with a brand of its own, one that invited them, whose domain has lost its TXT record, and
-/// one that disabled their access. My tenants' <see cref="Switch"/> picks fewer or more of them.
+/// app's own brand and the second with a brand of its own, one that invited them, whose domain has lost its TXT record,
+/// one that disabled their access, and one that is closed. My tenants' <see cref="Switch"/> picks fewer or more of them.
 /// </summary>
 public static class TenantSamples
 {
@@ -76,6 +76,16 @@ public static class TenantSamples
             Name = "hoorn-shop",
             Title = "Hoorn shop",
             CurrentUserMembershipStatus = TenantMembershipStatus.Disabled,
+            Version = 1
+        },
+        new()
+        {
+            Id = new(20, 0, 0, new byte[8]),
+            Name = "breda-shop",
+            Title = "Breda shop",
+            IsActive = false,
+            DeletionOn = DateTimeOffset.UtcNow.AddDays(12),
+            CurrentUserMembershipStatus = TenantMembershipStatus.Member,
             Version = 1
         }
     ];
