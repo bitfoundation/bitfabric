@@ -81,6 +81,9 @@ public sealed partial class NewWorkflow(CliServices cli)
 
         var (directory, relocated) = ProjectLocation.Choose(cli.Environment, Path.GetFullPath(request.Output ?? name, cli.Environment.CurrentDirectory), name);
 
+        if (relocated is not null && request.Output is not null)
+            return cli.UsageError("output-unusable", $"{relocated}. Pick another folder with -o, or leave -o out.");
+
         if (relocated is not null)
         {
             cli.Console.Warn($"{relocated}, so bit creates {name} in {directory}.");

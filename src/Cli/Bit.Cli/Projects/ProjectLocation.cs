@@ -46,7 +46,7 @@ public static class ProjectLocation
             return WindowsSystemVariables.Select(environment.GetVariable).OfType<string>().Any(folder => IsUnder(directory, folder, StringComparison.OrdinalIgnoreCase));
 
         var comparison = environment.IsMacOS ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
-        return Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(directory)) is "/" or null || UnixSystemFolders.Any(folder => IsUnder(directory, folder, comparison));
+        return UnixSystemFolders.Any(folder => IsUnder(directory, folder, comparison));
     }
 
     private static bool IsUnder(string directory, string folder, StringComparison comparison)
