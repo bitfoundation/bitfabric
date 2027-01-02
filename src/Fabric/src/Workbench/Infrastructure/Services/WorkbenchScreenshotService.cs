@@ -118,6 +118,8 @@ public sealed partial class WorkbenchScreenshotService : IAsyncDisposable
 
             await using var context = await browser.NewContextAsync(new()
             {
+                // Only what the pages load: this app, their two map servers and Google's sign-in button.
+                Proxy = new() { Server = "http://127.0.0.1:9", Bypass = $"{WorkbenchUrls.LocalBaseAddress(server).Authority},*.openstreetmap.org,service.pdok.nl,accounts.google.com" },
                 ViewportSize = new() { Width = width, Height = height },
                 DeviceScaleFactor = (float)pixelRatio,
                 IsMobile = isMobile,
