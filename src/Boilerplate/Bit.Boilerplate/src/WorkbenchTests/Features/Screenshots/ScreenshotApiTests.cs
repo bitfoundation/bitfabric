@@ -1,4 +1,5 @@
 using System.IO.Compression;
+using System.Net.Sockets;
 using Microsoft.AspNetCore.Hosting;
 
 namespace Boilerplate.WorkbenchTests.Features.Screenshots;
@@ -218,5 +219,28 @@ public class ScreenshotApiTests
         var shown = await client.GetByteArrayAsync($"api/screenshots/assistant?device=iphone-se&snapshot={history}", TestContext.CancellationToken);
 
         Assert.AreNotEqual(Convert.ToHexString(plain), Convert.ToHexString(shown), "The snapshot opened the assistant's history.");
+    }
+
+    [TestMethod]
+    public async Task AScreenshot_Should_LoadOnlyTheAddressesThePagesNeed()
+    {
+        using var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+        var asked = listener.AcceptTcpClientAsync(TestContext.CancellationToken).AsTask();
+
+        var reply = new BitAiMessage(BitAiRole.Assistant);
+        reply.AddPart(new BitAiTextPart($"![A picture](http://127.0.0.1:{((IPEndPoint)listener.LocalEndpoint).Port}/picture.png)"));
+        var conversation = new BitAiConversation();
+        conversation.AddMessage(reply);
+
+        var store = new AssistantStore();
+        new BlexManager().Register(store);
+        store.Keep(new(conversation.ConversationId, BitAiConversationSerializer.ToJson(conversation)));
+        store.Open(conversation.ConversationId);
+
+        var chat = server.Services.GetRequiredService<WorkbenchSnapshots>().Add(new JsonObject { [store.Name] = store.SerializeState() }.ToJsonString());
+        await client.GetByteArrayAsync($"api/screenshots/assistant?device=iphone-se&snapshot={chat}", TestContext.CancellationToken);
+
+        Assert.IsFalse(asked.IsCompleted, "The picture loaded an address of another server.");
     }
 }
